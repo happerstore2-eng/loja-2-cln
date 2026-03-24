@@ -130,7 +130,10 @@ function generateTrackingSteps(daysAgo: number): TrackingStep[] {
   ];
 
   // Only show steps that are completed + the next pending one
-  const lastCompletedIdx = steps.findLastIndex(s => s.completed);
+  let lastCompletedIdx = -1;
+  for (let i = steps.length - 1; i >= 0; i--) {
+    if (steps[i].completed) { lastCompletedIdx = i; break; }
+  }
   const visibleUpTo = Math.min(lastCompletedIdx + 2, steps.length);
   return steps.slice(0, visibleUpTo);
 }

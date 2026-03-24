@@ -8,6 +8,7 @@ import ProductPage from "./pages/ProductPage.tsx";
 import PolicyPage from "./pages/PolicyPage.tsx";
 import NikeMindPage from "./pages/NikeMindPage.tsx";
 import ExternalProductPage from "./pages/ExternalProductPage.tsx";
+import TrackingPage from "./pages/TrackingPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
