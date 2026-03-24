@@ -27,6 +27,7 @@ const Index = () => {
         <ProductGrid title="BEST SELLERS" limit={8} id="best-sellers" />
         <WhyShopSection />
         <TestimonialsSection />
+        <InstagramSection />
         <NewsletterSection />
       </main>
       <Footer />
