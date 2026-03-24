@@ -88,13 +88,43 @@ const NikeMindPage = () => {
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
 
-  const handleAddToCart = (productIdx: number) => {
+  const addItem = useCartStore((s) => s.addItem);
+  const isCartLoading = useCartStore((s) => s.isLoading);
+
+  const handleAddToCart = async (productIdx: number) => {
     const variantId = selectedVariants[productIdx];
     if (!variantId) return;
+    const product = products[productIdx];
+    const variant = product.variants.find(v => v.id === variantId);
+    if (!variant) return;
+
     setLoadingIdx(productIdx);
-    const checkoutUrl = `https://${EXTERNAL_STORE_DOMAIN}/cart/${variantId}:1?channel=online_store`;
-    window.open(checkoutUrl, "_blank");
-    setTimeout(() => setLoadingIdx(null), 1000);
+    await addItem({
+      product: {
+        node: {
+          id: `gid://external/${productIdx}`,
+          title: `${product.name} ${product.color}`,
+          description: "",
+          handle: "",
+          vendor: "Nike",
+          productType: "Sneakers",
+          tags: [],
+          priceRange: { minVariantPrice: { amount: String(product.price), currencyCode: "USD" } },
+          images: { edges: [{ node: { url: product.image, altText: product.color } }] },
+          variants: { edges: [] },
+          options: [],
+        },
+      },
+      variantId: `external-${variantId}`,
+      variantTitle: variant.title,
+      price: { amount: String(product.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [{ name: "Size", value: variant.title }],
+      externalStore: EXTERNAL_STORE_DOMAIN,
+      externalVariantNumericId: variantId,
+    });
+    toast.success("Added to cart", { description: `${product.name} ${product.color} — ${variant.title}`, position: "top-center" });
+    setLoadingIdx(null);
   };
 
   const discount = Math.round(((products[0].compareAt - products[0].price) / products[0].compareAt) * 100);
