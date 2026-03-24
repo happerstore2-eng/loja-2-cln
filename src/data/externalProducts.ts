@@ -17,8 +17,6 @@ import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
 import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
 import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
-export const EXTERNAL_STORE_DOMAIN = "ptgbrg-4e.myshopify.com";
-
 export interface ExternalProduct {
   handle: string;
   title: string;
@@ -29,7 +27,6 @@ export interface ExternalProduct {
   compareAt: number;
   images: string[];
   variants: Array<{ id: number; title: string }>;
-  externalStore: string;
 }
 
 export const externalProducts: ExternalProduct[] = [
