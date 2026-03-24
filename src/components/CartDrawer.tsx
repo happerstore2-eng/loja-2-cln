@@ -31,7 +31,7 @@ export const CartDrawer = () => {
           )}
         </button>
       </SheetTrigger>
-      <SheetContent className="w-full sm:max-w-md flex flex-col h-full bg-background">
+      <SheetContent className="w-[85%] sm:max-w-md flex flex-col h-full bg-background">
         <SheetHeader>
           <SheetTitle className="font-display text-2xl tracking-wide">YOUR CART</SheetTitle>
           <SheetDescription>
