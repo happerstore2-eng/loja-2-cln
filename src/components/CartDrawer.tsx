@@ -1,31 +1,21 @@
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ShoppingCart, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide-react";
-import { useCartStore, buildExternalCheckoutUrl } from "@/stores/cartStore";
+import { useCartStore } from "@/stores/cartStore";
 
 export const CartDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, getExternalItems, hasExternalItems, syncCart } = useCartStore();
+  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
 
   useEffect(() => { if (isOpen) syncCart(); }, [isOpen, syncCart]);
 
   const handleCheckout = () => {
-    // Handle Panthari store items
-    const pantahriItems = items.filter(i => !i.externalStore);
-    if (pantahriItems.length > 0) {
-      const checkoutUrl = getCheckoutUrl();
-      if (checkoutUrl) window.open(checkoutUrl, '_blank');
+    const checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl) {
+      window.open(checkoutUrl, '_blank');
     }
-
-    // Handle external store items
-    const externalGroups = getExternalItems();
-    Object.entries(externalGroups).forEach(([store, storeItems]) => {
-      const url = buildExternalCheckoutUrl(store, storeItems);
-      window.open(url, '_blank');
-    });
-
     setIsOpen(false);
   };
 

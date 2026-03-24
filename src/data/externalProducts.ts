@@ -17,8 +17,6 @@ import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
 import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
 import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
-export const EXTERNAL_STORE_DOMAIN = "ptgbrg-4e.myshopify.com";
-
 export interface ExternalProduct {
   handle: string;
   title: string;
@@ -29,7 +27,6 @@ export interface ExternalProduct {
   compareAt: number;
   images: string[];
   variants: Array<{ id: number; title: string }>;
-  externalStore: string;
 }
 
 export const externalProducts: ExternalProduct[] = [
@@ -53,7 +50,6 @@ export const externalProducts: ExternalProduct[] = [
       { id: 43074571010138, title: "US 11 | UK 10" },
       { id: 43074571042906, title: "US 12 | UK 11" },
     ],
-    externalStore: EXTERNAL_STORE_DOMAIN,
   },
   {
     handle: "mnd-001-solar-red",
@@ -75,7 +71,6 @@ export const externalProducts: ExternalProduct[] = [
       { id: 43065497321562, title: "US 11 | UK 10" },
       { id: 43065497354330, title: "US 12 | UK 11" },
     ],
-    externalStore: EXTERNAL_STORE_DOMAIN,
   },
   {
     handle: "mnd-001-light-smoke-grey",
@@ -97,7 +92,6 @@ export const externalProducts: ExternalProduct[] = [
       { id: 43074569830490, title: "US 11 | UK 10" },
       { id: 43074569863258, title: "US 12 | UK 11" },
     ],
-    externalStore: EXTERNAL_STORE_DOMAIN,
   },
 ];
 
@@ -120,7 +114,7 @@ export function externalProductToShopifyFormat(product: ExternalProduct) {
       variants: {
         edges: product.variants.map(v => ({
           node: {
-            id: `external-${v.id}`,
+            id: `gid://shopify/ProductVariant/${v.id}`,
             title: v.title,
             price: { amount: String(product.price), currencyCode: "USD" },
             compareAtPrice: { amount: String(product.compareAt), currencyCode: "USD" },

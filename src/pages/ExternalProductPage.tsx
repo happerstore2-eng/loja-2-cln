@@ -46,13 +46,11 @@ const ExternalProductPage = () => {
     if (!selectedVariant) return;
     await addItem({
       product: shopifyFormat,
-      variantId: `external-${selectedVariant.id}`,
+      variantId: `gid://shopify/ProductVariant/${selectedVariant.id}`,
       variantTitle: selectedVariant.title,
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity,
       selectedOptions: [{ name: "Size", value: selectedVariant.title }],
-      externalStore: product.externalStore,
-      externalVariantNumericId: selectedVariant.id,
     });
     toast.success("Added to cart", { description: product.title, position: "top-center" });
   };

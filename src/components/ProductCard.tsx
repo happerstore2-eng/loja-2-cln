@@ -42,13 +42,11 @@ export const ProductCard = ({ product }: Props) => {
       const variant = externalProduct.variants[0];
       await addItem({
         product,
-        variantId: firstVariant.id,
+        variantId: `gid://shopify/ProductVariant/${variant.id}`,
         variantTitle: firstVariant.title,
         price: firstVariant.price,
         quantity: 1,
         selectedOptions: firstVariant.selectedOptions || [],
-        externalStore: externalProduct.externalStore,
-        externalVariantNumericId: variant.id,
       });
     } else {
       await addItem({

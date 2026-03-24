@@ -10,8 +10,6 @@ export interface CartItem {
   price: { amount: string; currencyCode: string };
   quantity: number;
   selectedOptions: Array<{ name: string; value: string }>;
-  externalStore?: string; // domain for external store items
-  externalVariantNumericId?: number; // numeric variant ID for cart permalink
 }
 
 const CART_QUERY = `query cart($id: ID!) { cart(id: $id) { id totalQuantity } }`;
@@ -109,10 +107,6 @@ async function removeLineFromShopifyCart(cartId: string, lineId: string): Promis
   return { success: true };
 }
 
-export function buildExternalCheckoutUrl(store: string, items: CartItem[]): string {
-  const lineItems = items.map(i => `${i.externalVariantNumericId}:${i.quantity}`).join(',');
-  return `https://${store}/cart/${lineItems}?channel=online_store`;
-}
 
 interface CartStore {
   items: CartItem[];
@@ -126,8 +120,6 @@ interface CartStore {
   clearCart: () => void;
   syncCart: () => Promise<void>;
   getCheckoutUrl: () => string | null;
-  getExternalItems: () => Record<string, CartItem[]>;
-  hasExternalItems: () => boolean;
 }
 
 export const useCartStore = create<CartStore>()(
@@ -142,18 +134,6 @@ export const useCartStore = create<CartStore>()(
       addItem: async (item) => {
         const { items, cartId, clearCart } = get();
         const existingItem = items.find(i => i.variantId === item.variantId);
-
-        // External store items — local only, no API
-        if (item.externalStore) {
-          set({ isLoading: true });
-          if (existingItem) {
-            set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: i.quantity + item.quantity } : i) });
-          } else {
-            set({ items: [...get().items, { ...item, lineId: 'external' }] });
-          }
-          set({ isLoading: false });
-          return;
-        }
 
         set({ isLoading: true });
         try {
@@ -188,12 +168,6 @@ export const useCartStore = create<CartStore>()(
         const item = items.find(i => i.variantId === variantId);
         if (!item) return;
 
-        // External items — local only
-        if (item.externalStore) {
-          set({ items: get().items.map(i => i.variantId === variantId ? { ...i, quantity } : i) });
-          return;
-        }
-
         if (!item.lineId || !cartId) return;
         set({ isLoading: true });
         try {
@@ -209,13 +183,6 @@ export const useCartStore = create<CartStore>()(
         const item = items.find(i => i.variantId === variantId);
         if (!item) return;
 
-        // External items — local only
-        if (item.externalStore) {
-          const newItems = get().items.filter(i => i.variantId !== variantId);
-          set({ items: newItems });
-          return;
-        }
-
         if (!item.lineId || !cartId) return;
         set({ isLoading: true });
         try {
@@ -230,18 +197,6 @@ export const useCartStore = create<CartStore>()(
 
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
       getCheckoutUrl: () => get().checkoutUrl,
-
-      getExternalItems: () => {
-        const externals = get().items.filter(i => i.externalStore);
-        return externals.reduce((acc, item) => {
-          const store = item.externalStore!;
-          if (!acc[store]) acc[store] = [];
-          acc[store].push(item);
-          return acc;
-        }, {} as Record<string, CartItem[]>);
-      },
-
-      hasExternalItems: () => get().items.some(i => i.externalStore),
 
       syncCart: async () => {
         const { cartId, isSyncing, clearCart } = get();
