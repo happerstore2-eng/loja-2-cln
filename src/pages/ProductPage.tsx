@@ -112,7 +112,7 @@ const ProductPage = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images */}
             <div className="space-y-4">
-              <div className="aspect-square bg-secondary overflow-hidden">
+              <div className="aspect-square bg-secondary overflow-hidden rounded-2xl">
                 {images[selectedImage] ? (
                   <img src={images[selectedImage].node.url} alt={images[selectedImage].node.altText || product.title} className="w-full h-full object-cover" />
                 ) : (
@@ -125,7 +125,7 @@ const ProductPage = () => {
                     <button
                       key={i}
                       onClick={() => setSelectedImage(i)}
-                      className={`aspect-square bg-secondary overflow-hidden border-2 transition-colors ${
+                      className={`aspect-square bg-secondary overflow-hidden rounded-xl border-2 transition-colors ${
                         i === selectedImage ? "border-foreground" : "border-transparent"
                       }`}
                     >
