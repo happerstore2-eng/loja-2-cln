@@ -1,8 +1,13 @@
+import collectionNike from "@/assets/collection-nike.jpg";
+import collectionAdidas from "@/assets/collection-adidas.jpg";
+import collectionNewBalance from "@/assets/collection-newbalance.jpg";
+import collectionStreetwear from "@/assets/collection-streetwear.jpg";
+
 const collections = [
-  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: "https://placehold.co/600x400?text=Nike+Essentials" },
-  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: "https://placehold.co/600x400?text=Adidas+Classics" },
-  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: "https://placehold.co/600x400?text=New+Balance+Icons" },
-  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: "https://placehold.co/600x400?text=Streetwear+Picks" },
+  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: collectionNike },
+  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: collectionAdidas },
+  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: collectionNewBalance },
+  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: collectionStreetwear },
 ];
 
 export const FeaturedCollections = () => {
@@ -18,6 +23,8 @@ export const FeaturedCollections = () => {
                 alt={c.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
+                width={800}
+                height={1067}
               />
             </div>
             <h3 className="font-semibold text-sm uppercase tracking-[0.1em]">{c.title}</h3>

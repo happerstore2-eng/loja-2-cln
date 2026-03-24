@@ -1,7 +1,16 @@
+import heroBanner from "@/assets/hero-banner.jpg";
+
 export const HeroSection = () => {
   return (
     <section className="relative bg-secondary overflow-hidden">
-      <div className="container mx-auto px-4 lg:px-8 py-20 lg:py-32">
+      <img
+        src={heroBanner}
+        alt="Premium sneaker collection featuring Nike, Adidas, and New Balance"
+        className="absolute inset-0 w-full h-full object-cover opacity-30"
+        width={1920}
+        height={1080}
+      />
+      <div className="relative container mx-auto px-4 lg:px-8 py-20 lg:py-32">
         <div className="max-w-3xl">
           <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl leading-[0.9] tracking-tight mb-6">
             THE MOST WANTED SNEAKERS, ALL IN ONE PLACE
