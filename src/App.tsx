@@ -6,6 +6,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import Index from "./pages/Index.tsx";
 import ProductPage from "./pages/ProductPage.tsx";
 import PolicyPage from "./pages/PolicyPage.tsx";
+import NikeMindPage from "./pages/NikeMindPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -17,6 +18,7 @@ const AppContent = () => {
       <Route path="/" element={<Index />} />
       <Route path="/product/:handle" element={<ProductPage />} />
       <Route path="/policies/:slug" element={<PolicyPage />} />
+      <Route path="/nike-mind-001" element={<NikeMindPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
