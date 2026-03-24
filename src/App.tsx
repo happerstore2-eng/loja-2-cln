@@ -20,6 +20,7 @@ const AppContent = () => {
       <Route path="/product/:handle" element={<ProductPage />} />
       <Route path="/policies/:slug" element={<PolicyPage />} />
       <Route path="/nike-mind-001" element={<NikeMindPage />} />
+      <Route path="/product/external/:handle" element={<ExternalProductPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

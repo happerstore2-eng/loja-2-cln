@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
+import { externalProducts } from "@/data/externalProducts";
 
 interface Props {
   product: ShopifyProduct;
@@ -22,23 +23,48 @@ export const ProductCard = ({ product }: Props) => {
     : Math.ceil((salePrice * 1.45) / 10) * 10;
   const isOnSale = displayCompareAt > salePrice;
 
+  // Check if this is an external product
+  const isExternal = node.id.startsWith("gid://external/");
+  const externalProduct = isExternal
+    ? externalProducts.find(p => `gid://external/${p.handle}` === node.id)
+    : null;
+
+  const productUrl = isExternal && externalProduct
+    ? `/product/external/${externalProduct.handle}`
+    : `/product/${node.handle}`;
+
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (!firstVariant) return;
-    await addItem({
-      product,
-      variantId: firstVariant.id,
-      variantTitle: firstVariant.title,
-      price: firstVariant.price,
-      quantity: 1,
-      selectedOptions: firstVariant.selectedOptions || [],
-    });
+
+    if (externalProduct) {
+      const variant = externalProduct.variants[0];
+      await addItem({
+        product,
+        variantId: firstVariant.id,
+        variantTitle: firstVariant.title,
+        price: firstVariant.price,
+        quantity: 1,
+        selectedOptions: firstVariant.selectedOptions || [],
+        externalStore: externalProduct.externalStore,
+        externalVariantNumericId: variant.id,
+      });
+    } else {
+      await addItem({
+        product,
+        variantId: firstVariant.id,
+        variantTitle: firstVariant.title,
+        price: firstVariant.price,
+        quantity: 1,
+        selectedOptions: firstVariant.selectedOptions || [],
+      });
+    }
     toast.success("Added to cart", { description: node.title, position: "top-center" });
   };
 
   return (
-    <Link to={`/product/${node.handle}`} className="group block">
+    <Link to={productUrl} className="group block">
       <div className="relative aspect-square bg-secondary overflow-hidden mb-3 rounded-2xl">
         {image ? (
           <img
@@ -50,13 +76,11 @@ export const ProductCard = ({ product }: Props) => {
         ) : (
           <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">No image</div>
         )}
-        {/* Sale badge */}
         {isOnSale && (
           <span className="absolute top-3 left-3 bg-sale text-sale-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
             -{Math.round(((displayCompareAt - salePrice) / displayCompareAt) * 100)}%
           </span>
         )}
-        {/* Wishlist */}
         <button
           className="absolute top-3 right-3 p-2.5 bg-background/70 backdrop-blur-md rounded-full hover:bg-background transition-all shadow-sm"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
@@ -64,14 +88,13 @@ export const ProductCard = ({ product }: Props) => {
         >
           <Heart className="h-4 w-4" />
         </button>
-        {/* Quick Add */}
         <button
           onClick={handleAddToCart}
-          disabled={isLoading || !firstVariant?.availableForSale}
+          disabled={isLoading || (!isExternal && !firstVariant?.availableForSale)}
           className="absolute bottom-3 left-3 right-3 bg-primary text-primary-foreground py-3 text-xs uppercase tracking-[0.15em] font-semibold rounded-xl translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg"
         >
           {isLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : <ShoppingCart className="h-3 w-3" />}
-          {firstVariant?.availableForSale ? "QUICK ADD" : "SOLD OUT"}
+          {!isExternal && !firstVariant?.availableForSale ? "SOLD OUT" : "QUICK ADD"}
         </button>
       </div>
       <div className="px-1">

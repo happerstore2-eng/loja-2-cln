@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { ProductCard } from "./ProductCard";
 import { Loader2 } from "lucide-react";
+import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 
 interface Props {
   title?: string;
   limit?: number;
   query?: string;
   id?: string;
+  includeExternal?: boolean;
 }
 
-export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id }: Props) => {
+export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id, includeExternal = false }: Props) => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,15 +20,25 @@ export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id }: P
     const fetchProducts = async () => {
       try {
         const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: limit, query });
-        setProducts(data?.data?.products?.edges || []);
+        const shopifyProducts = data?.data?.products?.edges || [];
+        
+        if (includeExternal) {
+          const externals = externalProducts.map(externalProductToShopifyFormat);
+          setProducts([...externals, ...shopifyProducts]);
+        } else {
+          setProducts(shopifyProducts);
+        }
       } catch (err) {
         console.error("Failed to fetch products:", err);
+        if (includeExternal) {
+          setProducts(externalProducts.map(externalProductToShopifyFormat));
+        }
       } finally {
         setLoading(false);
       }
     };
     fetchProducts();
-  }, [limit, query]);
+  }, [limit, query, includeExternal]);
 
   return (
     <section id={id} className="container mx-auto px-4 lg:px-8 py-16 lg:py-24">
