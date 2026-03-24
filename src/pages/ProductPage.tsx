@@ -185,11 +185,11 @@ const ProductPage = () => {
               {/* Quantity */}
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">Quantity</p>
-                <div className="flex items-center border border-border w-fit">
+                <div className="flex items-center bg-secondary rounded-full w-fit">
                   <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 py-3">
                     <Minus className="h-4 w-4" />
                   </button>
-                  <span className="px-6 py-3 text-sm font-semibold border-x border-border">{quantity}</span>
+                  <span className="px-4 py-3 text-sm font-semibold">{quantity}</span>
                   <button onClick={() => setQuantity(quantity + 1)} className="px-4 py-3">
                     <Plus className="h-4 w-4" />
                   </button>
