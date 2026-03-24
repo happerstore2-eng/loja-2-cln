@@ -16,7 +16,12 @@ export const ProductCard = ({ product }: Props) => {
   const image = node.images.edges[0]?.node;
   const price = firstVariant?.price;
   const compareAtPrice = firstVariant?.compareAtPrice;
-  const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price?.amount || "0");
+  const salePrice = parseFloat(price?.amount || "0");
+  // If no compare_at_price from Shopify, generate one (~45% markup)
+  const displayCompareAt = compareAtPrice 
+    ? parseFloat(compareAtPrice.amount) 
+    : Math.ceil((salePrice * 1.45) / 10) * 10;
+  const isOnSale = displayCompareAt > salePrice;
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
