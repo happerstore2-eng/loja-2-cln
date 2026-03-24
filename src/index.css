@@ -87,3 +87,12 @@
 .animate-scroll-gallery {
   animation: scroll-gallery 30s linear infinite;
 }
+
+@keyframes scroll-brands {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-scroll-brands {
+  animation: scroll-brands 20s linear infinite;
+}
