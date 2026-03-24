@@ -1,13 +1,12 @@
 export const MindGallery = () => {
   const galleryImages = [
-    "https://i.pinimg.com/736x/18/c4/65/18c46511983a406afd76db499dd41896.jpg",
-    "https://i.pinimg.com/1200x/14/b3/a8/14b3a8cc786af79eb1205ae1ae4b1cee.jpg",
-    "https://i.pinimg.com/1200x/e7/5f/7c/e75f7c303e6d6a592fdf6c6a5523abe3.jpg",
-    "https://i.pinimg.com/1200x/19/9e/c9/199ec94c2ee465d6aef0d3588720fb5d.jpg",
-    "https://i.pinimg.com/736x/72/64/ea/7264ea0741637e47af498e0e6c6d42ba.jpg",
-    "https://i.pinimg.com/1200x/0d/2e/82/0d2e82e5aa1ce471b498cf9c5e3b3970.jpg",
-    "https://i.pinimg.com/1200x/e2/47/88/e24788d42e4eff0fdf6503a44f2b851c.jpg",
-    "https://i.pinimg.com/736x/d2/42/e0/d242e04e56d8f91e6e2c3a51cff0c5a0.jpg",
+    "https://i.pinimg.com/736x/fd/63/94/fd639420af3918daa52d26f722c3f24d.jpg",
+    "https://i.pinimg.com/736x/a8/2f/52/a82f520a38e470fac6dfce9efcad0655.jpg",
+    "https://i.pinimg.com/736x/c7/7b/e0/c77be055ce0459743f87504389c961b9.jpg",
+    "https://i.pinimg.com/736x/0e/4b/f9/0e4bf969a5a5edc2696fd11cff6f45b9.jpg",
+    "https://i.pinimg.com/736x/74/19/75/741975eadf13aa4c9eecb0712fc42a78.jpg",
+    "https://i.pinimg.com/736x/d4/64/5b/d4645b2c2d3ccf0d22f9550c790a53c5.jpg",
+    "https://i.pinimg.com/736x/93/8c/b7/938cb762c04389c8907b15f12d783894.jpg",
   ];
 
   // Double for seamless infinite scroll
