@@ -168,12 +168,6 @@ export const useCartStore = create<CartStore>()(
         const item = items.find(i => i.variantId === variantId);
         if (!item) return;
 
-        // External items — local only
-        if (item.externalStore) {
-          set({ items: get().items.map(i => i.variantId === variantId ? { ...i, quantity } : i) });
-          return;
-        }
-
         if (!item.lineId || !cartId) return;
         set({ isLoading: true });
         try {
