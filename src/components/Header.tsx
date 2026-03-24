@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Search, User, Heart, Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
+import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
@@ -19,6 +20,18 @@ const navLinks = [
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setIsLoggedIn(!!session);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -61,7 +74,11 @@ export const Header = () => {
           <button aria-label="Search" className="hover:opacity-70 transition-opacity">
             <Search className="h-5 w-5" />
           </button>
-          <button aria-label="Account" className="hidden sm:block hover:opacity-70 transition-opacity">
+          <button
+            aria-label="Account"
+            className="hidden sm:block hover:opacity-70 transition-opacity"
+            onClick={() => navigate(isLoggedIn ? "/account" : "/auth")}
+          >
             <User className="h-5 w-5" />
           </button>
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">

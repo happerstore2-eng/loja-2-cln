@@ -11,6 +11,9 @@ import PolicyPage from "./pages/PolicyPage.tsx";
 import NikeMindPage from "./pages/NikeMindPage.tsx";
 import ExternalProductPage from "./pages/ExternalProductPage.tsx";
 import TrackingPage from "./pages/TrackingPage.tsx";
+import AuthPage from "./pages/AuthPage.tsx";
+import AccountPage from "./pages/AccountPage.tsx";
+import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -27,6 +30,9 @@ const AppContent = () => {
       <Route path="/nike-mind-001" element={<NikeMindPage />} />
       <Route path="/product/external/:handle" element={<ExternalProductPage />} />
       <Route path="/tracking" element={<TrackingPage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
