@@ -77,4 +77,14 @@
   .btn-outline {
     @apply border-2 border-primary text-primary uppercase tracking-[0.15em] font-semibold text-sm px-8 py-4 rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300;
   }
+  }
+}
+
+@keyframes scroll-gallery {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-scroll-gallery {
+  animation: scroll-gallery 30s linear infinite;
 }
