@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, User, Heart, Menu, X, Instagram } from "lucide-react";
+import { Search, User, Heart, Menu, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";

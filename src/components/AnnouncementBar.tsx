@@ -165,15 +165,26 @@ export const AnnouncementBar = () => {
           </button>
         </div>
 
-        {/* Right: mobile locale button */}
-        <div className="lg:hidden flex-shrink-0" ref={undefined}>
-          <button
-            onClick={() => setShowLocale(!showLocale)}
-            className="flex items-center gap-1 text-[11px] opacity-70 hover:opacity-100 transition-opacity"
+        {/* Right: Instagram + mobile locale button */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <a
+            href="https://www.instagram.com/pantharisneakers"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="opacity-70 hover:opacity-100 transition-opacity"
           >
-            <Globe className="h-3.5 w-3.5" />
-            <span>{currentLang?.flag}</span>
-          </button>
+            <Instagram className="h-3.5 w-3.5" />
+          </a>
+          <div className="lg:hidden">
+            <button
+              onClick={() => setShowLocale(!showLocale)}
+              className="flex items-center gap-1 text-[11px] opacity-70 hover:opacity-100 transition-opacity"
+            >
+              <Globe className="h-3.5 w-3.5" />
+              <span>{currentLang?.flag}</span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile locale dropdown */}
