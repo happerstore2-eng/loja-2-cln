@@ -51,8 +51,17 @@ const NikeMindPage = () => {
       <AnnouncementBar />
       <Header />
       <main className="container mx-auto px-4 lg:px-8">
+        {/* Banner */}
+        <div className="w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden mt-8 mb-6">
+          <img
+            src="https://i.pinimg.com/1200x/e2/47/88/e24788d42e4eff0fdf6503a44f2b851c.jpg"
+            alt="Nike Mind 001 Collection Banner"
+            className="w-full h-auto block"
+          />
+        </div>
+
         {/* Hero */}
-        <div className="text-center pt-10 lg:pt-20 mb-6">
+        <div className="text-center pt-6 lg:pt-12 mb-6">
           <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full mb-4">
             🔥 Collection
           </span>
@@ -83,9 +92,6 @@ const NikeMindPage = () => {
         <div className="flex justify-center mb-8">
           <MindSizeGuide />
         </div>
-
-        {/* Benefits */}
-        <MindBenefits />
 
         {/* Products grid */}
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -150,6 +156,9 @@ const NikeMindPage = () => {
             </div>
           ))}
         </div>
+
+        {/* Benefits - after products */}
+        <MindBenefits />
 
         {/* Info section */}
         <MindInfoSection />
