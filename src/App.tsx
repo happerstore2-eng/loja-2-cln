@@ -16,6 +16,11 @@ const queryClient = new QueryClient();
 
 const AppContent = () => {
   useCartSync();
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+  
+  import("react").then(({ useEffect }) => {});
+  // Auto-detect on mount handled below
+  
   return (
     <Routes>
       <Route path="/" element={<Index />} />
