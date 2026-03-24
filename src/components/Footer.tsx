@@ -42,20 +42,25 @@ export const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Help</h4>
-            <ul className="space-y-3">
-              {helpLinks.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.href} className="text-sm text-footer-foreground/60 hover:text-footer-foreground transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Customer Support</h4>
+            <div className="space-y-3 text-sm text-footer-foreground/60">
+              <p>Need help with your order? Our team is here for you.</p>
+              <p>Email: support@pantharisports.com</p>
+              <p className="pt-2 font-semibold text-footer-foreground/80">Business Hours (Eastern Time):</p>
+              <p>Monday to Friday: 9:00 AM – 5:00 PM</p>
+              <p className="text-xs italic">We'll get back to you within 24 hours.</p>
+            </div>
           </div>
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Company</h4>
-            <ul className="space-y-3">
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Company Information</h4>
+            <div className="space-y-2 text-sm text-footer-foreground/60">
+              <p className="font-semibold text-footer-foreground/80">MKT MRQS LLC</p>
+              <p>1209 Mountain Road Pl NE, Ste R</p>
+              <p>Albuquerque, NM 87110</p>
+              <p>United States</p>
+              <p className="pt-2">EIN: 98-1835099</p>
+            </div>
+            <ul className="space-y-3 mt-6">
               {companyLinks.map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-sm text-footer-foreground/60 hover:text-footer-foreground transition-colors">
@@ -66,7 +71,7 @@ export const Footer = () => {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Newsletter</h4>
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Subscribe to our emails</h4>
             <p className="text-sm text-footer-foreground/60 mb-4">Get exclusive drops & offers.</p>
             <div className="flex">
               <input
