@@ -120,8 +120,6 @@ interface CartStore {
   clearCart: () => void;
   syncCart: () => Promise<void>;
   getCheckoutUrl: () => string | null;
-  getExternalItems: () => Record<string, CartItem[]>;
-  hasExternalItems: () => boolean;
 }
 
 export const useCartStore = create<CartStore>()(
