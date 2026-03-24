@@ -17,9 +17,8 @@ export const ProductCard = ({ product }: Props) => {
   const price = firstVariant?.price;
   const compareAtPrice = firstVariant?.compareAtPrice;
   const salePrice = parseFloat(price?.amount || "0");
-  // If no compare_at_price from Shopify, generate one (~45% markup)
-  const displayCompareAt = compareAtPrice 
-    ? parseFloat(compareAtPrice.amount) 
+  const displayCompareAt = compareAtPrice
+    ? parseFloat(compareAtPrice.amount)
     : Math.ceil((salePrice * 1.45) / 10) * 10;
   const isOnSale = displayCompareAt > salePrice;
 
@@ -40,7 +39,7 @@ export const ProductCard = ({ product }: Props) => {
 
   return (
     <Link to={`/product/${node.handle}`} className="group block">
-      <div className="relative aspect-square bg-secondary overflow-hidden mb-3">
+      <div className="relative aspect-square bg-secondary overflow-hidden mb-3 rounded-2xl">
         {image ? (
           <img
             src={image.url}
@@ -51,9 +50,15 @@ export const ProductCard = ({ product }: Props) => {
         ) : (
           <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">No image</div>
         )}
+        {/* Sale badge */}
+        {isOnSale && (
+          <span className="absolute top-3 left-3 bg-sale text-sale-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+            -{Math.round(((displayCompareAt - salePrice) / displayCompareAt) * 100)}%
+          </span>
+        )}
         {/* Wishlist */}
         <button
-          className="absolute top-3 right-3 p-2 bg-background/80 backdrop-blur-sm hover:bg-background transition-colors"
+          className="absolute top-3 right-3 p-2.5 bg-background/70 backdrop-blur-md rounded-full hover:bg-background transition-all shadow-sm"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
           aria-label="Add to wishlist"
         >
@@ -63,17 +68,17 @@ export const ProductCard = ({ product }: Props) => {
         <button
           onClick={handleAddToCart}
           disabled={isLoading || !firstVariant?.availableForSale}
-          className="absolute bottom-0 left-0 right-0 bg-primary text-primary-foreground py-3 text-xs uppercase tracking-[0.15em] font-semibold translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2"
+          className="absolute bottom-3 left-3 right-3 bg-primary text-primary-foreground py-3 text-xs uppercase tracking-[0.15em] font-semibold rounded-xl translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg"
         >
           {isLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : <ShoppingCart className="h-3 w-3" />}
           {firstVariant?.availableForSale ? "QUICK ADD" : "SOLD OUT"}
         </button>
       </div>
-      <div>
+      <div className="px-1">
         {node.vendor && (
           <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">{node.vendor}</p>
         )}
-        <h3 className="text-sm font-semibold leading-tight mb-1 group-hover:underline">{node.title}</h3>
+        <h3 className="text-sm font-semibold leading-tight mb-1.5 group-hover:underline">{node.title}</h3>
         <div className="flex items-center gap-2">
           {isOnSale && (
             <span className="text-xs text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
