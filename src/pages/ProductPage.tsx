@@ -145,10 +145,10 @@ const ProductPage = () => {
 
               {/* Price */}
               <div className="flex items-center gap-3 mb-6">
-                {price && <span className="text-2xl font-bold">${parseFloat(price.amount).toFixed(2)}</span>}
-                {isOnSale && compareAtPrice && (
-                  <span className="text-lg text-muted-foreground line-through">${parseFloat(compareAtPrice.amount).toFixed(2)}</span>
+                {isOnSale && (
+                  <span className="text-lg text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
                 )}
+                {price && <span className="text-2xl font-bold text-sale">${salePrice.toFixed(2)}</span>}
                 {isOnSale && (
                   <span className="bg-sale text-sale-foreground text-xs px-2 py-1 font-semibold uppercase tracking-wider">Sale</span>
                 )}
