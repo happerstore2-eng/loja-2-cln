@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Instagram } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 
 const shopLinks = [
