@@ -2,6 +2,8 @@ import { Heart, ShoppingCart, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 import { toast } from "sonner";
 import { externalProducts } from "@/data/externalProducts";
 
