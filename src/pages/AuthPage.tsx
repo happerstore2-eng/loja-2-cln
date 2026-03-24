@@ -149,7 +149,7 @@ const AuthPage = () => {
           )}
 
           {error && <p className="text-destructive text-sm text-center">{error}</p>}
-          {success && <p className="text-green-600 text-sm text-center">{success}</p>}
+          {success && <p className="text-emerald-600 dark:text-emerald-400 text-sm text-center">{success}</p>}
 
           <button
             type="submit"

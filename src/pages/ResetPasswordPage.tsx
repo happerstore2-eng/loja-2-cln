@@ -44,7 +44,7 @@ const ResetPasswordPage = () => {
         <h1 className="font-display text-3xl tracking-tight text-center mb-6">REDEFINIR SENHA</h1>
 
         {success ? (
-          <p className="text-green-600 text-center">Senha atualizada! Redirecionando...</p>
+          <p className="text-emerald-600 dark:text-emerald-400 text-center">Senha atualizada! Redirecionando...</p>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="relative">
