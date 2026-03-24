@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, User, Heart, Menu, X } from "lucide-react";
+import { Search, User, Heart, Menu, X, Instagram } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,6 +84,15 @@ export const Header = () => {
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
             <Heart className="h-5 w-5" />
           </button>
+          <a
+            href="https://www.instagram.com/pantharisneakers"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="hidden sm:block hover:opacity-70 transition-opacity"
+          >
+            <Instagram className="h-5 w-5" />
+          </a>
           <CartDrawer />
         </div>
       </div>
