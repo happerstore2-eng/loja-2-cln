@@ -1,0 +1,33 @@
+const collections = [
+  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: "https://placehold.co/600x400?text=Nike+Essentials" },
+  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: "https://placehold.co/600x400?text=Adidas+Classics" },
+  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: "https://placehold.co/600x400?text=New+Balance+Icons" },
+  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: "https://placehold.co/600x400?text=Streetwear+Picks" },
+];
+
+export const FeaturedCollections = () => {
+  return (
+    <section className="container mx-auto px-4 lg:px-8 py-16 lg:py-24">
+      <h2 className="font-display text-4xl lg:text-5xl tracking-tight mb-10">SHOP BY COLLECTION</h2>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        {collections.map((c) => (
+          <div key={c.title} className="group cursor-pointer">
+            <div className="aspect-[3/4] bg-secondary overflow-hidden mb-4">
+              <img
+                src={c.img}
+                alt={c.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <h3 className="font-semibold text-sm uppercase tracking-[0.1em]">{c.title}</h3>
+            <p className="text-xs text-muted-foreground mt-1">{c.desc}</p>
+            <span className="text-xs uppercase tracking-[0.15em] font-semibold mt-2 inline-block group-hover:underline">
+              Shop Now →
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
