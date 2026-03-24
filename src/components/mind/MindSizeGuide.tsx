@@ -20,7 +20,7 @@ export const MindSizeGuide = () => {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-foreground text-sm font-bold uppercase tracking-wider hover:bg-foreground hover:text-background transition-all"
       >
         <Ruler className="w-4 h-4" />
         Size Guide
