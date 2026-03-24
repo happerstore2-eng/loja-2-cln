@@ -1,12 +1,21 @@
-import blackChromeMain from "@/assets/mnd001-black-chrome-main.jpg";
-import blackChromeTop from "@/assets/mnd001-black-chrome-top.jpg";
-import blackChromeBack from "@/assets/mnd001-black-chrome-back.jpg";
-import solarRedMain from "@/assets/mnd001-solar-red-main.jpg";
-import solarRedTop from "@/assets/mnd001-solar-red-top.jpg";
-import solarRedBack from "@/assets/mnd001-solar-red-back.jpg";
-import smokeGreyMain from "@/assets/mnd001-smoke-grey-main.jpg";
-import smokeGreyTop from "@/assets/mnd001-smoke-grey-top.jpg";
-import smokeGreyBack from "@/assets/mnd001-smoke-grey-back.jpg";
+import blackChrome1 from "@/assets/mnd001/black-chrome-1.webp";
+import blackChrome2 from "@/assets/mnd001/black-chrome-2.webp";
+import blackChrome3 from "@/assets/mnd001/black-chrome-3.webp";
+import blackChrome4 from "@/assets/mnd001/black-chrome-4.webp";
+import blackChrome5 from "@/assets/mnd001/black-chrome-5.webp";
+import blackChrome6 from "@/assets/mnd001/black-chrome-6.webp";
+
+import solarRed1 from "@/assets/mnd001/solar-red-1.webp";
+import solarRed2 from "@/assets/mnd001/solar-red-2.webp";
+import solarRed3 from "@/assets/mnd001/solar-red-3.webp";
+import solarRed4 from "@/assets/mnd001/solar-red-4.webp";
+import solarRed5 from "@/assets/mnd001/solar-red-5.webp";
+
+import smokeGrey1 from "@/assets/mnd001/smoke-grey-1.webp";
+import smokeGrey2 from "@/assets/mnd001/smoke-grey-2.webp";
+import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
+import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
+import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
 export const EXTERNAL_STORE_DOMAIN = "ptgbrg-4e.myshopify.com";
 
@@ -32,7 +41,7 @@ export const externalProducts: ExternalProduct[] = [
     productType: "Sneakers",
     price: 119,
     compareAt: 199,
-    images: [blackChromeMain, blackChromeTop, blackChromeBack],
+    images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
       { id: 43074570780762, title: "US 4 | UK 3" },
       { id: 43074570813530, title: "US 5 | UK 4" },
@@ -54,7 +63,7 @@ export const externalProducts: ExternalProduct[] = [
     productType: "Sneakers",
     price: 119,
     compareAt: 199,
-    images: [solarRedMain, solarRedTop, solarRedBack],
+    images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
       { id: 43065497092186, title: "US 4 | UK 3" },
       { id: 43065497124954, title: "US 5 | UK 4" },
@@ -76,7 +85,7 @@ export const externalProducts: ExternalProduct[] = [
     productType: "Sneakers",
     price: 119,
     compareAt: 199,
-    images: [smokeGreyMain, smokeGreyTop, smokeGreyBack],
+    images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
     variants: [
       { id: 43074569601114, title: "US 4 | UK 3" },
       { id: 43074569633882, title: "US 5 | UK 4" },
