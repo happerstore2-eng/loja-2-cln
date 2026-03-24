@@ -78,7 +78,7 @@ export const ProductCard = ({ product }: Props) => {
           {isOnSale && (
             <span className="text-xs text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
           )}
-          {price && <span className="text-sm font-bold text-red-600">${salePrice.toFixed(2)}</span>}
+          {price && <span className="text-sm font-bold text-sale">${salePrice.toFixed(2)}</span>}
         </div>
       </div>
     </Link>
