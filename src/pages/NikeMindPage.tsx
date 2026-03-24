@@ -68,13 +68,8 @@ const ProductImageCarousel = ({ images, title }: { images: string[]; title: stri
 };
 
 const NikeMindPage = () => {
-  const [activeColor, setActiveColor] = useState(0);
-  const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
-  const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
-
   const addItem = useCartStore((s) => s.addItem);
 
-  const dotColors = ["#111", "#d62828", "#e5e5e5"];
   const reviewCounts = ["(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
   const ratings = ["5.0", "4.9", "4.9"];
 
