@@ -135,18 +135,6 @@ export const useCartStore = create<CartStore>()(
         const { items, cartId, clearCart } = get();
         const existingItem = items.find(i => i.variantId === item.variantId);
 
-        // External store items — local only, no API
-        if (item.externalStore) {
-          set({ isLoading: true });
-          if (existingItem) {
-            set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: i.quantity + item.quantity } : i) });
-          } else {
-            set({ items: [...get().items, { ...item, lineId: 'external' }] });
-          }
-          set({ isLoading: false });
-          return;
-        }
-
         set({ isLoading: true });
         try {
           if (!cartId) {
