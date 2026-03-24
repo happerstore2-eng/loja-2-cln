@@ -105,9 +105,9 @@ export const ProductCard = ({ product }: Props) => {
         <h3 className="text-sm font-semibold leading-tight mb-1.5 group-hover:underline">{node.title}</h3>
         <div className="flex items-center gap-2">
           {isOnSale && (
-            <span className="text-xs text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
+            <span className="text-xs text-muted-foreground line-through">{formatPrice(displayCompareAt, currency)}</span>
           )}
-          {price && <span className="text-sm font-bold text-sale">${salePrice.toFixed(2)}</span>}
+          {price && <span className="text-sm font-bold text-sale">{formatPrice(salePrice, currency)}</span>}
         </div>
       </div>
     </Link>
