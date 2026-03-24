@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Adidas", href: "/#trending" },
   { label: "New Balance", href: "/#trending" },
   { label: "Best Sellers", href: "/#best-sellers" },
+  { label: "Track Order", href: "/tracking" },
   { label: "Sale", href: "/#trending" },
 ];
 
