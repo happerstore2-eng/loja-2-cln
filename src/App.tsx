@@ -11,6 +11,9 @@ import PolicyPage from "./pages/PolicyPage.tsx";
 import NikeMindPage from "./pages/NikeMindPage.tsx";
 import ExternalProductPage from "./pages/ExternalProductPage.tsx";
 import TrackingPage from "./pages/TrackingPage.tsx";
+import AuthPage from "./pages/AuthPage.tsx";
+import AccountPage from "./pages/AccountPage.tsx";
+import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
