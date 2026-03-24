@@ -83,7 +83,11 @@ const ProductPage = () => {
   const images = product.images?.edges || [];
   const compareAtPrice = selectedVariant?.compareAtPrice;
   const price = selectedVariant?.price;
-  const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price?.amount || "0");
+  const salePrice = parseFloat(price?.amount || "0");
+  const displayCompareAt = compareAtPrice
+    ? parseFloat(compareAtPrice.amount)
+    : Math.ceil((salePrice * 1.45) / 10) * 10;
+  const isOnSale = displayCompareAt > salePrice;
 
   const accordions = [
     { key: "description", title: "Description", content: product.description || "No description available." },
