@@ -107,10 +107,6 @@ async function removeLineFromShopifyCart(cartId: string, lineId: string): Promis
   return { success: true };
 }
 
-export function buildExternalCheckoutUrl(store: string, items: CartItem[]): string {
-  const lineItems = items.map(i => `${i.externalVariantNumericId}:${i.quantity}`).join(',');
-  return `https://${store}/cart/${lineItems}?channel=online_store`;
-}
 
 interface CartStore {
   items: CartItem[];
