@@ -114,7 +114,7 @@ export function externalProductToShopifyFormat(product: ExternalProduct) {
       variants: {
         edges: product.variants.map(v => ({
           node: {
-            id: `external-${v.id}`,
+            id: `gid://shopify/ProductVariant/${v.id}`,
             title: v.title,
             price: { amount: String(product.price), currencyCode: "USD" },
             compareAtPrice: { amount: String(product.compareAt), currencyCode: "USD" },
