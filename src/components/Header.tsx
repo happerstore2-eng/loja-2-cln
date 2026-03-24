@@ -37,8 +37,8 @@ export const Header = () => {
         </button>
 
         {/* Logo */}
-        <Link to="/" className="font-display text-2xl tracking-[0.15em] lg:text-3xl">
-          PANTHARI
+        <Link to="/" className="flex items-center">
+          <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
         </Link>
 
         {/* Desktop Nav */}
