@@ -1,15 +1,18 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { storefrontApiRequest, ShopifyProduct } from '@/lib/shopify';
+import { checkoutApiRequest, ShopifyProduct } from '@/lib/shopify';
+import { resolveCheckoutVariantId } from '@/lib/checkoutMapping';
 
 export interface CartItem {
   lineId: string | null;
   product: ShopifyProduct;
-  variantId: string;
+  variantId: string; // display store variant ID (for UI)
+  checkoutVariantId: string; // checkout store variant ID (for cart API)
   variantTitle: string;
   price: { amount: string; currencyCode: string };
   quantity: number;
   selectedOptions: Array<{ name: string; value: string }>;
+  isExternalProduct?: boolean; // MND-001 products already have checkout variant IDs
 }
 
 const CART_QUERY = `query cart($id: ID!) { cart(id: $id) { id totalQuantity } }`;
@@ -71,8 +74,8 @@ function isCartNotFoundError(userErrors: Array<{ field: string[] | null; message
 }
 
 async function createShopifyCart(item: CartItem): Promise<{ cartId: string; checkoutUrl: string; lineId: string } | null> {
-  const data = await storefrontApiRequest(CART_CREATE_MUTATION, {
-    input: { lines: [{ quantity: item.quantity, merchandiseId: item.variantId }] },
+  const data = await checkoutApiRequest(CART_CREATE_MUTATION, {
+    input: { lines: [{ quantity: item.quantity, merchandiseId: item.checkoutVariantId }] },
   });
   const cart = data?.data?.cartCreate?.cart;
   if (data?.data?.cartCreate?.userErrors?.length > 0 || !cart?.checkoutUrl) return null;
@@ -82,17 +85,17 @@ async function createShopifyCart(item: CartItem): Promise<{ cartId: string; chec
 }
 
 async function addLineToShopifyCart(cartId: string, item: CartItem): Promise<{ success: boolean; lineId?: string; cartNotFound?: boolean }> {
-  const data = await storefrontApiRequest(CART_LINES_ADD_MUTATION, { cartId, lines: [{ quantity: item.quantity, merchandiseId: item.variantId }] });
+  const data = await checkoutApiRequest(CART_LINES_ADD_MUTATION, { cartId, lines: [{ quantity: item.quantity, merchandiseId: item.checkoutVariantId }] });
   const userErrors = data?.data?.cartLinesAdd?.userErrors || [];
   if (isCartNotFoundError(userErrors)) return { success: false, cartNotFound: true };
   if (userErrors.length > 0) return { success: false };
   const lines = data?.data?.cartLinesAdd?.cart?.lines?.edges || [];
-  const newLine = lines.find((l: { node: { id: string; merchandise: { id: string } } }) => l.node.merchandise.id === item.variantId);
+  const newLine = lines.find((l: { node: { id: string; merchandise: { id: string } } }) => l.node.merchandise.id === item.checkoutVariantId);
   return { success: true, lineId: newLine?.node?.id };
 }
 
 async function updateShopifyCartLine(cartId: string, lineId: string, quantity: number): Promise<{ success: boolean; cartNotFound?: boolean }> {
-  const data = await storefrontApiRequest(CART_LINES_UPDATE_MUTATION, { cartId, lines: [{ id: lineId, quantity }] });
+  const data = await checkoutApiRequest(CART_LINES_UPDATE_MUTATION, { cartId, lines: [{ id: lineId, quantity }] });
   const userErrors = data?.data?.cartLinesUpdate?.userErrors || [];
   if (isCartNotFoundError(userErrors)) return { success: false, cartNotFound: true };
   if (userErrors.length > 0) return { success: false };
@@ -100,13 +103,12 @@ async function updateShopifyCartLine(cartId: string, lineId: string, quantity: n
 }
 
 async function removeLineFromShopifyCart(cartId: string, lineId: string): Promise<{ success: boolean; cartNotFound?: boolean }> {
-  const data = await storefrontApiRequest(CART_LINES_REMOVE_MUTATION, { cartId, lineIds: [lineId] });
+  const data = await checkoutApiRequest(CART_LINES_REMOVE_MUTATION, { cartId, lineIds: [lineId] });
   const userErrors = data?.data?.cartLinesRemove?.userErrors || [];
   if (isCartNotFoundError(userErrors)) return { success: false, cartNotFound: true };
   if (userErrors.length > 0) return { success: false };
   return { success: true };
 }
-
 
 interface CartStore {
   items: CartItem[];
@@ -114,7 +116,7 @@ interface CartStore {
   checkoutUrl: string | null;
   isLoading: boolean;
   isSyncing: boolean;
-  addItem: (item: Omit<CartItem, 'lineId'>) => Promise<void>;
+  addItem: (item: Omit<CartItem, 'lineId' | 'checkoutVariantId'> & { checkoutVariantId?: string }) => Promise<void>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
@@ -137,10 +139,26 @@ export const useCartStore = create<CartStore>()(
 
         set({ isLoading: true });
         try {
+          // Resolve checkout variant ID if not provided
+          let checkoutVariantId = item.checkoutVariantId;
+          if (!checkoutVariantId) {
+            if (item.isExternalProduct) {
+              // External products (MND-001) already use checkout store variant IDs
+              checkoutVariantId = item.variantId;
+            } else {
+              // Resolve from display handle -> checkout handle -> matching variant
+              const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
+              const sizeTitle = sizeOption?.value || item.variantTitle;
+              checkoutVariantId = await resolveCheckoutVariantId(item.product.node.handle, sizeTitle) || item.variantId;
+            }
+          }
+
+          const cartItem: CartItem = { ...item, lineId: null, checkoutVariantId };
+
           if (!cartId) {
-            const result = await createShopifyCart({ ...item, lineId: null });
+            const result = await createShopifyCart(cartItem);
             if (result) {
-              set({ cartId: result.cartId, checkoutUrl: result.checkoutUrl, items: [{ ...item, lineId: result.lineId }] });
+              set({ cartId: result.cartId, checkoutUrl: result.checkoutUrl, items: [{ ...cartItem, lineId: result.lineId }] });
             }
           } else if (existingItem) {
             const newQuantity = existingItem.quantity + item.quantity;
@@ -150,9 +168,9 @@ export const useCartStore = create<CartStore>()(
               set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i) });
             } else if (result.cartNotFound) clearCart();
           } else {
-            const result = await addLineToShopifyCart(cartId, { ...item, lineId: null });
+            const result = await addLineToShopifyCart(cartId, cartItem);
             if (result.success) {
-              set({ items: [...get().items, { ...item, lineId: result.lineId ?? null }] });
+              set({ items: [...get().items, { ...cartItem, lineId: result.lineId ?? null }] });
             } else if (result.cartNotFound) clearCart();
           }
         } catch (error) {
@@ -203,7 +221,7 @@ export const useCartStore = create<CartStore>()(
         if (!cartId || isSyncing) return;
         set({ isSyncing: true });
         try {
-          const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
+          const data = await checkoutApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
           if (!cart || cart.totalQuantity === 0) clearCart();
