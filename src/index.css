@@ -18,11 +18,11 @@
     --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
+    --secondary: 0 0% 97%;
     --secondary-foreground: 0 0% 7%;
 
     --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 0 0% 45%;
 
     --accent: 0 0% 96%;
     --accent-foreground: 0 0% 7%;
@@ -31,10 +31,10 @@
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 92%;
-    --input: 0 0% 92%;
+    --input: 0 0% 90%;
     --ring: 0 0% 0%;
 
-    --radius: 0px;
+    --radius: 0.75rem;
 
     --sale: 0 72% 51%;
     --sale-foreground: 0 0% 100%;
@@ -42,7 +42,7 @@
     --header: 0 0% 0%;
     --header-foreground: 0 0% 100%;
 
-    --footer: 0 0% 0%;
+    --footer: 0 0% 5%;
     --footer-foreground: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
@@ -72,9 +72,9 @@
 
 @layer utilities {
   .btn-primary {
-    @apply bg-primary text-primary-foreground uppercase tracking-[0.15em] font-semibold text-sm px-8 py-4 hover:bg-foreground/80 transition-colors duration-300;
+    @apply bg-primary text-primary-foreground uppercase tracking-[0.15em] font-semibold text-sm px-8 py-4 rounded-full hover:bg-foreground/80 transition-all duration-300 hover:shadow-lg;
   }
   .btn-outline {
-    @apply border border-primary text-primary uppercase tracking-[0.15em] font-semibold text-sm px-8 py-4 hover:bg-primary hover:text-primary-foreground transition-colors duration-300;
+    @apply border-2 border-primary text-primary uppercase tracking-[0.15em] font-semibold text-sm px-8 py-4 rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300;
   }
 }

@@ -17,7 +17,7 @@ export const FeaturedCollections = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {collections.map((c) => (
           <div key={c.title} className="group cursor-pointer">
-            <div className="aspect-[3/4] bg-secondary overflow-hidden mb-4">
+            <div className="aspect-[3/4] bg-secondary overflow-hidden mb-4 rounded-2xl">
               <img
                 src={c.img}
                 alt={c.title}

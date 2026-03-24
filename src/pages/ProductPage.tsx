@@ -112,7 +112,7 @@ const ProductPage = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images */}
             <div className="space-y-4">
-              <div className="aspect-square bg-secondary overflow-hidden">
+              <div className="aspect-square bg-secondary overflow-hidden rounded-2xl">
                 {images[selectedImage] ? (
                   <img src={images[selectedImage].node.url} alt={images[selectedImage].node.altText || product.title} className="w-full h-full object-cover" />
                 ) : (
@@ -125,7 +125,7 @@ const ProductPage = () => {
                     <button
                       key={i}
                       onClick={() => setSelectedImage(i)}
-                      className={`aspect-square bg-secondary overflow-hidden border-2 transition-colors ${
+                      className={`aspect-square bg-secondary overflow-hidden rounded-xl border-2 transition-colors ${
                         i === selectedImage ? "border-foreground" : "border-transparent"
                       }`}
                     >
@@ -170,7 +170,7 @@ const ProductPage = () => {
                         <button
                           key={value}
                           onClick={() => variant && setSelectedVariant(variant.node)}
-                          className={`px-4 py-2 border text-xs uppercase tracking-[0.1em] font-medium transition-colors ${
+                          className={`px-4 py-2.5 border text-xs uppercase tracking-[0.1em] font-medium transition-all rounded-full ${
                             isSelected ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"
                           }`}
                         >
@@ -185,11 +185,11 @@ const ProductPage = () => {
               {/* Quantity */}
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">Quantity</p>
-                <div className="flex items-center border border-border w-fit">
+                <div className="flex items-center bg-secondary rounded-full w-fit">
                   <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 py-3">
                     <Minus className="h-4 w-4" />
                   </button>
-                  <span className="px-6 py-3 text-sm font-semibold border-x border-border">{quantity}</span>
+                  <span className="px-4 py-3 text-sm font-semibold">{quantity}</span>
                   <button onClick={() => setQuantity(quantity + 1)} className="px-4 py-3">
                     <Plus className="h-4 w-4" />
                   </button>

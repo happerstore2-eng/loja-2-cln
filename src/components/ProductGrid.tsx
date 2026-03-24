@@ -36,7 +36,7 @@ export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id }: P
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
         </div>
       ) : products.length === 0 ? (
-        <div className="text-center py-20 border border-border">
+        <div className="text-center py-20 bg-secondary rounded-2xl">
           <p className="text-muted-foreground text-lg mb-2">No products found</p>
           <p className="text-sm text-muted-foreground">Add products to your Shopify store to see them here.</p>
         </div>

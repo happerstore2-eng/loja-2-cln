@@ -48,10 +48,10 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              <div className="flex-1 overflow-y-auto pr-2 min-h-0 space-y-4">
+              <div className="flex-1 overflow-y-auto pr-2 min-h-0 space-y-3">
                 {items.map((item) => (
-                  <div key={item.variantId} className="flex gap-4 p-3 border border-border">
-                    <div className="w-20 h-20 bg-secondary overflow-hidden flex-shrink-0">
+                  <div key={item.variantId} className="flex gap-4 p-3 bg-secondary rounded-xl">
+                    <div className="w-20 h-20 bg-background overflow-hidden flex-shrink-0 rounded-lg">
                       {item.product.node.images?.edges?.[0]?.node && (
                         <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
                       )}
@@ -62,15 +62,15 @@ export const CartDrawer = () => {
                       <p className="font-bold text-sm mt-1">${parseFloat(item.price.amount).toFixed(2)}</p>
                     </div>
                     <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                      <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground">
+                      <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground p-1">
                         <Trash2 className="h-4 w-4" />
                       </button>
-                      <div className="flex items-center gap-1 border border-border">
-                        <button className="px-2 py-1" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
+                      <div className="flex items-center gap-1 bg-background rounded-lg">
+                        <button className="px-2.5 py-1.5" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
                           <Minus className="h-3 w-3" />
                         </button>
-                        <span className="w-6 text-center text-xs">{item.quantity}</span>
-                        <button className="px-2 py-1" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
+                        <span className="w-6 text-center text-xs font-medium">{item.quantity}</span>
+                        <button className="px-2.5 py-1.5" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
