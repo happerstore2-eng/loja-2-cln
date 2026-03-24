@@ -135,9 +135,7 @@ const NikeMindPage = () => {
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
-              className={`bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] ${
-                activeColor === idx ? "ring-2 ring-foreground" : ""
-              }`}
+              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)]"
             >
               {/* Image carousel */}
               <div className="relative aspect-square bg-secondary overflow-hidden">
