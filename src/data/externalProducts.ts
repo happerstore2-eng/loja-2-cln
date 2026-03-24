@@ -71,7 +71,6 @@ export const externalProducts: ExternalProduct[] = [
       { id: 43065497321562, title: "US 11 | UK 10" },
       { id: 43065497354330, title: "US 12 | UK 11" },
     ],
-    externalStore: EXTERNAL_STORE_DOMAIN,
   },
   {
     handle: "mnd-001-light-smoke-grey",
