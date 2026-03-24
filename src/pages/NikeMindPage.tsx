@@ -87,13 +87,11 @@ const NikeMindPage = () => {
     setLoadingIdx(productIdx);
     await addItem({
       product: shopifyFormat,
-      variantId: `external-${variantId}`,
+      variantId: `gid://shopify/ProductVariant/${variantId}`,
       variantTitle: variant.title,
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Size", value: variant.title }],
-      externalStore: product.externalStore,
-      externalVariantNumericId: variantId,
     });
     toast.success("Added to cart", { description: `${product.title} — ${variant.title}`, position: "top-center" });
     setLoadingIdx(null);
