@@ -127,26 +127,8 @@ const NikeMindPage = () => {
           </h1>
         </div>
 
-        {/* Color dots */}
-        <div className="flex items-center justify-center gap-3.5 mb-4">
-          {externalProducts.map((p, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveColor(i)}
-              className={`w-[18px] h-[18px] rounded-full transition-all ${
-                activeColor === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-background scale-110 shadow-md" : "hover:scale-105"
-              }`}
-              style={{
-                background: dotColors[i],
-                border: dotColors[i] === "#e5e5e5" ? "2px solid hsl(var(--border))" : "none",
-              }}
-              aria-label={p.title}
-            />
-          ))}
-        </div>
-
-        {/* Size guide */}
-        <div className="flex justify-center mb-8">
+        {/* Size guide button */}
+        <div className="flex justify-center mb-10">
           <MindSizeGuide />
         </div>
 
