@@ -10,8 +10,6 @@ export interface CartItem {
   price: { amount: string; currencyCode: string };
   quantity: number;
   selectedOptions: Array<{ name: string; value: string }>;
-  externalStore?: string; // domain for external store items
-  externalVariantNumericId?: number; // numeric variant ID for cart permalink
 }
 
 const CART_QUERY = `query cart($id: ID!) { cart(id: $id) { id totalQuantity } }`;
