@@ -6,6 +6,7 @@ import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "Nike Mind 001", href: "/nike-mind-001" },
   { label: "New Arrivals", href: "/#trending" },
   { label: "Nike", href: "/#trending" },
   { label: "Adidas", href: "/#trending" },
