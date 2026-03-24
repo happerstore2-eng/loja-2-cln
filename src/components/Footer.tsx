@@ -91,9 +91,20 @@ export const Footer = () => {
       <div className="border-t border-footer-foreground/10 py-6">
         <div className="container mx-auto px-4 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <img src={logoWhite} alt="Panthari" className="h-6 opacity-40" />
-          <p className="text-xs text-footer-foreground/40">
-            © 2026 Panthari Sneakers. All rights reserved.
-          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://www.instagram.com/pantharisneakers"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-footer-foreground/40 hover:text-footer-foreground transition-colors"
+            >
+              <Instagram className="h-5 w-5" />
+            </a>
+            <p className="text-xs text-footer-foreground/40">
+              © 2026 Panthari Sneakers. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

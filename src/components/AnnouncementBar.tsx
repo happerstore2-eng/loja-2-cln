@@ -15,9 +15,9 @@ export const AnnouncementBar = () => {
   const localeRef = useRef<HTMLDivElement>(null);
 
   const slides = [
-    { icon: Truck, text: t('announcement.freeShipping', language) },
-    { icon: Mail, text: t('announcement.question', language) },
-    { icon: ShieldCheck, text: t('announcement.authentic', language) },
+    { icon: Truck, text: t('announcement.freeShipping', 'en') },
+    { icon: Mail, text: t('announcement.question', 'en') },
+    { icon: ShieldCheck, text: t('announcement.authentic', 'en') },
   ];
 
   const goTo = useCallback(

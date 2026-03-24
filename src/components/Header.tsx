@@ -84,6 +84,15 @@ export const Header = () => {
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
             <Heart className="h-5 w-5" />
           </button>
+          <a
+            href="https://www.instagram.com/pantharisneakers"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="hidden sm:block hover:opacity-70 transition-opacity"
+          >
+            <Instagram className="h-5 w-5" />
+          </a>
           <CartDrawer />
         </div>
       </div>
