@@ -89,7 +89,7 @@ export const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            className="hidden sm:block hover:opacity-70 transition-opacity"
+            className="hover:opacity-70 transition-opacity"
           >
             <Instagram className="h-5 w-5" />
           </a>
