@@ -68,13 +68,11 @@ const ProductImageCarousel = ({ images, title }: { images: string[]; title: stri
 };
 
 const NikeMindPage = () => {
-  const [activeColor, setActiveColor] = useState(0);
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
 
   const addItem = useCartStore((s) => s.addItem);
 
-  const dotColors = ["#111", "#d62828", "#e5e5e5"];
   const reviewCounts = ["(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
   const ratings = ["5.0", "4.9", "4.9"];
 
@@ -127,26 +125,8 @@ const NikeMindPage = () => {
           </h1>
         </div>
 
-        {/* Color dots */}
-        <div className="flex items-center justify-center gap-3.5 mb-4">
-          {externalProducts.map((p, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveColor(i)}
-              className={`w-[18px] h-[18px] rounded-full transition-all ${
-                activeColor === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-background scale-110 shadow-md" : "hover:scale-105"
-              }`}
-              style={{
-                background: dotColors[i],
-                border: dotColors[i] === "#e5e5e5" ? "2px solid hsl(var(--border))" : "none",
-              }}
-              aria-label={p.title}
-            />
-          ))}
-        </div>
-
-        {/* Size guide */}
-        <div className="flex justify-center mb-8">
+        {/* Size guide button */}
+        <div className="flex justify-center mb-10">
           <MindSizeGuide />
         </div>
 
@@ -155,9 +135,7 @@ const NikeMindPage = () => {
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
-              className={`bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] ${
-                activeColor === idx ? "ring-2 ring-foreground" : ""
-              }`}
+              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)]"
             >
               {/* Image carousel */}
               <div className="relative aspect-square bg-secondary overflow-hidden">
