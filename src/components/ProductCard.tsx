@@ -16,7 +16,12 @@ export const ProductCard = ({ product }: Props) => {
   const image = node.images.edges[0]?.node;
   const price = firstVariant?.price;
   const compareAtPrice = firstVariant?.compareAtPrice;
-  const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price?.amount || "0");
+  const salePrice = parseFloat(price?.amount || "0");
+  // If no compare_at_price from Shopify, generate one (~45% markup)
+  const displayCompareAt = compareAtPrice 
+    ? parseFloat(compareAtPrice.amount) 
+    : Math.ceil((salePrice * 1.45) / 10) * 10;
+  const isOnSale = displayCompareAt > salePrice;
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -70,10 +75,10 @@ export const ProductCard = ({ product }: Props) => {
         )}
         <h3 className="text-sm font-semibold leading-tight mb-1 group-hover:underline">{node.title}</h3>
         <div className="flex items-center gap-2">
-          {price && <span className="text-sm font-bold">${parseFloat(price.amount).toFixed(2)}</span>}
-          {isOnSale && compareAtPrice && (
-            <span className="text-xs text-muted-foreground line-through">${parseFloat(compareAtPrice.amount).toFixed(2)}</span>
+          {isOnSale && (
+            <span className="text-xs text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
           )}
+          {price && <span className="text-sm font-bold text-sale">${salePrice.toFixed(2)}</span>}
         </div>
       </div>
     </Link>

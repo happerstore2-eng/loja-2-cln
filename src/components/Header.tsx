@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Search, User, Heart, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
+import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -36,8 +37,8 @@ export const Header = () => {
         </button>
 
         {/* Logo */}
-        <Link to="/" className="font-display text-2xl tracking-[0.15em] lg:text-3xl">
-          PANTHARI
+        <Link to="/" className="flex items-center">
+          <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
         </Link>
 
         {/* Desktop Nav */}

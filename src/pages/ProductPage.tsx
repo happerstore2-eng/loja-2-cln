@@ -83,7 +83,11 @@ const ProductPage = () => {
   const images = product.images?.edges || [];
   const compareAtPrice = selectedVariant?.compareAtPrice;
   const price = selectedVariant?.price;
-  const isOnSale = compareAtPrice && parseFloat(compareAtPrice.amount) > parseFloat(price?.amount || "0");
+  const salePrice = parseFloat(price?.amount || "0");
+  const displayCompareAt = compareAtPrice
+    ? parseFloat(compareAtPrice.amount)
+    : Math.ceil((salePrice * 1.45) / 10) * 10;
+  const isOnSale = displayCompareAt > salePrice;
 
   const accordions = [
     { key: "description", title: "Description", content: product.description || "No description available." },
@@ -141,10 +145,10 @@ const ProductPage = () => {
 
               {/* Price */}
               <div className="flex items-center gap-3 mb-6">
-                {price && <span className="text-2xl font-bold">${parseFloat(price.amount).toFixed(2)}</span>}
-                {isOnSale && compareAtPrice && (
-                  <span className="text-lg text-muted-foreground line-through">${parseFloat(compareAtPrice.amount).toFixed(2)}</span>
+                {isOnSale && (
+                  <span className="text-lg text-muted-foreground line-through">${displayCompareAt.toFixed(2)}</span>
                 )}
+                {price && <span className="text-2xl font-bold text-sale">${salePrice.toFixed(2)}</span>}
                 {isOnSale && (
                   <span className="bg-sale text-sale-foreground text-xs px-2 py-1 font-semibold uppercase tracking-wider">Sale</span>
                 )}
