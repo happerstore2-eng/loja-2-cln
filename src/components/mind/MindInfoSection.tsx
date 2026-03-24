@@ -36,22 +36,23 @@ const features = [
 export const MindInfoSection = () => (
   <section className="py-16 lg:py-24">
     {/* Header */}
-    <div className="text-center mb-6">
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
-        🚀 Nike Mind 001 · <span className="text-muted-foreground">Just Dropped</span>
+    <div className="text-center mb-4">
+      <div className="w-12 h-[2px] bg-foreground mx-auto mb-6" />
+      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold leading-tight">
+        🚀 NIKE MIND 001 · <span className="text-muted-foreground">JUST DROPPED AT PANTHARI</span>
       </h2>
-      <p className="text-muted-foreground text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
-        Get yours today while stock lasts
+      <p className="text-muted-foreground text-sm sm:text-base mt-2 font-medium">
+        Get Yours Today While Stock Lasts
       </p>
     </div>
 
-    <p className="text-center text-sm text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
+    <p className="text-center text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
       Meet the new Nike Mind 001 — a fresh release built for everyday comfort,
       clean style, and lightweight performance.
     </p>
 
-    {/* Cards */}
-    <div className="grid md:grid-cols-3 gap-5 mb-16">
+    {/* Feature cards */}
+    <div className="grid md:grid-cols-3 gap-5 mb-16 max-w-5xl mx-auto">
       {features.map((f, i) => (
         <div
           key={i}
@@ -70,7 +71,7 @@ export const MindInfoSection = () => (
               <li key={j} className="text-sm text-muted-foreground leading-relaxed">{p}</li>
             ))}
           </ul>
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold pt-2 border-t border-border">
+          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold pt-3 border-t border-border">
             {f.footer}
           </p>
         </div>
@@ -78,11 +79,11 @@ export const MindInfoSection = () => (
     </div>
 
     {/* CTA block */}
-    <div className="bg-secondary rounded-3xl p-8 sm:p-12 text-center space-y-5">
+    <div className="bg-secondary rounded-3xl p-8 sm:p-12 text-center space-y-5 max-w-4xl mx-auto">
       <p className="text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground flex items-center justify-center gap-2">
         ⏳ Limited launch stock. Once sold out, this drop may not return.
       </p>
-      <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+      <p className="text-sm sm:text-base text-muted-foreground max-w-lg mx-auto leading-relaxed">
         Step into the new Nike Mind 001 with the comfort, style, and modern look everyone wants.
       </p>
       <p className="text-xs font-bold uppercase tracking-wider">
