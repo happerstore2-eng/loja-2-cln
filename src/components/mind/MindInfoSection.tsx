@@ -4,6 +4,7 @@ const features = [
   {
     icon: Rocket,
     badge: "NEW RELEASE",
+    image: "https://sneakerpolitics.com/cdn/shop/articles/NIKE_MIND_1X1_adf020ad-c852-4ccc-a8e1-cd8d5f74811a.jpg?v=1767901225&width=480",
     points: [
       "🔥 One of the newest standout drops at Panthari",
       "Clean futuristic look",
@@ -14,6 +15,7 @@ const features = [
   {
     icon: Footprints,
     badge: "ALL-DAY COMFORT",
+    image: "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1824,c_limit/f375f792-b622-4b42-ad2d-3fcb440c1434/nike-mind.jpg",
     points: [
       "👟 Lightweight feel for daily use",
       "Soft, comfortable step",
@@ -24,6 +26,7 @@ const features = [
   {
     icon: Zap,
     badge: "LIMITED LAUNCH OFFER",
+    image: "https://i.ytimg.com/vi/f2CL1HUl4vU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDYotyhkiuDDeT-CATFhv9TBDqGZg",
     points: [
       "⚡ Be among the first to wear the Nike Mind 001",
       "Exclusive early access release",
@@ -56,24 +59,29 @@ export const MindInfoSection = () => (
       {features.map((f, i) => (
         <div
           key={i}
-          className="bg-card rounded-2xl border border-border p-6 flex flex-col gap-4 hover:shadow-lg transition-shadow"
+          className="bg-card rounded-2xl border border-border overflow-hidden flex flex-col hover:shadow-lg transition-shadow"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-              <f.icon className="w-5 h-5" />
-            </div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-foreground text-background px-3 py-1 rounded-full">
-              {f.badge}
-            </span>
+          <div className="aspect-video overflow-hidden">
+            <img src={f.image} alt={f.badge} className="w-full h-full object-cover" loading="lazy" />
           </div>
-          <ul className="space-y-2 flex-1">
-            {f.points.map((p, j) => (
-              <li key={j} className="text-sm text-muted-foreground leading-relaxed">{p}</li>
-            ))}
-          </ul>
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold pt-3 border-t border-border">
-            {f.footer}
-          </p>
+          <div className="p-6 flex flex-col gap-4 flex-1">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
+                <f.icon className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-foreground text-background px-3 py-1 rounded-full">
+                {f.badge}
+              </span>
+            </div>
+            <ul className="space-y-2 flex-1">
+              {f.points.map((p, j) => (
+                <li key={j} className="text-sm text-muted-foreground leading-relaxed">{p}</li>
+              ))}
+            </ul>
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold pt-3 border-t border-border">
+              {f.footer}
+            </p>
+          </div>
         </div>
       ))}
     </div>
