@@ -170,7 +170,7 @@ const ProductPage = () => {
                         <button
                           key={value}
                           onClick={() => variant && setSelectedVariant(variant.node)}
-                          className={`px-4 py-2 border text-xs uppercase tracking-[0.1em] font-medium transition-colors ${
+                          className={`px-4 py-2.5 border text-xs uppercase tracking-[0.1em] font-medium transition-all rounded-full ${
                             isSelected ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"
                           }`}
                         >
