@@ -1,9 +1,9 @@
 import { toast } from "sonner";
 
 const SHOPIFY_API_VERSION = '2025-07';
-const SHOPIFY_STORE_PERMANENT_DOMAIN = 'vjsbzy-0d.myshopify.com';
+const SHOPIFY_STORE_PERMANENT_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-const SHOPIFY_STOREFRONT_TOKEN = '0e11c560ff5ccc86606e8b4aa1cb6b33';
+const SHOPIFY_STOREFRONT_TOKEN = 'da375b0db66df09152495d8a108aca3d';
 
 export interface ShopifyProduct {
   node: {
