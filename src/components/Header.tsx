@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Search, User, Heart, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
+import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
