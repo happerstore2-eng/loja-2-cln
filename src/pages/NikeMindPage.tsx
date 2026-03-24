@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Loader2 } from "lucide-react";
+import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
@@ -12,6 +12,61 @@ import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
 
+const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
+  const [current, setCurrent] = useState(0);
+
+  const prev = () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
+  const next = () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
+
+  return (
+    <div className="relative w-full h-full group">
+      <div className="w-full h-full overflow-hidden">
+        <div
+          className="flex h-full transition-transform duration-350 ease-out"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
+          {images.map((img, i) => (
+            <img
+              key={i}
+              src={img}
+              alt={`${title} - ${i + 1}`}
+              className="w-full h-full object-cover flex-shrink-0"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Nav buttons */}
+      <button
+        onClick={prev}
+        className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-foreground/90"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <button
+        onClick={next}
+        className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-foreground/90"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
+
+      {/* Dots */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 bg-background/75 backdrop-blur-sm rounded-full px-2.5 py-1.5 z-10">
+        {images.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`w-2 h-2 rounded-full transition-all ${
+              current === i ? "bg-foreground scale-110" : "bg-foreground/25"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const NikeMindPage = () => {
   const [activeColor, setActiveColor] = useState(0);
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
@@ -20,6 +75,8 @@ const NikeMindPage = () => {
   const addItem = useCartStore((s) => s.addItem);
 
   const dotColors = ["#111", "#d62828", "#e5e5e5"];
+  const reviewCounts = ["(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
+  const ratings = ["5.0", "4.9", "4.9"];
 
   const handleAddToCart = async (productIdx: number) => {
     const variantId = selectedVariants[productIdx];
@@ -50,9 +107,9 @@ const NikeMindPage = () => {
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
       <Header />
-      <main className="container mx-auto px-4 lg:px-8">
+      <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Banner */}
-        <div className="w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden mt-8 mb-6">
+        <div className="w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden mt-8 mb-8">
           <img
             src="https://i.pinimg.com/1200x/e2/47/88/e24788d42e4eff0fdf6503a44f2b851c.jpg"
             alt="Nike Mind 001 Collection Banner"
@@ -60,24 +117,24 @@ const NikeMindPage = () => {
           />
         </div>
 
-        {/* Hero */}
-        <div className="text-center pt-6 lg:pt-12 mb-6">
-          <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full mb-4">
+        {/* Hero Header */}
+        <div className="flex flex-col items-center text-center gap-4 mb-6">
+          <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full">
             🔥 Collection
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
             Choose Your Nike Mind 001
           </h1>
         </div>
 
-        {/* Color selector */}
-        <div className="flex items-center justify-center gap-4 mb-4">
+        {/* Color dots */}
+        <div className="flex items-center justify-center gap-3.5 mb-4">
           {externalProducts.map((p, i) => (
             <button
               key={i}
               onClick={() => setActiveColor(i)}
-              className={`w-7 h-7 rounded-full transition-all ${
-                activeColor === i ? "ring-2 ring-foreground ring-offset-2 scale-110" : "hover:scale-105"
+              className={`w-[18px] h-[18px] rounded-full transition-all ${
+                activeColor === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-background scale-110 shadow-md" : "hover:scale-105"
               }`}
               style={{
                 background: dotColors[i],
@@ -94,56 +151,57 @@ const NikeMindPage = () => {
         </div>
 
         {/* Products grid */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
-              className={`bg-card rounded-3xl overflow-hidden shadow-sm border border-border transition-all duration-300 flex flex-col ${
+              className={`bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] ${
                 activeColor === idx ? "ring-2 ring-foreground" : ""
               }`}
             >
+              {/* Image carousel */}
               <div className="relative aspect-square bg-secondary overflow-hidden">
-                <img
-                  src={product.images[0]}
-                  alt={product.title}
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-4 left-4 bg-foreground text-background text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                <ProductImageCarousel images={product.images} title={product.title} />
+                <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
                   {discount}% OFF
                 </span>
               </div>
 
+              {/* Card body */}
               <div className="p-5 flex flex-col flex-1 gap-3">
-                <div className="flex items-center gap-2 text-muted-foreground text-xs font-medium">
+                <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <span>5.0 (1,400+ Reviews)</span>
+                  <span>{ratings[idx]} {reviewCounts[idx]}</span>
                 </div>
-                <h3 className="text-xl font-bold">{product.title.replace("Sneaker MND-001 ", "")}</h3>
+                <h3 className="text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl font-extrabold">${product.price}.00</span>
-                  <span className="text-base text-muted-foreground line-through">${product.compareAt}.00</span>
+                  <span className="text-[28px] font-extrabold leading-none">${product.price}.00</span>
+                  <span className="text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
                 </div>
 
                 <div className="mt-auto space-y-3 pt-3">
                   <div>
-                    <label className="text-xs font-bold tracking-wide block mb-2">Choose your size</label>
-                    <select
-                      value={selectedVariants[idx] || ""}
-                      onChange={(e) =>
-                        setSelectedVariants((prev) => ({ ...prev, [idx]: Number(e.target.value) }))
-                      }
-                      className="w-full h-12 rounded-xl border border-border bg-background px-4 text-sm font-semibold appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-foreground"
-                    >
-                      <option value="" disabled>Select size</option>
-                      {product.variants.map((v) => (
-                        <option key={v.id} value={v.id}>{v.title}</option>
-                      ))}
-                    </select>
+                    <label className="text-[13px] font-bold tracking-wide block mb-2">Choose your size</label>
+                    <div className="relative">
+                      <select
+                        value={selectedVariants[idx] || ""}
+                        onChange={(e) =>
+                          setSelectedVariants((prev) => ({ ...prev, [idx]: Number(e.target.value) }))
+                        }
+                        className="w-full h-[52px] rounded-2xl border border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
+                      >
+                        <option value="" disabled>Select size</option>
+                        {product.variants.map((v) => (
+                          <option key={v.id} value={v.id}>{v.title}</option>
+                        ))}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
+                    </div>
                   </div>
                   <button
                     onClick={() => handleAddToCart(idx)}
                     disabled={!selectedVariants[idx] || loadingIdx === idx}
-                    className="w-full h-12 rounded-xl bg-foreground text-background font-bold text-sm tracking-wide transition-all hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md"
+                    className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -157,7 +215,7 @@ const NikeMindPage = () => {
           ))}
         </div>
 
-        {/* Benefits - after products */}
+        {/* Benefits */}
         <MindBenefits />
 
         {/* Info section */}
@@ -167,7 +225,7 @@ const NikeMindPage = () => {
         <MindReviews />
       </main>
 
-      {/* Gallery (full width) */}
+      {/* Gallery */}
       <MindGallery />
 
       <Footer />
