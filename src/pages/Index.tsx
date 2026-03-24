@@ -9,6 +9,7 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
 import { Footer } from "@/components/Footer";
 import { TrustBadges } from "@/components/TrustBadges";
+import { BrandsMarquee } from "@/components/BrandsMarquee";
 
 const Index = () => {
   return (
@@ -17,6 +18,7 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <BrandsMarquee />
         <TrustBadges />
         <NikeMindBanner />
         <FeaturedCollections />
