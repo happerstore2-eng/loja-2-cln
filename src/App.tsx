@@ -1,8 +1,10 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useCartSync } from "@/hooks/useCartSync";
+import { useLocaleStore } from "@/stores/localeStore";
 import Index from "./pages/Index.tsx";
 import ProductPage from "./pages/ProductPage.tsx";
 import PolicyPage from "./pages/PolicyPage.tsx";
@@ -15,6 +17,8 @@ const queryClient = new QueryClient();
 
 const AppContent = () => {
   useCartSync();
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+  useEffect(() => { detectLocale(); }, [detectLocale]);
   return (
     <Routes>
       <Route path="/" element={<Index />} />
