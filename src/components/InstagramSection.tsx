@@ -1,15 +1,14 @@
 import { Instagram } from "lucide-react";
+import post1 from "@/assets/instagram/post-1.jpg";
+import post2 from "@/assets/instagram/post-2.jpg";
+import post3 from "@/assets/instagram/post-3.jpg";
+import post4 from "@/assets/instagram/post-4.jpg";
+import post5 from "@/assets/instagram/post-5.jpg";
+import post6 from "@/assets/instagram/post-6.jpg";
 
 const INSTAGRAM_URL = "https://www.instagram.com/pantharisneakers";
 
-const mockPosts = [
-  { id: 1, gradient: "from-primary/10 to-accent" },
-  { id: 2, gradient: "from-accent to-secondary" },
-  { id: 3, gradient: "from-secondary to-muted" },
-  { id: 4, gradient: "from-muted to-primary/10" },
-  { id: 5, gradient: "from-primary/10 to-accent" },
-  { id: 6, gradient: "from-accent to-secondary" },
-];
+const posts = [post1, post2, post3, post4, post5, post6];
 
 export const InstagramSection = () => {
   return (
@@ -33,15 +32,22 @@ export const InstagramSection = () => {
         </div>
 
         <div className="grid grid-cols-3 md:grid-cols-6 gap-2 lg:gap-3">
-          {mockPosts.map((post) => (
+          {posts.map((src, i) => (
             <a
-              key={post.id}
+              key={i}
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square bg-secondary rounded-lg overflow-hidden"
+              className="group relative aspect-square rounded-lg overflow-hidden"
             >
-              <div className={`absolute inset-0 bg-gradient-to-br ${post.gradient}`} />
+              <img
+                src={src}
+                alt={`Panthari Sneakers Instagram post ${i + 1}`}
+                className="w-full h-full object-cover"
+                loading="lazy"
+                width={512}
+                height={512}
+              />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-foreground/40">
                 <Instagram className="h-6 w-6 text-background" />
               </div>
