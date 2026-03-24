@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { FeaturedCollections } from "@/components/FeaturedCollections";
 import { ProductGrid } from "@/components/ProductGrid";
+import { NikeMindBanner } from "@/components/NikeMindBanner";
 import { WhyShopSection } from "@/components/WhyShopSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
@@ -17,6 +18,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <TrustBadges />
+        <NikeMindBanner />
         <FeaturedCollections />
         <ProductGrid title="TRENDING SNEAKERS" limit={20} id="trending" />
         <ProductGrid title="BEST SELLERS" limit={8} id="best-sellers" />
