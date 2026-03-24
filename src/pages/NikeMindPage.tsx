@@ -6,6 +6,11 @@ import { Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { MindSizeGuide } from "@/components/mind/MindSizeGuide";
+import { MindBenefits } from "@/components/mind/MindBenefits";
+import { MindInfoSection } from "@/components/mind/MindInfoSection";
+import { MindReviews } from "@/components/mind/MindReviews";
+import { MindGallery } from "@/components/mind/MindGallery";
 
 const NikeMindPage = () => {
   const [activeColor, setActiveColor] = useState(0);
@@ -45,8 +50,9 @@ const NikeMindPage = () => {
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
       <Header />
-      <main className="container mx-auto px-4 lg:px-8 py-10 lg:py-20">
-        <div className="text-center mb-10">
+      <main className="container mx-auto px-4 lg:px-8">
+        {/* Hero */}
+        <div className="text-center pt-10 lg:pt-20 mb-6">
           <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full mb-4">
             🔥 Collection
           </span>
@@ -55,7 +61,8 @@ const NikeMindPage = () => {
           </h1>
         </div>
 
-        <div className="flex items-center justify-center gap-4 mb-10">
+        {/* Color selector */}
+        <div className="flex items-center justify-center gap-4 mb-4">
           {externalProducts.map((p, i) => (
             <button
               key={i}
@@ -72,6 +79,15 @@ const NikeMindPage = () => {
           ))}
         </div>
 
+        {/* Size guide */}
+        <div className="flex justify-center mb-8">
+          <MindSizeGuide />
+        </div>
+
+        {/* Benefits */}
+        <MindBenefits />
+
+        {/* Products grid */}
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {externalProducts.map((product, idx) => (
             <div
@@ -134,7 +150,17 @@ const NikeMindPage = () => {
             </div>
           ))}
         </div>
+
+        {/* Info section */}
+        <MindInfoSection />
+
+        {/* Reviews */}
+        <MindReviews />
       </main>
+
+      {/* Gallery (full width) */}
+      <MindGallery />
+
       <Footer />
     </div>
   );
