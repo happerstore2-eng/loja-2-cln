@@ -12,20 +12,10 @@ export const CartDrawer = () => {
   useEffect(() => { if (isOpen) syncCart(); }, [isOpen, syncCart]);
 
   const handleCheckout = () => {
-    // Handle Panthari store items
-    const pantahriItems = items.filter(i => !i.externalStore);
-    if (pantahriItems.length > 0) {
-      const checkoutUrl = getCheckoutUrl();
-      if (checkoutUrl) window.open(checkoutUrl, '_blank');
+    const checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl) {
+      window.open(checkoutUrl, '_blank');
     }
-
-    // Handle external store items
-    const externalGroups = getExternalItems();
-    Object.entries(externalGroups).forEach(([store, storeItems]) => {
-      const url = buildExternalCheckoutUrl(store, storeItems);
-      window.open(url, '_blank');
-    });
-
     setIsOpen(false);
   };
 
