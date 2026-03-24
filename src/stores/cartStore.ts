@@ -198,18 +198,6 @@ export const useCartStore = create<CartStore>()(
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
       getCheckoutUrl: () => get().checkoutUrl,
 
-      getExternalItems: () => {
-        const externals = get().items.filter(i => i.externalStore);
-        return externals.reduce((acc, item) => {
-          const store = item.externalStore!;
-          if (!acc[store]) acc[store] = [];
-          acc[store].push(item);
-          return acc;
-        }, {} as Record<string, CartItem[]>);
-      },
-
-      hasExternalItems: () => get().items.some(i => i.externalStore),
-
       syncCart: async () => {
         const { cartId, isSyncing, clearCart } = get();
         if (!cartId || isSyncing) return;
