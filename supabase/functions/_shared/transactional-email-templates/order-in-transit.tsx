@@ -14,7 +14,7 @@ const OrderInTransitEmail = ({ orderNumber = 'PTH-00000', customerName, currentL
     <Preview>Pedido {orderNumber} está a caminho! ✈️</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Em Trânsito ✈️</Heading>
         <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
         <Text style={text}>Seu pedido <strong>{orderNumber}</strong> está a caminho! Ele já passou pelo desembaraço aduaneiro e está em rota de entrega.</Text>
