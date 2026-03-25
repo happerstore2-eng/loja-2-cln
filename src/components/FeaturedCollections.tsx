@@ -17,7 +17,7 @@ export const FeaturedCollections = () => {
       <h2 className="font-display text-4xl lg:text-5xl tracking-tight mb-10">SHOP BY COLLECTION</h2>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {collections.map((c) => (
-          <div key={c.title} className="group cursor-pointer">
+          <Link key={c.title} to={c.href} className="group">
             <div className="aspect-[3/4] bg-secondary overflow-hidden mb-4 rounded-2xl">
               <img
                 src={c.img}
@@ -33,7 +33,7 @@ export const FeaturedCollections = () => {
             <span className="text-xs uppercase tracking-[0.15em] font-semibold mt-2 inline-block group-hover:underline">
               Shop Now →
             </span>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
