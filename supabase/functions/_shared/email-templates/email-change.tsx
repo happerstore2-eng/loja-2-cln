@@ -12,7 +12,7 @@ export const EmailChangeEmail = ({ siteName, email, newEmail, confirmationUrl }:
     <Preview>Confirme a alteração de e-mail na Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Alteração de E-mail</Heading>
         <Text style={text}>Você solicitou a alteração do seu e-mail de <Link href={`mailto:${email}`} style={link}>{email}</Link> para <Link href={`mailto:${newEmail}`} style={link}>{newEmail}</Link>.</Text>
         <Button style={button} href={confirmationUrl}>Confirmar Alteração</Button>
