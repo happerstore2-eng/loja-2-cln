@@ -14,7 +14,7 @@ const OrderShippedEmail = ({ orderNumber = 'PTH-00000', customerName, trackingCo
     <Preview>Pedido {orderNumber} foi enviado! 🚀</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Pedido Enviado! 🚀</Heading>
         <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
         <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi despachado e entregue ao transportador internacional.</Text>
