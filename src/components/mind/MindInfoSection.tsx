@@ -1,10 +1,13 @@
 import { Rocket, Footprints, Zap } from "lucide-react";
+import blackChrome from "@/assets/mnd001/black-chrome-1.webp";
+import solarRed from "@/assets/mnd001/solar-red-1.webp";
+import smokeGrey from "@/assets/mnd001/smoke-grey-1.webp";
 
 const features = [
   {
     icon: Rocket,
     badge: "NEW RELEASE",
-    image: "https://sneakerpolitics.com/cdn/shop/articles/NIKE_MIND_1X1_adf020ad-c852-4ccc-a8e1-cd8d5f74811a.jpg?v=1767901225&width=480",
+    image: blackChrome,
     points: [
       "🔥 One of the newest standout drops at Panthari",
       "Clean futuristic look",
@@ -15,7 +18,7 @@ const features = [
   {
     icon: Footprints,
     badge: "ALL-DAY COMFORT",
-    image: "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1824,c_limit/f375f792-b622-4b42-ad2d-3fcb440c1434/nike-mind.jpg",
+    image: solarRed,
     points: [
       "👟 Lightweight feel for daily use",
       "Soft, comfortable step",
@@ -26,7 +29,7 @@ const features = [
   {
     icon: Zap,
     badge: "LIMITED LAUNCH OFFER",
-    image: "https://i.ytimg.com/vi/f2CL1HUl4vU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDYotyhkiuDDeT-CATFhv9TBDqGZg",
+    image: smokeGrey,
     points: [
       "⚡ Be among the first to wear the Nike Mind 001",
       "Exclusive early access release",
