@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 import collectionNike from "@/assets/collection-nike.jpg";
 import collectionAdidas from "@/assets/collection-adidas.jpg";
 import collectionNewBalance from "@/assets/collection-newbalance.jpg";
 import collectionStreetwear from "@/assets/collection-streetwear.jpg";
 
 const collections = [
-  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: collectionNike },
-  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: collectionAdidas },
-  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: collectionNewBalance },
-  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: collectionStreetwear },
+  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: collectionNike, href: "/collection/nike" },
+  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: collectionAdidas, href: "/collection/adidas" },
+  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: collectionNewBalance, href: "/collection/new-balance" },
+  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: collectionStreetwear, href: "/collection/streetwear" },
 ];
 
 export const FeaturedCollections = () => {
