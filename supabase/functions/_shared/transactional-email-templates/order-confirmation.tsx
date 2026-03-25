@@ -21,7 +21,7 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
     <Preview>Pedido {orderNumber} confirmado — Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Pedido Confirmado! 🎉</Heading>
         <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
         <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi recebido com sucesso! Estamos processando e você receberá atualizações por e-mail a cada etapa.</Text>
