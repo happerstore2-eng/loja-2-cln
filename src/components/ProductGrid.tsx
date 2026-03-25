@@ -4,6 +4,8 @@ import { ProductCard } from "./ProductCard";
 import { Loader2 } from "lucide-react";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 
+const HIDDEN_HANDLES = ["nike-total-90"];
+
 interface Props {
   title?: string;
   limit?: number;
