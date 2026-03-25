@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ProductGrid } from "@/components/ProductGrid";
+import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/ProductTrustElements";
 import { Minus, Plus, ChevronDown, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
@@ -122,7 +123,10 @@ const ExternalProductPage = () => {
 
               {/* Size selector */}
               <div className="mb-6">
-                <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">Size</p>
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs uppercase tracking-[0.15em] font-semibold">Size</p>
+                  <SizeGuideButton />
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {product.variants.map((v) => (
                     <button
@@ -155,7 +159,7 @@ const ExternalProductPage = () => {
               </div>
 
               {/* Button */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3 mb-4">
                 <button
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant}
@@ -163,6 +167,16 @@ const ExternalProductPage = () => {
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
                 </button>
+              </div>
+
+              {/* Stock status */}
+              <div className="mb-4">
+                <StockStatus />
+              </div>
+
+              {/* Trustpilot */}
+              <div className="mb-4">
+                <TrustpilotBadge />
               </div>
 
               <TrustBadges />

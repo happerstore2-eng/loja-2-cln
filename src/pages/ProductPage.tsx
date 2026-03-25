@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ProductGrid } from "@/components/ProductGrid";
+import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/ProductTrustElements";
 import { Loader2, Minus, Plus, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 
@@ -154,10 +155,13 @@ const ProductPage = () => {
                 )}
               </div>
 
-              {/* Options */}
+              {/* Size selector */}
               {product.options?.map((option: any) => (
                 <div key={option.name} className="mb-6">
-                  <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">{option.name}</p>
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="text-xs uppercase tracking-[0.15em] font-semibold">{option.name}</p>
+                    {option.name.toLowerCase() === "size" && <SizeGuideButton />}
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {option.values.map((value: string) => {
                       const variant = product.variants.edges.find((v: any) =>
@@ -197,7 +201,7 @@ const ProductPage = () => {
               </div>
 
               {/* Buttons */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3 mb-4">
                 <button
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant?.availableForSale}
@@ -212,6 +216,16 @@ const ProductPage = () => {
                 >
                   BUY NOW
                 </button>
+              </div>
+
+              {/* Stock status */}
+              <div className="mb-4">
+                <StockStatus />
+              </div>
+
+              {/* Trustpilot */}
+              <div className="mb-4">
+                <TrustpilotBadge />
               </div>
 
               <TrustBadges />
