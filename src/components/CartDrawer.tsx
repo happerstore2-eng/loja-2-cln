@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ShoppingCart, Minus, Plus, Trash2, ExternalLink, Loader2, Tag, ChevronLeft, ChevronRight } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 
@@ -63,10 +63,10 @@ const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
   );
 };
 
-/* ── Upsell Carousel ── */
+/* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
-  const [current, setCurrent] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
   const cartItems = useCartStore((s) => s.items);
@@ -74,92 +74,140 @@ const UpsellCarousel = () => {
   useEffect(() => {
     const fetchUpsells = async () => {
       try {
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 8 });
+        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
         const all = data?.data?.products?.edges || [];
         const cartIds = cartItems.map(i => i.product.node.id);
-        setProducts(all.filter((p: ShopifyProduct) => !cartIds.includes(p.node.id)).slice(0, 5));
+        setProducts(all.filter((p: ShopifyProduct) => !cartIds.includes(p.node.id)).slice(0, 8));
       } catch { /* silent */ }
     };
     fetchUpsells();
   }, [cartItems.length]);
 
+  const scroll = useCallback((dir: number) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: dir * 180, behavior: "smooth" });
+  }, []);
+
   if (products.length === 0) return null;
 
-  const p = products[current];
-  const variant = p.node.variants.edges[0]?.node;
-  const image = p.node.images.edges[0]?.node;
-  const price = parseFloat(variant?.price?.amount || "0");
-  const compareAt = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : Math.ceil((price * 1.45) / 10) * 10;
-
-  const handleAdd = async () => {
-    if (!variant) return;
-    await addItem({
-      product: p,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: variant.price,
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || [],
-    });
-  };
-
   return (
-    <div className="bg-background border border-border rounded-xl p-3 mb-3 relative">
-      <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground mb-2">Complete your look</p>
-      <div className="flex items-center gap-3">
-        {/* Nav prev */}
-        {products.length > 1 && (
-          <button
-            onClick={() => setCurrent((current - 1 + products.length) % products.length)}
-            className="absolute left-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground z-10"
-          >
+    <div className="mb-3">
+      <div className="flex items-center justify-between mb-2">
+        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Complete your look</p>
+        <div className="flex gap-1">
+          <button onClick={() => scroll(-1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ChevronLeft className="w-3 h-3" />
           </button>
-        )}
-        <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0 ml-4">
-          {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" />}
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold truncate">{p.node.title}</p>
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="font-bold">${price.toFixed(2)}</span>
-            {compareAt > price && <span className="text-muted-foreground line-through">${compareAt.toFixed(2)}</span>}
-          </div>
-          <button
-            onClick={handleAdd}
-            disabled={isLoading}
-            className="mt-1 bg-foreground text-background text-[10px] font-semibold px-3 py-1 rounded-md hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center gap-1"
-          >
-            {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <>
-              <Plus className="w-2.5 h-2.5" /> Add
-            </>}
-          </button>
-        </div>
-        {/* Nav next */}
-        {products.length > 1 && (
-          <button
-            onClick={() => setCurrent((current + 1) % products.length)}
-            className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground z-10"
-          >
+          <button onClick={() => scroll(1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ChevronRight className="w-3 h-3" />
           </button>
+        </div>
+      </div>
+      <div ref={scrollRef} className="flex gap-2.5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-1" style={{ scrollbarWidth: "none" }}>
+        {products.map((p) => {
+          const variant = p.node.variants.edges[0]?.node;
+          const image = p.node.images.edges[0]?.node;
+          const price = parseFloat(variant?.price?.amount || "0");
+          const compareAt = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : Math.ceil((price * 1.45) / 10) * 10;
+
+          return (
+            <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden">
+              <div className="w-full aspect-square bg-secondary overflow-hidden">
+                {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
+              </div>
+              <div className="p-2">
+                <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
+                <div className="flex items-center gap-1 text-[10px] mt-0.5">
+                  <span className="font-bold">${price.toFixed(2)}</span>
+                  {compareAt > price && <span className="text-muted-foreground line-through">${compareAt.toFixed(2)}</span>}
+                </div>
+                <button
+                  onClick={async () => {
+                    if (!variant) return;
+                    await addItem({
+                      product: p,
+                      variantId: variant.id,
+                      variantTitle: variant.title,
+                      price: variant.price,
+                      quantity: 1,
+                      selectedOptions: variant.selectedOptions || [],
+                    });
+                  }}
+                  disabled={isLoading}
+                  className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                >
+                  {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <>
+                    <Plus className="w-2.5 h-2.5" /> Add
+                  </>}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/* ── Cart Item ── */
+const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
+  const { updateQuantity, removeItem } = useCartStore();
+  const price = parseFloat(item.price.amount);
+  const lineTotal = price * item.quantity;
+  const compareAt = Math.ceil((price * 1.45) / 10) * 10;
+  const lineSave = (compareAt - price) * item.quantity;
+
+  return (
+    <div className="flex gap-3 p-3 bg-secondary rounded-xl">
+      {/* Image */}
+      <div className="w-[72px] h-[72px] bg-background overflow-hidden flex-shrink-0 rounded-lg">
+        {item.product.node.images?.edges?.[0]?.node && (
+          <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
         )}
       </div>
-      {/* Progress dots */}
-      {products.length > 1 && (
-        <div className="flex justify-center gap-1 mt-2">
-          {products.map((_, i) => (
-            <div key={i} className={`w-1.5 h-1.5 rounded-full transition-colors ${i === current ? "bg-foreground" : "bg-border"}`} />
-          ))}
+      {/* Details */}
+      <div className="flex-1 min-w-0">
+        <div className="flex justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
+            {item.selectedOptions.map((o) => (
+              <p key={o.name} className="text-[11px] text-muted-foreground mt-0.5">
+                {o.name}: {o.value}
+              </p>
+            ))}
+          </div>
+          <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground flex-shrink-0 p-0.5">
+            <Trash2 className="h-4 w-4" />
+          </button>
         </div>
-      )}
+        <div className="flex items-end justify-between mt-2">
+          {/* Quantity pill */}
+          <div className="flex items-center bg-background rounded-lg border border-border">
+            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
+              <Minus className="h-3 w-3" />
+            </button>
+            <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
+            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
+              <Plus className="h-3 w-3" />
+            </button>
+          </div>
+          {/* Price area */}
+          <div className="text-right">
+            <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
+            <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
+            <p className="text-[10px] font-bold">
+              Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
 
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
-  const { items, isLoading, isSyncing, updateQuantity, removeItem, getCheckoutUrl, syncCart, isOpen, setIsOpen } = useCartStore();
+  const { items, isLoading, isSyncing, getCheckoutUrl, syncCart, isOpen, setIsOpen } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
   const { currentDiscount } = getDiscountInfo(totalItems);
@@ -206,60 +254,46 @@ export const CartDrawer = () => {
               {/* Incentive bar */}
               <IncentiveBar totalItems={totalItems} />
 
-              <div className="flex-1 overflow-y-auto pr-2 min-h-0 space-y-3">
+              <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
-                  <div key={item.variantId} className="flex gap-4 p-3 bg-secondary rounded-xl">
-                    <div className="w-20 h-20 bg-background overflow-hidden flex-shrink-0 rounded-lg">
-                      {item.product.node.images?.edges?.[0]?.node && (
-                        <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-sm truncate">{item.product.node.title}</h4>
-                      <p className="text-xs text-muted-foreground">{item.selectedOptions.map(o => o.value).join(" / ")}</p>
-                      <p className="font-bold text-sm mt-1">${parseFloat(item.price.amount).toFixed(2)}</p>
-                    </div>
-                    <div className="flex flex-col items-end gap-2 flex-shrink-0">
-                      <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground p-1">
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                      <div className="flex items-center gap-1 bg-background rounded-lg">
-                        <button className="px-2.5 py-1.5" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
-                          <Minus className="h-3 w-3" />
-                        </button>
-                        <span className="w-6 text-center text-xs font-medium">{item.quantity}</span>
-                        <button className="px-2.5 py-1.5" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
-                          <Plus className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+                  <CartItem key={item.variantId} item={item} />
                 ))}
 
                 {/* Upsell */}
                 <UpsellCarousel />
               </div>
 
-              <div className="flex-shrink-0 space-y-3 pt-4 border-t border-border">
+              <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
                 {/* Savings line */}
                 {currentDiscount > 0 && (
-                  <div className="flex justify-between text-sm font-semibold text-sale">
+                  <div className="flex justify-between text-sm font-semibold" style={{ color: "#389458" }}>
                     <span>Total Savings ({currentDiscount}% OFF)</span>
                     <span>- ${savings.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
-                  <div className="text-right">
+                  <div className="text-right flex items-baseline gap-2">
                     {currentDiscount > 0 && (
-                      <span className="text-xs text-muted-foreground line-through mr-2">${totalPrice.toFixed(2)}</span>
+                      <span className="text-xs text-muted-foreground line-through">${totalPrice.toFixed(2)}</span>
                     )}
-                    <span className="text-lg font-bold">${finalPrice.toFixed(2)}</span>
+                    <span className="text-xl font-extrabold">${finalPrice.toFixed(2)}</span>
                   </div>
                 </div>
-                <button onClick={handleCheckout} className="btn-primary w-full flex items-center justify-center gap-2" disabled={isLoading || isSyncing}>
-                  {isLoading || isSyncing ? <Loader2 className="w-4 h-4 animate-spin" /> : <><ExternalLink className="w-4 h-4" /> CHECKOUT</>}
+                <button
+                  onClick={handleCheckout}
+                  className="w-full flex items-center justify-center gap-2 text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
+                  style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
+                  disabled={isLoading || isSyncing}
+                >
+                  {isLoading || isSyncing ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
+                    <Lock className="w-4 h-4" /> SECURE CHECKOUT
+                  </>}
                 </button>
+                <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>SSL Encrypted · Safe & Secure Payment</span>
+                </div>
               </div>
             </>
           )}
