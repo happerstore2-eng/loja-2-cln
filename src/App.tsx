@@ -46,7 +46,8 @@ const AppContent = () => {
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
       <Route path="/collection/:slug" element={<CollectionPage />} />
       <Route path="*" element={<NotFound />} />
-    </Routes>
+     </Routes>
+    </>
   );
 };
 
