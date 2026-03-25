@@ -3,12 +3,12 @@ import { Instagram } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 
 const shopLinks = [
-  { label: "New Arrivals", href: "/#trending" },
-  { label: "Best Sellers", href: "/#best-sellers" },
-  { label: "Nike", href: "/#trending" },
-  { label: "Adidas", href: "/#trending" },
-  { label: "New Balance", href: "/#trending" },
-  { label: "Sale", href: "/#trending" },
+  { label: "New Arrivals", href: "/collection/new-arrivals" },
+  { label: "Best Sellers", href: "/collection/best-sellers" },
+  { label: "Nike", href: "/collection/nike" },
+  { label: "Adidas", href: "/collection/adidas" },
+  { label: "New Balance", href: "/collection/new-balance" },
+  { label: "Sale", href: "/collection/sale" },
 ];
 
 const helpLinks = [
