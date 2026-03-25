@@ -66,7 +66,7 @@ export const template = {
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }
 const container = { padding: '40px 25px' }
-const brand = { fontSize: '24px', fontWeight: 'bold' as const, color: '#000000', margin: '0 0 30px', letterSpacing: '6px' }
+const logo = { margin: '0 0 30px' }
 const h1 = { fontSize: '20px', fontWeight: 'bold' as const, color: '#000000', margin: '0 0 20px' }
 const text = { fontSize: '14px', color: '#55575d', lineHeight: '1.6', margin: '0 0 20px' }
 const sectionTitle = { fontSize: '11px', fontWeight: 'bold' as const, color: '#000000', letterSpacing: '2px', margin: '0 0 12px', textTransform: 'uppercase' as const }
