@@ -123,7 +123,10 @@ const ExternalProductPage = () => {
 
               {/* Size selector */}
               <div className="mb-6">
-                <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">Size</p>
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs uppercase tracking-[0.15em] font-semibold">Size</p>
+                  <SizeGuideButton />
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {product.variants.map((v) => (
                     <button
