@@ -12,7 +12,7 @@ export const RecoveryEmail = ({ siteName, confirmationUrl }: RecoveryEmailProps)
     <Preview>Redefinir sua senha na Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Redefinir Senha</Heading>
         <Text style={text}>Recebemos uma solicitação para redefinir sua senha. Clique no botão abaixo para escolher uma nova senha.</Text>
         <Button style={button} href={confirmationUrl}>Redefinir Senha</Button>
