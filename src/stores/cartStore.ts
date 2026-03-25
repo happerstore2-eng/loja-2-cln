@@ -116,6 +116,8 @@ interface CartStore {
   checkoutUrl: string | null;
   isLoading: boolean;
   isSyncing: boolean;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
   addItem: (item: Omit<CartItem, 'lineId' | 'checkoutVariantId'> & { checkoutVariantId?: string }) => Promise<void>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
