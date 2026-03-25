@@ -29,7 +29,7 @@ const features = [
   {
     icon: Zap,
     badge: "LIMITED LAUNCH OFFER",
-    image: "https://i.ytimg.com/vi/f2CL1HUl4vU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDYotyhkiuDDeT-CATFhv9TBDqGZg",
+    image: smokeGrey,
     points: [
       "⚡ Be among the first to wear the Nike Mind 001",
       "Exclusive early access release",
