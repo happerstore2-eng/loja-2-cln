@@ -53,7 +53,7 @@ export const externalProducts: ExternalProduct[] = [
   },
   {
     handle: "mnd-001-solar-red",
-    title: "Sneaker MND-001 Solar Red",
+    title: "MIND 001 SOLAR RED",
     description: "Ignite your style with the MND-001 Solar Red. A vibrant solar red upper paired with bold black swoosh accents creates an eye-catching silhouette. The white midsole provides contrast and cushioning for all-day comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
