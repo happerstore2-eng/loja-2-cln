@@ -12,9 +12,9 @@ export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailP
     <Preview>Você foi convidado para a Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Você Foi Convidado</Heading>
-        <Text style={text}>Você foi convidado para se juntar à <Link href={siteUrl} style={link}><strong>Panthari</strong></Link>. Clique no botão abaixo para aceitar.</Text>
+        <Text style={text}>Você foi convidado para se juntar à <Link href={siteUrl} style={link}><strong>Panthari Sneakers</strong></Link>. Clique no botão abaixo para aceitar.</Text>
         <Button style={button} href={confirmationUrl}>Aceitar Convite</Button>
         <Text style={footer}>Se você não esperava este convite, ignore este e-mail.</Text>
       </Container>
