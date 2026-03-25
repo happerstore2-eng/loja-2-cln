@@ -62,6 +62,10 @@ export const ProductCard = ({ product }: Props) => {
       });
     }
     toast.success("Added to cart", { description: node.title, position: "top-center" });
+    // Auto-open cart on mobile
+    if (window.innerWidth < 768) {
+      useCartStore.getState().setIsOpen(true);
+    }
   };
 
   return (
