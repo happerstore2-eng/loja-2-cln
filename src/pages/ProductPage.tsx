@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ProductGrid } from "@/components/ProductGrid";
+import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/ProductTrustElements";
 import { Loader2, Minus, Plus, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 
