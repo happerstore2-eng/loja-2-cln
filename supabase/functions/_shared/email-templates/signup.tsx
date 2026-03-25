@@ -12,9 +12,9 @@ export const SignupEmail = ({ siteName, siteUrl, recipient, confirmationUrl }: S
     <Preview>Confirme seu e-mail na Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Confirme seu e-mail</Heading>
-        <Text style={text}>Obrigado por se cadastrar na <Link href={siteUrl} style={link}><strong>Panthari</strong></Link>!</Text>
+        <Text style={text}>Obrigado por se cadastrar na <Link href={siteUrl} style={link}><strong>Panthari Sneakers</strong></Link>!</Text>
         <Text style={text}>Confirme seu e-mail (<Link href={`mailto:${recipient}`} style={link}>{recipient}</Link>) clicando no botão abaixo:</Text>
         <Button style={button} href={confirmationUrl}>Verificar E-mail</Button>
         <Text style={footer}>Se você não criou uma conta, ignore este e-mail.</Text>
