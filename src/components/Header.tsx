@@ -92,14 +92,14 @@ export const Header = () => {
       {mobileOpen && (
         <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}
