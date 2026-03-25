@@ -18,7 +18,7 @@ const features = [
   {
     icon: Footprints,
     badge: "ALL-DAY COMFORT",
-    image: "https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1824,c_limit/f375f792-b622-4b42-ad2d-3fcb440c1434/nike-mind.jpg",
+    image: solarRed,
     points: [
       "👟 Lightweight feel for daily use",
       "Soft, comfortable step",
