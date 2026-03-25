@@ -201,7 +201,7 @@ const ProductPage = () => {
               </div>
 
               {/* Buttons */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3 mb-4">
                 <button
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant?.availableForSale}
@@ -216,6 +216,16 @@ const ProductPage = () => {
                 >
                   BUY NOW
                 </button>
+              </div>
+
+              {/* Stock status */}
+              <div className="mb-4">
+                <StockStatus />
+              </div>
+
+              {/* Trustpilot */}
+              <div className="mb-4">
+                <TrustpilotBadge />
               </div>
 
               <TrustBadges />
