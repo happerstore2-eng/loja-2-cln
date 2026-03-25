@@ -7,7 +7,7 @@ const features = [
   {
     icon: Rocket,
     badge: "NEW RELEASE",
-    image: "https://sneakerpolitics.com/cdn/shop/articles/NIKE_MIND_1X1_adf020ad-c852-4ccc-a8e1-cd8d5f74811a.jpg?v=1767901225&width=480",
+    image: blackChrome,
     points: [
       "🔥 One of the newest standout drops at Panthari",
       "Clean futuristic look",
