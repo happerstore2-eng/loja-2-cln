@@ -22,7 +22,9 @@ export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id, inc
     const fetchProducts = async () => {
       try {
         const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: limit, query });
-        const shopifyProducts = data?.data?.products?.edges || [];
+        const shopifyProducts = (data?.data?.products?.edges || []).filter(
+          (p: ShopifyProduct) => !HIDDEN_HANDLES.includes(p.node.handle)
+        );
         
         if (includeExternal) {
           const externals = externalProducts.map(externalProductToShopifyFormat);
