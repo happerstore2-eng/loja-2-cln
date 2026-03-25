@@ -12,7 +12,7 @@ export const MagicLinkEmail = ({ siteName, confirmationUrl }: MagicLinkEmailProp
     <Preview>Seu link de login na Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Link de Login</Heading>
         <Text style={text}>Clique no botão abaixo para entrar na sua conta. Este link expira em breve.</Text>
         <Button style={button} href={confirmationUrl}>Entrar</Button>
