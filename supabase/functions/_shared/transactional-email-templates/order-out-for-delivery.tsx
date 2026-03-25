@@ -14,7 +14,7 @@ const OrderOutForDeliveryEmail = ({ orderNumber = 'PTH-00000', customerName, tra
     <Preview>Pedido {orderNumber} saiu para entrega! 🏃</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Heading style={brand}>PANTHARI</Heading>
+        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
         <Heading style={h1}>Saiu para Entrega! 🏃</Heading>
         <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
         <Text style={text}>Ótimas notícias! Seu pedido <strong>{orderNumber}</strong> saiu para entrega e chegará hoje.</Text>
