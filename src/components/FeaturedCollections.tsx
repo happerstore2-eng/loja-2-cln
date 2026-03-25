@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 import collectionNike from "@/assets/collection-nike.jpg";
 import collectionAdidas from "@/assets/collection-adidas.jpg";
 import collectionNewBalance from "@/assets/collection-newbalance.jpg";
 import collectionStreetwear from "@/assets/collection-streetwear.jpg";
 
 const collections = [
-  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: collectionNike },
-  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: collectionAdidas },
-  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: collectionNewBalance },
-  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: collectionStreetwear },
+  { title: "Nike Essentials", desc: "Iconic silhouettes that define the culture.", img: collectionNike, href: "/collection/nike" },
+  { title: "Adidas Classics", desc: "Timeless designs, modern appeal.", img: collectionAdidas, href: "/collection/adidas" },
+  { title: "New Balance Icons", desc: "Heritage meets everyday comfort.", img: collectionNewBalance, href: "/collection/new-balance" },
+  { title: "Streetwear Picks", desc: "Curated for the culture-forward.", img: collectionStreetwear, href: "/collection/streetwear" },
 ];
 
 export const FeaturedCollections = () => {
@@ -16,7 +17,7 @@ export const FeaturedCollections = () => {
       <h2 className="font-display text-4xl lg:text-5xl tracking-tight mb-10">SHOP BY COLLECTION</h2>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
         {collections.map((c) => (
-          <div key={c.title} className="group cursor-pointer">
+          <Link key={c.title} to={c.href} className="group">
             <div className="aspect-[3/4] bg-secondary overflow-hidden mb-4 rounded-2xl">
               <img
                 src={c.img}
@@ -32,7 +33,7 @@ export const FeaturedCollections = () => {
             <span className="text-xs uppercase tracking-[0.15em] font-semibold mt-2 inline-block group-hover:underline">
               Shop Now →
             </span>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

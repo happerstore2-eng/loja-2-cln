@@ -15,6 +15,7 @@ import AuthPage from "./pages/AuthPage.tsx";
 import AccountPage from "./pages/AccountPage.tsx";
 import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
 import UnsubscribePage from "./pages/UnsubscribePage.tsx";
+import CollectionPage from "./pages/CollectionPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const AppContent = () => {
       <Route path="/account" element={<AccountPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
+      <Route path="/collection/:slug" element={<CollectionPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

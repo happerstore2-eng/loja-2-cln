@@ -8,13 +8,13 @@ import logoWhite from "@/assets/logo-white.png";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Nike Mind 001", href: "/nike-mind-001" },
-  { label: "New Arrivals", href: "/#trending" },
-  { label: "Nike", href: "/#trending" },
-  { label: "Adidas", href: "/#trending" },
-  { label: "New Balance", href: "/#trending" },
-  { label: "Best Sellers", href: "/#best-sellers" },
+  { label: "New Arrivals", href: "/collection/new-arrivals" },
+  { label: "Nike", href: "/collection/nike" },
+  { label: "Adidas", href: "/collection/adidas" },
+  { label: "New Balance", href: "/collection/new-balance" },
+  { label: "Best Sellers", href: "/collection/best-sellers" },
   { label: "Track Order", href: "/tracking" },
-  { label: "Sale", href: "/#trending" },
+  { label: "Sale", href: "/collection/sale" },
 ];
 
 export const Header = () => {
@@ -59,13 +59,13 @@ export const Header = () => {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -92,14 +92,14 @@ export const Header = () => {
       {mobileOpen && (
         <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.href}
               className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
               onClick={() => setMobileOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}
