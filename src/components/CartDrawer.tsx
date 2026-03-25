@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
+import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 
 /* ── Discount tiers ── */
 const TIERS = [
@@ -74,10 +75,16 @@ const UpsellCarousel = () => {
   useEffect(() => {
     const fetchUpsells = async () => {
       try {
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
-        const all = data?.data?.products?.edges || [];
         const cartIds = cartItems.map(i => i.product.node.id);
-        setProducts(all.filter((p: ShopifyProduct) => !cartIds.includes(p.node.id)).slice(0, 8));
+        // External products (Nike Mind) first
+        const externalUpsells: ShopifyProduct[] = externalProducts
+          .map(p => externalProductToShopifyFormat(p))
+          .filter(p => !cartIds.includes(p.node.id));
+        // Then Shopify products
+        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
+        const shopifyUpsells: ShopifyProduct[] = (data?.data?.products?.edges || [])
+          .filter((p: ShopifyProduct) => !cartIds.includes(p.node.id));
+        setProducts([...externalUpsells, ...shopifyUpsells].slice(0, 10));
       } catch { /* silent */ }
     };
     fetchUpsells();
