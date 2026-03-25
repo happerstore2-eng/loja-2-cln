@@ -155,10 +155,13 @@ const ProductPage = () => {
                 )}
               </div>
 
-              {/* Options */}
+              {/* Size selector */}
               {product.options?.map((option: any) => (
                 <div key={option.name} className="mb-6">
-                  <p className="text-xs uppercase tracking-[0.15em] font-semibold mb-3">{option.name}</p>
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="text-xs uppercase tracking-[0.15em] font-semibold">{option.name}</p>
+                    {option.name.toLowerCase() === "size" && <SizeGuideButton />}
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {option.values.map((value: string) => {
                       const variant = product.variants.edges.find((v: any) =>
