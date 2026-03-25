@@ -3,12 +3,12 @@ import { Instagram } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 
 const shopLinks = [
-  { label: "New Arrivals", href: "/#trending" },
-  { label: "Best Sellers", href: "/#best-sellers" },
-  { label: "Nike", href: "/#trending" },
-  { label: "Adidas", href: "/#trending" },
-  { label: "New Balance", href: "/#trending" },
-  { label: "Sale", href: "/#trending" },
+  { label: "New Arrivals", href: "/collection/new-arrivals" },
+  { label: "Best Sellers", href: "/collection/best-sellers" },
+  { label: "Nike", href: "/collection/nike" },
+  { label: "Adidas", href: "/collection/adidas" },
+  { label: "New Balance", href: "/collection/new-balance" },
+  { label: "Sale", href: "/collection/sale" },
 ];
 
 const helpLinks = [
@@ -72,19 +72,19 @@ export const Footer = () => {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Subscribe to our emails</h4>
             <p className="text-sm text-footer-foreground/60 mb-4">Get exclusive drops & offers.</p>
-            <div className="flex">
+            <form onSubmit={(e) => e.preventDefault()} className="flex max-w-sm">
               <input
                 type="email"
                 placeholder="Email"
-                className="flex-1 px-4 py-2.5 text-sm bg-footer-foreground/10 border border-footer-foreground/20 text-footer-foreground placeholder:text-footer-foreground/40 focus:outline-none rounded-l-full"
+                className="min-w-0 flex-1 px-4 py-2.5 text-sm bg-footer-foreground/10 border border-footer-foreground/20 text-footer-foreground placeholder:text-footer-foreground/40 focus:outline-none rounded-l-full"
               />
-              <button className="px-5 py-2.5 bg-footer-foreground text-footer text-xs uppercase tracking-[0.1em] font-semibold rounded-r-full">
+              <button type="submit" className="shrink-0 px-5 py-2.5 bg-footer-foreground text-footer text-xs uppercase tracking-[0.1em] font-semibold rounded-r-full">
                 Go
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>
