@@ -1,4 +1,7 @@
 import { Rocket, Footprints, Zap } from "lucide-react";
+import blackChrome from "@/assets/mnd001/black-chrome-1.webp";
+import solarRed from "@/assets/mnd001/solar-red-1.webp";
+import smokeGrey from "@/assets/mnd001/smoke-grey-1.webp";
 
 const features = [
   {
