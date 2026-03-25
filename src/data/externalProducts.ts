@@ -74,7 +74,7 @@ export const externalProducts: ExternalProduct[] = [
   },
   {
     handle: "mnd-001-light-smoke-grey",
-    title: "MIND 001 LIGHT SMOKE GREY",
+    title: "Mind 001 Light Smoke Grey",
     description: "The MND-001 Light Smoke Grey is effortless versatility. A clean smoke grey mesh upper with white swoosh detailing offers a refined, everyday aesthetic. Lightweight construction and Air cushioning deliver cloud-like comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
