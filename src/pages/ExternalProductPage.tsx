@@ -159,7 +159,7 @@ const ExternalProductPage = () => {
               </div>
 
               {/* Button */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-3 mb-4">
                 <button
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant}
@@ -167,6 +167,16 @@ const ExternalProductPage = () => {
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
                 </button>
+              </div>
+
+              {/* Stock status */}
+              <div className="mb-4">
+                <StockStatus />
+              </div>
+
+              {/* Trustpilot */}
+              <div className="mb-4">
+                <TrustpilotBadge />
               </div>
 
               <TrustBadges />
