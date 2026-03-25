@@ -32,7 +32,7 @@ export interface ExternalProduct {
 export const externalProducts: ExternalProduct[] = [
   {
     handle: "mnd-001-black-chrome",
-    title: "Sneaker MND-001 Black Chrome",
+    title: "MIND 001 BLACK CHROME",
     description: "The MND-001 Black Chrome is a statement in stealth luxury. Featuring a glossy black leather upper with metallic chrome swoosh detailing, this sneaker commands attention with its dark, premium finish. Built for those who appreciate understated power.",
     vendor: "Nike Mind",
     productType: "Sneakers",
