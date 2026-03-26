@@ -7,11 +7,8 @@ const SHOPIFY_STORE_PERMANENT_DOMAIN = 'vjsbzy-0d.myshopify.com';
 const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
 const SHOPIFY_STOREFRONT_TOKEN = '0e11c560ff5ccc86606e8b4aa1cb6b33';
 
-// Checkout store (abbreviated names, processes payments)
-const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
-const CHECKOUT_STOREFRONT_URL = `https://${CHECKOUT_STORE_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-const CHECKOUT_STOREFRONT_TOKEN = 'e767af4cff06fe2d2e3a65d1ccfccd56';
-
+// Checkout store uses direct permalink URLs now (no API token needed)
+// See src/lib/checkoutMapping.ts for checkout URL generation
 export interface ShopifyProduct {
   node: {
     id: string;
@@ -80,9 +77,10 @@ export async function storefrontApiRequest(query: string, variables: Record<stri
   return makeStorefrontRequest(SHOPIFY_STOREFRONT_URL, SHOPIFY_STOREFRONT_TOKEN, query, variables);
 }
 
-/** Request to checkout store (ptgbrg-4e) — cart creation, checkout */
+/** @deprecated Checkout now uses direct permalink URLs. Kept for reference. */
 export async function checkoutApiRequest(query: string, variables: Record<string, unknown> = {}) {
-  return makeStorefrontRequest(CHECKOUT_STOREFRONT_URL, CHECKOUT_STOREFRONT_TOKEN, query, variables);
+  console.warn('checkoutApiRequest is deprecated — checkout uses permalink URLs now');
+  return null;
 }
 
 export const PRODUCTS_QUERY = `
