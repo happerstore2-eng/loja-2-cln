@@ -214,14 +214,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
-  const { items, isLoading, isSyncing, getCheckoutUrl, syncCart, isOpen, setIsOpen } = useCartStore();
+  const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
   const { currentDiscount } = getDiscountInfo(totalItems);
   const savings = currentDiscount > 0 ? totalPrice * (currentDiscount / 100) : 0;
   const finalPrice = totalPrice - savings;
-
-  useEffect(() => { if (isOpen) syncCart(); }, [isOpen, syncCart]);
 
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
@@ -291,9 +289,9 @@ export const CartDrawer = () => {
                   onClick={handleCheckout}
                   className="w-full flex items-center justify-center gap-2 text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
                   style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
-                  disabled={isLoading || isSyncing}
+                  disabled={isLoading}
                 >
-                  {isLoading || isSyncing ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
+                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
                     <Lock className="w-4 h-4" /> SECURE CHECKOUT
                   </>}
                 </button>
