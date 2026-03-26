@@ -10,7 +10,7 @@ const SHOPIFY_STOREFRONT_TOKEN = '0e11c560ff5ccc86606e8b4aa1cb6b33';
 // Checkout store (abbreviated names, processes payments)
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const CHECKOUT_STOREFRONT_URL = `https://${CHECKOUT_STORE_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-const CHECKOUT_STOREFRONT_TOKEN = 'da375b0db66df09152495d8a108aca3d';
+const CHECKOUT_STOREFRONT_TOKEN = 'e767af4cff06fe2d2e3a65d1ccfccd56';
 
 export interface ShopifyProduct {
   node: {
