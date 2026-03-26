@@ -1,15 +1,3 @@
-import { useEffect } from 'react';
-import { useCartStore } from '@/stores/cartStore';
-
-export function useCartSync() {
-  const syncCart = useCartStore(state => state.syncCart);
-
-  useEffect(() => {
-    syncCart();
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') syncCart();
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [syncCart]);
-}
+// Cart sync is no longer needed — checkout uses direct permalink URLs.
+// This hook is kept as a no-op for backward compatibility.
+export function useCartSync() {}
