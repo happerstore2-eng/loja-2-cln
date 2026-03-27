@@ -87,7 +87,7 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}?channel=online_store`;
+  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
