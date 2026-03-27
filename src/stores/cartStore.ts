@@ -18,7 +18,9 @@ interface CartStore {
   items: CartItem[];
   isLoading: boolean;
   isOpen: boolean;
+  hasHydrated: boolean;
   setIsOpen: (open: boolean) => void;
+  setHasHydrated: (hydrated: boolean) => void;
   addItem: (item: Omit<CartItem, 'checkoutVariantId'> & { checkoutVariantId?: string }) => Promise<void>;
   updateQuantity: (variantId: string, quantity: number) => void;
   removeItem: (variantId: string) => void;
@@ -32,15 +34,13 @@ export const useCartStore = create<CartStore>()(
       items: [],
       isLoading: false,
       isOpen: false,
+      hasHydrated: false,
       setIsOpen: (open) => set({ isOpen: open }),
+      setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
 
       addItem: async (item) => {
-        const { items } = get();
-        const existingItem = items.find(i => i.variantId === item.variantId);
-
         set({ isLoading: true });
         try {
-          // Resolve checkout variant ID if not provided
           let checkoutVariantId = item.checkoutVariantId;
           if (!checkoutVariantId) {
             if (item.isExternalProduct) {
@@ -54,17 +54,25 @@ export const useCartStore = create<CartStore>()(
 
           const cartItem: CartItem = { ...item, checkoutVariantId };
 
-          if (existingItem) {
-            set({
-              items: items.map(i =>
-                i.variantId === item.variantId
-                  ? { ...i, quantity: i.quantity + item.quantity }
-                  : i
-              ),
-            });
-          } else {
-            set({ items: [...items, cartItem] });
-          }
+          set((state) => {
+            const existingItem = state.items.find((i) => i.variantId === item.variantId);
+
+            if (existingItem) {
+              return {
+                items: state.items.map((i) =>
+                  i.variantId === item.variantId
+                    ? { ...i, quantity: i.quantity + item.quantity }
+                    : i
+                ),
+                isOpen: true,
+              };
+            }
+
+            return {
+              items: [...state.items, cartItem],
+              isOpen: true,
+            };
+          });
         } catch (error) {
           console.error('Failed to add item:', error);
         } finally {
@@ -77,20 +85,17 @@ export const useCartStore = create<CartStore>()(
           get().removeItem(variantId);
           return;
         }
-        set({
-          items: get().items.map(i =>
+
+        set((state) => ({
+          items: state.items.map((i) =>
             i.variantId === variantId ? { ...i, quantity } : i
           ),
-        });
+        }));
       },
 
       removeItem: (variantId) => {
-        const newItems = get().items.filter(i => i.variantId !== variantId);
-        if (newItems.length === 0) {
-          get().clearCart();
-        } else {
-          set({ items: newItems });
-        }
+        const newItems = get().items.filter((i) => i.variantId !== variantId);
+        set({ items: newItems });
       },
 
       clearCart: () => set({ items: [] }),
@@ -105,6 +110,9 @@ export const useCartStore = create<CartStore>()(
       name: 'shopify-cart',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

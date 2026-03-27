@@ -214,7 +214,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
-  const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen } = useCartStore();
+  const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
   const { currentDiscount } = getDiscountInfo(totalItems);
@@ -243,11 +243,19 @@ export const CartDrawer = () => {
         <SheetHeader>
           <SheetTitle className="font-display text-2xl tracking-wide">YOUR CART</SheetTitle>
           <SheetDescription>
-            {totalItems === 0 ? "Your cart is empty" : `${totalItems} item${totalItems !== 1 ? "s" : ""}`}
+            {!hasHydrated
+              ? "Loading your cart..."
+              : totalItems === 0
+                ? "Your cart is empty"
+                : `${totalItems} item${totalItems !== 1 ? "s" : ""}`}
           </SheetDescription>
         </SheetHeader>
         <div className="flex flex-col flex-1 pt-4 min-h-0">
-          {items.length === 0 ? (
+          {!hasHydrated ? (
+            <div className="flex-1 flex items-center justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            </div>
+          ) : items.length === 0 ? (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
                 <ShoppingCart className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
@@ -256,20 +264,16 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              {/* Incentive bar */}
               <IncentiveBar totalItems={totalItems} />
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
-
-                {/* Upsell */}
                 <UpsellCarousel />
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                {/* Savings line */}
                 {currentDiscount > 0 && (
                   <div className="flex justify-between text-sm font-semibold" style={{ color: "#389458" }}>
                     <span>Total Savings ({currentDiscount}% OFF)</span>
