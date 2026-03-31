@@ -79,15 +79,17 @@ export async function resolveCheckoutVariantId(
  * Format: https://store.myshopify.com/cart/variantId:qty,variantId:qty
  */
 export function buildCheckoutPermalink(
-  items: Array<{ checkoutVariantId: string; quantity: number }>
+  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean }>
 ): string {
   const lineItems = items.map(item => {
-    // Extract numeric ID from GID
     const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}?discount=ONEFREE`;
+  const hasExternalProduct = items.some(item => item.isExternalProduct);
+  const discountParam = hasExternalProduct ? '?discount=ONEFREE' : '';
+
+  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}${discountParam}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
