@@ -183,7 +183,14 @@ const RingLandingPage = () => {
                 COCO CRUSH RING
               </h1>
               <p className="text-muted-foreground text-sm">Quilted motif · Small version · 18K {currentVariant.name}</p>
-            </div>
+              <div className="flex items-center gap-2 mt-2">
+                <div className="flex">
+                  {[1,2,3,4,5].map(s => (
+                    <Star key={s} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground font-medium">4.9 · 2,847 reviews</span>
+              </div>
 
             {/* Color Selector */}
             <div>
