@@ -1,28 +1,46 @@
 import { useState, useEffect } from "react";
-import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown, Instagram } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
 import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
 import ringBogo from "@/assets/ring/ring-bogo.jpg";
+import logoWhite from "@/assets/logo-white.png";
 
-const images = [ringHero, ringDetail, ringLifestyle, ringBogo];
+const CHANEL_GOLD = "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-default-j10571-9585756241950.jpg";
+const CHANEL_ROSE = "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-quilted-motif-small-version-18k-beige-gold-packshot-default-j10817-9528005697566.jpg";
+
+const colorVariants = [
+  { name: "White Gold", color: "#C0C0C0", images: [ringHero, ringDetail, ringLifestyle, ringBogo] },
+  { name: "Yellow Gold", color: "#D4A843", images: [CHANEL_GOLD, ringDetail, ringLifestyle, ringBogo] },
+  { name: "Rose Gold", color: "#B76E79", images: [CHANEL_ROSE, ringDetail, ringLifestyle, ringBogo] },
+];
 
 const sizes = ["5", "6", "7", "8", "9", "10", "11"];
 
+const luxuryBrands = [
+  { name: "Chanel", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Chanel_logo_interlocking_cs.svg/200px-Chanel_logo_interlocking_cs.svg.png" },
+  { name: "Cartier", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Cartier_logo.svg/200px-Cartier_logo.svg.png" },
+  { name: "Tiffany & Co.", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Tiffany_%26_Co._Logo.svg/200px-Tiffany_%26_Co._Logo.svg.png" },
+  { name: "Bvlgari", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Bulgari_logo.svg/200px-Bulgari_logo.svg.png" },
+  { name: "Van Cleef & Arpels", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Van_Cleef_%26_Arpels_logo.svg/200px-Van_Cleef_%26_Arpels_logo.svg.png" },
+  { name: "Hermès", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Herm%C3%A8s_logo.svg/200px-Herm%C3%A8s_logo.svg.png" },
+];
+
 const reviews = [
-  { name: "Sarah M.", rating: 5, text: "Absolutely stunning. The quilted pattern catches light beautifully. My friends think it cost thousands!", date: "2 days ago" },
+  { name: "Sarah M.", rating: 5, text: "Looks identical to my friend's Chanel ring that cost $3,200. Nobody can tell the difference. Absolutely stunning!", date: "2 days ago" },
   { name: "Jessica L.", rating: 5, text: "The BOGO deal was unreal. Kept one and gifted the other — both look incredible. Premium quality.", date: "5 days ago" },
-  { name: "Emily R.", rating: 5, text: "I've worn high-end jewelry my whole life. This ring rivals pieces 10x the price. The 18K white gold is flawless.", date: "1 week ago" },
-  { name: "Amanda K.", rating: 5, text: "Got compliments within minutes of putting it on. The quilted motif is so elegant and unique.", date: "1 week ago" },
-  { name: "Rachel W.", rating: 5, text: "Fast shipping, beautiful packaging, and the ring itself is breathtaking. Already ordered another style!", date: "2 weeks ago" },
+  { name: "Emily R.", rating: 5, text: "I've worn high-end jewelry my whole life. This ring rivals pieces 20x the price. The 18K gold is flawless.", date: "1 week ago" },
+  { name: "Amanda K.", rating: 5, text: "Got compliments within minutes of putting it on. The quilted motif is so elegant — everyone asks if it's Chanel!", date: "1 week ago" },
+  { name: "Rachel W.", rating: 5, text: "Fast shipping, beautiful packaging, and the ring itself is breathtaking. Already ordered the rose gold version!", date: "2 weeks ago" },
 ];
 
 const faqs = [
-  { q: "Is this real 18K white gold?", a: "Yes. Every Panthari Quilted Luxe Ring is crafted from genuine 18K white gold with a rhodium finish for lasting brilliance." },
-  { q: "How does the Buy 1 Get 1 Free work?", a: "Simply select your size and add to cart. Your second ring (same or different size) will be added automatically at checkout — completely free." },
+  { q: "Is this real 18K gold?", a: "Yes. Every Panthari Quilted Luxe Ring is crafted from genuine 18K gold (white, yellow, or rose) with professional finishing for lasting brilliance." },
+  { q: "How does the Buy 1 Get 1 Free work?", a: "Simply select your size and color, then add to cart. Your second ring (same or different size/color) will be added automatically at checkout — completely free." },
+  { q: "How does this compare to the Chanel Coco Crush?", a: "Our ring features the same iconic quilted motif in genuine 18K gold. The key difference? Chanel charges $3,000+ for brand prestige. We offer the same quality craftsmanship at a fraction of the cost." },
   { q: "What if it doesn't fit?", a: "We offer free 30-day returns and exchanges. If the size isn't right, we'll swap it at no cost." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery takes 5-7 business days. Express shipping is available at checkout." },
-  { q: "Is the $3,000 compare price real?", a: "The $3,000 reflects comparable quilted 18K white gold rings from luxury maisons. We cut out middlemen and retail markup to offer the same quality at a fraction of the price." },
 ];
 
 const CountdownTimer = () => {
@@ -62,22 +80,60 @@ const CountdownTimer = () => {
   );
 };
 
+const LuxuryBrandsMarquee = () => {
+  const doubled = [...luxuryBrands, ...luxuryBrands];
+  return (
+    <section className="py-10 lg:py-14 overflow-hidden border-y border-border">
+      <p className="text-center text-[10px] uppercase tracking-[0.25em] font-bold text-muted-foreground mb-8">
+        Inspired By The World's Finest Maisons
+      </p>
+      <div className="relative w-full overflow-hidden">
+        <div
+          className="flex items-center gap-16 sm:gap-24 animate-scroll-brands"
+          style={{ width: `${doubled.length * 180}px` }}
+        >
+          {doubled.map((brand, i) => (
+            <img
+              key={i}
+              src={brand.logo}
+              alt={brand.name}
+              className="h-6 sm:h-8 w-auto object-contain opacity-40 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const RingLandingPage = () => {
   const [selectedSize, setSelectedSize] = useState("7");
+  const [selectedColor, setSelectedColor] = useState(0);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const currentVariant = colorVariants[selectedColor];
+  const currentImages = currentVariant.images;
+
+  const handleColorChange = (idx: number) => {
+    setSelectedColor(idx);
+    setSelectedImage(0);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Sticky top bar */}
-      <div className="bg-foreground text-background text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50">
-        🔥 TODAY ONLY — Buy 1 Get 1 FREE + 95% OFF — Offer Ends At Midnight
+      {/* Sticky top bar - gold accent */}
+      <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50" style={{ background: "linear-gradient(135deg, #B8860B, #D4A843, #B8860B)", color: "#fff" }}>
+        🔥 TODAY ONLY — Buy 1 Get 1 FREE · Why Pay $3,000 At Chanel? Get 2 Rings For $149
       </div>
 
-      {/* Header */}
+      {/* Header with logo */}
       <header className="border-b border-border py-4 px-4">
         <div className="container mx-auto flex items-center justify-between">
-          <a href="/" className="font-display text-2xl tracking-tight">PANTHARI</a>
+          <Link to="/">
+            <img src={logoWhite} alt="Panthari" className="h-8 invert dark:invert-0" />
+          </Link>
           <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">Fine Jewelry Collection</span>
         </div>
       </header>
@@ -89,15 +145,15 @@ const RingLandingPage = () => {
           <div className="space-y-4">
             <div className="aspect-square bg-secondary rounded-2xl overflow-hidden">
               <img
-                src={images[selectedImage]}
-                alt="Panthari Quilted Luxe Ring"
+                src={currentImages[selectedImage]}
+                alt={`Panthari Quilted Luxe Ring - ${currentVariant.name}`}
                 className="w-full h-full object-cover"
                 width={1024}
                 height={1024}
               />
             </div>
             <div className="grid grid-cols-4 gap-3">
-              {images.map((img, i) => (
+              {currentImages.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
@@ -118,21 +174,45 @@ const RingLandingPage = () => {
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-3">
                 QUILTED LUXE RING
               </h1>
-              <p className="text-muted-foreground text-sm">Quilted motif · Small version · 18K White Gold</p>
+              <p className="text-muted-foreground text-sm">Quilted motif · Small version · 18K {currentVariant.name}</p>
+            </div>
+
+            {/* Color Selector */}
+            <div>
+              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color — {currentVariant.name}</p>
+              <div className="flex gap-3">
+                {colorVariants.map((variant, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleColorChange(i)}
+                    className={`w-10 h-10 rounded-full border-2 transition-all ${
+                      selectedColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
+                    }`}
+                    style={{ backgroundColor: variant.color }}
+                    title={variant.name}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Price */}
-            <div className="bg-secondary rounded-2xl p-6 space-y-3">
+            <div className="rounded-2xl p-6 space-y-3" style={{ background: "linear-gradient(135deg, #fdf6e3, #f5e6c8)" }}>
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-4xl sm:text-5xl">$149</span>
-                <span className="text-muted-foreground line-through text-lg">$3,000</span>
-                <span className="bg-destructive text-destructive-foreground text-xs font-bold px-2.5 py-1 rounded-full">95% OFF</span>
+                <span className="font-display text-4xl sm:text-5xl" style={{ color: "#8B6914" }}>$149</span>
+                <span className="text-muted-foreground line-through text-lg">$249</span>
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "#8B6914", color: "#fff" }}>40% OFF</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
-                <Gift className="w-4 h-4 text-emerald-600" />
-                <span className="font-semibold text-emerald-600">BUY 1 GET 1 FREE — Second ring ships with your order</span>
+                <Gift className="w-4 h-4" style={{ color: "#8B6914" }} />
+                <span className="font-semibold" style={{ color: "#8B6914" }}>BUY 1 GET 1 FREE — Second ring ships with your order</span>
               </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $2,851 · Today only</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 + get a free ring · Today only</p>
+            </div>
+
+            {/* Why pay Chanel prices callout */}
+            <div className="border border-border rounded-xl p-4 text-center space-y-1">
+              <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay $3,000 at Chanel?</p>
+              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs $3,000+. Get the same quilted 18K gold look — <strong>2 rings for just $149</strong>.</p>
             </div>
 
             {/* Countdown */}
@@ -164,7 +244,10 @@ const RingLandingPage = () => {
             </div>
 
             {/* CTA */}
-            <button className="w-full bg-foreground text-background py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
+            <button
+              className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
+            >
               ADD TO CART — $149 (+ Free Ring)
             </button>
 
@@ -184,6 +267,67 @@ const RingLandingPage = () => {
                   <p className="text-[10px] uppercase tracking-wider font-semibold">{badge.label}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Luxury Brands Marquee */}
+      <LuxuryBrandsMarquee />
+
+      {/* Chanel Comparison Section */}
+      <section className="py-16 lg:py-24" style={{ background: "linear-gradient(180deg, #fdf6e3 0%, #fff 100%)" }}>
+        <div className="container mx-auto px-4 text-center space-y-8">
+          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold text-muted-foreground">The Smart Choice</p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+            WHY PAY $3,000 AT CHANEL<br />
+            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET 2 FOR $149?</span>
+          </h2>
+          <p className="text-muted-foreground text-sm max-w-2xl mx-auto leading-relaxed">
+            The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over $3,000.
+            At Panthari, we craft the same iconic design with the same precious metals,
+            minus the luxury markup. Plus, today you get two.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-10">
+            {/* Chanel */}
+            <div className="bg-background rounded-2xl border border-border p-6 space-y-4 opacity-60">
+              <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Chanel</p>
+              <p className="font-display text-3xl">$3,000+</p>
+              <ul className="text-xs text-muted-foreground space-y-2 text-left">
+                <li>✓ 18K Gold</li>
+                <li>✓ Quilted motif</li>
+                <li>✗ 1 ring only</li>
+                <li>✗ No free shipping</li>
+                <li>✗ Brand premium</li>
+              </ul>
+            </div>
+            {/* Other brands */}
+            <div className="bg-background rounded-2xl border border-border p-6 space-y-4 opacity-60">
+              <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Cartier / Tiffany</p>
+              <p className="font-display text-3xl">$2,000+</p>
+              <ul className="text-xs text-muted-foreground space-y-2 text-left">
+                <li>✓ 18K Gold</li>
+                <li>✗ Different motif</li>
+                <li>✗ 1 ring only</li>
+                <li>✗ No free shipping</li>
+                <li>✗ Brand premium</li>
+              </ul>
+            </div>
+            {/* Panthari */}
+            <div className="rounded-2xl border-2 p-6 space-y-4 relative" style={{ borderColor: "#D4A843", background: "linear-gradient(135deg, #fffef5, #fdf6e3)" }}>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-[9px] uppercase tracking-widest font-bold px-3 py-1 rounded-full" style={{ background: "#D4A843", color: "#fff" }}>
+                Best Value
+              </div>
+              <p className="text-[10px] uppercase tracking-widest font-bold" style={{ color: "#B8860B" }}>Panthari</p>
+              <p className="font-display text-3xl" style={{ color: "#8B6914" }}>$149</p>
+              <ul className="text-xs space-y-2 text-left">
+                <li>✓ 18K Gold</li>
+                <li>✓ Quilted motif</li>
+                <li className="font-bold" style={{ color: "#8B6914" }}>✓ BUY 1 GET 1 FREE</li>
+                <li className="font-bold" style={{ color: "#8B6914" }}>✓ Free shipping worldwide</li>
+                <li className="font-bold" style={{ color: "#8B6914" }}>✓ 30-day returns</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -211,51 +355,81 @@ const RingLandingPage = () => {
         </div>
       </section>
 
-      {/* Product Details */}
+      {/* Color Variants Showcase */}
       <section className="container mx-auto px-4 py-16 lg:py-24">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <img
-            src={ringDetail}
-            alt="Ring Detail"
-            className="rounded-2xl w-full"
-            loading="lazy"
-            width={1024}
-            height={1024}
-          />
-          <div className="space-y-6">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold">Craftsmanship</p>
-            <h2 className="font-display text-3xl sm:text-4xl tracking-tight">THE QUILTED MOTIF</h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Inspired by the iconic quilted patterns of haute couture, the Panthari Quilted Luxe Ring
-              features a meticulously hand-finished diamond pattern etched into solid 18K white gold.
-              Each facet catches and reflects light, creating a mesmerizing play of brilliance that
-              elevates any outfit.
-            </p>
-            <ul className="space-y-3">
-              {[
-                "Solid 18K White Gold (750/1000 purity)",
-                "Hand-polished quilted motif engraving",
-                "Rhodium-plated for lasting shine",
-                "Hypoallergenic & nickel-free",
-                "Comes in luxury presentation box",
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm">
-                  <span className="w-1.5 h-1.5 bg-foreground rounded-full shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+        <div className="text-center mb-12">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold mb-3">Available In 3 Finishes</p>
+          <h2 className="font-display text-3xl sm:text-4xl tracking-tight">CHOOSE YOUR GOLD</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {colorVariants.map((variant, i) => (
+            <div key={i} className="text-center space-y-4">
+              <div className="aspect-square rounded-2xl overflow-hidden bg-secondary">
+                <img src={variant.images[0]} alt={variant.name} className="w-full h-full object-cover" loading="lazy" width={600} height={600} />
+              </div>
+              <div>
+                <p className="font-display text-lg tracking-tight">{variant.name.toUpperCase()}</p>
+                <p className="text-muted-foreground text-xs">18K {variant.name}</p>
+              </div>
+              <button
+                onClick={() => { handleColorChange(i); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                className="text-xs font-bold uppercase tracking-widest px-6 py-2.5 rounded-lg border border-foreground hover:bg-foreground hover:text-background transition-colors"
+              >
+                Select {variant.name}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Product Details */}
+      <section className="bg-secondary">
+        <div className="container mx-auto px-4 py-16 lg:py-24">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <img
+              src={ringDetail}
+              alt="Ring Detail"
+              className="rounded-2xl w-full"
+              loading="lazy"
+              width={1024}
+              height={1024}
+            />
+            <div className="space-y-6">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold">Craftsmanship</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight">THE QUILTED MOTIF</h2>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Inspired by the iconic quilted patterns of haute couture — the same motif made famous by
+                luxury houses like Chanel — the Panthari Quilted Luxe Ring features a meticulously
+                hand-finished diamond pattern in solid 18K gold. Each facet catches and reflects light,
+                creating a mesmerizing play of brilliance.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Solid 18K Gold — White, Yellow, or Rose (750/1000 purity)",
+                  "Hand-polished quilted motif engraving",
+                  "Professional finishing for lasting shine",
+                  "Hypoallergenic & nickel-free",
+                  "Comes in luxury presentation box",
+                  "Same quilted design as $3,000+ luxury rings",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sm">
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "#D4A843" }} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Social Proof / Reviews */}
-      <section className="bg-secondary py-16 lg:py-24">
+      <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-1 mb-3">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-foreground text-foreground" />
+                <Star key={i} className="w-5 h-5" style={{ fill: "#D4A843", color: "#D4A843" }} />
               ))}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl tracking-tight mb-2">4,892 FIVE-STAR REVIEWS</h2>
@@ -263,10 +437,10 @@ const RingLandingPage = () => {
           </div>
           <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
             {reviews.map((review, i) => (
-              <div key={i} className="bg-background rounded-2xl p-5 space-y-3">
+              <div key={i} className="bg-secondary rounded-2xl p-5 space-y-3">
                 <div className="flex gap-0.5">
                   {[...Array(review.rating)].map((_, j) => (
-                    <Star key={j} className="w-3.5 h-3.5 fill-foreground text-foreground" />
+                    <Star key={j} className="w-3.5 h-3.5" style={{ fill: "#D4A843", color: "#D4A843" }} />
                   ))}
                 </div>
                 <p className="text-sm leading-relaxed">"{review.text}"</p>
@@ -280,43 +454,50 @@ const RingLandingPage = () => {
         </div>
       </section>
 
-      {/* Lifestyle Image + CTA */}
-      <section className="container mx-auto px-4 py-16 lg:py-24">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 order-2 md:order-1">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold">Luxury Made Accessible</p>
-            <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
-              WHY PAY $3,000 WHEN YOU CAN HAVE IT FOR $149?
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Traditional luxury brands charge thousands for the name on the box.
-              At Panthari, we believe fine jewelry should be accessible without compromising quality.
-              Same 18K gold. Same master craftsmanship. A fraction of the price.
-            </p>
-            <div className="bg-secondary rounded-2xl p-6">
-              <div className="flex items-center justify-between text-sm mb-3">
-                <span className="font-semibold">Luxury Brand</span>
-                <span className="line-through text-muted-foreground">$3,000+</span>
+      {/* Lifestyle + CTA */}
+      <section style={{ background: "linear-gradient(180deg, #fdf6e3 0%, #fff 100%)" }}>
+        <div className="container mx-auto px-4 py-16 lg:py-24">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 order-2 md:order-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold">Luxury Made Accessible</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
+                THE $3,000 LOOK.<br />
+                <span style={{ color: "#B8860B" }}>THE $149 PRICE.</span>
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Chanel, Cartier, Tiffany — they charge thousands for the name on the box.
+                At Panthari, we believe fine jewelry should be accessible without compromising quality.
+                Same 18K gold. Same master craftsmanship. Two rings instead of one.
+              </p>
+              <div className="bg-background rounded-2xl p-6 border border-border">
+                <div className="flex items-center justify-between text-sm mb-3">
+                  <span className="font-semibold">Chanel Coco Crush</span>
+                  <span className="text-muted-foreground">$3,000+</span>
+                </div>
+                <div className="w-full h-px bg-border my-2" />
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-bold">Panthari Quilted Luxe</span>
+                  <span className="font-display text-2xl" style={{ color: "#8B6914" }}>$149</span>
+                </div>
+                <div className="w-full h-px bg-border my-3" />
+                <p className="text-[10px] uppercase tracking-wider font-bold" style={{ color: "#B8860B" }}>+ Buy 1 Get 1 Free today</p>
               </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-bold">Panthari</span>
-                <span className="font-display text-2xl">$149</span>
-              </div>
-              <div className="w-full h-px bg-border my-3" />
-              <p className="text-[10px] uppercase tracking-wider text-green-600 font-bold">+ Buy 1 Get 1 Free today</p>
+              <button
+                className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+                style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
+              >
+                CLAIM YOUR RINGS NOW — $149
+              </button>
             </div>
-            <button className="w-full bg-foreground text-background py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
-              CLAIM YOUR 95% DISCOUNT NOW
-            </button>
+            <img
+              src={ringLifestyle}
+              alt="Quilted Luxe Ring in box"
+              className="rounded-2xl w-full order-1 md:order-2"
+              loading="lazy"
+              width={1024}
+              height={1024}
+            />
           </div>
-          <img
-            src={ringLifestyle}
-            alt="Quilted Luxe Ring in box"
-            className="rounded-2xl w-full order-1 md:order-2"
-            loading="lazy"
-            width={1024}
-            height={1024}
-          />
         </div>
       </section>
 
@@ -350,15 +531,18 @@ const RingLandingPage = () => {
         <div className="container mx-auto px-4 text-center space-y-6 max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold opacity-60">Don't miss out</p>
           <h2 className="font-display text-3xl sm:text-5xl tracking-tight">
-            $149 + FREE RING
+            2 RINGS FOR <span style={{ color: "#D4A843" }}>$149</span>
           </h2>
           <p className="text-sm opacity-70 leading-relaxed">
-            This exclusive Buy 1 Get 1 Free offer ends tonight at midnight. Once the timer hits zero,
-            the price goes back to $3,000. Secure your pair now.
+            This exclusive Buy 1 Get 1 Free offer ends tonight at midnight.
+            The same ring at Chanel costs $3,000 for just one. Get two at Panthari for $149.
           </p>
           <CountdownTimer />
-          <button className="bg-background text-foreground py-4 px-12 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity">
-            SHOP NOW — 95% OFF
+          <button
+            className="py-4 px-12 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+            style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
+          >
+            SHOP NOW — 2 FOR $149
           </button>
           <p className="text-[10px] opacity-40 uppercase tracking-wider">
             Free shipping · 30-day returns · Lifetime warranty
@@ -366,13 +550,46 @@ const RingLandingPage = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-foreground text-background border-t border-white/10 py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="font-display text-lg tracking-tight mb-2">PANTHARI</p>
-          <p className="text-[10px] uppercase tracking-widest opacity-40">
-            © 2026 Panthari Fine Jewelry. All rights reserved.
-          </p>
+      {/* Footer with policies */}
+      <footer className="bg-foreground text-background border-t border-white/10">
+        <div className="container mx-auto px-4 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+            <div>
+              <img src={logoWhite} alt="Panthari" className="h-8 mb-4" />
+              <p className="text-xs opacity-50 leading-relaxed">
+                Premium fine jewelry at accessible prices. Same quality, without the luxury markup.
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest font-bold mb-4 opacity-60">Shop</p>
+              <ul className="space-y-2">
+                <li><Link to="/" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Home</Link></li>
+                <li><Link to="/quilted-luxe-ring" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Quilted Luxe Ring</Link></li>
+                <li><Link to="/tracking" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Track Order</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest font-bold mb-4 opacity-60">Policies</p>
+              <ul className="space-y-2">
+                <li><Link to="/policies/shipping" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Shipping Policy</Link></li>
+                <li><Link to="/policies/returns" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Returns & Refunds</Link></li>
+                <li><Link to="/policies/privacy" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Privacy Policy</Link></li>
+                <li><Link to="/policies/terms" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Terms of Service</Link></li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest font-bold mb-4 opacity-60">Connect</p>
+              <ul className="space-y-2">
+                <li><Link to="/auth" className="text-xs opacity-50 hover:opacity-100 transition-opacity">My Account</Link></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-xs opacity-50 hover:opacity-100 transition-opacity flex items-center gap-1.5"><Instagram className="w-3.5 h-3.5" /> Instagram</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-white/10 pt-6 text-center">
+            <p className="text-[10px] uppercase tracking-widest opacity-30">
+              © 2026 Panthari Fine Jewelry. All rights reserved. Not affiliated with Chanel, Cartier, or Tiffany & Co.
+            </p>
+          </div>
         </div>
       </footer>
     </div>
