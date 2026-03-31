@@ -100,7 +100,7 @@ const UpsellCarousel = () => {
   return (
     <div className="mb-3">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Complete your look</p>
+        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">🔥 50% OFF — Complete your look</p>
         <div className="flex gap-1">
           <button onClick={() => scroll(-1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ChevronLeft className="w-3 h-3" />
@@ -115,10 +115,11 @@ const UpsellCarousel = () => {
           const variant = p.node.variants.edges[0]?.node;
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
-          const compareAt = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : Math.ceil((price * 1.45) / 10) * 10;
+          const originalPrice = Math.ceil((price * 2) / 10) * 10;
 
           return (
-            <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden">
+            <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
+              <div className="absolute top-1.5 left-1.5 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-destructive text-destructive-foreground">50% OFF</div>
               <div className="w-full aspect-square bg-secondary overflow-hidden">
                 {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
               </div>
@@ -126,7 +127,7 @@ const UpsellCarousel = () => {
                 <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
                 <div className="flex items-center gap-1 text-[10px] mt-0.5">
                   <span className="font-bold">${price.toFixed(2)}</span>
-                  {compareAt > price && <span className="text-muted-foreground line-through">${compareAt.toFixed(2)}</span>}
+                  <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
                 </div>
                 <button
                   onClick={async () => {
@@ -274,12 +275,6 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                {currentDiscount > 0 && (
-                  <div className="flex justify-between text-sm font-semibold" style={{ color: "#389458" }}>
-                    <span>Total Savings ({currentDiscount}% OFF)</span>
-                    <span>- ${savings.toFixed(2)}</span>
-                  </div>
-                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
