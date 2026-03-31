@@ -245,6 +245,24 @@ const RingLandingPage = () => {
               <CountdownTimer />
             </div>
 
+            {/* Color Selector */}
+            <div>
+              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color — {currentVariant.name}</p>
+              <div className="flex gap-3">
+                {colorVariants.map((variant, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleColorChange(i)}
+                    className={`w-10 h-10 rounded-full border-2 transition-all ${
+                      selectedColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
+                    }`}
+                    style={{ backgroundColor: variant.color }}
+                    title={variant.name}
+                  />
+                ))}
+              </div>
+            </div>
+
             {/* Size Selector */}
             <div>
               <p className="text-xs uppercase tracking-widest font-bold mb-3">Select Size</p>
