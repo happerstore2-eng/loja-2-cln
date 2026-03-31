@@ -3,6 +3,7 @@ import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shop
 import { ProductCard } from "./ProductCard";
 import { Loader2 } from "lucide-react";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 
 const HIDDEN_HANDLES = ["nike-total-90"];
 
@@ -12,9 +13,10 @@ interface Props {
   query?: string;
   id?: string;
   includeExternal?: boolean;
+  includeHome?: boolean;
 }
 
-export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id, includeExternal = false }: Props) => {
+export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id, includeExternal = false, includeHome = false }: Props) => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -26,23 +28,30 @@ export const ProductGrid = ({ title = "ALL SNEAKERS", limit = 20, query, id, inc
           (p: ShopifyProduct) => !HIDDEN_HANDLES.includes(p.node.handle)
         );
         
+        const extras: ShopifyProduct[] = [];
         if (includeExternal) {
-          const externals = externalProducts.map(externalProductToShopifyFormat);
-          setProducts([...externals, ...shopifyProducts]);
-        } else {
-          setProducts(shopifyProducts);
+          extras.push(...externalProducts.map(externalProductToShopifyFormat));
         }
+        if (includeHome) {
+          extras.push(...homeProducts.map(homeProductToShopifyFormat));
+        }
+        setProducts([...extras, ...shopifyProducts]);
       } catch (err) {
         console.error("Failed to fetch products:", err);
+        const extras: ShopifyProduct[] = [];
         if (includeExternal) {
-          setProducts(externalProducts.map(externalProductToShopifyFormat));
+          extras.push(...externalProducts.map(externalProductToShopifyFormat));
         }
+        if (includeHome) {
+          extras.push(...homeProducts.map(homeProductToShopifyFormat));
+        }
+        setProducts(extras);
       } finally {
         setLoading(false);
       }
     };
     fetchProducts();
-  }, [limit, query, includeExternal]);
+  }, [limit, query, includeExternal, includeHome]);
 
   return (
     <section id={id} className="container mx-auto px-4 lg:px-8 py-16 lg:py-24">

@@ -23,8 +23,8 @@ const Index = () => {
         <TrustBadges />
         <NikeMindBanner />
         <FeaturedCollections />
-        <ProductGrid title="TRENDING SNEAKERS" limit={20} id="trending" includeExternal />
-        <ProductGrid title="BEST SELLERS" limit={8} id="best-sellers" />
+        <ProductGrid title="TRENDING SNEAKERS" limit={20} id="trending" includeExternal includeHome />
+        <ProductGrid title="BEST SELLERS" limit={8} id="best-sellers" includeHome />
         <WhyShopSection />
         <TestimonialsSection />
         <InstagramSection />

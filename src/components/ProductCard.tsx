@@ -28,12 +28,15 @@ export const ProductCard = ({ product }: Props) => {
 
   // Check if this is an external product
   const isExternal = node.id.startsWith("gid://external/");
+  const isHomeProduct = node.id.startsWith("gid://home/");
   const externalProduct = isExternal
     ? externalProducts.find(p => `gid://external/${p.handle}` === node.id)
     : null;
 
   const productUrl = isExternal && externalProduct
     ? `/product/external/${externalProduct.handle}`
+    : isHomeProduct
+    ? `/product/${node.handle}`
     : `/product/${node.handle}`;
 
   const handleAddToCart = async (e: React.MouseEvent) => {
