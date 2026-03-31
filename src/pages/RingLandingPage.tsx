@@ -164,7 +164,7 @@ const RingLandingPage = () => {
           {/* Product Info */}
           <div className="space-y-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-semibold">Panthari Fine Jewelry</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-semibold">CHANEL × Panthari</p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-3">
                 COCO CRUSH RING
               </h1>
