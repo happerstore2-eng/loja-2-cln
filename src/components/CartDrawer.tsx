@@ -77,22 +77,28 @@ const UpsellCarousel = () => {
     const fetchUpsells = async () => {
       try {
         const cartIds = cartItems.map(i => i.product.node.id);
-        // External products (Nike Mind) first
-        const externalUpsells: ShopifyProduct[] = externalProducts
-          .map(p => externalProductToShopifyFormat(p))
-          .filter(p => !cartIds.includes(p.node.id));
-        // Home products (Nike, Adidas, NB, On)
+        const hasExternalItems = cartItems.some(i => i.isExternalProduct);
+
+        // If cart has Mind 001 items, only show other Mind 001 as upsell
+        if (hasExternalItems) {
+          const externalUpsells: ShopifyProduct[] = externalProducts
+            .map(p => externalProductToShopifyFormat(p))
+            .filter(p => !cartIds.includes(p.node.id));
+          setProducts(externalUpsells);
+          return;
+        }
+
+        // Otherwise show home + shopify products
         const homeUpsells: ShopifyProduct[] = homeProducts
           .map(p => homeProductToShopifyFormat(p))
           .filter(p => !cartIds.includes(p.node.id));
-        // Then Shopify products
         let shopifyUpsells: ShopifyProduct[] = [];
         try {
           const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
           shopifyUpsells = (data?.data?.products?.edges || [])
             .filter((p: ShopifyProduct) => !cartIds.includes(p.node.id));
         } catch { /* API may be down */ }
-        setProducts([...externalUpsells, ...homeUpsells, ...shopifyUpsells].slice(0, 12));
+        setProducts([...homeUpsells, ...shopifyUpsells].slice(0, 12));
       } catch { /* silent */ }
     };
     fetchUpsells();
