@@ -30,6 +30,24 @@ const colorVariants = [
 
 const sizes = ["5", "6", "7", "8", "9", "10", "11"];
 
+const CHECKOUT_DOMAIN = "ptgbrg-4e.myshopify.com";
+
+// Variant IDs from Shopify (Color × Size)
+const RING_VARIANTS: Record<string, Record<string, number>> = {
+  "White Gold": {
+    "5": 43155451510874, "6": 43155451543642, "7": 43155451576410,
+    "8": 43155451609178, "9": 43155451641946, "10": 43155451674714, "11": 43155451707482,
+  },
+  "Yellow Gold": {
+    "5": 43155451740250, "6": 43155451773018, "7": 43155451805786,
+    "8": 43155451838554, "9": 43155451871322, "10": 43155451904090, "11": 43155451936858,
+  },
+  "Beige Gold": {
+    "5": 43155451969626, "6": 43155452002394, "7": 43155452035162,
+    "8": 43155452067930, "9": 43155452100698, "10": 43155452133466, "11": 43155452166234,
+  },
+};
+
 const luxuryBrands = [
   "CHANEL", "CARTIER", "TIFFANY & CO.", "BVLGARI", "VAN CLEEF & ARPELS", "HERMÈS", "CHOPARD", "PIAGET"
 ];
