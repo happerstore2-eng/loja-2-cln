@@ -31,7 +31,7 @@ const reviews = [
 ];
 
 const faqs = [
-  { q: "Is this real 18K gold?", a: "Yes. Every Panthari Quilted Luxe Ring is crafted from genuine 18K gold (white, yellow, or rose) with professional finishing for lasting brilliance." },
+  { q: "Is this real 18K gold?", a: "Yes. Every Panthari Coco Crush Ring is crafted from genuine 18K gold (white, yellow, or rose) with professional finishing for lasting brilliance." },
   { q: "How does the Buy 1 Get 1 Free work?", a: "Simply select your size and color, then add to cart. Your second ring (same or different size/color) will be added automatically at checkout — completely free." },
   { q: "How does this compare to the Chanel Coco Crush?", a: "Our ring features the same iconic quilted motif in genuine 18K gold. The key difference? Chanel charges $3,000+ for brand prestige. We offer the same quality craftsmanship at a fraction of the cost." },
   { q: "What if it doesn't fit?", a: "We offer free 30-day returns and exchanges. If the size isn't right, we'll swap it at no cost." },
@@ -140,7 +140,7 @@ const RingLandingPage = () => {
             <div className="aspect-square bg-secondary rounded-2xl overflow-hidden">
               <img
                 src={currentImages[selectedImage]}
-                alt={`Panthari Quilted Luxe Ring - ${currentVariant.name}`}
+                alt={`Panthari Coco Crush Ring - ${currentVariant.name}`}
                 className="w-full h-full object-cover"
                 width={1024}
                 height={1024}
@@ -166,7 +166,7 @@ const RingLandingPage = () => {
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-semibold">Panthari Fine Jewelry</p>
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-3">
-                QUILTED LUXE RING
+                COCO CRUSH RING
               </h1>
               <p className="text-muted-foreground text-sm">Quilted motif · Small version · 18K {currentVariant.name}</p>
             </div>
@@ -335,7 +335,7 @@ const RingLandingPage = () => {
             BUY ONE, GET ONE FREE
           </h2>
           <p className="max-w-lg mx-auto text-sm opacity-70 leading-relaxed">
-            For a limited time, every Quilted Luxe Ring comes with a complimentary second ring.
+            For a limited time, every Coco Crush Ring comes with a complimentary second ring.
             Gift it, stack it, or keep it as a spare. This offer won't last.
           </p>
           <img
@@ -393,7 +393,7 @@ const RingLandingPage = () => {
               <h2 className="font-display text-3xl sm:text-4xl tracking-tight">THE QUILTED MOTIF</h2>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Inspired by the iconic quilted patterns of haute couture — the same motif made famous by
-                luxury houses like Chanel — the Panthari Quilted Luxe Ring features a meticulously
+                luxury houses like Chanel — the Panthari Coco Crush Ring features a meticulously
                 hand-finished diamond pattern in solid 18K gold. Each facet catches and reflects light,
                 creating a mesmerizing play of brilliance.
               </p>
@@ -485,7 +485,7 @@ const RingLandingPage = () => {
             </div>
             <img
               src={ringLifestyle}
-              alt="Quilted Luxe Ring in box"
+              alt="Coco Crush Ring in box"
               className="rounded-2xl w-full order-1 md:order-2"
               loading="lazy"
               width={1024}
@@ -558,7 +558,7 @@ const RingLandingPage = () => {
               <p className="text-[10px] uppercase tracking-widest font-bold mb-4 opacity-60">Shop</p>
               <ul className="space-y-2">
                 <li><Link to="/" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Home</Link></li>
-                <li><Link to="/quilted-luxe-ring" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Quilted Luxe Ring</Link></li>
+                <li><Link to="/quilted-luxe-ring" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Coco Crush Ring</Link></li>
                 <li><Link to="/tracking" className="text-xs opacity-50 hover:opacity-100 transition-opacity">Track Order</Link></li>
               </ul>
             </div>
