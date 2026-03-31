@@ -88,13 +88,12 @@ const LuxuryBrandsMarquee = () => {
           style={{ width: `${doubled.length * 180}px` }}
         >
           {doubled.map((brand, i) => (
-            <img
+            <span
               key={i}
-              src={brand.logo}
-              alt={brand.name}
-              className="h-6 sm:h-8 w-auto object-contain opacity-40 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
-              loading="lazy"
-            />
+              className="text-sm sm:text-base font-serif tracking-[0.2em] text-muted-foreground/50 hover:text-foreground/80 transition-all duration-300 whitespace-nowrap select-none"
+            >
+              {brand}
+            </span>
           ))}
         </div>
       </div>
