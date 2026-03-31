@@ -93,6 +93,63 @@ export const externalProducts: ExternalProduct[] = [
       { id: 43074569863258, title: "US 12 | UK 11" },
     ],
   },
+  {
+    handle: "coco-crush-white-gold",
+    title: "Coco Crush Ring — White Gold",
+    description: "Quilted motif, small version, 18K white gold. Inspired by the iconic Chanel Coco Crush collection.",
+    vendor: "Panthari",
+    productType: "Rings",
+    price: 149,
+    compareAt: 249,
+    images: [
+      "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-default-j10570-9580962709534.jpg",
+      "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-face-trois-quart-j10570-9563640234014.jpg",
+    ],
+    variants: [
+      { id: 43155451510874, title: "5" }, { id: 43155451543642, title: "6" },
+      { id: 43155451576410, title: "7" }, { id: 43155451609178, title: "8" },
+      { id: 43155451641946, title: "9" }, { id: 43155451674714, title: "10" },
+      { id: 43155451707482, title: "11" },
+    ],
+  },
+  {
+    handle: "coco-crush-yellow-gold",
+    title: "Coco Crush Ring — Yellow Gold",
+    description: "Quilted motif, small version, 18K yellow gold. Inspired by the iconic Chanel Coco Crush collection.",
+    vendor: "Panthari",
+    productType: "Rings",
+    price: 149,
+    compareAt: 249,
+    images: [
+      "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-default-j10571-9585756241950.jpg",
+      "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-face-trois-quart-j10571-9563661205534.jpg",
+    ],
+    variants: [
+      { id: 43155451740250, title: "5" }, { id: 43155451773018, title: "6" },
+      { id: 43155451805786, title: "7" }, { id: 43155451838554, title: "8" },
+      { id: 43155451871322, title: "9" }, { id: 43155451904090, title: "10" },
+      { id: 43155451936858, title: "11" },
+    ],
+  },
+  {
+    handle: "coco-crush-beige-gold",
+    title: "Coco Crush Ring — Beige Gold",
+    description: "Quilted motif, small version, 18K beige (rose) gold. Inspired by the iconic Chanel Coco Crush collection.",
+    vendor: "Panthari",
+    productType: "Rings",
+    price: 149,
+    compareAt: 249,
+    images: [
+      "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-default-j10817-9586460033054.jpg",
+      "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-face-trois-quart-j10817-9563664089118.jpg",
+    ],
+    variants: [
+      { id: 43155451969626, title: "5" }, { id: 43155452002394, title: "6" },
+      { id: 43155452035162, title: "7" }, { id: 43155452067930, title: "8" },
+      { id: 43155452100698, title: "9" }, { id: 43155452133466, title: "10" },
+      { id: 43155452166234, title: "11" },
+    ],
+  },
 ];
 
 export function getExternalProductByHandle(handle: string): ExternalProduct | undefined {
