@@ -216,23 +216,6 @@ const RingLandingPage = () => {
                 <span className="text-xs text-muted-foreground font-medium">4.9 · 2,847 reviews</span>
               </div>
 
-            {/* Color Selector */}
-            <div>
-              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color — {currentVariant.name}</p>
-              <div className="flex gap-3">
-                {colorVariants.map((variant, i) => (
-                  <button
-                    key={i}
-                    onClick={() => handleColorChange(i)}
-                    className={`w-10 h-10 rounded-full border-2 transition-all ${
-                      selectedColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
-                    }`}
-                    style={{ backgroundColor: variant.color }}
-                    title={variant.name}
-                  />
-                ))}
-              </div>
-            </div>
 
             {/* Price */}
             <div className="rounded-2xl p-6 space-y-3" style={{ background: "linear-gradient(135deg, #fdf6e3, #f5e6c8)" }}>
@@ -260,6 +243,24 @@ const RingLandingPage = () => {
                 <Clock className="w-3.5 h-3.5" /> Offer expires in
               </p>
               <CountdownTimer />
+            </div>
+
+            {/* Color Selector */}
+            <div>
+              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color — {currentVariant.name}</p>
+              <div className="flex gap-3">
+                {colorVariants.map((variant, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleColorChange(i)}
+                    className={`w-10 h-10 rounded-full border-2 transition-all ${
+                      selectedColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
+                    }`}
+                    style={{ backgroundColor: variant.color }}
+                    title={variant.name}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Size Selector */}
