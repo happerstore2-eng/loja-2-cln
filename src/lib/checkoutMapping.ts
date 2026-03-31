@@ -87,7 +87,7 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}`;
+  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}?discount=ONEFREE`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
