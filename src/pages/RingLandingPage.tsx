@@ -328,6 +328,17 @@ const RingLandingPage = () => {
 
             {/* CTA */}
             <button
+              onClick={() => {
+                const mainColor = colorVariants[selectedColor].name;
+                const bonusColorName = colorVariants[bonusColor].name;
+                const mainId = RING_VARIANTS[mainColor]?.[selectedSize];
+                const bonusId = RING_VARIANTS[bonusColorName]?.[bonusSize];
+                if (mainId && bonusId) {
+                  window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${mainId}:1,${bonusId}:1`;
+                } else if (mainId) {
+                  window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${mainId}:1`;
+                }
+              }}
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
