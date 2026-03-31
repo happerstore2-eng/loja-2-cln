@@ -19,12 +19,7 @@ const colorVariants = [
 const sizes = ["5", "6", "7", "8", "9", "10", "11"];
 
 const luxuryBrands = [
-  { name: "Chanel", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Chanel_logo_interlocking_cs.svg/200px-Chanel_logo_interlocking_cs.svg.png" },
-  { name: "Cartier", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Cartier_logo.svg/200px-Cartier_logo.svg.png" },
-  { name: "Tiffany & Co.", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Tiffany_%26_Co._Logo.svg/200px-Tiffany_%26_Co._Logo.svg.png" },
-  { name: "Bvlgari", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Bulgari_logo.svg/200px-Bulgari_logo.svg.png" },
-  { name: "Van Cleef & Arpels", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Van_Cleef_%26_Arpels_logo.svg/200px-Van_Cleef_%26_Arpels_logo.svg.png" },
-  { name: "Hermès", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Herm%C3%A8s_logo.svg/200px-Herm%C3%A8s_logo.svg.png" },
+  "CHANEL", "CARTIER", "TIFFANY & CO.", "BVLGARI", "VAN CLEEF & ARPELS", "HERMÈS", "CHOPARD", "PIAGET"
 ];
 
 const reviews = [
