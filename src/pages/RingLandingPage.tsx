@@ -118,6 +118,8 @@ const RingLandingPage = () => {
   const [selectedColor, setSelectedColor] = useState(0);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [bonusColor, setBonusColor] = useState(0);
+  const [bonusSize, setBonusSize] = useState("7");
 
   const currentVariant = colorVariants[selectedColor];
   const currentImages = currentVariant.images;
@@ -181,7 +183,15 @@ const RingLandingPage = () => {
                 COCO CRUSH RING
               </h1>
               <p className="text-muted-foreground text-sm">Quilted motif · Small version · 18K {currentVariant.name}</p>
+              <div className="flex items-center gap-2 mt-2">
+                <div className="flex">
+                  {[1,2,3,4,5].map(s => (
+                    <Star key={s} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
+                  ))}
+              </div>
             </div>
+                <span className="text-xs text-muted-foreground font-medium">4.9 · 2,847 reviews</span>
+              </div>
 
             {/* Color Selector */}
             <div>
@@ -246,6 +256,55 @@ const RingLandingPage = () => {
                     {size}
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* FREE Bonus Ring Selector */}
+            <div className="rounded-2xl border-2 border-dashed p-5 space-y-4" style={{ borderColor: "#D4A843" }}>
+              <div className="flex items-center gap-2">
+                <Gift className="w-5 h-5" style={{ color: "#8B6914" }} />
+                <p className="text-sm font-bold uppercase tracking-wider" style={{ color: "#8B6914" }}>Your FREE Bonus Ring</p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest font-bold mb-2">Bonus Color — {colorVariants[bonusColor].name}</p>
+                <div className="flex gap-2">
+                  {colorVariants.map((variant, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setBonusColor(i)}
+                      className={`w-8 h-8 rounded-full border-2 transition-all ${
+                        bonusColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
+                      }`}
+                      style={{ backgroundColor: variant.color }}
+                      title={variant.name}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest font-bold mb-2">Bonus Size</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {sizes.map((size) => (
+                    <button
+                      key={size}
+                      onClick={() => setBonusSize(size)}
+                      className={`w-10 h-10 rounded-lg border-2 text-xs font-semibold transition-all ${
+                        bonusSize === size
+                          ? "border-foreground bg-foreground text-background"
+                          : "border-border hover:border-foreground"
+                      }`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-center gap-3 pt-1">
+                <img src={colorVariants[bonusColor].images[0]} alt="Bonus ring" className="w-14 h-14 rounded-lg object-cover" />
+                <div>
+                  <p className="text-xs font-bold">Coco Crush Ring — {colorVariants[bonusColor].name}</p>
+                  <p className="text-[10px] text-muted-foreground">Size {bonusSize} · <span className="line-through">$149</span> <span className="font-bold" style={{ color: "#8B6914" }}>FREE</span></p>
+                </div>
               </div>
             </div>
 
