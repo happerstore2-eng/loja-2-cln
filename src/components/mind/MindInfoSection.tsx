@@ -20,7 +20,7 @@ const features = [
   {
     icon: Footprints,
     badge: "ALL-DAY COMFORT",
-    image: solarRed,
+    image: infoImages[1],
     points: [
       "👟 Lightweight feel for daily use",
       "Soft, comfortable step",
