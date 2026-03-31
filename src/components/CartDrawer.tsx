@@ -81,11 +81,18 @@ const UpsellCarousel = () => {
         const externalUpsells: ShopifyProduct[] = externalProducts
           .map(p => externalProductToShopifyFormat(p))
           .filter(p => !cartIds.includes(p.node.id));
+        // Home products (Nike, Adidas, NB, On)
+        const homeUpsells: ShopifyProduct[] = homeProducts
+          .map(p => homeProductToShopifyFormat(p))
+          .filter(p => !cartIds.includes(p.node.id));
         // Then Shopify products
-        const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
-        const shopifyUpsells: ShopifyProduct[] = (data?.data?.products?.edges || [])
-          .filter((p: ShopifyProduct) => !cartIds.includes(p.node.id));
-        setProducts([...externalUpsells, ...shopifyUpsells].slice(0, 10));
+        let shopifyUpsells: ShopifyProduct[] = [];
+        try {
+          const data = await storefrontApiRequest(PRODUCTS_QUERY, { first: 10 });
+          shopifyUpsells = (data?.data?.products?.edges || [])
+            .filter((p: ShopifyProduct) => !cartIds.includes(p.node.id));
+        } catch { /* API may be down */ }
+        setProducts([...externalUpsells, ...homeUpsells, ...shopifyUpsells].slice(0, 12));
       } catch { /* silent */ }
     };
     fetchUpsells();
