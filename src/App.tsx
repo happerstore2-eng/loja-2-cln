@@ -46,6 +46,7 @@ const AppContent = () => {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
       <Route path="/collection/:slug" element={<CollectionPage />} />
+      <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>

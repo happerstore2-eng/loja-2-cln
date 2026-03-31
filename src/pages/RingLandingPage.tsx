@@ -129,8 +129,8 @@ const RingLandingPage = () => {
                 <span className="bg-destructive text-destructive-foreground text-xs font-bold px-2.5 py-1 rounded-full">95% OFF</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
-                <Gift className="w-4 h-4 text-green-600" />
-                <span className="font-semibold text-green-600">BUY 1 GET 1 FREE — Second ring ships with your order</span>
+                <Gift className="w-4 h-4 text-emerald-600" />
+                <span className="font-semibold text-emerald-600">BUY 1 GET 1 FREE — Second ring ships with your order</span>
               </div>
               <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $2,851 · Today only</p>
             </div>
