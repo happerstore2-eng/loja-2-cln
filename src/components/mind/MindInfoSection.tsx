@@ -1,8 +1,8 @@
 import { Rocket, Footprints, Zap } from "lucide-react";
 const infoImages = [
-  "https://i.pinimg.com/736x/a8/2f/52/a82f520a38e470fac6dfce9efcad0655.jpg",
-  "https://i.pinimg.com/736x/c7/7b/e0/c77be055ce0459743f87504389c961b9.jpg",
-  "https://i.pinimg.com/736x/0e/4b/f9/0e4bf969a5a5edc2696fd11cff6f45b9.jpg",
+  "https://i.ytimg.com/vi/f2CL1HUl4vU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDYotyhkiuDDeT-CATFhv9TBDqGZg",
+  "https://media.about.nike.com/image-downloads/444c6738-37bd-4506-9205-fd836f2b6456/nike-mind-1.jpg",
+  "https://i.redd.it/o-que-acharam-do-nike-mind-001-v0-4222ex0rffcg1.png?width=1070&format=png&auto=webp&s=7e5960c152180a627502c717df5417015d3e1ec4",
 ];
 
 const features = [
