@@ -78,9 +78,10 @@ const UpsellCarousel = () => {
       try {
         const cartIds = cartItems.map(i => i.product.node.id);
         const hasExternalItems = cartItems.some(i => i.isExternalProduct);
+        const isOnMindPage = window.location.pathname.includes('nike-mind');
 
-        // If cart has Mind 001 items, only show other Mind 001 as upsell
-        if (hasExternalItems) {
+        // If cart has Mind 001 items OR user is on Mind page, only show Mind 001 as upsell
+        if (hasExternalItems || isOnMindPage) {
           const externalUpsells: ShopifyProduct[] = externalProducts
             .map(p => externalProductToShopifyFormat(p))
             .filter(p => !cartIds.includes(p.node.id));
