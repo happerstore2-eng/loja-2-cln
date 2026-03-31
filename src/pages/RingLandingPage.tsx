@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown, Instagram } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
 import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
 import ringBogo from "@/assets/ring/ring-bogo.jpg";
 import logoWhite from "@/assets/logo-white.png";
+import { useCartStore } from "@/stores/cartStore";
+import { CartDrawer } from "@/components/CartDrawer";
 
 const colorVariants = [
   { name: "White Gold", color: "#C0C0C0", images: [
@@ -160,7 +162,10 @@ const RingLandingPage = () => {
           <Link to="/">
             <img src={logoWhite} alt="Panthari" className="h-8 invert dark:invert-0" />
           </Link>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">Fine Jewelry Collection</span>
+          <div className="flex items-center gap-4">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold hidden sm:block">Fine Jewelry Collection</span>
+            <CartDrawer />
+          </div>
         </div>
       </header>
 
@@ -328,15 +333,46 @@ const RingLandingPage = () => {
 
             {/* CTA */}
             <button
-              onClick={() => {
+              onClick={async () => {
                 const mainColor = colorVariants[selectedColor].name;
                 const bonusColorName = colorVariants[bonusColor].name;
                 const mainId = RING_VARIANTS[mainColor]?.[selectedSize];
                 const bonusId = RING_VARIANTS[bonusColorName]?.[bonusSize];
-                if (mainId && bonusId) {
-                  window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${mainId}:1,${bonusId}:1`;
-                } else if (mainId) {
-                  window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${mainId}:1`;
+                const { addItem } = useCartStore.getState();
+
+                const makeRingProduct = (colorIdx: number, size: string, variantNumericId: number, isFree: boolean) => ({
+                  product: {
+                    node: {
+                      id: `ring-${colorVariants[colorIdx].name}-${size}`,
+                      title: `Coco Crush Ring — ${colorVariants[colorIdx].name}`,
+                      description: "18K Gold Quilted Motif Ring",
+                      handle: `coco-crush-ring-${colorVariants[colorIdx].name.toLowerCase().replace(/\s/g, '-')}`,
+                      vendor: "Panthari",
+                      productType: "Ring",
+                      tags: ["ring", "jewelry"],
+                      images: { edges: [{ node: { url: colorVariants[colorIdx].images[0], altText: colorVariants[colorIdx].name } }] },
+                      variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
+                      options: [{ name: "Color", values: ["White Gold", "Yellow Gold", "Beige Gold"] }, { name: "Size", values: sizes }],
+                      priceRange: { minVariantPrice: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" } },
+                    }
+                  } as any,
+                  variantId: `gid://shopify/ProductVariant/${variantNumericId}`,
+                  checkoutVariantId: `gid://shopify/ProductVariant/${variantNumericId}`,
+                  variantTitle: `${colorVariants[colorIdx].name} / ${size}`,
+                  price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" },
+                  quantity: 1,
+                  selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }],
+                  isExternalProduct: true,
+                });
+
+                if (mainId) {
+                  await addItem(makeRingProduct(selectedColor, selectedSize, mainId, false));
+                }
+                if (bonusId && bonusId !== mainId) {
+                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
+                } else if (bonusId && bonusId === mainId) {
+                  // Same variant, just increase qty handled by store
+                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
                 }
               }}
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
