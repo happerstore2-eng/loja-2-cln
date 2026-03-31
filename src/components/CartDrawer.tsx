@@ -4,6 +4,7 @@ import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRi
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 
 /* ── Discount tiers ── */
 const TIERS = [
