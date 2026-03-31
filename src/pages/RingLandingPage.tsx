@@ -162,7 +162,10 @@ const RingLandingPage = () => {
           <Link to="/">
             <img src={logoWhite} alt="Panthari" className="h-8 invert dark:invert-0" />
           </Link>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">Fine Jewelry Collection</span>
+          <div className="flex items-center gap-4">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold hidden sm:block">Fine Jewelry Collection</span>
+            <CartDrawer />
+          </div>
         </div>
       </header>
 
