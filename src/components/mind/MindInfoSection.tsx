@@ -9,7 +9,7 @@ const features = [
   {
     icon: Rocket,
     badge: "NEW RELEASE",
-    image: blackChrome,
+    image: infoImages[0],
     points: [
       "🔥 One of the newest standout drops at Panthari",
       "Clean futuristic look",
