@@ -345,12 +345,17 @@ const RingLandingPage = () => {
                     node: {
                       id: `ring-${colorVariants[colorIdx].name}-${size}`,
                       title: `Coco Crush Ring — ${colorVariants[colorIdx].name}`,
+                      description: "18K Gold Quilted Motif Ring",
                       handle: `coco-crush-ring-${colorVariants[colorIdx].name.toLowerCase().replace(/\s/g, '-')}`,
+                      vendor: "Panthari",
+                      productType: "Ring",
+                      tags: ["ring", "jewelry"],
                       images: { edges: [{ node: { url: colorVariants[colorIdx].images[0], altText: colorVariants[colorIdx].name } }] },
                       variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
+                      options: [{ name: "Color", values: ["White Gold", "Yellow Gold", "Beige Gold"] }, { name: "Size", values: sizes }],
                       priceRange: { minVariantPrice: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" } },
                     }
-                  },
+                  } as any,
                   variantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   checkoutVariantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   variantTitle: `${colorVariants[colorIdx].name} / ${size}`,
