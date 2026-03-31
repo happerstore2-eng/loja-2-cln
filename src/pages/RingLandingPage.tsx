@@ -7,13 +7,25 @@ import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
 import ringBogo from "@/assets/ring/ring-bogo.jpg";
 import logoWhite from "@/assets/logo-white.png";
 
-const CHANEL_GOLD = "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-default-j10571-9585756241950.jpg";
-const CHANEL_ROSE = "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-quilted-motif-small-version-18k-beige-gold-packshot-default-j10817-9528005697566.jpg";
-
 const colorVariants = [
-  { name: "White Gold", color: "#C0C0C0", images: [ringHero, ringDetail, ringLifestyle, ringBogo] },
-  { name: "Yellow Gold", color: "#D4A843", images: [CHANEL_GOLD, ringDetail, ringLifestyle, ringBogo] },
-  { name: "Rose Gold", color: "#B76E79", images: [CHANEL_ROSE, ringDetail, ringLifestyle, ringBogo] },
+  { name: "White Gold", color: "#C0C0C0", images: [
+    "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-default-j10570-9580962709534.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-face-trois-quart-j10570-9563640234014.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-plat-j10570-9563660943390.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-motif-j10570-9563663204382.jpg",
+  ]},
+  { name: "Yellow Gold", color: "#D4A843", images: [
+    "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-default-j10571-9585756241950.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-face-trois-quart-j10571-9563661205534.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-plat-j10571-9563641315358.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-motif-j10571-9563661664286.jpg",
+  ]},
+  { name: "Beige Gold", color: "#B76E79", images: [
+    "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-default-j10817-9586460033054.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-face-trois-quart-j10817-9563664089118.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-plat-j10817-9563661008926.jpg",
+    "https://www.chanel.com/images//t_one///q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-motif-j10817-9563664416798.jpg",
+  ]},
 ];
 
 const sizes = ["5", "6", "7", "8", "9", "10", "11"];
