@@ -30,7 +30,7 @@ const colorVariants = [
 
 const sizes = ["5", "6", "7", "8", "9", "10", "11"];
 
-const CHECKOUT_DOMAIN = "ptgbrg-4e.myshopify.com";
+const CHECKOUT_DOMAIN = "pantharisports.com";
 
 // Variant IDs from Shopify (Color × Size)
 const RING_VARIANTS: Record<string, Record<string, number>> = {
