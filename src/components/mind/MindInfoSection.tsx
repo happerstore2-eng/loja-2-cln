@@ -1,7 +1,9 @@
 import { Rocket, Footprints, Zap } from "lucide-react";
-import blackChrome from "@/assets/mnd001/black-chrome-1.webp";
-import solarRed from "@/assets/mnd001/solar-red-1.webp";
-import smokeGrey from "@/assets/mnd001/smoke-grey-1.webp";
+const infoImages = [
+  "https://i.pinimg.com/736x/a8/2f/52/a82f520a38e470fac6dfce9efcad0655.jpg",
+  "https://i.pinimg.com/736x/c7/7b/e0/c77be055ce0459743f87504389c961b9.jpg",
+  "https://i.pinimg.com/736x/0e/4b/f9/0e4bf969a5a5edc2696fd11cff6f45b9.jpg",
+];
 
 const features = [
   {
