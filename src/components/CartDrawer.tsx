@@ -115,7 +115,8 @@ const UpsellCarousel = () => {
           const variant = p.node.variants.edges[0]?.node;
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
-          const compareAt = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : Math.ceil((price * 1.45) / 10) * 10;
+          const originalPrice = price * 2;
+          const displayPrice = price;
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden">
