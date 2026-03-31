@@ -188,7 +188,8 @@ const RingLandingPage = () => {
                   {[1,2,3,4,5].map(s => (
                     <Star key={s} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
                   ))}
-                </div>
+              </div>
+            </div>
                 <span className="text-xs text-muted-foreground font-medium">4.9 · 2,847 reviews</span>
               </div>
 
