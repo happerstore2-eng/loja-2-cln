@@ -274,12 +274,6 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                {currentDiscount > 0 && (
-                  <div className="flex justify-between text-sm font-semibold" style={{ color: "#389458" }}>
-                    <span>Total Savings ({currentDiscount}% OFF)</span>
-                    <span>- ${savings.toFixed(2)}</span>
-                  </div>
-                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
