@@ -9,34 +9,33 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface Props { orderNumber?: string; customerName?: string; trackingCode?: string; trackingUrl?: string }
 
 const OrderShippedEmail = ({ orderNumber = 'PTH-00000', customerName, trackingCode, trackingUrl }: Props) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} foi enviado! 🚀</Preview>
+    <Preview>Order {orderNumber} has been shipped! 🚀</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Pedido Enviado! 🚀</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi despachado e entregue ao transportador internacional.</Text>
+        <Heading style={h1}>Order Shipped! 🚀</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Your order <strong>{orderNumber}</strong> has been dispatched and handed to the international carrier.</Text>
         {trackingCode && (
           <Section style={trackingSection}>
-            <Text style={trackingLabel}>CÓDIGO DE RASTREIO</Text>
+            <Text style={trackingLabel}>TRACKING CODE</Text>
             <Text style={trackingCodeStyle}>{trackingCode}</Text>
           </Section>
         )}
         <Section style={stepsSection}>
-          <Text style={stepDone}>✅ Pedido recebido</Text>
-          <Text style={stepDone}>✅ Pagamento confirmado</Text>
-          <Text style={stepDone}>✅ Separado e embalado</Text>
-          <Text style={stepDone}>✅ Controle de qualidade aprovado</Text>
-          <Text style={stepActive}>🔄 Entregue ao transportador</Text>
-          <Text style={stepPending}>⬜ Em trânsito internacional</Text>
-          <Text style={stepPending}>⬜ Desembaraço aduaneiro</Text>
-          <Text style={stepPending}>⬜ Em rota de entrega</Text>
+          <Text style={stepDone}>✅ Order confirmed & prepared</Text>
+          <Text style={stepDone}>✅ Quality inspection passed</Text>
+          <Text style={stepDone}>✅ Packed & sealed</Text>
+          <Text style={stepActive}>🔄 Handed to carrier</Text>
+          <Text style={stepPending}>⬜ In transit</Text>
+          <Text style={stepPending}>⬜ Customs clearance</Text>
+          <Text style={stepPending}>⬜ Out for delivery</Text>
         </Section>
-        {trackingUrl && <Button style={button} href={trackingUrl}>Rastrear Pedido</Button>}
-        <Text style={text}>O prazo estimado de entrega é de 10-20 dias úteis. Enviaremos novas atualizações conforme seu pedido avançar.</Text>
-        <Text style={footer}>Equipe {SITE_NAME} · pantharisports.com</Text>
+        {trackingUrl && <Button style={button} href={trackingUrl}>Track Order</Button>}
+        <Text style={text}>Estimated delivery is 10-20 business days. We'll send you updates as your order progresses.</Text>
+        <Text style={footer}>Team {SITE_NAME} · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -44,9 +43,9 @@ const OrderShippedEmail = ({ orderNumber = 'PTH-00000', customerName, trackingCo
 
 export const template = {
   component: OrderShippedEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} foi enviado!`,
-  displayName: 'Pedido enviado',
-  previewData: { orderNumber: 'PTH-29481', customerName: 'João', trackingCode: 'PTH29481BR', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} has been shipped!`,
+  displayName: 'Order shipped',
+  previewData: { orderNumber: 'PTH-29481', customerName: 'John', trackingCode: 'PTH29481US', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }

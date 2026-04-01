@@ -7,16 +7,16 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface MagicLinkEmailProps { siteName: string; confirmationUrl: string }
 
 export const MagicLinkEmail = ({ siteName, confirmationUrl }: MagicLinkEmailProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Seu link de login na Panthari</Preview>
+    <Preview>Your login link for Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Link de Login</Heading>
-        <Text style={text}>Clique no botão abaixo para entrar na sua conta. Este link expira em breve.</Text>
-        <Button style={button} href={confirmationUrl}>Entrar</Button>
-        <Text style={footer}>Se você não solicitou este link, ignore este e-mail.</Text>
+        <Heading style={h1}>Login Link</Heading>
+        <Text style={text}>Click the button below to sign in to your account. This link will expire shortly.</Text>
+        <Button style={button} href={confirmationUrl}>Sign In</Button>
+        <Text style={footer}>If you didn't request this link, you can safely ignore this email.</Text>
       </Container>
     </Body>
   </Html>

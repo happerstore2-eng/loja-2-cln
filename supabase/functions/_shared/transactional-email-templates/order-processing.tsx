@@ -9,24 +9,24 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface Props { orderNumber?: string; customerName?: string }
 
 const OrderProcessingEmail = ({ orderNumber = 'PTH-00000', customerName }: Props) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} está sendo preparado</Preview>
+    <Preview>Order {orderNumber} is being prepared</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Pedido em Preparação 📦</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi enviado ao nosso centro de fulfillment e está sendo preparado com cuidado.</Text>
+        <Heading style={h1}>Order Being Prepared 📦</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Your order <strong>{orderNumber}</strong> has been sent to our fulfillment center and is being carefully prepared.</Text>
         <Section style={stepsSection}>
-          <Text style={stepDone}>✅ Pedido recebido</Text>
-          <Text style={stepDone}>✅ Pagamento confirmado</Text>
-          <Text style={stepActive}>🔄 Separação e empacotamento</Text>
-          <Text style={stepPending}>⬜ Controle de qualidade</Text>
-          <Text style={stepPending}>⬜ Enviado ao transportador</Text>
+          <Text style={stepDone}>✅ Order received</Text>
+          <Text style={stepDone}>✅ Payment confirmed</Text>
+          <Text style={stepActive}>🔄 Picking & packing</Text>
+          <Text style={stepPending}>⬜ Quality inspection</Text>
+          <Text style={stepPending}>⬜ Handed to carrier</Text>
         </Section>
-        <Text style={text}>Cada item passa por uma inspeção de qualidade rigorosa antes do envio. Assim que seu pedido for despachado, você receberá o código de rastreio.</Text>
-        <Text style={footer}>Equipe {SITE_NAME} · pantharisports.com</Text>
+        <Text style={text}>Every item goes through a rigorous quality check before shipping. Once your order is dispatched, you'll receive a tracking code.</Text>
+        <Text style={footer}>Team {SITE_NAME} · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -34,9 +34,9 @@ const OrderProcessingEmail = ({ orderNumber = 'PTH-00000', customerName }: Props
 
 export const template = {
   component: OrderProcessingEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} em preparação`,
-  displayName: 'Pedido em preparação',
-  previewData: { orderNumber: 'PTH-29481', customerName: 'João' },
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} is being prepared`,
+  displayName: 'Order processing',
+  previewData: { orderNumber: 'PTH-29481', customerName: 'John' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }

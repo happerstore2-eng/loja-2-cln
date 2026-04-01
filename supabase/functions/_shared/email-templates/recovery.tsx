@@ -7,16 +7,16 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface RecoveryEmailProps { siteName: string; confirmationUrl: string }
 
 export const RecoveryEmail = ({ siteName, confirmationUrl }: RecoveryEmailProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Redefinir sua senha na Panthari</Preview>
+    <Preview>Reset your password at Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Redefinir Senha</Heading>
-        <Text style={text}>Recebemos uma solicitação para redefinir sua senha. Clique no botão abaixo para escolher uma nova senha.</Text>
-        <Button style={button} href={confirmationUrl}>Redefinir Senha</Button>
-        <Text style={footer}>Se você não solicitou, ignore este e-mail. Sua senha não será alterada.</Text>
+        <Heading style={h1}>Reset Password</Heading>
+        <Text style={text}>We received a request to reset your password. Click the button below to choose a new one.</Text>
+        <Button style={button} href={confirmationUrl}>Reset Password</Button>
+        <Text style={footer}>If you didn't request this, you can safely ignore this email. Your password won't be changed.</Text>
       </Container>
     </Body>
   </Html>

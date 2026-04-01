@@ -16,32 +16,32 @@ interface OrderConfirmationProps {
 }
 
 const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items = [], total = '0.00', currency = 'USD', trackingUrl }: OrderConfirmationProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} confirmado — Panthari</Preview>
+    <Preview>Order {orderNumber} confirmed — Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Pedido Confirmado! 🎉</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi recebido com sucesso! Estamos processando e você receberá atualizações por e-mail a cada etapa.</Text>
+        <Heading style={h1}>Order Confirmed! 🎉</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Your order <strong>{orderNumber}</strong> has been received! We're getting it ready and will keep you updated at every step.</Text>
         
         <Section style={itemsSection}>
-          <Text style={sectionTitle}>ITENS DO PEDIDO</Text>
+          <Text style={sectionTitle}>ORDER ITEMS</Text>
           {items.map((item, i) => (
             <Section key={i} style={itemRow}>
               <Text style={itemName}>{item.name}{item.variant ? ` — ${item.variant}` : ''}</Text>
-              <Text style={itemDetail}>Qtd: {item.quantity} · {currency} {item.price}</Text>
+              <Text style={itemDetail}>Qty: {item.quantity} · {currency} {item.price}</Text>
             </Section>
           ))}
           <Hr style={divider} />
           <Text style={totalText}>Total: {currency} {total}</Text>
         </Section>
 
-        {trackingUrl && <Button style={button} href={trackingUrl}>Rastrear Pedido</Button>}
+        {trackingUrl && <Button style={button} href={trackingUrl}>Track Order</Button>}
         
-        <Text style={text}>Próximo passo: seu pedido será inspecionado e preparado para envio. Enviaremos uma atualização assim que estiver a caminho!</Text>
-        <Text style={footer}>Equipe Panthari · pantharisports.com</Text>
+        <Text style={text}>Next up: your order will be inspected and prepared for shipping. We'll send you an update as soon as it's on its way!</Text>
+        <Text style={footer}>Team Panthari · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -49,14 +49,14 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
 
 export const template = {
   component: OrderConfirmationEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} confirmado — Panthari`,
-  displayName: 'Confirmação de pedido',
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} confirmed — Panthari`,
+  displayName: 'Order confirmation',
   previewData: {
     orderNumber: 'PTH-29481',
-    customerName: 'João',
+    customerName: 'John',
     items: [
-      { name: 'Nike Air Max 90', variant: 'Tamanho 42', quantity: 1, price: '189.90' },
-      { name: 'Adidas Superstar', variant: 'Tamanho 40', quantity: 1, price: '159.90' },
+      { name: 'Nike Air Max 90', variant: 'Size 10', quantity: 1, price: '189.90' },
+      { name: 'Adidas Superstar', variant: 'Size 9', quantity: 1, price: '159.90' },
     ],
     total: '349.80',
     currency: 'USD',

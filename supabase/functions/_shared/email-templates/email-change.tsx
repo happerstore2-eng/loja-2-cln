@@ -7,16 +7,16 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface EmailChangeEmailProps { siteName: string; email: string; newEmail: string; confirmationUrl: string }
 
 export const EmailChangeEmail = ({ siteName, email, newEmail, confirmationUrl }: EmailChangeEmailProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Confirme a alteração de e-mail na Panthari</Preview>
+    <Preview>Confirm your email change at Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Alteração de E-mail</Heading>
-        <Text style={text}>Você solicitou a alteração do seu e-mail de <Link href={`mailto:${email}`} style={link}>{email}</Link> para <Link href={`mailto:${newEmail}`} style={link}>{newEmail}</Link>.</Text>
-        <Button style={button} href={confirmationUrl}>Confirmar Alteração</Button>
-        <Text style={footer}>Se você não solicitou esta alteração, proteja sua conta imediatamente.</Text>
+        <Heading style={h1}>Email Change</Heading>
+        <Text style={text}>You requested to change your email from <Link href={`mailto:${email}`} style={link}>{email}</Link> to <Link href={`mailto:${newEmail}`} style={link}>{newEmail}</Link>.</Text>
+        <Button style={button} href={confirmationUrl}>Confirm Change</Button>
+        <Text style={footer}>If you didn't request this change, please secure your account immediately.</Text>
       </Container>
     </Body>
   </Html>
