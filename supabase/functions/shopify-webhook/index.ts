@@ -1,0 +1,138 @@
+import { createClient } from 'npm:@supabase/supabase-js@2'
+import * as crypto from 'node:crypto'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-shopify-topic, x-shopify-hmac-sha256, x-shopify-shop-domain',
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders })
+  }
+
+  const supabaseUrl = Deno.env.get('SUPABASE_URL')
+  const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+  const shopifyWebhookSecret = Deno.env.get('SHOPIFY_WEBHOOK_SECRET')
+
+  if (!supabaseUrl || !supabaseServiceKey) {
+    return new Response(JSON.stringify({ error: 'Server config error' }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  // Read the raw body for HMAC verification
+  const rawBody = await req.text()
+  
+  // Verify Shopify HMAC if secret is configured
+  if (shopifyWebhookSecret) {
+    const hmacHeader = req.headers.get('x-shopify-hmac-sha256')
+    if (!hmacHeader) {
+      return new Response(JSON.stringify({ error: 'Missing HMAC' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+    const hmac = crypto.createHmac('sha256', shopifyWebhookSecret)
+    hmac.update(rawBody)
+    const computed = hmac.digest('base64')
+    if (computed !== hmacHeader) {
+      return new Response(JSON.stringify({ error: 'Invalid HMAC' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+  }
+
+  const topic = req.headers.get('x-shopify-topic')
+  let payload: any
+  try {
+    payload = JSON.parse(rawBody)
+  } catch {
+    return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
+      status: 400,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseServiceKey)
+
+  // Map Shopify topic to our email template
+  const topicToTemplate: Record<string, string> = {
+    'orders/create': 'order-confirmation',
+    'orders/fulfilled': 'order-shipped',
+    'orders/updated': 'order-processing',
+  }
+
+  const templateName = topicToTemplate[topic || '']
+  if (!templateName) {
+    console.log('Unhandled Shopify topic:', topic)
+    return new Response(JSON.stringify({ ok: true, skipped: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  const customerEmail = payload.email || payload.contact_email
+  const customerName = payload.customer?.first_name || payload.billing_address?.first_name || ''
+  const orderNumber = payload.name || payload.order_number?.toString() || ''
+
+  if (!customerEmail) {
+    console.error('No customer email in webhook payload')
+    return new Response(JSON.stringify({ error: 'No customer email' }), {
+      status: 400,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  // Build template data
+  const templateData: Record<string, any> = {
+    orderNumber,
+    customerName,
+  }
+
+  // For order confirmation, include line items
+  if (templateName === 'order-confirmation' && payload.line_items) {
+    templateData.items = payload.line_items.map((item: any) => ({
+      name: item.title || item.name,
+      variant: item.variant_title || undefined,
+      quantity: item.quantity,
+      price: item.price,
+    }))
+    templateData.total = payload.total_price
+    templateData.currency = payload.currency || 'USD'
+  }
+
+  // For shipped, include tracking
+  if (templateName === 'order-shipped' && payload.fulfillments?.length > 0) {
+    const fulfillment = payload.fulfillments[0]
+    templateData.trackingCode = fulfillment.tracking_number || ''
+    templateData.trackingUrl = fulfillment.tracking_url || `https://pantharisports.com/tracking?order=${orderNumber}`
+  }
+
+  // Send the transactional email
+  const { error } = await supabase.functions.invoke('send-transactional-email', {
+    body: {
+      templateName,
+      recipientEmail: customerEmail,
+      idempotencyKey: `shopify-${topic}-${payload.id}`,
+      templateData,
+    },
+  })
+
+  if (error) {
+    console.error('Failed to send email:', error)
+    return new Response(JSON.stringify({ error: 'Failed to trigger email' }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  console.log(`Email triggered: ${templateName} for ${customerEmail} (order ${orderNumber})`)
+
+  return new Response(JSON.stringify({ ok: true, template: templateName }), {
+    status: 200,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+})
