@@ -77,11 +77,41 @@ const UpsellCarousel = () => {
     const fetchUpsells = async () => {
       try {
         const cartIds = cartItems.map(i => i.product.node.id);
-        const hasExternalItems = cartItems.some(i => i.isExternalProduct);
+        const hasRingItems = cartItems.some(i => i.product.node.productType === 'Ring' || i.product.node.tags?.includes('ring'));
+        const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring'));
         const isOnMindPage = window.location.pathname.includes('nike-mind');
+        const isOnRingPage = window.location.pathname.includes('ring');
 
-        // If cart has Mind 001 items OR user is on Mind page, only show Mind 001 as upsell
-        if (hasExternalItems || isOnMindPage) {
+        // If cart has ring items OR user is on ring page, show ring upsells
+        if (hasRingItems || isOnRingPage) {
+          const ringColors = [
+            { name: "White Gold", color: "#C0C0C0", image: "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-white-white-gold-packshot-default-j10570-9580962709534.jpg", variantId: 43155451576410 },
+            { name: "Yellow Gold", color: "#D4A843", image: "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-yellow-yellow-gold-packshot-default-j10571-9585756241950.jpg", variantId: 43155451805786 },
+            { name: "Beige Gold", color: "#B76E79", image: "https://www.chanel.com/images//t_one///q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1020/coco-crush-ring-beige-gold-packshot-default-j10817-9586460033054.jpg", variantId: 43155452035162 },
+          ];
+          const ringUpsells: ShopifyProduct[] = ringColors
+            .filter(r => !cartIds.includes(`ring-${r.name}-7`))
+            .map(r => ({
+              node: {
+                id: `ring-${r.name}-upsell`,
+                title: `Coco Crush — ${r.name}`,
+                description: "18K Gold Quilted Motif Ring",
+                handle: `coco-crush-ring-${r.name.toLowerCase().replace(/\s/g, '-')}`,
+                vendor: "Panthari",
+                productType: "Ring",
+                tags: ["ring", "jewelry"],
+                images: { edges: [{ node: { url: r.image, altText: r.name } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${r.variantId}`, title: `${r.name} / 7`, price: { amount: "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: r.name }, { name: "Size", value: "7" }] } }] },
+                options: [{ name: "Color", values: [r.name] }, { name: "Size", values: ["7"] }],
+                priceRange: { minVariantPrice: { amount: "149.00", currencyCode: "USD" } },
+              }
+            } as any));
+          setProducts(ringUpsells);
+          return;
+        }
+
+        // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells
+        if (hasMindItems || isOnMindPage) {
           const externalUpsells: ShopifyProduct[] = externalProducts
             .map(p => externalProductToShopifyFormat(p))
             .filter(p => !cartIds.includes(p.node.id));
