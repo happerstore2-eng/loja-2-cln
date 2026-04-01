@@ -203,6 +203,7 @@ const RingLandingPage = () => {
           <div className="space-y-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-semibold">CHANEL × Panthari</p>
+              <img src={chanelLogo} alt="Chanel" className="h-8 mb-3" />
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-3">
                 COCO CRUSH RING
               </h1>
