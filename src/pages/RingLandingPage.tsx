@@ -135,7 +135,7 @@ const LuxuryBrandsMarquee = () => {
 
 const RingLandingPage = () => {
   const [selectedSize, setSelectedSize] = useState("7");
-  const [selectedColor, setSelectedColor] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bonusColor, setBonusColor] = useState(0);
