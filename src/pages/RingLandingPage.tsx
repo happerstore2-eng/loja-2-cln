@@ -6,6 +6,7 @@ import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
 import ringBogo from "@/assets/ring/ring-bogo.jpg";
 import logoWhite from "@/assets/logo-white.png";
+import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 
@@ -135,7 +136,7 @@ const LuxuryBrandsMarquee = () => {
 
 const RingLandingPage = () => {
   const [selectedSize, setSelectedSize] = useState("7");
-  const [selectedColor, setSelectedColor] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bonusColor, setBonusColor] = useState(0);
@@ -202,6 +203,7 @@ const RingLandingPage = () => {
           <div className="space-y-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-semibold">CHANEL × Panthari</p>
+              <img src={chanelLogo} alt="Chanel" className="h-8 mb-3" />
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-3">
                 COCO CRUSH RING
               </h1>

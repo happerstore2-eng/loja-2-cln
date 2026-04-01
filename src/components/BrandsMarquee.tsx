@@ -1,4 +1,7 @@
+import chanelLogo from "@/assets/chanel-logo.png";
+
 const brandLogos = [
+  { src: chanelLogo, alt: "Chanel" },
   { src: "https://cdn.shopify.com/s/files/1/0871/3355/2939/files/pngwing.com_2.png?v=1765512299", alt: "Nike" },
   { src: "https://cdn.shopify.com/s/files/1/0871/3355/2939/files/on-seeklogo.png?v=1765512425", alt: "On" },
   { src: "https://cdn.shopify.com/s/files/1/0871/3355/2939/files/adidas-39.svg?v=1765726618", alt: "Adidas" },
