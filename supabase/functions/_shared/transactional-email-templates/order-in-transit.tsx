@@ -8,32 +8,32 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 
 interface Props { orderNumber?: string; customerName?: string; currentLocation?: string; trackingUrl?: string }
 
-const OrderInTransitEmail = ({ orderNumber = 'PTH-00000', customerName, currentLocation = 'Centro de Distribuição Regional', trackingUrl }: Props) => (
-  <Html lang="pt-BR" dir="ltr">
+const OrderInTransitEmail = ({ orderNumber = 'PTH-00000', customerName, currentLocation = 'Regional Distribution Hub', trackingUrl }: Props) => (
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} está a caminho! ✈️</Preview>
+    <Preview>Order {orderNumber} is on its way! ✈️</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Em Trânsito ✈️</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Seu pedido <strong>{orderNumber}</strong> está a caminho! Ele já passou pelo desembaraço aduaneiro e está em rota de entrega.</Text>
+        <Heading style={h1}>In Transit ✈️</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Your order <strong>{orderNumber}</strong> is on its way! It has cleared customs and is heading to your local delivery hub.</Text>
         <Section style={locationSection}>
-          <Text style={locationLabel}>LOCALIZAÇÃO ATUAL</Text>
+          <Text style={locationLabel}>CURRENT LOCATION</Text>
           <Text style={locationValue}>{currentLocation}</Text>
         </Section>
         <Section style={stepsSection}>
-          <Text style={stepDone}>✅ Pedido confirmado e preparado</Text>
-          <Text style={stepDone}>✅ Enviado ao transportador</Text>
-          <Text style={stepDone}>✅ Em trânsito internacional</Text>
-          <Text style={stepDone}>✅ Desembaraço aduaneiro concluído</Text>
-          <Text style={stepActive}>🔄 Em rota para o centro de distribuição local</Text>
-          <Text style={stepPending}>⬜ Saiu para entrega</Text>
-          <Text style={stepPending}>⬜ Entregue</Text>
+          <Text style={stepDone}>✅ Order confirmed & prepared</Text>
+          <Text style={stepDone}>✅ Shipped</Text>
+          <Text style={stepDone}>✅ In transit</Text>
+          <Text style={stepDone}>✅ Customs clearance completed</Text>
+          <Text style={stepActive}>🔄 Heading to local distribution center</Text>
+          <Text style={stepPending}>⬜ Out for delivery</Text>
+          <Text style={stepPending}>⬜ Delivered</Text>
         </Section>
-        {trackingUrl && <Button style={button} href={trackingUrl}>Rastrear Pedido</Button>}
-        <Text style={text}>Estamos quase lá! Você receberá uma notificação quando seu pedido sair para entrega.</Text>
-        <Text style={footer}>Equipe {SITE_NAME} · pantharisports.com</Text>
+        {trackingUrl && <Button style={button} href={trackingUrl}>Track Order</Button>}
+        <Text style={text}>Almost there! You'll get a notification when your order is out for delivery.</Text>
+        <Text style={footer}>Team {SITE_NAME} · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -41,9 +41,9 @@ const OrderInTransitEmail = ({ orderNumber = 'PTH-00000', customerName, currentL
 
 export const template = {
   component: OrderInTransitEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} está a caminho!`,
-  displayName: 'Pedido em trânsito',
-  previewData: { orderNumber: 'PTH-29481', customerName: 'João', currentLocation: 'Centro de Distribuição — São Paulo', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} is on its way!`,
+  displayName: 'Order in transit',
+  previewData: { orderNumber: 'PTH-29481', customerName: 'John', currentLocation: 'Distribution Center — New York', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }

@@ -7,16 +7,16 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface InviteEmailProps { siteName: string; siteUrl: string; confirmationUrl: string }
 
 export const InviteEmail = ({ siteName, siteUrl, confirmationUrl }: InviteEmailProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Você foi convidado para a Panthari</Preview>
+    <Preview>You've been invited to Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Você Foi Convidado</Heading>
-        <Text style={text}>Você foi convidado para se juntar à <Link href={siteUrl} style={link}><strong>Panthari Sneakers</strong></Link>. Clique no botão abaixo para aceitar.</Text>
-        <Button style={button} href={confirmationUrl}>Aceitar Convite</Button>
-        <Text style={footer}>Se você não esperava este convite, ignore este e-mail.</Text>
+        <Heading style={h1}>You've Been Invited</Heading>
+        <Text style={text}>You've been invited to join <Link href={siteUrl} style={link}><strong>Panthari Sneakers</strong></Link>. Click the button below to accept.</Text>
+        <Button style={button} href={confirmationUrl}>Accept Invite</Button>
+        <Text style={footer}>If you weren't expecting this invitation, you can safely ignore this email.</Text>
       </Container>
     </Body>
   </Html>

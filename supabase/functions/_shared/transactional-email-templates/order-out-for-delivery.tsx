@@ -9,21 +9,21 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface Props { orderNumber?: string; customerName?: string; trackingUrl?: string }
 
 const OrderOutForDeliveryEmail = ({ orderNumber = 'PTH-00000', customerName, trackingUrl }: Props) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} saiu para entrega! 🏃</Preview>
+    <Preview>Order {orderNumber} is out for delivery! 🏃</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Saiu para Entrega! 🏃</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Ótimas notícias! Seu pedido <strong>{orderNumber}</strong> saiu para entrega e chegará hoje.</Text>
+        <Heading style={h1}>Out for Delivery! 🏃</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Great news! Your order <strong>{orderNumber}</strong> is out for delivery and will arrive today.</Text>
         <Section style={highlightSection}>
-          <Text style={highlightText}>📍 O entregador está a caminho do seu endereço</Text>
+          <Text style={highlightText}>📍 The courier is on the way to your address</Text>
         </Section>
-        <Text style={text}>Certifique-se de que alguém estará disponível para receber o pacote. Se você não estiver em casa, o entregador tentará novamente ou deixará em local seguro.</Text>
-        {trackingUrl && <Button style={button} href={trackingUrl}>Acompanhar em Tempo Real</Button>}
-        <Text style={footer}>Equipe {SITE_NAME} · pantharisports.com</Text>
+        <Text style={text}>Make sure someone is available to receive the package. If you're not home, the courier will try again or leave it in a safe place.</Text>
+        {trackingUrl && <Button style={button} href={trackingUrl}>Track in Real Time</Button>}
+        <Text style={footer}>Team {SITE_NAME} · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -31,9 +31,9 @@ const OrderOutForDeliveryEmail = ({ orderNumber = 'PTH-00000', customerName, tra
 
 export const template = {
   component: OrderOutForDeliveryEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} saiu para entrega!`,
-  displayName: 'Saiu para entrega',
-  previewData: { orderNumber: 'PTH-29481', customerName: 'João', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} is out for delivery!`,
+  displayName: 'Out for delivery',
+  previewData: { orderNumber: 'PTH-29481', customerName: 'John', trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }

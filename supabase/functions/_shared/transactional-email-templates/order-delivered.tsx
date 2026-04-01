@@ -9,21 +9,21 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface Props { orderNumber?: string; customerName?: string }
 
 const OrderDeliveredEmail = ({ orderNumber = 'PTH-00000', customerName }: Props) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Pedido {orderNumber} entregue! ✅</Preview>
+    <Preview>Order {orderNumber} delivered! ✅</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Pedido Entregue! ✅</Heading>
-        <Text style={text}>{customerName ? `Olá ${customerName},` : 'Olá,'}</Text>
-        <Text style={text}>Seu pedido <strong>{orderNumber}</strong> foi entregue com sucesso!</Text>
+        <Heading style={h1}>Order Delivered! ✅</Heading>
+        <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
+        <Text style={text}>Your order <strong>{orderNumber}</strong> has been successfully delivered!</Text>
         <Section style={successSection}>
-          <Text style={successText}>🎉 Aproveite seus novos sneakers!</Text>
+          <Text style={successText}>🎉 Enjoy your new sneakers!</Text>
         </Section>
-        <Text style={text}>Se houver qualquer problema com seu pedido, entre em contato conosco pelo Instagram <strong>@pantharisneakers</strong> em até 7 dias.</Text>
-        <Text style={text}>Obrigado por comprar na Panthari! Sua confiança é o que nos motiva a trazer os melhores sneakers do mundo até você.</Text>
-        <Text style={footer}>Equipe {SITE_NAME} · pantharisports.com</Text>
+        <Text style={text}>If there are any issues with your order, please reach out to us on Instagram <strong>@pantharisneakers</strong> within 7 days.</Text>
+        <Text style={text}>Thank you for shopping at Panthari! Your trust is what drives us to bring the best sneakers in the world to your doorstep.</Text>
+        <Text style={footer}>Team {SITE_NAME} · pantharisports.com</Text>
       </Container>
     </Body>
   </Html>
@@ -31,9 +31,9 @@ const OrderDeliveredEmail = ({ orderNumber = 'PTH-00000', customerName }: Props)
 
 export const template = {
   component: OrderDeliveredEmail,
-  subject: (data: Record<string, any>) => `Pedido ${data.orderNumber || ''} entregue!`,
-  displayName: 'Pedido entregue',
-  previewData: { orderNumber: 'PTH-29481', customerName: 'João' },
+  subject: (data: Record<string, any>) => `Order ${data.orderNumber || ''} delivered!`,
+  displayName: 'Order delivered',
+  previewData: { orderNumber: 'PTH-29481', customerName: 'John' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: "'Inter', Arial, sans-serif" }

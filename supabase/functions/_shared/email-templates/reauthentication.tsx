@@ -7,16 +7,16 @@ const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/pub
 interface ReauthenticationEmailProps { token: string }
 
 export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => (
-  <Html lang="pt-BR" dir="ltr">
+  <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Seu código de verificação Panthari</Preview>
+    <Preview>Your Panthari verification code</Preview>
     <Body style={main}>
       <Container style={container}>
         <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
-        <Heading style={h1}>Código de Verificação</Heading>
-        <Text style={text}>Use o código abaixo para confirmar sua identidade:</Text>
+        <Heading style={h1}>Verification Code</Heading>
+        <Text style={text}>Use the code below to verify your identity:</Text>
         <Text style={codeStyle}>{token}</Text>
-        <Text style={footer}>Este código expira em breve. Se você não solicitou, ignore este e-mail.</Text>
+        <Text style={footer}>This code expires shortly. If you didn't request it, you can safely ignore this email.</Text>
       </Container>
     </Body>
   </Html>
