@@ -71,7 +71,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 12 | UK 11': 43074571042906,
       'US 13 | UK 12': 43169785086042,
     },
-    // Slot 1 — alternative store
+    // Slot 1 — panthariofc.com
     {
       'US 7 | UK 6': 47258209386674,
       'US 8 | UK 7': 47258209419442,
@@ -79,6 +79,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 10 | UK 9': 47258209484978,
       'US 11 | UK 10': 47258209517746,
       'US 12 | UK 11': 47258209550514,
+      'US 13 | UK 12': 47258209583282,
     },
     // Slot 2 — pantharistore.com
     {
