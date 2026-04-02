@@ -111,7 +111,25 @@ export const useCartStore = create<CartStore>()(
       getCheckoutUrl: () => {
         const { items } = get();
         if (items.length === 0) return null;
-        return buildCheckoutPermalink(items);
+
+        // Re-resolve MND variant IDs at checkout time (rotation may have changed)
+        const resolvedItems = items.map(item => {
+          if (item.isExternalProduct && item.product.node.handle.startsWith('mnd-001')) {
+            const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
+            const sizeTitle = sizeOption?.value || item.variantTitle;
+            const rotatedId = getRotatedMndVariantId(item.product.node.handle, sizeTitle);
+            if (rotatedId) {
+              return {
+                ...item,
+                checkoutVariantId: `gid://shopify/ProductVariant/${rotatedId}`,
+                handle: item.product.node.handle,
+              };
+            }
+          }
+          return { ...item, handle: item.product.node.handle };
+        });
+
+        return buildCheckoutPermalink(resolvedItems);
       },
     }),
     {
