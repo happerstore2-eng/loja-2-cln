@@ -40,8 +40,84 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'on-cloudtilt': { '7': 43112776728666, '8': 43112776761434, '9': 43112776794202, '10': 43112776826970, '11': 43112776859738, '12': 43112776892506 },
 };
 
-// MND-001 external products — variant IDs are already numeric from externalProducts.ts
-// They get added directly via their numeric ID.
+/**
+ * MND-001 checkout link rotation.
+ * Each product handle maps to an array of "slots".
+ * Each slot contains a full set of variant IDs (keyed by size title).
+ * The active slot rotates every hour based on UTC time.
+ *
+ * Slot 0 = current IDs from externalProducts.ts.
+ * Add more slots to rotate between different checkout store listings.
+ */
+type RotationSlot = Record<string, number>; // sizeTitle -> variantId
+
+const MND_ROTATION: Record<string, RotationSlot[]> = {
+  'mnd-001-black-chrome': [
+    // Slot 0 — current IDs
+    {
+      'US 4 | UK 3': 43074570780762,
+      'US 5 | UK 4': 43074570813530,
+      'US 6 | UK 5': 43074570846298,
+      'US 7 | UK 6': 43074570879066,
+      'US 8 | UK 7': 43074570911834,
+      'US 9 | UK 8': 43074570944602,
+      'US 10 | UK 9': 43074570977370,
+      'US 11 | UK 10': 43074571010138,
+      'US 12 | UK 11': 43074571042906,
+    },
+    // Slot 1 — add alternative variant IDs here
+    // { 'US 4 | UK 3': 00000, ... },
+  ],
+  'mnd-001-solar-red': [
+    {
+      'US 4 | UK 3': 43065497092186,
+      'US 5 | UK 4': 43065497124954,
+      'US 6 | UK 5': 43065497157722,
+      'US 7 | UK 6': 43065497190490,
+      'US 8 | UK 7': 43065497223258,
+      'US 9 | UK 8': 43065497256026,
+      'US 10 | UK 9': 43065497288794,
+      'US 11 | UK 10': 43065497321562,
+      'US 12 | UK 11': 43065497354330,
+    },
+  ],
+  'mnd-001-light-smoke-grey': [
+    {
+      'US 4 | UK 3': 43074569601114,
+      'US 5 | UK 4': 43074569633882,
+      'US 6 | UK 5': 43074569666650,
+      'US 7 | UK 6': 43074569699418,
+      'US 8 | UK 7': 43074569732186,
+      'US 9 | UK 8': 43074569764954,
+      'US 10 | UK 9': 43074569797722,
+      'US 11 | UK 10': 43074569830490,
+      'US 12 | UK 11': 43074569863258,
+    },
+  ],
+};
+
+/**
+ * Returns the currently active rotation slot index for a given handle.
+ * Rotates every 1 hour based on UTC epoch.
+ */
+function getActiveSlotIndex(handle: string): number {
+  const slots = MND_ROTATION[handle];
+  if (!slots || slots.length <= 1) return 0;
+  const hoursSinceEpoch = Math.floor(Date.now() / 3_600_000);
+  return hoursSinceEpoch % slots.length;
+}
+
+/**
+ * Resolves the rotated variant ID for an MND-001 external product.
+ * Returns the numeric variant ID for the active hourly slot.
+ */
+export function getRotatedMndVariantId(handle: string, sizeTitle: string): number | null {
+  const slots = MND_ROTATION[handle];
+  if (!slots) return null;
+  const slotIndex = getActiveSlotIndex(handle);
+  const slot = slots[slotIndex];
+  return slot[sizeTitle] ?? null;
+}
 
 /**
  * Normalizes a size string: "US 7", "US 7 | UK 6", "7" all become "7"
