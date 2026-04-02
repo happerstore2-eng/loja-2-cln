@@ -155,13 +155,13 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
 
 /**
  * Returns the currently active rotation slot index for a given handle.
- * Rotates every 1 hour based on UTC epoch.
+ * Rotates every 30 minutes based on UTC epoch.
  */
 function getActiveSlotIndex(handle: string): number {
   const slots = MND_ROTATION[handle];
   if (!slots || slots.length <= 1) return 0;
-  const hoursSinceEpoch = Math.floor(Date.now() / 3_600_000);
-  return hoursSinceEpoch % slots.length;
+  const halfHoursSinceEpoch = Math.floor(Date.now() / 1_800_000);
+  return halfHoursSinceEpoch % slots.length;
 }
 
 /**
