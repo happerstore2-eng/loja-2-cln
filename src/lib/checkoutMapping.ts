@@ -87,6 +87,15 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 11 | UK 10': 43065497321562,
       'US 12 | UK 11': 43065497354330,
     },
+    // Slot 1 — alternative store
+    {
+      'US 7 | UK 6': 47258210402482,
+      'US 8 | UK 7': 47258210435250,
+      'US 9 | UK 8': 47258210468018,
+      'US 10 | UK 9': 47258210500786,
+      'US 11 | UK 10': 47258210533554,
+      'US 12 | UK 11': 47258210566322,
+    },
   ],
   'mnd-001-light-smoke-grey': [
     {
