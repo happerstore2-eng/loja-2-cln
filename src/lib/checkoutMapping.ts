@@ -169,6 +169,16 @@ function getActiveSlotIndex(handle: string): number {
 }
 
 /**
+ * Returns the checkout domain for the currently active MND slot.
+ */
+export function getActiveMndCheckoutDomain(): string {
+  // All MND handles share the same slot index, pick any
+  const handle = 'mnd-001-black-chrome';
+  const slotIndex = getActiveSlotIndex(handle);
+  return MND_SLOT_DOMAINS[slotIndex] || MND_SLOT_DOMAINS[0];
+}
+
+/**
  * Resolves the rotated variant ID for an MND-001 external product.
  * Returns the numeric variant ID for the active hourly slot.
  */
