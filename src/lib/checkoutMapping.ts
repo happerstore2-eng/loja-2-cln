@@ -157,6 +157,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 10 | UK 9': 47972231119089,
       'US 11 | UK 10': 47972231151857,
       'US 12 | UK 11': 47972231184625,
+      'US 13 | UK 12': 47989584888049,
     },
   ],
 };
