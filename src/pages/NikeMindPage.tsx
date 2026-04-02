@@ -92,6 +92,7 @@ const NikeMindPage = () => {
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Size", value: variant.title }],
+      isExternalProduct: true,
     });
     toast.success("Added to cart", { description: `${product.title} — ${variant.title}`, position: "top-center" });
     setLoadingIdx(null);
