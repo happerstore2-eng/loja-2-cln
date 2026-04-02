@@ -90,6 +90,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 10 | UK 9': 47972225941745,
       'US 11 | UK 10': 47972225974513,
       'US 12 | UK 11': 47972226007281,
+      'US 13 | UK 12': 47989584494833,
     },
   ],
   'mnd-001-solar-red': [
@@ -124,6 +125,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 10 | UK 9': 47972231512305,
       'US 11 | UK 10': 47972231545073,
       'US 12 | UK 11': 47972231577841,
+      'US 13 | UK 12': 47989584101617,
     },
   ],
   'mnd-001-light-smoke-grey': [
@@ -155,6 +157,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 10 | UK 9': 47972231119089,
       'US 11 | UK 10': 47972231151857,
       'US 12 | UK 11': 47972231184625,
+      'US 13 | UK 12': 47989584888049,
     },
   ],
 };
