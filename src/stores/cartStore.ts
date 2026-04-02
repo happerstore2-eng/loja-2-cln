@@ -44,7 +44,15 @@ export const useCartStore = create<CartStore>()(
           let checkoutVariantId = item.checkoutVariantId;
           if (!checkoutVariantId) {
             if (item.isExternalProduct) {
-              checkoutVariantId = item.variantId;
+              // Try rotated MND variant first
+              const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
+              const sizeTitle = sizeOption?.value || item.variantTitle;
+              const rotatedId = getRotatedMndVariantId(item.product.node.handle, sizeTitle);
+              if (rotatedId) {
+                checkoutVariantId = `gid://shopify/ProductVariant/${rotatedId}`;
+              } else {
+                checkoutVariantId = item.variantId;
+              }
             } else {
               const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
               const sizeTitle = sizeOption?.value || item.variantTitle;
