@@ -226,17 +226,22 @@ export async function resolveCheckoutVariantId(
  * Format: https://store.myshopify.com/cart/variantId:qty,variantId:qty
  */
 export function buildCheckoutPermalink(
-  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean }>
+  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>
 ): string {
+  const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
+  const hasExternalProduct = items.some(item => item.isExternalProduct);
+
+  // Use MND-specific domain when cart contains MND products
+  const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
+
   const lineItems = items.map(item => {
     const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  const hasExternalProduct = items.some(item => item.isExternalProduct);
   const discountParam = hasExternalProduct ? '?discount=ONEFREE' : '';
 
-  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}${discountParam}`;
+  return `https://${domain}/cart/${lineItems}${discountParam}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
