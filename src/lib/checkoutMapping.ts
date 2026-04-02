@@ -5,6 +5,10 @@
  */
 
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
+const MND_SLOT_DOMAINS: string[] = [
+  'ptgbrg-4e.myshopify.com',   // Slot 0 — pantharisports
+  'panthariofc.com',            // Slot 1 — panthariofc
+];
 
 // display handle -> checkout handle (for reference)
 // Variant IDs: checkout store numeric IDs keyed by normalized size
@@ -165,6 +169,16 @@ function getActiveSlotIndex(handle: string): number {
 }
 
 /**
+ * Returns the checkout domain for the currently active MND slot.
+ */
+export function getActiveMndCheckoutDomain(): string {
+  // All MND handles share the same slot index, pick any
+  const handle = 'mnd-001-black-chrome';
+  const slotIndex = getActiveSlotIndex(handle);
+  return MND_SLOT_DOMAINS[slotIndex] || MND_SLOT_DOMAINS[0];
+}
+
+/**
  * Resolves the rotated variant ID for an MND-001 external product.
  * Returns the numeric variant ID for the active hourly slot.
  */
@@ -212,17 +226,22 @@ export async function resolveCheckoutVariantId(
  * Format: https://store.myshopify.com/cart/variantId:qty,variantId:qty
  */
 export function buildCheckoutPermalink(
-  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean }>
+  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>
 ): string {
+  const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
+  const hasExternalProduct = items.some(item => item.isExternalProduct);
+
+  // Use MND-specific domain when cart contains MND products
+  const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
+
   const lineItems = items.map(item => {
     const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  const hasExternalProduct = items.some(item => item.isExternalProduct);
   const discountParam = hasExternalProduct ? '?discount=ONEFREE' : '';
 
-  return `https://${CHECKOUT_STORE_DOMAIN}/cart/${lineItems}${discountParam}`;
+  return `https://${domain}/cart/${lineItems}${discountParam}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
