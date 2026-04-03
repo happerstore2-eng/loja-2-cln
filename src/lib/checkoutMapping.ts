@@ -8,7 +8,6 @@ const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
   'pantharisports.com',   // Slot 0
   'panthariofc.com',      // Slot 1
-  'pantharistore.com',    // Slot 2
 ];
 
 // display handle -> checkout handle (for reference)
@@ -81,17 +80,6 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 12 | UK 11': 47258209550514,
       'US 13 | UK 12': 47258209583282,
     },
-    // Slot 2 — pantharistore.com
-    {
-      'US 6 | UK 5': 47972225810673,
-      'US 7 | UK 6': 47972225843441,
-      'US 8 | UK 7': 47972225876209,
-      'US 9 | UK 8': 47972225908977,
-      'US 10 | UK 9': 47972225941745,
-      'US 11 | UK 10': 47972225974513,
-      'US 12 | UK 11': 47972226007281,
-      'US 13 | UK 12': 47989584494833,
-    },
   ],
   'mnd-001-solar-red': [
     {
@@ -116,17 +104,6 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 12 | UK 11': 47258210566322,
       'US 13 | UK 12': 47258210599090,
     },
-    // Slot 2 — pantharistore.com
-    {
-      'US 6 | UK 5': 47972231381233,
-      'US 7 | UK 6': 47972231414001,
-      'US 8 | UK 7': 47972231446769,
-      'US 9 | UK 8': 47972231479537,
-      'US 10 | UK 9': 47972231512305,
-      'US 11 | UK 10': 47972231545073,
-      'US 12 | UK 11': 47972231577841,
-      'US 13 | UK 12': 47989584101617,
-    },
   ],
   'mnd-001-light-smoke-grey': [
     {
@@ -147,17 +124,6 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 11 | UK 10': 47258210894002,
       'US 12 | UK 11': 47258210926770,
       'US 13 | UK 12': 47258210959538,
-    },
-    // Slot 2 — pantharistore.com
-    {
-      'US 6 | UK 5': 47972230988017,
-      'US 7 | UK 6': 47972231020785,
-      'US 8 | UK 7': 47972231053553,
-      'US 9 | UK 8': 47972231086321,
-      'US 10 | UK 9': 47972231119089,
-      'US 11 | UK 10': 47972231151857,
-      'US 12 | UK 11': 47972231184625,
-      'US 13 | UK 12': 47989584888049,
     },
   ],
 };
