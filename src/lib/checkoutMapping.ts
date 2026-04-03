@@ -8,7 +8,6 @@ const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
   'pantharisports.com',   // Slot 0
   'panthariofc.com',      // Slot 1
-  'pantharistore.com',    // Slot 2
 ];
 
 // display handle -> checkout handle (for reference)
