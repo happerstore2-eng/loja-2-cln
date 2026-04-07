@@ -4,7 +4,7 @@ import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, Sho
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
 import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
-import ringBogo from "@/assets/ring/ring-bogo.jpg";
+
 import logoWhite from "@/assets/logo-white.png";
 import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
