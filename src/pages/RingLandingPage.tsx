@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
 import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
-import ringBogo from "@/assets/ring/ring-bogo.jpg";
+
 import logoWhite from "@/assets/logo-white.png";
 import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
@@ -57,7 +57,7 @@ const luxuryBrands = [
 
 const reviews = [
   { name: "Sarah M.", rating: 5, text: "Looks identical to my friend's Chanel ring that cost $3,200. Nobody can tell the difference. Absolutely stunning!", date: "2 days ago" },
-  { name: "Jessica L.", rating: 5, text: "The BOGO deal was unreal. Kept one and gifted the other — both look incredible. Premium quality.", date: "5 days ago" },
+  { name: "Jessica L.", rating: 5, text: "The quality is incredible for the price. Looks and feels like a $3,000 ring. Premium craftsmanship.", date: "5 days ago" },
   { name: "Emily R.", rating: 5, text: "I've worn high-end jewelry my whole life. This ring rivals pieces 20x the price. The 18K gold is flawless.", date: "1 week ago" },
   { name: "Amanda K.", rating: 5, text: "Got compliments within minutes of putting it on. The quilted motif is so elegant — everyone asks if it's Chanel!", date: "1 week ago" },
   { name: "Rachel W.", rating: 5, text: "Fast shipping, beautiful packaging, and the ring itself is breathtaking. Already ordered the rose gold version!", date: "2 weeks ago" },
@@ -65,7 +65,7 @@ const reviews = [
 
 const faqs = [
   { q: "Is this real 18K gold?", a: "Yes. Every Panthari Coco Crush Ring is crafted from genuine 18K gold (white, yellow, or rose) with professional finishing for lasting brilliance." },
-  { q: "How does the Buy 1 Get 1 Free work?", a: "Simply select your size and color, then add to cart. Your second ring (same or different size/color) will be added automatically at checkout — completely free." },
+  { q: "What makes this ring special?", a: "Every Panthari Coco Crush Ring features the iconic quilted motif in genuine 18K gold, crafted with the same precision and artistry as luxury maisons — at a fraction of the price." },
   { q: "How does this compare to the Chanel Coco Crush?", a: "Our ring features the same iconic quilted motif in genuine 18K gold. The key difference? Chanel charges $3,000+ for brand prestige. We offer the same quality craftsmanship at a fraction of the cost." },
   { q: "What if it doesn't fit?", a: "We offer free 30-day returns and exchanges. If the size isn't right, we'll swap it at no cost." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery takes 5-7 business days. Express shipping is available at checkout." },
@@ -139,8 +139,6 @@ const RingLandingPage = () => {
   const [selectedColor, setSelectedColor] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [bonusColor, setBonusColor] = useState(0);
-  const [bonusSize, setBonusSize] = useState("7");
 
   const currentVariant = colorVariants[selectedColor];
   const currentImages = currentVariant.images;
@@ -154,7 +152,7 @@ const RingLandingPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar - gold accent */}
       <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50" style={{ background: "linear-gradient(135deg, #B8860B, #D4A843, #B8860B)", color: "#fff" }}>
-        🔥 TODAY ONLY — Buy 1 Get 1 FREE · Why Pay $3,000 At Chanel? Get 2 Rings For $149
+        🔥 LIMITED TIME — 40% OFF · Why Pay $3,000 At Chanel? Get Yours For $149
       </div>
 
       {/* Header with logo */}
@@ -226,17 +224,13 @@ const RingLandingPage = () => {
                 <span className="text-muted-foreground line-through text-lg">$249</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "#8B6914", color: "#fff" }}>40% OFF</span>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Gift className="w-4 h-4" style={{ color: "#8B6914" }} />
-                <span className="font-semibold" style={{ color: "#8B6914" }}>BUY 1 GET 1 FREE — Second ring ships with your order</span>
-              </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 + get a free ring · Today only</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 · Limited time offer</p>
             </div>
 
             {/* Why pay Chanel prices callout */}
             <div className="border border-border rounded-xl p-4 text-center space-y-1">
               <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay $3,000 at Chanel?</p>
-              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs $3,000+. Get the same quilted 18K gold look — <strong>2 rings for just $149</strong>.</p>
+              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs $3,000+. Get the same quilted 18K gold look — <strong>for just $149</strong>.</p>
             </div>
 
             {/* Countdown */}
@@ -285,65 +279,15 @@ const RingLandingPage = () => {
               </div>
             </div>
 
-            {/* FREE Bonus Ring Selector */}
-            <div className="rounded-2xl border-2 border-dashed p-5 space-y-4" style={{ borderColor: "#D4A843" }}>
-              <div className="flex items-center gap-2">
-                <Gift className="w-5 h-5" style={{ color: "#8B6914" }} />
-                <p className="text-sm font-bold uppercase tracking-wider" style={{ color: "#8B6914" }}>Your FREE Bonus Ring</p>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest font-bold mb-2">Bonus Color — {colorVariants[bonusColor].name}</p>
-                <div className="flex gap-2">
-                  {colorVariants.map((variant, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setBonusColor(i)}
-                      className={`w-8 h-8 rounded-full border-2 transition-all ${
-                        bonusColor === i ? "border-foreground scale-110" : "border-border hover:border-muted-foreground"
-                      }`}
-                      style={{ backgroundColor: variant.color }}
-                      title={variant.name}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest font-bold mb-2">Bonus Size</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {sizes.map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => setBonusSize(size)}
-                      className={`w-10 h-10 rounded-lg border-2 text-xs font-semibold transition-all ${
-                        bonusSize === size
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border hover:border-foreground"
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-center gap-3 pt-1">
-                <img src={colorVariants[bonusColor].images[0]} alt="Bonus ring" className="w-14 h-14 rounded-lg object-cover" />
-                <div>
-                  <p className="text-xs font-bold">Coco Crush Ring — {colorVariants[bonusColor].name}</p>
-                  <p className="text-[10px] text-muted-foreground">Size {bonusSize} · <span className="line-through">$149</span> <span className="font-bold" style={{ color: "#8B6914" }}>FREE</span></p>
-                </div>
-              </div>
-            </div>
 
             {/* CTA */}
             <button
               onClick={async () => {
                 const mainColor = colorVariants[selectedColor].name;
-                const bonusColorName = colorVariants[bonusColor].name;
                 const mainId = RING_VARIANTS[mainColor]?.[selectedSize];
-                const bonusId = RING_VARIANTS[bonusColorName]?.[bonusSize];
                 const { addItem } = useCartStore.getState();
 
-                const makeRingProduct = (colorIdx: number, size: string, variantNumericId: number, isFree: boolean) => ({
+                const makeRingProduct = (colorIdx: number, size: string, variantNumericId: number) => ({
                   product: {
                     node: {
                       id: `ring-${colorVariants[colorIdx].name}-${size}`,
@@ -354,34 +298,28 @@ const RingLandingPage = () => {
                       productType: "Ring",
                       tags: ["ring", "jewelry"],
                       images: { edges: [{ node: { url: colorVariants[colorIdx].images[0], altText: colorVariants[colorIdx].name } }] },
-                      variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
+                      variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
                       options: [{ name: "Color", values: ["White Gold", "Yellow Gold", "Beige Gold"] }, { name: "Size", values: sizes }],
-                      priceRange: { minVariantPrice: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" } },
+                      priceRange: { minVariantPrice: { amount: "149.00", currencyCode: "USD" } },
                     }
                   } as any,
                   variantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   checkoutVariantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   variantTitle: `${colorVariants[colorIdx].name} / ${size}`,
-                  price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" },
+                  price: { amount: "149.00", currencyCode: "USD" },
                   quantity: 1,
                   selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }],
                   isExternalProduct: true,
                 });
 
                 if (mainId) {
-                  await addItem(makeRingProduct(selectedColor, selectedSize, mainId, false));
-                }
-                if (bonusId && bonusId !== mainId) {
-                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
-                } else if (bonusId && bonusId === mainId) {
-                  // Same variant, just increase qty handled by store
-                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
+                  await addItem(makeRingProduct(selectedColor, selectedSize, mainId));
                 }
               }}
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
-              ADD TO CART — $149 (+ Free Ring)
+              ADD TO CART — $149
             </button>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
@@ -414,12 +352,12 @@ const RingLandingPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold text-muted-foreground">The Smart Choice</p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
             WHY PAY $3,000 AT CHANEL<br />
-            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET 2 FOR $149?</span>
+            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET IT FOR $149?</span>
           </h2>
           <p className="text-muted-foreground text-sm max-w-2xl mx-auto leading-relaxed">
             The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over $3,000.
             At Panthari, we craft the same iconic design with the same precious metals,
-            minus the luxury markup. Plus, today you get two.
+            minus the luxury markup.
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-10">
@@ -457,7 +395,7 @@ const RingLandingPage = () => {
               <ul className="text-xs space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
-                <li className="font-bold" style={{ color: "#8B6914" }}>✓ BUY 1 GET 1 FREE</li>
+                <li className="font-bold" style={{ color: "#8B6914" }}>✓ 40% OFF</li>
                 <li className="font-bold" style={{ color: "#8B6914" }}>✓ Free shipping worldwide</li>
                 <li className="font-bold" style={{ color: "#8B6914" }}>✓ 30-day returns</li>
               </ul>
@@ -466,27 +404,6 @@ const RingLandingPage = () => {
         </div>
       </section>
 
-      {/* BOGO Banner */}
-      <section className="bg-foreground text-background py-12 lg:py-20">
-        <div className="container mx-auto px-4 text-center space-y-6">
-          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold opacity-60">Limited Time Offer</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl tracking-tight">
-            BUY ONE, GET ONE FREE
-          </h2>
-          <p className="max-w-lg mx-auto text-sm opacity-70 leading-relaxed">
-            For a limited time, every Coco Crush Ring comes with a complimentary second ring.
-            Gift it, stack it, or keep it as a spare. This offer won't last.
-          </p>
-          <img
-            src={ringBogo}
-            alt="Buy One Get One Free"
-            className="max-w-2xl mx-auto w-full rounded-2xl mt-8"
-            loading="lazy"
-            width={1920}
-            height={800}
-          />
-        </div>
-      </section>
 
       {/* Color Variants Showcase */}
       <section className="container mx-auto px-4 py-16 lg:py-24">
