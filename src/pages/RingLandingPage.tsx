@@ -336,7 +336,7 @@ const RingLandingPage = () => {
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
-              ADD TO CART — $149
+              ADD TO CART — {fp.price}
             </button>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
