@@ -284,12 +284,10 @@ const RingLandingPage = () => {
             <button
               onClick={async () => {
                 const mainColor = colorVariants[selectedColor].name;
-                const bonusColorName = colorVariants[bonusColor].name;
                 const mainId = RING_VARIANTS[mainColor]?.[selectedSize];
-                const bonusId = RING_VARIANTS[bonusColorName]?.[bonusSize];
                 const { addItem } = useCartStore.getState();
 
-                const makeRingProduct = (colorIdx: number, size: string, variantNumericId: number, isFree: boolean) => ({
+                const makeRingProduct = (colorIdx: number, size: string, variantNumericId: number) => ({
                   product: {
                     node: {
                       id: `ring-${colorVariants[colorIdx].name}-${size}`,
@@ -300,34 +298,28 @@ const RingLandingPage = () => {
                       productType: "Ring",
                       tags: ["ring", "jewelry"],
                       images: { edges: [{ node: { url: colorVariants[colorIdx].images[0], altText: colorVariants[colorIdx].name } }] },
-                      variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
+                      variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${variantNumericId}`, title: `${colorVariants[colorIdx].name} / ${size}`, price: { amount: "149.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }] } }] },
                       options: [{ name: "Color", values: ["White Gold", "Yellow Gold", "Beige Gold"] }, { name: "Size", values: sizes }],
-                      priceRange: { minVariantPrice: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" } },
+                      priceRange: { minVariantPrice: { amount: "149.00", currencyCode: "USD" } },
                     }
                   } as any,
                   variantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   checkoutVariantId: `gid://shopify/ProductVariant/${variantNumericId}`,
                   variantTitle: `${colorVariants[colorIdx].name} / ${size}`,
-                  price: { amount: isFree ? "0.00" : "149.00", currencyCode: "USD" },
+                  price: { amount: "149.00", currencyCode: "USD" },
                   quantity: 1,
                   selectedOptions: [{ name: "Color", value: colorVariants[colorIdx].name }, { name: "Size", value: size }],
                   isExternalProduct: true,
                 });
 
                 if (mainId) {
-                  await addItem(makeRingProduct(selectedColor, selectedSize, mainId, false));
-                }
-                if (bonusId && bonusId !== mainId) {
-                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
-                } else if (bonusId && bonusId === mainId) {
-                  // Same variant, just increase qty handled by store
-                  await addItem(makeRingProduct(bonusColor, bonusSize, bonusId, true));
+                  await addItem(makeRingProduct(selectedColor, selectedSize, mainId));
                 }
               }}
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
-              ADD TO CART — $149 (+ Free Ring)
+              ADD TO CART — $149
             </button>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
