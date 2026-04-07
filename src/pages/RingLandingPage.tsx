@@ -246,8 +246,8 @@ const RingLandingPage = () => {
 
             {/* Why pay Chanel prices callout */}
             <div className="border border-border rounded-xl p-4 text-center space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay $3,000 at Chanel?</p>
-              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs $3,000+. Get the same quilted 18K gold look — <strong>for just $149</strong>.</p>
+              <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay {fp.chanel} at Chanel?</p>
+              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs {fp.chanel}+. Get the same quilted 18K gold look — <strong>for just {fp.price}</strong>.</p>
             </div>
 
             {/* Countdown */}
