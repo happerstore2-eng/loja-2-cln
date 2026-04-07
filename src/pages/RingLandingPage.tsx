@@ -224,11 +224,7 @@ const RingLandingPage = () => {
                 <span className="text-muted-foreground line-through text-lg">$249</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "#8B6914", color: "#fff" }}>40% OFF</span>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Gift className="w-4 h-4" style={{ color: "#8B6914" }} />
-                <span className="font-semibold" style={{ color: "#8B6914" }}>BUY 1 GET 1 FREE — Second ring ships with your order</span>
-              </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 + get a free ring · Today only</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 · Limited time offer</p>
             </div>
 
             {/* Why pay Chanel prices callout */}
