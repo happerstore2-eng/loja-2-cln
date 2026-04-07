@@ -139,8 +139,6 @@ const RingLandingPage = () => {
   const [selectedColor, setSelectedColor] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [bonusColor, setBonusColor] = useState(0);
-  const [bonusSize, setBonusSize] = useState("7");
 
   const currentVariant = colorVariants[selectedColor];
   const currentImages = currentVariant.images;
