@@ -169,7 +169,7 @@ const RingLandingPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar - gold accent */}
       <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50" style={{ background: "linear-gradient(135deg, #B8860B, #D4A843, #B8860B)", color: "#fff" }}>
-        🔥 LIMITED TIME — 40% OFF · Why Pay $3,000 At Chanel? Get Yours For $149
+        🔥 LIMITED TIME — 40% OFF · Why Pay {fp.chanel} At Chanel? Get Yours For {fp.price}
       </div>
 
       {/* Header with logo */}
