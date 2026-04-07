@@ -598,18 +598,18 @@ const RingLandingPage = () => {
         <div className="container mx-auto px-4 text-center space-y-6 max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold opacity-60">Don't miss out</p>
           <h2 className="font-display text-3xl sm:text-5xl tracking-tight">
-            2 RINGS FOR <span style={{ color: "#D4A843" }}>$149</span>
+            40% OFF — <span style={{ color: "#D4A843" }}>{fp.price}</span>
           </h2>
           <p className="text-sm opacity-70 leading-relaxed">
-            This exclusive Buy 1 Get 1 Free offer ends tonight at midnight.
-            The same ring at Chanel costs $3,000 for just one. Get two at Panthari for $149.
+            This exclusive 40% OFF offer ends tonight at midnight.
+            The same ring at Chanel costs {fp.chanel}. Get yours at Panthari for {fp.price}.
           </p>
           <CountdownTimer />
           <button
             className="py-4 px-12 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
           >
-            SHOP NOW — 2 FOR $149
+            SHOP NOW — {fp.price}
           </button>
           <p className="text-[10px] opacity-40 uppercase tracking-wider">
             Free shipping · 30-day returns · Lifetime warranty
