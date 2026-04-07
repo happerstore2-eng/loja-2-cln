@@ -408,7 +408,7 @@ const RingLandingPage = () => {
                 Best Value
               </div>
               <p className="text-[10px] uppercase tracking-widest font-bold" style={{ color: "#B8860B" }}>Panthari</p>
-              <p className="font-display text-3xl" style={{ color: "#8B6914" }}>$149</p>
+              <p className="font-display text-3xl" style={{ color: "#8B6914" }}>{fp.price}</p>
               <ul className="text-xs space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
