@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
@@ -9,6 +9,8 @@ import logoWhite from "@/assets/logo-white.png";
 import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 
 const colorVariants = [
   { name: "White Gold", color: "#C0C0C0", images: [
