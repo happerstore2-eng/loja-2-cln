@@ -142,6 +142,21 @@ const RingLandingPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const currency = useLocaleStore((s) => s.currency);
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+
+  useEffect(() => {
+    detectLocale();
+  }, [detectLocale]);
+
+  const fp = useMemo(() => ({
+    price: formatPrice(149, currency),
+    compareAt: formatPrice(249, currency),
+    savings: formatPrice(100, currency),
+    chanel: formatPrice(3000, currency),
+    cartier: formatPrice(2000, currency),
+  }), [currency]);
+
   const currentVariant = colorVariants[selectedColor];
   const currentImages = currentVariant.images;
 
