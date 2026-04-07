@@ -372,7 +372,7 @@ const RingLandingPage = () => {
             <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET IT FOR {fp.price}?</span>
           </h2>
           <p className="text-muted-foreground text-sm max-w-2xl mx-auto leading-relaxed">
-            The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over $3,000.
+            The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over {fp.chanel}.
             At Panthari, we craft the same iconic design with the same precious metals,
             minus the luxury markup.
           </p>
