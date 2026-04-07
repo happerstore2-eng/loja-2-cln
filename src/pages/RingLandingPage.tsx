@@ -57,7 +57,7 @@ const luxuryBrands = [
 
 const reviews = [
   { name: "Sarah M.", rating: 5, text: "Looks identical to my friend's Chanel ring that cost $3,200. Nobody can tell the difference. Absolutely stunning!", date: "2 days ago" },
-  { name: "Jessica L.", rating: 5, text: "The BOGO deal was unreal. Kept one and gifted the other — both look incredible. Premium quality.", date: "5 days ago" },
+  { name: "Jessica L.", rating: 5, text: "The quality is incredible for the price. Looks and feels like a $3,000 ring. Premium craftsmanship.", date: "5 days ago" },
   { name: "Emily R.", rating: 5, text: "I've worn high-end jewelry my whole life. This ring rivals pieces 20x the price. The 18K gold is flawless.", date: "1 week ago" },
   { name: "Amanda K.", rating: 5, text: "Got compliments within minutes of putting it on. The quilted motif is so elegant — everyone asks if it's Chanel!", date: "1 week ago" },
   { name: "Rachel W.", rating: 5, text: "Fast shipping, beautiful packaging, and the ring itself is breathtaking. Already ordered the rose gold version!", date: "2 weeks ago" },
