@@ -528,32 +528,32 @@ const RingLandingPage = () => {
             <div className="space-y-6 order-2 md:order-1">
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-semibold">Luxury Made Accessible</p>
               <h2 className="font-display text-3xl sm:text-4xl tracking-tight">
-                THE $3,000 LOOK.<br />
-                <span style={{ color: "#B8860B" }}>THE $149 PRICE.</span>
+                THE {fp.chanel} LOOK.<br />
+                <span style={{ color: "#B8860B" }}>THE {fp.price} PRICE.</span>
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Chanel, Cartier, Tiffany — they charge thousands for the name on the box.
                 At Panthari, we believe fine jewelry should be accessible without compromising quality.
-                Same 18K gold. Same master craftsmanship. Two rings instead of one.
+                Same 18K gold. Same master craftsmanship.
               </p>
               <div className="bg-background rounded-2xl p-6 border border-border">
                 <div className="flex items-center justify-between text-sm mb-3">
                   <span className="font-semibold">Chanel Coco Crush</span>
-                  <span className="text-muted-foreground">$3,000+</span>
+                  <span className="text-muted-foreground">{fp.chanel}+</span>
                 </div>
                 <div className="w-full h-px bg-border my-2" />
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-bold">Panthari Quilted Luxe</span>
-                  <span className="font-display text-2xl" style={{ color: "#8B6914" }}>$149</span>
+                  <span className="font-display text-2xl" style={{ color: "#8B6914" }}>{fp.price}</span>
                 </div>
                 <div className="w-full h-px bg-border my-3" />
-                <p className="text-[10px] uppercase tracking-wider font-bold" style={{ color: "#B8860B" }}>+ Buy 1 Get 1 Free today</p>
+                <p className="text-[10px] uppercase tracking-wider font-bold" style={{ color: "#B8860B" }}>40% OFF · Limited time</p>
               </div>
               <button
                 className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
                 style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
               >
-                CLAIM YOUR RINGS NOW — $149
+                CLAIM YOUR RING NOW — {fp.price}
               </button>
             </div>
             <img
@@ -598,18 +598,18 @@ const RingLandingPage = () => {
         <div className="container mx-auto px-4 text-center space-y-6 max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold opacity-60">Don't miss out</p>
           <h2 className="font-display text-3xl sm:text-5xl tracking-tight">
-            2 RINGS FOR <span style={{ color: "#D4A843" }}>$149</span>
+            40% OFF — <span style={{ color: "#D4A843" }}>{fp.price}</span>
           </h2>
           <p className="text-sm opacity-70 leading-relaxed">
-            This exclusive Buy 1 Get 1 Free offer ends tonight at midnight.
-            The same ring at Chanel costs $3,000 for just one. Get two at Panthari for $149.
+            This exclusive 40% OFF offer ends tonight at midnight.
+            The same ring at Chanel costs {fp.chanel}. Get yours at Panthari for {fp.price}.
           </p>
           <CountdownTimer />
           <button
             className="py-4 px-12 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
           >
-            SHOP NOW — 2 FOR $149
+            SHOP NOW — {fp.price}
           </button>
           <p className="text-[10px] opacity-40 uppercase tracking-wider">
             Free shipping · 30-day returns · Lifetime warranty
