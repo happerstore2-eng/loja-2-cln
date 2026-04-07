@@ -381,7 +381,7 @@ const RingLandingPage = () => {
             {/* Chanel */}
             <div className="bg-background rounded-2xl border border-border p-6 space-y-4 opacity-60">
               <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Chanel</p>
-              <p className="font-display text-3xl">$3,000+</p>
+              <p className="font-display text-3xl">{fp.chanel}+</p>
               <ul className="text-xs text-muted-foreground space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
