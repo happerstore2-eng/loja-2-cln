@@ -404,27 +404,6 @@ const RingLandingPage = () => {
         </div>
       </section>
 
-      {/* BOGO Banner */}
-      <section className="bg-foreground text-background py-12 lg:py-20">
-        <div className="container mx-auto px-4 text-center space-y-6">
-          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold opacity-60">Limited Time Offer</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl tracking-tight">
-            BUY ONE, GET ONE FREE
-          </h2>
-          <p className="max-w-lg mx-auto text-sm opacity-70 leading-relaxed">
-            For a limited time, every Coco Crush Ring comes with a complimentary second ring.
-            Gift it, stack it, or keep it as a spare. This offer won't last.
-          </p>
-          <img
-            src={ringBogo}
-            alt="Buy One Get One Free"
-            className="max-w-2xl mx-auto w-full rounded-2xl mt-8"
-            loading="lazy"
-            width={1920}
-            height={800}
-          />
-        </div>
-      </section>
 
       {/* Color Variants Showcase */}
       <section className="container mx-auto px-4 py-16 lg:py-24">

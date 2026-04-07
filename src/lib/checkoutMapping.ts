@@ -169,7 +169,6 @@ export function buildCheckoutPermalink(
   items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
-  const hasExternalProduct = items.some(item => item.isExternalProduct);
 
   // Use MND-specific domain when cart contains MND products
   const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
@@ -179,7 +178,8 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  const discountParam = hasExternalProduct ? '?discount=ONEFREE' : '';
+  // Only apply discount coupon for MND products, not rings
+  const discountParam = hasMndProduct ? '?discount=ONEFREE' : '';
 
   return `https://${domain}/cart/${lineItems}${discountParam}`;
 }
