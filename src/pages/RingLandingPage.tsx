@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, Clock, Gift, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
 import ringDetail from "@/assets/ring/ring-detail-1.jpg";
 import ringLifestyle from "@/assets/ring/ring-lifestyle-1.jpg";
