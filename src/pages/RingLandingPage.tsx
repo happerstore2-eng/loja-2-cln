@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
 import ringHero from "@/assets/ring/ring-hero-1.jpg";
@@ -9,6 +9,8 @@ import logoWhite from "@/assets/logo-white.png";
 import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 
 const colorVariants = [
   { name: "White Gold", color: "#C0C0C0", images: [
@@ -140,6 +142,21 @@ const RingLandingPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const currency = useLocaleStore((s) => s.currency);
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+
+  useEffect(() => {
+    detectLocale();
+  }, [detectLocale]);
+
+  const fp = useMemo(() => ({
+    price: formatPrice(149, currency),
+    compareAt: formatPrice(249, currency),
+    savings: formatPrice(100, currency),
+    chanel: formatPrice(3000, currency),
+    cartier: formatPrice(2000, currency),
+  }), [currency]);
+
   const currentVariant = colorVariants[selectedColor];
   const currentImages = currentVariant.images;
 
@@ -152,7 +169,7 @@ const RingLandingPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar - gold accent */}
       <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50" style={{ background: "linear-gradient(135deg, #B8860B, #D4A843, #B8860B)", color: "#fff" }}>
-        🔥 LIMITED TIME — 40% OFF · Why Pay $3,000 At Chanel? Get Yours For $149
+        🔥 LIMITED TIME — 40% OFF · Why Pay {fp.chanel} At Chanel? Get Yours For {fp.price}
       </div>
 
       {/* Header with logo */}
@@ -220,17 +237,17 @@ const RingLandingPage = () => {
             {/* Price */}
             <div className="rounded-2xl p-6 space-y-3" style={{ background: "linear-gradient(135deg, #fdf6e3, #f5e6c8)" }}>
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-4xl sm:text-5xl" style={{ color: "#8B6914" }}>$149</span>
-                <span className="text-muted-foreground line-through text-lg">$249</span>
+                <span className="font-display text-4xl sm:text-5xl" style={{ color: "#8B6914" }}>{fp.price}</span>
+                <span className="text-muted-foreground line-through text-lg">{fp.compareAt}</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "#8B6914", color: "#fff" }}>40% OFF</span>
               </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 · Limited time offer</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save {fp.savings} · Limited time offer</p>
             </div>
 
             {/* Why pay Chanel prices callout */}
             <div className="border border-border rounded-xl p-4 text-center space-y-1">
-              <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay $3,000 at Chanel?</p>
-              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs $3,000+. Get the same quilted 18K gold look — <strong>for just $149</strong>.</p>
+              <p className="text-xs font-bold uppercase tracking-wider">💎 Why pay {fp.chanel} at Chanel?</p>
+              <p className="text-[11px] text-muted-foreground">The Chanel Coco Crush Ring costs {fp.chanel}+. Get the same quilted 18K gold look — <strong>for just {fp.price}</strong>.</p>
             </div>
 
             {/* Countdown */}
@@ -319,7 +336,7 @@ const RingLandingPage = () => {
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
-              ADD TO CART — $149
+              ADD TO CART — {fp.price}
             </button>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
@@ -351,11 +368,11 @@ const RingLandingPage = () => {
         <div className="container mx-auto px-4 text-center space-y-8">
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold text-muted-foreground">The Smart Choice</p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
-            WHY PAY $3,000 AT CHANEL<br />
-            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET IT FOR $149?</span>
+            WHY PAY {fp.chanel} AT CHANEL<br />
+            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET IT FOR {fp.price}?</span>
           </h2>
           <p className="text-muted-foreground text-sm max-w-2xl mx-auto leading-relaxed">
-            The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over $3,000.
+            The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over {fp.chanel}.
             At Panthari, we craft the same iconic design with the same precious metals,
             minus the luxury markup.
           </p>
@@ -364,7 +381,7 @@ const RingLandingPage = () => {
             {/* Chanel */}
             <div className="bg-background rounded-2xl border border-border p-6 space-y-4 opacity-60">
               <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Chanel</p>
-              <p className="font-display text-3xl">$3,000+</p>
+              <p className="font-display text-3xl">{fp.chanel}+</p>
               <ul className="text-xs text-muted-foreground space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
@@ -376,7 +393,7 @@ const RingLandingPage = () => {
             {/* Other brands */}
             <div className="bg-background rounded-2xl border border-border p-6 space-y-4 opacity-60">
               <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Cartier / Tiffany</p>
-              <p className="font-display text-3xl">$2,000+</p>
+              <p className="font-display text-3xl">{fp.cartier}+</p>
               <ul className="text-xs text-muted-foreground space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✗ Different motif</li>
@@ -391,7 +408,7 @@ const RingLandingPage = () => {
                 Best Value
               </div>
               <p className="text-[10px] uppercase tracking-widest font-bold" style={{ color: "#B8860B" }}>Panthari</p>
-              <p className="font-display text-3xl" style={{ color: "#8B6914" }}>$149</p>
+              <p className="font-display text-3xl" style={{ color: "#8B6914" }}>{fp.price}</p>
               <ul className="text-xs space-y-2 text-left">
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
