@@ -352,12 +352,12 @@ const RingLandingPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold text-muted-foreground">The Smart Choice</p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight">
             WHY PAY $3,000 AT CHANEL<br />
-            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET 2 FOR $149?</span>
+            <span style={{ color: "#B8860B" }}>WHEN YOU CAN GET IT FOR $149?</span>
           </h2>
           <p className="text-muted-foreground text-sm max-w-2xl mx-auto leading-relaxed">
             The Chanel Coco Crush Ring — quilted motif, 18K gold — retails for over $3,000.
             At Panthari, we craft the same iconic design with the same precious metals,
-            minus the luxury markup. Plus, today you get two.
+            minus the luxury markup.
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-10">
