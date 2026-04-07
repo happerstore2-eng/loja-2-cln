@@ -65,7 +65,7 @@ const reviews = [
 
 const faqs = [
   { q: "Is this real 18K gold?", a: "Yes. Every Panthari Coco Crush Ring is crafted from genuine 18K gold (white, yellow, or rose) with professional finishing for lasting brilliance." },
-  { q: "How does the Buy 1 Get 1 Free work?", a: "Simply select your size and color, then add to cart. Your second ring (same or different size/color) will be added automatically at checkout — completely free." },
+  { q: "What makes this ring special?", a: "Every Panthari Coco Crush Ring features the iconic quilted motif in genuine 18K gold, crafted with the same precision and artistry as luxury maisons — at a fraction of the price." },
   { q: "How does this compare to the Chanel Coco Crush?", a: "Our ring features the same iconic quilted motif in genuine 18K gold. The key difference? Chanel charges $3,000+ for brand prestige. We offer the same quality craftsmanship at a fraction of the cost." },
   { q: "What if it doesn't fit?", a: "We offer free 30-day returns and exchanges. If the size isn't right, we'll swap it at no cost." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery takes 5-7 business days. Express shipping is available at checkout." },
