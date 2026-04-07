@@ -237,11 +237,11 @@ const RingLandingPage = () => {
             {/* Price */}
             <div className="rounded-2xl p-6 space-y-3" style={{ background: "linear-gradient(135deg, #fdf6e3, #f5e6c8)" }}>
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-4xl sm:text-5xl" style={{ color: "#8B6914" }}>$149</span>
-                <span className="text-muted-foreground line-through text-lg">$249</span>
+                <span className="font-display text-4xl sm:text-5xl" style={{ color: "#8B6914" }}>{fp.price}</span>
+                <span className="text-muted-foreground line-through text-lg">{fp.compareAt}</span>
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "#8B6914", color: "#fff" }}>40% OFF</span>
               </div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save $100 · Limited time offer</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wider">You save {fp.savings} · Limited time offer</p>
             </div>
 
             {/* Why pay Chanel prices callout */}
