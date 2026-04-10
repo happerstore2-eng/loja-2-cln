@@ -17,6 +17,7 @@ import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
 import UnsubscribePage from "./pages/UnsubscribePage.tsx";
 import CollectionPage from "./pages/CollectionPage.tsx";
 import RingLandingPage from "./pages/RingLandingPage.tsx";
+import BodyLiftProPage from "./pages/BodyLiftProPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
