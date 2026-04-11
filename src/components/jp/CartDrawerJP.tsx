@@ -1,0 +1,288 @@
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
+import { externalProductsJP, externalProductJPToShopifyFormat } from "@/data/externalProductsJP";
+import { LowStockBadgeJP } from "@/components/LowStockBadgeJP";
+
+/* ── Discount tiers ── */
+const TIERS = [
+  { items: 2, discount: 10, position: 50 },
+  { items: 3, discount: 15, position: 75 },
+  { items: 4, discount: 20, position: 100 },
+];
+
+function getDiscountInfo(totalItems: number) {
+  let currentDiscount = 0;
+  let nextTier: typeof TIERS[number] | null = null;
+  for (const tier of TIERS) {
+    if (totalItems >= tier.items) currentDiscount = tier.discount;
+    else { nextTier = tier; break; }
+  }
+  if (!nextTier && totalItems < TIERS[TIERS.length - 1].items) {
+    nextTier = TIERS.find(t => totalItems < t.items) || null;
+  }
+  const progress = totalItems >= 4 ? 100 : (totalItems / 4) * 100;
+  return { currentDiscount, nextTier, progress };
+}
+
+const formatJPY = (n: number) => `¥${Math.round(n).toLocaleString("ja-JP")}`;
+
+/* ── Incentive Bar ── */
+const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
+  const { currentDiscount, nextTier, progress } = getDiscountInfo(totalItems);
+  const itemsNeeded = nextTier ? nextTier.items - totalItems : 0;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {currentDiscount > 0 && !nextTier
+          ? `🎉 ${currentDiscount}%オフ獲得！`
+          : nextTier
+            ? `あと${itemsNeeded}点で${nextTier.discount}%オフ！`
+            : "商品を追加して割引をゲット！"}
+      </p>
+      <div className="relative h-1.5 bg-border rounded-full">
+        <div className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500" style={{ width: `${Math.min(progress, 100)}%` }} />
+        {TIERS.map((tier) => (
+          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${totalItems >= tier.items ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"}`}>
+              <Tag className="w-2.5 h-2.5" />
+            </div>
+            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${totalItems >= tier.items ? "text-foreground" : "text-muted-foreground"}`}>
+              {tier.discount}%オフ
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/* ── Upsell Carousel ── */
+const UpsellCarousel = () => {
+  const [products, setProducts] = useState<any[]>([]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const addItem = useCartStore((s) => s.addItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+  const cartItems = useCartStore((s) => s.items);
+
+  useEffect(() => {
+    const cartIds = cartItems.map(i => i.product.node.id);
+    const upsells = externalProductsJP
+      .map(p => externalProductJPToShopifyFormat(p))
+      .filter(p => !cartIds.includes(p.node.id));
+    setProducts(upsells);
+  }, [cartItems.length]);
+
+  const scroll = useCallback((dir: number) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: dir * 180, behavior: "smooth" });
+  }, []);
+
+  if (products.length === 0) return null;
+
+  return (
+    <div className="mb-3">
+      <div className="flex items-center justify-between mb-2">
+        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">🔥 50%オフ — コーデを完成させよう</p>
+        <div className="flex gap-1">
+          <button onClick={() => scroll(-1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
+            <ChevronLeft className="w-3 h-3" />
+          </button>
+          <button onClick={() => scroll(1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
+            <ChevronRight className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+      <div ref={scrollRef} className="flex gap-2.5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-1" style={{ scrollbarWidth: "none" }}>
+        {products.map((p) => {
+          const variant = p.node.variants.edges[0]?.node;
+          const image = p.node.images.edges[0]?.node;
+          const price = parseFloat(variant?.price?.amount || "0");
+          const originalPrice = Math.ceil((price * 2) / 1000) * 1000;
+
+          return (
+            <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
+              <div className="absolute top-1.5 left-1.5 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-destructive text-destructive-foreground">50%オフ</div>
+              <div className="w-full aspect-square bg-secondary overflow-hidden">
+                {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
+              </div>
+              <div className="p-2">
+                <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
+                <div className="flex items-center gap-1 text-[10px] mt-0.5">
+                  <span className="font-bold">{formatJPY(price)}</span>
+                  <span className="text-muted-foreground line-through">{formatJPY(originalPrice)}</span>
+                </div>
+                <button
+                  onClick={async () => {
+                    if (!variant) return;
+                    await addItem({
+                      product: p,
+                      variantId: variant.id,
+                      variantTitle: variant.title,
+                      price: variant.price,
+                      quantity: 1,
+                      selectedOptions: variant.selectedOptions || [],
+                    });
+                  }}
+                  disabled={isLoading}
+                  className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                >
+                  {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> 追加</>}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/* ── Cart Item ── */
+const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
+  const { updateQuantity, removeItem } = useCartStore();
+  const price = parseFloat(item.price.amount);
+  const lineTotal = price * item.quantity;
+  const compareAt = Math.ceil((price * 1.45) / 1000) * 1000;
+  const lineSave = (compareAt - price) * item.quantity;
+
+  return (
+    <div className="flex gap-3 p-3 bg-secondary rounded-xl">
+      <div className="w-[72px] h-[72px] bg-background overflow-hidden flex-shrink-0 rounded-lg">
+        {item.product.node.images?.edges?.[0]?.node && (
+          <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
+        )}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
+            {item.selectedOptions.map((o) => (
+              <p key={o.name} className="text-[11px] text-muted-foreground mt-0.5">
+                {o.name}: {o.value}
+              </p>
+            ))}
+          </div>
+          <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground flex-shrink-0 p-0.5">
+            <Trash2 className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="flex items-end justify-between mt-2">
+          <div className="flex items-center bg-background rounded-lg border border-border">
+            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
+              <Minus className="h-3 w-3" />
+            </button>
+            <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
+            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
+              <Plus className="h-3 w-3" />
+            </button>
+          </div>
+          <div className="text-right">
+            <p className="text-muted-foreground line-through text-xs">{formatJPY(compareAt * item.quantity)}</p>
+            <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatJPY(lineTotal)}</p>
+            <p className="text-[10px] font-bold">
+              節約 <span className="text-foreground">{formatJPY(lineSave)}</span>
+            </p>
+          </div>
+        </div>
+        <LowStockBadgeJP seed1={item.variantId.charCodeAt(item.variantId.length - 1)} seed2={item.variantId.charCodeAt(item.variantId.length - 2)} />
+      </div>
+    </div>
+  );
+};
+
+/* ── Main Cart Drawer ── */
+export const CartDrawerJP = () => {
+  const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
+  const { currentDiscount } = getDiscountInfo(totalItems);
+  const savings = currentDiscount > 0 ? totalPrice * (currentDiscount / 100) : 0;
+  const finalPrice = totalPrice - savings;
+
+  const handleCheckout = () => {
+    const checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl) window.open(checkoutUrl, '_blank');
+    setIsOpen(false);
+  };
+
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetTrigger asChild>
+        <button className="relative hover:opacity-70 transition-opacity" aria-label="カート">
+          <ShoppingCart className="h-5 w-5" />
+          {totalItems > 0 && (
+            <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-sale text-sale-foreground text-[10px] flex items-center justify-center font-bold">
+              {totalItems}
+            </span>
+          )}
+        </button>
+      </SheetTrigger>
+      <SheetContent className="w-[85%] sm:max-w-md flex flex-col h-full bg-background">
+        <SheetHeader>
+          <SheetTitle className="font-display text-2xl tracking-wide">カート</SheetTitle>
+          <SheetDescription>
+            {!hasHydrated
+              ? "カートを読み込み中..."
+              : totalItems === 0
+                ? "カートは空です"
+                : `${totalItems}点の商品`}
+          </SheetDescription>
+        </SheetHeader>
+        <div className="flex flex-col flex-1 pt-4 min-h-0">
+          {!hasHydrated ? (
+            <div className="flex-1 flex items-center justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            </div>
+          ) : items.length === 0 ? (
+            <div className="flex-1 flex items-center justify-center">
+              <div className="text-center">
+                <ShoppingCart className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground text-sm">カートは空です</p>
+              </div>
+            </div>
+          ) : (
+            <>
+              <IncentiveBar totalItems={totalItems} />
+
+              <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+                {items.map((item) => (
+                  <CartItem key={item.variantId} item={item} />
+                ))}
+                <UpsellCarousel />
+              </div>
+
+              <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                <div className="flex justify-between items-center">
+                  <span className="uppercase tracking-[0.1em] text-sm font-semibold">合計</span>
+                  <div className="text-right flex items-baseline gap-2">
+                    {currentDiscount > 0 && (
+                      <span className="text-xs text-muted-foreground line-through">{formatJPY(totalPrice)}</span>
+                    )}
+                    <span className="text-xl font-extrabold">{formatJPY(finalPrice)}</span>
+                  </div>
+                </div>
+                <button
+                  onClick={handleCheckout}
+                  className="w-full flex items-center justify-center gap-2 text-white font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
+                  style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
+                  disabled={isLoading}
+                >
+                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
+                    <Lock className="w-4 h-4" /> 安全にお支払い
+                  </>}
+                </button>
+                <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>SSL暗号化 · 安全・安心なお支払い</span>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};
