@@ -12,6 +12,14 @@ import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
 
+/**
+ * Deterministic "stock left" number (1-9) per variant.
+ */
+function getStockLeft(productIdx: number, variantId: number): number {
+  const hash = ((productIdx * 7919) ^ (variantId * 104729)) >>> 0;
+  return (hash % 9) + 1;
+}
+
 const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
   const [current, setCurrent] = useState(0);
 
