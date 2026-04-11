@@ -17,6 +17,11 @@ import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
 import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
 import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
+// KIRARI whitening strips images
+import beforeAfter2 from "@/assets/qimgo/before-after-2.png";
+import productBox from "@/assets/qimgo/product-box.png";
+import productSplash from "@/assets/qimgo/product-splash.png";
+
 export interface ExternalProductJP extends Omit<ExternalProduct, 'price' | 'compareAt'> {
   price: number;
   compareAt: number;
@@ -101,8 +106,46 @@ export const externalProductsJP: ExternalProductJP[] = [
     titleJP: "Mind 001 ライトスモークグレー",
     descriptionJP: "MND-001 ライトスモークグレーは、楽な万能性。クリーンなスモークグレーメッシュアッパーにホワイトスウッシュのディテールが洗練された日常的な美学を提供。",
   },
+  {
+    handle: "kirari-14strips",
+    title: "KIRARI 14 Strips",
+    description: "",
+    vendor: "KIRARI",
+    productType: "ホワイトニング",
+    price: 8800,
+    compareAt: 16800,
+    images: [productBox],
+    variants: [{ id: 99001, title: "14枚入り（7回分）" }],
+    titleJP: "キラリ 14枚入り",
+    descriptionJP: "7回分のホワイトニングストリップ。PAP配合で痛みゼロ。",
+  },
+  {
+    handle: "kirari-28strips",
+    title: "KIRARI 28 Strips",
+    description: "",
+    vendor: "KIRARI",
+    productType: "ホワイトニング",
+    price: 13200,
+    compareAt: 33600,
+    images: [productSplash],
+    variants: [{ id: 99002, title: "28枚入り（14回分）" }],
+    titleJP: "キラリ 28枚入り",
+    descriptionJP: "14回分のホワイトニングストリップ。お得なセット。",
+  },
+  {
+    handle: "kirari-42strips",
+    title: "KIRARI 42 Strips",
+    description: "",
+    vendor: "KIRARI",
+    productType: "ホワイトニング",
+    price: 14800,
+    compareAt: 50400,
+    images: [beforeAfter2],
+    variants: [{ id: 99003, title: "42枚入り（21回分）★一番人気" }],
+    titleJP: "キラリ 42枚入り ★一番人気",
+    descriptionJP: "21回分のホワイトニングストリップ。フルコース＋メンテナンス。",
+  },
 ];
-
 export function externalProductJPToShopifyFormat(product: ExternalProductJP) {
   return {
     node: {
