@@ -128,11 +128,11 @@ const QimGoJPPage = () => {
   };
 
   const reviews = [
-    { name: "田中 美咲", text: "1週間使って、友達に「歯キレイになった？」って言われました！コーヒー染みが気になってたけど、明らかに白くなってます。本当にすごい。", date: "2026年3月", verified: true },
-    { name: "佐藤 健太", text: "タバコのヤニが気になってましたが、2週間でかなり改善。痛みもゼロ。もっと早く使えばよかった。3パック買って正解でした。", date: "2026年2月", verified: true },
-    { name: "山本 あかり", text: "過酸化水素不使用なのがいい。敏感歯でも全く沁みない。30分つけるだけで簡単。毎日のルーティンに取り入れてます。", date: "2026年3月", verified: true },
-    { name: "鈴木 大輔", text: "3パック買って正解。1パック目で効果実感、2パック目でさらに白く。コスパ最高です。友人にもすすめました。", date: "2026年1月", verified: true },
-    { name: "高橋 さくら", text: "結婚式前に使いました。写真映りが全然違う！ゲストにも褒められました。一生に一度の日に間に合ってよかった。", date: "2026年2月", verified: true },
+    { name: "田中 美咲", text: "1週間使って、友達に「歯キレイになった？」って言われました！コーヒー染みが気になってたけど、明らかに白くなってます。本当にすごい。", date: "2026年3月", verified: true, image: beforeAfter1 },
+    { name: "佐藤 健太", text: "タバコのヤニが気になってましたが、2週間でかなり改善。痛みもゼロ。もっと早く使えばよかった。3パック買って正解でした。", date: "2026年2月", verified: true, image: beforeAfter2 },
+    { name: "山本 あかり", text: "過酸化水素不使用なのがいい。敏感歯でも全く沁みない。30分つけるだけで簡単。毎日のルーティンに取り入れてます。", date: "2026年3月", verified: true, image: beforeAfter3 },
+    { name: "鈴木 大輔", text: "3パック買って正解。1パック目で効果実感、2パック目でさらに白く。コスパ最高です。友人にもすすめました。", date: "2026年1月", verified: true, image: beforeAfter4 },
+    { name: "高橋 さくら", text: "結婚式前に使いました。写真映りが全然違う！ゲストにも褒められました。一生に一度の日に間に合ってよかった。", date: "2026年2月", verified: true, image: beforeAfter5 },
     { name: "渡辺 翔太", text: "パープルの色補正が面白い。つけた瞬間から黄ばみが中和されてるのがわかる。科学ってすごい。", date: "2026年3月", verified: true },
   ];
 
@@ -393,21 +393,26 @@ const QimGoJPPage = () => {
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {reviews.map((r, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <div className="flex items-center gap-0.5 mb-2">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
-                  </div>
-                  <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="font-bold">{r.name}</span>
-                    <span>{r.date}</span>
-                  </div>
-                  {r.verified && (
-                    <div className="flex items-center gap-1 mt-1.5">
-                      <Check className="w-3 h-3 text-green-500" />
-                      <span className="text-[10px] text-muted-foreground">購入者認証済み</span>
-                    </div>
+                <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden">
+                  {r.image && (
+                    <img src={r.image} alt={`${r.name}のビフォーアフター`} className="w-full aspect-square object-cover" loading="lazy" />
                   )}
+                  <div className="p-4">
+                    <div className="flex items-center gap-0.5 mb-2">
+                      {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
+                    </div>
+                    <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                      <span className="font-bold">{r.name}</span>
+                      <span>{r.date}</span>
+                    </div>
+                    {r.verified && (
+                      <div className="flex items-center gap-1 mt-1.5">
+                        <Check className="w-3 h-3 text-green-500" />
+                        <span className="text-[10px] text-muted-foreground">購入者認証済み</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
