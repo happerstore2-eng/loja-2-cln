@@ -34,9 +34,9 @@ const PRODUCT = {
   compareAt: 16800,
   images: [productBox, hero1, productSplash, hero3, hero4, modelFemale, modelMale],
   variants: [
-    { id: "kirari-14strips", title: "14枚入り（7回分）", strips: 14, price: 8800, compareAt: 16800, savings: 0 },
-    { id: "kirari-28strips", title: "28枚入り（14回分）", strips: 28, price: 13200, compareAt: 33600, savings: 1400 },
-    { id: "kirari-42strips", title: "42枚入り（21回分）★一番人気", strips: 42, price: 14800, compareAt: 50400, savings: 3800 },
+    { id: "kirari-14strips", title: "14枚入り（7回分）", strips: 14, price: 8800, compareAt: 16800, savings: 0, checkoutVariantId: 43206583615578 },
+    { id: "kirari-28strips", title: "28枚入り（14回分）", strips: 28, price: 13200, compareAt: 33600, savings: 1400, checkoutVariantId: 43206583648346 },
+    { id: "kirari-42strips", title: "42枚入り（21回分）★一番人気", strips: 42, price: 14800, compareAt: 50400, savings: 3800, checkoutVariantId: 43206583681114 },
   ],
 };
 
