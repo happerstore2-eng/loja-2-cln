@@ -17,6 +17,11 @@ import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
 import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
 import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
+// KIRARI whitening strips images
+import beforeAfter2 from "@/assets/qimgo/before-after-2.png";
+import productBox from "@/assets/qimgo/product-box.png";
+import productSplash from "@/assets/qimgo/product-splash.png";
+
 export interface ExternalProductJP extends Omit<ExternalProduct, 'price' | 'compareAt'> {
   price: number;
   compareAt: number;
