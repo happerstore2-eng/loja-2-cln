@@ -120,6 +120,7 @@ const QimGoJPPage = () => {
     };
     await addItem({
       product: shopifyFormat, variantId: `gid://shopify/ProductVariant/${selectedProduct.id}`,
+      checkoutVariantId: `gid://shopify/ProductVariant/${selectedProduct.checkoutVariantId}`,
       variantTitle: selectedProduct.title, price: { amount: String(selectedProduct.price), currencyCode: "JPY" },
       quantity: 1, selectedOptions: [{ name: "パック", value: selectedProduct.title }], isExternalProduct: true,
     });
