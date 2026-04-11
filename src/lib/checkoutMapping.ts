@@ -174,6 +174,7 @@ export function buildCheckoutPermalink(
   items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
+  const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
 
   // Use MND-specific domain when cart contains MND products
   const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
@@ -183,7 +184,10 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  return `https://${domain}/cart/${lineItems}`;
+  // Add Japanese locale & currency for KIRARI products
+  const params = hasKirariProduct && !hasMndProduct ? '?locale=ja&currency=JPY' : '';
+
+  return `https://${domain}/cart/${lineItems}${params}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
