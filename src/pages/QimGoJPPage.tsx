@@ -21,6 +21,7 @@ import beforeAfter3 from "@/assets/qimgo/before-after-3.png";
 import beforeAfter4 from "@/assets/qimgo/before-after-4.png";
 import beforeAfter5 from "@/assets/qimgo/before-after-5.png";
 import beforeAfterMain from "@/assets/qimgo/before-after-main.png";
+import cartProduct from "@/assets/qimgo/cart-product.png";
 
 const formatJPY = (amount: number) => `¥${amount.toLocaleString("ja-JP")}`;
 
