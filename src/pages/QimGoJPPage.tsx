@@ -30,13 +30,13 @@ const BRAND_JP = "キラリ";
 const PRODUCT = {
   handle: "kirari-whitening-strips",
   titleJP: `${BRAND} パープルホワイトニングストリップ`,
-  price: 3980,
-  compareAt: 8900,
+  price: 8800,
+  compareAt: 16800,
   images: [productBox, hero1, productSplash, hero3, hero4, modelFemale, modelMale],
   variants: [
-    { id: "kirari-1pack", title: "1パック（42枚入り）", price: 3980, compareAt: 8900, savings: 0 },
-    { id: "kirari-2pack", title: "2パック（84枚入り）", price: 6980, compareAt: 17800, savings: 980 },
-    { id: "kirari-3pack", title: "3パック（126枚入り）★一番人気", price: 8980, compareAt: 26700, savings: 2960 },
+    { id: "kirari-14strips", title: "14枚入り（7回分）", strips: 14, price: 8800, compareAt: 16800, savings: 0 },
+    { id: "kirari-28strips", title: "28枚入り（14回分）", strips: 28, price: 13200, compareAt: 33600, savings: 1400 },
+    { id: "kirari-42strips", title: "42枚入り（21回分）★一番人気", strips: 42, price: 14800, compareAt: 50400, savings: 3800 },
   ],
 };
 
@@ -96,7 +96,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 );
 
 const QimGoJPPage = () => {
-  const [selectedVariant, setSelectedVariant] = useState("kirari-3pack");
+  const [selectedVariant, setSelectedVariant] = useState("kirari-42strips");
   const [loading, setLoading] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
@@ -201,7 +201,7 @@ const QimGoJPPage = () => {
                   <label className="text-xs font-bold tracking-wider uppercase block">パックを選択</label>
                   {PRODUCT.variants.map((v) => {
                     const vDiscount = Math.round(((v.compareAt - v.price) / v.compareAt) * 100);
-                    const isBest = v.id === "kirari-3pack";
+                    const isBest = v.id === "kirari-42strips";
                     return (
                       <button
                         key={v.id}
