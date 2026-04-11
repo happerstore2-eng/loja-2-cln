@@ -267,24 +267,7 @@ const QimGoJPPage = () => {
             ))}
           </div>
 
-          {/* Before/After */}
-          <section className="py-10">
-            <div className="text-center mb-8">
-              <span className="text-[11px] font-bold text-purple-600 uppercase tracking-[0.2em]">REAL RESULTS</span>
-              <h2 className="text-2xl font-extrabold mt-1">実際の使用結果</h2>
-              <p className="text-xs text-muted-foreground mt-1">※個人差があります。効果を保証するものではありません。</p>
-            </div>
-            <div className="max-w-sm mx-auto rounded-3xl overflow-hidden shadow-lg mb-6">
-              <img src={beforeAfterMain} alt="ビフォーアフター" className="w-full" />
-            </div>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
-              {[beforeAfter1, beforeAfter2, beforeAfter3, beforeAfter4, beforeAfter5].map((img, i) => (
-                <div key={i} className="rounded-2xl overflow-hidden border border-border">
-                  <img src={img} alt={`ビフォーアフター ${i + 1}`} className="w-full aspect-square object-cover" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </section>
+          {/* Before/After — removed standalone section, photos are in reviews */}
 
           {/* Science section */}
           <section className="py-10 border-t border-border">
@@ -395,7 +378,7 @@ const QimGoJPPage = () => {
               {reviews.map((r, i) => (
                 <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden">
                   {r.image && (
-                    <img src={r.image} alt={`${r.name}のビフォーアフター`} className="w-full aspect-square object-cover" loading="lazy" />
+                    <img src={r.image} alt={`${r.name}のビフォーアフター`} className="w-full h-32 object-cover" loading="lazy" />
                   )}
                   <div className="p-4">
                     <div className="flex items-center gap-0.5 mb-2">
