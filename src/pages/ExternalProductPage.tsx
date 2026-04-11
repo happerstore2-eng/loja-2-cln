@@ -6,10 +6,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustBadges } from "@/components/TrustBadges";
 import { ProductGrid } from "@/components/ProductGrid";
-import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/ProductTrustElements";
+import { TrustpilotBadge, SizeGuideButton } from "@/components/ProductTrustElements";
 import { Minus, Plus, ChevronDown, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { LowStockBadge } from "@/components/LowStockBadge";
 
 const ExternalProductPage = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -168,11 +169,13 @@ const ExternalProductPage = () => {
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
                 </button>
+                {selectedVariant && (
+                  <LowStockBadge seed1={product.variants.indexOf(selectedVariant)} seed2={selectedVariant.id} />
+                )}
               </div>
 
-              {/* Stock status */}
+              {/* Trust badges */}
               <div className="mb-4">
-                <StockStatus />
               </div>
 
               {/* Trustpilot */}
