@@ -3,7 +3,7 @@ import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRi
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
-import Header from "@/components/Header";
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
 
