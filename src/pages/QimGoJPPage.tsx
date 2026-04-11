@@ -114,7 +114,7 @@ const QimGoJPPage = () => {
         title: PRODUCT.titleJP, description: "", handle: PRODUCT.handle,
         vendor: BRAND, productType: "ホワイトニング", tags: ["kirari", "whitening", "jp"],
         priceRange: { minVariantPrice: { amount: String(selectedProduct.price), currencyCode: "JPY" } },
-        images: { edges: [{ node: { url: beforeAfter2, altText: PRODUCT.titleJP } }] },
+        images: { edges: [{ node: { url: cartProduct, altText: PRODUCT.titleJP } }] },
         variants: { edges: PRODUCT.variants.map(v => ({ node: { id: `gid://shopify/ProductVariant/${v.id}`, title: v.title, price: { amount: String(v.price), currencyCode: "JPY" }, compareAtPrice: { amount: String(v.compareAt), currencyCode: "JPY" }, availableForSale: true, selectedOptions: [{ name: "パック", value: v.title }] } })) },
         options: [{ name: "パック", values: PRODUCT.variants.map(v => v.title) }],
       },
