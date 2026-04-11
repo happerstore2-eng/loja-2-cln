@@ -1,4 +1,21 @@
-import { externalProducts, type ExternalProduct } from "./externalProducts";
+import { type ExternalProduct } from "./externalProducts";
+
+import blackChrome1 from "@/assets/mnd001/black-chrome-1.webp";
+import blackChrome2 from "@/assets/mnd001/black-chrome-2.webp";
+import blackChrome3 from "@/assets/mnd001/black-chrome-3.webp";
+import blackChrome4 from "@/assets/mnd001/black-chrome-4.webp";
+import blackChrome5 from "@/assets/mnd001/black-chrome-5.webp";
+import blackChrome6 from "@/assets/mnd001/black-chrome-6.webp";
+import solarRed1 from "@/assets/mnd001/solar-red-1.webp";
+import solarRed2 from "@/assets/mnd001/solar-red-2.webp";
+import solarRed3 from "@/assets/mnd001/solar-red-3.webp";
+import solarRed4 from "@/assets/mnd001/solar-red-4.webp";
+import solarRed5 from "@/assets/mnd001/solar-red-5.webp";
+import smokeGrey1 from "@/assets/mnd001/smoke-grey-1.webp";
+import smokeGrey2 from "@/assets/mnd001/smoke-grey-2.webp";
+import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
+import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
+import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
 export interface ExternalProductJP extends Omit<ExternalProduct, 'price' | 'compareAt'> {
   price: number;
@@ -7,21 +24,84 @@ export interface ExternalProductJP extends Omit<ExternalProduct, 'price' | 'comp
   descriptionJP: string;
 }
 
-export const externalProductsJP: ExternalProductJP[] = externalProducts.map((p, i) => ({
-  ...p,
-  price: 18900,
-  compareAt: 36900,
-  titleJP: [
-    "Mind 001 ブラッククローム",
-    "Mind 001 ソーラーレッド",
-    "Mind 001 ライトスモークグレー",
-  ][i],
-  descriptionJP: [
-    "MND-001 ブラッククロームは、ステルスラグジュアリーの象徴。光沢のあるブラックレザーアッパーにメタリッククロームのスウッシュディテールが、ダークでプレミアムな仕上がりを実現。",
-    "MND-001 ソーラーレッドでスタイルに火をつけろ。鮮やかなソーラーレッドのアッパーにブラックスウッシュのアクセントが目を引くシルエットを作り出す。",
-    "MND-001 ライトスモークグレーは、楽な万能性。クリーンなスモークグレーメッシュアッパーにホワイトスウッシュのディテールが洗練された日常的な美学を提供。",
-  ][i],
-}));
+// Japanese sizes use cm as primary
+const jpVariants = [
+  { id: 43074570780762, title: "22cm (US 4)" },
+  { id: 43074570813530, title: "23cm (US 5)" },
+  { id: 43074570846298, title: "24cm (US 6)" },
+  { id: 43074570879066, title: "25cm (US 7)" },
+  { id: 43074570911834, title: "26cm (US 8)" },
+  { id: 43074570944602, title: "27cm (US 9)" },
+  { id: 43074570977370, title: "27.5cm (US 10)" },
+  { id: 43074571010138, title: "28.5cm (US 11)" },
+  { id: 43074571042906, title: "29.5cm (US 12)" },
+];
+
+const jpVariantsSolarRed = [
+  { id: 43065497092186, title: "22cm (US 4)" },
+  { id: 43065497124954, title: "23cm (US 5)" },
+  { id: 43065497157722, title: "24cm (US 6)" },
+  { id: 43065497190490, title: "25cm (US 7)" },
+  { id: 43065497223258, title: "26cm (US 8)" },
+  { id: 43065497256026, title: "27cm (US 9)" },
+  { id: 43065497288794, title: "27.5cm (US 10)" },
+  { id: 43065497321562, title: "28.5cm (US 11)" },
+  { id: 43065497354330, title: "29.5cm (US 12)" },
+];
+
+const jpVariantsSmokeGrey = [
+  { id: 43074569601114, title: "22cm (US 4)" },
+  { id: 43074569633882, title: "23cm (US 5)" },
+  { id: 43074569666650, title: "24cm (US 6)" },
+  { id: 43074569699418, title: "25cm (US 7)" },
+  { id: 43074569732186, title: "26cm (US 8)" },
+  { id: 43074569764954, title: "27cm (US 9)" },
+  { id: 43074569797722, title: "27.5cm (US 10)" },
+  { id: 43074569830490, title: "28.5cm (US 11)" },
+  { id: 43074569863258, title: "29.5cm (US 12)" },
+];
+
+export const externalProductsJP: ExternalProductJP[] = [
+  {
+    handle: "mnd-001-black-chrome",
+    title: "Mind 001 Black Chrome",
+    description: "",
+    vendor: "Nike Mind",
+    productType: "スニーカー",
+    price: 18900,
+    compareAt: 36900,
+    images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
+    variants: jpVariants,
+    titleJP: "Mind 001 ブラッククローム",
+    descriptionJP: "MND-001 ブラッククロームは、ステルスラグジュアリーの象徴。光沢のあるブラックレザーアッパーにメタリッククロームのスウッシュディテールが、ダークでプレミアムな仕上がりを実現。",
+  },
+  {
+    handle: "mnd-001-solar-red",
+    title: "Mind 001 Solar Red",
+    description: "",
+    vendor: "Nike Mind",
+    productType: "スニーカー",
+    price: 18900,
+    compareAt: 36900,
+    images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
+    variants: jpVariantsSolarRed,
+    titleJP: "Mind 001 ソーラーレッド",
+    descriptionJP: "MND-001 ソーラーレッドでスタイルに火をつけろ。鮮やかなソーラーレッドのアッパーにブラックスウッシュのアクセントが目を引くシルエットを作り出す。",
+  },
+  {
+    handle: "mnd-001-light-smoke-grey",
+    title: "Mind 001 Light Smoke Grey",
+    description: "",
+    vendor: "Nike Mind",
+    productType: "スニーカー",
+    price: 18900,
+    compareAt: 36900,
+    images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
+    variants: jpVariantsSmokeGrey,
+    titleJP: "Mind 001 ライトスモークグレー",
+    descriptionJP: "MND-001 ライトスモークグレーは、楽な万能性。クリーンなスモークグレーメッシュアッパーにホワイトスウッシュのディテールが洗練された日常的な美学を提供。",
+  },
+];
 
 export function externalProductJPToShopifyFormat(product: ExternalProductJP) {
   return {
