@@ -155,7 +155,7 @@ export function externalProductJPToShopifyFormat(product: ExternalProductJP) {
       handle: product.handle,
       vendor: product.vendor,
       productType: product.productType,
-      tags: ["nike-mind", "mnd-001", "jp"],
+      tags: product.productType === "ホワイトニング" ? ["kirari", "whitening", "jp"] : ["nike-mind", "mnd-001", "jp"],
       priceRange: { minVariantPrice: { amount: String(product.price), currencyCode: "JPY" } },
       images: { edges: product.images.map(url => ({ node: { url, altText: product.titleJP } })) },
       variants: {
