@@ -9,9 +9,9 @@ import { MindInfoSectionJP } from "@/components/mind-jp/MindInfoSectionJP";
 import { MindReviewsJP } from "@/components/mind-jp/MindReviewsJP";
 import { MindGalleryJP } from "@/components/mind-jp/MindGalleryJP";
 import { LowStockBadgeJP } from "@/components/LowStockBadgeJP";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { AnnouncementBarJP } from "@/components/jp/AnnouncementBarJP";
+import { HeaderJP } from "@/components/jp/HeaderJP";
+import { FooterJP } from "@/components/jp/FooterJP";
 
 const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
   const [current, setCurrent] = useState(0);
