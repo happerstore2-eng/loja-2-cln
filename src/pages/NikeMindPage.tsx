@@ -187,9 +187,7 @@ const NikeMindPage = () => {
                       "Add To Cart"
                     )}
                   </button>
-                  {selectedVariants[idx] && (
-                    <LowStockBadge seed1={idx} seed2={selectedVariants[idx]} />
-                  )}
+                  <LowStockBadge seed1={idx} seed2={selectedVariants[idx] || product.variants[0].id} />
                 </div>
               </div>
             </div>
