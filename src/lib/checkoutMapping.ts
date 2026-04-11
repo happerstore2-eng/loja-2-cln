@@ -178,10 +178,7 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  // Only apply discount coupon for MND products, not rings
-  const discountParam = hasMndProduct ? '?discount=ONEFREE' : '';
-
-  return `https://${domain}/cart/${lineItems}${discountParam}`;
+  return `https://${domain}/cart/${lineItems}`;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {

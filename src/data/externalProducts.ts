@@ -36,7 +36,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Black Chrome is a statement in stealth luxury. Featuring a glossy black leather upper with metallic chrome swoosh detailing, this sneaker commands attention with its dark, premium finish. Built for those who appreciate understated power.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 119,
+    price: 129,
     compareAt: 199,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
@@ -57,7 +57,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "Ignite your style with the MND-001 Solar Red. A vibrant solar red upper paired with bold black swoosh accents creates an eye-catching silhouette. The white midsole provides contrast and cushioning for all-day comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 119,
+    price: 129,
     compareAt: 199,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
@@ -78,7 +78,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Light Smoke Grey is effortless versatility. A clean smoke grey mesh upper with white swoosh detailing offers a refined, everyday aesthetic. Lightweight construction and Air cushioning deliver cloud-like comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 119,
+    price: 129,
     compareAt: 199,
     images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
     variants: [
