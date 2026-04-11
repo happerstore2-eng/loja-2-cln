@@ -63,6 +63,7 @@ const AppContent = () => {
       <Route path="/collection/:slug" element={<CollectionPage />} />
        <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
        <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
+       <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
