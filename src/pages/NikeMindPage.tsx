@@ -11,14 +11,7 @@ import { MindBenefits } from "@/components/mind/MindBenefits";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
-
-/**
- * Deterministic "stock left" number (1-9) per variant.
- */
-function getStockLeft(productIdx: number, variantId: number): number {
-  const hash = ((productIdx * 7919) ^ (variantId * 104729)) >>> 0;
-  return (hash % 9) + 1;
-}
+import { LowStockBadge } from "@/components/LowStockBadge";
 
 const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
   const [current, setCurrent] = useState(0);
@@ -176,14 +169,9 @@ const NikeMindPage = () => {
                         className="w-full h-[52px] rounded-2xl border border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
                       >
                         <option value="" disabled>Select size</option>
-                        {product.variants.map((v) => {
-                          const stock = getStockLeft(idx, v.id);
-                          return (
-                            <option key={v.id} value={v.id}>
-                              {v.title} — Only {stock} left
-                            </option>
-                          );
-                        })}
+                        {product.variants.map((v) => (
+                          <option key={v.id} value={v.id}>{v.title}</option>
+                        ))}
                       </select>
                       <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
                     </div>
@@ -199,6 +187,9 @@ const NikeMindPage = () => {
                       "Add To Cart"
                     )}
                   </button>
+                  {selectedVariants[idx] && (
+                    <LowStockBadge seed1={idx} seed2={selectedVariants[idx]} />
+                  )}
                 </div>
               </div>
             </div>

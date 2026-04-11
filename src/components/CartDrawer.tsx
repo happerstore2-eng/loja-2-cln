@@ -5,6 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
+import { LowStockBadge } from "@/components/LowStockBadge";
 
 /* ── Discount tiers ── */
 const TIERS = [
@@ -251,8 +252,9 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
             <p className="text-[10px] font-bold">
               Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
             </p>
-          </div>
+           </div>
         </div>
+        <LowStockBadge seed1={item.variantId.charCodeAt(item.variantId.length - 1)} seed2={item.variantId.charCodeAt(item.variantId.length - 2)} />
       </div>
     </div>
   );
