@@ -1,0 +1,187 @@
+import { useState } from "react";
+import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
+import { toast } from "sonner";
+import { externalProductsJP, externalProductJPToShopifyFormat } from "@/data/externalProductsJP";
+import { MindSizeGuideJP } from "@/components/mind-jp/MindSizeGuideJP";
+import { MindBenefitsJP } from "@/components/mind-jp/MindBenefitsJP";
+import { MindInfoSectionJP } from "@/components/mind-jp/MindInfoSectionJP";
+import { MindReviewsJP } from "@/components/mind-jp/MindReviewsJP";
+import { MindGalleryJP } from "@/components/mind-jp/MindGalleryJP";
+import { LowStockBadgeJP } from "@/components/LowStockBadgeJP";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+
+const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
+  const [current, setCurrent] = useState(0);
+  const prev = () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
+  const next = () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
+
+  return (
+    <div className="relative w-full h-full group">
+      <div className="w-full h-full overflow-hidden">
+        <div
+          className="flex h-full transition-transform duration-350 ease-out"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
+          {images.map((img, i) => (
+            <img
+              key={i}
+              src={img}
+              alt={`${title} - ${i + 1}`}
+              className="w-full h-full object-cover flex-shrink-0"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          ))}
+        </div>
+      </div>
+      <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-foreground/90">
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+      <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-foreground/90">
+        <ChevronRight className="w-4 h-4" />
+      </button>
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 bg-background/75 backdrop-blur-sm rounded-full px-2.5 py-1.5 z-10">
+        {images.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`w-2 h-2 rounded-full transition-all ${current === i ? "bg-foreground scale-110" : "bg-foreground/25"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const formatJPY = (amount: number) => `¥${amount.toLocaleString("ja-JP")}`;
+
+const NikeMindJPPage = () => {
+  const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
+  const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
+  const addItem = useCartStore((s) => s.addItem);
+
+  const reviewCounts = ["(+1,472件のレビュー)", "(+2,583件のレビュー)", "(+3,445件のレビュー)"];
+  const ratings = ["5.0", "4.9", "4.9"];
+
+  const handleAddToCart = async (productIdx: number) => {
+    const variantId = selectedVariants[productIdx];
+    if (!variantId) return;
+    const product = externalProductsJP[productIdx];
+    const variant = product.variants.find(v => v.id === variantId);
+    if (!variant) return;
+
+    const shopifyFormat = externalProductJPToShopifyFormat(product);
+    setLoadingIdx(productIdx);
+    await addItem({
+      product: shopifyFormat,
+      variantId: `gid://shopify/ProductVariant/${variantId}`,
+      variantTitle: variant.title,
+      price: { amount: String(product.price), currencyCode: "JPY" },
+      quantity: 1,
+      selectedOptions: [{ name: "サイズ", value: variant.title }],
+      isExternalProduct: true,
+    });
+    toast.success("カートに追加しました", { description: `${product.titleJP} — ${variant.title}`, position: "top-center" });
+    setLoadingIdx(null);
+  };
+
+  const discount = Math.round(((externalProductsJP[0].compareAt - externalProductsJP[0].price) / externalProductsJP[0].compareAt) * 100);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <AnnouncementBar />
+      <Header />
+      <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
+        {/* Hero Header — no banner */}
+        <div className="flex flex-col items-center text-center gap-4 mt-8 mb-6">
+          <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+            🔥 コレクション
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
+            Nike Mind 001を選ぼう
+          </h1>
+          <p className="text-muted-foreground text-sm max-w-md">
+            日本国内在庫 · 送料無料 · 最短翌日お届け
+          </p>
+        </div>
+
+        <div className="flex justify-center mb-10">
+          <MindSizeGuideJP />
+        </div>
+
+        {/* Products grid */}
+        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+          {externalProductsJP.map((product, idx) => (
+            <div
+              key={idx}
+              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)]"
+            >
+              <div className="relative aspect-square bg-secondary overflow-hidden">
+                <ProductImageCarousel images={product.images} title={product.titleJP} />
+                <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
+                  {discount}%オフ
+                </span>
+              </div>
+
+              <div className="p-5 flex flex-col flex-1 gap-3">
+                <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span>{ratings[idx]} {reviewCounts[idx]}</span>
+                </div>
+                <h3 className="text-[22px] font-extrabold leading-tight">{product.titleJP.replace("Mind 001 ", "")}</h3>
+                <div className="flex items-center gap-3">
+                  <span className="text-[28px] font-extrabold leading-none">{formatJPY(product.price)}</span>
+                  <span className="text-[17px] text-muted-foreground line-through font-medium">{formatJPY(product.compareAt)}</span>
+                </div>
+
+                <div className="mt-auto space-y-3 pt-3">
+                  <div>
+                    <label className="text-[13px] font-bold tracking-wide block mb-2">サイズを選択</label>
+                    <div className="relative">
+                      <select
+                        value={selectedVariants[idx] || ""}
+                        onChange={(e) =>
+                          setSelectedVariants((prev) => ({ ...prev, [idx]: Number(e.target.value) }))
+                        }
+                        className="w-full h-[52px] rounded-2xl border border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
+                      >
+                        <option value="" disabled>サイズを選んでください</option>
+                        {product.variants.map((v) => (
+                          <option key={v.id} value={v.id}>{v.title}</option>
+                        ))}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleAddToCart(idx)}
+                    disabled={!selectedVariants[idx] || loadingIdx === idx}
+                    className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
+                  >
+                    {loadingIdx === idx ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      "カートに追加"
+                    )}
+                  </button>
+                  <LowStockBadgeJP seed1={idx} seed2={selectedVariants[idx] || product.variants[0].id} />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <MindBenefitsJP />
+        <MindInfoSectionJP />
+        <MindReviewsJP />
+      </main>
+
+      <MindGalleryJP />
+      <Footer />
+    </div>
+  );
+};
+
+export default NikeMindJPPage;
