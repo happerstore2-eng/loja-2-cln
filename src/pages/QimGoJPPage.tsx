@@ -21,6 +21,7 @@ import beforeAfter3 from "@/assets/qimgo/before-after-3.png";
 import beforeAfter4 from "@/assets/qimgo/before-after-4.png";
 import beforeAfter5 from "@/assets/qimgo/before-after-5.png";
 import beforeAfterMain from "@/assets/qimgo/before-after-main.png";
+import cartProduct from "@/assets/qimgo/cart-product.png";
 
 const formatJPY = (amount: number) => `¥${amount.toLocaleString("ja-JP")}`;
 
@@ -113,7 +114,7 @@ const QimGoJPPage = () => {
         title: PRODUCT.titleJP, description: "", handle: PRODUCT.handle,
         vendor: BRAND, productType: "ホワイトニング", tags: ["kirari", "whitening", "jp"],
         priceRange: { minVariantPrice: { amount: String(selectedProduct.price), currencyCode: "JPY" } },
-        images: { edges: [{ node: { url: beforeAfter2, altText: PRODUCT.titleJP } }] },
+        images: { edges: [{ node: { url: cartProduct, altText: PRODUCT.titleJP } }] },
         variants: { edges: PRODUCT.variants.map(v => ({ node: { id: `gid://shopify/ProductVariant/${v.id}`, title: v.title, price: { amount: String(v.price), currencyCode: "JPY" }, compareAtPrice: { amount: String(v.compareAt), currencyCode: "JPY" }, availableForSale: true, selectedOptions: [{ name: "パック", value: v.title }] } })) },
         options: [{ name: "パック", values: PRODUCT.variants.map(v => v.title) }],
       },
