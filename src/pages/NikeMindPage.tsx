@@ -168,9 +168,14 @@ const NikeMindPage = () => {
                         className="w-full h-[52px] rounded-2xl border border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
                       >
                         <option value="" disabled>Select size</option>
-                        {product.variants.map((v) => (
-                          <option key={v.id} value={v.id}>{v.title}</option>
-                        ))}
+                        {product.variants.map((v) => {
+                          const stock = getStockLeft(idx, v.id);
+                          return (
+                            <option key={v.id} value={v.id}>
+                              {v.title} — Only {stock} left
+                            </option>
+                          );
+                        })}
                       </select>
                       <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
                     </div>
