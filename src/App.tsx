@@ -20,6 +20,7 @@ import CollectionPage from "./pages/CollectionPage.tsx";
 import RingLandingPage from "./pages/RingLandingPage.tsx";
 import BodyLiftProPage from "./pages/BodyLiftProPage.tsx";
 import QimGoJPPage from "./pages/QimGoJPPage.tsx";
+import KirariPage from "./pages/KirariPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -64,6 +65,7 @@ const AppContent = () => {
        <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
        <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
        <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
+       <Route path="/kirari-whitening" element={<KirariPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
