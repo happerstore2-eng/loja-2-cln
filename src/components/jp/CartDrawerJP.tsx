@@ -70,6 +70,7 @@ const UpsellCarousel = () => {
   useEffect(() => {
     const cartIds = cartItems.map(i => i.product.node.id);
     const upsells = externalProductsJP
+      .filter(p => p.productType === "ホワイトニング")
       .map(p => externalProductJPToShopifyFormat(p))
       .filter(p => !cartIds.includes(p.node.id));
     setProducts(upsells);
