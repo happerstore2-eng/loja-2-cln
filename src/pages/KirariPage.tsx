@@ -93,7 +93,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 );
 
 const KirariPage = () => {
-  const [selectedVariant, setSelectedVariant] = useState("kirari-42strips");
+  const [selectedVariant, setSelectedVariant] = useState("kirari-14strips");
   const [loading, setLoading] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
