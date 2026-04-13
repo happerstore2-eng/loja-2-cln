@@ -168,43 +168,80 @@ const ChuntaPage = () => {
   const handleAddToCart = async () => {
     setLoading(true);
     const units = unitSelections.slice(0, bundle.qty);
-    const unitSummary = units.map((u, i) => {
+    const pricePerUnit = Math.round(bundle.price / bundle.qty);
+    const comparePerUnit = 249;
+
+    // Add each pair as a separate cart item
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      const unitColor = COLORS.find(x => x.id === u.color)!;
+      const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
+
+      const shopifyFormat = {
+        node: {
+          id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
+          title: `${BRAND} CHUNTA`,
+          description: "",
+          handle: "chunta-running",
+          vendor: BRAND,
+          productType: "Running Shoes",
+          tags: ["chunta", "running"],
+          priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
+          images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHUNTA — ${unitColor.name}` } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${u.size}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
+          options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
+        },
+      };
+
+      await addItem({
+        product: shopifyFormat,
+        variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
+        checkoutVariantId: `gid://shopify/ProductVariant/${CHECKOUT_VARIANT_IDS[bundle.id]}`,
+        variantTitle: `${unitColor.name} / ${u.size}`,
+        price: { amount: String(unitPrice), currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [
+          { name: "Color", value: unitColor.name },
+          { name: "Size", value: u.size },
+        ],
+        isExternalProduct: true,
+      });
+    }
+
+    // Add smartwatch as separate FREE item for 3-pack
+    if (bundle.gift) {
+      const watchFormat = {
+        node: {
+          id: "gid://external/chunta-smartwatch-gift",
+          title: "Sports Smartwatch",
+          description: "FREE Gift",
+          handle: "chunta-smartwatch",
+          vendor: BRAND,
+          productType: "Gift",
+          tags: ["gift", "smartwatch", "chunta"],
+          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+          images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
+          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/smartwatch-gift", title: "Smartwatch", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "89", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: "FREE Gift" }] } }] },
+          options: [{ name: "Type", values: ["FREE Gift"] }],
+        },
+      };
+
+      await addItem({
+        product: watchFormat,
+        variantId: "gid://shopify/ProductVariant/smartwatch-gift-bundle",
+        checkoutVariantId: "gid://shopify/ProductVariant/smartwatch-gift-bundle",
+        variantTitle: "FREE Gift 🎁",
+        price: { amount: "0", currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Type", value: "FREE Gift 🎁" }],
+        isExternalProduct: true,
+      });
+    }
+
+    const unitSummary = units.map(u => {
       const c = COLORS.find(x => x.id === u.color)!;
       return `${c.name} (${u.size})`;
     }).join(" + ");
-
-    const firstColor = COLORS.find(c => c.id === units[0].color)!;
-
-    const shopifyFormat = {
-      node: {
-        id: `gid://external/chunta-running-${bundle.id}`,
-        title: `${BRAND} CHUNTA — ${bundle.label}`,
-        description: "",
-        handle: "chunta-running",
-        vendor: BRAND,
-        productType: "Running Shoes",
-        tags: ["chunta", "running"],
-        priceRange: { minVariantPrice: { amount: String(bundle.price), currencyCode: "USD" } },
-        images: { edges: [{ node: { url: firstColor.image, altText: `${BRAND} CHUNTA` } }] },
-        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${bundle.id}`, title: bundle.label, price: { amount: String(bundle.price), currencyCode: "USD" }, compareAtPrice: { amount: String(bundle.compareAt), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Bundle", value: bundle.label }] } }] },
-        options: [{ name: "Bundle", values: [bundle.label] }],
-      },
-    };
-
-    await addItem({
-      product: shopifyFormat,
-      variantId: `gid://shopify/ProductVariant/${bundle.id}-${units.map(u => u.color + u.size).join("-")}`,
-      checkoutVariantId: `gid://shopify/ProductVariant/${CHECKOUT_VARIANT_IDS[bundle.id]}`,
-      variantTitle: `${bundle.label}`,
-      price: { amount: String(bundle.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [
-        { name: "Bundle", value: bundle.label },
-        { name: "Details", value: unitSummary },
-        ...(bundle.gift ? [{ name: "Gift", value: "🎁 Smartwatch" }] : []),
-      ],
-      isExternalProduct: true,
-    });
     toast.success("Added to cart!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
     setLoading(false);
   };
