@@ -196,6 +196,7 @@ export function buildCheckoutPermalink(
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
+  const shouldApplyOneFree = hasSunglasses || hasChuntaProduct;
 
   // Use pantharisports.com for MND or CHUNTA products
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
@@ -206,15 +207,17 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  // Build query params
+  // Build cart query params
   const queryParts: string[] = [];
   if (hasKirariProduct && !hasMndProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   }
-  if (hasSunglasses || hasChuntaProduct) {
-    queryParts.push('discount=ONEFREE');
-  }
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
+
+  if (shouldApplyOneFree) {
+    const redirect = encodeURIComponent(`/cart/${lineItems}${params}`);
+    return `https://${domain}/discount/ONEFREE?redirect=${redirect}`;
+  }
 
   return `https://${domain}/cart/${lineItems}${params}`;
 }
