@@ -257,7 +257,7 @@ const ChuntaPage = () => {
   const reviews = [
     { name: "Marcus J.", text: "Best carbon plate shoe I've ever run in. Hit a new PR on my half marathon by 3 minutes. The energy return is unreal.", date: "March 2026", verified: true, image: chuntaReview1 },
     { name: "Elena R.", text: "I was skeptical about a brand outside the big three, but these are incredible. Light as air but the support is phenomenal. My knees thank me.", date: "April 2026", verified: true, image: chuntaReview2 },
-    { name: "David K.", text: "Got the 3-pack for my running club. Everyone is obsessed. The smartwatch bonus is a nice touch too — actually decent quality!", date: "March 2026", verified: true, image: chuntaReview3 },
+    { name: "Jessica K.", text: "Got the 3-pack for my running club. Everyone is obsessed. The smartwatch bonus is a nice touch too — actually decent quality!", date: "March 2026", verified: true, image: chuntaReview3 },
     { name: "Sarah L.", text: "The Arctic Storm colorway gets me compliments every single run. More importantly, they're the most comfortable shoes I've owned.", date: "February 2026", verified: true, image: chuntaReview4 },
     { name: "James W.", text: "Ran a full marathon in these — zero blisters, zero hotspots. The carbon plate gives insane push-off. Officially my race day shoe.", date: "April 2026", verified: true },
     { name: "Aisha B.", text: "Was paying $250+ for Nike Vaporfly. These are just as good if not better. At $119 it's a no-brainer. Already ordered a second pair.", date: "March 2026", verified: true },
