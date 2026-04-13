@@ -46,6 +46,8 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'kirari-28strips': { '28 Strips': 43206583648346 },
   'kirari-42strips': { '42 Strips': 43206583681114 },
   'kirari-whitening-strips': { '14枚入り（7回分）': 43206583615578, '28枚入り（14回分）': 43206583648346, '42枚入り（21回分）★一番人気': 43206583681114 },
+  // CHUNTA — Sunset Blaze (more colors TBD)
+  'chunta-sunset-blaze': { '7': 43208638693466 },
 };
 
 /**
