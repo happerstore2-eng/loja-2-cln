@@ -1,17 +1,21 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Heart } from "lucide-react";
-import heroImg from "@/assets/bodylift/hero-1.jpg";
-import detailImg from "@/assets/bodylift/detail-1.jpg";
-import lifestyleImg from "@/assets/bodylift/lifestyle-1.jpg";
-import resultsImg from "@/assets/bodylift/results-1.jpg";
+import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Heart, Check, ArrowRight } from "lucide-react";
+import productPro from "@/assets/bodylift/product-pro.png";
+import suctionControl from "@/assets/bodylift/suction-control.png";
+import bellyMassage from "@/assets/bodylift/belly-massage.png";
+import threeIn1Feature from "@/assets/bodylift/3in1-feature.png";
+import spaResults from "@/assets/bodylift/spa-results.png";
+import routineSteps from "@/assets/bodylift/routine-steps.png";
 import logoWhite from "@/assets/logo-white.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
 
-const productImages = [heroImg, detailImg, lifestyleImg, resultsImg];
+const CELLULITE_GIF = "https://cdn.shopify.com/s/files/1/0948/9783/2302/files/togifcelulite-ezgif.com-video-to-webp-converter.webp?v=1766414476";
+
+const productImages = [productPro, threeIn1Feature, bellyMassage, spaResults, suctionControl, routineSteps];
 
 const PRODUCT_PRICE_USD = 49.99;
 const COMPARE_PRICE_USD = 89.99;
@@ -40,12 +44,6 @@ const faqs = [
   { q: "Can I use it on my face?", a: "The BodyLift Pro™ is designed for body use — thighs, arms, belly, hips, and back. We recommend a dedicated facial device for the face." },
   { q: "How long does the battery last?", a: "A full charge lasts approximately 2-3 hours of continuous use, which is enough for 8-12 sessions." },
   { q: "What's your return policy?", a: "We offer a 30-day money-back guarantee. If you're not satisfied, return it for a full refund — no questions asked." },
-];
-
-const howItWorks = [
-  { step: "1", title: "Charge & Power On", desc: "Full charge in 2 hours via USB-C. Press the power button to start." },
-  { step: "2", title: "Choose Your Mode", desc: "Select from 4 therapy modes and adjust to your preferred intensity level." },
-  { step: "3", title: "Glide & Sculpt", desc: "Apply your favorite oil or cream, then glide the device in circular motions for 10-15 min." },
 ];
 
 const CountdownTimer = () => {
@@ -113,7 +111,7 @@ const BodyLiftProPage = () => {
           vendor: "Panthari",
           productType: "Beauty Device",
           tags: ["beauty", "massager", "bodylift"],
-          images: { edges: [{ node: { url: heroImg, altText: "Panthari BodyLift Pro" } }] },
+          images: { edges: [{ node: { url: productPro, altText: "Panthari BodyLift Pro" } }] },
           variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/bodylift-pro-default", title: "Default", price: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" }, compareAtPrice: { amount: String(COMPARE_PRICE_USD), currencyCode: "USD" }, selectedOptions: [{ name: "Style", value: "Rose Gold" }] } }] },
           options: [{ name: "Style", values: ["Rose Gold"] }],
           priceRange: { minVariantPrice: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" } },
@@ -155,16 +153,16 @@ const BodyLiftProPage = () => {
           {/* Image Gallery */}
           <div className="space-y-4">
             <div className="aspect-square bg-secondary rounded-2xl overflow-hidden">
-              <img src={productImages[selectedImage]} alt="Panthari BodyLift Pro™" className="w-full h-full object-cover" width={1024} height={1024} />
+              <img src={productImages[selectedImage]} alt="Panthari BodyLift Pro™" className="w-full h-full object-cover" />
             </div>
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-6 gap-2">
               {productImages.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
                   className={`aspect-square rounded-xl overflow-hidden border-2 transition-all ${selectedImage === i ? "border-foreground" : "border-transparent hover:border-muted-foreground/30"}`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" width={256} height={256} />
+                  <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -177,8 +175,8 @@ const BodyLiftProPage = () => {
               <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[0.95] mb-2">
                 BODYLIFT PRO™
               </h1>
-              <p className="text-muted-foreground text-base font-medium">Cellulite Massager SculptGlow™</p>
-              <p className="text-muted-foreground text-sm mt-1">4-in-1 Body Therapy System · LED + EMS + Vibration + Suction</p>
+              <p className="text-muted-foreground text-base font-medium">3-in-1 Anti-Cellulite Smart Massager</p>
+              <p className="text-muted-foreground text-sm mt-1">Red Light · Suction · Massage · 9 Intensities · Digital Display</p>
               <div className="flex items-center gap-2 mt-3">
                 <div className="flex">
                   {[1,2,3,4,5].map(s => (
@@ -200,15 +198,18 @@ const BodyLiftProPage = () => {
             </div>
 
             {/* Key selling points */}
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {[
-                "✅ 4-in-1 Body Therapy System (LED + EMS + Vibration + Suction)",
-                "✅ Customisable 9-Level Intensity",
-                "✅ Smooths skin & combats sagging",
-                "✅ Rechargeable USB-C · Use anywhere",
-                "✅ Versatile full-body use",
+                "Reduce cellulite and stretch marks",
+                "Firm and tone the skin",
+                "Boost collagen production for glowy skin",
+                "Enhance lymphatic drainage and reduce swelling",
+                "Portable & rechargeable — use anywhere",
               ].map((point, i) => (
-                <p key={i} className="text-sm text-foreground/80">{point}</p>
+                <p key={i} className="text-sm text-foreground/80 flex items-center gap-2">
+                  <Check className="w-4 h-4 text-green-500 shrink-0" />
+                  {point}
+                </p>
               ))}
             </div>
 
@@ -259,23 +260,159 @@ const BodyLiftProPage = () => {
         </div>
       </section>
 
-      {/* How It Works */}
+      {/* Cellulite Results GIF Section */}
+      <section className="bg-[hsl(30,30%,95%)] py-16 lg:py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold mb-3">VISIBLE RESULTS</p>
+            <h2 className="font-display text-3xl sm:text-4xl tracking-tight">SEE THE DIFFERENCE</h2>
+            <p className="text-muted-foreground text-sm mt-2 max-w-lg mx-auto">Watch how BodyLift Pro™ actively works to smooth and firm your skin with its advanced suction and massage technology.</p>
+          </div>
+          <div className="max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl">
+            <img
+              src={CELLULITE_GIF}
+              alt="BodyLift Pro cellulite treatment results animation"
+              className="w-full h-auto"
+            />
+          </div>
+          <p className="text-center text-xs text-muted-foreground mt-6 max-w-md mx-auto">
+            The negative pressure vacuum technology actively stimulates blood circulation and breaks down stubborn fat deposits for visibly smoother skin.
+          </p>
+        </div>
+      </section>
+
+      {/* Enjoy Spa Results at Home — Full-width image section */}
+      <section className="py-16 lg:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="rounded-3xl overflow-hidden shadow-lg">
+              <img src={spaResults} alt="Enjoy spa results at home with BodyLift Pro" className="w-full h-auto" />
+            </div>
+            <div className="space-y-6">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">SPA-QUALITY AT HOME</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">
+                ENJOY SPA RESULTS<br />AT HOME
+              </h2>
+              <div className="space-y-4">
+                {[
+                  { title: "Reduce cellulite and stretch marks", desc: "Advanced suction technology targets problem areas effectively." },
+                  { title: "Firm and tone the skin", desc: "EMS microcurrent stimulates muscle fibers for a toned look." },
+                  { title: "Boost collagen production", desc: "Red light therapy promotes collagen for glowy, youthful skin." },
+                  { title: "Enhance lymphatic drainage", desc: "Reduces swelling and improves overall skin texture." },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-3">
+                    <div className="w-6 h-6 rounded-full bg-foreground text-background flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold">{item.title}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm font-semibold text-foreground/70 italic">
+                No more expensive and painful treatments.
+              </p>
+              <button onClick={scrollToBuy} className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">
+                Shop Now <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Suction & Temperature Control Section */}
       <section className="bg-secondary py-16 lg:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold mb-3">SIMPLE & EFFECTIVE</p>
-            <h2 className="font-display text-3xl sm:text-4xl tracking-tight">HOW IT WORKS</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {howItWorks.map((step, i) => (
-              <div key={i} className="text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-foreground text-background flex items-center justify-center mx-auto">
-                  <span className="font-display text-2xl">{step.step}</span>
-                </div>
-                <h3 className="font-bold text-sm uppercase tracking-wider">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="space-y-6 order-2 md:order-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">ADVANCED TECHNOLOGY</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">
+                SUCTION & TEMPERATURE<br />ONE-KEY CONTROL
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Negative Pressure Vacuum Technology with 9-gear strength adjustable for different endurance needs. Easily control heat and suction with intuitive one-touch buttons.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { label: "Heat Adjustment", desc: "Warm compress for deep relaxation" },
+                  { label: "Suction Adjustment", desc: "From gentle to intense therapy" },
+                  { label: "9-Gear Strength", desc: "Customizable intensity levels" },
+                  { label: "Digital Display", desc: "See your settings in real-time" },
+                ].map((item, i) => (
+                  <div key={i} className="bg-background rounded-xl p-4 space-y-1">
+                    <p className="text-xs font-bold uppercase tracking-wider">{item.label}</p>
+                    <p className="text-[11px] text-muted-foreground">{item.desc}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <div className="rounded-3xl overflow-hidden shadow-lg order-1 md:order-2">
+              <img src={suctionControl} alt="Suction and temperature one-key control" className="w-full h-auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Massage & Hot Compress Section */}
+      <section className="py-16 lg:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="rounded-3xl overflow-hidden shadow-lg">
+              <img src={bellyMassage} alt="Massage and hot compress to warm the belly" className="w-full h-auto" />
+            </div>
+            <div className="space-y-6">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">DEEP THERAPY</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">
+                MASSAGE & HOT COMPRESS
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                More even heating provides a warm and comfortable feeling. The combination of massage and hot compress helps relax muscles, improve blood circulation, and relieve tension — perfect for belly, thighs, arms, and back.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {["Belly", "Thighs", "Arms", "Hips", "Back"].map(area => (
+                  <span key={area} className="text-[10px] font-bold uppercase tracking-wider bg-secondary px-3 py-1.5 rounded-full">{area}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Your Routine in 3 Steps */}
+      <section className="bg-secondary py-16 lg:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="space-y-6 order-2 md:order-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold">SIMPLE & EFFECTIVE</p>
+              <h2 className="font-display text-3xl sm:text-4xl tracking-tight leading-tight">
+                YOUR ROUTINE<br />IN 3 STEPS
+              </h2>
+              <div className="space-y-6">
+                {[
+                  { step: "1", title: "Prep the Skin", desc: "Clean the area and apply oil or cream." },
+                  { step: "2", title: "Activate BodyLift Pro™", desc: "Turn it on and adjust the intensity." },
+                  { step: "3", title: "Relaxing Massage", desc: "Massage the desired area for 5-10 minutes." },
+                ].map((s, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <div className="w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center shrink-0">
+                      <span className="font-display text-lg">{s.step}</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold">{s.title}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{s.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button onClick={scrollToBuy} className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">
+                Get Yours Now <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="rounded-3xl overflow-hidden shadow-lg order-1 md:order-2">
+              <img src={routineSteps} alt="Your BodyLift Pro routine in 3 steps" className="w-full h-auto" />
+            </div>
           </div>
         </div>
       </section>
