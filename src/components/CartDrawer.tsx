@@ -11,7 +11,10 @@ import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
-
+import smartwatchGift from "@/assets/smartwatch-gift.png";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
@@ -19,6 +22,13 @@ const CHUNTA_UPSELL_COLORS = [
   { id: "green", name: "Neon Rush", image: chuntaGreen },
   { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple },
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
+];
+
+const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string }> = [
+  { id: "smartwatch-gift", title: "Sports Smartwatch", image: smartwatchGift, price: "59.00", compareAt: "129.00", tag: "Best Seller" },
+  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "129.00", tag: "New" },
+  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "129.00", tag: "New" },
+  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "129.00", tag: "New" },
 ];
 
 /* ── Discount tiers ── */
