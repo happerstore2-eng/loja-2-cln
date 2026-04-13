@@ -9,6 +9,13 @@ const MND_SLOT_DOMAINS: string[] = [
   'pantharisports.com',   // Slot 0
 ];
 
+// Legacy variant IDs saved in persisted carts -> current checkout-store variant IDs
+const LEGACY_VARIANT_ID_REMAP: Record<string, string> = {
+  '4447994740826': '43209147449434',
+  '4447994773594': '43209147482202',
+  '4447994806362': '43209147514970',
+};
+
 // display handle -> checkout handle (for reference)
 // Variant IDs: checkout store numeric IDs keyed by normalized size
 type VariantMap = Record<string, number>;
@@ -193,7 +200,8 @@ export function buildCheckoutPermalink(
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
-    const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+    const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+    const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
