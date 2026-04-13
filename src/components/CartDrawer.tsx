@@ -11,7 +11,10 @@ import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
-
+import smartwatchGift from "@/assets/smartwatch-gift.png";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
@@ -19,6 +22,13 @@ const CHUNTA_UPSELL_COLORS = [
   { id: "green", name: "Neon Rush", image: chuntaGreen },
   { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple },
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
+];
+
+const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string }> = [
+  { id: "smartwatch-gift", title: "Sports Smartwatch", image: smartwatchGift, price: "59.00", compareAt: "129.00", tag: "Best Seller" },
+  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "129.00", tag: "New" },
+  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "129.00", tag: "New" },
+  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "129.00", tag: "New" },
 ];
 
 /* ── Discount tiers ── */
@@ -100,9 +110,9 @@ const UpsellCarousel = () => {
         const isOnChuntaPage = window.location.pathname.includes('chunta');
         const hasChuntaItems = cartItems.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
 
-        // CHUNTA upsell: show other CHUNTA colorways at $79 + smartwatch gift
+        // CHUNTA upsell: show other CHUNTA colorways + smartwatch + sunglasses
         if (hasChuntaItems || isOnChuntaPage) {
-          const chuntaUpsells: ShopifyProduct[] = CHUNTA_UPSELL_COLORS
+          const chuntaShoeUpsells: ShopifyProduct[] = CHUNTA_UPSELL_COLORS
             .filter(c => !cartIds.some(id => id.includes('chunta') && id.includes(c.id)))
             .map(c => ({
               node: {
@@ -120,7 +130,26 @@ const UpsellCarousel = () => {
               },
             } as any));
 
-          setProducts(chuntaUpsells.filter(p => !cartIds.includes(p.node.id)));
+          const extraUpsells: ShopifyProduct[] = CHUNTA_EXTRA_UPSELLS
+            .filter(e => !cartIds.some(id => id.includes(e.id)))
+            .map(e => ({
+              node: {
+                id: `chunta-upsell-${e.id}`,
+                title: e.title,
+                description: "",
+                handle: `chunta-${e.id}`,
+                vendor: "PANTHARI",
+                productType: e.id.includes('smartwatch') ? "Smartwatch" : "Sunglasses",
+                tags: ["chunta", e.id.includes('smartwatch') ? "smartwatch" : "sunglasses"],
+                images: { edges: [{ node: { url: e.image, altText: e.title } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${e.id}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
+                options: [{ name: "Type", values: [e.title] }],
+                priceRange: { minVariantPrice: { amount: e.price, currencyCode: "USD" } },
+              },
+            } as any));
+
+          const allUpsells = [...chuntaShoeUpsells, ...extraUpsells].filter(p => !cartIds.includes(p.node.id));
+          setProducts(allUpsells);
           return;
         }
 
