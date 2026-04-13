@@ -98,7 +98,7 @@ const UpsellCarousel = () => {
         const isOnRingPage = window.location.pathname.includes('ring');
 
         const isOnChuntaPage = window.location.pathname.includes('chunta');
-        const hasChuntaItems = cartItems.some(i => i.product.node.handle === 'chunta-running' || i.product.node.tags?.includes('chunta'));
+        const hasChuntaItems = cartItems.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
 
         // CHUNTA upsell: show other CHUNTA colorways at $79 + smartwatch gift
         if (hasChuntaItems || isOnChuntaPage) {
@@ -114,7 +114,7 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${c.id}`, title: c.name, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${c.id}`, title: c.name, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }] } }] },
                 options: [{ name: "Color", values: [c.name] }],
                 priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
               },
