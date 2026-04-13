@@ -239,19 +239,20 @@ const ChuntaPage = () => {
         tags: ["gift", "sunglasses", "chunta"],
         priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
         images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
-        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${sgColor.variantId}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
         options: [{ name: "Color", values: [sgColor.name] }],
       },
     };
 
     await addItem({
       product: sunglassesFormat,
-      variantId: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`,
+      variantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+      checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
       variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
       price: { amount: "0", currencyCode: "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Color", value: sgColor.name }],
-      isExternalProduct: false,
+      isExternalProduct: true,
     });
 
     const unitSummary = units.map(u => {
