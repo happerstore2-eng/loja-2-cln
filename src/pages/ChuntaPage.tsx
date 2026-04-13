@@ -165,6 +165,7 @@ const ChuntaPage = () => {
     { color: "green", size: "US 9" },
   ]);
   const addItem = useCartStore((s) => s.addItem);
+  const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
   const countdown = useCountdown();
 
   const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
@@ -184,84 +185,95 @@ const ChuntaPage = () => {
 
   const handleAddToCart = async () => {
     setLoading(true);
-    const units = unitSelections.slice(0, bundle.qty);
-    const pricePerUnit = Math.round(bundle.price / bundle.qty);
-    const comparePerUnit = 269;
 
-    // Add each pair as a separate cart item
-    for (let i = 0; i < units.length; i++) {
-      const u = units[i];
-      const unitColor = COLORS.find(x => x.id === u.color)!;
-      const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
+    try {
+      const units = unitSelections.slice(0, bundle.qty);
+      const pricePerUnit = Math.round(bundle.price / bundle.qty);
+      const comparePerUnit = 269;
 
-      const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-storm";
-      const sizeNorm = u.size.replace(/^US\s*/i, '');
+      for (let i = 0; i < units.length; i++) {
+        const u = units[i];
+        const unitColor = COLORS.find(x => x.id === u.color)!;
+        const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
 
-      const shopifyFormat = {
+        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-storm";
+        const sizeNorm = u.size.replace(/^US\s*/i, '');
+
+        const shopifyFormat = {
+          node: {
+            id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
+            title: `${BRAND} CHUNTA`,
+            description: "",
+            handle,
+            vendor: BRAND,
+            productType: "Running Shoes",
+            tags: ["chunta", "running"],
+            priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
+            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHUNTA — ${unitColor.name}` } }] },
+            variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
+            options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
+          },
+        };
+
+        await addItem({
+          product: shopifyFormat,
+          variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${bundle.id}-${i}`,
+          variantTitle: `${unitColor.name} / ${u.size}`,
+          price: { amount: String(unitPrice), currencyCode: "USD" },
+          quantity: 1,
+          selectedOptions: [
+            { name: "Color", value: unitColor.name },
+            { name: "Size", value: sizeNorm },
+          ],
+          isExternalProduct: false,
+        });
+      }
+
+      const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+      const sunglassesFormat = {
         node: {
-          id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-          title: `${BRAND} CHUNTA`,
-          description: "",
-          handle,
+          id: "gid://external/chunta-sunglasses-gift",
+          title: "Performance Running Sunglasses",
+          description: "FREE Gift",
+          handle: "chunta-sunglasses",
           vendor: BRAND,
-          productType: "Running Shoes",
-          tags: ["chunta", "running"],
-          priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
-          images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHUNTA — ${unitColor.name}` } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
-          options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
+          productType: "Gift",
+          tags: ["gift", "sunglasses", "chunta"],
+          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+          images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${sgColor.variantId}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
+          options: [{ name: "Color", values: [sgColor.name] }],
         },
       };
 
       await addItem({
-        product: shopifyFormat,
-        variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${bundle.id}-${i}`,
-        variantTitle: `${unitColor.name} / ${u.size}`,
-        price: { amount: String(unitPrice), currencyCode: "USD" },
+        product: sunglassesFormat,
+        variantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+        checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+        variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+        price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [
-          { name: "Color", value: unitColor.name },
-          { name: "Size", value: sizeNorm },
-        ],
-        isExternalProduct: false,
+        selectedOptions: [{ name: "Color", value: sgColor.name }],
+        isExternalProduct: true,
       });
+
+      const unitSummary = units.map(u => {
+        const c = COLORS.find(x => x.id === u.color)!;
+        return `${c.name} (${u.size})`;
+      }).join(" + ");
+
+      toast.success("Redirecting to checkout!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
+
+      const checkoutUrl = getCheckoutUrl();
+      if (checkoutUrl) {
+        window.location.assign(checkoutUrl);
+        return;
+      }
+
+      toast.error("Could not open checkout. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    // Add sunglasses as FREE gift for any bundle
-    const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
-    const sunglassesFormat = {
-      node: {
-        id: "gid://external/chunta-sunglasses-gift",
-        title: "Performance Running Sunglasses",
-        description: "FREE Gift",
-        handle: "chunta-sunglasses",
-        vendor: BRAND,
-        productType: "Gift",
-        tags: ["gift", "sunglasses", "chunta"],
-        priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-        images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
-        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${sgColor.variantId}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
-        options: [{ name: "Color", values: [sgColor.name] }],
-      },
-    };
-
-    await addItem({
-      product: sunglassesFormat,
-      variantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
-      checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
-      variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
-      price: { amount: "0", currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [{ name: "Color", value: sgColor.name }],
-      isExternalProduct: true,
-    });
-
-    const unitSummary = units.map(u => {
-      const c = COLORS.find(x => x.id === u.color)!;
-      return `${c.name} (${u.size})`;
-    }).join(" + ");
-    toast.success("Added to cart!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
-    setLoading(false);
   };
 
   const reviews = [
@@ -457,7 +469,7 @@ const ChuntaPage = () => {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Add to Cart — {formatUSD(bundle.price)}
+                      Checkout Now — {formatUSD(bundle.price)}
                     </>
                   )}
                 </button>
