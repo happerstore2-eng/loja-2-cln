@@ -226,35 +226,33 @@ const ChuntaPage = () => {
       });
     }
 
-    // Add smartwatch as separate FREE item for 3-pack
-    if (bundle.gift) {
-      const watchFormat = {
-        node: {
-          id: "gid://external/chunta-smartwatch-gift",
-          title: "Sports Smartwatch",
-          description: "FREE Gift",
-          handle: "chunta-smartwatch",
-          vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "smartwatch", "chunta"],
-          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43208643117146", title: "Smartwatch", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "89", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Qty", value: "2" }] } }] },
-          options: [{ name: "Qty", values: ["2"] }],
-        },
-      };
+    // Add sunglasses as FREE gift for any bundle
+    const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+    const sunglassesFormat = {
+      node: {
+        id: "gid://external/chunta-sunglasses-gift",
+        title: "Performance Running Sunglasses",
+        description: "FREE Gift",
+        handle: "chunta-sunglasses",
+        vendor: BRAND,
+        productType: "Gift",
+        tags: ["gift", "sunglasses", "chunta"],
+        priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+        images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "129", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
+        options: [{ name: "Color", values: [sgColor.name] }],
+      },
+    };
 
-      await addItem({
-        product: watchFormat,
-        variantId: "gid://shopify/ProductVariant/43208643117146",
-        checkoutVariantId: "gid://shopify/ProductVariant/43208643117146",
-        variantTitle: "FREE Gift 🎁",
-        price: { amount: "0", currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [{ name: "Qty", value: "2" }],
-        isExternalProduct: true,
-      });
-    }
+    await addItem({
+      product: sunglassesFormat,
+      variantId: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`,
+      variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+      price: { amount: "0", currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [{ name: "Color", value: sgColor.name }],
+      isExternalProduct: false,
+    });
 
     const unitSummary = units.map(u => {
       const c = COLORS.find(x => x.id === u.color)!;
