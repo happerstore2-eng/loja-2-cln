@@ -4,6 +4,7 @@ import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRi
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
@@ -24,11 +25,11 @@ const CHUNTA_UPSELL_COLORS = [
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
 ];
 
-const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string }> = [
-  { id: "smartwatch-gift", title: "Sports Smartwatch", image: smartwatchGift, price: "59.00", compareAt: "129.00", tag: "Best Seller" },
-  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "129.00", tag: "New" },
-  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "129.00", tag: "New" },
-  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "129.00", tag: "New" },
+const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string; shopifyVariantId: string }> = [
+  { id: "smartwatch-gift", title: "Sports Smartwatch", image: smartwatchGift, price: "59.00", compareAt: "129.00", tag: "Best Seller", shopifyVariantId: "43208643117146" },
+  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "129.00", tag: "New", shopifyVariantId: "4447994740826" },
+  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "129.00", tag: "New", shopifyVariantId: "4447994773594" },
+  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "129.00", tag: "New", shopifyVariantId: "4447994806362" },
 ];
 
 /* ── Discount tiers ── */
@@ -142,7 +143,7 @@ const UpsellCarousel = () => {
                 productType: e.id.includes('smartwatch') ? "Smartwatch" : "Sunglasses",
                 tags: ["chunta", e.id.includes('smartwatch') ? "smartwatch" : "sunglasses"],
                 images: { edges: [{ node: { url: e.image, altText: e.title } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${e.id}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${e.shopifyVariantId}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
                 options: [{ name: "Type", values: [e.title] }],
                 priceRange: { minVariantPrice: { amount: e.price, currencyCode: "USD" } },
               },
@@ -263,24 +264,30 @@ const UpsellCarousel = () => {
                   </div>
                 ) : (
                   <button
-                    onClick={async () => {
+                    onClick={() => {
                       if (!variant) return;
-                      await addItem({
-                        product: p,
-                        variantId: variant.id,
-                        variantTitle: variant.title,
-                        price: variant.price,
-                        quantity: 1,
-                        selectedOptions: variant.selectedOptions || [],
-                        isExternalProduct: p.node.tags?.includes('chunta'),
-                      });
+                      // Build checkout URL with current cart items + this upsell item
+                      const { items: currentItems } = useCartStore.getState();
+                      const allItems = [
+                        ...currentItems.map(ci => ({
+                          checkoutVariantId: ci.checkoutVariantId,
+                          quantity: ci.quantity,
+                          isExternalProduct: ci.isExternalProduct,
+                          handle: ci.product?.node?.handle || '',
+                        })),
+                        {
+                          checkoutVariantId: variant.id,
+                          quantity: 1,
+                          isExternalProduct: true,
+                          handle: p.node.handle || '',
+                        },
+                      ];
+                      const url = buildCheckoutPermalink(allItems);
+                      window.open(url, '_blank');
                     }}
-                    disabled={isLoading}
-                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1"
                   >
-                    {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <>
-                      <Plus className="w-2.5 h-2.5" /> Add
-                    </>}
+                    <Plus className="w-2.5 h-2.5" /> Add
                   </button>
                 )}
               </div>
