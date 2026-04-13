@@ -97,6 +97,50 @@ const UpsellCarousel = () => {
         const isOnMindPage = window.location.pathname.includes('nike-mind');
         const isOnRingPage = window.location.pathname.includes('ring');
 
+        const isOnChuntaPage = window.location.pathname.includes('chunta');
+        const hasChuntaItems = cartItems.some(i => i.product.node.handle === 'chunta-running' || i.product.node.tags?.includes('chunta'));
+
+        // CHUNTA upsell: show other CHUNTA colorways at $79 + smartwatch gift
+        if (hasChuntaItems || isOnChuntaPage) {
+          const chuntaUpsells: ShopifyProduct[] = CHUNTA_UPSELL_COLORS
+            .filter(c => !cartIds.some(id => id.includes('chunta') && id.includes(c.id)))
+            .map(c => ({
+              node: {
+                id: `chunta-upsell-${c.id}`,
+                title: `CHUNTA — ${c.name}`,
+                description: "Carbon Racing Shoe",
+                handle: "chunta-running",
+                vendor: "PANTHARI",
+                productType: "Running Shoes",
+                tags: ["chunta", "running"],
+                images: { edges: [{ node: { url: c.image, altText: c.name } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${c.id}`, title: c.name, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }] } }] },
+                options: [{ name: "Color", values: [c.name] }],
+                priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
+              },
+            } as any));
+
+          // Add smartwatch gift card
+          const smartwatchUpsell: ShopifyProduct = {
+            node: {
+              id: "chunta-smartwatch-gift",
+              title: "Sports Smartwatch",
+              description: "FREE with 3-pair bundle",
+              handle: "chunta-smartwatch",
+              vendor: "PANTHARI",
+              productType: "Gift",
+              tags: ["gift", "smartwatch"],
+              images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
+              variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/smartwatch-gift", title: "Smartwatch", price: { amount: "0.00", currencyCode: "USD" }, compareAtPrice: { amount: "89.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: "Gift" }] } }] },
+              options: [{ name: "Type", values: ["Gift"] }],
+              priceRange: { minVariantPrice: { amount: "0.00", currencyCode: "USD" } },
+            },
+          } as any;
+
+          setProducts([...chuntaUpsells, smartwatchUpsell].filter(p => !cartIds.includes(p.node.id)));
+          return;
+        }
+
         // If cart has ring items OR user is on ring page, show ring upsells
         if (hasRingItems || isOnRingPage) {
           const ringColors = [
