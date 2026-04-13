@@ -67,6 +67,7 @@ const AppContent = () => {
        <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
        <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
        <Route path="/kirari-whitening" element={<KirariPage />} />
+       <Route path="/chunta" element={<ChuntaPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
