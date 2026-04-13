@@ -211,7 +211,7 @@ export function buildCheckoutPermalink(
   if (hasKirariProduct && !hasMndProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   }
-  if (hasSunglasses) {
+  if (hasSunglasses || hasChuntaProduct) {
     queryParts.push('discount=ONEFREE');
   }
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
