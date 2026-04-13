@@ -187,9 +187,10 @@ export function buildCheckoutPermalink(
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
+  const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
 
-  // Use MND-specific domain when cart contains MND products
-  const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
+  // Use pantharisports.com for MND or CHUNTA products
+  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
     const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
