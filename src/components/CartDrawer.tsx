@@ -1,11 +1,25 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
+import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
+import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
+import chuntaGreen from "@/assets/chunta-green.png";
+import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
+import chuntaOrange from "@/assets/chunta-orange.png";
+import smartwatchGift from "@/assets/smartwatch-gift.png";
+
+const CHUNTA_UPSELL_COLORS = [
+  { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
+  { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
+  { id: "green", name: "Neon Rush", image: chuntaGreen },
+  { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple },
+  { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
+];
 
 /* ── Discount tiers ── */
 const TIERS = [
