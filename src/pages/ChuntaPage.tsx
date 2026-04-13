@@ -27,9 +27,9 @@ import chuntaReview3 from "@/assets/chunta-review3.png";
 import chuntaReview4 from "@/assets/chunta-review4.png";
 
 const SUNGLASSES_COLORS = [
-  { id: "white", name: "White", image: sunglassesWhite },
-  { id: "pink", name: "Pink", image: sunglassesPink },
-  { id: "black", name: "Black", image: sunglassesBlack },
+  { id: "white", name: "White", image: sunglassesWhite, variantId: "4447994740826" },
+  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "4447994773594" },
+  { id: "black", name: "Black", image: sunglassesBlack, variantId: "4447994806362" },
 ];
 
 const formatUSD = (amount: number) => `$${amount}`;
@@ -239,19 +239,20 @@ const ChuntaPage = () => {
         tags: ["gift", "sunglasses", "chunta"],
         priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
         images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
-        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${sgColor.variantId}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
         options: [{ name: "Color", values: [sgColor.name] }],
       },
     };
 
     await addItem({
       product: sunglassesFormat,
-      variantId: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`,
+      variantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+      checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
       variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
       price: { amount: "0", currencyCode: "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Color", value: sgColor.name }],
-      isExternalProduct: false,
+      isExternalProduct: true,
     });
 
     const unitSummary = units.map(u => {
