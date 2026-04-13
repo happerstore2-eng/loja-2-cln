@@ -157,6 +157,7 @@ const ChuntaPage = () => {
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
+  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
   const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
     { color: "white-blue", size: "US 9" },
     { color: "beige-orange", size: "US 9" },
