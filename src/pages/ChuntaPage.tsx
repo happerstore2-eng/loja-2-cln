@@ -180,7 +180,7 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [color.image, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+  const heroImages = [chuntaHeroArt, color.image, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
   const handleAddToCart = async () => {
     setLoading(true);
