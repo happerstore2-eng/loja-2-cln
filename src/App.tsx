@@ -21,6 +21,7 @@ import RingLandingPage from "./pages/RingLandingPage.tsx";
 import BodyLiftProPage from "./pages/BodyLiftProPage.tsx";
 import QimGoJPPage from "./pages/QimGoJPPage.tsx";
 import KirariPage from "./pages/KirariPage.tsx";
+import ChuntaPage from "./pages/ChuntaPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -66,6 +67,7 @@ const AppContent = () => {
        <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
        <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
        <Route path="/kirari-whitening" element={<KirariPage />} />
+       <Route path="/chunta" element={<ChuntaPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
