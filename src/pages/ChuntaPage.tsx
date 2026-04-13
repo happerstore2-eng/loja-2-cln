@@ -17,6 +17,7 @@ import chuntaHero from "@/assets/chunta-hero.png";
 import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
+import smartwatchGift from "@/assets/smartwatch-gift.png";
 
 const formatUSD = (amount: number) => `$${amount}`;
 const BRAND = "PANTHARI";
@@ -29,6 +30,8 @@ const COLORS = [
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
 ];
 
+const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
+
 const BUNDLES = [
   { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 249, savings: 130, gift: null, tag: null },
   { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 498, savings: 299, gift: null, tag: "Most Popular" },
@@ -37,12 +40,16 @@ const BUNDLES = [
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
-// Placeholder checkout variant IDs — replace with real Shopify IDs
 const CHECKOUT_VARIANT_IDS: Record<string, number> = {
   "chunta-1x": 99900001,
   "chunta-2x": 99900002,
   "chunta-3x": 99900003,
 };
+
+interface UnitSelection {
+  color: string;
+  size: string;
+}
 
 const useCountdown = () => {
   const [time, setTime] = useState({ h: 3, m: 14, s: 52 });
@@ -98,10 +105,48 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
   </div>
 );
 
+/* ── Per-unit color/size selector for bundles ── */
+const UnitSelector = ({ unitIndex, selection, onChange }: { unitIndex: number; selection: UnitSelection; onChange: (s: UnitSelection) => void }) => {
+  const color = COLORS.find(c => c.id === selection.color)!;
+  return (
+    <div className="bg-secondary/50 border border-border rounded-xl p-3 space-y-2">
+      <p className="text-xs font-bold">Pair {unitIndex + 1}: <span className="text-muted-foreground font-medium">{color.name} · {selection.size}</span></p>
+      <div className="flex gap-1.5">
+        {COLORS.map(c => (
+          <button
+            key={c.id}
+            onClick={() => onChange({ ...selection, color: c.id })}
+            className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition-all ${selection.color === c.id ? "border-foreground shadow-sm" : "border-transparent hover:border-foreground/20"}`}
+          >
+            <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {SIZES.map(s => (
+          <button
+            key={s}
+            onClick={() => onChange({ ...selection, size: s })}
+            className={`text-[10px] font-semibold px-2 py-1 rounded-md border transition-all ${selection.size === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/30"}`}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
+  const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
+  const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
+    { color: "white-blue", size: "US 9" },
+    { color: "beige-orange", size: "US 9" },
+    { color: "green", size: "US 9" },
+  ]);
   const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
 
@@ -109,36 +154,58 @@ const ChuntaPage = () => {
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
 
+  // Sync unit 1 with main selectors
+  useEffect(() => {
+    setUnitSelections(prev => {
+      const next = [...prev];
+      next[0] = { color: selectedColor, size: selectedSize };
+      return next;
+    });
+  }, [selectedColor, selectedSize]);
+
   const heroImages = [color.image, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
   const handleAddToCart = async () => {
     setLoading(true);
+    const units = unitSelections.slice(0, bundle.qty);
+    const unitSummary = units.map((u, i) => {
+      const c = COLORS.find(x => x.id === u.color)!;
+      return `${c.name} (${u.size})`;
+    }).join(" + ");
+
+    const firstColor = COLORS.find(c => c.id === units[0].color)!;
+
     const shopifyFormat = {
       node: {
-        id: `gid://external/chunta-running`,
-        title: `${BRAND} CHUNTA — ${color.name}`,
+        id: `gid://external/chunta-running-${bundle.id}`,
+        title: `${BRAND} CHUNTA — ${bundle.label}`,
         description: "",
         handle: "chunta-running",
         vendor: BRAND,
         productType: "Running Shoes",
         tags: ["chunta", "running"],
         priceRange: { minVariantPrice: { amount: String(bundle.price), currencyCode: "USD" } },
-        images: { edges: [{ node: { url: color.image, altText: `${BRAND} CHUNTA` } }] },
-        variants: { edges: BUNDLES.map(b => ({ node: { id: `gid://shopify/ProductVariant/${b.id}`, title: b.label, price: { amount: String(b.price), currencyCode: "USD" }, compareAtPrice: { amount: String(b.compareAt), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Bundle", value: b.label }] } })) },
-        options: [{ name: "Bundle", values: BUNDLES.map(b => b.label) }],
+        images: { edges: [{ node: { url: firstColor.image, altText: `${BRAND} CHUNTA` } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${bundle.id}`, title: bundle.label, price: { amount: String(bundle.price), currencyCode: "USD" }, compareAtPrice: { amount: String(bundle.compareAt), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Bundle", value: bundle.label }] } }] },
+        options: [{ name: "Bundle", values: [bundle.label] }],
       },
     };
+
     await addItem({
       product: shopifyFormat,
-      variantId: `gid://shopify/ProductVariant/${bundle.id}`,
+      variantId: `gid://shopify/ProductVariant/${bundle.id}-${units.map(u => u.color + u.size).join("-")}`,
       checkoutVariantId: `gid://shopify/ProductVariant/${CHECKOUT_VARIANT_IDS[bundle.id]}`,
-      variantTitle: `${bundle.label} — ${color.name}`,
+      variantTitle: `${bundle.label}`,
       price: { amount: String(bundle.price), currencyCode: "USD" },
       quantity: 1,
-      selectedOptions: [{ name: "Bundle", value: bundle.label }, { name: "Color", value: color.name }],
+      selectedOptions: [
+        { name: "Bundle", value: bundle.label },
+        { name: "Details", value: unitSummary },
+        ...(bundle.gift ? [{ name: "Gift", value: "🎁 Smartwatch" }] : []),
+      ],
       isExternalProduct: true,
     });
-    toast.success("Added to cart", { description: `CHUNTA ${bundle.label} — ${color.name}`, position: "top-center" });
+    toast.success("Added to cart!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
     setLoading(false);
   };
 
@@ -227,6 +294,22 @@ const ChuntaPage = () => {
                   </div>
                 </div>
 
+                {/* Size selection */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold tracking-wider uppercase block">Size: <span className="text-muted-foreground font-medium normal-case">{selectedSize}</span></label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {SIZES.map(s => (
+                      <button
+                        key={s}
+                        onClick={() => setSelectedSize(s)}
+                        className={`text-[11px] font-semibold px-3 py-1.5 rounded-lg border transition-all ${selectedSize === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/30"}`}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Bundle selection */}
                 <div className="space-y-2.5 mt-1">
                   <label className="text-xs font-bold tracking-wider uppercase block">Select Your Bundle</label>
@@ -245,12 +328,15 @@ const ChuntaPage = () => {
                         {b.tag && (
                           <span className="absolute top-0 right-0 bg-orange-500 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-bl-xl">{b.tag}</span>
                         )}
-                        <div>
-                          <p className="text-sm font-bold">{b.label}</p>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
-                            {bDiscount}% OFF · Save {formatUSD(b.savings)}
-                            {b.gift && <span className="text-orange-600 font-bold"> + {b.gift} 🎁</span>}
-                          </p>
+                        <div className="flex items-center gap-3">
+                          {b.gift && <img src={smartwatchGift} alt="Free Smartwatch" className="w-10 h-10 object-contain rounded-lg" />}
+                          <div>
+                            <p className="text-sm font-bold">{b.label}</p>
+                            <p className="text-[11px] text-muted-foreground mt-0.5">
+                              {bDiscount}% OFF · Save {formatUSD(b.savings)}
+                              {b.gift && <span className="text-orange-600 font-bold"> + {b.gift} 🎁</span>}
+                            </p>
+                          </div>
                         </div>
                         <div className="text-right">
                           <p className="text-lg font-extrabold">{formatUSD(b.price)}</p>
@@ -260,6 +346,31 @@ const ChuntaPage = () => {
                     );
                   })}
                 </div>
+
+                {/* Per-unit selectors for 2x and 3x bundles */}
+                {bundle.qty > 1 && (
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold tracking-wider uppercase block">Customize Each Pair</label>
+                    {Array.from({ length: bundle.qty }).map((_, i) => (
+                      <UnitSelector
+                        key={i}
+                        unitIndex={i}
+                        selection={unitSelections[i]}
+                        onChange={(s) => {
+                          setUnitSelections(prev => {
+                            const next = [...prev];
+                            next[i] = s;
+                            return next;
+                          });
+                          if (i === 0) {
+                            setSelectedColor(s.color);
+                            setSelectedSize(s.size);
+                          }
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 <button
                   onClick={handleAddToCart}
@@ -300,7 +411,7 @@ const ChuntaPage = () => {
             ))}
           </div>
 
-          {/* Tech section with uploaded tech image */}
+          {/* Tech section */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-8">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE TECHNOLOGY</span>
@@ -341,19 +452,21 @@ const ChuntaPage = () => {
 
           {/* Gift callout for 3-pack */}
           <section className="py-8">
-            <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-3xl p-6 text-center">
-              <Gift className="w-10 h-10 text-orange-500 mx-auto mb-3" />
-              <h3 className="text-xl font-extrabold mb-1">Buy 3 Pairs, Get a FREE Smartwatch</h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Grab the 3-pair bundle and receive a complimentary sports smartwatch — track your runs, heart rate, and pace. Worth $89, yours free.
-              </p>
-              <button
-                onClick={() => { setSelectedBundle("chunta-3x"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                className="inline-flex h-[44px] px-8 rounded-2xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
-              >
-                <Gift className="w-4 h-4" />
-                Get the 3-Pair Bundle
-              </button>
+            <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-3xl p-6 flex items-center gap-5">
+              <img src={smartwatchGift} alt="Free Smartwatch" className="w-24 h-24 object-contain flex-shrink-0" />
+              <div>
+                <h3 className="text-lg font-extrabold mb-1">Buy 3 Pairs, Get a FREE Smartwatch</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Track your runs, heart rate, and pace. Worth $89, yours free with the 3-pair bundle.
+                </p>
+                <button
+                  onClick={() => { setSelectedBundle("chunta-3x"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  className="inline-flex h-[40px] px-6 rounded-xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
+                >
+                  <Gift className="w-4 h-4" />
+                  Get the 3-Pair Bundle
+                </button>
+              </div>
             </div>
           </section>
 
@@ -467,7 +580,7 @@ const ChuntaPage = () => {
               {[
                 { q: "What makes CHUNTA different from other racing shoes?", a: "CHUNTA features a full-length carbon fiber plate with ZoomX-grade foam, delivering 40%+ energy return — performance that rivals shoes costing 2-3x more." },
                 { q: "Is the smartwatch really free?", a: "Yes! When you purchase the 3-pair bundle, you receive a complimentary sports smartwatch (worth $89) that tracks steps, heart rate, distance, and pace." },
-                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 6 through 13, including half sizes. The fit is true to size — we recommend ordering your regular running shoe size." },
+                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular running shoe size." },
                 { q: "Can I use these for marathon running?", a: "Absolutely. CHUNTA was designed specifically for long-distance racing. The carbon plate maximizes efficiency while the cushioning protects your joints over 26.2 miles." },
                 { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If you're not fully satisfied with your CHUNTA, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
