@@ -382,12 +382,11 @@ const ChuntaPage = () => {
                           <span className="absolute top-0 right-0 bg-orange-500 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-bl-xl">{b.tag}</span>
                         )}
                         <div className="flex items-center gap-3">
-                          {b.gift && <img src={smartwatchGift} alt="Free Smartwatch" className="w-10 h-10 object-contain rounded-lg" />}
                           <div>
                             <p className="text-sm font-bold">{b.label}</p>
                             <p className="text-[11px] text-muted-foreground mt-0.5">
                               {bDiscount}% OFF · Save {formatUSD(b.savings)}
-                              {b.gift && <span className="text-orange-600 font-bold"> + {b.gift} 🎁</span>}
+                              <span className="text-orange-600 font-bold"> + FREE Sunglasses 🕶️</span>
                             </p>
                           </div>
                         </div>
