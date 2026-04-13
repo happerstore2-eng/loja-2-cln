@@ -143,7 +143,7 @@ const UpsellCarousel = () => {
                 productType: e.id.includes('smartwatch') ? "Smartwatch" : "Sunglasses",
                 tags: ["chunta", e.id.includes('smartwatch') ? "smartwatch" : "sunglasses"],
                 images: { edges: [{ node: { url: e.image, altText: e.title } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${e.id}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${e.shopifyVariantId}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
                 options: [{ name: "Type", values: [e.title] }],
                 priceRange: { minVariantPrice: { amount: e.price, currencyCode: "USD" } },
               },
