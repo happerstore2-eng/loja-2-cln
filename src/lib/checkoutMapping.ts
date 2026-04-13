@@ -46,12 +46,18 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'kirari-28strips': { '28 Strips': 43206583648346 },
   'kirari-42strips': { '42 Strips': 43206583681114 },
   'kirari-whitening-strips': { '14枚入り（7回分）': 43206583615578, '28枚入り（14回分）': 43206583648346, '42枚入り（21回分）★一番人気': 43206583681114 },
-  // CHUNTA variants (size 7 mapped — remaining sizes TBD)
-  'chunta-arctic-storm': { '7': 43208635121754 },
-  'chunta-desert-flame': { '7': 43208636268634 },
-  'chunta-neon-rush': { '7': 43208636792922 },
-  'chunta-lavender-ice': { '7': 43208637546586 },
-  'chunta-sunset-blaze': { '7': 43208638693466 },
+  // CHUNTA — Arctic Storm (panthari-chunta-sneakers)
+  'chunta-arctic-storm': { '7': 43208635121754, '7.5': 43208635154522, '8': 43208635187290, '8.5': 43208635220058, '9': 43208635252826, '9.5': 43208635285594, '10': 43208635318362, '10.5': 43208635613274, '11': 43208635646042, '11.5': 43208635678810, '12': 43208635711578, '13': 43208635744346 },
+  // CHUNTA — Desert Flame
+  'chunta-desert-flame': { '7': 43208636268634, '7.5': 43208636301402, '8': 43208636334170, '8.5': 43208636366938, '9': 43208636399706, '9.5': 43208636432474, '10': 43208636465242, '10.5': 43208636498010, '11': 43208636530778, '11.5': 43208636563546, '12': 43208636596314, '13': 43208636629082 },
+  // CHUNTA — Neon Rush
+  'chunta-neon-rush': { '7': 43208636792922, '7.5': 43208636825690, '8': 43208636858458, '8.5': 43208636891226, '9': 43208636923994, '9.5': 43208636956762, '10': 43208636989530, '10.5': 43208637022298, '11': 43208637055066, '11.5': 43208637087834, '12': 43208637120602, '13': 43208637153370 },
+  // CHUNTA — Lavender Ice
+  'chunta-lavender-ice': { '7': 43208637546586, '7.5': 43208637579354, '8': 43208637612122, '8.5': 43208637644890, '9': 43208637677658, '9.5': 43208637710426, '10': 43208637743194, '10.5': 43208637775962, '11': 43208637808730, '11.5': 43208637841498, '12': 43208637874266, '13': 43208637907034 },
+  // CHUNTA — Sunset Blaze
+  'chunta-sunset-blaze': { '7': 43208638693466, '7.5': 43208638726234, '8': 43208638759002, '8.5': 43208638791770, '9': 43208638824538, '9.5': 43208638857306, '10': 43208638890074, '10.5': 43208638922842, '11': 43208638955610, '11.5': 43208638988378, '12': 43208639021146, '13': 43208639053914 },
+  // Smartwatch Gift
+  'chunta-smartwatch': { '1': 43208643084378, '2': 43208643117146 },
 };
 
 /**
@@ -181,9 +187,10 @@ export function buildCheckoutPermalink(
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
+  const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
 
-  // Use MND-specific domain when cart contains MND products
-  const domain = hasMndProduct ? getActiveMndCheckoutDomain() : CHECKOUT_STORE_DOMAIN;
+  // Use pantharisports.com for MND or CHUNTA products
+  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
     const numericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');

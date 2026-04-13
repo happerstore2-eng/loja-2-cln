@@ -237,12 +237,11 @@ const ChuntaPage = () => {
       await addItem({
         product: watchFormat,
         variantId: "gid://shopify/ProductVariant/smartwatch-gift-bundle",
-        checkoutVariantId: "gid://shopify/ProductVariant/smartwatch-gift-bundle",
         variantTitle: "FREE Gift 🎁",
         price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Type", value: "FREE Gift 🎁" }],
-        isExternalProduct: true,
+        selectedOptions: [{ name: "Qty", value: "1" }],
+        isExternalProduct: false,
       });
     }
 
