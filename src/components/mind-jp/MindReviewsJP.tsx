@@ -14,7 +14,7 @@ const customerReviews = [
     image: "https://i.pinimg.com/1200x/14/b3/a8/14b3a8cc786af79eb1205ae1ae4b1cee.jpg",
   },
   {
-    name: "鈴木 翔太",
+    name: "鈴木 美咲",
     time: "2週間前",
     text: "最初はシルエットに惹かれましたが、実際に履いてみて本当に際立ったのは快適さでした。",
     highlight: "クッション性が高く、終日快適に履ける。",
