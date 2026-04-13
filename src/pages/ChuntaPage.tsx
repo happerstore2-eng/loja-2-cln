@@ -37,9 +37,9 @@ const COLORS = [
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const BUNDLES = [
-  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 249, savings: 130, gift: null, tag: null },
-  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 498, savings: 299, gift: null, tag: "Most Popular" },
-  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 269, compareAt: 747, savings: 478, gift: "FREE Smartwatch", tag: "Best Value" },
+  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 269, savings: 150, gift: null, tag: null },
+  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 538, savings: 339, gift: null, tag: "Most Popular" },
+  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 269, compareAt: 807, savings: 538, gift: "FREE Smartwatch", tag: "Best Value" },
 ];
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
@@ -175,7 +175,7 @@ const ChuntaPage = () => {
     setLoading(true);
     const units = unitSelections.slice(0, bundle.qty);
     const pricePerUnit = Math.round(bundle.price / bundle.qty);
-    const comparePerUnit = 249;
+    const comparePerUnit = 269;
 
     // Add each pair as a separate cart item
     for (let i = 0; i < units.length; i++) {
