@@ -525,21 +525,22 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Gift callout for 3-pack */}
+          {/* Gift callout */}
           <section className="py-8">
             <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-3xl p-6 flex items-center gap-5">
-              <img src={smartwatchGift} alt="Free Smartwatch" className="w-24 h-24 object-contain flex-shrink-0" />
+              <img src={SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)?.image || sunglassesWhite} alt="Free Sunglasses" className="w-24 h-24 object-contain flex-shrink-0" />
               <div>
-                <h3 className="text-lg font-extrabold mb-1">Buy 3 Pairs, Get a FREE Smartwatch</h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Track your runs, heart rate, and pace. Worth $89, yours free with the 3-pair bundle.
+                <h3 className="text-lg font-extrabold mb-1">FREE Performance Running Sunglasses 🕶️</h3>
+                <p className="text-sm text-muted-foreground mb-1">
+                  UV400 polarized lenses for every run. <span className="line-through">$129</span> — yours FREE with any bundle.
                 </p>
+                <p className="text-xs text-muted-foreground mb-3">Available in White, Pink & Black</p>
                 <button
-                  onClick={() => { setSelectedBundle("chunta-3x"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   className="inline-flex h-[40px] px-6 rounded-xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
                 >
                   <Gift className="w-4 h-4" />
-                  Get the 3-Pair Bundle
+                  Shop Now
                 </button>
               </div>
             </div>
