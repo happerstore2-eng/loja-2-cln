@@ -11,7 +11,7 @@ import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
-import smartwatchGift from "@/assets/smartwatch-gift.png";
+
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
@@ -120,24 +120,7 @@ const UpsellCarousel = () => {
               },
             } as any));
 
-          // Add smartwatch gift card
-          const smartwatchUpsell: ShopifyProduct = {
-            node: {
-              id: "chunta-smartwatch-gift",
-              title: "Sports Smartwatch",
-              description: "FREE with 3-pair bundle",
-              handle: "chunta-smartwatch",
-              vendor: "PANTHARI",
-              productType: "Gift",
-              tags: ["gift", "smartwatch"],
-              images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
-              variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/smartwatch-gift", title: "Smartwatch", price: { amount: "0.00", currencyCode: "USD" }, compareAtPrice: { amount: "89.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: "Gift" }] } }] },
-              options: [{ name: "Type", values: ["Gift"] }],
-              priceRange: { minVariantPrice: { amount: "0.00", currencyCode: "USD" } },
-            },
-          } as any;
-
-          setProducts([...chuntaUpsells, smartwatchUpsell].filter(p => !cartIds.includes(p.node.id)));
+          setProducts(chuntaUpsells.filter(p => !cartIds.includes(p.node.id)));
           return;
         }
 
