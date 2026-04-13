@@ -219,39 +219,58 @@ const UpsellCarousel = () => {
           const variant = p.node.variants.edges[0]?.node;
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
-          const originalPrice = Math.ceil((price * 2) / 10) * 10;
+          const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : null;
+          const originalPrice = compareAtPrice || Math.ceil((price * 2) / 10) * 10;
+          const isGift = p.node.productType === "Gift";
+          const discountLabel = isGift ? "FREE 🎁" : price === 0 ? "FREE" : `${Math.round(((originalPrice - price) / originalPrice) * 100)}% OFF`;
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
-              <div className="absolute top-1.5 left-1.5 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-destructive text-destructive-foreground">50% OFF</div>
+              <div className={`absolute top-1.5 left-1.5 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isGift ? "bg-orange-500 text-white" : "bg-destructive text-destructive-foreground"}`}>{discountLabel}</div>
               <div className="w-full aspect-square bg-secondary overflow-hidden">
                 {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
               </div>
               <div className="p-2">
                 <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
                 <div className="flex items-center gap-1 text-[10px] mt-0.5">
-                  <span className="font-bold">${price.toFixed(2)}</span>
-                  <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
+                  {isGift ? (
+                    <>
+                      <span className="font-bold text-orange-600">FREE</span>
+                      <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold">${price.toFixed(2)}</span>
+                      <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
+                    </>
+                  )}
                 </div>
-                <button
-                  onClick={async () => {
-                    if (!variant) return;
-                    await addItem({
-                      product: p,
-                      variantId: variant.id,
-                      variantTitle: variant.title,
-                      price: variant.price,
-                      quantity: 1,
-                      selectedOptions: variant.selectedOptions || [],
-                    });
-                  }}
-                  disabled={isLoading}
-                  className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-1"
-                >
-                  {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <>
-                    <Plus className="w-2.5 h-2.5" /> Add
-                  </>}
-                </button>
+                {isGift ? (
+                  <div className="mt-1.5 w-full bg-orange-100 text-orange-700 text-[10px] font-semibold py-1.5 rounded-lg text-center flex items-center justify-center gap-1">
+                    <Gift className="w-2.5 h-2.5" /> Buy 3 Pairs
+                  </div>
+                ) : (
+                  <button
+                    onClick={async () => {
+                      if (!variant) return;
+                      await addItem({
+                        product: p,
+                        variantId: variant.id,
+                        variantTitle: variant.title,
+                        price: variant.price,
+                        quantity: 1,
+                        selectedOptions: variant.selectedOptions || [],
+                        isExternalProduct: p.node.tags?.includes('chunta'),
+                      });
+                    }}
+                    disabled={isLoading}
+                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 inline-flex items-center justify-center gap-1"
+                  >
+                    {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <>
+                      <Plus className="w-2.5 h-2.5" /> Add
+                    </>}
+                  </button>
+                )}
               </div>
             </div>
           );
