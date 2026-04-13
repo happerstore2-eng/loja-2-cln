@@ -18,10 +18,19 @@ import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import smartwatchGift from "@/assets/smartwatch-gift.png";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
 import chuntaReview4 from "@/assets/chunta-review4.png";
+
+const SUNGLASSES_COLORS = [
+  { id: "white", name: "White", image: sunglassesWhite },
+  { id: "pink", name: "Pink", image: sunglassesPink },
+  { id: "black", name: "Black", image: sunglassesBlack },
+];
 
 const formatUSD = (amount: number) => `$${amount}`;
 const BRAND = "PANTHARI";
