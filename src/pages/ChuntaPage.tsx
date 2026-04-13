@@ -44,10 +44,12 @@ const BUNDLES = [
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
-const CHECKOUT_VARIANT_IDS: Record<string, number> = {
-  "chunta-1x": 99900001,
-  "chunta-2x": 99900002,
-  "chunta-3x": 99900003,
+const COLOR_TO_HANDLE: Record<string, string> = {
+  "white-blue": "chunta-arctic-storm",
+  "beige-orange": "chunta-desert-flame",
+  "green": "chunta-neon-rush",
+  "mint-purple": "chunta-lavender-ice",
+  "orange": "chunta-sunset-blaze",
 };
 
 interface UnitSelection {
@@ -181,34 +183,36 @@ const ChuntaPage = () => {
       const unitColor = COLORS.find(x => x.id === u.color)!;
       const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
 
+      const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-storm";
+      const sizeNorm = u.size.replace(/^US\s*/i, '');
+
       const shopifyFormat = {
         node: {
           id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
           title: `${BRAND} CHUNTA`,
           description: "",
-          handle: "chunta-running",
+          handle,
           vendor: BRAND,
           productType: "Running Shoes",
           tags: ["chunta", "running"],
           priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
           images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHUNTA — ${unitColor.name}` } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${u.size}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
           options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
         },
       };
 
       await addItem({
         product: shopifyFormat,
-        variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-        checkoutVariantId: `gid://shopify/ProductVariant/${CHECKOUT_VARIANT_IDS[bundle.id]}`,
+        variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${bundle.id}-${i}`,
         variantTitle: `${unitColor.name} / ${u.size}`,
         price: { amount: String(unitPrice), currencyCode: "USD" },
         quantity: 1,
         selectedOptions: [
           { name: "Color", value: unitColor.name },
-          { name: "Size", value: u.size },
+          { name: "Size", value: sizeNorm },
         ],
-        isExternalProduct: true,
+        isExternalProduct: false,
       });
     }
 
