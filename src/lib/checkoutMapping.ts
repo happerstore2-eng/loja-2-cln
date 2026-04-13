@@ -195,6 +195,7 @@ export function buildCheckoutPermalink(
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
+  const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
 
   // Use pantharisports.com for MND or CHUNTA products
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
@@ -205,8 +206,15 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  // Add Japanese locale & currency for KIRARI products
-  const params = hasKirariProduct && !hasMndProduct ? '?locale=ja&currency=JPY' : '';
+  // Build query params
+  const queryParts: string[] = [];
+  if (hasKirariProduct && !hasMndProduct) {
+    queryParts.push('locale=ja', 'currency=JPY');
+  }
+  if (hasSunglasses) {
+    queryParts.push('discount=ONEFREE');
+  }
+  const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
   return `https://${domain}/cart/${lineItems}${params}`;
 }
