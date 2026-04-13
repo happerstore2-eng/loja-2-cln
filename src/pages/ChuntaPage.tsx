@@ -229,19 +229,20 @@ const ChuntaPage = () => {
           tags: ["gift", "smartwatch", "chunta"],
           priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
           images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/smartwatch-gift", title: "Smartwatch", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "89", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: "FREE Gift" }] } }] },
-          options: [{ name: "Type", values: ["FREE Gift"] }],
+          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43208643117146", title: "Smartwatch", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "89", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Qty", value: "2" }] } }] },
+          options: [{ name: "Qty", values: ["2"] }],
         },
       };
 
       await addItem({
         product: watchFormat,
-        variantId: "gid://shopify/ProductVariant/smartwatch-gift-bundle",
+        variantId: "gid://shopify/ProductVariant/43208643117146",
+        checkoutVariantId: "gid://shopify/ProductVariant/43208643117146",
         variantTitle: "FREE Gift 🎁",
         price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Qty", value: "1" }],
-        isExternalProduct: false,
+        selectedOptions: [{ name: "Qty", value: "2" }],
+        isExternalProduct: true,
       });
     }
 
