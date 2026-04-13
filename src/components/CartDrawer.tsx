@@ -342,7 +342,8 @@ export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
-  const { currentDiscount } = getDiscountInfo(totalItems);
+  const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
+  const { currentDiscount } = getDiscountInfo(hasChunta ? 0 : totalItems);
   const savings = currentDiscount > 0 ? totalPrice * (currentDiscount / 100) : 0;
   const finalPrice = totalPrice - savings;
 
