@@ -18,6 +18,10 @@ import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import smartwatchGift from "@/assets/smartwatch-gift.png";
+import chuntaReview1 from "@/assets/chunta-review1.png";
+import chuntaReview2 from "@/assets/chunta-review2.png";
+import chuntaReview3 from "@/assets/chunta-review3.png";
+import chuntaReview4 from "@/assets/chunta-review4.png";
 
 const formatUSD = (amount: number) => `$${amount}`;
 const BRAND = "PANTHARI";
@@ -247,10 +251,10 @@ const ChuntaPage = () => {
   };
 
   const reviews = [
-    { name: "Marcus J.", text: "Best carbon plate shoe I've ever run in. Hit a new PR on my half marathon by 3 minutes. The energy return is unreal.", date: "March 2026", verified: true },
-    { name: "Elena R.", text: "I was skeptical about a brand outside the big three, but these are incredible. Light as air but the support is phenomenal. My knees thank me.", date: "April 2026", verified: true },
-    { name: "David K.", text: "Got the 3-pack for my running club. Everyone is obsessed. The smartwatch bonus is a nice touch too — actually decent quality!", date: "March 2026", verified: true },
-    { name: "Sarah L.", text: "The Arctic Storm colorway gets me compliments every single run. More importantly, they're the most comfortable shoes I've owned.", date: "February 2026", verified: true },
+    { name: "Marcus J.", text: "Best carbon plate shoe I've ever run in. Hit a new PR on my half marathon by 3 minutes. The energy return is unreal.", date: "March 2026", verified: true, image: chuntaReview1 },
+    { name: "Elena R.", text: "I was skeptical about a brand outside the big three, but these are incredible. Light as air but the support is phenomenal. My knees thank me.", date: "April 2026", verified: true, image: chuntaReview2 },
+    { name: "David K.", text: "Got the 3-pack for my running club. Everyone is obsessed. The smartwatch bonus is a nice touch too — actually decent quality!", date: "March 2026", verified: true, image: chuntaReview3 },
+    { name: "Sarah L.", text: "The Arctic Storm colorway gets me compliments every single run. More importantly, they're the most comfortable shoes I've owned.", date: "February 2026", verified: true, image: chuntaReview4 },
     { name: "James W.", text: "Ran a full marathon in these — zero blisters, zero hotspots. The carbon plate gives insane push-off. Officially my race day shoe.", date: "April 2026", verified: true },
     { name: "Aisha B.", text: "Was paying $250+ for Nike Vaporfly. These are just as good if not better. At $119 it's a no-brainer. Already ordered a second pair.", date: "March 2026", verified: true },
   ];
@@ -587,21 +591,26 @@ const ChuntaPage = () => {
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {reviews.map((r, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden p-4">
-                  <div className="flex items-center gap-0.5 mb-2">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
-                  </div>
-                  <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="font-bold">{r.name}</span>
-                    <span>{r.date}</span>
-                  </div>
-                  {r.verified && (
-                    <div className="flex items-center gap-1 mt-1.5">
-                      <Check className="w-3 h-3 text-green-500" />
-                      <span className="text-[10px] text-muted-foreground">Verified Purchase</span>
-                    </div>
+                <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden">
+                  {r.image && (
+                    <img src={r.image} alt={`Review by ${r.name}`} className="w-full aspect-square object-cover" loading="lazy" />
                   )}
+                  <div className="p-4">
+                    <div className="flex items-center gap-0.5 mb-2">
+                      {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
+                    </div>
+                    <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                      <span className="font-bold">{r.name}</span>
+                      <span>{r.date}</span>
+                    </div>
+                    {r.verified && (
+                      <div className="flex items-center gap-1 mt-1.5">
+                        <Check className="w-3 h-3 text-green-500" />
+                        <span className="text-[10px] text-muted-foreground">Verified Purchase</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
