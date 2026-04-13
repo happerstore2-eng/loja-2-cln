@@ -18,10 +18,19 @@ import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import smartwatchGift from "@/assets/smartwatch-gift.png";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
 import chuntaReview4 from "@/assets/chunta-review4.png";
+
+const SUNGLASSES_COLORS = [
+  { id: "white", name: "White", image: sunglassesWhite },
+  { id: "pink", name: "Pink", image: sunglassesPink },
+  { id: "black", name: "Black", image: sunglassesBlack },
+];
 
 const formatUSD = (amount: number) => `$${amount}`;
 const BRAND = "PANTHARI";
@@ -37,9 +46,9 @@ const COLORS = [
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const BUNDLES = [
-  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 269, savings: 150, gift: null, tag: null },
-  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 538, savings: 339, gift: null, tag: "Most Popular" },
-  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 269, compareAt: 807, savings: 538, gift: "FREE Smartwatch", tag: "Best Value" },
+  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 269, savings: 150, tag: null },
+  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 238, savings: 39, tag: "Most Popular" },
+  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 269, compareAt: 357, savings: 88, tag: "Best Value" },
 ];
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
@@ -148,6 +157,7 @@ const ChuntaPage = () => {
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
+  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
   const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
     { color: "white-blue", size: "US 9" },
     { color: "beige-orange", size: "US 9" },
@@ -216,35 +226,33 @@ const ChuntaPage = () => {
       });
     }
 
-    // Add smartwatch as separate FREE item for 3-pack
-    if (bundle.gift) {
-      const watchFormat = {
-        node: {
-          id: "gid://external/chunta-smartwatch-gift",
-          title: "Sports Smartwatch",
-          description: "FREE Gift",
-          handle: "chunta-smartwatch",
-          vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "smartwatch", "chunta"],
-          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: smartwatchGift, altText: "Sports Smartwatch" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43208643117146", title: "Smartwatch", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "89", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Qty", value: "2" }] } }] },
-          options: [{ name: "Qty", values: ["2"] }],
-        },
-      };
+    // Add sunglasses as FREE gift for any bundle
+    const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+    const sunglassesFormat = {
+      node: {
+        id: "gid://external/chunta-sunglasses-gift",
+        title: "Performance Running Sunglasses",
+        description: "FREE Gift",
+        handle: "chunta-sunglasses",
+        vendor: BRAND,
+        productType: "Gift",
+        tags: ["gift", "sunglasses", "chunta"],
+        priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+        images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "129", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
+        options: [{ name: "Color", values: [sgColor.name] }],
+      },
+    };
 
-      await addItem({
-        product: watchFormat,
-        variantId: "gid://shopify/ProductVariant/43208643117146",
-        checkoutVariantId: "gid://shopify/ProductVariant/43208643117146",
-        variantTitle: "FREE Gift 🎁",
-        price: { amount: "0", currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [{ name: "Qty", value: "2" }],
-        isExternalProduct: true,
-      });
-    }
+    await addItem({
+      product: sunglassesFormat,
+      variantId: `gid://shopify/ProductVariant/sunglasses-${sgColor.id}`,
+      variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+      price: { amount: "0", currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [{ name: "Color", value: sgColor.name }],
+      isExternalProduct: false,
+    });
 
     const unitSummary = units.map(u => {
       const c = COLORS.find(x => x.id === u.color)!;
@@ -374,12 +382,11 @@ const ChuntaPage = () => {
                           <span className="absolute top-0 right-0 bg-orange-500 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-bl-xl">{b.tag}</span>
                         )}
                         <div className="flex items-center gap-3">
-                          {b.gift && <img src={smartwatchGift} alt="Free Smartwatch" className="w-10 h-10 object-contain rounded-lg" />}
                           <div>
                             <p className="text-sm font-bold">{b.label}</p>
                             <p className="text-[11px] text-muted-foreground mt-0.5">
                               {bDiscount}% OFF · Save {formatUSD(b.savings)}
-                              {b.gift && <span className="text-orange-600 font-bold"> + {b.gift} 🎁</span>}
+                              <span className="text-orange-600 font-bold"> + FREE Sunglasses 🕶️</span>
                             </p>
                           </div>
                         </div>
@@ -416,6 +423,29 @@ const ChuntaPage = () => {
                     ))}
                   </div>
                 )}
+
+                {/* Sunglasses color selector */}
+                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-2xl p-3.5 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Gift className="w-4 h-4 text-orange-600" />
+                    <p className="text-xs font-bold">FREE Gift: Performance Running Sunglasses</p>
+                    <span className="text-[10px] text-muted-foreground line-through ml-auto">$129</span>
+                    <span className="text-[10px] font-bold text-green-600">FREE</span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">Choose your sunglasses color:</p>
+                  <div className="flex gap-2">
+                    {SUNGLASSES_COLORS.map(sg => (
+                      <button
+                        key={sg.id}
+                        onClick={() => setSelectedSunglassesColor(sg.id)}
+                        className={`flex flex-col items-center gap-1 p-2 rounded-xl border-2 transition-all ${selectedSunglassesColor === sg.id ? "border-orange-500 bg-orange-50/50" : "border-border hover:border-orange-300"}`}
+                      >
+                        <img src={sg.image} alt={sg.name} className="w-14 h-10 object-contain" />
+                        <span className="text-[10px] font-semibold">{sg.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 <button
                   onClick={handleAddToCart}
@@ -495,21 +525,22 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Gift callout for 3-pack */}
+          {/* Gift callout */}
           <section className="py-8">
             <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-3xl p-6 flex items-center gap-5">
-              <img src={smartwatchGift} alt="Free Smartwatch" className="w-24 h-24 object-contain flex-shrink-0" />
+              <img src={SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)?.image || sunglassesWhite} alt="Free Sunglasses" className="w-24 h-24 object-contain flex-shrink-0" />
               <div>
-                <h3 className="text-lg font-extrabold mb-1">Buy 3 Pairs, Get a FREE Smartwatch</h3>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Track your runs, heart rate, and pace. Worth $89, yours free with the 3-pair bundle.
+                <h3 className="text-lg font-extrabold mb-1">FREE Performance Running Sunglasses 🕶️</h3>
+                <p className="text-sm text-muted-foreground mb-1">
+                  UV400 polarized lenses for every run. <span className="line-through">$129</span> — yours FREE with any bundle.
                 </p>
+                <p className="text-xs text-muted-foreground mb-3">Available in White, Pink & Black</p>
                 <button
-                  onClick={() => { setSelectedBundle("chunta-3x"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   className="inline-flex h-[40px] px-6 rounded-xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
                 >
                   <Gift className="w-4 h-4" />
-                  Get the 3-Pair Bundle
+                  Shop Now
                 </button>
               </div>
             </div>
