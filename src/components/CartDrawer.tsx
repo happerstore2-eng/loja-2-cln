@@ -4,6 +4,7 @@ import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRi
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
