@@ -1,5 +1,8 @@
 import grey1 from "@/assets/mnd002/grey-1.jpg";
+import greyDetail from "@/assets/mnd002/grey-detail.png";
+import greyInbox from "@/assets/mnd002/grey-inbox.png";
 import black1 from "@/assets/mnd002/black-1.jpg";
+import blackLifestyle from "@/assets/mnd002/black-lifestyle.png";
 import pink1 from "@/assets/mnd002/pink-1.png";
 import pink2 from "@/assets/mnd002/pink-2.png";
 import pink3 from "@/assets/mnd002/pink-3.png";
@@ -7,7 +10,6 @@ import pink4 from "@/assets/mnd002/pink-4.png";
 import pink5 from "@/assets/mnd002/pink-5.png";
 import pink6 from "@/assets/mnd002/pink-6.png";
 import pink7 from "@/assets/mnd002/pink-7.png";
-import soleDetail from "@/assets/mnd002/sole-detail.png";
 
 export interface Mnd002Product {
   handle: string;
@@ -28,7 +30,7 @@ export const mnd002Products: Mnd002Product[] = [
     description: "The MND-002 Grey redefines modern minimalism. A smooth grey upper with chrome swoosh detailing and signature orange-dot outsole delivers both clean aesthetics and superior grip.",
     price: 149,
     compareAt: 359,
-    images: [grey1, soleDetail],
+    images: [grey1, greyDetail, greyInbox],
     variants: [
       { id: 100001, title: "US 4 | UK 3" },
       { id: 100002, title: "US 5 | UK 4" },
@@ -49,7 +51,7 @@ export const mnd002Products: Mnd002Product[] = [
     description: "The MND-002 Black is stealth performance. An all-black upper with tonal swoosh and the signature orange-dot traction system ensures confidence in every step.",
     price: 149,
     compareAt: 359,
-    images: [black1, soleDetail],
+    images: [black1, blackLifestyle],
     variants: [
       { id: 200001, title: "US 4 | UK 3" },
       { id: 200002, title: "US 5 | UK 4" },
