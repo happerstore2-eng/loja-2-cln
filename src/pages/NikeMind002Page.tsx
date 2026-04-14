@@ -285,7 +285,7 @@ const NikeMind002Page = () => {
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Join The Mind 002 Movement</h2>
           </div>
           <div className="relative w-full overflow-hidden">
-            <div className="flex gap-3 animate-[scrollGallery_40s_linear_infinite] w-max">
+            <div className="flex gap-3 animate-marquee w-max">
               {[...galleryImages, ...galleryImages].map((img, i) => (
                 <img key={i} src={img} alt={`Community ${i + 1}`} className="w-52 h-52 sm:w-64 sm:h-64 object-cover flex-shrink-0" loading="lazy" />
               ))}
