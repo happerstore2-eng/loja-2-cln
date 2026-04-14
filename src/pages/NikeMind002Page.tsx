@@ -260,14 +260,34 @@ const NikeMind002Page = () => {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {reviews.map((r, i) => (
-                <div key={i} className="border border-border p-5">
-                  <div className="flex gap-0.5 mb-3">{Array.from({ length: r.rating }).map((_, j) => <Star key={j} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}</div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold">{r.name}</span>
-                    <span className="flex items-center gap-1 text-[10px] text-green-600 font-semibold"><Check className="w-3 h-3" /> Verified</span>
+                <div key={i} className="border border-border overflow-hidden">
+                  {"img" in r && r.img && (
+                    <img src={r.img} alt={`${r.name} review`} className="w-full h-48 object-cover" loading="lazy" />
+                  )}
+                  <div className="p-5">
+                    <div className="flex gap-0.5 mb-3">{Array.from({ length: r.rating }).map((_, j) => <Star key={j} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}</div>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold">{r.name}</span>
+                      <span className="flex items-center gap-1 text-[10px] text-green-600 font-semibold"><Check className="w-3 h-3" /> Verified</span>
+                    </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══ COMMUNITY GALLERY ═══ */}
+        <section className="py-14 lg:py-20 overflow-hidden">
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mb-8">
+            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">Community</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Join The Mind 002 Movement</h2>
+          </div>
+          <div className="relative w-full overflow-hidden">
+            <div className="flex gap-3 animate-[scrollGallery_40s_linear_infinite] w-max">
+              {[...galleryImages, ...galleryImages].map((img, i) => (
+                <img key={i} src={img} alt={`Community ${i + 1}`} className="w-52 h-52 sm:w-64 sm:h-64 object-cover flex-shrink-0" loading="lazy" />
               ))}
             </div>
           </div>
