@@ -195,7 +195,7 @@ export function buildCheckoutPermalink(
   items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>,
   options?: { currency?: string }
 ): string {
-  const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
+  const hasMndProduct = items.some(item => item.isExternalProduct && (item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002')));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
