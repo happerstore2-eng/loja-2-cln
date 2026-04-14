@@ -47,13 +47,16 @@ const ImageCarousel = ({ images, title }: { images: string[]; title: string }) =
 
 /* ── Reviews ── */
 const reviews = [
-  { name: "Rachel M.", text: "These are insane. The orange dots on the sole are fire and the comfort is next level. Wear them every single day.", rating: 5 },
-  { name: "Marcus D.", text: "Got the black pair. Material quality is premium, fits true to size. Way better than what the price suggests.", rating: 5 },
-  { name: "Sofia K.", text: "The pink ones are gorgeous in person. Everyone asks me where I got them. Absolutely worth it.", rating: 5 },
-  { name: "James T.", text: "Grey colorway is clean af. Goes with literally everything. The grip on wet surfaces is also crazy good.", rating: 5 },
+  { name: "Rachel M.", text: "These are insane. The orange dots on the sole are fire and the comfort is next level. Wear them every single day.", rating: 5, img: reviewImg1 },
+  { name: "Marcus D.", text: "Got the black pair. Material quality is premium, fits true to size. Way better than what the price suggests.", rating: 5, img: reviewImg2 },
+  { name: "Sofia K.", text: "The pink ones are gorgeous in person. Everyone asks me where I got them. Absolutely worth it.", rating: 5, img: reviewImg3 },
+  { name: "James T.", text: "Grey colorway is clean af. Goes with literally everything. The grip on wet surfaces is also crazy good.", rating: 5, img: reviewImg4 },
   { name: "Aisha N.", text: "Bought these as a gift and ended up getting a pair for myself too. The quality surprised me honestly.", rating: 4 },
   { name: "Carlos V.", text: "Own both black and grey. After 3 months of daily use they still look brand new. Solid construction.", rating: 5 },
 ];
+
+/* ── Gallery images ── */
+const galleryImages = [reviewImg1, reviewImg3, grey1, blackLifestyle, reviewImg4, galleryG1, greyInbox, reviewImg2, black1, galleryG10, greyDetail];
 
 /* ── Page ── */
 const NikeMind002Page = () => {
