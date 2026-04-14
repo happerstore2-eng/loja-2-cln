@@ -10,6 +10,15 @@ import { LowStockBadge } from "@/components/LowStockBadge";
 
 import greyDetail from "@/assets/mnd002/grey-detail.png";
 import blackLifestyle from "@/assets/mnd002/black-lifestyle.png";
+import reviewImg1 from "@/assets/mnd002/reviews/r1.jpg";
+import reviewImg2 from "@/assets/mnd002/reviews/r2.webp";
+import reviewImg3 from "@/assets/mnd002/reviews/r3.jpg";
+import reviewImg4 from "@/assets/mnd002/reviews/r4.jpg";
+import grey1 from "@/assets/mnd002/grey-1.jpg";
+import black1 from "@/assets/mnd002/black-1.jpg";
+import greyInbox from "@/assets/mnd002/grey-inbox.png";
+import galleryG1 from "@/assets/mnd002/gallery/g1.jpg";
+import galleryG10 from "@/assets/mnd002/gallery/g10.jpg";
 
 /* ── Carousel ── */
 const ImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
@@ -38,13 +47,16 @@ const ImageCarousel = ({ images, title }: { images: string[]; title: string }) =
 
 /* ── Reviews ── */
 const reviews = [
-  { name: "Rachel M.", text: "These are insane. The orange dots on the sole are fire and the comfort is next level. Wear them every single day.", rating: 5 },
-  { name: "Marcus D.", text: "Got the black pair. Material quality is premium, fits true to size. Way better than what the price suggests.", rating: 5 },
-  { name: "Sofia K.", text: "The pink ones are gorgeous in person. Everyone asks me where I got them. Absolutely worth it.", rating: 5 },
-  { name: "James T.", text: "Grey colorway is clean af. Goes with literally everything. The grip on wet surfaces is also crazy good.", rating: 5 },
+  { name: "Rachel M.", text: "These are insane. The orange dots on the sole are fire and the comfort is next level. Wear them every single day.", rating: 5, img: reviewImg1 },
+  { name: "Marcus D.", text: "Got the black pair. Material quality is premium, fits true to size. Way better than what the price suggests.", rating: 5, img: reviewImg2 },
+  { name: "Sofia K.", text: "The pink ones are gorgeous in person. Everyone asks me where I got them. Absolutely worth it.", rating: 5, img: reviewImg3 },
+  { name: "James T.", text: "Grey colorway is clean af. Goes with literally everything. The grip on wet surfaces is also crazy good.", rating: 5, img: reviewImg4 },
   { name: "Aisha N.", text: "Bought these as a gift and ended up getting a pair for myself too. The quality surprised me honestly.", rating: 4 },
   { name: "Carlos V.", text: "Own both black and grey. After 3 months of daily use they still look brand new. Solid construction.", rating: 5 },
 ];
+
+/* ── Gallery images ── */
+const galleryImages = [reviewImg1, reviewImg3, grey1, blackLifestyle, reviewImg4, galleryG1, greyInbox, reviewImg2, black1, galleryG10, greyDetail];
 
 /* ── Page ── */
 const NikeMind002Page = () => {
@@ -248,14 +260,34 @@ const NikeMind002Page = () => {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {reviews.map((r, i) => (
-                <div key={i} className="border border-border p-5">
-                  <div className="flex gap-0.5 mb-3">{Array.from({ length: r.rating }).map((_, j) => <Star key={j} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}</div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold">{r.name}</span>
-                    <span className="flex items-center gap-1 text-[10px] text-green-600 font-semibold"><Check className="w-3 h-3" /> Verified</span>
+                <div key={i} className="border border-border overflow-hidden">
+                  {"img" in r && r.img && (
+                    <img src={r.img} alt={`${r.name} review`} className="w-full h-48 object-cover" loading="lazy" />
+                  )}
+                  <div className="p-5">
+                    <div className="flex gap-0.5 mb-3">{Array.from({ length: r.rating }).map((_, j) => <Star key={j} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}</div>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold">{r.name}</span>
+                      <span className="flex items-center gap-1 text-[10px] text-green-600 font-semibold"><Check className="w-3 h-3" /> Verified</span>
+                    </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ═══ COMMUNITY GALLERY ═══ */}
+        <section className="py-14 lg:py-20 overflow-hidden">
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mb-8">
+            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">Community</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Join The Mind 002 Movement</h2>
+          </div>
+          <div className="relative w-full overflow-hidden">
+            <div className="flex gap-3 animate-marquee w-max">
+              {[...galleryImages, ...galleryImages].map((img, i) => (
+                <img key={i} src={img} alt={`Community ${i + 1}`} className="w-52 h-52 sm:w-64 sm:h-64 object-cover flex-shrink-0" loading="lazy" />
               ))}
             </div>
           </div>
