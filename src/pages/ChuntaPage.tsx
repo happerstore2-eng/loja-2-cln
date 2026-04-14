@@ -277,7 +277,7 @@ const ChuntaPage = () => {
 
       toast.success("Redirecting to checkout!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
 
-      const checkoutUrl = getCheckoutUrl();
+      const checkoutUrl = getCheckoutUrl(isEur ? { currency: 'EUR' } : undefined);
       if (checkoutUrl) {
         window.location.assign(checkoutUrl);
         return;
