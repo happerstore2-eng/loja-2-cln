@@ -92,7 +92,7 @@ const NikeMind002Page = () => {
 
       <main>
         {/* ═══ HERO — Full-bleed editorial ═══ */}
-        <section className="relative h-[55vh] min-h-[360px] max-h-[520px] overflow-hidden bg-black">
+        <section className="relative h-[28vh] min-h-[200px] max-h-[300px] overflow-hidden bg-black">
           <img src={greyDetail} alt="Mind 002 Detail" className="absolute inset-0 w-full h-full object-cover opacity-70" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 px-5 sm:px-8 lg:px-12 pb-10 sm:pb-14 max-w-[1320px] mx-auto">
