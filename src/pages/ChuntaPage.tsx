@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
@@ -6,6 +6,8 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
@@ -33,7 +35,11 @@ const SUNGLASSES_COLORS = [
   { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
 ];
 
-const formatUSD = (amount: number) => `$${amount}`;
+// EUR-equivalent countries
+const EUR_COUNTRIES = new Set([
+  'DE','FR','IT','ES','PT','NL','BE','AT','FI','IE','GR','LU','SK','SI','EE','LV','LT','MT','CY','HR',
+]);
+const isEurCurrency = (currency: string) => currency === 'EUR';
 const BRAND = "PANTHARI";
 
 const COLORS = [
