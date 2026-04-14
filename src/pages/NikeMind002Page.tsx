@@ -143,7 +143,7 @@ const NikeMind002Page = () => {
 
                 <div className="flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight">{product.colorName}</h3>
+                    <h3 className="text-base sm:text-lg font-bold tracking-tight">Nike Mind 002 — {product.colorName}</h3>
                     <div className="flex items-center gap-1">
                       <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                       <span className="text-[11px] font-semibold">4.9</span>
