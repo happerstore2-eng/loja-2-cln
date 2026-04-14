@@ -63,6 +63,8 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'chunta-lavender-ice': { '7': 43208637546586, '7.5': 43208637579354, '8': 43208637612122, '8.5': 43208637644890, '9': 43208637677658, '9.5': 43208637710426, '10': 43208637743194, '10.5': 43208637775962, '11': 43208637808730, '11.5': 43208637841498, '12': 43208637874266, '13': 43208637907034 },
   // CHUNTA — Sunset Blaze
   'chunta-sunset-blaze': { '7': 43208638693466, '7.5': 43208638726234, '8': 43208638759002, '8.5': 43208638791770, '9': 43208638824538, '9.5': 43208638857306, '10': 43208638890074, '10.5': 43208638922842, '11': 43208638955610, '11.5': 43208638988378, '12': 43208639021146, '13': 43208639053914 },
+  // MND-002 Grey
+  'mnd-002-grey': { '7': 43215805022298, '8': 43215805055066, '9': 43215805087834, '10': 43215805120602, '11': 43215805153370, '12': 43215805186138, '13': 43215805218906 },
   // Smartwatch Gift
   'chunta-smartwatch': { '1': 43208643117146 },
 };
@@ -193,7 +195,7 @@ export function buildCheckoutPermalink(
   items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>,
   options?: { currency?: string }
 ): string {
-  const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
+  const hasMndProduct = items.some(item => item.isExternalProduct && (item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002')));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
