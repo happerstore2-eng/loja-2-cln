@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
@@ -6,6 +6,8 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
@@ -33,7 +35,11 @@ const SUNGLASSES_COLORS = [
   { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
 ];
 
-const formatUSD = (amount: number) => `$${amount}`;
+// EUR-equivalent countries
+const EUR_COUNTRIES = new Set([
+  'DE','FR','IT','ES','PT','NL','BE','AT','FI','IE','GR','LU','SK','SI','EE','LV','LT','MT','CY','HR',
+]);
+const isEurCurrency = (currency: string) => currency === 'EUR';
 const BRAND = "PANTHARI";
 
 const COLORS = [
@@ -168,6 +174,13 @@ const ChuntaPage = () => {
   const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
   const countdown = useCountdown();
 
+  const currency = useLocaleStore((s) => s.currency);
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+  useEffect(() => { detectLocale(); }, [detectLocale]);
+
+  const isEur = isEurCurrency(currency);
+  const fmt = (amountUsd: number) => isEur ? formatPrice(amountUsd, 'EUR') : `$${amountUsd}`;
+
   const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
@@ -264,7 +277,7 @@ const ChuntaPage = () => {
 
       toast.success("Redirecting to checkout!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
 
-      const checkoutUrl = getCheckoutUrl();
+      const checkoutUrl = getCheckoutUrl(isEur ? { currency: 'EUR' } : undefined);
       if (checkoutUrl) {
         window.location.assign(checkoutUrl);
         return;
@@ -321,15 +334,15 @@ const ChuntaPage = () => {
                 <StarRow rating="4.8" count="2,431 reviews" />
 
                 <div className="flex items-baseline gap-3">
-                  <span className="text-[32px] font-extrabold leading-none">{formatUSD(bundle.price)}</span>
-                  <span className="text-base text-muted-foreground line-through">{formatUSD(bundle.compareAt)}</span>
+                  <span className="text-[32px] font-extrabold leading-none">{fmt(bundle.price)}</span>
+                  <span className="text-base text-muted-foreground line-through">{fmt(bundle.compareAt)}</span>
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
                 {bundle.savings > 0 && (
                   <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5" />
-                    You save {formatUSD(bundle.savings)}!
+                    You save {fmt(bundle.savings)}!
                   </div>
                 )}
 
@@ -399,14 +412,14 @@ const ChuntaPage = () => {
                           <div>
                             <p className="text-sm font-bold">{b.label}</p>
                             <p className="text-[11px] text-muted-foreground mt-0.5">
-                              {bDiscount}% OFF · Save {formatUSD(b.savings)}
+                              {bDiscount}% OFF · Save {fmt(b.savings)}
                               <span className="text-orange-600 font-bold"> + FREE Sunglasses 🕶️</span>
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-lg font-extrabold">{formatUSD(b.price)}</p>
-                          <p className="text-[11px] text-muted-foreground line-through">{formatUSD(b.compareAt)}</p>
+                          <p className="text-lg font-extrabold">{fmt(b.price)}</p>
+                          <p className="text-[11px] text-muted-foreground line-through">{fmt(b.compareAt)}</p>
                         </div>
                       </button>
                     );
@@ -469,7 +482,7 @@ const ChuntaPage = () => {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Checkout Now — {formatUSD(bundle.price)}
+                      Checkout Now — {fmt(bundle.price)}
                     </>
                   )}
                 </button>

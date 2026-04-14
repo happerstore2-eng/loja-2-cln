@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -7,6 +7,7 @@ import { externalProducts, externalProductToShopifyFormat } from "@/data/externa
 import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
+import { useLocaleStore } from "@/stores/localeStore";
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
@@ -282,7 +283,8 @@ const UpsellCarousel = () => {
                           handle: p.node.handle || '',
                         },
                       ];
-                      const url = buildCheckoutPermalink(allItems);
+                      const currency = useLocaleStore.getState().currency;
+                      const url = buildCheckoutPermalink(allItems, currency === 'EUR' ? { currency: 'EUR' } : undefined);
                       window.open(url, '_blank');
                     }}
                     className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1"
@@ -367,7 +369,8 @@ export const CartDrawer = () => {
   const finalPrice = totalPrice - savings;
 
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
+    const currency = useLocaleStore.getState().currency;
+    const checkoutUrl = getCheckoutUrl(currency === 'EUR' ? { currency: 'EUR' } : undefined);
     if (checkoutUrl) window.open(checkoutUrl, '_blank');
     setIsOpen(false);
   };

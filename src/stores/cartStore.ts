@@ -25,7 +25,7 @@ interface CartStore {
   updateQuantity: (variantId: string, quantity: number) => void;
   removeItem: (variantId: string) => void;
   clearCart: () => void;
-  getCheckoutUrl: () => string | null;
+  getCheckoutUrl: (options?: { currency?: string }) => string | null;
 }
 
 export const useCartStore = create<CartStore>()(
@@ -108,7 +108,7 @@ export const useCartStore = create<CartStore>()(
 
       clearCart: () => set({ items: [] }),
 
-      getCheckoutUrl: () => {
+      getCheckoutUrl: (options?: { currency?: string }) => {
         const { items } = get();
         if (items.length === 0) return null;
 
@@ -131,7 +131,7 @@ export const useCartStore = create<CartStore>()(
           return { ...item, handle };
         });
 
-        const url = buildCheckoutPermalink(resolvedItems);
+        const url = buildCheckoutPermalink(resolvedItems, options);
         console.log('[Checkout] URL:', url);
         return url;
       },

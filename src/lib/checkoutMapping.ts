@@ -190,7 +190,8 @@ export async function resolveCheckoutVariantId(
  * Format: https://store.myshopify.com/cart/variantId:qty,variantId:qty
  */
 export function buildCheckoutPermalink(
-  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>
+  items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>,
+  options?: { currency?: string }
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('mnd-001'));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
@@ -211,6 +212,8 @@ export function buildCheckoutPermalink(
   const queryParts: string[] = [];
   if (hasKirariProduct && !hasMndProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
+  } else if (options?.currency === 'EUR') {
+    queryParts.push('currency=EUR');
   }
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
