@@ -10,6 +10,15 @@ import { LowStockBadge } from "@/components/LowStockBadge";
 
 import greyDetail from "@/assets/mnd002/grey-detail.png";
 import blackLifestyle from "@/assets/mnd002/black-lifestyle.png";
+import reviewImg1 from "@/assets/mnd002/reviews/r1.jpg";
+import reviewImg2 from "@/assets/mnd002/reviews/r2.webp";
+import reviewImg3 from "@/assets/mnd002/reviews/r3.jpg";
+import reviewImg4 from "@/assets/mnd002/reviews/r4.jpg";
+import grey1 from "@/assets/mnd002/grey-1.jpg";
+import black1 from "@/assets/mnd002/black-1.jpg";
+import greyInbox from "@/assets/mnd002/grey-inbox.png";
+import galleryG1 from "@/assets/mnd002/gallery/g1.jpg";
+import galleryG10 from "@/assets/mnd002/gallery/g10.jpg";
 
 /* ── Carousel ── */
 const ImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
