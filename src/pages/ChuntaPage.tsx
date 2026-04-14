@@ -174,6 +174,13 @@ const ChuntaPage = () => {
   const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
   const countdown = useCountdown();
 
+  const currency = useLocaleStore((s) => s.currency);
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+  useEffect(() => { detectLocale(); }, [detectLocale]);
+
+  const isEur = isEurCurrency(currency);
+  const fmt = (amountUsd: number) => isEur ? formatPrice(amountUsd, 'EUR') : `$${amountUsd}`;
+
   const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
