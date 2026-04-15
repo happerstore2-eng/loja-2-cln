@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Loader2, ChevronLeft, ChevronRight, Star, Check, ArrowRight, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
 import { toast } from "sonner";
 import { mnd002Products, mnd002ToShopifyFormat } from "@/data/externalProductsMnd002";
 import { LowStockBadge } from "@/components/LowStockBadge";
@@ -63,6 +65,10 @@ const NikeMind002Page = () => {
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
   const addItem = useCartStore((s) => s.addItem);
+  const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
+  const currency = useLocaleStore((s) => s.currency);
+  const isEuro = currency === 'EUR';
+  const fmt = (usd: number) => formatPrice(usd, currency);
   const discount = Math.round(((mnd002Products[0].compareAt - mnd002Products[0].price) / mnd002Products[0].compareAt) * 100);
 
   const handleAddToCart = async (idx: number) => {
@@ -76,7 +82,7 @@ const NikeMind002Page = () => {
       product: mnd002ToShopifyFormat(product),
       variantId: `gid://shopify/ProductVariant/${variantId}`,
       variantTitle: variant.title,
-      price: { amount: String(product.price), currencyCode: "USD" },
+      price: { amount: String(product.price), currencyCode: isEuro ? "EUR" : "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Size", value: variant.title }],
       isExternalProduct: true,
@@ -162,8 +168,8 @@ const NikeMind002Page = () => {
                     </div>
                   </div>
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-lg font-extrabold">${product.price}</span>
-                    <span className="text-sm text-muted-foreground line-through">${product.compareAt}</span>
+                    <span className="text-lg font-extrabold">{fmt(product.price)}</span>
+                    <span className="text-sm text-muted-foreground line-through">{fmt(product.compareAt)}</span>
                   </div>
 
                   <div className="mt-auto space-y-2.5">
