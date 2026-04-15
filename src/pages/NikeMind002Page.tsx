@@ -82,7 +82,7 @@ const NikeMind002Page = () => {
       product: mnd002ToShopifyFormat(product),
       variantId: `gid://shopify/ProductVariant/${variantId}`,
       variantTitle: variant.title,
-      price: { amount: String(product.price), currencyCode: "USD" },
+      price: { amount: String(product.price), currencyCode: isEuro ? "EUR" : "USD" },
       quantity: 1,
       selectedOptions: [{ name: "Size", value: variant.title }],
       isExternalProduct: true,
