@@ -171,7 +171,7 @@ const ChuntaPage = () => {
     { color: "green", size: "US 9" },
   ]);
   const addItem = useCartStore((s) => s.addItem);
-  const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
+  
   const countdown = useCountdown();
 
   const currency = useLocaleStore((s) => s.currency);
@@ -275,15 +275,7 @@ const ChuntaPage = () => {
         return `${c.name} (${u.size})`;
       }).join(" + ");
 
-      toast.success("Redirecting to checkout!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
-
-      const checkoutUrl = getCheckoutUrl(isEur ? { currency: 'EUR' } : undefined);
-      if (checkoutUrl) {
-        window.location.assign(checkoutUrl);
-        return;
-      }
-
-      toast.error("Could not open checkout. Please try again.");
+      toast.success("Added to cart!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
     } finally {
       setLoading(false);
     }
@@ -482,7 +474,7 @@ const ChuntaPage = () => {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Checkout Now — {fmt(bundle.price)}
+                      Add to Cart — {fmt(bundle.price)}
                     </>
                   )}
                 </button>
