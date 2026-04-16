@@ -171,7 +171,7 @@ const ChuntaPage = () => {
     { color: "green", size: "US 9" },
   ]);
   const addItem = useCartStore((s) => s.addItem);
-  const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
+  
   const countdown = useCountdown();
 
   const currency = useLocaleStore((s) => s.currency);
