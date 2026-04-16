@@ -53,9 +53,9 @@ const COLORS = [
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const BUNDLES = [
-  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 99, compareAt: 269, savings: 170, tag: null },
-  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 179, compareAt: 198, savings: 19, tag: "Most Popular" },
-  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 249, compareAt: 297, savings: 48, tag: "Best Value" },
+  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 269, savings: 150, tag: null },
+  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 199, compareAt: 238, savings: 39, tag: "Most Popular" },
+  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 269, compareAt: 357, savings: 88, tag: "Best Value" },
 ];
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
