@@ -306,8 +306,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const { updateQuantity, removeItem, addItem } = useCartStore();
   const price = parseFloat(item.price.amount);
   const lineTotal = price * item.quantity;
-  const compareAt = Math.ceil((price * 1.45) / 10) * 10;
+  const variantCompareAt = item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount;
+  const compareAt = variantCompareAt
+    ? parseFloat(variantCompareAt)
+    : (price > 0 ? Math.ceil((price * 1.45) / 10) * 10 : 0);
   const lineSave = (compareAt - price) * item.quantity;
+  const isFree = price === 0;
 
   // Available size variants from the product (for size switcher)
   const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
@@ -389,11 +393,23 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
           </div>
           {/* Price area */}
           <div className="text-right">
-            <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
-            <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
-            <p className="text-[10px] font-bold">
-              Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
-            </p>
+            {isFree ? (
+              <>
+                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
+                <p className="text-[10px] font-bold">
+                  Save <span className="text-foreground">${(compareAt * item.quantity).toFixed(2)}</span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
+                <p className="text-[10px] font-bold">
+                  Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
+                </p>
+              </>
+            )}
            </div>
         </div>
         <LowStockBadge seed1={item.variantId.charCodeAt(item.variantId.length - 1)} seed2={item.variantId.charCodeAt(item.variantId.length - 2)} />
