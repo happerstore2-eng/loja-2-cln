@@ -19,11 +19,11 @@ import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
 
 const CHUNTA_UPSELL_COLORS = [
-  { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
-  { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
-  { id: "green", name: "Neon Rush", image: chuntaGreen },
-  { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple },
-  { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
+  { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
+  { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange, handle: "chunta-desert-flame", variantId: "43208636399706" },
+  { id: "green", name: "Neon Rush", image: chuntaGreen, handle: "chunta-neon-rush", variantId: "43208636923994" },
+  { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple, handle: "chunta-lavender-ice", variantId: "43208637677658" },
+  { id: "orange", name: "Sunset Blaze", image: chuntaOrange, handle: "chunta-sunset-blaze", variantId: "43208638824538" },
 ];
 
 const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string; shopifyVariantId: string }> = [
@@ -121,13 +121,13 @@ const UpsellCarousel = () => {
                 id: `chunta-upsell-${c.id}`,
                 title: `CHUNTA — ${c.name}`,
                 description: "Carbon Racing Shoe",
-                handle: "chunta-running",
+                handle: c.handle,
                 vendor: "PANTHARI",
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-upsell-${c.id}`, title: c.name, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }] } }] },
-                options: [{ name: "Color", values: [c.name] }],
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${c.variantId}`, title: "9", price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: "9" }] } }] },
+                options: [{ name: "Size", values: ["9"] }],
                 priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
               },
             } as any));
