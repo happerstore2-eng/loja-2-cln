@@ -199,9 +199,10 @@ export function buildCheckoutPermalink(
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && (item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002')));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
+  const hasChuntaProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('chunta-'));
 
-  // Use pantharisports.com only for MND products. CHUNTA and everything else uses ptgbrg-4e (original checkout).
-  const domain = hasMndProduct ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
+  // pantharisports.com is the native checkout for MND and CHUNTA. Others use ptgbrg-4e.
+  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
