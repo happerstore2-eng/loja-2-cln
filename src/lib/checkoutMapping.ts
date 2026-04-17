@@ -217,15 +217,16 @@ export function buildCheckoutPermalink(
     queryParts.push('currency=EUR');
   }
 
-  // CHUNTA: discount tiers based on pairs in cart
+  // CHUNTA: ONEFREE always (free sunglasses); CHUNTA1 with 2 pairs; CHUNTA2 with 3+ pairs
   const chuntaQty = items
     .filter(item => item.isExternalProduct && item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch')
     .reduce((sum, item) => sum + item.quantity, 0);
-  if (!hasMndProduct) {
+  if (!hasMndProduct && chuntaQty >= 1) {
+    queryParts.push('discount=ONEFREE');
     if (chuntaQty >= 3) {
-      queryParts.push('discount=ONEFREE', 'discount=CHUNTA2');
+      queryParts.push('discount=CHUNTA2');
     } else if (chuntaQty === 2) {
-      queryParts.push('discount=ONEFREE', 'discount=CHUNTA1');
+      queryParts.push('discount=CHUNTA1');
     }
   }
 
