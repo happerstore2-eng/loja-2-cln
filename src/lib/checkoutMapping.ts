@@ -201,7 +201,8 @@ export function buildCheckoutPermalink(
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
-  const shouldApplyOneFree = hasSunglasses || hasChuntaProduct;
+  // CHUNTA goes through normal checkout (with shipping). ONEFREE only applies to standalone sunglasses gifts.
+  const shouldApplyOneFree = hasSunglasses && !hasChuntaProduct;
 
   // Use pantharisports.com for MND or CHUNTA products
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
