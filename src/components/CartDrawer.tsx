@@ -306,8 +306,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const { updateQuantity, removeItem, addItem } = useCartStore();
   const price = parseFloat(item.price.amount);
   const lineTotal = price * item.quantity;
-  const compareAt = Math.ceil((price * 1.45) / 10) * 10;
+  const variantCompareAt = item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount;
+  const compareAt = variantCompareAt
+    ? parseFloat(variantCompareAt)
+    : (price > 0 ? Math.ceil((price * 1.45) / 10) * 10 : 0);
   const lineSave = (compareAt - price) * item.quantity;
+  const isFree = price === 0;
 
   // Available size variants from the product (for size switcher)
   const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
