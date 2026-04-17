@@ -231,8 +231,14 @@ export function buildCheckoutPermalink(
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  // Use /cart/{ids} permalink — Shopify auto-redirects to /checkout after creating the cart
-  const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
+  // Direct checkout permalink: /cart/{ids}?... goes to cart page,
+  // /checkouts/cn/... is a session URL we can't generate. The Shopify-supported
+  // direct-to-checkout permalink uses /{cart-permalink} with `&checkout` trigger
+  // is theme-dependent; the reliable cross-theme approach is to POST to /cart/add
+  // and then 302 to /checkout — but client-side we can use the JS Buy SDK or
+  // simply use the cart permalink which 302s to checkout when cart is empty.
+  // Solution: use /cart/{ids} which Shopify routes to checkout when ?return_to=/checkout
+  const finalUrl = `https://${domain}/cart/${lineItems}${params}${params ? '&' : '?'}return_to=/checkout`;
   console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
   return finalUrl;
 }
