@@ -229,7 +229,9 @@ export function buildCheckoutPermalink(
     queryParts.push(`discount=${discounts.join(',')}`);
   }
 
-  const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
+  // Append `checkout` flag to skip cart page and go straight to checkout
+  const allParams = [...queryParts, 'checkout'];
+  const params = `?${allParams.join('&')}`;
 
   const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
   console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
