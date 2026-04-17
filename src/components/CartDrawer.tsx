@@ -114,6 +114,12 @@ const UpsellCarousel = () => {
 
         // CHUNTA upsell: show other CHUNTA colorways + smartwatch + sunglasses
         if (hasChuntaItems || isOnChuntaPage) {
+          // Reuse the size selected on the main product (first CHUNTA item in cart, fallback to "9")
+          const chuntaCartItem = cartItems.find(i => i.product.node.handle?.startsWith('chunta-'));
+          const selectedSize = chuntaCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
+            || chuntaCartItem?.variantTitle
+            || '9';
+
           const chuntaShoeUpsells: ShopifyProduct[] = CHUNTA_UPSELL_COLORS
             .filter(c => !cartIds.some(id => id.includes('chunta') && id.includes(c.id)))
             .map(c => ({
@@ -126,8 +132,8 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${c.variantId}`, title: "9", price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: "9" }] } }] },
-                options: [{ name: "Size", values: ["9"] }],
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
+                options: [{ name: "Size", values: [selectedSize] }],
                 priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
               },
             } as any));
@@ -267,6 +273,9 @@ const UpsellCarousel = () => {
                   <button
                     onClick={async () => {
                       if (!variant) return;
+                      const isChuntaShoe = p.node.handle?.startsWith('chunta-') && p.node.productType === 'Running Shoes';
+                      // For CHUNTA colorways, let resolveCheckoutVariantId map handle+size -> real Shopify variant
+                      // For smartwatch/sunglasses, the variant.id already contains the real Shopify ID
                       await addItem({
                         product: p,
                         variantId: variant.id,
@@ -274,8 +283,8 @@ const UpsellCarousel = () => {
                         price: variant.price,
                         quantity: 1,
                         selectedOptions: variant.selectedOptions || [],
-                        isExternalProduct: true,
-                        checkoutVariantId: variant.id,
+                        isExternalProduct: !isChuntaShoe,
+                        checkoutVariantId: isChuntaShoe ? undefined : variant.id,
                       });
                     }}
                     disabled={isLoading}
