@@ -59,15 +59,13 @@ export const externalProducts: ExternalProduct[] = [
     compareAt: 249,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
-      { id: 43065497092186, title: "US 4 | UK 3" },
-      { id: 43065497124954, title: "US 5 | UK 4" },
-      { id: 43065497157722, title: "US 6 | UK 5" },
       { id: 43065497190490, title: "US 7 | UK 6" },
       { id: 43065497223258, title: "US 8 | UK 7" },
       { id: 43065497256026, title: "US 9 | UK 8" },
       { id: 43065497288794, title: "US 10 | UK 9" },
       { id: 43065497321562, title: "US 11 | UK 10" },
       { id: 43065497354330, title: "US 12 | UK 11" },
+      { id: 43169784168538, title: "US 13 | UK 12" },
     ],
   },
   {
