@@ -317,12 +317,30 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   // Available size variants from the product (for size switcher)
   const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
   const allVariants = item.product.node.variants?.edges || [];
-  const sizeVariants = allVariants
+  let sizeVariants = allVariants
     .map(v => {
       const sizeOpt = v.node.selectedOptions?.find(o => o.name === 'Size');
       return sizeOpt ? { id: v.node.id, size: sizeOpt.value, variant: v.node } : null;
     })
     .filter((v): v is { id: string; size: string; variant: any } => v !== null);
+
+  // Synthesize all CHUNTA sizes if the product only has 1 variant registered
+  const handle = item.product.node.handle || '';
+  const isChunta = handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
+  if (isChunta && sizeVariants.length <= 1 && sizeOption) {
+    const allSizes = ['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','13'];
+    sizeVariants = allSizes.map(s => ({
+      id: `${handle}-size-${s}`,
+      size: s,
+      variant: {
+        id: `${handle}-size-${s}`,
+        title: s,
+        price: item.price,
+        selectedOptions: [{ name: 'Size', value: s }],
+      },
+    }));
+  }
+
   const hasSizeSwitcher = !!sizeOption && sizeVariants.length > 1;
 
   const handleSizeChange = async (newSize: string) => {
@@ -340,7 +358,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
       selectedOptions: item.selectedOptions.map(o =>
         o.name === 'Size' ? { ...o, value: newSize } : o
       ),
-      isExternalProduct: item.isExternalProduct,
+      isExternalProduct: isChunta ? false : item.isExternalProduct,
     });
   };
 
