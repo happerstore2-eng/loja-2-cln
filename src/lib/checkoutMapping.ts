@@ -223,12 +223,10 @@ export function buildCheckoutPermalink(
     .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
     .reduce((sum, item) => sum + item.quantity, 0);
   if (!hasMndProduct && chuntaQty >= 1) {
-    queryParts.push('discount=ONEFREE');
-    if (chuntaQty >= 3) {
-      queryParts.push('discount=CHUNTA2');
-    } else if (chuntaQty === 2) {
-      queryParts.push('discount=CHUNTA1');
-    }
+    const discounts = ['ONEFREE'];
+    if (chuntaQty >= 3) discounts.push('CHUNTA2');
+    else if (chuntaQty === 2) discounts.push('CHUNTA1');
+    queryParts.push(`discount=${discounts.join(',')}`);
   }
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
