@@ -216,6 +216,15 @@ export function buildCheckoutPermalink(
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
+
+  // CHUNTA: when 2+ pairs in cart, auto-apply both discount codes
+  const chuntaQty = items
+    .filter(item => item.isExternalProduct && item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch')
+    .reduce((sum, item) => sum + item.quantity, 0);
+  if (chuntaQty >= 2 && !hasMndProduct) {
+    queryParts.push('discount=ONEFREE,CHUNTA1');
+  }
+
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
   return `https://${domain}/cart/${lineItems}${params}`;
