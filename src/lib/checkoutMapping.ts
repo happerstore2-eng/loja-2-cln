@@ -202,8 +202,8 @@ export function buildCheckoutPermalink(
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
 
-  // Use pantharisports.com for MND or CHUNTA products
-  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
+  // CHUNTA must use the normal store domain to avoid blocked embeds / response-frame issues.
+  const domain = hasMndProduct ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
