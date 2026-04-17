@@ -199,11 +199,9 @@ export function buildCheckoutPermalink(
 ): string {
   const hasMndProduct = items.some(item => item.isExternalProduct && (item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002')));
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
-  const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
-  const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
 
-  // Use pantharisports.com for MND or CHUNTA products
-  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
+  // Use pantharisports.com only for MND products. CHUNTA and everything else uses ptgbrg-4e (original checkout).
+  const domain = hasMndProduct ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
@@ -219,16 +217,6 @@ export function buildCheckoutPermalink(
     queryParts.push('currency=EUR');
   }
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
-
-  // CHUNTA must always use normal cart checkout so shipping can be selected correctly.
-  if (hasChuntaProduct) {
-    return `https://${domain}/cart/${lineItems}${params}`;
-  }
-
-  if (hasSunglasses) {
-    const redirect = encodeURIComponent(`/cart/${lineItems}${params}`);
-    return `https://${domain}/discount/ONEFREE?redirect=${redirect}`;
-  }
 
   return `https://${domain}/cart/${lineItems}${params}`;
 }
