@@ -54,11 +54,11 @@ function getDiscountInfo(totalItems: number) {
   return { currentDiscount, nextTier, progress };
 }
 
-/* ── Value-based discount tiers (CHUNTA: aligned with $79 upsell pair price) ── */
+/* ── Value-based discount tiers (CHUNTA: $119 → $79 upsell ≈ 33% off pair) ── */
 const VALUE_TIERS = [
-  { threshold: 158, discount: 10, position: 50 },  // ~2 pairs
-  { threshold: 237, discount: 15, position: 75 },  // ~3 pairs
-  { threshold: 316, discount: 20, position: 100 }, // ~4 pairs
+  { threshold: 198, discount: 15, position: 50 },  // 1 par + 1 upsell ($119+$79)
+  { threshold: 277, discount: 25, position: 75 },  // + 1 upsell ($79)
+  { threshold: 356, discount: 33, position: 100 }, // + 1 upsell ($79)
 ];
 
 function getValueDiscountInfo(subtotal: number) {
