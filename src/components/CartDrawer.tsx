@@ -33,7 +33,7 @@ const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; pr
   { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147514970" },
 ];
 
-/* ── Discount tiers ── */
+/* ── Discount tiers (item-based, generic) ── */
 const TIERS = [
   { items: 2, discount: 10, position: 50 },
   { items: 3, discount: 15, position: 75 },
@@ -54,7 +54,26 @@ function getDiscountInfo(totalItems: number) {
   return { currentDiscount, nextTier, progress };
 }
 
-/* ── Incentive Bar ── */
+/* ── Value-based discount tiers (CHUNTA: aligned with $79 upsell pair price) ── */
+const VALUE_TIERS = [
+  { threshold: 158, discount: 10, position: 50 },  // ~2 pairs
+  { threshold: 237, discount: 15, position: 75 },  // ~3 pairs
+  { threshold: 316, discount: 20, position: 100 }, // ~4 pairs
+];
+
+function getValueDiscountInfo(subtotal: number) {
+  let currentDiscount = 0;
+  let nextTier: typeof VALUE_TIERS[number] | null = null;
+  for (const tier of VALUE_TIERS) {
+    if (subtotal >= tier.threshold) currentDiscount = tier.discount;
+    else { nextTier = tier; break; }
+  }
+  const max = VALUE_TIERS[VALUE_TIERS.length - 1].threshold;
+  const progress = subtotal >= max ? 100 : (subtotal / max) * 100;
+  return { currentDiscount, nextTier, progress };
+}
+
+/* ── Incentive Bar (item-based) ── */
 const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
   const { currentDiscount, nextTier, progress } = getDiscountInfo(totalItems);
   const itemsNeeded = nextTier ? nextTier.items - totalItems : 0;
@@ -82,6 +101,44 @@ const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
             </div>
             <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
               totalItems >= tier.items ? "text-foreground" : "text-muted-foreground"
+            }`}>
+              {tier.discount}% OFF
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/* ── Incentive Bar (value-based, considers upsell prices) ── */
+const ValueIncentiveBar = ({ subtotal }: { subtotal: number }) => {
+  const { currentDiscount, nextTier, progress } = getValueDiscountInfo(subtotal);
+  const amountNeeded = nextTier ? nextTier.threshold - subtotal : 0;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {currentDiscount > 0 && !nextTier
+          ? `🎉 You unlocked ${currentDiscount}% OFF!`
+          : nextTier
+            ? `Add $${amountNeeded.toFixed(2)} more for Extra ${nextTier.discount}% OFF!`
+            : "Add items to unlock discounts!"}
+      </p>
+      <div className="relative h-1.5 bg-border rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
+          style={{ width: `${Math.min(progress, 100)}%` }}
+        />
+        {VALUE_TIERS.map((tier) => (
+          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+              subtotal >= tier.threshold ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
+            }`}>
+              <Tag className="w-2.5 h-2.5" />
+            </div>
+            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
+              subtotal >= tier.threshold ? "text-foreground" : "text-muted-foreground"
             }`}>
               {tier.discount}% OFF
             </span>
