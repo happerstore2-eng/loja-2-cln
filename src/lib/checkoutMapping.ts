@@ -220,7 +220,7 @@ export function buildCheckoutPermalink(
 
   // CHUNTA: ONEFREE always (free sunglasses); CHUNTA1 with 2 pairs; CHUNTA2 with 3+ pairs
   const chuntaQty = items
-    .filter(item => item.isExternalProduct && item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch')
+    .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
     .reduce((sum, item) => sum + item.quantity, 0);
   if (!hasMndProduct && chuntaQty >= 1) {
     queryParts.push('discount=ONEFREE');
