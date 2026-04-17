@@ -265,29 +265,21 @@ const UpsellCarousel = () => {
                   </div>
                 ) : (
                   <button
-                    onClick={() => {
+                    onClick={async () => {
                       if (!variant) return;
-                      // Build checkout URL with current cart items + this upsell item
-                      const { items: currentItems } = useCartStore.getState();
-                      const allItems = [
-                        ...currentItems.map(ci => ({
-                          checkoutVariantId: ci.checkoutVariantId,
-                          quantity: ci.quantity,
-                          isExternalProduct: ci.isExternalProduct,
-                          handle: ci.product?.node?.handle || '',
-                        })),
-                        {
-                          checkoutVariantId: variant.id,
-                          quantity: 1,
-                          isExternalProduct: true,
-                          handle: p.node.handle || '',
-                        },
-                      ];
-                      const currency = useLocaleStore.getState().currency;
-                      const url = buildCheckoutPermalink(allItems, currency === 'EUR' ? { currency: 'EUR' } : undefined);
-                      window.open(url, '_blank');
+                      await addItem({
+                        product: p,
+                        variantId: variant.id,
+                        variantTitle: variant.title,
+                        price: variant.price,
+                        quantity: 1,
+                        selectedOptions: variant.selectedOptions || [],
+                        isExternalProduct: true,
+                        checkoutVariantId: variant.id,
+                      });
                     }}
-                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1"
+                    disabled={isLoading}
+                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1 disabled:opacity-50"
                   >
                     <Plus className="w-2.5 h-2.5" /> Add
                   </button>
