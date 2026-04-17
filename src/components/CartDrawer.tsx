@@ -303,11 +303,41 @@ const UpsellCarousel = () => {
 
 /* ── Cart Item ── */
 const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
-  const { updateQuantity, removeItem } = useCartStore();
+  const { updateQuantity, removeItem, addItem } = useCartStore();
   const price = parseFloat(item.price.amount);
   const lineTotal = price * item.quantity;
   const compareAt = Math.ceil((price * 1.45) / 10) * 10;
   const lineSave = (compareAt - price) * item.quantity;
+
+  // Available size variants from the product (for size switcher)
+  const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
+  const allVariants = item.product.node.variants?.edges || [];
+  const sizeVariants = allVariants
+    .map(v => {
+      const sizeOpt = v.node.selectedOptions?.find(o => o.name === 'Size');
+      return sizeOpt ? { id: v.node.id, size: sizeOpt.value, variant: v.node } : null;
+    })
+    .filter((v): v is { id: string; size: string; variant: any } => v !== null);
+  const hasSizeSwitcher = !!sizeOption && sizeVariants.length > 1;
+
+  const handleSizeChange = async (newSize: string) => {
+    if (newSize === sizeOption?.value) return;
+    const newVariant = sizeVariants.find(v => v.size === newSize);
+    if (!newVariant) return;
+    const qty = item.quantity;
+    removeItem(item.variantId);
+    await addItem({
+      product: item.product,
+      variantId: newVariant.id,
+      variantTitle: newVariant.variant.title || newSize,
+      price: newVariant.variant.price || item.price,
+      quantity: qty,
+      selectedOptions: item.selectedOptions.map(o =>
+        o.name === 'Size' ? { ...o, value: newSize } : o
+      ),
+      isExternalProduct: item.isExternalProduct,
+    });
+  };
 
   return (
     <div className="flex gap-3 p-3 bg-secondary rounded-xl">
@@ -322,11 +352,25 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         <div className="flex justify-between gap-2">
           <div className="min-w-0 flex-1">
             <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
-            {item.selectedOptions.map((o) => (
+            {item.selectedOptions.filter(o => o.name !== 'Size' || !hasSizeSwitcher).map((o) => (
               <p key={o.name} className="text-[11px] text-muted-foreground mt-0.5">
                 {o.name}: {o.value}
               </p>
             ))}
+            {hasSizeSwitcher && (
+              <div className="mt-1 flex items-center gap-1">
+                <span className="text-[11px] text-muted-foreground">Size:</span>
+                <select
+                  value={sizeOption!.value}
+                  onChange={(e) => handleSizeChange(e.target.value)}
+                  className="text-[11px] font-semibold bg-background border border-border rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
+                >
+                  {sizeVariants.map(v => (
+                    <option key={v.id} value={v.size}>{v.size}</option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
           <button onClick={() => removeItem(item.variantId)} className="text-muted-foreground hover:text-foreground flex-shrink-0 p-0.5">
             <Trash2 className="h-4 w-4" />
