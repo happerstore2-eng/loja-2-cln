@@ -222,7 +222,7 @@ export function buildCheckoutPermalink(
     .filter(item => item.isExternalProduct && item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch')
     .reduce((sum, item) => sum + item.quantity, 0);
   if (chuntaQty >= 2 && !hasMndProduct) {
-    queryParts.push('discount=ONEFREE');
+    queryParts.push('discount=ONEFREE', 'discount=CHUNTA1');
   }
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
