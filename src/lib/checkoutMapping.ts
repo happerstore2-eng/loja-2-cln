@@ -231,8 +231,8 @@ export function buildCheckoutPermalink(
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  // Direct-to-checkout permalink (skips cart page entirely)
-  const finalUrl = `https://${domain}/checkout/cart/${lineItems}${params}`;
+  // Shopify cart permalink — auto-redirects to checkout (302)
+  const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
   console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
   return finalUrl;
 }
