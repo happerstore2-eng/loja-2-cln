@@ -382,67 +382,6 @@ const ChuntaPage = () => {
                   </div>
                 </div>
 
-                {/* Bundle selection */}
-                <div className="space-y-2.5 mt-1">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Select Your Bundle</label>
-                  {BUNDLES.map((b) => {
-                    const bDiscount = Math.round(((b.compareAt - b.price) / b.compareAt) * 100);
-                    return (
-                      <button
-                        key={b.id}
-                        onClick={() => setSelectedBundle(b.id)}
-                        className={`w-full flex items-center justify-between p-3.5 rounded-2xl border-2 transition-all text-left relative overflow-hidden ${
-                          selectedBundle === b.id
-                            ? "border-orange-500 bg-orange-50 shadow-[0_0_0_1px_rgba(249,115,22,0.3)]"
-                            : "border-border hover:border-orange-300"
-                        }`}
-                      >
-                        {b.tag && (
-                          <span className="absolute top-0 right-0 bg-orange-500 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-bl-xl">{b.tag}</span>
-                        )}
-                        <div className="flex items-center gap-3">
-                          <div>
-                            <p className="text-sm font-bold">{b.label}</p>
-                            <p className="text-[11px] text-muted-foreground mt-0.5">
-                              {bDiscount}% OFF · Save {fmt(b.savings)}
-                              <span className="text-orange-600 font-bold"> + FREE Sunglasses 🕶️</span>
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-lg font-extrabold">{fmt(b.price)}</p>
-                          <p className="text-[11px] text-muted-foreground line-through">{fmt(b.compareAt)}</p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Per-unit selectors for 2x and 3x bundles */}
-                {bundle.qty > 1 && (
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold tracking-wider uppercase block">Customize Each Pair</label>
-                    {Array.from({ length: bundle.qty }).map((_, i) => (
-                      <UnitSelector
-                        key={i}
-                        unitIndex={i}
-                        selection={unitSelections[i]}
-                        onChange={(s) => {
-                          setUnitSelections(prev => {
-                            const next = [...prev];
-                            next[i] = s;
-                            return next;
-                          });
-                          if (i === 0) {
-                            setSelectedColor(s.color);
-                            setSelectedSize(s.size);
-                          }
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
-
                 {/* Sunglasses color selector */}
                 <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-2xl p-3.5 space-y-2">
                   <div className="flex items-center gap-2">
