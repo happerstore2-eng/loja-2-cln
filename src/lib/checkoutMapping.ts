@@ -201,8 +201,6 @@ export function buildCheckoutPermalink(
   const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasSunglasses = items.some(item => item.handle?.includes('sunglasses'));
-  // CHUNTA goes through normal checkout (with shipping). ONEFREE only applies to standalone sunglasses gifts.
-  const shouldApplyOneFree = hasSunglasses && !hasChuntaProduct;
 
   // Use pantharisports.com for MND or CHUNTA products
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
@@ -222,7 +220,12 @@ export function buildCheckoutPermalink(
   }
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  if (shouldApplyOneFree) {
+  // CHUNTA must always use normal cart checkout so shipping can be selected correctly.
+  if (hasChuntaProduct) {
+    return `https://${domain}/cart/${lineItems}${params}`;
+  }
+
+  if (hasSunglasses) {
     const redirect = encodeURIComponent(`/cart/${lineItems}${params}`);
     return `https://${domain}/discount/ONEFREE?redirect=${redirect}`;
   }
