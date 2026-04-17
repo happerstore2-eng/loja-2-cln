@@ -273,6 +273,9 @@ const UpsellCarousel = () => {
                   <button
                     onClick={async () => {
                       if (!variant) return;
+                      const isChuntaShoe = p.node.handle?.startsWith('chunta-') && p.node.productType === 'Running Shoes';
+                      // For CHUNTA colorways, let resolveCheckoutVariantId map handle+size -> real Shopify variant
+                      // For smartwatch/sunglasses, the variant.id already contains the real Shopify ID
                       await addItem({
                         product: p,
                         variantId: variant.id,
@@ -280,8 +283,8 @@ const UpsellCarousel = () => {
                         price: variant.price,
                         quantity: 1,
                         selectedOptions: variant.selectedOptions || [],
-                        isExternalProduct: true,
-                        checkoutVariantId: variant.id,
+                        isExternalProduct: !isChuntaShoe,
+                        checkoutVariantId: isChuntaShoe ? undefined : variant.id,
                       });
                     }}
                     disabled={isLoading}
