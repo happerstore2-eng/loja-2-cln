@@ -393,11 +393,23 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
           </div>
           {/* Price area */}
           <div className="text-right">
-            <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
-            <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
-            <p className="text-[10px] font-bold">
-              Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
-            </p>
+            {isFree ? (
+              <>
+                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
+                <p className="text-[10px] font-bold">
+                  Save <span className="text-foreground">${(compareAt * item.quantity).toFixed(2)}</span>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
+                <p className="text-[10px] font-bold">
+                  Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
+                </p>
+              </>
+            )}
            </div>
         </div>
         <LowStockBadge seed1={item.variantId.charCodeAt(item.variantId.length - 1)} seed2={item.variantId.charCodeAt(item.variantId.length - 2)} />
