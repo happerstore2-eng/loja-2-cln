@@ -218,15 +218,15 @@ export function buildCheckoutPermalink(
     queryParts.push('currency=EUR');
   }
 
-  // CHUNTA: ONEFREE always (free sunglasses); CHUNTA1 with 2 pairs; CHUNTA2 with 3+ pairs
+  // CHUNTA: CHUNTA1 with 2 pairs; CHUNTA2 with 3+ pairs
   const chuntaQty = items
     .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
     .reduce((sum, item) => sum + item.quantity, 0);
   if (!hasMndProduct && chuntaQty >= 1) {
-    const discounts = ['ONEFREE'];
+    const discounts: string[] = [];
     if (chuntaQty >= 3) discounts.push('CHUNTA2');
     else if (chuntaQty === 2) discounts.push('CHUNTA1');
-    queryParts.push(`discount=${discounts.join(',')}`);
+    if (discounts.length > 0) queryParts.push(`discount=${discounts.join(',')}`);
   }
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
