@@ -54,23 +54,14 @@ function getDiscountInfo(totalItems: number) {
   return { currentDiscount, nextTier, progress };
 }
 
-/* ── Value-based discount tiers (CHUNTA: $119 → $79 upsell ≈ 33% off pair) ── */
-const VALUE_TIERS = [
-  { threshold: 198, discount: 15, position: 50 },  // 1 par + 1 upsell ($119+$79)
-  { threshold: 277, discount: 25, position: 75 },  // + 1 upsell ($79)
-  { threshold: 356, discount: 33, position: 100 }, // + 1 upsell ($79)
-];
+/* ── Value-based single tier (CHUNTA: $40 OFF when buying 2+ pairs) ── */
+const VALUE_TIER = { threshold: 198, discountAmount: 40 };
 
 function getValueDiscountInfo(subtotal: number) {
-  let currentDiscount = 0;
-  let nextTier: typeof VALUE_TIERS[number] | null = null;
-  for (const tier of VALUE_TIERS) {
-    if (subtotal >= tier.threshold) currentDiscount = tier.discount;
-    else { nextTier = tier; break; }
-  }
-  const max = VALUE_TIERS[VALUE_TIERS.length - 1].threshold;
-  const progress = subtotal >= max ? 100 : (subtotal / max) * 100;
-  return { currentDiscount, nextTier, progress };
+  const unlocked = subtotal >= VALUE_TIER.threshold;
+  const progress = unlocked ? 100 : (subtotal / VALUE_TIER.threshold) * 100;
+  const amountNeeded = unlocked ? 0 : VALUE_TIER.threshold - subtotal;
+  return { unlocked, progress, amountNeeded, discountAmount: VALUE_TIER.discountAmount };
 }
 
 /* ── Incentive Bar (item-based) ── */
@@ -111,39 +102,29 @@ const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
   );
 };
 
-/* ── Incentive Bar (value-based, considers upsell prices) ── */
+/* ── Incentive Bar (value-based, single $40 OFF tier) ── */
 const ValueIncentiveBar = ({ subtotal }: { subtotal: number }) => {
-  const { currentDiscount, nextTier, progress } = getValueDiscountInfo(subtotal);
-  const amountNeeded = nextTier ? nextTier.threshold - subtotal : 0;
+  const { unlocked, progress, discountAmount } = getValueDiscountInfo(subtotal);
 
   return (
     <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
-      <p className="text-xs font-semibold text-center mb-2.5">
-        {currentDiscount > 0 && !nextTier
-          ? `🎉 You unlocked ${currentDiscount}% OFF!`
-          : nextTier
-            ? `Add $${amountNeeded.toFixed(2)} more for Extra ${nextTier.discount}% OFF!`
-            : "Add items to unlock discounts!"}
+      <p className="text-xs font-semibold text-center">
+        {unlocked
+          ? `🎉 You unlocked $${discountAmount} OFF!`
+          : `Add 1 more sneaker to get $${discountAmount} OFF!`}
       </p>
-      <div className="relative h-1.5 bg-border rounded-full">
+      <div className="relative h-1.5 bg-border rounded-full mt-2.5">
         <div
           className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
           style={{ width: `${Math.min(progress, 100)}%` }}
         />
-        {VALUE_TIERS.map((tier) => (
-          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-              subtotal >= tier.threshold ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
-            }`}>
-              <Tag className="w-2.5 h-2.5" />
-            </div>
-            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
-              subtotal >= tier.threshold ? "text-foreground" : "text-muted-foreground"
-            }`}>
-              {tier.discount}% OFF
-            </span>
+        <div className="absolute" style={{ left: "100%", top: "50%", transform: "translate(-50%, -50%)" }}>
+          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+            unlocked ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
+          }`}>
+            <Tag className="w-2.5 h-2.5" />
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
@@ -500,11 +481,15 @@ export const CartDrawer = () => {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
   const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
-  const { currentDiscount } = hasChunta
-    ? getValueDiscountInfo(totalPrice)
-    : getDiscountInfo(totalItems);
-  const savings = currentDiscount > 0 ? totalPrice * (currentDiscount / 100) : 0;
-  const finalPrice = totalPrice - savings;
+  let savings = 0;
+  if (hasChunta) {
+    const { unlocked, discountAmount } = getValueDiscountInfo(totalPrice);
+    if (unlocked) savings = discountAmount;
+  } else {
+    const { currentDiscount } = getDiscountInfo(totalItems);
+    if (currentDiscount > 0) savings = totalPrice * (currentDiscount / 100);
+  }
+  const finalPrice = Math.max(0, totalPrice - savings);
 
   const handleCheckout = () => {
     const currency = useLocaleStore.getState().currency;
@@ -566,7 +551,7 @@ export const CartDrawer = () => {
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
-                    {currentDiscount > 0 && (
+                    {savings > 0 && (
                       <span className="text-xs text-muted-foreground line-through">${totalPrice.toFixed(2)}</span>
                     )}
                     <span className="text-xl font-extrabold">${finalPrice.toFixed(2)}</span>
