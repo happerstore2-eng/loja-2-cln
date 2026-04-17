@@ -382,24 +382,24 @@ const ChuntaPage = () => {
                   </div>
                 </div>
 
-                {/* Sunglasses color selector */}
-                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-2xl p-3.5 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Gift className="w-4 h-4 text-orange-600" />
-                    <p className="text-xs font-bold">FREE Gift: Performance Running Sunglasses</p>
-                    <span className="text-[10px] text-muted-foreground line-through ml-auto">$129</span>
-                    <span className="text-[10px] font-bold text-green-600">FREE</span>
+                {/* Sunglasses color selector — compact */}
+                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl px-3 py-2 flex items-center gap-2.5">
+                  <Gift className="w-3.5 h-3.5 text-orange-600 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[11px] font-bold leading-tight">FREE Sunglasses 🕶️</p>
+                    <p className="text-[9px] text-muted-foreground">
+                      <span className="line-through">$59</span> <span className="text-green-600 font-bold">FREE</span> · pick color
+                    </p>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">Choose your sunglasses color:</p>
-                  <div className="flex gap-2">
+                  <div className="flex gap-1">
                     {SUNGLASSES_COLORS.map(sg => (
                       <button
                         key={sg.id}
                         onClick={() => setSelectedSunglassesColor(sg.id)}
-                        className={`flex flex-col items-center gap-1 p-2 rounded-xl border-2 transition-all ${selectedSunglassesColor === sg.id ? "border-orange-500 bg-orange-50/50" : "border-border hover:border-orange-300"}`}
+                        title={sg.name}
+                        className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition-all flex items-center justify-center bg-background ${selectedSunglassesColor === sg.id ? "border-orange-500 shadow-sm" : "border-border hover:border-orange-300"}`}
                       >
-                        <img src={sg.image} alt={sg.name} className="w-14 h-10 object-contain" />
-                        <span className="text-[10px] font-semibold">{sg.name}</span>
+                        <img src={sg.image} alt={sg.name} className="w-full h-full object-contain p-0.5" />
                       </button>
                     ))}
                   </div>
