@@ -232,7 +232,9 @@ export function buildCheckoutPermalink(
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  return `https://${domain}/cart/${lineItems}${params}`;
+  const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
+  console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
+  return finalUrl;
 }
 
 export function getCheckoutHandle(displayHandle: string): string | undefined {
