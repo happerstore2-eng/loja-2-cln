@@ -197,9 +197,9 @@ export function buildCheckoutPermalink(
   items: Array<{ checkoutVariantId: string; quantity: number; isExternalProduct?: boolean; handle?: string }>,
   options?: { currency?: string }
 ): string {
-  const hasMndProduct = items.some(item => item.isExternalProduct && (item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002')));
-  const hasKirariProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('kirari'));
-  const hasChuntaProduct = items.some(item => item.isExternalProduct && item.handle?.startsWith('chunta-'));
+  const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
+  const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
+  const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
 
   // pantharisports.com is the native checkout for MND and CHUNTA. Others use ptgbrg-4e.
   const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
