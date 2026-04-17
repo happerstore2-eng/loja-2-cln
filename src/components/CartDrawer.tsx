@@ -551,7 +551,7 @@ export const CartDrawer = () => {
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
-                    {currentDiscount > 0 && (
+                    {savings > 0 && (
                       <span className="text-xs text-muted-foreground line-through">${totalPrice.toFixed(2)}</span>
                     )}
                     <span className="text-xl font-extrabold">${finalPrice.toFixed(2)}</span>
