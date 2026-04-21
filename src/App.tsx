@@ -40,7 +40,6 @@ const AppContent = () => {
   useEffect(() => { detectLocale(); }, [detectLocale]);
   return (
     <>
-      <DesktopRedirect />
       <ScrollToTop />
     <Routes>
       <Route path="/" element={<Index />} />
