@@ -33,17 +33,6 @@ const ScrollToTop = () => {
   return null;
 };
 
-const DesktopRedirect = () => {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    if (pathname.startsWith("/chunta")) return;
-    const isDesktop = window.innerWidth >= 1024 && !('ontouchstart' in window);
-    if (isDesktop) {
-      window.location.href = "https://pantharisports.com/";
-    }
-  }, [pathname]);
-  return null;
-};
 
 const AppContent = () => {
   useCartSync();
@@ -51,7 +40,6 @@ const AppContent = () => {
   useEffect(() => { detectLocale(); }, [detectLocale]);
   return (
     <>
-      <DesktopRedirect />
       <ScrollToTop />
     <Routes>
       <Route path="/" element={<Index />} />
