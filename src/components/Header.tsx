@@ -51,10 +51,10 @@ export const Header = () => {
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
 
-        {/* Logo */}
-        <Link to="/" className="flex items-center">
+        {/* Logo (no link) */}
+        <div className="flex items-center">
           <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
-        </Link>
+        </div>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
