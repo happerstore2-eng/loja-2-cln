@@ -318,12 +318,12 @@ const ChuntaPage = () => {
                 <div>
                   <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    CHUNTA Carbon<br />Racing Shoe
+                    CHUNTA Ultra-Comfort<br />Everyday Sneaker
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1.5">Carbon Fiber Plate · ZoomX Foam · 195g Ultra-Light</p>
+                  <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
 
-                <StarRow rating="4.8" count="2,431 reviews" />
+                <StarRow rating="4.9" count="2,431 reviews" />
 
                 <div className="flex items-baseline gap-3">
                   <span className="text-[32px] font-extrabold leading-none">{fmt(bundle.price)}</span>
