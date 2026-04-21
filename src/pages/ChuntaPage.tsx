@@ -445,25 +445,19 @@ const ChuntaPage = () => {
             ))}
           </div>
 
-          {/* Doctor Recommendation */}
-          <section className="py-10 border-t border-border">
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-blue-200 flex-shrink-0 shadow-sm">
-                  <img src={drChenPodiatrist} alt="Dr. Michael Chen, Board-Certified Podiatrist" width={512} height={512} loading="lazy" className="w-full h-full object-cover" />
+          {/* Doctor Recommendation — compact */}
+          <section className="py-6">
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 max-w-md mx-auto">
+              <div className="flex items-center gap-3">
+                <div className="w-14 h-14 rounded-full overflow-hidden border border-blue-200 flex-shrink-0">
+                  <img src={drChenPodiatrist} alt="Dr. Michael Chen, Podiatrist" width={512} height={512} loading="lazy" className="w-full h-full object-cover" />
                 </div>
-                <div className="flex-1">
-                  <span className="inline-block text-[10px] font-bold text-blue-700 uppercase tracking-[0.2em] bg-blue-100 px-2 py-0.5 rounded-full mb-2">Doctor Recommended</span>
-                  <div className="flex items-center gap-1 mb-2">
-                    {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
-                  </div>
-                  <p className="text-sm leading-relaxed mb-3 italic">
-                    "As a podiatrist with 18 years of experience, I recommend CHUNTA to patients dealing with foot fatigue, plantar fasciitis, and back pain from prolonged standing. The memory foam insole provides exceptional arch support while the cloud cushioning absorbs impact at every step. These are the most comfortable everyday sneakers I've prescribed."
+                <div className="flex-1 min-w-0">
+                  <span className="inline-block text-[9px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100 px-1.5 py-0.5 rounded-full mb-1">Doctor Recommended</span>
+                  <p className="text-[11px] leading-snug italic mb-1">
+                    "The memory foam insole and cloud cushioning make CHUNTA the most comfortable everyday sneaker I've prescribed."
                   </p>
-                  <div>
-                    <p className="text-sm font-bold">Dr. Michael Chen, DPM</p>
-                    <p className="text-[11px] text-muted-foreground">Board-Certified Podiatrist · American Podiatric Medical Association</p>
-                  </div>
+                  <p className="text-[10px] font-bold">Dr. Michael Chen, DPM <span className="font-normal text-muted-foreground">· Board-Certified Podiatrist</span></p>
                 </div>
               </div>
             </div>
