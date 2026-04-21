@@ -138,6 +138,34 @@ const UpsellCarousel = () => {
   const isLoading = useCartStore((s) => s.isLoading);
   const cartItems = useCartStore((s) => s.items);
 
+  // Gate: only allow upsells when the matching main product is in the cart at the correct price
+  const hasChuntaShoeMain = cartItems.some(
+    (i) =>
+      i.product.node.handle?.startsWith("chunta-") &&
+      i.product.node.productType === "Running Shoes" &&
+      parseFloat(i.price.amount) >= 50
+  );
+  const hasRingMain = cartItems.some(
+    (i) => i.product.node.productType === "Ring" || i.product.node.tags?.includes("ring")
+  );
+  const hasMindMain = cartItems.some(
+    (i) =>
+      i.isExternalProduct &&
+      !i.product.node.tags?.includes("ring") &&
+      !i.product.node.handle?.startsWith("chunta-")
+  );
+
+  const isUpsellAllowed = useCallback(
+    (p: ShopifyProduct): boolean => {
+      const handle = p.node.handle || "";
+      const tags = p.node.tags || [];
+      if (tags.includes("chunta") || handle.startsWith("chunta-")) return hasChuntaShoeMain;
+      if (p.node.productType === "Ring" || tags.includes("ring")) return hasRingMain;
+      return hasMindMain;
+    },
+    [hasChuntaShoeMain, hasRingMain, hasMindMain]
+  );
+
   useEffect(() => {
     const fetchUpsells = async () => {
       try {
