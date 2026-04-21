@@ -641,11 +641,12 @@ const ChuntaPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes CHUNTA different from other racing shoes?", a: "CHUNTA features a full-length carbon fiber plate with ZoomX-grade foam, delivering 40%+ energy return — performance that rivals shoes costing 2-3x more." },
-                { q: "Is the smartwatch really free?", a: "Yes! When you purchase the 3-pair bundle, you receive a complimentary sports smartwatch (worth $89) that tracks steps, heart rate, distance, and pace." },
-                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular running shoe size." },
-                { q: "Can I use these for marathon running?", a: "Absolutely. CHUNTA was designed specifically for long-distance racing. The carbon plate maximizes efficiency while the cushioning protects your joints over 26.2 miles." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If you're not fully satisfied with your CHUNTA, return them for a full refund — no questions asked." },
+                { q: "What makes CHUNTA so comfortable?", a: "CHUNTA combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "Are CHUNTA good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us CHUNTA eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
+                { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia. Many customers report dramatic pain reduction." },
+                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
+                { q: "Can I wear them every day?", a: "That's exactly what they're made for. CHUNTA is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If CHUNTA isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
