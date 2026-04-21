@@ -432,10 +432,10 @@ const ChuntaPage = () => {
           {/* Social proof bar */}
           <div className="flex items-center justify-center gap-6 py-5 border-y border-border text-center">
             {[
-              { num: "25,000+", label: "Pairs Sold" },
-              { num: "4.8★", label: "Avg Rating" },
+              { num: "25,000+", label: "Happy Feet" },
+              { num: "4.9★", label: "Avg Rating" },
               { num: "97%", label: "Would Recommend" },
-              { num: "3min", label: "Avg PR Improvement" },
+              { num: "12hrs", label: "All-Day Comfort" },
             ].map((s, i) => (
               <div key={i}>
                 <p className="text-lg font-extrabold">{s.num}</p>
@@ -444,23 +444,47 @@ const ChuntaPage = () => {
             ))}
           </div>
 
-          {/* Tech section */}
+          {/* Doctor Recommendation */}
+          <section className="py-10 border-t border-border">
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-6 sm:p-8">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-16 rounded-full bg-white border-2 border-blue-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <span className="text-2xl">👨‍⚕️</span>
+                </div>
+                <div className="flex-1">
+                  <span className="inline-block text-[10px] font-bold text-blue-700 uppercase tracking-[0.2em] bg-blue-100 px-2 py-0.5 rounded-full mb-2">Doctor Recommended</span>
+                  <div className="flex items-center gap-1 mb-2">
+                    {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
+                  </div>
+                  <p className="text-sm leading-relaxed mb-3 italic">
+                    "As a podiatrist with 18 years of experience, I recommend CHUNTA to patients dealing with foot fatigue, plantar fasciitis, and back pain from prolonged standing. The memory foam insole provides exceptional arch support while the cloud cushioning absorbs impact at every step. These are the most comfortable everyday sneakers I've prescribed."
+                  </p>
+                  <div>
+                    <p className="text-sm font-bold">Dr. Michael Chen, DPM</p>
+                    <p className="text-[11px] text-muted-foreground">Board-Certified Podiatrist · American Podiatric Medical Association</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Comfort tech section */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-8">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE TECHNOLOGY</span>
-              <h2 className="text-2xl font-extrabold mt-1">Built for Speed</h2>
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE COMFORT TECH</span>
+              <h2 className="text-2xl font-extrabold mt-1">Engineered for All-Day Wear</h2>
               <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-                Race-grade engineering that was once exclusive to elite athletes — now available to every runner.
+                Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={chuntaTech} alt="CHUNTA carbon fiber technology" className="w-full object-cover" loading="lazy" />
+              <img src={chuntaTech} alt="CHUNTA comfort technology" className="w-full object-cover" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
-                { icon: "⚡", title: "Carbon Fiber Plate", desc: "Full-length carbon plate delivers explosive propulsion and 40% more energy return than standard foam." },
-                { icon: "🪶", title: "195g Ultra-Light", desc: "One of the lightest racing shoes on the market. Feel fast without the bulk weighing you down." },
-                { icon: "🔥", title: "ZoomX Foam", desc: "Premium responsive cushioning absorbs impact and bounces back, keeping your legs fresh mile after mile." },
+                { icon: "☁️", title: "Memory Foam Insole", desc: "Adapts perfectly to your foot's unique shape, cradling every arch and pressure point all day long." },
+                { icon: "🦶", title: "Cloud Cushioning", desc: "Multi-layer sole absorbs impact and protects your joints — feels like walking on pillows." },
+                { icon: "💨", title: "Breathable Knit", desc: "Lightweight engineered upper keeps your feet cool and dry during long days on your feet." },
               ].map((s, i) => (
                 <div key={i} className="bg-secondary rounded-2xl p-4 text-center">
                   <div className="text-2xl mb-2">{s.icon}</div>
