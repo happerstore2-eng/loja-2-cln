@@ -28,6 +28,7 @@ import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
 import chuntaReview4 from "@/assets/chunta-review4.png";
+import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 
 const SUNGLASSES_COLORS = [
   { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
@@ -448,8 +449,8 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border">
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-full bg-white border-2 border-blue-200 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <span className="text-2xl">👨‍⚕️</span>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-blue-200 flex-shrink-0 shadow-sm">
+                  <img src={drChenPodiatrist} alt="Dr. Michael Chen, Board-Certified Podiatrist" width={512} height={512} loading="lazy" className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1">
                   <span className="inline-block text-[10px] font-bold text-blue-700 uppercase tracking-[0.2em] bg-blue-100 px-2 py-0.5 rounded-full mb-2">Doctor Recommended</span>
