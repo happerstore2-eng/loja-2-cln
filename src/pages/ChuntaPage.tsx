@@ -576,13 +576,13 @@ const ChuntaPage = () => {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {[
-                    ["Carbon Fiber Plate", true, "Some"],
-                    ["Weight", "195g", "220g+"],
-                    ["Energy Return", "40%+", "~25%"],
-                    ["Price", "$119", "$250+"],
+                    ["Memory Foam Insole", true, "Basic"],
+                    ["Cloud Cushioning", true, "Standard"],
+                    ["Doctor Recommended", true, false],
+                    ["All-Day Comfort", "12hrs+", "4-6hrs"],
+                    ["Price", "$119", "$200+"],
                     ["Free Shipping", true, false],
                     ["30-Day Guarantee", true, false],
-                    ["5 Colorways", true, "2-3"],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
                       <td className="p-3 text-xs font-medium">{label as string}</td>
@@ -603,8 +603,8 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">REVIEWS</span>
-              <h2 className="text-2xl font-extrabold mt-1">What Runners Say</h2>
-              <div className="flex justify-center mt-2"><StarRow rating="4.8" count="2,431 reviews" /></div>
+              <h2 className="text-2xl font-extrabold mt-1">Real Comfort Stories</h2>
+              <div className="flex justify-center mt-2"><StarRow rating="4.9" count="2,431 reviews" /></div>
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {reviews.map((r, i) => (
