@@ -138,6 +138,34 @@ const UpsellCarousel = () => {
   const isLoading = useCartStore((s) => s.isLoading);
   const cartItems = useCartStore((s) => s.items);
 
+  // Gate: only allow upsells when the matching main product is in the cart at the correct price
+  const hasChuntaShoeMain = cartItems.some(
+    (i) =>
+      i.product.node.handle?.startsWith("chunta-") &&
+      i.product.node.productType === "Running Shoes" &&
+      parseFloat(i.price.amount) >= 50
+  );
+  const hasRingMain = cartItems.some(
+    (i) => i.product.node.productType === "Ring" || i.product.node.tags?.includes("ring")
+  );
+  const hasMindMain = cartItems.some(
+    (i) =>
+      i.isExternalProduct &&
+      !i.product.node.tags?.includes("ring") &&
+      !i.product.node.handle?.startsWith("chunta-")
+  );
+
+  const isUpsellAllowed = useCallback(
+    (p: ShopifyProduct): boolean => {
+      const handle = p.node.handle || "";
+      const tags = p.node.tags || [];
+      if (tags.includes("chunta") || handle.startsWith("chunta-")) return hasChuntaShoeMain;
+      if (p.node.productType === "Ring" || tags.includes("ring")) return hasRingMain;
+      return hasMindMain;
+    },
+    [hasChuntaShoeMain, hasRingMain, hasMindMain]
+  );
+
   useEffect(() => {
     const fetchUpsells = async () => {
       try {
@@ -308,28 +336,32 @@ const UpsellCarousel = () => {
                     <Gift className="w-2.5 h-2.5" /> Buy 3 Pairs
                   </div>
                 ) : (
-                  <button
-                    onClick={async () => {
-                      if (!variant) return;
-                      const isChuntaShoe = p.node.handle?.startsWith('chunta-') && p.node.productType === 'Running Shoes';
-                      // For CHUNTA colorways, let resolveCheckoutVariantId map handle+size -> real Shopify variant
-                      // For smartwatch/sunglasses, the variant.id already contains the real Shopify ID
-                      await addItem({
-                        product: p,
-                        variantId: variant.id,
-                        variantTitle: variant.title,
-                        price: variant.price,
-                        quantity: 1,
-                        selectedOptions: variant.selectedOptions || [],
-                        isExternalProduct: !isChuntaShoe,
-                        checkoutVariantId: isChuntaShoe ? undefined : variant.id,
-                      });
-                    }}
-                    disabled={isLoading}
-                    className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1 disabled:opacity-50"
-                  >
-                    <Plus className="w-2.5 h-2.5" /> Add
-                  </button>
+                  (() => {
+                    const allowed = isUpsellAllowed(p);
+                    return (
+                      <button
+                        onClick={async () => {
+                          if (!variant || !allowed) return;
+                          const isChuntaShoe = p.node.handle?.startsWith('chunta-') && p.node.productType === 'Running Shoes';
+                          await addItem({
+                            product: p,
+                            variantId: variant.id,
+                            variantTitle: variant.title,
+                            price: variant.price,
+                            quantity: 1,
+                            selectedOptions: variant.selectedOptions || [],
+                            isExternalProduct: !isChuntaShoe,
+                            checkoutVariantId: isChuntaShoe ? undefined : variant.id,
+                          });
+                        }}
+                        disabled={isLoading || !allowed}
+                        title={!allowed ? "Add the main product to your cart first" : undefined}
+                        className="mt-1.5 w-full bg-foreground text-background text-[10px] font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                      >
+                        <Plus className="w-2.5 h-2.5" /> {allowed ? "Add" : "Locked"}
+                      </button>
+                    );
+                  })()
                 )}
               </div>
             </div>
