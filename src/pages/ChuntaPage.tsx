@@ -282,12 +282,12 @@ const ChuntaPage = () => {
   };
 
   const reviews = [
-    { name: "Marcus J.", text: "Best carbon plate shoe I've ever run in. Hit a new PR on my half marathon by 3 minutes. The energy return is unreal.", date: "March 2026", verified: true, image: chuntaReview1 },
-    { name: "Elena R.", text: "I was skeptical about a brand outside the big three, but these are incredible. Light as air but the support is phenomenal. My knees thank me.", date: "April 2026", verified: true, image: chuntaReview2 },
-    { name: "Jessica K.", text: "Got the 3-pack for my running club. Everyone is obsessed. The smartwatch bonus is a nice touch too — actually decent quality!", date: "March 2026", verified: true, image: chuntaReview3 },
-    { name: "Sarah L.", text: "The Arctic Storm colorway gets me compliments every single run. More importantly, they're the most comfortable shoes I've owned.", date: "February 2026", verified: true, image: chuntaReview4 },
-    { name: "James W.", text: "Ran a full marathon in these — zero blisters, zero hotspots. The carbon plate gives insane push-off. Officially my race day shoe.", date: "April 2026", verified: true },
-    { name: "Aisha B.", text: "Was paying $250+ for Nike Vaporfly. These are just as good if not better. At $119 it's a no-brainer. Already ordered a second pair.", date: "March 2026", verified: true },
+    { name: "Marcus J.", text: "I'm on my feet 12 hours a day at the hospital. These are the only shoes that don't leave my feet aching by the end of my shift. Pure cloud comfort.", date: "March 2026", verified: true, image: chuntaReview1 },
+    { name: "Elena R.", text: "I have plantar fasciitis and these are LIFE-CHANGING. The memory foam insole molds perfectly to my arch. Zero pain after walking all day.", date: "April 2026", verified: true, image: chuntaReview2 },
+    { name: "Jessica K.", text: "Got the 3-pack for the whole family. My mom (62) says they're the most comfortable shoes she's ever worn. Walking around feels like floating.", date: "March 2026", verified: true, image: chuntaReview3 },
+    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHUNTA and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
+    { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
+    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHUNTA is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
   ];
 
   return (
@@ -318,12 +318,12 @@ const ChuntaPage = () => {
                 <div>
                   <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    CHUNTA Carbon<br />Racing Shoe
+                    CHUNTA Ultra-Comfort<br />Everyday Sneaker
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1.5">Carbon Fiber Plate · ZoomX Foam · 195g Ultra-Light</p>
+                  <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
 
-                <StarRow rating="4.8" count="2,431 reviews" />
+                <StarRow rating="4.9" count="2,431 reviews" />
 
                 <div className="flex items-baseline gap-3">
                   <span className="text-[32px] font-extrabold leading-none">{fmt(bundle.price)}</span>
@@ -342,9 +342,9 @@ const ChuntaPage = () => {
                 <div className="flex flex-wrap gap-1.5 text-[11px]">
                   {[
                     { icon: <Truck className="w-3 h-3" />, text: "Free Shipping" },
-                    { icon: <Clock className="w-3 h-3" />, text: "Fast Delivery" },
+                    { icon: <Clock className="w-3 h-3" />, text: "All-Day Comfort" },
                     { icon: <ShieldCheck className="w-3 h-3" />, text: "30-Day Guarantee" },
-                    { icon: <Award className="w-3 h-3" />, text: "Carbon Plate Tech" },
+                    { icon: <Award className="w-3 h-3" />, text: "Doctor Recommended" },
                   ].map((b, i) => (
                     <span key={i} className="flex items-center gap-1 bg-secondary px-2.5 py-1.5 rounded-full font-medium">{b.icon} {b.text}</span>
                   ))}
@@ -432,10 +432,10 @@ const ChuntaPage = () => {
           {/* Social proof bar */}
           <div className="flex items-center justify-center gap-6 py-5 border-y border-border text-center">
             {[
-              { num: "25,000+", label: "Pairs Sold" },
-              { num: "4.8★", label: "Avg Rating" },
+              { num: "25,000+", label: "Happy Feet" },
+              { num: "4.9★", label: "Avg Rating" },
               { num: "97%", label: "Would Recommend" },
-              { num: "3min", label: "Avg PR Improvement" },
+              { num: "12hrs", label: "All-Day Comfort" },
             ].map((s, i) => (
               <div key={i}>
                 <p className="text-lg font-extrabold">{s.num}</p>
@@ -444,23 +444,47 @@ const ChuntaPage = () => {
             ))}
           </div>
 
-          {/* Tech section */}
+          {/* Doctor Recommendation */}
+          <section className="py-10 border-t border-border">
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-6 sm:p-8">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-16 rounded-full bg-white border-2 border-blue-200 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <span className="text-2xl">👨‍⚕️</span>
+                </div>
+                <div className="flex-1">
+                  <span className="inline-block text-[10px] font-bold text-blue-700 uppercase tracking-[0.2em] bg-blue-100 px-2 py-0.5 rounded-full mb-2">Doctor Recommended</span>
+                  <div className="flex items-center gap-1 mb-2">
+                    {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
+                  </div>
+                  <p className="text-sm leading-relaxed mb-3 italic">
+                    "As a podiatrist with 18 years of experience, I recommend CHUNTA to patients dealing with foot fatigue, plantar fasciitis, and back pain from prolonged standing. The memory foam insole provides exceptional arch support while the cloud cushioning absorbs impact at every step. These are the most comfortable everyday sneakers I've prescribed."
+                  </p>
+                  <div>
+                    <p className="text-sm font-bold">Dr. Michael Chen, DPM</p>
+                    <p className="text-[11px] text-muted-foreground">Board-Certified Podiatrist · American Podiatric Medical Association</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Comfort tech section */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-8">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE TECHNOLOGY</span>
-              <h2 className="text-2xl font-extrabold mt-1">Built for Speed</h2>
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE COMFORT TECH</span>
+              <h2 className="text-2xl font-extrabold mt-1">Engineered for All-Day Wear</h2>
               <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-                Race-grade engineering that was once exclusive to elite athletes — now available to every runner.
+                Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={chuntaTech} alt="CHUNTA carbon fiber technology" className="w-full object-cover" loading="lazy" />
+              <img src={chuntaTech} alt="CHUNTA comfort technology" className="w-full object-cover" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
-                { icon: "⚡", title: "Carbon Fiber Plate", desc: "Full-length carbon plate delivers explosive propulsion and 40% more energy return than standard foam." },
-                { icon: "🪶", title: "195g Ultra-Light", desc: "One of the lightest racing shoes on the market. Feel fast without the bulk weighing you down." },
-                { icon: "🔥", title: "ZoomX Foam", desc: "Premium responsive cushioning absorbs impact and bounces back, keeping your legs fresh mile after mile." },
+                { icon: "☁️", title: "Memory Foam Insole", desc: "Adapts perfectly to your foot's unique shape, cradling every arch and pressure point all day long." },
+                { icon: "🦶", title: "Cloud Cushioning", desc: "Multi-layer sole absorbs impact and protects your joints — feels like walking on pillows." },
+                { icon: "💨", title: "Breathable Knit", desc: "Lightweight engineered upper keeps your feet cool and dry during long days on your feet." },
               ].map((s, i) => (
                 <div key={i} className="bg-secondary rounded-2xl p-4 text-center">
                   <div className="text-2xl mb-2">{s.icon}</div>
@@ -552,13 +576,13 @@ const ChuntaPage = () => {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {[
-                    ["Carbon Fiber Plate", true, "Some"],
-                    ["Weight", "195g", "220g+"],
-                    ["Energy Return", "40%+", "~25%"],
-                    ["Price", "$119", "$250+"],
+                    ["Memory Foam Insole", true, "Basic"],
+                    ["Cloud Cushioning", true, "Standard"],
+                    ["Doctor Recommended", true, false],
+                    ["All-Day Comfort", "12hrs+", "4-6hrs"],
+                    ["Price", "$119", "$200+"],
                     ["Free Shipping", true, false],
                     ["30-Day Guarantee", true, false],
-                    ["5 Colorways", true, "2-3"],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
                       <td className="p-3 text-xs font-medium">{label as string}</td>
@@ -579,8 +603,8 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">REVIEWS</span>
-              <h2 className="text-2xl font-extrabold mt-1">What Runners Say</h2>
-              <div className="flex justify-center mt-2"><StarRow rating="4.8" count="2,431 reviews" /></div>
+              <h2 className="text-2xl font-extrabold mt-1">Real Comfort Stories</h2>
+              <div className="flex justify-center mt-2"><StarRow rating="4.9" count="2,431 reviews" /></div>
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {reviews.map((r, i) => (
@@ -617,11 +641,12 @@ const ChuntaPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes CHUNTA different from other racing shoes?", a: "CHUNTA features a full-length carbon fiber plate with ZoomX-grade foam, delivering 40%+ energy return — performance that rivals shoes costing 2-3x more." },
-                { q: "Is the smartwatch really free?", a: "Yes! When you purchase the 3-pair bundle, you receive a complimentary sports smartwatch (worth $89) that tracks steps, heart rate, distance, and pace." },
-                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular running shoe size." },
-                { q: "Can I use these for marathon running?", a: "Absolutely. CHUNTA was designed specifically for long-distance racing. The carbon plate maximizes efficiency while the cushioning protects your joints over 26.2 miles." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If you're not fully satisfied with your CHUNTA, return them for a full refund — no questions asked." },
+                { q: "What makes CHUNTA so comfortable?", a: "CHUNTA combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "Are CHUNTA good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us CHUNTA eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
+                { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia. Many customers report dramatic pain reduction." },
+                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
+                { q: "Can I wear them every day?", a: "That's exactly what they're made for. CHUNTA is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If CHUNTA isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
@@ -638,8 +663,8 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border text-center">
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
-              <h2 className="text-xl font-extrabold mb-1">Run Faster. Go Further.</h2>
-              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Carbon Plate Tech</p>
+              <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
+              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Doctor Recommended</p>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
