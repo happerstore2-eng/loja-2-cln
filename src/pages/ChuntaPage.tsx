@@ -28,6 +28,7 @@ import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
 import chuntaReview4 from "@/assets/chunta-review4.png";
+import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 
 const SUNGLASSES_COLORS = [
   { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
