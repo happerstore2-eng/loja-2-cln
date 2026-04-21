@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Truck, Mail, ShieldCheck, ChevronLeft, ChevronRight, ChevronDown, Globe, Instagram } from "lucide-react";
+import { Truck, Mail, ShieldCheck, ChevronLeft, ChevronRight, ChevronDown, Globe } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { t } from "@/lib/i18n";
 import { languages } from "@/lib/i18n";
