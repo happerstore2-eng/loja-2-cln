@@ -342,9 +342,9 @@ const ChuntaPage = () => {
                 <div className="flex flex-wrap gap-1.5 text-[11px]">
                   {[
                     { icon: <Truck className="w-3 h-3" />, text: "Free Shipping" },
-                    { icon: <Clock className="w-3 h-3" />, text: "Fast Delivery" },
+                    { icon: <Clock className="w-3 h-3" />, text: "All-Day Comfort" },
                     { icon: <ShieldCheck className="w-3 h-3" />, text: "30-Day Guarantee" },
-                    { icon: <Award className="w-3 h-3" />, text: "Carbon Plate Tech" },
+                    { icon: <Award className="w-3 h-3" />, text: "Doctor Recommended" },
                   ].map((b, i) => (
                     <span key={i} className="flex items-center gap-1 bg-secondary px-2.5 py-1.5 rounded-full font-medium">{b.icon} {b.text}</span>
                   ))}
