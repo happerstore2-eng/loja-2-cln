@@ -463,6 +463,74 @@ const ChuntaPage = () => {
             </div>
           </section>
 
+          {/* Pain Relief — Problems Solved */}
+          <section className="py-10 border-t border-border">
+            <div className="text-center mb-8">
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">END THE PAIN</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Say Goodbye to Daily Aches</h2>
+              <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
+                Most everyday shoes weren't built for the human body. Flat soles, hard insoles and zero arch support force your feet, knees, hips and lower back to absorb shock that should be cushioned. The result? Chronic pain that builds up silently — until you can barely stand by the end of the day.
+              </p>
+              <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
+                CHUNTA was engineered with one mission: <span className="font-bold text-foreground">protect your body from the ground up</span>. Our triple-density cushioning system absorbs up to 87% of impact at heel strike, realigning your posture and relieving pressure on every joint with each step you take.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                { emoji: "🦵", title: "Leg & Calf Fatigue", problem: "Hard flat soles force your calves to work overtime, leaving legs heavy and exhausted by midday.", solution: "Our cloud cushioning absorbs impact and reduces muscle strain by up to 40%, keeping your legs feeling fresh hour after hour." },
+                { emoji: "🦴", title: "Knee Pain", problem: "Every step on poor shoes sends 3-5x your body weight straight into your knee joints, causing inflammation and long-term wear.", solution: "Triple-density foam disperses impact across the sole, dramatically reducing the load on your knees with every stride." },
+                { emoji: "🧘", title: "Lower Back Pain", problem: "Misaligned feet throw off your entire posture, pulling on your lower back muscles all day long.", solution: "Contoured arch support realigns your stance from the ground up, letting your spine sit naturally and pain-free." },
+                { emoji: "🦶", title: "Plantar Fasciitis & Heel Pain", problem: "Lack of arch support overstretches the plantar fascia, causing sharp stabbing pain — especially in the morning.", solution: "Memory foam cradles your arch and heel, gently supporting the fascia so it can heal while you walk." },
+                { emoji: "🏃", title: "Hip Discomfort", problem: "Improper shoe support causes a slight limp pattern that strains your hip flexors and outer hips over time.", solution: "Balanced cushioning evens out your gait, taking the pressure off your hips so you can move freely again." },
+                { emoji: "🦵", title: "Swollen Feet & Ankles", problem: "Tight, unsupportive shoes restrict circulation, leaving your feet swollen and ankles puffy after long days.", solution: "Breathable knit upper expands with your feet and promotes airflow, preventing swelling and discomfort." },
+              ].map((p, i) => (
+                <div key={i} className="bg-card border border-border rounded-2xl p-4">
+                  <div className="flex items-start gap-3 mb-2">
+                    <span className="text-2xl flex-shrink-0">{p.emoji}</span>
+                    <h3 className="font-extrabold text-sm leading-tight pt-0.5">{p.title}</h3>
+                  </div>
+                  <p className="text-[12px] text-muted-foreground leading-relaxed mb-2">
+                    <span className="font-bold text-red-600">The problem: </span>{p.problem}
+                  </p>
+                  <p className="text-[12px] text-foreground leading-relaxed">
+                    <span className="font-bold text-green-600">CHUNTA solution: </span>{p.solution}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Body Alignment Story */}
+          <section className="py-10 border-t border-border">
+            <div className="max-w-2xl mx-auto">
+              <div className="text-center mb-6">
+                <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">FULL-BODY COMFORT</span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Your Feet Affect Everything</h2>
+              </div>
+              <div className="bg-secondary/50 rounded-3xl p-6 sm:p-8 space-y-4">
+                <p className="text-sm leading-relaxed">
+                  Your feet are the foundation of your entire body. When they're out of alignment, the consequences travel <span className="font-bold">all the way up</span> — through your ankles, knees, hips, lower back and even your shoulders. That's why so many people struggle with chronic pain they can't explain.
+                </p>
+                <p className="text-sm leading-relaxed">
+                  CHUNTA's biomechanically-engineered footbed restores your body's natural alignment from the very first step. The result is more than just comfortable feet — it's <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, a freer lower back and effortless posture you didn't know was possible.
+                </p>
+                <div className="grid grid-cols-3 gap-3 pt-2">
+                  {[
+                    { stat: "87%", label: "Impact Absorbed" },
+                    { stat: "92%", label: "Report Less Pain" },
+                    { stat: "12hrs+", label: "All-Day Comfort" },
+                  ].map((s, i) => (
+                    <div key={i} className="text-center bg-background rounded-xl p-3">
+                      <p className="text-xl font-extrabold text-orange-600">{s.stat}</p>
+                      <p className="text-[10px] text-muted-foreground font-medium leading-tight mt-0.5">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* Comfort tech section */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-8">
