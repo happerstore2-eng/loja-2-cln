@@ -204,8 +204,16 @@ const UpsellCarousel = () => {
               },
             } as any));
 
+          // Only allow ONE sunglasses upsell in cart at a time
+          const hasSunglassesInCart = cartItems.some(i =>
+            i.product.node.productType === 'Sunglasses' ||
+            i.product.node.tags?.includes('sunglasses') ||
+            i.product.node.handle?.startsWith('chunta-sunglasses-')
+          );
+
           const extraUpsells: ShopifyProduct[] = CHUNTA_EXTRA_UPSELLS
             .filter(e => !cartIds.some(id => id.includes(e.id)))
+            .filter(e => !(hasSunglassesInCart && e.id.startsWith('sunglasses-')))
             .map(e => ({
               node: {
                 id: `chunta-upsell-${e.id}`,
