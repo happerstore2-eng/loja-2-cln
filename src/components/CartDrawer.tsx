@@ -494,7 +494,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         <div className="flex justify-between gap-2">
           <div className="min-w-0 flex-1">
             <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
-            {item.selectedOptions.filter(o => o.name !== 'Size' || !hasSizeSwitcher).map((o) => (
+            {item.selectedOptions.filter(o => (o.name !== 'Size' || !hasSizeSwitcher) && !(isSunglasses && o.name === 'Type')).map((o) => (
               <p key={o.name} className="text-[11px] text-muted-foreground mt-0.5">
                 {o.name}: {o.value}
               </p>
@@ -509,6 +509,20 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                 >
                   {sizeVariants.map(v => (
                     <option key={v.id} value={v.size}>{v.size}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+            {isSunglasses && currentSunglassesId && (
+              <div className="mt-1 flex items-center gap-1">
+                <span className="text-[11px] text-muted-foreground">Color:</span>
+                <select
+                  value={currentSunglassesId}
+                  onChange={(e) => handleSunglassesChange(e.target.value)}
+                  className="text-[11px] font-semibold bg-background border border-border rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
+                >
+                  {sunglassesOptions.map(o => (
+                    <option key={o.id} value={o.id}>{o.title.split('—')[1]?.trim() || o.title}</option>
                   ))}
                 </select>
               </div>
