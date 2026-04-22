@@ -535,11 +535,11 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         <div className="flex items-end justify-between mt-2">
           {/* Quantity pill */}
           <div className="flex items-center bg-background rounded-lg border border-border">
-            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
+            <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
               <Minus className="h-3 w-3" />
             </button>
             <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
-            <button className="px-2.5 py-1" onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
+            <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
               <Plus className="h-3 w-3" />
             </button>
           </div>
