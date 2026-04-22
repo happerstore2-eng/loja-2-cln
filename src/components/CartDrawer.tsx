@@ -27,7 +27,6 @@ const CHUNTA_UPSELL_COLORS = [
 ];
 
 const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string; shopifyVariantId: string }> = [
-  { id: "smartwatch-gift", title: "Sports Smartwatch", image: smartwatchGift, price: "59.00", compareAt: "129.00", tag: "Best Seller", shopifyVariantId: "43208643117146" },
   { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147449434" },
   { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147482202" },
   { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147514970" },
