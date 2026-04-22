@@ -421,6 +421,47 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 
   const hasSizeSwitcher = !!sizeOption && sizeVariants.length > 1;
 
+  // Sunglasses color/version switcher
+  const isSunglasses = item.product.node.productType === 'Sunglasses' ||
+    item.product.node.tags?.includes('sunglasses') ||
+    handle.startsWith('chunta-sunglasses-');
+  const sunglassesOptions = isSunglasses ? CHUNTA_EXTRA_UPSELLS.filter(e => e.id.startsWith('sunglasses-')) : [];
+  const currentSunglassesId = isSunglasses
+    ? sunglassesOptions.find(o => item.product.node.title === o.title)?.id
+    : undefined;
+
+  const handleSunglassesChange = async (newId: string) => {
+    const opt = sunglassesOptions.find(o => o.id === newId);
+    if (!opt || opt.id === currentSunglassesId) return;
+    const qty = item.quantity;
+    removeItem(item.variantId);
+    const newProduct: ShopifyProduct = {
+      node: {
+        id: `chunta-upsell-${opt.id}`,
+        title: opt.title,
+        description: "",
+        handle: `chunta-${opt.id}`,
+        vendor: "PANTHARI",
+        productType: "Sunglasses",
+        tags: ["chunta", "sunglasses"],
+        images: { edges: [{ node: { url: opt.image, altText: opt.title } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`, title: opt.title, price: { amount: opt.price, currencyCode: "USD" }, compareAtPrice: { amount: opt.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: opt.title }] } }] },
+        options: [{ name: "Type", values: [opt.title] }],
+        priceRange: { minVariantPrice: { amount: opt.price, currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product: newProduct,
+      variantId: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+      variantTitle: opt.title,
+      price: { amount: opt.price, currencyCode: "USD" },
+      quantity: qty,
+      selectedOptions: [{ name: "Type", value: opt.title }],
+      isExternalProduct: true,
+      checkoutVariantId: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+    });
+  };
+
   const handleSizeChange = async (newSize: string) => {
     if (newSize === sizeOption?.value) return;
     const newVariant = sizeVariants.find(v => v.size === newSize);
