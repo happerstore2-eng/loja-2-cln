@@ -424,10 +424,17 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   // Sunglasses color/version switcher
   const isSunglasses = item.product.node.productType === 'Sunglasses' ||
     item.product.node.tags?.includes('sunglasses') ||
-    handle.startsWith('chunta-sunglasses-');
+    handle.startsWith('chunta-sunglasses-') ||
+    handle === 'chunta-sunglasses';
+  const isGiftSunglasses = handle === 'chunta-sunglasses' || (isSunglasses && item.product.node.productType === 'Gift');
   const sunglassesOptions = isSunglasses ? CHUNTA_EXTRA_UPSELLS.filter(e => e.id.startsWith('sunglasses-')) : [];
   const currentSunglassesId = isSunglasses
-    ? sunglassesOptions.find(o => item.product.node.title === o.title)?.id
+    ? (isGiftSunglasses
+        ? (() => {
+            const colorOpt = item.selectedOptions.find(so => so.name === 'Color')?.value?.toLowerCase() || '';
+            return sunglassesOptions.find(o => o.id === `sunglasses-${colorOpt}`)?.id;
+          })()
+        : sunglassesOptions.find(o => item.product.node.title === o.title)?.id)
     : undefined;
 
   const handleSunglassesChange = async (newId: string) => {
@@ -435,6 +442,39 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     if (!opt || opt.id === currentSunglassesId) return;
     const qty = item.quantity;
     removeItem(item.variantId);
+
+    if (isGiftSunglasses) {
+      const colorName = opt.id.replace('sunglasses-', '');
+      const colorLabel = colorName.charAt(0).toUpperCase() + colorName.slice(1);
+      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
+      const giftProduct: ShopifyProduct = {
+        node: {
+          id: "gid://external/chunta-sunglasses-gift",
+          title: "Performance Running Sunglasses",
+          description: "FREE Gift",
+          handle: "chunta-sunglasses",
+          vendor: "PANTHARI",
+          productType: "Gift",
+          tags: ["gift", "sunglasses", "chunta"],
+          images: { edges: [{ node: { url: opt.image, altText: `Running Sunglasses — ${colorLabel}` } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`, title: colorLabel, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: colorLabel }] } }] },
+          options: [{ name: "Color", values: [colorLabel] }],
+          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+        },
+      } as any;
+      await addItem({
+        product: giftProduct,
+        variantId: STABLE_SG_VARIANT_ID,
+        checkoutVariantId: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+        variantTitle: `FREE Gift 🎁 — ${colorLabel}`,
+        price: { amount: "0", currencyCode: "USD" },
+        quantity: qty,
+        selectedOptions: [{ name: "Color", value: colorLabel }],
+        isExternalProduct: true,
+      });
+      return;
+    }
+
     const newProduct: ShopifyProduct = {
       node: {
         id: `chunta-upsell-${opt.id}`,

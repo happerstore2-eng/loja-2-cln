@@ -244,6 +244,18 @@ const ChuntaPage = () => {
       }
 
       const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+      // Stable variantId so only ONE sunglasses gift line ever exists in the cart.
+      // Remove any previously-added sunglasses gift (any color) before adding the new one.
+      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
+      const cartState = useCartStore.getState();
+      cartState.items
+        .filter(it =>
+          it.product.node.handle === "chunta-sunglasses" ||
+          (it.product.node.tags?.includes("sunglasses") && it.product.node.tags?.includes("gift")) ||
+          it.variantId === STABLE_SG_VARIANT_ID
+        )
+        .forEach(it => cartState.removeItem(it.variantId));
+
       const sunglassesFormat = {
         node: {
           id: "gid://external/chunta-sunglasses-gift",
@@ -262,7 +274,7 @@ const ChuntaPage = () => {
 
       await addItem({
         product: sunglassesFormat,
-        variantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+        variantId: STABLE_SG_VARIANT_ID,
         checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
         variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
         price: { amount: "0", currencyCode: "USD" },
