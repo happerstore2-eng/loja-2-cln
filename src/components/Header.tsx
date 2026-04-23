@@ -5,17 +5,7 @@ import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Nike Mind 001", href: "/nike-mind-001" },
-  { label: "New Arrivals", href: "/collection/new-arrivals" },
-  { label: "Nike", href: "/collection/nike" },
-  { label: "Adidas", href: "/collection/adidas" },
-  { label: "New Balance", href: "/collection/new-balance" },
-  { label: "Best Sellers", href: "/collection/best-sellers" },
-  { label: "Track Order", href: "/tracking" },
-  { label: "Sale", href: "/collection/sale" },
-];
+const navLinks: { label: string; href: string }[] = [];
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -46,15 +36,17 @@ export const Header = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8">
-        {/* Mobile menu toggle */}
-        <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile menu toggle (hidden when no nav) */}
+        {navLinks.length > 0 && (
+          <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        )}
 
-        {/* Logo (no link) */}
-        <div className="flex items-center">
+        {/* Logo */}
+        <Link to="/" className="flex items-center">
           <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
-        </div>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
