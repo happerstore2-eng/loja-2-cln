@@ -50,7 +50,7 @@ export const Footer = () => {
               ))}
             </ul>
           </div>
-          <div className="col-span-2 lg:col-span-1">
+          <div>
             <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Subscribe to our emails</h4>
             <p className="text-sm text-footer-foreground/60 mb-4">Get exclusive drops & offers.</p>
             <form onSubmit={(e) => e.preventDefault()} className="flex max-w-sm">
