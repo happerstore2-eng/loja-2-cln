@@ -1,9 +1,7 @@
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { FeaturedCollections } from "@/components/FeaturedCollections";
-import { ProductGrid } from "@/components/ProductGrid";
-import { NikeMindBanner } from "@/components/NikeMindBanner";
+import { FeaturedSneakers } from "@/components/FeaturedSneakers";
 import { WhyShopSection } from "@/components/WhyShopSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
@@ -21,10 +19,7 @@ const Index = () => {
         <HeroSection />
         <BrandsMarquee />
         <TrustBadges />
-        <NikeMindBanner />
-        <FeaturedCollections />
-        <ProductGrid title="TRENDING SNEAKERS" limit={20} id="trending" includeExternal includeHome />
-        <ProductGrid title="BEST SELLERS" limit={8} id="best-sellers" includeHome />
+        <FeaturedSneakers />
         <WhyShopSection />
         <TestimonialsSection />
         <InstagramSection />
