@@ -1,27 +1,28 @@
-import heroBanner from "@/assets/hero-banner.jpg";
+import { Link } from "react-router-dom";
+import chuntaHero from "@/assets/chunta-hero.png";
 
 export const HeroSection = () => {
   return (
     <section className="relative bg-secondary overflow-hidden">
       <img
-        src={heroBanner}
-        alt="Premium sneaker collection featuring Nike, Adidas, and New Balance"
-        className="absolute inset-0 w-full h-full object-cover opacity-30"
+        src={chuntaHero}
+        alt="Panthari CHUNTA carbon plate running sneaker"
+        className="absolute inset-0 w-full h-full object-cover opacity-40"
         width={1920}
         height={1080}
       />
-      <div className="relative container mx-auto px-4 lg:px-8 py-12 lg:py-20">
+      <div className="relative container mx-auto px-4 lg:px-8 py-16 lg:py-28">
         <div className="max-w-3xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3 font-medium">Premium Sneaker Boutique</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3 font-medium">New Drop · Carbon Plate Technology</p>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl leading-[0.9] tracking-tight mb-4">
-            THE MOST WANTED SNEAKERS, ALL IN ONE PLACE
+            PANTHARI CHUNTA — RUN FASTER, FEEL LIGHTER
           </h1>
           <p className="text-muted-foreground text-sm lg:text-base max-w-xl mb-7 leading-relaxed">
-            Shop the latest trending silhouettes from iconic brands, curated for comfort, style, and everyday wear.
+            Engineered with a full-length carbon fiber plate and responsive foam, the CHUNTA delivers elite energy return for runners and everyday wear. Five colorways. Limited stock.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#best-sellers" className="btn-primary text-xs px-6 py-2.5">SHOP BEST SELLERS</a>
-            <a href="#trending" className="btn-outline text-xs px-6 py-2.5">EXPLORE NEW ARRIVALS</a>
+            <Link to="/chunta" className="btn-primary text-xs px-6 py-2.5">SHOP CHUNTA — FROM $119</Link>
+            <a href="#featured" className="btn-outline text-xs px-6 py-2.5">VIEW ALL DROPS</a>
           </div>
         </div>
       </div>
