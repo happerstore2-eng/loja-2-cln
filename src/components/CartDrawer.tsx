@@ -56,9 +56,32 @@ const formatCartPrice = (amount: number, useGbp: boolean) =>
 
 const CLOUDMAX_CART_PRICE = 90;
 
-const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) => {
+const isCloudMaxShoe = (item: { product: ShopifyProduct }) =>
+  (item.product.node.handle || '').startsWith('cloudmax-') &&
+  item.product.node.productType === 'Running Shoes' &&
+  !(item.product.node.handle || '').startsWith('cloudmax-upsell-');
+
+const isCloudMaxUpsellShoe = (item: { product: ShopifyProduct }) =>
+  (item.product.node.handle || '').startsWith('cloudmax-upsell-');
+
+const getCartItemUnitPrice = (
+  item: { product: ShopifyProduct; price: { amount: string }; variantId: string },
+  allItems?: Array<{ product: ShopifyProduct; price: { amount: string }; variantId: string }>
+) => {
   const handle = item.product.node.handle || '';
-  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-upsell-')) {
+    // Anti-burla: se NÃO houver tênis Cloud Max no preço original, o primeiro upsell assume o preço cheio
+    if (allItems) {
+      const hasFullPriceShoe = allItems.some(isCloudMaxShoe);
+      if (!hasFullPriceShoe) {
+        const firstUpsell = allItems.find(isCloudMaxUpsellShoe);
+        if (firstUpsell && firstUpsell.variantId === item.variantId) {
+          return CLOUDMAX_CART_PRICE;
+        }
+      }
+    }
+    return 59;
+  }
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
   return parseFloat(item.price.amount);
 };
@@ -347,8 +370,8 @@ const UpsellCarousel = () => {
 
 /* ── Cart Item ── */
 const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
-  const { updateQuantity, removeItem, addItem } = useCartStore();
-  const price = getCartItemUnitPrice(item);
+  const { updateQuantity, removeItem, addItem, items: allItems } = useCartStore();
+  const price = getCartItemUnitPrice(item, allItems);
   const lineTotal = price * item.quantity;
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
@@ -676,7 +699,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item) * item.quantity, 0);
+  const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item, items) * item.quantity, 0);
   const useEuro = shouldShowCartInGbp(items);
   const finalPrice = totalPrice;
 
