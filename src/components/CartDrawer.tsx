@@ -38,6 +38,15 @@ const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; pr
   { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147514970" },
 ];
 
+const CLOUDMAX_UPSELL_COLORS = [
+  { id: "white", name: "Pure White", image: cmWhite, handle: "cloudmax-pure-white", variantId: "43210000000001" },
+  { id: "black", name: "Stealth Black", image: cmBlack, handle: "cloudmax-stealth-black", variantId: "43210000000002" },
+  { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint", variantId: "43210000000003" },
+  { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray", variantId: "43210000000004" },
+  { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown", variantId: "43210000000005" },
+  { id: "white-glide", name: "Cloud Glide", image: cmWhiteGlide, handle: "cloudmax-cloud-glide", variantId: "43210000000006" },
+];
+
 /* ── Discount tiers (item-based, generic) ── */
 const TIERS = [
   { items: 2, discount: 10, position: 50 },
