@@ -228,9 +228,18 @@ export function buildCheckoutPermalink(
   const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
+  const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
 
+  // Cloud Max checks out on pantharioficialus.com (EUR forced).
   // pantharisports.com is the native checkout for MND and CHUNTA. Others use ptgbrg-4e.
-  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
+  let domain: string;
+  if (hasCloudMaxProduct) {
+    domain = 'pantharioficialus.com';
+  } else if (hasMndProduct || hasChuntaProduct) {
+    domain = 'pantharisports.com';
+  } else {
+    domain = CHECKOUT_STORE_DOMAIN;
+  }
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
@@ -240,8 +249,11 @@ export function buildCheckoutPermalink(
 
   // Build cart query params
   const queryParts: string[] = [];
-  if (hasKirariProduct && !hasMndProduct) {
+  if (hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
+  } else if (hasCloudMaxProduct) {
+    // Cloud Max always forces EUR
+    queryParts.push('currency=EUR');
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
@@ -250,7 +262,7 @@ export function buildCheckoutPermalink(
   const chuntaQty = items
     .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
     .reduce((sum, item) => sum + item.quantity, 0);
-  if (!hasMndProduct && chuntaQty >= 1) {
+  if (!hasMndProduct && !hasCloudMaxProduct && chuntaQty >= 1) {
     const discounts: string[] = [];
     if (chuntaQty >= 3) discounts.push('CHUNTA2');
     else if (chuntaQty === 2) discounts.push('CHUNTA1');
