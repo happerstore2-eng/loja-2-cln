@@ -200,6 +200,39 @@ const UpsellCarousel = () => {
         const isOnChuntaPage = window.location.pathname.includes('chunta');
         const hasChuntaItems = cartItems.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
 
+        const isOnCloudMaxPage = window.location.pathname.includes('cloud-max');
+        const hasCloudMaxItems = cartItems.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
+
+        // CLOUD MAX upsell: show other Cloud Max colorways at $59
+        if (hasCloudMaxItems || isOnCloudMaxPage) {
+          const cmCartItem = cartItems.find(i => i.product.node.handle?.startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes');
+          const selectedSize = cmCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
+            || cmCartItem?.variantTitle
+            || '9';
+          const sizeNorm = selectedSize.replace(/^US\s*/i, '');
+
+          const cmShoeUpsells: ShopifyProduct[] = CLOUDMAX_UPSELL_COLORS
+            .filter(c => !cartItems.some(it => it.product.node.handle === c.handle))
+            .map(c => ({
+              node: {
+                id: `cloudmax-upsell-${c.id}`,
+                title: `Cloud Max — ${c.name}`,
+                description: "Maximum Comfort Sneaker",
+                handle: c.handle,
+                vendor: "PANTHARI",
+                productType: "Running Shoes",
+                tags: ["cloudmax", "running"],
+                images: { edges: [{ node: { url: c.image, altText: c.name } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+              },
+            } as any));
+
+          setProducts(cmShoeUpsells);
+          return;
+        }
+
         // CHUNTA upsell: show other CHUNTA colorways + smartwatch + sunglasses
         if (hasChuntaItems || isOnChuntaPage) {
           // Reuse the size selected on the main product (first CHUNTA item in cart, fallback to "9")
