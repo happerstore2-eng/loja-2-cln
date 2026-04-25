@@ -78,7 +78,7 @@ function getValueDiscountInfo(subtotal: number) {
 }
 
 /* ── Incentive Bar (item-based) ── */
-const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
+const IncentiveBar = ({ totalItems, showCloudMaxOffer = false }: { totalItems: number; showCloudMaxOffer?: boolean }) => {
   const { currentDiscount, nextTier, progress } = getDiscountInfo(totalItems);
   const itemsNeeded = nextTier ? nextTier.items - totalItems : 0;
 
@@ -91,6 +91,13 @@ const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
             ? `You're ${itemsNeeded} away from Extra ${nextTier.discount}% OFF!`
             : "Add items to unlock discounts!"}
       </p>
+      {showCloudMaxOffer && (
+        <p className="text-[11px] text-center font-bold mb-2.5">
+          🔥 Add another Cloud Max for just{" "}
+          <span className="text-foreground">$59</span>{" "}
+          <span className="text-muted-foreground line-through font-normal">$119</span>
+        </p>
+      )}
       <div className="relative h-1.5 bg-border rounded-full">
         <div
           className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
@@ -743,11 +750,11 @@ export const CartDrawer = () => {
             <>
               {items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'))
                 ? <ValueIncentiveBar subtotal={totalPrice} />
-                : <IncentiveBar totalItems={totalItems} />
+                : <IncentiveBar
+                    totalItems={totalItems}
+                    showCloudMaxOffer={items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'))}
+                  />
               }
-              {items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && (
-                <CloudMaxPromoBar />
-              )}
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
