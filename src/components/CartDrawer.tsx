@@ -159,6 +159,12 @@ const UpsellCarousel = () => {
       i.product.node.productType === "Running Shoes" &&
       parseFloat(i.price.amount) >= 50
   );
+  const hasCloudMaxMain = cartItems.some(
+    (i) =>
+      i.product.node.handle?.startsWith("cloudmax-") &&
+      i.product.node.productType === "Running Shoes" &&
+      parseFloat(i.price.amount) >= 50
+  );
   const hasRingMain = cartItems.some(
     (i) => i.product.node.productType === "Ring" || i.product.node.tags?.includes("ring")
   );
@@ -166,7 +172,8 @@ const UpsellCarousel = () => {
     (i) =>
       i.isExternalProduct &&
       !i.product.node.tags?.includes("ring") &&
-      !i.product.node.handle?.startsWith("chunta-")
+      !i.product.node.handle?.startsWith("chunta-") &&
+      !i.product.node.handle?.startsWith("cloudmax-")
   );
 
   const isUpsellAllowed = useCallback(
@@ -174,10 +181,11 @@ const UpsellCarousel = () => {
       const handle = p.node.handle || "";
       const tags = p.node.tags || [];
       if (tags.includes("chunta") || handle.startsWith("chunta-")) return hasChuntaShoeMain;
+      if (tags.includes("cloudmax") || handle.startsWith("cloudmax-")) return hasCloudMaxMain;
       if (p.node.productType === "Ring" || tags.includes("ring")) return hasRingMain;
       return hasMindMain;
     },
-    [hasChuntaShoeMain, hasRingMain, hasMindMain]
+    [hasChuntaShoeMain, hasCloudMaxMain, hasRingMain, hasMindMain]
   );
 
   useEffect(() => {
