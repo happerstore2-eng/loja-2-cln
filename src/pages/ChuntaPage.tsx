@@ -176,11 +176,14 @@ const ChuntaPage = () => {
   const countdown = useCountdown();
 
   const currency = useLocaleStore((s) => s.currency);
+  const setCurrency = useLocaleStore((s) => s.setCurrency);
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);
+  // CHUNTA is always priced in USD — reset stale EUR sessions
+  useEffect(() => { if (currency === 'EUR') setCurrency('USD'); }, [currency, setCurrency]);
 
-  const isEur = isEurCurrency(currency);
-  const fmt = (amountUsd: number) => isEur ? formatPrice(amountUsd, 'EUR') : `$${amountUsd}`;
+  const isEur = false;
+  const fmt = (amountUsd: number) => `$${amountUsd}`;
 
   const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
   const color = COLORS.find(c => c.id === selectedColor)!;
