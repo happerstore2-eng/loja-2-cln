@@ -104,11 +104,12 @@ const CloudMaxPage = () => {
   const countdown = useCountdown();
 
   const currency = useLocaleStore((s) => s.currency);
-  const detectLocale = useLocaleStore((s) => s.detectLocale);
-  useEffect(() => { detectLocale(); }, [detectLocale]);
+  const setCurrency = useLocaleStore((s) => s.setCurrency);
+  // Force EUR on Cloud Max page (page price + cart + checkout)
+  useEffect(() => { setCurrency('EUR'); }, [setCurrency]);
 
-  const isEur = isEurCurrency(currency);
-  const fmt = (amountUsd: number) => isEur ? formatPrice(amountUsd, 'EUR') : `$${amountUsd}`;
+  const isEur = true;
+  const fmt = (amountUsd: number) => formatPrice(amountUsd, 'EUR');
 
   const PRICE = 119;
   const COMPARE_AT = 249;
