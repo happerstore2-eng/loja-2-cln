@@ -370,8 +370,8 @@ const UpsellCarousel = () => {
 
 /* ── Cart Item ── */
 const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
-  const { updateQuantity, removeItem, addItem } = useCartStore();
-  const price = getCartItemUnitPrice(item);
+  const { updateQuantity, removeItem, addItem, items: allItems } = useCartStore();
+  const price = getCartItemUnitPrice(item, allItems);
   const lineTotal = price * item.quantity;
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
