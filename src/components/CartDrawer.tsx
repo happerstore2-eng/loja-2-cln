@@ -889,13 +889,18 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              {items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'))
-                ? <ValueIncentiveBar subtotal={totalPrice} />
-                : <IncentiveBar
-                    totalItems={totalItems}
-                    showCloudMaxOffer={items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'))}
-                  />
-              }
+              {(() => {
+                const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
+                const hasCloudMax = items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
+                if (hasChunta) return <ValueIncentiveBar subtotal={totalPrice} />;
+                if (hasCloudMax) {
+                  const cloudMaxPairs = items
+                    .filter(i => (i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && i.product.node.productType === 'Running Shoes')
+                    .reduce((sum, i) => sum + i.quantity, 0);
+                  return <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />;
+                }
+                return <IncentiveBar totalItems={totalItems} />;
+              })()}
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
