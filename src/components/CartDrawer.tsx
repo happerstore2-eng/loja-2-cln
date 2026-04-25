@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift, Tag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
@@ -709,21 +709,91 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
   );
 };
 
+/* ── CHUNTA Discount Tiers ── */
+const CHUNTA_TIERS = [
+  { pairs: 2, discount: 10, code: "CHUNTA1", position: 50 },
+  { pairs: 3, discount: 15, code: "CHUNTA2", position: 100 },
+];
+
+function getChuntaDiscountInfo(chuntaPairs: number) {
+  let currentDiscount = 0;
+  let currentCode: string | null = null;
+  let nextTier: typeof CHUNTA_TIERS[number] | null = null;
+  for (const tier of CHUNTA_TIERS) {
+    if (chuntaPairs >= tier.pairs) {
+      currentDiscount = tier.discount;
+      currentCode = tier.code;
+    } else if (!nextTier) {
+      nextTier = tier;
+    }
+  }
+  const progress = chuntaPairs >= 3 ? 100 : chuntaPairs >= 2 ? 50 : (chuntaPairs / 2) * 50;
+  return { currentDiscount, currentCode, nextTier, progress };
+}
+
+const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
+  const { currentDiscount, nextTier, progress } = getChuntaDiscountInfo(chuntaPairs);
+  const pairsNeeded = nextTier ? nextTier.pairs - chuntaPairs : 0;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {currentDiscount > 0 && !nextTier
+          ? `🎉 ${currentDiscount}% OFF unlocked!`
+          : nextTier
+            ? `Add ${pairsNeeded} more pair${pairsNeeded !== 1 ? "s" : ""} to unlock ${nextTier.discount}% OFF`
+            : "Add pairs to unlock discounts!"}
+      </p>
+      <div className="relative h-1.5 bg-background rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+          style={{ width: `${Math.min(progress, 100)}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+        />
+        {CHUNTA_TIERS.map((tier) => (
+          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${chuntaPairs >= tier.pairs ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"}`}>
+              <Tag className="w-2.5 h-2.5" />
+            </div>
+            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${chuntaPairs >= tier.pairs ? "text-foreground" : "text-muted-foreground"}`}>
+              {tier.discount}% OFF
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="h-4" />
+    </div>
+  );
+};
+
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item, items) * item.quantity, 0);
   const useEuro = shouldShowCartInGbp(items);
-  const finalPrice = totalPrice;
 
   const cloudMaxPairs = items
     .filter((i) => (i.product.node.handle || '').startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const showCloudMaxIncentive = cloudMaxPairs > 0;
 
+  const chuntaPairs = items
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showChuntaIncentive = chuntaPairs > 0;
+  const { currentDiscount: chuntaDiscountPct, currentCode: chuntaCode } = getChuntaDiscountInfo(chuntaPairs);
+  const chuntaSubtotal = items
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
+  const chuntaSavings = chuntaSubtotal * (chuntaDiscountPct / 100);
+  const finalPrice = totalPrice - chuntaSavings;
+
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
+    let checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl && chuntaCode) {
+      const sep = checkoutUrl.includes('?') ? '&' : '?';
+      checkoutUrl = `${checkoutUrl}${sep}discount=${chuntaCode}`;
+    }
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
@@ -766,6 +836,7 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+                {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
@@ -774,9 +845,22 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                {chuntaSavings > 0 && (
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="font-semibold text-muted-foreground">
+                      Discount {chuntaCode ? `(${chuntaCode} · ${chuntaDiscountPct}%)` : ""}
+                    </span>
+                    <span className="font-bold" style={{ color: "#389458" }}>
+                      −{formatCartPrice(chuntaSavings, useEuro)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
+                    {chuntaSavings > 0 && (
+                      <span className="text-xs text-muted-foreground line-through">{formatCartPrice(totalPrice, useEuro)}</span>
+                    )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
