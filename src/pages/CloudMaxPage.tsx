@@ -21,6 +21,9 @@ import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
 import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
+import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
+import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
 
 const BRAND = "PANTHARI";
 
@@ -567,6 +570,68 @@ const CloudMaxPage = () => {
                       <span className="text-[10px] text-muted-foreground">Verified Purchase</span>
                     </div>
                   )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Customer Testimonials */}
+          <section className="py-10 border-t border-border">
+            <div className="text-center mb-6">
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customers</span>
+              <h2 className="text-2xl font-extrabold mt-1">Loved by thousands</h2>
+              <div className="flex items-center justify-center gap-1 mt-2">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-orange-500 text-orange-500" />
+                ))}
+                <span className="text-xs text-muted-foreground ml-2">4.9 · 12,847 reviews</span>
+              </div>
+            </div>
+            <div className="space-y-4 max-w-lg mx-auto">
+              {[
+                {
+                  img: testimonial1,
+                  name: "Linda M.",
+                  location: "Verified Buyer · Austin, TX",
+                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds. The smartwatch was a sweet bonus too!",
+                },
+                {
+                  img: testimonial2,
+                  name: "Marcus T.",
+                  location: "Verified Buyer · Brooklyn, NY",
+                  text: "Travelled through 4 cities last month wearing only these. Zero blisters, zero foot pain. The build quality is way better than I expected for the price.",
+                },
+                {
+                  img: testimonial3,
+                  name: "Sofia R.",
+                  location: "Verified Buyer · Miami, FL",
+                  text: "Got the Lake Mint pair for my morning walks and yoga sessions. Insanely comfortable, super lightweight, and they look gorgeous on. Already ordered a second pair in black!",
+                },
+              ].map((t, i) => (
+                <div key={i} className="border border-border rounded-2xl overflow-hidden bg-card">
+                  <img
+                    src={t.img}
+                    alt={`Customer photo from ${t.name}`}
+                    width={512}
+                    height={512}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover"
+                  />
+                  <div className="p-4">
+                    <div className="flex items-center gap-1 mb-2">
+                      {[...Array(5)].map((_, j) => (
+                        <Star key={j} className="w-3.5 h-3.5 fill-orange-500 text-orange-500" />
+                      ))}
+                    </div>
+                    <p className="text-sm leading-relaxed mb-3">"{t.text}"</p>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-bold text-sm">{t.name}</div>
+                        <div className="text-[11px] text-muted-foreground">{t.location}</div>
+                      </div>
+                      <span className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">✓ VERIFIED</span>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
