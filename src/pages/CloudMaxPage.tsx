@@ -9,7 +9,7 @@ import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
 
-import cmWhiteMain from "@/assets/cloudmax/cm-white-main.jpg";
+import cmWhiteMain from "@/assets/cloudmax/cm-hero-main.jpg";
 import cmBlackAngle from "@/assets/cloudmax/cm-black-angle.jpg";
 import cmBlackPair from "@/assets/cloudmax/cm-black-pair.jpg";
 import cmWhite from "@/assets/cloudmax/cm-white-v2.webp";
