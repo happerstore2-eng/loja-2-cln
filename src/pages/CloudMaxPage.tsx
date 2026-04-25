@@ -159,7 +159,7 @@ const CloudMaxPage = () => {
       });
 
       // FREE Smartwatch Pro X gift — stable single line
-      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/cloudmax-smartwatch-gift";
+      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
       const cartState = useCartStore.getState();
       cartState.items
         .filter(it =>
