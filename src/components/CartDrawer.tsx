@@ -699,7 +699,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item) * item.quantity, 0);
+  const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item, items) * item.quantity, 0);
   const useEuro = shouldShowCartInGbp(items);
   const finalPrice = totalPrice;
 
