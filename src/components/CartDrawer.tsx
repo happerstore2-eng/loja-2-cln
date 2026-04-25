@@ -48,13 +48,13 @@ const CLOUDMAX_UPSELL_COLORS = [
 const isCloudMaxCartItem = (item: { product: ShopifyProduct }) =>
   item.product.node.handle?.startsWith('cloudmax-') || item.product.node.tags?.includes('cloudmax');
 
-const shouldShowCartInEuro = (items: Array<{ product: ShopifyProduct }>) =>
+const shouldShowCartInGbp = (items: Array<{ product: ShopifyProduct }>) =>
   items.some(isCloudMaxCartItem);
 
-const formatCartPrice = (amountUsd: number, useEuro: boolean) =>
-  useEuro ? formatPrice(amountUsd, 'EUR') : `$${amountUsd.toFixed(2)}`;
+const formatCartPrice = (amount: number, useGbp: boolean) =>
+  useGbp ? `£${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const CLOUDMAX_CART_PRICE = 119;
+const CLOUDMAX_CART_PRICE = 90;
 
 const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) =>
   item.product.node.handle?.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes'
