@@ -248,34 +248,33 @@ export function buildCheckoutPermalink(
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
-  // Build cart query params
+  // Build checkout query params. No discount codes are added here.
   const queryParts: string[] = [];
   if (hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
-    // Cloud Max always forces EUR
-    queryParts.push('currency=EUR');
+    queryParts.push('currency=EUR', 'skip_shop_pay=true');
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
 
-  // CHUNTA: CHUNTA1 with 2 pairs; CHUNTA2 with 3+ pairs
-  const chuntaQty = items
-    .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
-    .reduce((sum, item) => sum + item.quantity, 0);
-  if (!hasMndProduct && !hasCloudMaxProduct && chuntaQty >= 1) {
-    const discounts: string[] = [];
-    if (chuntaQty >= 3) discounts.push('CHUNTA2');
-    else if (chuntaQty === 2) discounts.push('CHUNTA1');
-    if (discounts.length > 0) queryParts.push(`discount=${discounts.join(',')}`);
+  if (hasCloudMaxProduct) {
+    const checkoutParams = [
+      ...items.map(item => {
+        const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+        const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+        return `updates[${numericId}]=${item.quantity}`;
+      }),
+      ...queryParts,
+    ].join('&');
+    const finalUrl = `https://${domain}/checkout?${checkoutParams}`;
+    console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
+    return finalUrl;
   }
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
-
-  // Shopify cart permalink — auto-redirects to checkout (302). Cloud Max uses /checkout/ directly.
-  const cartPath = hasCloudMaxProduct ? 'checkout' : 'cart';
-  const finalUrl = `https://${domain}/${cartPath}/${lineItems}${params}`;
-  console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
+  const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
+  console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
   return finalUrl;
 }
 
