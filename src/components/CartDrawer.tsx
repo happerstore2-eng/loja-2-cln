@@ -683,6 +683,32 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   );
 };
 
+/* ── Cloud Max Incentive Bar (single achievement: extra pair £59) ── */
+const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
+  const unlocked = cloudMaxPairs >= 2;
+  const progress = unlocked ? 100 : 50;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {unlocked
+          ? "🎉 You unlocked an extra pair for just £59!"
+          : "Get your 2nd pair for just £59 🔥"}
+      </p>
+      <div className="relative h-2 bg-background rounded-full overflow-hidden">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+          style={{ width: `${progress}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+        />
+      </div>
+      <div className="flex justify-between mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span>1 pair</span>
+        <span className={unlocked ? "text-foreground" : ""}>2nd pair £59 {unlocked ? "✓" : ""}</span>
+      </div>
+    </div>
+  );
+};
+
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
@@ -690,6 +716,11 @@ export const CartDrawer = () => {
   const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item, items) * item.quantity, 0);
   const useEuro = shouldShowCartInGbp(items);
   const finalPrice = totalPrice;
+
+  const cloudMaxPairs = items
+    .filter((i) => (i.product.node.handle || '').startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showCloudMaxIncentive = cloudMaxPairs > 0;
 
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
@@ -735,6 +766,7 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+                {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
