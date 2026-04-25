@@ -745,6 +745,9 @@ export const CartDrawer = () => {
                 ? <ValueIncentiveBar subtotal={totalPrice} />
                 : <IncentiveBar totalItems={totalItems} />
               }
+              {items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && (
+                <CloudMaxPromoBar />
+              )}
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
