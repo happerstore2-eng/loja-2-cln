@@ -286,7 +286,7 @@ const UpsellCarousel = () => {
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
           const isGift = p.node.productType === "Gift" || price === 0;
-          const useEuro = shouldShowCartInEuro(cartItems) || p.node.handle?.startsWith('cloudmax-');
+          const useEuro = shouldShowCartInGbp(cartItems) || p.node.handle?.startsWith('cloudmax-');
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
