@@ -30,7 +30,7 @@ const COLORS = [
   { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint" },
   { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray" },
   { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown" },
-  { id: "white-glide", name: "Cloud Glide", image: cmWhiteGlide, handle: "cloudmax-cloud-glide" },
+  
 ];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
