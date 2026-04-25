@@ -548,35 +548,6 @@ const CloudMaxPage = () => {
             </div>
           </section>
 
-          {/* Reviews */}
-          <section className="py-10 border-t border-border">
-            <div className="text-center mb-6">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">REVIEWS</span>
-              <h2 className="text-2xl font-extrabold mt-1">Real Comfort Stories</h2>
-              <div className="flex justify-center mt-2"><StarRow rating="4.9" count="3,127 reviews" /></div>
-            </div>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-              {reviews.map((r, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden p-4">
-                  <div className="flex items-center gap-0.5 mb-2">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />)}
-                  </div>
-                  <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="font-bold">{r.name}</span>
-                    <span>{r.date}</span>
-                  </div>
-                  {r.verified && (
-                    <div className="flex items-center gap-1 mt-1.5">
-                      <Check className="w-3 h-3 text-green-500" />
-                      <span className="text-[10px] text-muted-foreground">Verified Purchase</span>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* Customer Testimonials */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
