@@ -142,13 +142,13 @@ const UpsellCarousel = () => {
           const sizeNorm = selectedSize.replace(/^US\s*/i, '');
 
           const cmShoeUpsells: ShopifyProduct[] = CLOUDMAX_UPSELL_COLORS
-            .filter(c => !cartItems.some(it => it.product.node.handle === c.handle))
+            .filter(c => !cartItems.some(it => it.product.node.handle === c.handle || it.product.node.handle === `cloudmax-upsell-${c.id}`))
             .map(c => ({
               node: {
                 id: `cloudmax-upsell-${c.id}`,
                 title: `Cloud Max — ${c.name}`,
                 description: "Maximum Comfort Sneaker",
-                handle: c.handle,
+                handle: `cloudmax-upsell-${c.id}`,
                 vendor: "PANTHARI",
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
