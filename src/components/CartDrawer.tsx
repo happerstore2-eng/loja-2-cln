@@ -56,9 +56,32 @@ const formatCartPrice = (amount: number, useGbp: boolean) =>
 
 const CLOUDMAX_CART_PRICE = 90;
 
-const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) => {
+const isCloudMaxShoe = (item: { product: ShopifyProduct }) =>
+  (item.product.node.handle || '').startsWith('cloudmax-') &&
+  item.product.node.productType === 'Running Shoes' &&
+  !(item.product.node.handle || '').startsWith('cloudmax-upsell-');
+
+const isCloudMaxUpsellShoe = (item: { product: ShopifyProduct }) =>
+  (item.product.node.handle || '').startsWith('cloudmax-upsell-');
+
+const getCartItemUnitPrice = (
+  item: { product: ShopifyProduct; price: { amount: string }; variantId: string },
+  allItems?: Array<{ product: ShopifyProduct; price: { amount: string }; variantId: string }>
+) => {
   const handle = item.product.node.handle || '';
-  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-upsell-')) {
+    // Anti-burla: se NÃO houver tênis Cloud Max no preço original, o primeiro upsell assume o preço cheio
+    if (allItems) {
+      const hasFullPriceShoe = allItems.some(isCloudMaxShoe);
+      if (!hasFullPriceShoe) {
+        const firstUpsell = allItems.find(isCloudMaxUpsellShoe);
+        if (firstUpsell && firstUpsell.variantId === item.variantId) {
+          return CLOUDMAX_CART_PRICE;
+        }
+      }
+    }
+    return 59;
+  }
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
   return parseFloat(item.price.amount);
 };
