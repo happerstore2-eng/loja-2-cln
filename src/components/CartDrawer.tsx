@@ -7,7 +7,6 @@ import { externalProducts, externalProductToShopifyFormat } from "@/data/externa
 import { formatPrice } from "@/lib/currency";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
-import { useLocaleStore } from "@/stores/localeStore";
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
@@ -680,8 +679,7 @@ export const CartDrawer = () => {
   const finalPrice = totalPrice;
 
   const handleCheckout = () => {
-    const currency = useLocaleStore.getState().currency;
-    const checkoutUrl = getCheckoutUrl(currency === 'EUR' ? { currency: 'EUR' } : undefined);
+    const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
