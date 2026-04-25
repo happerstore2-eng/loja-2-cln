@@ -771,15 +771,29 @@ export const CartDrawer = () => {
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item, items) * item.quantity, 0);
   const useEuro = shouldShowCartInGbp(items);
-  const finalPrice = totalPrice;
 
   const cloudMaxPairs = items
     .filter((i) => (i.product.node.handle || '').startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const showCloudMaxIncentive = cloudMaxPairs > 0;
 
+  const chuntaPairs = items
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showChuntaIncentive = chuntaPairs > 0;
+  const { currentDiscount: chuntaDiscountPct, currentCode: chuntaCode } = getChuntaDiscountInfo(chuntaPairs);
+  const chuntaSubtotal = items
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
+  const chuntaSavings = chuntaSubtotal * (chuntaDiscountPct / 100);
+  const finalPrice = totalPrice - chuntaSavings;
+
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
+    let checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl && chuntaCode) {
+      const sep = checkoutUrl.includes('?') ? '&' : '?';
+      checkoutUrl = `${checkoutUrl}${sep}discount=${chuntaCode}`;
+    }
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
