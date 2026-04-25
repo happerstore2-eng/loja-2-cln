@@ -67,8 +67,36 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'mnd-002-grey': { '7': 43215805022298, '8': 43215805055066, '9': 43215805087834, '10': 43215805120602, '11': 43215805153370, '12': 43215805186138, '13': 43215805218906 },
   'mnd-002-black': { '7': 43215801090138, '8': 43215801122906, '9': 43215801155674, '10': 43215801188442, '11': 43215801221210, '12': 43215801253978, '13': 43215801286746 },
   'mnd-002-pink': { '7': 43215806693466, '8': 43215806726234, '9': 43215806759002, '10': 43215806791770, '11': 43215806824538, '12': 43215806857306, '13': 43215806890074 },
-  // Smartwatch Gift
+  // Smartwatch Gift (CHUNTA)
   'chunta-smartwatch': { '1': 43208643117146 },
+  // ─── Cloud Max (pantharioficialus.com) ───
+  'cloudmax-earth-brown': {
+    '7': 59407837560913, '7.5': 59407837593681, '8': 59407837626449, '8.5': 59407837659217,
+    '9': 59407837691985, '9.5': 59407837724753, '10': 59407837757521, '10.5': 59407837790289,
+    '11': 59407837823057, '11.5': 59407837855825, '12': 59407837888593, '13': 59407837921361,
+  },
+  'cloudmax-lake-mint': {
+    '7': 59407835594833, '7.5': 59407835627601, '8': 59407835660369, '8.5': 59407835693137,
+    '9': 59407835725905, '9.5': 59407835758673, '10': 59407835791441, '10.5': 59407835824209,
+    '11': 59407835856977, '11.5': 59407835889745, '12': 59407835922513, '13': 59407835955281,
+  },
+  'cloudmax-pure-white': {
+    '7': 59407835070545, '7.5': 59407835103313, '8': 59407835136081, '8.5': 59407835168849,
+    '9': 59407835201617, '9.5': 59407835234385, '10': 59407835267153, '10.5': 59407835299921,
+    '11': 59407835332689, '11.5': 59407835365457, '12': 59407835398225, '13': 59407835430993,
+  },
+  'cloudmax-volt-gray': {
+    '7': 59407836282961, '7.5': 59407836315729, '8': 59407836348497, '8.5': 59407836381265,
+    '9': 59407836414033, '9.5': 59407836446801, '10': 59407836479569, '10.5': 59407836512337,
+    '11': 59407836545105, '11.5': 59407836577873, '12': 59407836610641, '13': 59407836643409,
+  },
+  'cloudmax-stealth-black': {
+    '7': 59407834382417, '7.5': 59407834415185, '8': 59407834447953, '8.5': 59407834480721,
+    '9': 59407834513489, '9.5': 59407834546257, '10': 59407834579025, '10.5': 59407834611793,
+    '11': 59407834644561, '11.5': 59407834677329, '12': 59407834710097, '13': 59407834742865,
+  },
+  // Cloud Max free smartwatch gift bundle
+  'cloudmax-smartwatch': { '1': 59407872229457, 'Pro X': 59407872229457 },
 };
 
 /**
@@ -200,9 +228,18 @@ export function buildCheckoutPermalink(
   const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
+  const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
 
+  // Cloud Max checks out on pantharioficialus.com (EUR forced).
   // pantharisports.com is the native checkout for MND and CHUNTA. Others use ptgbrg-4e.
-  const domain = (hasMndProduct || hasChuntaProduct) ? 'pantharisports.com' : CHECKOUT_STORE_DOMAIN;
+  let domain: string;
+  if (hasCloudMaxProduct) {
+    domain = 'pantharioficialus.com';
+  } else if (hasMndProduct || hasChuntaProduct) {
+    domain = 'pantharisports.com';
+  } else {
+    domain = CHECKOUT_STORE_DOMAIN;
+  }
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
@@ -212,8 +249,11 @@ export function buildCheckoutPermalink(
 
   // Build cart query params
   const queryParts: string[] = [];
-  if (hasKirariProduct && !hasMndProduct) {
+  if (hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
+  } else if (hasCloudMaxProduct) {
+    // Cloud Max always forces EUR
+    queryParts.push('currency=EUR');
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
@@ -222,7 +262,7 @@ export function buildCheckoutPermalink(
   const chuntaQty = items
     .filter(item => item.handle?.startsWith('chunta-') && item.handle !== 'chunta-smartwatch' && item.handle !== 'chunta-sunglasses')
     .reduce((sum, item) => sum + item.quantity, 0);
-  if (!hasMndProduct && chuntaQty >= 1) {
+  if (!hasMndProduct && !hasCloudMaxProduct && chuntaQty >= 1) {
     const discounts: string[] = [];
     if (chuntaQty >= 3) discounts.push('CHUNTA2');
     else if (chuntaQty === 2) discounts.push('CHUNTA1');
