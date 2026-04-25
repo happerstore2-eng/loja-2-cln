@@ -750,11 +750,11 @@ export const CartDrawer = () => {
             <>
               {items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'))
                 ? <ValueIncentiveBar subtotal={totalPrice} />
-                : <IncentiveBar totalItems={totalItems} />
+                : <IncentiveBar
+                    totalItems={totalItems}
+                    showCloudMaxOffer={items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'))}
+                  />
               }
-              {items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && (
-                <CloudMaxPromoBar />
-              )}
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
