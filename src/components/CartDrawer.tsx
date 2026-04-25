@@ -470,6 +470,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const lineSave = (compareAt - price) * item.quantity;
   const isFree = price === 0;
 
+  // Detect smartwatch — only one allowed in cart, no quantity changes
+  const handle = item.product.node.handle || '';
+  const isSmartwatch = item.product.node.productType === 'Smartwatch' ||
+    item.product.node.tags?.includes('smartwatch') ||
+    handle.includes('smartwatch');
+
   // Available size variants from the product (for size switcher)
   const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
   const allVariants = item.product.node.variants?.edges || [];
@@ -480,10 +486,10 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     })
     .filter((v): v is { id: string; size: string; variant: any } => v !== null);
 
-  // Synthesize all CHUNTA sizes if the product only has 1 variant registered
-  const handle = item.product.node.handle || '';
+  // Synthesize all sizes if the product only has 1 variant registered (CHUNTA + Cloud Max)
   const isChunta = handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
-  if (isChunta && sizeVariants.length <= 1 && sizeOption) {
+  const isCloudMax = handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes';
+  if ((isChunta || isCloudMax) && sizeVariants.length <= 1 && sizeOption) {
     const allSizes = ['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','13'];
     sizeVariants = allSizes.map(s => ({
       id: `${handle}-size-${s}`,
@@ -498,6 +504,82 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   }
 
   const hasSizeSwitcher = !!sizeOption && sizeVariants.length > 1;
+
+  // Color switcher for sneakers (CHUNTA + Cloud Max)
+  const colorPalette = isChunta
+    ? CHUNTA_UPSELL_COLORS
+    : isCloudMax
+      ? CLOUDMAX_UPSELL_COLORS
+      : [];
+  const currentColorEntry = colorPalette.find(c => handle === c.handle);
+  const hasColorSwitcher = (isChunta || isCloudMax) && !!currentColorEntry && colorPalette.length > 1;
+
+  const handleColorChange = async (newHandle: string) => {
+    const newColor = colorPalette.find(c => c.handle === newHandle);
+    if (!newColor || newColor.handle === handle) return;
+    const qty = item.quantity;
+    const sizeVal = sizeOption?.value || '9';
+    removeItem(item.variantId);
+
+    if (isCloudMax) {
+      // Match the upsell mapping format used elsewhere in the drawer
+      const newProduct: ShopifyProduct = {
+        node: {
+          id: `cloudmax-upsell-${newColor.id}`,
+          title: `Cloud Max — ${newColor.name}`,
+          description: "Maximum Comfort Sneaker",
+          handle: newColor.handle,
+          vendor: "PANTHARI",
+          productType: "Running Shoes",
+          tags: ["cloudmax", "running"],
+          images: { edges: [{ node: { url: newColor.image, altText: newColor.name } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-${newColor.id}-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: { amount: String(compareAt || 249), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
+          options: [{ name: "Color", values: [newColor.name] }, { name: "Size", values: [sizeVal] }],
+          priceRange: { minVariantPrice: item.price },
+        },
+      } as any;
+      await addItem({
+        product: newProduct,
+        variantId: `gid://shopify/ProductVariant/cloudmax-${newColor.id}-${sizeVal}`,
+        variantTitle: sizeVal,
+        price: item.price,
+        quantity: qty,
+        selectedOptions: [
+          { name: "Color", value: newColor.name },
+          { name: "Size", value: sizeVal },
+        ],
+      });
+      return;
+    }
+
+    // CHUNTA color swap
+    const newProduct: ShopifyProduct = {
+      node: {
+        id: `chunta-${newColor.id}`,
+        title: `CHUNTA — ${newColor.name}`,
+        description: "Carbon Racing Shoe",
+        handle: newColor.handle,
+        vendor: "PANTHARI",
+        productType: "Running Shoes",
+        tags: ["chunta", "running"],
+        images: { edges: [{ node: { url: newColor.image, altText: newColor.name } }] },
+        variants: { edges: [{ node: { id: `${newColor.handle}-size-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: { amount: String(compareAt || 269), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
+        options: [{ name: "Color", values: [newColor.name] }, { name: "Size", values: [sizeVal] }],
+        priceRange: { minVariantPrice: item.price },
+      },
+    } as any;
+    await addItem({
+      product: newProduct,
+      variantId: `${newColor.handle}-size-${sizeVal}`,
+      variantTitle: sizeVal,
+      price: item.price,
+      quantity: qty,
+      selectedOptions: [
+        { name: "Color", value: newColor.name },
+        { name: "Size", value: sizeVal },
+      ],
+    });
+  };
 
   // Sunglasses color/version switcher
   const isSunglasses = item.product.node.productType === 'Sunglasses' ||
@@ -599,6 +681,13 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     });
   };
 
+  // Enforce single smartwatch in cart
+  useEffect(() => {
+    if (isSmartwatch && item.quantity > 1) {
+      updateQuantity(item.variantId, 1);
+    }
+  }, [isSmartwatch, item.quantity, item.variantId, updateQuantity]);
+
   return (
     <div className="flex gap-3 p-3 bg-secondary rounded-xl">
       {/* Image */}
@@ -612,11 +701,29 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         <div className="flex justify-between gap-2">
           <div className="min-w-0 flex-1">
             <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
-            {item.selectedOptions.filter(o => (o.name !== 'Size' || !hasSizeSwitcher) && !(isSunglasses && o.name === 'Type')).map((o) => (
+            {item.selectedOptions.filter(o =>
+              (o.name !== 'Size' || !hasSizeSwitcher) &&
+              (o.name !== 'Color' || !hasColorSwitcher) &&
+              !(isSunglasses && o.name === 'Type')
+            ).map((o) => (
               <p key={o.name} className="text-[11px] text-muted-foreground mt-0.5">
                 {o.name}: {o.value}
               </p>
             ))}
+            {hasColorSwitcher && (
+              <div className="mt-1 flex items-center gap-1">
+                <span className="text-[11px] text-muted-foreground">Color:</span>
+                <select
+                  value={currentColorEntry!.handle}
+                  onChange={(e) => handleColorChange(e.target.value)}
+                  className="text-[11px] font-semibold bg-background border border-border rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
+                >
+                  {colorPalette.map(c => (
+                    <option key={c.handle} value={c.handle}>{c.name}</option>
+                  ))}
+                </select>
+              </div>
+            )}
             {hasSizeSwitcher && (
               <div className="mt-1 flex items-center gap-1">
                 <span className="text-[11px] text-muted-foreground">Size:</span>
@@ -651,16 +758,22 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
           </button>
         </div>
         <div className="flex items-end justify-between mt-2">
-          {/* Quantity pill */}
-          <div className="flex items-center bg-background rounded-lg border border-border">
-            <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
-              <Minus className="h-3 w-3" />
-            </button>
-            <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
-            <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
-              <Plus className="h-3 w-3" />
-            </button>
-          </div>
+          {/* Quantity pill — hidden for smartwatch (limit 1) */}
+          {isSmartwatch ? (
+            <div className="text-[10px] font-semibold text-muted-foreground bg-background border border-border rounded-lg px-2.5 py-1.5">
+              Limit 1 per order
+            </div>
+          ) : (
+            <div className="flex items-center bg-background rounded-lg border border-border">
+              <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity - 1)}>
+                <Minus className="h-3 w-3" />
+              </button>
+              <span className="w-6 text-center text-xs font-semibold">{item.quantity}</span>
+              <button className="px-2.5 py-1 disabled:opacity-30" disabled={isSunglasses} onClick={() => updateQuantity(item.variantId, item.quantity + 1)}>
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+          )}
           {/* Price area */}
           <div className="text-right">
             {isFree ? (
