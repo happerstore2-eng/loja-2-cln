@@ -48,13 +48,13 @@ const CLOUDMAX_UPSELL_COLORS = [
 const isCloudMaxCartItem = (item: { product: ShopifyProduct }) =>
   item.product.node.handle?.startsWith('cloudmax-') || item.product.node.tags?.includes('cloudmax');
 
-const shouldShowCartInEuro = (items: Array<{ product: ShopifyProduct }>) =>
+const shouldShowCartInGbp = (items: Array<{ product: ShopifyProduct }>) =>
   items.some(isCloudMaxCartItem);
 
-const formatCartPrice = (amountUsd: number, useEuro: boolean) =>
-  useEuro ? formatPrice(amountUsd, 'EUR') : `$${amountUsd.toFixed(2)}`;
+const formatCartPrice = (amount: number, useGbp: boolean) =>
+  useGbp ? `£${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const CLOUDMAX_CART_PRICE = 119;
+const CLOUDMAX_CART_PRICE = 90;
 
 const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) =>
   item.product.node.handle?.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes'
@@ -286,7 +286,7 @@ const UpsellCarousel = () => {
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
           const isGift = p.node.productType === "Gift" || price === 0;
-          const useEuro = shouldShowCartInEuro(cartItems) || p.node.handle?.startsWith('cloudmax-');
+          const useEuro = shouldShowCartInGbp(cartItems) || p.node.handle?.startsWith('cloudmax-');
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
@@ -675,7 +675,7 @@ export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item) * item.quantity, 0);
-  const useEuro = shouldShowCartInEuro(items);
+  const useEuro = shouldShowCartInGbp(items);
   const finalPrice = totalPrice;
 
   const handleCheckout = () => {

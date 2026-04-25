@@ -253,7 +253,7 @@ export function buildCheckoutPermalink(
   if (hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
-    queryParts.push('currency=EUR', 'skip_shop_pay=true');
+    queryParts.push('currency=GBP', 'country=GB', 'locale=en-GB', 'skip_shop_pay=true');
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
