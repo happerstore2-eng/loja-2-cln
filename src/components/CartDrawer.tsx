@@ -766,6 +766,7 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+                {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
