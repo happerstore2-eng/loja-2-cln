@@ -43,7 +43,7 @@ const CLOUDMAX_UPSELL_COLORS = [
   { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint", variantId: "43210000000003" },
   { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray", variantId: "43210000000004" },
   { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown", variantId: "43210000000005" },
-  { id: "white-glide", name: "Cloud Glide", image: cmWhiteGlide, handle: "cloudmax-cloud-glide", variantId: "43210000000006" },
+  
 ];
 
 /* ── Discount tiers (item-based, generic) ── */
