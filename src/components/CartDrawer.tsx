@@ -709,6 +709,62 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
   );
 };
 
+/* ── CHUNTA Discount Tiers ── */
+const CHUNTA_TIERS = [
+  { pairs: 2, discount: 10, code: "CHUNTA1", position: 50 },
+  { pairs: 3, discount: 15, code: "CHUNTA2", position: 100 },
+];
+
+function getChuntaDiscountInfo(chuntaPairs: number) {
+  let currentDiscount = 0;
+  let currentCode: string | null = null;
+  let nextTier: typeof CHUNTA_TIERS[number] | null = null;
+  for (const tier of CHUNTA_TIERS) {
+    if (chuntaPairs >= tier.pairs) {
+      currentDiscount = tier.discount;
+      currentCode = tier.code;
+    } else if (!nextTier) {
+      nextTier = tier;
+    }
+  }
+  const progress = chuntaPairs >= 3 ? 100 : chuntaPairs >= 2 ? 50 : (chuntaPairs / 2) * 50;
+  return { currentDiscount, currentCode, nextTier, progress };
+}
+
+const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
+  const { currentDiscount, nextTier, progress } = getChuntaDiscountInfo(chuntaPairs);
+  const pairsNeeded = nextTier ? nextTier.pairs - chuntaPairs : 0;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {currentDiscount > 0 && !nextTier
+          ? `🎉 ${currentDiscount}% OFF unlocked!`
+          : nextTier
+            ? `Add ${pairsNeeded} more pair${pairsNeeded !== 1 ? "s" : ""} to unlock ${nextTier.discount}% OFF`
+            : "Add pairs to unlock discounts!"}
+      </p>
+      <div className="relative h-1.5 bg-background rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+          style={{ width: `${Math.min(progress, 100)}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+        />
+        {CHUNTA_TIERS.map((tier) => (
+          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${chuntaPairs >= tier.pairs ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"}`}>
+              <Tag className="w-2.5 h-2.5" />
+            </div>
+            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${chuntaPairs >= tier.pairs ? "text-foreground" : "text-muted-foreground"}`}>
+              {tier.discount}% OFF
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="h-4" />
+    </div>
+  );
+};
+
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
