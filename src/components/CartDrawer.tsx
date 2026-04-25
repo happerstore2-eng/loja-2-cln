@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ShoppingCart, Minus, Plus, Trash2, Loader2, Tag, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift } from "lucide-react";
+import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
-import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { formatPrice } from "@/lib/currency";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
@@ -56,154 +55,12 @@ const shouldShowCartInEuro = (items: Array<{ product: ShopifyProduct }>) =>
 const formatCartPrice = (amountUsd: number, useEuro: boolean) =>
   useEuro ? formatPrice(amountUsd, 'EUR') : `$${amountUsd.toFixed(2)}`;
 
-/* ── Discount tiers (item-based, generic) ── */
-const TIERS = [
-  { items: 2, discount: 10, position: 50 },
-  { items: 3, discount: 15, position: 75 },
-  { items: 4, discount: 20, position: 100 },
-];
+const CLOUDMAX_CART_PRICE = 119;
 
-function getDiscountInfo(totalItems: number) {
-  let currentDiscount = 0;
-  let nextTier: typeof TIERS[number] | null = null;
-  for (const tier of TIERS) {
-    if (totalItems >= tier.items) currentDiscount = tier.discount;
-    else { nextTier = tier; break; }
-  }
-  if (!nextTier && totalItems < TIERS[TIERS.length - 1].items) {
-    nextTier = TIERS.find(t => totalItems < t.items) || null;
-  }
-  const progress = totalItems >= 4 ? 100 : (totalItems / 4) * 100;
-  return { currentDiscount, nextTier, progress };
-}
-
-/* ── Value-based single tier (CHUNTA: $40 OFF when buying 2+ pairs) ── */
-const VALUE_TIER = { threshold: 198, discountAmount: 40 };
-
-function getValueDiscountInfo(subtotal: number) {
-  const unlocked = subtotal >= VALUE_TIER.threshold;
-  const progress = unlocked ? 100 : (subtotal / VALUE_TIER.threshold) * 100;
-  const amountNeeded = unlocked ? 0 : VALUE_TIER.threshold - subtotal;
-  return { unlocked, progress, amountNeeded, discountAmount: VALUE_TIER.discountAmount };
-}
-
-/* ── Incentive Bar (item-based, generic %-OFF tiers) ── */
-const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
-  const { currentDiscount, nextTier, progress } = getDiscountInfo(totalItems);
-  const itemsNeeded = nextTier ? nextTier.items - totalItems : 0;
-
-  return (
-    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
-      <p className="text-xs font-semibold text-center mb-2.5">
-        {currentDiscount > 0 && !nextTier
-          ? `🎉 You unlocked ${currentDiscount}% OFF!`
-          : nextTier
-            ? `You're ${itemsNeeded} away from Extra ${nextTier.discount}% OFF!`
-            : "Add items to unlock discounts!"}
-      </p>
-      <div className="relative h-1.5 bg-border rounded-full">
-        <div
-          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
-          style={{ width: `${Math.min(progress, 100)}%` }}
-        />
-        {TIERS.map((tier) => (
-          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-              totalItems >= tier.items ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
-            }`}>
-              <Tag className="w-2.5 h-2.5" />
-            </div>
-            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
-              totalItems >= tier.items ? "text-foreground" : "text-muted-foreground"
-            }`}>
-              {tier.discount}% OFF
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ── Cloud Max Incentive Bar (single tier: extra pair for $59) ── */
-const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
-  const unlocked = cloudMaxPairs >= 2;
-  const progress = unlocked ? 100 : 50;
-
-  return (
-    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
-      <p className="text-xs font-semibold text-center mb-2.5">
-        {unlocked
-          ? `🎉 You unlocked an extra pair for just $59!`
-          : `Add another Cloud Max for just $59 🔥`}
-      </p>
-      <div className="relative h-1.5 bg-border rounded-full">
-        <div
-          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
-          style={{ width: `${progress}%` }}
-        />
-        <div className="absolute" style={{ left: "100%", top: "50%", transform: "translate(-50%, -50%)" }}>
-          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-            unlocked ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
-          }`}>
-            <Tag className="w-2.5 h-2.5" />
-          </div>
-          <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
-            unlocked ? "text-foreground" : "text-muted-foreground"
-          }`}>
-            $59 EXTRA PAIR
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
-/* ── Incentive Bar (value-based, single $40 OFF tier) ── */
-const ValueIncentiveBar = ({ subtotal }: { subtotal: number }) => {
-  const { unlocked, progress, discountAmount } = getValueDiscountInfo(subtotal);
-
-  return (
-    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
-      <p className="text-xs font-semibold text-center">
-        {unlocked
-          ? `🎉 You unlocked $${discountAmount} OFF!`
-          : `Add 1 more sneaker to get $${discountAmount} OFF!`}
-      </p>
-      <div className="relative h-1.5 bg-border rounded-full mt-2.5">
-        <div
-          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
-          style={{ width: `${Math.min(progress, 100)}%` }}
-        />
-        <div className="absolute" style={{ left: "100%", top: "50%", transform: "translate(-50%, -50%)" }}>
-          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-            unlocked ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
-          }`}>
-            <Tag className="w-2.5 h-2.5" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/* ── Cloud Max promo bar (extra pair for $59) ── */
-const CloudMaxPromoBar = () => (
-  <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl px-3 py-2.5 mb-3 flex items-center gap-3">
-    <div className="w-11 h-11 rounded-lg bg-green-600 text-white flex flex-col items-center justify-center flex-shrink-0 leading-none">
-      <span className="text-[8px] font-bold">ONLY</span>
-      <span className="text-[14px] font-extrabold">$59</span>
-    </div>
-    <div className="flex-1 min-w-0">
-      <p className="text-[12px] font-bold leading-tight">Add another Cloud Max pair 🔥</p>
-      <p className="text-[10px] text-muted-foreground">
-        <span className="line-through">$119</span>{" "}
-        <span className="text-green-700 font-bold">just $59</span> — pick any color below
-      </p>
-    </div>
-  </div>
-);
+const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) =>
+  item.product.node.handle?.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes'
+    ? CLOUDMAX_CART_PRICE
+    : parseFloat(item.price.amount);
 
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
@@ -284,9 +141,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "119.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
                 options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
-                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "119.00", currencyCode: "USD" } },
               },
             } as any));
 
@@ -457,7 +314,7 @@ const UpsellCarousel = () => {
                       <button
                         onClick={async () => {
                           if (!variant || !allowed) return;
-                          const isChuntaShoe = p.node.handle?.startsWith('chunta-') && p.node.productType === 'Running Shoes';
+                          const isMappedShoe = (p.node.handle?.startsWith('chunta-') || p.node.handle?.startsWith('cloudmax-')) && p.node.productType === 'Running Shoes';
                           await addItem({
                             product: p,
                             variantId: variant.id,
@@ -465,8 +322,8 @@ const UpsellCarousel = () => {
                             price: variant.price,
                             quantity: 1,
                             selectedOptions: variant.selectedOptions || [],
-                            isExternalProduct: !isChuntaShoe,
-                            checkoutVariantId: isChuntaShoe ? undefined : variant.id,
+                            isExternalProduct: !isMappedShoe,
+                            checkoutVariantId: isMappedShoe ? undefined : variant.id,
                           });
                         }}
                         disabled={isLoading || !allowed}
@@ -490,7 +347,7 @@ const UpsellCarousel = () => {
 /* ── Cart Item ── */
 const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
   const { updateQuantity, removeItem, addItem } = useCartStore();
-  const price = parseFloat(item.price.amount);
+  const price = getCartItemUnitPrice(item);
   const lineTotal = price * item.quantity;
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
@@ -818,7 +675,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
+  const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item) * item.quantity, 0);
   const useEuro = shouldShowCartInEuro(items);
   const finalPrice = totalPrice;
 
