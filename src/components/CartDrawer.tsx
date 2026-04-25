@@ -17,6 +17,12 @@ import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
+import cmWhite from "@/assets/cloudmax/cm-white.jpg";
+import cmBlack from "@/assets/cloudmax/cm-black.jpg";
+import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue.jpg";
+import cmGray from "@/assets/cloudmax/cm-gray.jpg";
+import cmBrown from "@/assets/cloudmax/cm-brown.jpg";
+import cmWhiteGlide from "@/assets/cloudmax/cm-white-glide.jpg";
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
@@ -30,6 +36,15 @@ const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; pr
   { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147449434" },
   { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147482202" },
   { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147514970" },
+];
+
+const CLOUDMAX_UPSELL_COLORS = [
+  { id: "white", name: "Pure White", image: cmWhite, handle: "cloudmax-pure-white", variantId: "43210000000001" },
+  { id: "black", name: "Stealth Black", image: cmBlack, handle: "cloudmax-stealth-black", variantId: "43210000000002" },
+  { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint", variantId: "43210000000003" },
+  { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray", variantId: "43210000000004" },
+  { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown", variantId: "43210000000005" },
+  { id: "white-glide", name: "Cloud Glide", image: cmWhiteGlide, handle: "cloudmax-cloud-glide", variantId: "43210000000006" },
 ];
 
 /* ── Discount tiers (item-based, generic) ── */
@@ -144,6 +159,12 @@ const UpsellCarousel = () => {
       i.product.node.productType === "Running Shoes" &&
       parseFloat(i.price.amount) >= 50
   );
+  const hasCloudMaxMain = cartItems.some(
+    (i) =>
+      i.product.node.handle?.startsWith("cloudmax-") &&
+      i.product.node.productType === "Running Shoes" &&
+      parseFloat(i.price.amount) >= 50
+  );
   const hasRingMain = cartItems.some(
     (i) => i.product.node.productType === "Ring" || i.product.node.tags?.includes("ring")
   );
@@ -151,7 +172,8 @@ const UpsellCarousel = () => {
     (i) =>
       i.isExternalProduct &&
       !i.product.node.tags?.includes("ring") &&
-      !i.product.node.handle?.startsWith("chunta-")
+      !i.product.node.handle?.startsWith("chunta-") &&
+      !i.product.node.handle?.startsWith("cloudmax-")
   );
 
   const isUpsellAllowed = useCallback(
@@ -159,10 +181,11 @@ const UpsellCarousel = () => {
       const handle = p.node.handle || "";
       const tags = p.node.tags || [];
       if (tags.includes("chunta") || handle.startsWith("chunta-")) return hasChuntaShoeMain;
+      if (tags.includes("cloudmax") || handle.startsWith("cloudmax-")) return hasCloudMaxMain;
       if (p.node.productType === "Ring" || tags.includes("ring")) return hasRingMain;
       return hasMindMain;
     },
-    [hasChuntaShoeMain, hasRingMain, hasMindMain]
+    [hasChuntaShoeMain, hasCloudMaxMain, hasRingMain, hasMindMain]
   );
 
   useEffect(() => {
@@ -176,6 +199,39 @@ const UpsellCarousel = () => {
 
         const isOnChuntaPage = window.location.pathname.includes('chunta');
         const hasChuntaItems = cartItems.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
+
+        const isOnCloudMaxPage = window.location.pathname.includes('cloud-max');
+        const hasCloudMaxItems = cartItems.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
+
+        // CLOUD MAX upsell: show other Cloud Max colorways at $59
+        if (hasCloudMaxItems || isOnCloudMaxPage) {
+          const cmCartItem = cartItems.find(i => i.product.node.handle?.startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes');
+          const selectedSize = cmCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
+            || cmCartItem?.variantTitle
+            || '9';
+          const sizeNorm = selectedSize.replace(/^US\s*/i, '');
+
+          const cmShoeUpsells: ShopifyProduct[] = CLOUDMAX_UPSELL_COLORS
+            .filter(c => !cartItems.some(it => it.product.node.handle === c.handle))
+            .map(c => ({
+              node: {
+                id: `cloudmax-upsell-${c.id}`,
+                title: `Cloud Max — ${c.name}`,
+                description: "Maximum Comfort Sneaker",
+                handle: c.handle,
+                vendor: "PANTHARI",
+                productType: "Running Shoes",
+                tags: ["cloudmax", "running"],
+                images: { edges: [{ node: { url: c.image, altText: c.name } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+              },
+            } as any));
+
+          setProducts(cmShoeUpsells);
+          return;
+        }
 
         // CHUNTA upsell: show other CHUNTA colorways + smartwatch + sunglasses
         if (hasChuntaItems || isOnChuntaPage) {

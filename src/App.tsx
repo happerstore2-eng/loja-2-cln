@@ -22,6 +22,7 @@ import BodyLiftProPage from "./pages/BodyLiftProPage.tsx";
 import QimGoJPPage from "./pages/QimGoJPPage.tsx";
 import KirariPage from "./pages/KirariPage.tsx";
 import ChuntaPage from "./pages/ChuntaPage.tsx";
+import CloudMaxPage from "./pages/CloudMaxPage.tsx";
 import NikeMind002Page from "./pages/NikeMind002Page.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -59,6 +60,7 @@ const AppContent = () => {
        <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
        <Route path="/kirari-whitening" element={<KirariPage />} />
        <Route path="/chunta" element={<ChuntaPage />} />
+       <Route path="/cloud-max" element={<CloudMaxPage />} />
        <Route path="/nike-mind-002" element={<NikeMind002Page />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
