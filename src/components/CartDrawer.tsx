@@ -839,10 +839,8 @@ export const CartDrawer = () => {
   if (hasChunta) {
     const { unlocked, discountAmount } = getValueDiscountInfo(totalPrice);
     if (unlocked) savings = discountAmount;
-  } else {
-    const { currentDiscount } = getDiscountInfo(totalItems);
-    if (currentDiscount > 0) savings = totalPrice * (currentDiscount / 100);
   }
+  // Quantity-based discounts (10/15/20%) removed per request
   const finalPrice = Math.max(0, totalPrice - savings);
 
   const handleCheckout = () => {
