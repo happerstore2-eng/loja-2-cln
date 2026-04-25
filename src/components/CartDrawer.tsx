@@ -780,7 +780,11 @@ export const CartDrawer = () => {
   const finalPrice = totalPrice;
 
   const handleCheckout = () => {
-    const checkoutUrl = getCheckoutUrl();
+    let checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl && chuntaPairs >= 3) {
+      const sep = checkoutUrl.includes('?') ? '&' : '?';
+      checkoutUrl = `${checkoutUrl}${sep}discount=CHUNTA2`;
+    }
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
