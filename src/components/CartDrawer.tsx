@@ -675,7 +675,7 @@ export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + getCartItemUnitPrice(item) * item.quantity, 0);
-  const useEuro = shouldShowCartInEuro(items);
+  const useEuro = shouldShowCartInGbp(items);
   const finalPrice = totalPrice;
 
   const handleCheckout = () => {
