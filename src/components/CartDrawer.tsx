@@ -143,6 +143,23 @@ const ValueIncentiveBar = ({ subtotal }: { subtotal: number }) => {
   );
 };
 
+/* ── Cloud Max promo bar (extra pair for $59) ── */
+const CloudMaxPromoBar = () => (
+  <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl px-3 py-2.5 mb-3 flex items-center gap-3">
+    <div className="w-11 h-11 rounded-lg bg-green-600 text-white flex flex-col items-center justify-center flex-shrink-0 leading-none">
+      <span className="text-[8px] font-bold">ONLY</span>
+      <span className="text-[14px] font-extrabold">$59</span>
+    </div>
+    <div className="flex-1 min-w-0">
+      <p className="text-[12px] font-bold leading-tight">Add another Cloud Max pair 🔥</p>
+      <p className="text-[10px] text-muted-foreground">
+        <span className="line-through">$119</span>{" "}
+        <span className="text-green-700 font-bold">just $59</span> — pick any color below
+      </p>
+    </div>
+  </div>
+);
+
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
