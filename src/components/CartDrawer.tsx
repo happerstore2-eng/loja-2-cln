@@ -140,9 +140,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "119.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
                 options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
-                priceRange: { minVariantPrice: { amount: "119.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
               },
             } as any));
 
