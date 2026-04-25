@@ -102,7 +102,34 @@ export const useCartStore = create<CartStore>()(
       },
 
       removeItem: (variantId) => {
-        const newItems = get().items.filter((i) => i.variantId !== variantId);
+        let newItems = get().items.filter((i) => i.variantId !== variantId);
+
+        // Anti-burla Cloud Max: se sobrou só upsells (sem tênis principal),
+        // converte o primeiro upsell em tênis principal (preço cheio).
+        const hasFullCloudMaxShoe = newItems.some((i) => {
+          const h = i.product?.node?.handle || '';
+          return h.startsWith('cloudmax-') && !h.startsWith('cloudmax-upsell-') && i.product?.node?.productType === 'Running Shoes';
+        });
+        const upsellIdx = newItems.findIndex((i) => (i.product?.node?.handle || '').startsWith('cloudmax-upsell-'));
+
+        if (!hasFullCloudMaxShoe && upsellIdx !== -1) {
+          const upsell = newItems[upsellIdx];
+          const oldHandle = upsell.product?.node?.handle || '';
+          const newHandle = oldHandle.replace('cloudmax-upsell-', 'cloudmax-');
+          const promoted = {
+            ...upsell,
+            product: {
+              ...upsell.product,
+              node: {
+                ...upsell.product.node,
+                handle: newHandle,
+                productType: 'Running Shoes',
+              },
+            },
+          };
+          newItems = newItems.map((it, idx) => (idx === upsellIdx ? promoted : it));
+        }
+
         set({ items: newItems });
       },
 

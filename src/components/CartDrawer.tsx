@@ -69,19 +69,7 @@ const getCartItemUnitPrice = (
   allItems?: Array<{ product: ShopifyProduct; price: { amount: string }; variantId: string }>
 ) => {
   const handle = item.product.node.handle || '';
-  if (handle.startsWith('cloudmax-upsell-')) {
-    // Anti-burla: se NÃO houver tênis Cloud Max no preço original, o primeiro upsell assume o preço cheio
-    if (allItems) {
-      const hasFullPriceShoe = allItems.some(isCloudMaxShoe);
-      if (!hasFullPriceShoe) {
-        const firstUpsell = allItems.find(isCloudMaxUpsellShoe);
-        if (firstUpsell && firstUpsell.variantId === item.variantId) {
-          return CLOUDMAX_CART_PRICE;
-        }
-      }
-    }
-    return 59;
-  }
+  if (handle.startsWith('cloudmax-upsell-')) return 59;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
   return parseFloat(item.price.amount);
 };
