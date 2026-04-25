@@ -103,12 +103,12 @@ const CloudMaxPage = () => {
 
   const countdown = useCountdown();
 
-  // Cloud Max page is always priced in EUR locally — does NOT change global currency
+  // Cloud Max page is always priced in GBP locally — does NOT change global currency
   const isEur = true;
-  const fmt = (amountUsd: number) => formatPrice(amountUsd, 'EUR');
+  const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 
-  const PRICE = 119;
-  const COMPARE_AT = 249;
+  const PRICE = 90;
+  const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
   const color = COLORS.find(c => c.id === selectedColor)!;
