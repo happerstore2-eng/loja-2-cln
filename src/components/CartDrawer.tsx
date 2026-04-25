@@ -56,10 +56,12 @@ const formatCartPrice = (amount: number, useGbp: boolean) =>
 
 const CLOUDMAX_CART_PRICE = 90;
 
-const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) =>
-  item.product.node.handle?.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes'
-    ? CLOUDMAX_CART_PRICE
-    : parseFloat(item.price.amount);
+const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) => {
+  const handle = item.product.node.handle || '';
+  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
+  return parseFloat(item.price.amount);
+};
 
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
@@ -140,9 +142,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "119.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
                 options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
-                priceRange: { minVariantPrice: { amount: "119.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
               },
             } as any));
 
