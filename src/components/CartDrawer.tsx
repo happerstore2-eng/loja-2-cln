@@ -781,19 +781,10 @@ export const CartDrawer = () => {
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const showChuntaIncentive = chuntaPairs > 0;
-  const { currentDiscount: chuntaDiscountPct, currentCode: chuntaCode } = getChuntaDiscountInfo(chuntaPairs);
-  const chuntaSubtotal = items
-    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
-    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
-  const chuntaSavings = chuntaSubtotal * (chuntaDiscountPct / 100);
-  const finalPrice = totalPrice - chuntaSavings;
+  const finalPrice = totalPrice;
 
   const handleCheckout = () => {
-    let checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl && chuntaCode) {
-      const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}discount=${chuntaCode}`;
-    }
+    const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
