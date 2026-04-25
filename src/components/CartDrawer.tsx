@@ -17,6 +17,12 @@ import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
+import cmWhite from "@/assets/cloudmax/cm-white.jpg";
+import cmBlack from "@/assets/cloudmax/cm-black.jpg";
+import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue.jpg";
+import cmGray from "@/assets/cloudmax/cm-gray.jpg";
+import cmBrown from "@/assets/cloudmax/cm-brown.jpg";
+import cmWhiteGlide from "@/assets/cloudmax/cm-white-glide.jpg";
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
