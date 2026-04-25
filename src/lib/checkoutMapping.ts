@@ -272,8 +272,9 @@ export function buildCheckoutPermalink(
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
 
-  // Shopify cart permalink — auto-redirects to checkout (302)
-  const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
+  // Shopify cart permalink — auto-redirects to checkout (302). Cloud Max uses /checkout/ directly.
+  const cartPath = hasCloudMaxProduct ? 'checkout' : 'cart';
+  const finalUrl = `https://${domain}/${cartPath}/${lineItems}${params}`;
   console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, chuntaQty, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
   return finalUrl;
 }
