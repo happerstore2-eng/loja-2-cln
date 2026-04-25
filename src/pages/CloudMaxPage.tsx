@@ -159,7 +159,7 @@ const CloudMaxPage = () => {
       });
 
       // FREE Smartwatch Pro X gift — stable single line
-      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/cloudmax-smartwatch-gift";
+      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
       const cartState = useCartStore.getState();
       cartState.items
         .filter(it =>
@@ -180,7 +180,7 @@ const CloudMaxPage = () => {
           tags: ["gift", "smartwatch", "cloudmax"],
           priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
           images: { edges: [{ node: { url: smartwatchProX, altText: "Smartwatch Pro X — FREE Gift" } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-smartwatch-gift`, title: "Pro X", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "199.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Model", value: "Pro X" }] } }] },
+          variants: { edges: [{ node: { id: STABLE_SW_VARIANT_ID, title: "Pro X", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "199.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Model", value: "Pro X" }] } }] },
           options: [{ name: "Model", values: ["Pro X"] }],
         },
       };

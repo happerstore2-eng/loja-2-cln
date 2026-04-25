@@ -14,6 +14,7 @@ const LEGACY_VARIANT_ID_REMAP: Record<string, string> = {
   '4447994740826': '43209147449434',
   '4447994773594': '43209147482202',
   '4447994806362': '43209147514970',
+  'cloudmax-smartwatch-gift': '59407872229457',
 };
 
 // display handle -> checkout handle (for reference)
