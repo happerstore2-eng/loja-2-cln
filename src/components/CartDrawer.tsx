@@ -56,10 +56,12 @@ const formatCartPrice = (amount: number, useGbp: boolean) =>
 
 const CLOUDMAX_CART_PRICE = 90;
 
-const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) =>
-  item.product.node.handle?.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes'
-    ? CLOUDMAX_CART_PRICE
-    : parseFloat(item.price.amount);
+const getCartItemUnitPrice = (item: { product: ShopifyProduct; price: { amount: string } }) => {
+  const handle = item.product.node.handle || '';
+  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
+  return parseFloat(item.price.amount);
+};
 
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
