@@ -12,12 +12,11 @@ import { formatPrice } from "@/lib/currency";
 import cmWhiteMain from "@/assets/cloudmax/cm-white-main.jpg";
 import cmBlackAngle from "@/assets/cloudmax/cm-black-angle.jpg";
 import cmBlackPair from "@/assets/cloudmax/cm-black-pair.jpg";
-import cmWhite from "@/assets/cloudmax/cm-white.jpg";
-import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue.jpg";
-import cmGray from "@/assets/cloudmax/cm-gray.jpg";
-import cmBrown from "@/assets/cloudmax/cm-brown.jpg";
-import cmBlack from "@/assets/cloudmax/cm-black.jpg";
-import cmWhiteGlide from "@/assets/cloudmax/cm-white-glide.jpg";
+import cmWhite from "@/assets/cloudmax/cm-white-v2.webp";
+import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue-v2.webp";
+import cmGray from "@/assets/cloudmax/cm-gray-v2.webp";
+import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
+import cmBlack from "@/assets/cloudmax/cm-black-v2.webp";
 import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
 import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
@@ -31,7 +30,7 @@ const COLORS = [
   { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint" },
   { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray" },
   { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown" },
-  { id: "white-glide", name: "Cloud Glide", image: cmWhiteGlide, handle: "cloudmax-cloud-glide" },
+  
 ];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
