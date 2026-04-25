@@ -709,58 +709,54 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
   );
 };
 
-/* ── CHUNTA Discount Tiers ── */
-const CHUNTA_TIERS = [
-  { pairs: 2, discount: 10, code: "CHUNTA1", position: 50 },
-  { pairs: 3, discount: 15, code: "CHUNTA2", position: 100 },
-];
+/* ── CHUNTA Limited-Time Offer Bar (10-min countdown) ── */
+const CHUNTA_OFFER_DURATION_MS = 10 * 60 * 1000; // 10 minutes
+const CHUNTA_OFFER_KEY = "chunta_offer_deadline";
 
-function getChuntaDiscountInfo(chuntaPairs: number) {
-  let currentDiscount = 0;
-  let currentCode: string | null = null;
-  let nextTier: typeof CHUNTA_TIERS[number] | null = null;
-  for (const tier of CHUNTA_TIERS) {
-    if (chuntaPairs >= tier.pairs) {
-      currentDiscount = tier.discount;
-      currentCode = tier.code;
-    } else if (!nextTier) {
-      nextTier = tier;
+const ChuntaIncentiveBar = ({ chuntaPairs: _chuntaPairs }: { chuntaPairs: number }) => {
+  const [remaining, setRemaining] = useState(CHUNTA_OFFER_DURATION_MS);
+
+  useEffect(() => {
+    let deadline = parseInt(localStorage.getItem(CHUNTA_OFFER_KEY) || "0", 10);
+    const now = Date.now();
+    if (!deadline || deadline < now) {
+      deadline = now + CHUNTA_OFFER_DURATION_MS;
+      localStorage.setItem(CHUNTA_OFFER_KEY, String(deadline));
     }
-  }
-  const progress = chuntaPairs >= 3 ? 100 : chuntaPairs >= 2 ? 50 : (chuntaPairs / 2) * 50;
-  return { currentDiscount, currentCode, nextTier, progress };
-}
+    const tick = () => {
+      const diff = deadline - Date.now();
+      if (diff <= 0) {
+        const next = Date.now() + CHUNTA_OFFER_DURATION_MS;
+        localStorage.setItem(CHUNTA_OFFER_KEY, String(next));
+        deadline = next;
+        setRemaining(CHUNTA_OFFER_DURATION_MS);
+      } else {
+        setRemaining(diff);
+      }
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
 
-const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
-  const { currentDiscount, nextTier, progress } = getChuntaDiscountInfo(chuntaPairs);
-  const pairsNeeded = nextTier ? nextTier.pairs - chuntaPairs : 0;
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+  const mm = String(minutes).padStart(2, "0");
+  const ss = String(seconds).padStart(2, "0");
 
   return (
-    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
-      <p className="text-xs font-semibold text-center mb-2.5">
-        {currentDiscount > 0 && !nextTier
-          ? `🎉 ${currentDiscount}% OFF unlocked!`
-          : nextTier
-            ? `Add ${pairsNeeded} more pair${pairsNeeded !== 1 ? "s" : ""} to unlock ${nextTier.discount}% OFF`
-            : "Add pairs to unlock discounts!"}
-      </p>
-      <div className="relative h-1.5 bg-background rounded-full">
-        <div
-          className="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
-          style={{ width: `${Math.min(progress, 100)}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
-        />
-        {CHUNTA_TIERS.map((tier) => (
-          <div key={tier.discount} className="absolute" style={{ left: `${tier.position}%`, top: "50%", transform: "translate(-50%, -50%)" }}>
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${chuntaPairs >= tier.pairs ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"}`}>
-              <Tag className="w-2.5 h-2.5" />
-            </div>
-            <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${chuntaPairs >= tier.pairs ? "text-foreground" : "text-muted-foreground"}`}>
-              {tier.discount}% OFF
-            </span>
-          </div>
-        ))}
+    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">🔥 Limited Time Offer</p>
+          <p className="text-sm font-extrabold leading-tight mt-0.5">
+            Get another pair with $40 OFF
+          </p>
+        </div>
+        <div className="flex-shrink-0 bg-black/25 rounded-lg px-2.5 py-1.5 font-mono font-bold text-base tabular-nums tracking-wider">
+          {mm}:{ss}
+        </div>
       </div>
-      <div className="h-4" />
     </div>
   );
 };
