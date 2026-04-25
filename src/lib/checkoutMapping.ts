@@ -259,16 +259,36 @@ export function buildCheckoutPermalink(
   }
 
   if (hasCloudMaxProduct) {
+    // Consolidar: upsells do Cloud Max viram unidades extras do tênis principal (mesmo variantId).
+    const cloudMaxMainItems = items.filter(i => (i.handle || '').startsWith('cloudmax-') && !(i.handle || '').startsWith('cloudmax-upsell-'));
+    const cloudMaxUpsellQty = items
+      .filter(i => (i.handle || '').startsWith('cloudmax-upsell-'))
+      .reduce((sum, i) => sum + i.quantity, 0);
+
+    const consolidated: Array<{ variantId: string; quantity: number }> = [];
+    let extraDistributed = false;
+    cloudMaxMainItems.forEach(item => {
+      const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+      const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+      const qty = item.quantity + (!extraDistributed ? cloudMaxUpsellQty : 0);
+      extraDistributed = true;
+      consolidated.push({ variantId: numericId, quantity: qty });
+    });
+
+    // Outros itens não-cloudmax (smartwatch grátis, etc.) seguem normais.
+    const otherItems = items.filter(i => !(i.handle || '').startsWith('cloudmax-'));
+    otherItems.forEach(item => {
+      const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+      const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+      consolidated.push({ variantId: numericId, quantity: item.quantity });
+    });
+
     const checkoutParams = [
-      ...items.map(item => {
-        const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-        const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
-        return `updates[${numericId}]=${item.quantity}`;
-      }),
+      ...consolidated.map(c => `updates[${c.variantId}]=${c.quantity}`),
       ...queryParts,
     ].join('&');
     const finalUrl = `https://${domain}/checkout?${checkoutParams}`;
-    console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
+    console.log('[buildCheckoutPermalink:CloudMax]', { domain, finalUrl, consolidated });
     return finalUrl;
   }
 
