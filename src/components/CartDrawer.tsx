@@ -781,19 +781,10 @@ export const CartDrawer = () => {
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const showChuntaIncentive = chuntaPairs > 0;
-  const { currentDiscount: chuntaDiscountPct, currentCode: chuntaCode } = getChuntaDiscountInfo(chuntaPairs);
-  const chuntaSubtotal = items
-    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
-    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
-  const chuntaSavings = chuntaSubtotal * (chuntaDiscountPct / 100);
-  const finalPrice = totalPrice - chuntaSavings;
+  const finalPrice = totalPrice;
 
   const handleCheckout = () => {
-    let checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl && chuntaCode) {
-      const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}discount=${chuntaCode}`;
-    }
+    const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
@@ -845,22 +836,9 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                {chuntaSavings > 0 && (
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-semibold text-muted-foreground">
-                      Discount {chuntaCode ? `(${chuntaCode} · ${chuntaDiscountPct}%)` : ""}
-                    </span>
-                    <span className="font-bold" style={{ color: "#389458" }}>
-                      −{formatCartPrice(chuntaSavings, useEuro)}
-                    </span>
-                  </div>
-                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
-                    {chuntaSavings > 0 && (
-                      <span className="text-xs text-muted-foreground line-through">{formatCartPrice(totalPrice, useEuro)}</span>
-                    )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
