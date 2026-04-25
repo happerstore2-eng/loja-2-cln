@@ -21,6 +21,9 @@ import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
 import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
+import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
+import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
 
 const BRAND = "PANTHARI";
 
