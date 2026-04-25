@@ -846,7 +846,7 @@ export const CartDrawer = () => {
   const handleCheckout = () => {
     const currency = useLocaleStore.getState().currency;
     const checkoutUrl = getCheckoutUrl(currency === 'EUR' ? { currency: 'EUR' } : undefined);
-    if (checkoutUrl) window.open(checkoutUrl, '_blank');
+    if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
   };
 
