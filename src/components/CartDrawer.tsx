@@ -5,6 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
+import { formatPrice } from "@/lib/currency";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -31,10 +32,10 @@ const CHUNTA_UPSELL_COLORS = [
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange, handle: "chunta-sunset-blaze", variantId: "43208638824538" },
 ];
 
-const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; compareAt: string; tag: string; shopifyVariantId: string }> = [
-  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147449434" },
-  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147482202" },
-  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", compareAt: "159.00", tag: "New", shopifyVariantId: "43209147514970" },
+const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; tag: string; shopifyVariantId: string }> = [
+  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", tag: "New", shopifyVariantId: "43209147449434" },
+  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", tag: "New", shopifyVariantId: "43209147482202" },
+  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", tag: "New", shopifyVariantId: "43209147514970" },
 ];
 
 const CLOUDMAX_UPSELL_COLORS = [
@@ -45,6 +46,15 @@ const CLOUDMAX_UPSELL_COLORS = [
   { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown", variantId: "43210000000005" },
   
 ];
+
+const isCloudMaxCartItem = (item: { product: ShopifyProduct }) =>
+  item.product.node.handle?.startsWith('cloudmax-') || item.product.node.tags?.includes('cloudmax');
+
+const shouldShowCartInEuro = (items: Array<{ product: ShopifyProduct }>) =>
+  items.some(isCloudMaxCartItem);
+
+const formatCartPrice = (amountUsd: number, useEuro: boolean) =>
+  useEuro ? formatPrice(amountUsd, 'EUR') : `$${amountUsd.toFixed(2)}`;
 
 /* ── Discount tiers (item-based, generic) ── */
 const TIERS = [
@@ -274,7 +284,7 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: { amount: "249.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
                 options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
                 priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
               },
@@ -304,7 +314,7 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: { amount: "269.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
                 options: [{ name: "Size", values: [selectedSize] }],
                 priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
               },
@@ -330,7 +340,7 @@ const UpsellCarousel = () => {
                 productType: e.id.includes('smartwatch') ? "Smartwatch" : "Sunglasses",
                 tags: ["chunta", e.id.includes('smartwatch') ? "smartwatch" : "sunglasses"],
                 images: { edges: [{ node: { url: e.image, altText: e.title } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${e.shopifyVariantId}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: { amount: e.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${e.shopifyVariantId}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
                 options: [{ name: "Type", values: [e.title] }],
                 priceRange: { minVariantPrice: { amount: e.price, currencyCode: "USD" } },
               },
@@ -404,7 +414,7 @@ const UpsellCarousel = () => {
   return (
     <div className="mb-3">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">🔥 50% OFF — Complete your look</p>
+        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Complete your order</p>
         <div className="flex gap-1">
           <button onClick={() => scroll(-1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ChevronLeft className="w-3 h-3" />
@@ -419,14 +429,11 @@ const UpsellCarousel = () => {
           const variant = p.node.variants.edges[0]?.node;
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
-          const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : null;
-          const originalPrice = compareAtPrice || Math.ceil((price * 2) / 10) * 10;
-          const isGift = p.node.productType === "Gift";
-          const discountLabel = isGift ? "FREE 🎁" : price === 0 ? "FREE" : `${Math.round(((originalPrice - price) / originalPrice) * 100)}% OFF`;
+          const isGift = p.node.productType === "Gift" || price === 0;
+          const useEuro = shouldShowCartInEuro(cartItems) || p.node.handle?.startsWith('cloudmax-');
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
-              <div className={`absolute top-1.5 left-1.5 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded-full ${isGift ? "bg-orange-500 text-white" : "bg-destructive text-destructive-foreground"}`}>{discountLabel}</div>
               <div className="w-full aspect-square bg-secondary overflow-hidden">
                 {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
               </div>
@@ -434,15 +441,9 @@ const UpsellCarousel = () => {
                 <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
                 <div className="flex items-center gap-1 text-[10px] mt-0.5">
                   {isGift ? (
-                    <>
-                      <span className="font-bold text-orange-600">FREE</span>
-                      <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
-                    </>
+                    <span className="font-bold text-orange-600">FREE</span>
                   ) : (
-                    <>
-                      <span className="font-bold">${price.toFixed(2)}</span>
-                      <span className="text-muted-foreground line-through">${originalPrice.toFixed(2)}</span>
-                    </>
+                    <span className="font-bold">{formatCartPrice(price, useEuro)}</span>
                   )}
                 </div>
                 {isGift ? (
@@ -491,12 +492,8 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const { updateQuantity, removeItem, addItem } = useCartStore();
   const price = parseFloat(item.price.amount);
   const lineTotal = price * item.quantity;
-  const variantCompareAt = item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount;
-  const compareAt = variantCompareAt
-    ? parseFloat(variantCompareAt)
-    : (price > 0 ? Math.ceil((price * 1.45) / 10) * 10 : 0);
-  const lineSave = (compareAt - price) * item.quantity;
   const isFree = price === 0;
+  const useEuro = isCloudMaxCartItem(item);
 
   // Detect smartwatch — only one allowed in cart, no quantity changes
   const handle = item.product.node.handle || '';
@@ -561,7 +558,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
           productType: "Running Shoes",
           tags: ["cloudmax", "running"],
           images: { edges: [{ node: { url: newColor.image, altText: newColor.name } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-${newColor.id}-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: { amount: String(compareAt || 249), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
+          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-${newColor.id}-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
           options: [{ name: "Color", values: [newColor.name] }, { name: "Size", values: [sizeVal] }],
           priceRange: { minVariantPrice: item.price },
         },
@@ -591,7 +588,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         productType: "Running Shoes",
         tags: ["chunta", "running"],
         images: { edges: [{ node: { url: newColor.image, altText: newColor.name } }] },
-        variants: { edges: [{ node: { id: `${newColor.handle}-size-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: { amount: String(compareAt || 269), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
+        variants: { edges: [{ node: { id: `${newColor.handle}-size-${sizeVal}`, title: sizeVal, price: item.price, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
         options: [{ name: "Color", values: [newColor.name] }, { name: "Size", values: [sizeVal] }],
         priceRange: { minVariantPrice: item.price },
       },
@@ -673,7 +670,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         productType: "Sunglasses",
         tags: ["chunta", "sunglasses"],
         images: { edges: [{ node: { url: opt.image, altText: opt.title } }] },
-        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`, title: opt.title, price: { amount: opt.price, currencyCode: "USD" }, compareAtPrice: { amount: opt.compareAt, currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Type", value: opt.title }] } }] },
+        variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`, title: opt.title, price: { amount: opt.price, currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Type", value: opt.title }] } }] },
         options: [{ name: "Type", values: [opt.title] }],
         priceRange: { minVariantPrice: { amount: opt.price, currencyCode: "USD" } },
       },
@@ -805,21 +802,9 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
           {/* Price area */}
           <div className="text-right">
             {isFree ? (
-              <>
-                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
-                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
-                <p className="text-[10px] font-bold">
-                  Save <span className="text-foreground">${(compareAt * item.quantity).toFixed(2)}</span>
-                </p>
-              </>
+              <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
             ) : (
-              <>
-                <p className="text-muted-foreground line-through text-xs">${(compareAt * item.quantity).toFixed(2)}</p>
-                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>${lineTotal.toFixed(2)}</p>
-                <p className="text-[10px] font-bold">
-                  Save <span className="text-foreground">${lineSave.toFixed(2)}</span>
-                </p>
-              </>
+              <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
             )}
            </div>
         </div>
@@ -834,14 +819,8 @@ export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + parseFloat(item.price.amount) * item.quantity, 0);
-  const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
-  let savings = 0;
-  if (hasChunta) {
-    const { unlocked, discountAmount } = getValueDiscountInfo(totalPrice);
-    if (unlocked) savings = discountAmount;
-  }
-  // Quantity-based discounts (10/15/20%) removed per request
-  const finalPrice = Math.max(0, totalPrice - savings);
+  const useEuro = shouldShowCartInEuro(items);
+  const finalPrice = totalPrice;
 
   const handleCheckout = () => {
     const currency = useLocaleStore.getState().currency;
@@ -887,19 +866,6 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              {(() => {
-                const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
-                const hasCloudMax = items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
-                if (hasChunta) return <ValueIncentiveBar subtotal={totalPrice} />;
-                if (hasCloudMax) {
-                  const cloudMaxPairs = items
-                    .filter(i => (i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && i.product.node.productType === 'Running Shoes')
-                    .reduce((sum, i) => sum + i.quantity, 0);
-                  return <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />;
-                }
-                return <IncentiveBar totalItems={totalItems} />;
-              })()}
-
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
@@ -911,10 +877,7 @@ export const CartDrawer = () => {
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
-                    {savings > 0 && (
-                      <span className="text-xs text-muted-foreground line-through">${totalPrice.toFixed(2)}</span>
-                    )}
-                    <span className="text-xl font-extrabold">${finalPrice.toFixed(2)}</span>
+                    <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
                 <button
