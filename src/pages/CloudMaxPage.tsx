@@ -113,7 +113,15 @@ const CloudMaxPage = () => {
 
   const color = COLORS.find(c => c.id === selectedColor)!;
 
-  const heroImages = [color.image, cmAction1, cmBlackAngle, cmBlackPair, cmAction2, cmWhiteMain, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image)];
+  const heroImages = [
+    color.image,
+    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image),
+    cmAction1,
+    cmBlackAngle,
+    cmBlackPair,
+    cmAction2,
+    cmWhiteMain,
+  ];
 
   const handleAddToCart = async () => {
     setLoading(true);
