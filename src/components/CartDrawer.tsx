@@ -836,6 +836,7 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+                {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
@@ -844,9 +845,22 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                {chuntaSavings > 0 && (
+                  <div className="flex justify-between items-center text-xs">
+                    <span className="font-semibold text-muted-foreground">
+                      Discount {chuntaCode ? `(${chuntaCode} · ${chuntaDiscountPct}%)` : ""}
+                    </span>
+                    <span className="font-bold" style={{ color: "#389458" }}>
+                      −{formatCartPrice(chuntaSavings, useEuro)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
+                    {chuntaSavings > 0 && (
+                      <span className="text-xs text-muted-foreground line-through">{formatCartPrice(totalPrice, useEuro)}</span>
+                    )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
