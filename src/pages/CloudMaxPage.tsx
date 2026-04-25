@@ -103,11 +103,7 @@ const CloudMaxPage = () => {
 
   const countdown = useCountdown();
 
-  const currency = useLocaleStore((s) => s.currency);
-  const setCurrency = useLocaleStore((s) => s.setCurrency);
-  // Force EUR on Cloud Max page (page price + cart + checkout)
-  useEffect(() => { setCurrency('EUR'); }, [setCurrency]);
-
+  // Cloud Max page is always priced in EUR locally — does NOT change global currency
   const isEur = true;
   const fmt = (amountUsd: number) => formatPrice(amountUsd, 'EUR');
 
