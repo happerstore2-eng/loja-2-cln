@@ -77,8 +77,8 @@ function getValueDiscountInfo(subtotal: number) {
   return { unlocked, progress, amountNeeded, discountAmount: VALUE_TIER.discountAmount };
 }
 
-/* ── Incentive Bar (item-based) ── */
-const IncentiveBar = ({ totalItems, showCloudMaxOffer = false }: { totalItems: number; showCloudMaxOffer?: boolean }) => {
+/* ── Incentive Bar (item-based, generic %-OFF tiers) ── */
+const IncentiveBar = ({ totalItems }: { totalItems: number }) => {
   const { currentDiscount, nextTier, progress } = getDiscountInfo(totalItems);
   const itemsNeeded = nextTier ? nextTier.items - totalItems : 0;
 
@@ -91,13 +91,6 @@ const IncentiveBar = ({ totalItems, showCloudMaxOffer = false }: { totalItems: n
             ? `You're ${itemsNeeded} away from Extra ${nextTier.discount}% OFF!`
             : "Add items to unlock discounts!"}
       </p>
-      {showCloudMaxOffer && (
-        <p className="text-[11px] text-center font-bold mb-2.5">
-          🔥 Add another Cloud Max for just{" "}
-          <span className="text-foreground">$59</span>{" "}
-          <span className="text-muted-foreground line-through font-normal">$119</span>
-        </p>
-      )}
       <div className="relative h-1.5 bg-border rounded-full">
         <div
           className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
@@ -121,6 +114,41 @@ const IncentiveBar = ({ totalItems, showCloudMaxOffer = false }: { totalItems: n
     </div>
   );
 };
+
+/* ── Cloud Max Incentive Bar (single tier: extra pair for $59) ── */
+const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
+  const unlocked = cloudMaxPairs >= 2;
+  const progress = unlocked ? 100 : 50;
+
+  return (
+    <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
+      <p className="text-xs font-semibold text-center mb-2.5">
+        {unlocked
+          ? `🎉 You unlocked an extra pair for just $59!`
+          : `Add another Cloud Max for just $59 🔥`}
+      </p>
+      <div className="relative h-1.5 bg-border rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all duration-500"
+          style={{ width: `${progress}%` }}
+        />
+        <div className="absolute" style={{ left: "100%", top: "50%", transform: "translate(-50%, -50%)" }}>
+          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+            unlocked ? "bg-foreground border-foreground text-background" : "bg-background border-border text-muted-foreground"
+          }`}>
+            <Tag className="w-2.5 h-2.5" />
+          </div>
+          <span className={`absolute top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold whitespace-nowrap ${
+            unlocked ? "text-foreground" : "text-muted-foreground"
+          }`}>
+            $59 EXTRA PAIR
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 
 /* ── Incentive Bar (value-based, single $40 OFF tier) ── */
 const ValueIncentiveBar = ({ subtotal }: { subtotal: number }) => {
@@ -861,13 +889,18 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              {items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'))
-                ? <ValueIncentiveBar subtotal={totalPrice} />
-                : <IncentiveBar
-                    totalItems={totalItems}
-                    showCloudMaxOffer={items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'))}
-                  />
-              }
+              {(() => {
+                const hasChunta = items.some(i => i.product.node.handle?.startsWith('chunta-') || i.product.node.tags?.includes('chunta'));
+                const hasCloudMax = items.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
+                if (hasChunta) return <ValueIncentiveBar subtotal={totalPrice} />;
+                if (hasCloudMax) {
+                  const cloudMaxPairs = items
+                    .filter(i => (i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax')) && i.product.node.productType === 'Running Shoes')
+                    .reduce((sum, i) => sum + i.quantity, 0);
+                  return <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />;
+                }
+                return <IncentiveBar totalItems={totalItems} />;
+              })()}
 
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {items.map((item) => (
