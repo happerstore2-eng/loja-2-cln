@@ -71,6 +71,12 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 59;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
+  // CHUNTA: normalize prices — main shoes $99, upsells $59
+  if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
+    const variantId = item.variantId || '';
+    const isUpsell = variantId.includes('upsell-');
+    return isUpsell ? 59 : 99;
+  }
   return parseFloat(item.price.amount);
 };
 
