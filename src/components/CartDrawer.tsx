@@ -183,9 +183,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
                 options: [{ name: "Size", values: [selectedSize] }],
-                priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
               },
             } as any));
 
