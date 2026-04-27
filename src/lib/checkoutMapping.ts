@@ -98,6 +98,8 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   },
   // Cloud Max free smartwatch gift bundle
   'cloudmax-smartwatch': { '1': 59407872229457, 'Pro X': 59407872229457 },
+  // CelluLift Pro
+  'cellulift-pro': { 'Pearl White': 43282144690266, 'Default': 43282144690266 },
 };
 
 /**
@@ -230,13 +232,14 @@ export function buildCheckoutPermalink(
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
+  const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
 
   // Cloud Max checks out on pantharioficialus.com (EUR forced).
-  // pantharisports.com is the native checkout for MND and CHUNTA. Others use ptgbrg-4e.
+  // pantharisports.com is the native checkout for MND, CHUNTA and CelluLift. Others use ptgbrg-4e.
   let domain: string;
   if (hasCloudMaxProduct) {
     domain = 'pantharioficialus.com';
-  } else if (hasMndProduct || hasChuntaProduct) {
+  } else if (hasMndProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharisports.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
