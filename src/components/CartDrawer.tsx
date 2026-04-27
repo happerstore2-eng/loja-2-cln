@@ -54,7 +54,7 @@ const shouldShowCartInGbp = (items: Array<{ product: ShopifyProduct }>) =>
 const formatCartPrice = (amount: number, useGbp: boolean) =>
   useGbp ? `£${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const CLOUDMAX_CART_PRICE = 90;
+const CLOUDMAX_CART_PRICE = 99;
 
 const isCloudMaxShoe = (item: { product: ShopifyProduct }) =>
   (item.product.node.handle || '').startsWith('cloudmax-') &&
