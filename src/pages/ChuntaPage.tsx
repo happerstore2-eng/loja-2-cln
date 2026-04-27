@@ -246,45 +246,7 @@ const ChuntaPage = () => {
         });
       }
 
-      const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
-      // Stable variantId so only ONE sunglasses gift line ever exists in the cart.
-      // Remove any previously-added sunglasses gift (any color) before adding the new one.
-      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
-      const cartState = useCartStore.getState();
-      cartState.items
-        .filter(it =>
-          it.product.node.handle === "chunta-sunglasses" ||
-          (it.product.node.tags?.includes("sunglasses") && it.product.node.tags?.includes("gift")) ||
-          it.variantId === STABLE_SG_VARIANT_ID
-        )
-        .forEach(it => cartState.removeItem(it.variantId));
-
-      const sunglassesFormat = {
-        node: {
-          id: "gid://external/chunta-sunglasses-gift",
-          title: "Performance Running Sunglasses",
-          description: "FREE Gift",
-          handle: "chunta-sunglasses",
-          vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "sunglasses", "chunta"],
-          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${sgColor.variantId}`, title: sgColor.name, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "59.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: sgColor.name }] } }] },
-          options: [{ name: "Color", values: [sgColor.name] }],
-        },
-      };
-
-      await addItem({
-        product: sunglassesFormat,
-        variantId: STABLE_SG_VARIANT_ID,
-        checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
-        variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
-        price: { amount: "0", currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [{ name: "Color", value: sgColor.name }],
-        isExternalProduct: true,
-      });
+      // Sunglasses gift removed
 
       const unitSummary = units.map(u => {
         const c = COLORS.find(x => x.id === u.color)!;
