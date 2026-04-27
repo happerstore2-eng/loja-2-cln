@@ -108,8 +108,10 @@ const UpsellCarousel = () => {
     (i) =>
       i.isExternalProduct &&
       !i.product.node.tags?.includes("ring") &&
+      !i.product.node.tags?.includes("cellulift") &&
       !i.product.node.handle?.startsWith("chunta-") &&
-      !i.product.node.handle?.startsWith("cloudmax-")
+      !i.product.node.handle?.startsWith("cloudmax-") &&
+      !i.product.node.handle?.startsWith("cellulift")
   );
 
   const isUpsellAllowed = useCallback(
@@ -129,7 +131,14 @@ const UpsellCarousel = () => {
       try {
         const cartIds = cartItems.map(i => i.product.node.id);
         const hasRingItems = cartItems.some(i => i.product.node.productType === 'Ring' || i.product.node.tags?.includes('ring'));
-        const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring'));
+        const isOnCelluLiftPage = window.location.pathname.includes('cellulift');
+        const hasCelluLiftItems = cartItems.some(i => i.product.node.handle?.startsWith('cellulift') || i.product.node.tags?.includes('cellulift'));
+        // CelluLift: no upsells at all (must run before mind/external check)
+        if (isOnCelluLiftPage || hasCelluLiftItems) {
+          setProducts([]);
+          return;
+        }
+        const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring') && !i.product.node.tags?.includes('cellulift') && !i.product.node.handle?.startsWith('cellulift'));
         const isOnMindPage = window.location.pathname.includes('nike-mind');
         const isOnRingPage = window.location.pathname.includes('ring');
 
@@ -263,13 +272,6 @@ const UpsellCarousel = () => {
           return;
         }
 
-        // CelluLift page: no upsells (no shoes, no extras)
-        const isOnCelluLiftPage = window.location.pathname.includes('cellulift');
-        const hasCelluLiftItems = cartItems.some(i => i.product.node.handle?.startsWith('cellulift') || i.product.node.tags?.includes('cellulift'));
-        if (isOnCelluLiftPage || hasCelluLiftItems) {
-          setProducts([]);
-          return;
-        }
 
         // Otherwise show home + shopify products
         const homeUpsells: ShopifyProduct[] = homeProducts
@@ -687,7 +689,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
             {isFree ? (
               <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
             ) : (
-              <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
+              <div className="flex flex-col items-end leading-tight">
+                {(handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) && (
+                  <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>
+                )}
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
+              </div>
             )}
            </div>
         </div>
