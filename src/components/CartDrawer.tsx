@@ -689,7 +689,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   );
 };
 
-/* ── Cloud Max Incentive Bar (single achievement: extra pair £59) ── */
+/* ── Cloud Max Incentive Bar (single achievement: extra pair £49) ── */
 const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
   const unlocked = cloudMaxPairs >= 2;
   const progress = unlocked ? 100 : 50;
@@ -698,8 +698,8 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
     <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
       <p className="text-xs font-semibold text-center mb-2.5">
         {unlocked
-          ? "🎉 You unlocked an extra pair for just £59!"
-          : "Get your 2nd pair for just £59 🔥"}
+          ? "🎉 You unlocked another pair with £30 OFF!"
+          : "Get another pair with £30 OFF 🔥"}
       </p>
       <div className="relative h-2 bg-background rounded-full overflow-hidden">
         <div
@@ -709,7 +709,7 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
       </div>
       <div className="flex justify-between mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         <span>1 pair</span>
-        <span className={unlocked ? "text-foreground" : ""}>2nd pair £59 {unlocked ? "✓" : ""}</span>
+        <span className={unlocked ? "text-foreground" : ""}>2nd pair £49 {unlocked ? "✓" : ""}</span>
       </div>
     </div>
   );
