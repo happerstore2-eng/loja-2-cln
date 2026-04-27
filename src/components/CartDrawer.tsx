@@ -263,6 +263,14 @@ const UpsellCarousel = () => {
           return;
         }
 
+        // CelluLift page: no upsells (no shoes, no extras)
+        const isOnCelluLiftPage = window.location.pathname.includes('cellulift');
+        const hasCelluLiftItems = cartItems.some(i => i.product.node.handle?.startsWith('cellulift') || i.product.node.tags?.includes('cellulift'));
+        if (isOnCelluLiftPage || hasCelluLiftItems) {
+          setProducts([]);
+          return;
+        }
+
         // Otherwise show home + shopify products
         const homeUpsells: ShopifyProduct[] = homeProducts
           .map(p => homeProductToShopifyFormat(p))
@@ -785,6 +793,13 @@ export const CartDrawer = () => {
   const showChuntaIncentive = chuntaPairs > 0;
   const finalPrice = totalPrice;
 
+  // CelluLift comparative pricing: $159 → $89 per unit
+  const celluLiftUnits = items
+    .filter((i) => (i.product.node.handle || '').startsWith('cellulift') || i.product.node.tags?.includes('cellulift'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showCelluLiftCompare = celluLiftUnits > 0;
+  const celluLiftCompareTotal = celluLiftUnits * 159;
+
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
     if (checkoutUrl && chuntaPairs >= 2) {
@@ -846,6 +861,9 @@ export const CartDrawer = () => {
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
+                    {showCelluLiftCompare && (
+                      <span className="text-sm text-muted-foreground line-through">{formatCartPrice(celluLiftCompareTotal, useEuro)}</span>
+                    )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
