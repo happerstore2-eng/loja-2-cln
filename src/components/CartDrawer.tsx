@@ -689,7 +689,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
             {isFree ? (
               <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
             ) : (
-              <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
+              <div className="flex flex-col items-end leading-tight">
+                {(handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) && (
+                  <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>
+                )}
+                <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
+              </div>
             )}
            </div>
         </div>
