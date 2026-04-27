@@ -274,6 +274,23 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
+                <button
+                  onClick={handleAddToCart}
+                  disabled={loading}
+                  className="w-full h-[56px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
+                >
+                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+                    <>
+                      <Zap className="w-4 h-4" />
+                      Add to Cart — {fmt(PRICE)}
+                    </>
+                  )}
+                </button>
+
+                <LowStockBadge seed1={71} seed2={29} />
+              </div>
+            </div>
+          </div>
 
           {/* Social proof bar */}
           <div className="flex items-center justify-center gap-6 py-5 border-y border-border text-center">
