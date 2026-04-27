@@ -131,7 +131,14 @@ const UpsellCarousel = () => {
       try {
         const cartIds = cartItems.map(i => i.product.node.id);
         const hasRingItems = cartItems.some(i => i.product.node.productType === 'Ring' || i.product.node.tags?.includes('ring'));
-        const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring'));
+        const isOnCelluLiftPage = window.location.pathname.includes('cellulift');
+        const hasCelluLiftItems = cartItems.some(i => i.product.node.handle?.startsWith('cellulift') || i.product.node.tags?.includes('cellulift'));
+        // CelluLift: no upsells at all (must run before mind/external check)
+        if (isOnCelluLiftPage || hasCelluLiftItems) {
+          setProducts([]);
+          return;
+        }
+        const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring') && !i.product.node.tags?.includes('cellulift') && !i.product.node.handle?.startsWith('cellulift'));
         const isOnMindPage = window.location.pathname.includes('nike-mind');
         const isOnRingPage = window.location.pathname.includes('ring');
 
