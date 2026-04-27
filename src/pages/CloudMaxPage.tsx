@@ -566,7 +566,7 @@ const CloudMaxPage = () => {
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — £99
+                Shop Now — £79
               </button>
             </div>
           </section>
