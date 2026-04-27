@@ -405,38 +405,6 @@ const CloudMaxPage = () => {
             </div>
           </section>
 
-          {/* FREE Smartwatch Spotlight */}
-          <section className="py-10 border-t border-border">
-            <div className="bg-gradient-to-br from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-3xl p-6 sm:p-8">
-              <div className="grid md:grid-cols-2 gap-6 items-center">
-                <div className="rounded-2xl overflow-hidden bg-background aspect-square flex items-center justify-center">
-                  <img src={smartwatchProX} alt="Smartwatch Pro X — FREE Gift" className="w-full h-full object-contain p-6" loading="lazy" />
-                </div>
-                <div>
-                  <span className="inline-block text-[10px] font-bold text-orange-600 uppercase tracking-[0.2em] bg-orange-100 px-2 py-0.5 rounded-full mb-2">FREE GIFT 🎁</span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold mb-2 leading-tight">Smartwatch Pro X</h2>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    A premium smartwatch worth <span className="line-through">$199</span> — yours <span className="text-orange-600 font-bold">FREE</span> with every Cloud Max purchase. Heart rate monitor, sleep tracking, GPS, 7-day battery and IP68 water resistance.
-                  </p>
-                  <ul className="space-y-1.5 mb-4">
-                    {["Heart rate & blood oxygen monitor", "Sleep & activity tracking", "GPS + 100+ workout modes", "7-day battery life", "Water-resistant IP68"].map((b, i) => (
-                      <li key={i} className="flex items-start gap-2 text-[13px]">
-                        <Check className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="inline-flex h-[44px] px-6 rounded-xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
-                  >
-                    <Gift className="w-4 h-4" />
-                    Claim Your Free Watch
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* Color showcase */}
           <section className="py-10 border-t border-border">
