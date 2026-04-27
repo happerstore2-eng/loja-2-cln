@@ -227,7 +227,7 @@ const CloudMaxPage = () => {
 
                 <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5" />
-                  You save {fmt(COMPARE_AT - PRICE)} + FREE Smartwatch Pro X (worth $199)!
+                  You save {fmt(COMPARE_AT - PRICE)}!
                 </div>
 
                 {/* Trust badges */}
