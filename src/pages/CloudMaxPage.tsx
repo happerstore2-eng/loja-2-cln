@@ -196,7 +196,7 @@ const CloudMaxPage = () => {
             <Timer className="w-3.5 h-3.5" />
             <span>Flash Sale ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
             <span className="mx-1">·</span>
-            <span>{discount}% OFF + FREE Smartwatch Pro X</span>
+            <span>{discount}% OFF · Limited Time</span>
           </p>
         </div>
 
