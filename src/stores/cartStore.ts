@@ -110,10 +110,10 @@ export const useCartStore = create<CartStore>()(
           const h = i.product?.node?.handle || '';
           return h.startsWith('cloudmax-') && !h.startsWith('cloudmax-upsell-') && i.product?.node?.productType === 'Running Shoes';
         });
-        const upsellIdx = newItems.findIndex((i) => (i.product?.node?.handle || '').startsWith('cloudmax-upsell-'));
+        const cmUpsellIdx = newItems.findIndex((i) => (i.product?.node?.handle || '').startsWith('cloudmax-upsell-'));
 
-        if (!hasFullCloudMaxShoe && upsellIdx !== -1) {
-          const upsell = newItems[upsellIdx];
+        if (!hasFullCloudMaxShoe && cmUpsellIdx !== -1) {
+          const upsell = newItems[cmUpsellIdx];
           const oldHandle = upsell.product?.node?.handle || '';
           const newHandle = oldHandle.replace('cloudmax-upsell-', 'cloudmax-');
           const promoted = {
@@ -127,8 +127,38 @@ export const useCartStore = create<CartStore>()(
               },
             },
           };
-          newItems = newItems.map((it, idx) => (idx === upsellIdx ? promoted : it));
+          newItems = newItems.map((it, idx) => (idx === cmUpsellIdx ? promoted : it));
         }
+
+        // Anti-burla CHUNTA: se sobrou só upsells (sem tênis principal),
+        // converte o primeiro upsell em tênis principal (preço cheio $99).
+        const isChuntaShoe = (i: typeof newItems[number]) => {
+          const h = i.product?.node?.handle || '';
+          return h.startsWith('chunta-') && i.product?.node?.productType === 'Running Shoes';
+        };
+        const isChuntaUpsell = (i: typeof newItems[number]) =>
+          isChuntaShoe(i) && (i.variantId || '').includes('upsell-');
+        const isChuntaMain = (i: typeof newItems[number]) =>
+          isChuntaShoe(i) && !(i.variantId || '').includes('upsell-');
+
+        const hasFullChuntaShoe = newItems.some(isChuntaMain);
+        const chuntaUpsellIdx = newItems.findIndex(isChuntaUpsell);
+
+        if (!hasFullChuntaShoe && chuntaUpsellIdx !== -1) {
+          const upsell = newItems[chuntaUpsellIdx];
+          const oldVariantId = upsell.variantId || '';
+          // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($99)
+          const newVariantId = oldVariantId.replace(/upsell-/g, 'main-');
+          const newCheckoutVariantId = (upsell.checkoutVariantId || '').replace(/upsell-/g, 'main-');
+          const promoted = {
+            ...upsell,
+            variantId: newVariantId,
+            checkoutVariantId: newCheckoutVariantId,
+            price: { ...upsell.price, amount: '99' },
+          };
+          newItems = newItems.map((it, idx) => (idx === chuntaUpsellIdx ? promoted : it));
+        }
+
 
         set({ items: newItems });
       },
