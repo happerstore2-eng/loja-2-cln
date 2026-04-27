@@ -272,13 +272,6 @@ const UpsellCarousel = () => {
           return;
         }
 
-        // CelluLift page: no upsells (no shoes, no extras)
-        const isOnCelluLiftPage = window.location.pathname.includes('cellulift');
-        const hasCelluLiftItems = cartItems.some(i => i.product.node.handle?.startsWith('cellulift') || i.product.node.tags?.includes('cellulift'));
-        if (isOnCelluLiftPage || hasCelluLiftItems) {
-          setProducts([]);
-          return;
-        }
 
         // Otherwise show home + shopify products
         const homeUpsells: ShopifyProduct[] = homeProducts
