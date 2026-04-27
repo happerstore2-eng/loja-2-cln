@@ -542,7 +542,7 @@ const CloudMaxPage = () => {
                 { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
                 { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked. You keep the smartwatch." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
