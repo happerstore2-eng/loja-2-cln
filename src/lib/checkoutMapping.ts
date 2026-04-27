@@ -259,28 +259,51 @@ export function buildCheckoutPermalink(
   }
 
   if (hasCloudMaxProduct) {
-    // Consolidar: upsells do Cloud Max viram unidades extras do tênis principal (mesmo variantId).
-    const cloudMaxMainItems = items.filter(i => (i.handle || '').startsWith('cloudmax-') && !(i.handle || '').startsWith('cloudmax-upsell-'));
-    const cloudMaxUpsellQty = items
-      .filter(i => (i.handle || '').startsWith('cloudmax-upsell-'))
-      .reduce((sum, i) => sum + i.quantity, 0);
-
+    // Cada item do Cloud Max (main ou upsell) vira uma linha distinta no checkout,
+    // resolvendo o variantId correto a partir do handle + tamanho.
     const consolidated: Array<{ variantId: string; quantity: number }> = [];
-    let extraDistributed = false;
-    cloudMaxMainItems.forEach(item => {
-      const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-      const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
-      const qty = item.quantity + (!extraDistributed ? cloudMaxUpsellQty : 0);
-      extraDistributed = true;
-      consolidated.push({ variantId: numericId, quantity: qty });
-    });
 
-    // Outros itens não-cloudmax (smartwatch grátis, etc.) seguem normais.
-    const otherItems = items.filter(i => !(i.handle || '').startsWith('cloudmax-'));
-    otherItems.forEach(item => {
-      const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-      const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
-      consolidated.push({ variantId: numericId, quantity: item.quantity });
+    items.forEach(item => {
+      const handle = item.handle || '';
+      const isCloudMax = handle.startsWith('cloudmax-');
+      let numericId: string | undefined;
+
+      if (isCloudMax) {
+        // Para upsell, mapeia "cloudmax-upsell-<id>" para o handle real "cloudmax-<colorMap>"
+        const realHandle = handle.replace('cloudmax-upsell-', 'cloudmax-');
+        // Map de id de cor (usado no upsell) para handle oficial
+        const UPSELL_ID_TO_HANDLE: Record<string, string> = {
+          'cloudmax-white': 'cloudmax-pure-white',
+          'cloudmax-black': 'cloudmax-stealth-black',
+          'cloudmax-lake-blue': 'cloudmax-lake-mint',
+          'cloudmax-gray': 'cloudmax-volt-gray',
+          'cloudmax-brown': 'cloudmax-earth-brown',
+        };
+        const resolvedHandle = UPSELL_ID_TO_HANDLE[realHandle] || realHandle;
+        const variants = VARIANT_MAP[resolvedHandle];
+        // Tenta extrair tamanho do variantId atual; fallback "9"
+        const rawId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+        const sizeMatch = rawId.match(/-(\d+(?:\.\d+)?)$/);
+        const sizeKey = sizeMatch ? sizeMatch[1] : '9';
+        const mapped = variants?.[sizeKey];
+        if (mapped) {
+          numericId = String(mapped);
+        } else {
+          // Fallback: usa o que já estava (pode ser numérico se for um main)
+          numericId = LEGACY_VARIANT_ID_REMAP[rawId] || rawId;
+        }
+      } else {
+        const rawId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+        numericId = LEGACY_VARIANT_ID_REMAP[rawId] || rawId;
+      }
+
+      // Agrupa quantidades de mesmo variantId
+      const existing = consolidated.find(c => c.variantId === numericId);
+      if (existing) {
+        existing.quantity += item.quantity;
+      } else {
+        consolidated.push({ variantId: numericId!, quantity: item.quantity });
+      }
     });
 
     const checkoutParams = [
