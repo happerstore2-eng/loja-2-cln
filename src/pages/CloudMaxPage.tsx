@@ -538,7 +538,7 @@ const CloudMaxPage = () => {
             <div className="max-w-lg mx-auto space-y-3">
               {[
                 { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "Is the Smartwatch Pro X really free?", a: "Yes. Every Cloud Max order ships with a free Smartwatch Pro X (worth $199). It is automatically added to your cart at $0 — no code or extra step required." },
+                { q: "How fast does shipping take?", a: "Cloud Max ships within 24 hours of your order. Standard delivery typically arrives in 5-9 business days, fully tracked, with free shipping on every order." },
                 { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
                 { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
