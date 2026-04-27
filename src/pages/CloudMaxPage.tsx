@@ -448,8 +448,8 @@ const CloudMaxPage = () => {
                     ["Memory Insole", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Free Smartwatch", true, false],
-                    ["Price", "$119", "$200+"],
+                    ["Free Shipping", true, false],
+                    ["Price", "£99", "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
