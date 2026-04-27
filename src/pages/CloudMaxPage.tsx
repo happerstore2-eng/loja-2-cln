@@ -107,7 +107,7 @@ const CloudMaxPage = () => {
   const isEur = true;
   const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 
-  const PRICE = 90;
+  const PRICE = 99;
   const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
@@ -158,7 +158,7 @@ const CloudMaxPage = () => {
         isExternalProduct: false,
       });
 
-      // FREE Smartwatch Pro X gift — stable single line
+      // Smartwatch gift removed — clean up any stale gift line in the cart
       const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
       const cartState = useCartStore.getState();
       cartState.items
@@ -169,34 +169,7 @@ const CloudMaxPage = () => {
         )
         .forEach(it => cartState.removeItem(it.variantId));
 
-      const watchProduct = {
-        node: {
-          id: "gid://external/cloudmax-smartwatch-gift",
-          title: "Smartwatch Pro X",
-          description: "FREE Gift",
-          handle: "cloudmax-smartwatch",
-          vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "smartwatch", "cloudmax"],
-          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: smartwatchProX, altText: "Smartwatch Pro X — FREE Gift" } }] },
-          variants: { edges: [{ node: { id: STABLE_SW_VARIANT_ID, title: "Pro X", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "199.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Model", value: "Pro X" }] } }] },
-          options: [{ name: "Model", values: ["Pro X"] }],
-        },
-      };
-
-      await addItem({
-        product: watchProduct,
-        variantId: STABLE_SW_VARIANT_ID,
-        checkoutVariantId: STABLE_SW_VARIANT_ID,
-        variantTitle: "FREE Gift 🎁 — Smartwatch Pro X",
-        price: { amount: "0", currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [{ name: "Model", value: "Pro X" }],
-        isExternalProduct: true,
-      });
-
-      toast.success("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize}) + FREE Smartwatch Pro X`, position: "top-center" });
+      toast.success("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
     } finally {
       setLoading(false);
     }
@@ -205,10 +178,10 @@ const CloudMaxPage = () => {
   const reviews = [
     { name: "David T.", text: "Honestly the most comfortable sneakers I've owned. Wore them on a 10-hour shift, zero foot pain. The cloud sole really lives up to the name.", date: "April 2026", verified: true },
     { name: "Patricia M.", text: "I have wide feet and these fit perfectly without squeezing. Super lightweight and my knees stopped hurting after a week of wearing them daily.", date: "March 2026", verified: true },
-    { name: "Carlos R.", text: "Got the black pair + free smartwatch. The watch alone is worth the price! Sneakers are insanely comfy too — it feels like walking on pillows.", date: "April 2026", verified: true },
+    { name: "Carlos R.", text: "Got the black pair and they're insanely comfy — it feels like walking on pillows. Great quality and the price is unbeatable.", date: "April 2026", verified: true },
     { name: "Megan H.", text: "I walk 15k+ steps a day for work. These changed my life. No more swollen feet, no more back pain. Buying another color this week.", date: "March 2026", verified: true },
-    { name: "Tomás G.", text: "Bought the gray ones for the gym and casual wear. They breathe well, feel light and the bounce is incredible. The free watch is a great bonus.", date: "April 2026", verified: true },
-    { name: "Lina F.", text: "Stylish, comfortable, and the smartwatch was a real surprise — works perfectly with my phone. Best purchase I've made this year.", date: "March 2026", verified: true },
+    { name: "Tomás G.", text: "Bought the gray ones for the gym and casual wear. They breathe well, feel light and the bounce is incredible. Worth every penny.", date: "April 2026", verified: true },
+    { name: "Lina F.", text: "Stylish, comfortable, and the build quality is top-notch. Best purchase I've made this year.", date: "March 2026", verified: true },
   ];
 
   return (
@@ -223,7 +196,7 @@ const CloudMaxPage = () => {
             <Timer className="w-3.5 h-3.5" />
             <span>Flash Sale ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
             <span className="mx-1">·</span>
-            <span>{discount}% OFF + FREE Smartwatch Pro X</span>
+            <span>{discount}% OFF · Limited Time</span>
           </p>
         </div>
 
@@ -241,7 +214,7 @@ const CloudMaxPage = () => {
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
                     Cloud Max — Maximum<br />Comfort Sneakers
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1.5">Cloud Foam Sole · All-Day Support · Free Smartwatch Pro X</p>
+                  <p className="text-sm text-muted-foreground mt-1.5">Cloud Foam Sole · All-Day Support · Memory Foam Insole</p>
                 </div>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
@@ -254,7 +227,7 @@ const CloudMaxPage = () => {
 
                 <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5" />
-                  You save {fmt(COMPARE_AT - PRICE)} + FREE Smartwatch Pro X (worth $199)!
+                  You save {fmt(COMPARE_AT - PRICE)}!
                 </div>
 
                 {/* Trust badges */}
@@ -301,19 +274,6 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
-                {/* Free Smartwatch banner */}
-                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl px-3 py-2.5 flex items-center gap-3">
-                  <img src={smartwatchProX} alt="Smartwatch Pro X" className="w-12 h-12 object-contain flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[12px] font-bold leading-tight">FREE Smartwatch Pro X 🎁</p>
-                    <p className="text-[10px] text-muted-foreground">
-                      <span className="line-through">$199</span> <span className="text-green-600 font-bold">FREE</span> · auto-added with your order
-                    </p>
-                  </div>
-                </div>
-
-
-
                 <button
                   onClick={handleAddToCart}
                   disabled={loading}
@@ -328,12 +288,6 @@ const CloudMaxPage = () => {
                 </button>
 
                 <LowStockBadge seed1={71} seed2={29} />
-
-                <div className="flex items-center gap-4 text-[11px] text-muted-foreground pt-2 border-t border-border">
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Free Shipping</span>
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Authentic Product</span>
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Money-Back Guarantee</span>
-                </div>
               </div>
             </div>
           </div>
@@ -451,45 +405,13 @@ const CloudMaxPage = () => {
             </div>
           </section>
 
-          {/* FREE Smartwatch Spotlight */}
-          <section className="py-10 border-t border-border">
-            <div className="bg-gradient-to-br from-orange-50 via-amber-50 to-orange-50 border border-orange-200 rounded-3xl p-6 sm:p-8">
-              <div className="grid md:grid-cols-2 gap-6 items-center">
-                <div className="rounded-2xl overflow-hidden bg-background aspect-square flex items-center justify-center">
-                  <img src={smartwatchProX} alt="Smartwatch Pro X — FREE Gift" className="w-full h-full object-contain p-6" loading="lazy" />
-                </div>
-                <div>
-                  <span className="inline-block text-[10px] font-bold text-orange-600 uppercase tracking-[0.2em] bg-orange-100 px-2 py-0.5 rounded-full mb-2">FREE GIFT 🎁</span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold mb-2 leading-tight">Smartwatch Pro X</h2>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    A premium smartwatch worth <span className="line-through">$199</span> — yours <span className="text-orange-600 font-bold">FREE</span> with every Cloud Max purchase. Heart rate monitor, sleep tracking, GPS, 7-day battery and IP68 water resistance.
-                  </p>
-                  <ul className="space-y-1.5 mb-4">
-                    {["Heart rate & blood oxygen monitor", "Sleep & activity tracking", "GPS + 100+ workout modes", "7-day battery life", "Water-resistant IP68"].map((b, i) => (
-                      <li key={i} className="flex items-start gap-2 text-[13px]">
-                        <Check className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="inline-flex h-[44px] px-6 rounded-xl bg-orange-500 text-white font-bold text-sm items-center justify-center hover:bg-orange-600 transition-colors gap-2"
-                  >
-                    <Gift className="w-4 h-4" />
-                    Claim Your Free Watch
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* Color showcase */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only $59 each</p>
+              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £59 each</p>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {COLORS.map(c => (
@@ -526,8 +448,8 @@ const CloudMaxPage = () => {
                     ["Memory Insole", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Free Smartwatch", true, false],
-                    ["Price", "$119", "$200+"],
+                    ["Free Shipping", true, false],
+                    ["Price", "£99", "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
@@ -563,7 +485,7 @@ const CloudMaxPage = () => {
                   img: testimonial1,
                   name: "Linda M.",
                   location: "Verified Buyer · Austin, TX",
-                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds. The smartwatch was a sweet bonus too!",
+                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds.",
                 },
                 {
                   img: testimonial2,
@@ -616,11 +538,11 @@ const CloudMaxPage = () => {
             <div className="max-w-lg mx-auto space-y-3">
               {[
                 { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "Is the Smartwatch Pro X really free?", a: "Yes. Every Cloud Max order ships with a free Smartwatch Pro X (worth $199). It is automatically added to your cart at $0 — no code or extra step required." },
+                { q: "How fast does shipping take?", a: "Cloud Max ships within 24 hours of your order. Standard delivery typically arrives in 5-9 business days, fully tracked, with free shipping on every order." },
                 { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
                 { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked. You keep the smartwatch." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
@@ -638,13 +560,13 @@ const CloudMaxPage = () => {
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
               <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
-              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · FREE Smartwatch Pro X</p>
+              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Doctor Recommended</p>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — $119
+                Shop Now — £99
               </button>
             </div>
           </section>
