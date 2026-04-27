@@ -411,7 +411,7 @@ const CloudMaxPage = () => {
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only $59 each</p>
+              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £59 each</p>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {COLORS.map(c => (
