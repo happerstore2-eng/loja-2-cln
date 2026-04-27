@@ -246,7 +246,15 @@ const ChuntaPage = () => {
         });
       }
 
-      // Sunglasses gift removed
+      // Remove any previously-added sunglasses gift from cart
+      const cartState = useCartStore.getState();
+      cartState.items
+        .filter(it =>
+          it.product.node.handle === "chunta-sunglasses" ||
+          it.product.node.handle?.startsWith("chunta-sunglasses-") ||
+          (it.product.node.tags?.includes("sunglasses") && it.product.node.tags?.includes("gift"))
+        )
+        .forEach(it => cartState.removeItem(it.variantId));
 
       const unitSummary = units.map(u => {
         const c = COLORS.find(x => x.id === u.color)!;
