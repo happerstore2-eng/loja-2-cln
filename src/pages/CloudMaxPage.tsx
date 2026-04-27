@@ -107,7 +107,7 @@ const CloudMaxPage = () => {
   const isEur = true;
   const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 
-  const PRICE = 99;
+  const PRICE = 79;
   const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
