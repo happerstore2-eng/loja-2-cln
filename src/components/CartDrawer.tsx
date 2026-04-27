@@ -861,6 +861,9 @@ export const CartDrawer = () => {
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
+                    {showCelluLiftCompare && (
+                      <span className="text-sm text-muted-foreground line-through">{formatCartPrice(celluLiftCompareTotal, useEuro)}</span>
+                    )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
                 </div>
