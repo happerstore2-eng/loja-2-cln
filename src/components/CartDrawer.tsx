@@ -793,6 +793,13 @@ export const CartDrawer = () => {
   const showChuntaIncentive = chuntaPairs > 0;
   const finalPrice = totalPrice;
 
+  // CelluLift comparative pricing: $159 → $89 per unit
+  const celluLiftUnits = items
+    .filter((i) => (i.product.node.handle || '').startsWith('cellulift') || i.product.node.tags?.includes('cellulift'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showCelluLiftCompare = celluLiftUnits > 0;
+  const celluLiftCompareTotal = celluLiftUnits * 159;
+
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
     if (checkoutUrl && chuntaPairs >= 2) {
