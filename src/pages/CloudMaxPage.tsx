@@ -214,7 +214,7 @@ const CloudMaxPage = () => {
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
                     Cloud Max — Maximum<br />Comfort Sneakers
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1.5">Cloud Foam Sole · All-Day Support · Free Smartwatch Pro X</p>
+                  <p className="text-sm text-muted-foreground mt-1.5">Cloud Foam Sole · All-Day Support · Memory Foam Insole</p>
                 </div>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
