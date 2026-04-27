@@ -158,7 +158,7 @@ const CloudMaxPage = () => {
         isExternalProduct: false,
       });
 
-      // FREE Smartwatch Pro X gift — stable single line
+      // Smartwatch gift removed — clean up any stale gift line in the cart
       const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
       const cartState = useCartStore.getState();
       cartState.items
@@ -169,34 +169,7 @@ const CloudMaxPage = () => {
         )
         .forEach(it => cartState.removeItem(it.variantId));
 
-      const watchProduct = {
-        node: {
-          id: "gid://external/cloudmax-smartwatch-gift",
-          title: "Smartwatch Pro X",
-          description: "FREE Gift",
-          handle: "cloudmax-smartwatch",
-          vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "smartwatch", "cloudmax"],
-          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: smartwatchProX, altText: "Smartwatch Pro X — FREE Gift" } }] },
-          variants: { edges: [{ node: { id: STABLE_SW_VARIANT_ID, title: "Pro X", price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: "199.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Model", value: "Pro X" }] } }] },
-          options: [{ name: "Model", values: ["Pro X"] }],
-        },
-      };
-
-      await addItem({
-        product: watchProduct,
-        variantId: STABLE_SW_VARIANT_ID,
-        checkoutVariantId: STABLE_SW_VARIANT_ID,
-        variantTitle: "FREE Gift 🎁 — Smartwatch Pro X",
-        price: { amount: "0", currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [{ name: "Model", value: "Pro X" }],
-        isExternalProduct: true,
-      });
-
-      toast.success("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize}) + FREE Smartwatch Pro X`, position: "top-center" });
+      toast.success("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
     } finally {
       setLoading(false);
     }
