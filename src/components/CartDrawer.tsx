@@ -69,7 +69,7 @@ const getCartItemUnitPrice = (
   allItems?: Array<{ product: ShopifyProduct; price: { amount: string }; variantId: string }>
 ) => {
   const handle = item.product.node.handle || '';
-  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
   // CHUNTA: normalize prices — main shoes $99, upsells $59
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
