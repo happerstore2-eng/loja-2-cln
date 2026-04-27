@@ -560,13 +560,13 @@ const CloudMaxPage = () => {
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
               <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
-              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · FREE Smartwatch Pro X</p>
+              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Doctor Recommended</p>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — $119
+                Shop Now — £99
               </button>
             </div>
           </section>
