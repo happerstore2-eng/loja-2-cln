@@ -787,9 +787,10 @@ export const CartDrawer = () => {
 
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl && chuntaPairs >= 3) {
+    if (checkoutUrl && chuntaPairs >= 2) {
+      const coupon = chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1';
       const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}discount=CHUNTA2`;
+      checkoutUrl = `${checkoutUrl}${sep}discount=${coupon}`;
     }
     if (checkoutUrl) window.location.href = checkoutUrl;
     setIsOpen(false);
