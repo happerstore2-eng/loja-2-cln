@@ -20,10 +20,10 @@ import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 
 // Second image as main, then the rest
-const productImages = [heroFeatures, productMain, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
+const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
 
-const PRICE_JPY = 9800;
-const COMPARE_JPY = 17800;
+const PRICE_JPY = 12500;
+const COMPARE_JPY = 20500;
 const SAVINGS_PCT = Math.round(((COMPARE_JPY - PRICE_JPY) / COMPARE_JPY) * 100);
 
 const ACCENT = "#d11a3a";
