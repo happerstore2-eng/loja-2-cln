@@ -108,8 +108,10 @@ const UpsellCarousel = () => {
     (i) =>
       i.isExternalProduct &&
       !i.product.node.tags?.includes("ring") &&
+      !i.product.node.tags?.includes("cellulift") &&
       !i.product.node.handle?.startsWith("chunta-") &&
-      !i.product.node.handle?.startsWith("cloudmax-")
+      !i.product.node.handle?.startsWith("cloudmax-") &&
+      !i.product.node.handle?.startsWith("cellulift")
   );
 
   const isUpsellAllowed = useCallback(
