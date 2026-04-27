@@ -274,42 +274,6 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
-                {/* Free Smartwatch banner */}
-                <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl px-3 py-2.5 flex items-center gap-3">
-                  <img src={smartwatchProX} alt="Smartwatch Pro X" className="w-12 h-12 object-contain flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[12px] font-bold leading-tight">FREE Smartwatch Pro X 🎁</p>
-                    <p className="text-[10px] text-muted-foreground">
-                      <span className="line-through">$199</span> <span className="text-green-600 font-bold">FREE</span> · auto-added with your order
-                    </p>
-                  </div>
-                </div>
-
-
-
-                <button
-                  onClick={handleAddToCart}
-                  disabled={loading}
-                  className="w-full h-[56px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
-                >
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
-                    <>
-                      <Zap className="w-4 h-4" />
-                      Add to Cart — {fmt(PRICE)}
-                    </>
-                  )}
-                </button>
-
-                <LowStockBadge seed1={71} seed2={29} />
-
-                <div className="flex items-center gap-4 text-[11px] text-muted-foreground pt-2 border-t border-border">
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Free Shipping</span>
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Authentic Product</span>
-                  <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Money-Back Guarantee</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* Social proof bar */}
           <div className="flex items-center justify-center gap-6 py-5 border-y border-border text-center">
