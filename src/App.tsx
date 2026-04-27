@@ -24,6 +24,7 @@ import KirariPage from "./pages/KirariPage.tsx";
 import ChuntaPage from "./pages/ChuntaPage.tsx";
 import CloudMaxPage from "./pages/CloudMaxPage.tsx";
 import NikeMind002Page from "./pages/NikeMind002Page.tsx";
+import CelluLiftPage from "./pages/CelluLiftPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -62,6 +63,7 @@ const AppContent = () => {
        <Route path="/chunta" element={<ChuntaPage />} />
        <Route path="/cloud-max" element={<CloudMaxPage />} />
        <Route path="/nike-mind-002" element={<NikeMind002Page />} />
+       <Route path="/cellulift" element={<CelluLiftPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
