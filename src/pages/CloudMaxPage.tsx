@@ -178,10 +178,10 @@ const CloudMaxPage = () => {
   const reviews = [
     { name: "David T.", text: "Honestly the most comfortable sneakers I've owned. Wore them on a 10-hour shift, zero foot pain. The cloud sole really lives up to the name.", date: "April 2026", verified: true },
     { name: "Patricia M.", text: "I have wide feet and these fit perfectly without squeezing. Super lightweight and my knees stopped hurting after a week of wearing them daily.", date: "March 2026", verified: true },
-    { name: "Carlos R.", text: "Got the black pair + free smartwatch. The watch alone is worth the price! Sneakers are insanely comfy too — it feels like walking on pillows.", date: "April 2026", verified: true },
+    { name: "Carlos R.", text: "Got the black pair and they're insanely comfy — it feels like walking on pillows. Great quality and the price is unbeatable.", date: "April 2026", verified: true },
     { name: "Megan H.", text: "I walk 15k+ steps a day for work. These changed my life. No more swollen feet, no more back pain. Buying another color this week.", date: "March 2026", verified: true },
-    { name: "Tomás G.", text: "Bought the gray ones for the gym and casual wear. They breathe well, feel light and the bounce is incredible. The free watch is a great bonus.", date: "April 2026", verified: true },
-    { name: "Lina F.", text: "Stylish, comfortable, and the smartwatch was a real surprise — works perfectly with my phone. Best purchase I've made this year.", date: "March 2026", verified: true },
+    { name: "Tomás G.", text: "Bought the gray ones for the gym and casual wear. They breathe well, feel light and the bounce is incredible. Worth every penny.", date: "April 2026", verified: true },
+    { name: "Lina F.", text: "Stylish, comfortable, and the build quality is top-notch. Best purchase I've made this year.", date: "March 2026", verified: true },
   ];
 
   return (
