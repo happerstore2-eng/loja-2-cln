@@ -485,7 +485,7 @@ const CloudMaxPage = () => {
                   img: testimonial1,
                   name: "Linda M.",
                   location: "Verified Buyer · Austin, TX",
-                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds. The smartwatch was a sweet bonus too!",
+                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds.",
                 },
                 {
                   img: testimonial2,
