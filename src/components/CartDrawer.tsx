@@ -71,6 +71,12 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 59;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
+  // CHUNTA: normalize prices — main shoes $99, upsells $59
+  if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
+    const variantId = item.variantId || '';
+    const isUpsell = variantId.includes('upsell-');
+    return isUpsell ? 59 : 99;
+  }
   return parseFloat(item.price.amount);
 };
 
@@ -183,9 +189,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["chunta", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "79.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
                 options: [{ name: "Size", values: [selectedSize] }],
-                priceRange: { minVariantPrice: { amount: "79.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
               },
             } as any));
 
