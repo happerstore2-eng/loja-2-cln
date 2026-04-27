@@ -54,7 +54,7 @@ const shouldShowCartInGbp = (items: Array<{ product: ShopifyProduct }>) =>
 const formatCartPrice = (amount: number, useGbp: boolean) =>
   useGbp ? `£${amount.toFixed(2)}` : `$${amount.toFixed(2)}`;
 
-const CLOUDMAX_CART_PRICE = 99;
+const CLOUDMAX_CART_PRICE = 79;
 
 const isCloudMaxShoe = (item: { product: ShopifyProduct }) =>
   (item.product.node.handle || '').startsWith('cloudmax-') &&
@@ -69,7 +69,7 @@ const getCartItemUnitPrice = (
   allItems?: Array<{ product: ShopifyProduct; price: { amount: string }; variantId: string }>
 ) => {
   const handle = item.product.node.handle || '';
-  if (handle.startsWith('cloudmax-upsell-')) return 59;
+  if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
   // CHUNTA: normalize prices — main shoes $99, upsells $59
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
@@ -139,7 +139,7 @@ const UpsellCarousel = () => {
         const isOnCloudMaxPage = window.location.pathname.includes('cloud-max');
         const hasCloudMaxItems = cartItems.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
 
-        // CLOUD MAX upsell: show other Cloud Max colorways at $59
+        // CLOUD MAX upsell: show other Cloud Max colorways at £49
         if (hasCloudMaxItems || isOnCloudMaxPage) {
           const cmCartItem = cartItems.find(i => i.product.node.handle?.startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes');
           const selectedSize = cmCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
@@ -159,9 +159,9 @@ const UpsellCarousel = () => {
                 productType: "Running Shoes",
                 tags: ["cloudmax", "running"],
                 images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
+                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-upsell-${c.id}-${sizeNorm}`, title: sizeNorm, price: { amount: "49.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: c.name }, { name: "Size", value: sizeNorm }] } }] },
                 options: [{ name: "Color", values: [c.name] }, { name: "Size", values: [sizeNorm] }],
-                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+                priceRange: { minVariantPrice: { amount: "49.00", currencyCode: "USD" } },
               },
             } as any));
 
@@ -689,7 +689,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   );
 };
 
-/* ── Cloud Max Incentive Bar (single achievement: extra pair £59) ── */
+/* ── Cloud Max Incentive Bar (single achievement: extra pair £49) ── */
 const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
   const unlocked = cloudMaxPairs >= 2;
   const progress = unlocked ? 100 : 50;
@@ -698,8 +698,8 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
     <div className="bg-secondary rounded-xl px-4 py-3 mb-3">
       <p className="text-xs font-semibold text-center mb-2.5">
         {unlocked
-          ? "🎉 You unlocked an extra pair for just £59!"
-          : "Get your 2nd pair for just £59 🔥"}
+          ? "🎉 You unlocked another pair with £30 OFF!"
+          : "Get another pair with £30 OFF 🔥"}
       </p>
       <div className="relative h-2 bg-background rounded-full overflow-hidden">
         <div
@@ -709,7 +709,7 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
       </div>
       <div className="flex justify-between mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         <span>1 pair</span>
-        <span className={unlocked ? "text-foreground" : ""}>2nd pair £59 {unlocked ? "✓" : ""}</span>
+        <span className={unlocked ? "text-foreground" : ""}>2nd pair £49 {unlocked ? "✓" : ""}</span>
       </div>
     </div>
   );

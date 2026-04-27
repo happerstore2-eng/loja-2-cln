@@ -107,7 +107,7 @@ const CloudMaxPage = () => {
   const isEur = true;
   const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 
-  const PRICE = 99;
+  const PRICE = 79;
   const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
@@ -411,7 +411,7 @@ const CloudMaxPage = () => {
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £59 each</p>
+              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £49 each</p>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {COLORS.map(c => (
@@ -449,7 +449,7 @@ const CloudMaxPage = () => {
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
                     ["Free Shipping", true, false],
-                    ["Price", "£99", "£200+"],
+                    ["Price", "£79", "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
@@ -566,7 +566,7 @@ const CloudMaxPage = () => {
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — £99
+                Shop Now — £79
               </button>
             </div>
           </section>
