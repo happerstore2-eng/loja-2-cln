@@ -278,7 +278,7 @@ const CelluLiftPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div className="rounded-3xl overflow-hidden shadow-lg bg-white">
-              <img src={targetCellulite} alt="Target stubborn cellulite" className="w-full h-auto" />
+              <img src="https://cdn.shopify.com/s/files/1/0948/9783/2302/files/togifcelulite-ezgif.com-video-to-webp-converter.webp?v=1766414476" alt="Target stubborn cellulite" className="w-full h-auto" />
             </div>
             <div className="space-y-6">
               <p style={{ color: ACCENT }} className="text-[10px] uppercase tracking-[0.3em] font-bold">TARGETED ATTACK</p>
@@ -338,7 +338,7 @@ const CelluLiftPage = () => {
               </div>
             </div>
             <div className="rounded-3xl overflow-hidden shadow-lg order-1 md:order-2 bg-white">
-              <img src={standardFeatures} alt="CelluLift Pro features" className="w-full h-auto" />
+              <img src={targetCellulite} alt="CelluLift Pro features" className="w-full h-auto" />
             </div>
           </div>
         </div>
