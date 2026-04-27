@@ -618,7 +618,7 @@ const ChuntaPage = () => {
                     ["Cloud Cushioning", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Price", "$119", "$200+"],
+                    ["Price", "$99", "$200+"],
                     ["Free Shipping", true, false],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
