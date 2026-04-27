@@ -139,7 +139,7 @@ const UpsellCarousel = () => {
         const isOnCloudMaxPage = window.location.pathname.includes('cloud-max');
         const hasCloudMaxItems = cartItems.some(i => i.product.node.handle?.startsWith('cloudmax-') || i.product.node.tags?.includes('cloudmax'));
 
-        // CLOUD MAX upsell: show other Cloud Max colorways at $59
+        // CLOUD MAX upsell: show other Cloud Max colorways at £49
         if (hasCloudMaxItems || isOnCloudMaxPage) {
           const cmCartItem = cartItems.find(i => i.product.node.handle?.startsWith('cloudmax-') && i.product.node.productType === 'Running Shoes');
           const selectedSize = cmCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
