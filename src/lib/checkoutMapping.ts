@@ -233,6 +233,7 @@ export function buildCheckoutPermalink(
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
+  const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
   // Cloud Max checks out on pantharioficialus.com (EUR forced).
   // pantharisports.com is the native checkout for MND, CHUNTA and CelluLift. Others use ptgbrg-4e.
@@ -253,7 +254,7 @@ export function buildCheckoutPermalink(
 
   // Build checkout query params. No discount codes are added here.
   const queryParts: string[] = [];
-  if (hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) {
+  if ((hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) || hasCelluLiftJpProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
     queryParts.push('currency=GBP', 'country=GB', 'locale=en-GB', 'skip_shop_pay=true');

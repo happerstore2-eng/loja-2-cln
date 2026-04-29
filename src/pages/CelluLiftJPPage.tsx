@@ -17,7 +17,7 @@ import review5 from "@/assets/cellulift/review-5.png";
 import review6 from "@/assets/cellulift/review-6.png";
 import logoWhite from "@/assets/logo-white.png";
 import { useCartStore } from "@/stores/cartStore";
-import { CartDrawer } from "@/components/CartDrawer";
+import { CartDrawerJP } from "@/components/jp/CartDrawerJP";
 
 // Second image as main, then the rest
 const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
@@ -114,7 +114,7 @@ const CelluLiftJPPage = () => {
           id: "cellulift-pro-jp-1",
           title: "セルリフト™ プロ",
           description: "なめらかで引き締まった肌へ — セルライト撃退デバイス",
-          handle: "cellulift-pro",
+          handle: "cellulift-pro-jp",
           vendor: "Panthari",
           productType: "ビューティーデバイス",
           tags: ["beauty", "cellulite", "cellulift", "jp"],
@@ -149,7 +149,7 @@ const CelluLiftJPPage = () => {
           </Link>
           <div className="flex items-center gap-4">
             <span className="text-[10px] tracking-[0.2em] text-neutral-500 font-semibold hidden sm:block">ボディスカルプトシリーズ</span>
-            <CartDrawer />
+            <CartDrawerJP />
           </div>
         </div>
       </header>
