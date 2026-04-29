@@ -17,7 +17,7 @@ import review5 from "@/assets/cellulift/review-5.png";
 import review6 from "@/assets/cellulift/review-6.png";
 import logoWhite from "@/assets/logo-white.png";
 import { useCartStore } from "@/stores/cartStore";
-import { CartDrawer } from "@/components/CartDrawer";
+import { CartDrawerJP } from "@/components/jp/CartDrawerJP";
 
 // Second image as main, then the rest
 const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
