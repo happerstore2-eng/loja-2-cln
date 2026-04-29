@@ -149,7 +149,7 @@ const CelluLiftJPPage = () => {
           </Link>
           <div className="flex items-center gap-4">
             <span className="text-[10px] tracking-[0.2em] text-neutral-500 font-semibold hidden sm:block">ボディスカルプトシリーズ</span>
-            <CartDrawer />
+            <CartDrawerJP />
           </div>
         </div>
       </header>
