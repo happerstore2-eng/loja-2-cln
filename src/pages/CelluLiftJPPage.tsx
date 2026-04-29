@@ -114,7 +114,7 @@ const CelluLiftJPPage = () => {
           id: "cellulift-pro-jp-1",
           title: "セルリフト™ プロ",
           description: "なめらかで引き締まった肌へ — セルライト撃退デバイス",
-          handle: "cellulift-pro",
+          handle: "cellulift-pro-jp",
           vendor: "Panthari",
           productType: "ビューティーデバイス",
           tags: ["beauty", "cellulite", "cellulift", "jp"],
