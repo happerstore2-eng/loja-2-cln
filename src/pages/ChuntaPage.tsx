@@ -304,7 +304,7 @@ const ChuntaPage = () => {
                 <div>
                   <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    CHUNTA Ultra-Comfort<br />Everyday Sneaker
+                    Panthari® Chunta<br />Ultra-Comfort Sneakers
                   </h1>
                   <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
@@ -426,6 +426,41 @@ const ChuntaPage = () => {
             </div>
           </section>
 
+          {/* Body Alignment Story */}
+          <section className="py-10 border-t border-border">
+            <div className="max-w-2xl mx-auto">
+              <div className="text-center mb-6">
+                <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">FULL-BODY COMFORT</span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Your Feet Affect Everything</h2>
+              </div>
+
+              <p className="text-sm leading-relaxed text-center mb-5">
+                Your feet are the foundation of your body. When out of alignment, the pain travels <span className="font-bold">all the way up</span> — through ankles, knees, hips and lower back.
+              </p>
+
+              <div className="rounded-3xl overflow-hidden mb-5 aspect-[16/9]">
+                <img src={chuntaTech} alt="CHUNTA biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+
+              <p className="text-sm leading-relaxed text-center mb-5">
+                CHUNTA's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
+              </p>
+
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { stat: "87%", label: "Impact Absorbed" },
+                  { stat: "92%", label: "Report Less Pain" },
+                  { stat: "12hrs+", label: "All-Day Comfort" },
+                ].map((s, i) => (
+                  <div key={i} className="text-center bg-secondary/50 rounded-xl p-3">
+                    <p className="text-xl font-extrabold text-orange-600">{s.stat}</p>
+                    <p className="text-[10px] text-muted-foreground font-medium leading-tight mt-0.5">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Pain Relief — Problems Solved */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
@@ -437,7 +472,7 @@ const ChuntaPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={chuntaOnfoot} alt="CHUNTA in motion" className="w-full h-full object-cover" loading="lazy" />
+              <img src={chuntaWater} alt="CHUNTA in motion" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
@@ -488,41 +523,6 @@ const ChuntaPage = () => {
                   </p>
                 </div>
               ))}
-            </div>
-          </section>
-
-          {/* Body Alignment Story */}
-          <section className="py-10 border-t border-border">
-            <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-6">
-                <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">FULL-BODY COMFORT</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Your Feet Affect Everything</h2>
-              </div>
-
-              <p className="text-sm leading-relaxed text-center mb-5">
-                Your feet are the foundation of your body. When out of alignment, the pain travels <span className="font-bold">all the way up</span> — through ankles, knees, hips and lower back.
-              </p>
-
-              <div className="rounded-3xl overflow-hidden mb-5 aspect-[16/9]">
-                <img src={chuntaWater} alt="CHUNTA biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
-              </div>
-
-              <p className="text-sm leading-relaxed text-center mb-5">
-                CHUNTA's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
-              </p>
-
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  { stat: "87%", label: "Impact Absorbed" },
-                  { stat: "92%", label: "Report Less Pain" },
-                  { stat: "12hrs+", label: "All-Day Comfort" },
-                ].map((s, i) => (
-                  <div key={i} className="text-center bg-secondary/50 rounded-xl p-3">
-                    <p className="text-xl font-extrabold text-orange-600">{s.stat}</p>
-                    <p className="text-[10px] text-muted-foreground font-medium leading-tight mt-0.5">{s.label}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </section>
 
