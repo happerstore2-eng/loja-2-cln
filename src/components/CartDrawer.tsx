@@ -523,7 +523,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     const newProduct: ShopifyProduct = {
       node: {
         id: `chunta-${newColor.id}`,
-        title: `CHUNTA — ${newColor.name}`,
+        title: `Panthari Chunta - ${newColor.name}`,
         description: "Carbon Racing Shoe",
         handle: newColor.handle,
         vendor: "PANTHARI",
