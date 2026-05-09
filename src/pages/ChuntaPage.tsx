@@ -219,7 +219,7 @@ const ChuntaPage = () => {
         const shopifyFormat = {
           node: {
             id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-            title: `${BRAND} CHUNTA`,
+            title: `Panthari Chunta - ${unitColor.name}`,
             description: "",
             handle,
             vendor: BRAND,
