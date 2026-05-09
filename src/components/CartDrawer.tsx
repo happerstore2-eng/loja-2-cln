@@ -113,7 +113,7 @@ const ChuntaAchievements = () => {
         const product: ShopifyProduct = {
           node: {
             id: `chunta-upsell-${c.id}`,
-            title: `CHUNTA — ${c.name}`,
+            title: `Panthari Chunta - ${c.name}`,
             description: "Ultra-Comfort Sneaker",
             handle: c.handle,
             vendor: "PANTHARI",
