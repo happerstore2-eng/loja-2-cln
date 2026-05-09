@@ -747,9 +747,18 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
               <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>FREE 🎁</p>
             ) : (
               <div className="flex flex-col items-end leading-tight">
-                {(handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) && (
-                  <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>
-                )}
+                {(() => {
+                  const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
+                  const compareUnit = variantCompare > price ? variantCompare : Math.round(price * 1.45);
+                  const compareLine = compareUnit * item.quantity;
+                  if (handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) {
+                    return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>;
+                  }
+                  if (compareLine > lineTotal) {
+                    return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(compareLine, useEuro)}</span>;
+                  }
+                  return null;
+                })()}
                 <p className="font-extrabold text-[15px]" style={{ color: "#389458" }}>{formatCartPrice(lineTotal, useEuro)}</p>
               </div>
             )}
