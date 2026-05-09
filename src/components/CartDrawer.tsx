@@ -749,8 +749,11 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
               <div className="flex flex-col items-end leading-tight">
                 {(() => {
                   const isChuntaShoe = handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
+                  const isChuntaUpsell = isChuntaShoe && (item.variantId || '').includes('upsell-');
                   const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
-                  const compareUnit = isChuntaShoe ? 99 : (variantCompare > price ? variantCompare : Math.round(price * 1.45));
+                  const compareUnit = isChuntaShoe
+                    ? (isChuntaUpsell ? 99 : 145)
+                    : (variantCompare > price ? variantCompare : Math.round(price * 1.45));
                   const compareLine = compareUnit * item.quantity;
                   if (handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) {
                     return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>;
