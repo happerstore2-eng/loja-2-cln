@@ -286,60 +286,9 @@ const UpsellCarousel = () => {
           return;
         }
 
-        // CHUNTA upsell: show other CHUNTA colorways + smartwatch + sunglasses
+        // CHUNTA: rendered separately as ChuntaAchievements (stacked offer cards)
         if (hasChuntaItems || isOnChuntaPage) {
-          // Reuse the size selected on the main product (first CHUNTA item in cart, fallback to "9")
-          const chuntaCartItem = cartItems.find(i => i.product.node.handle?.startsWith('chunta-'));
-          const selectedSize = chuntaCartItem?.selectedOptions.find(o => o.name === 'Size')?.value
-            || chuntaCartItem?.variantTitle
-            || '9';
-
-          const chuntaShoeUpsells: ShopifyProduct[] = CHUNTA_UPSELL_COLORS
-            .filter(c => !cartIds.some(id => id.includes('chunta') && id.includes(c.id)))
-            .map(c => ({
-              node: {
-                id: `chunta-upsell-${c.id}`,
-                title: `CHUNTA — ${c.name}`,
-                description: "Carbon Racing Shoe",
-                handle: c.handle,
-                vendor: "PANTHARI",
-                productType: "Running Shoes",
-                tags: ["chunta", "running"],
-                images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`, title: selectedSize, price: { amount: "59.00", currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Size", value: selectedSize }] } }] },
-                options: [{ name: "Size", values: [selectedSize] }],
-                priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
-              },
-            } as any));
-
-          // Only allow ONE sunglasses upsell in cart at a time
-          const hasSunglassesInCart = cartItems.some(i =>
-            i.product.node.productType === 'Sunglasses' ||
-            i.product.node.tags?.includes('sunglasses') ||
-            i.product.node.handle?.startsWith('chunta-sunglasses-')
-          );
-
-          const extraUpsells: ShopifyProduct[] = CHUNTA_EXTRA_UPSELLS
-            .filter(e => !cartIds.some(id => id.includes(e.id)))
-            .filter(e => !(hasSunglassesInCart && e.id.startsWith('sunglasses-')))
-            .map(e => ({
-              node: {
-                id: `chunta-upsell-${e.id}`,
-                title: e.title,
-                description: "",
-                handle: `chunta-${e.id}`,
-                vendor: "PANTHARI",
-                productType: e.id.includes('smartwatch') ? "Smartwatch" : "Sunglasses",
-                tags: ["chunta", e.id.includes('smartwatch') ? "smartwatch" : "sunglasses"],
-                images: { edges: [{ node: { url: e.image, altText: e.title } }] },
-                variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/${e.shopifyVariantId}`, title: e.title, price: { amount: e.price, currencyCode: "USD" }, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Type", value: e.title }] } }] },
-                options: [{ name: "Type", values: [e.title] }],
-                priceRange: { minVariantPrice: { amount: e.price, currencyCode: "USD" } },
-              },
-            } as any));
-
-          const allUpsells = [...chuntaShoeUpsells, ...extraUpsells].filter(p => !cartIds.includes(p.node.id));
-          setProducts(allUpsells);
+          setProducts([]);
           return;
         }
 
