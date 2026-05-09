@@ -918,6 +918,7 @@ export const CartDrawer = () => {
                 {items.map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
+                <ChuntaAchievements />
                 <UpsellCarousel />
               </div>
 
