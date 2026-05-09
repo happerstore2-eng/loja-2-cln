@@ -80,6 +80,114 @@ const getCartItemUnitPrice = (
   return parseFloat(item.price.amount);
 };
 
+/* ── Chunta Achievements (stacked "unlock another pair" offers) ── */
+const ChuntaAchievements = () => {
+  const addItem = useCartStore((s) => s.addItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+  const cartItems = useCartStore((s) => s.items);
+
+  const hasChuntaShoeMain = cartItems.some(
+    (i) =>
+      i.product.node.handle?.startsWith("chunta-") &&
+      i.product.node.productType === "Running Shoes" &&
+      !(i.variantId || "").includes("upsell-")
+  );
+  if (!hasChuntaShoeMain) return null;
+
+  const chuntaCartItem = cartItems.find((i) => i.product.node.handle?.startsWith("chunta-"));
+  const selectedSize =
+    chuntaCartItem?.selectedOptions.find((o) => o.name === "Size")?.value ||
+    chuntaCartItem?.variantTitle ||
+    "9";
+
+  const cartIds = cartItems.map((i) => i.product.node.id);
+  const available = CHUNTA_UPSELL_COLORS.filter(
+    (c) => !cartIds.some((id) => id.includes("chunta") && id.includes(c.id))
+  ).slice(0, 3);
+
+  if (available.length === 0) return null;
+
+  return (
+    <div className="mb-3 space-y-2.5">
+      {available.map((c) => {
+        const product: ShopifyProduct = {
+          node: {
+            id: `chunta-upsell-${c.id}`,
+            title: `CHUNTA — ${c.name}`,
+            description: "Ultra-Comfort Sneaker",
+            handle: c.handle,
+            vendor: "PANTHARI",
+            productType: "Running Shoes",
+            tags: ["chunta", "running"],
+            images: { edges: [{ node: { url: c.image, altText: c.name } }] },
+            variants: {
+              edges: [
+                {
+                  node: {
+                    id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
+                    title: selectedSize,
+                    price: { amount: "59.00", currencyCode: "USD" },
+                    compareAtPrice: null,
+                    availableForSale: true,
+                    selectedOptions: [{ name: "Size", value: selectedSize }],
+                  },
+                },
+              ],
+            },
+            options: [{ name: "Size", values: [selectedSize] }],
+            priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+          },
+        } as any;
+        const variant = product.node.variants.edges[0].node;
+
+        return (
+          <div
+            key={c.id}
+            className="rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden"
+          >
+            <div className="px-3 pt-2.5 pb-1.5 flex items-center gap-1.5">
+              <span className="text-[11px]">🔥</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
+                Limited Time Offer
+              </span>
+            </div>
+            <div className="px-3 pb-3 flex items-center gap-3">
+              <div className="w-16 h-16 rounded-lg bg-background overflow-hidden flex-shrink-0 border border-orange-100">
+                <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-extrabold leading-tight">Get another pair with $40 OFF</p>
+                <p className="text-[11px] text-muted-foreground truncate mt-0.5">CHUNTA — {c.name}</p>
+                <div className="flex items-baseline gap-1.5 mt-0.5">
+                  <span className="text-[13px] font-extrabold text-orange-700">$59</span>
+                  <span className="text-[11px] text-muted-foreground line-through">$99</span>
+                </div>
+              </div>
+              <button
+                onClick={async () => {
+                  await addItem({
+                    product,
+                    variantId: variant.id,
+                    variantTitle: variant.title,
+                    price: variant.price,
+                    quantity: 1,
+                    selectedOptions: variant.selectedOptions || [],
+                    isExternalProduct: false,
+                  });
+                }}
+                disabled={isLoading}
+                className="flex-shrink-0 bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold px-3 py-2 rounded-full inline-flex items-center gap-1 transition-colors disabled:opacity-50"
+              >
+                {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-3 h-3" /> Add</>}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
