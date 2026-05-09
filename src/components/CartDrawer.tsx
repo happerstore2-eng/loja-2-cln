@@ -857,12 +857,16 @@ export const CartDrawer = () => {
   const showChuntaIncentive = chuntaPairs > 0;
   const finalPrice = totalPrice;
 
-  // CelluLift comparative pricing: $159 → $89 per unit
-  const celluLiftUnits = items
-    .filter((i) => (i.product.node.handle || '').startsWith('cellulift') || i.product.node.tags?.includes('cellulift'))
-    .reduce((sum, i) => sum + i.quantity, 0);
-  const showCelluLiftCompare = celluLiftUnits > 0;
-  const celluLiftCompareTotal = celluLiftUnits * 159;
+  // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
+  const compareTotal = items.reduce((sum, item) => {
+    const unit = getCartItemUnitPrice(item, items);
+    const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
+    const compareUnit = variantCompare > unit ? variantCompare : Math.round(unit * 1.45);
+    return sum + compareUnit * item.quantity;
+  }, 0);
+  const totalSavings = Math.max(0, compareTotal - finalPrice);
+  const discountPct = compareTotal > 0 ? Math.round((totalSavings / compareTotal) * 100) : 0;
+  const showCompare = totalSavings > 0;
 
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
