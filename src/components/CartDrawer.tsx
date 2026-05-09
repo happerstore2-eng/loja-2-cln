@@ -157,7 +157,7 @@ const ChuntaAchievements = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-extrabold leading-tight">Get another pair with $40 OFF</p>
-                <p className="text-[11px] text-muted-foreground truncate mt-0.5">CHUNTA — {c.name}</p>
+                <p className="text-[11px] text-muted-foreground truncate mt-0.5">Panthari Chunta - {c.name}</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
                   <span className="text-[13px] font-extrabold text-orange-700">$59</span>
                   <span className="text-[11px] text-muted-foreground line-through">$99</span>
