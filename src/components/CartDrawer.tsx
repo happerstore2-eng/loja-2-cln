@@ -857,12 +857,16 @@ export const CartDrawer = () => {
   const showChuntaIncentive = chuntaPairs > 0;
   const finalPrice = totalPrice;
 
-  // CelluLift comparative pricing: $159 → $89 per unit
-  const celluLiftUnits = items
-    .filter((i) => (i.product.node.handle || '').startsWith('cellulift') || i.product.node.tags?.includes('cellulift'))
-    .reduce((sum, i) => sum + i.quantity, 0);
-  const showCelluLiftCompare = celluLiftUnits > 0;
-  const celluLiftCompareTotal = celluLiftUnits * 159;
+  // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
+  const compareTotal = items.reduce((sum, item) => {
+    const unit = getCartItemUnitPrice(item, items);
+    const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
+    const compareUnit = variantCompare > unit ? variantCompare : Math.round(unit * 1.45);
+    return sum + compareUnit * item.quantity;
+  }, 0);
+  const totalSavings = Math.max(0, compareTotal - finalPrice);
+  const discountPct = compareTotal > 0 ? Math.round((totalSavings / compareTotal) * 100) : 0;
+  const showCompare = totalSavings > 0;
 
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
@@ -923,11 +927,24 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                {showCompare && (
+                  <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2 py-0.5 rounded-full">
+                        {discountPct}% OFF
+                      </span>
+                      <span className="text-[11px] font-bold text-orange-700">You saved</span>
+                    </div>
+                    <span className="text-sm font-extrabold text-orange-700">
+                      {formatCartPrice(totalSavings, useEuro)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
-                    {showCelluLiftCompare && (
-                      <span className="text-sm text-muted-foreground line-through">{formatCartPrice(celluLiftCompareTotal, useEuro)}</span>
+                    {showCompare && (
+                      <span className="text-sm text-muted-foreground line-through">{formatCartPrice(compareTotal, useEuro)}</span>
                     )}
                     <span className="text-xl font-extrabold">{formatCartPrice(finalPrice, useEuro)}</span>
                   </div>
