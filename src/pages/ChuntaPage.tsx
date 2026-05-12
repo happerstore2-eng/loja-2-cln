@@ -21,6 +21,7 @@ import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
+import chuntaFullbody from "@/assets/chunta-fullbody.png";
 import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
@@ -472,8 +473,8 @@ const ChuntaPage = () => {
               </p>
             </div>
 
-            <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={chuntaWater} alt="CHUNTA in motion" className="w-full h-full object-cover" loading="lazy" />
+            <div className="rounded-3xl overflow-hidden mb-6 aspect-square sm:aspect-video">
+              <img src={chuntaFullbody} alt="CHUNTA biomechanical comfort" className="w-full h-full object-contain bg-white" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
