@@ -63,12 +63,6 @@ const BUNDLES = [
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
-const CHUNTA_IMAGE_FIT_BY_INDEX: Record<number, string> = {
-  0: "object-contain p-2",
-  1: "object-contain p-2",
-  2: "object-contain p-2",
-};
-
 const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-storm",
   "beige-orange": "chunta-desert-flame",
