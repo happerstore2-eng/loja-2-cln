@@ -16,6 +16,7 @@ import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
 import chuntaTech from "@/assets/chunta-tech.png";
 import chuntaHero from "@/assets/chunta-hero.png";
+import chuntaMain from "@/assets/chunta-main.png";
 import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
