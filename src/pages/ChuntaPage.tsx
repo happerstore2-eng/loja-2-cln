@@ -207,6 +207,7 @@ const ChuntaPage = () => {
   }, [selectedColor, selectedSize]);
 
   const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+  const buildAssetUrl = (image: string, version: string) => `${image}${image.includes("?") ? "&" : "?"}v=${version}`;
 
   const handleAddToCart = async () => {
     setLoading(true);
@@ -305,7 +306,7 @@ const ChuntaPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="CHUNTA" />
+                <ProductImageCarousel images={heroImages.map((image, index) => buildAssetUrl(image, `chunta-gallery-${index}`))} title="CHUNTA" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
@@ -657,7 +658,7 @@ const ChuntaPage = () => {
               {reviews.map((r, i) => (
                 <div key={i} className="bg-card border border-border rounded-2xl overflow-hidden">
                   {r.image && (
-                    <img src={r.image} alt={`Review by ${r.name}`} className="w-full aspect-square object-cover" loading="lazy" />
+                    <img src={buildAssetUrl(r.image, `chunta-review-${i}`)} alt={`Review by ${r.name}`} className="w-full aspect-square object-contain bg-secondary/30" loading="lazy" />
                   )}
                   <div className="p-4">
                     <div className="flex items-center gap-0.5 mb-2">
