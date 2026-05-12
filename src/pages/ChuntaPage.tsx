@@ -505,8 +505,8 @@ const ChuntaPage = () => {
               ))}
             </div>
 
-            <div className="rounded-3xl overflow-hidden my-6 aspect-square">
-              <img src={chuntaLifestyle} alt="CHUNTA all-day comfort" className="w-full h-full object-cover" loading="lazy" />
+            <div className="rounded-3xl overflow-hidden my-6 aspect-square bg-secondary/30">
+              <img src={chuntaLifestyle} alt="CHUNTA all-day comfort" className="w-full h-full object-contain" loading="lazy" />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
@@ -540,8 +540,8 @@ const ChuntaPage = () => {
                 Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
               </p>
             </div>
-            <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={chuntaTech} alt="CHUNTA comfort technology" className="w-full object-cover" loading="lazy" />
+            <div className="rounded-3xl overflow-hidden mb-6 aspect-square bg-secondary/30">
+              <img src={chuntaTech} alt="CHUNTA comfort technology" className="w-full h-full object-contain" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -561,11 +561,11 @@ const ChuntaPage = () => {
           {/* Lifestyle images strip */}
           <section className="py-6">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl overflow-hidden">
-                <img src={chuntaHero} alt="CHUNTA in action" className="w-full aspect-square object-cover" loading="lazy" />
+              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
+                <img src={chuntaHero} alt="CHUNTA in action" className="w-full h-full object-contain" loading="lazy" />
               </div>
-              <div className="rounded-3xl overflow-hidden">
-                <img src={chuntaLifestyle} alt="CHUNTA on track" className="w-full aspect-square object-cover" loading="lazy" />
+              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
+                <img src={chuntaLifestyle} alt="CHUNTA on track" className="w-full h-full object-contain" loading="lazy" />
               </div>
             </div>
           </section>
@@ -593,11 +593,11 @@ const ChuntaPage = () => {
           {/* On-foot section */}
           <section className="py-6">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl overflow-hidden">
-                <img src={chuntaOnfoot} alt="CHUNTA on foot" className="w-full aspect-[3/4] object-cover" loading="lazy" />
+              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
+                <img src={chuntaOnfoot} alt="CHUNTA on foot" className="w-full h-full object-contain" loading="lazy" />
               </div>
-              <div className="rounded-3xl overflow-hidden">
-                <img src={chuntaWater} alt="CHUNTA water-resistant" className="w-full aspect-[3/4] object-cover" loading="lazy" />
+              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
+                <img src={chuntaWater} alt="CHUNTA water-resistant" className="w-full h-full object-contain" loading="lazy" />
               </div>
             </div>
           </section>
