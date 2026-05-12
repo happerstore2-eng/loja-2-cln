@@ -311,7 +311,9 @@ const ChuntaPage = () => {
                   <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
 
-                <StarRow rating="4.9" count="2,431 reviews" />
+                <button type="button" onClick={() => document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })} className="text-left">
+                  <StarRow rating="4.9" count="2,431 reviews" />
+                </button>
 
                 <div className="flex items-baseline gap-3">
                   <span className="text-[32px] font-extrabold leading-none">{fmt(bundle.price)}</span>
@@ -640,11 +642,10 @@ const ChuntaPage = () => {
           </section>
 
           {/* Reviews */}
-          <section className="py-10 border-t border-border">
+          <section id="reviews" className="py-10 border-t border-border scroll-mt-20">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">REVIEWS</span>
               <h2 className="text-2xl font-extrabold mt-1">Real Comfort Stories</h2>
-              <div className="flex justify-center mt-2"><StarRow rating="4.9" count="2,431 reviews" /></div>
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5">
               {reviews.map((r, i) => (
