@@ -63,6 +63,12 @@ const BUNDLES = [
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
 
+const CHUNTA_IMAGE_FIT_BY_INDEX: Record<number, string> = {
+  0: "object-contain p-2",
+  1: "object-contain p-2",
+  2: "object-contain p-2",
+};
+
 const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-storm",
   "beige-orange": "chunta-desert-flame",
@@ -104,7 +110,7 @@ const ProductImageCarousel = ({ images, title }: { images: string[]; title: stri
       <div className="w-full h-full overflow-hidden">
         <div className="flex h-full transition-transform duration-350 ease-out" style={{ transform: `translateX(-${current * 100}%)` }}>
           {images.map((img, i) => (
-            <img key={i} src={img} alt={`${title} - ${i + 1}`} className="w-full h-full object-cover flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
+            <img key={`${img}-${i}`} src={img} alt={`${title} - ${i + 1}`} className={`w-full h-full flex-shrink-0 ${CHUNTA_IMAGE_FIT_BY_INDEX[i] ?? "object-cover"}`} loading={i === 0 ? "eager" : "lazy"} />
           ))}
         </div>
       </div>
