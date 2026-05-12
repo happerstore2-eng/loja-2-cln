@@ -440,8 +440,8 @@ const ChuntaPage = () => {
                 Your feet are the foundation of your body. When out of alignment, the pain travels <span className="font-bold">all the way up</span> — through ankles, knees, hips and lower back.
               </p>
 
-              <div className="rounded-3xl overflow-hidden mb-5 aspect-square">
-                <img src={chuntaTech} alt="CHUNTA biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
+              <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
+                <img src={chuntaTech} alt="CHUNTA biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
@@ -502,7 +502,7 @@ const ChuntaPage = () => {
               ))}
             </div>
 
-            <div className="rounded-3xl overflow-hidden my-6 aspect-[16/9]">
+            <div className="rounded-3xl overflow-hidden my-6 aspect-square">
               <img src={chuntaLifestyle} alt="CHUNTA all-day comfort" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
