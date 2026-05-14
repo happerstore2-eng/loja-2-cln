@@ -27,11 +27,11 @@ interface Item {
 }
 
 const CHUNTA_ITEMS: Item[] = [
-  { title: "CHAUTN — Arctic Storm", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaWhiteBlue, href: "/chunta", badge: "New" },
-  { title: "CHAUTN — Desert Flame", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaBeigeOrange, href: "/chunta" },
-  { title: "CHAUTN — Neon Rush", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaGreen, href: "/chunta" },
-  { title: "CHAUTN — Lavender Ice", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaMintPurple, href: "/chunta" },
-  { title: "CHAUTN — Sunset Blaze", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaOrange, href: "/chunta" },
+  { title: "Ultra-Confort — Arctic Storm", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaWhiteBlue, href: "/chunta", badge: "New" },
+  { title: "Ultra-Confort — Desert Flame", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaBeigeOrange, href: "/chunta" },
+  { title: "Ultra-Confort — Neon Rush", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaGreen, href: "/chunta" },
+  { title: "Ultra-Confort — Lavender Ice", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaMintPurple, href: "/chunta" },
+  { title: "Ultra-Confort — Sunset Blaze", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaOrange, href: "/chunta" },
 ];
 
 const MIND_ITEMS: Item[] = [
@@ -84,11 +84,11 @@ export const FeaturedSneakers = () => {
         <div className="flex items-end justify-between mb-10 gap-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">Featured Drop</p>
-            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">PANTHARI CHAUTN</h2>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">PANTHARI Ultra-Confort</h2>
             <p className="text-sm text-muted-foreground mt-2 max-w-xl">Carbon plate. Five colorways. Built to fly.</p>
           </div>
           <Link to="/chunta" className="hidden sm:inline-block btn-outline text-xs px-5 py-2.5 whitespace-nowrap">
-            SHOP CHAUTN →
+            SHOP Ultra-Confort →
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">

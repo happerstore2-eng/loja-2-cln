@@ -113,7 +113,7 @@ const ChuntaAchievements = () => {
           const product: ShopifyProduct = {
           node: {
             id: `chunta-upsell-${c.id}`,
-            title: `Panthari Chautn - ${c.name}`,
+            title: `Panthari Ultra-Confort - ${c.name}`,
             description: "Ultra-Comfort Sneaker",
             handle: c.handle,
             vendor: "PANTHARI",
@@ -157,7 +157,7 @@ const ChuntaAchievements = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-extrabold leading-tight">Get another pair with $40 OFF</p>
-                <p className="text-[11px] text-muted-foreground truncate mt-0.5">Panthari Chautn - {c.name}</p>
+                <p className="text-[11px] text-muted-foreground truncate mt-0.5">Panthari Ultra-Confort - {c.name}</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
                   <span className="text-[13px] font-extrabold text-orange-700">$59</span>
                   <span className="text-[11px] text-muted-foreground line-through">$99</span>
@@ -523,7 +523,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     const newProduct: ShopifyProduct = {
       node: {
         id: `chunta-${newColor.id}`,
-        title: `Panthari Chautn - ${newColor.name}`,
+        title: `Panthari Ultra-Confort - ${newColor.name}`,
         description: "Carbon Racing Shoe",
         handle: newColor.handle,
         vendor: "PANTHARI",
