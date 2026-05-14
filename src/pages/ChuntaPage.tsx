@@ -263,7 +263,7 @@ const ChuntaPage = () => {
         return `${c.name} (${u.size})`;
       }).join(" + ");
 
-      toast.success("Added to cart!", { description: `CHAUTN ${bundle.label}: ${unitSummary}`, position: "top-center" });
+      toast.success("Added to cart!", { description: `Ultra-Confort ${bundle.label}: ${unitSummary}`, position: "top-center" });
     } finally {
       setLoading(false);
     }
@@ -422,7 +422,7 @@ const ChuntaPage = () => {
                 <div className="flex-1 min-w-0">
                   <span className="inline-block text-[9px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100 px-1.5 py-0.5 rounded-full mb-1">Doctor Recommended</span>
                   <p className="text-[11px] leading-snug italic mb-1">
-                    "The memory foam insole and cloud cushioning make CHAUTN the most comfortable everyday sneaker I've prescribed."
+                    "The memory foam insole and cloud cushioning make Ultra-Confort the most comfortable everyday sneaker I've prescribed."
                   </p>
                   <p className="text-[10px] font-bold">Dr. Michael Chen, DPM <span className="font-normal text-muted-foreground">· Board-Certified Podiatrist</span></p>
                 </div>
@@ -443,11 +443,11 @@ const ChuntaPage = () => {
               </p>
 
               <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
-                <img src={chuntaFullbody} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaFullbody} alt="Ultra-Confort biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
-                CHAUTN's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
+                Ultra-Confort's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
               </p>
 
               <div className="grid grid-cols-3 gap-3">
@@ -476,11 +476,11 @@ const ChuntaPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 bg-secondary">
-              <img src={chuntaComfortTech} alt="CHAUTN comfort tech: memory foam insole, cloud cushioning, breathable knit" className="w-full h-auto object-contain" loading="lazy" />
+              <img src={chuntaComfortTech} alt="Ultra-Confort comfort tech: memory foam insole, cloud cushioning, breathable knit" className="w-full h-auto object-contain" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
-              CHAUTN was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
+              Ultra-Confort was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3">
