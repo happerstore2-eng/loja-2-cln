@@ -6,7 +6,7 @@ export const HeroSection = () => {
     <section className="relative bg-secondary overflow-hidden">
       <img
         src={chuntaHero}
-        alt="Panthari CHUNTA carbon plate running sneaker"
+        alt="Panthari CHAUTN carbon plate running sneaker"
         className="absolute inset-0 w-full h-full object-cover opacity-40"
         width={1920}
         height={1080}
@@ -15,13 +15,13 @@ export const HeroSection = () => {
         <div className="max-w-3xl">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3 font-medium">New Drop · Carbon Plate Technology</p>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl leading-[0.9] tracking-tight mb-4">
-            PANTHARI CHUNTA — RUN FASTER, FEEL LIGHTER
+            PANTHARI CHAUTN — RUN FASTER, FEEL LIGHTER
           </h1>
           <p className="text-muted-foreground text-sm lg:text-base max-w-xl mb-7 leading-relaxed">
-            Engineered with a full-length carbon fiber plate and responsive foam, the CHUNTA delivers elite energy return for runners and everyday wear. Five colorways. Limited stock.
+            Engineered with a full-length carbon fiber plate and responsive foam, the CHAUTN delivers elite energy return for runners and everyday wear. Five colorways. Limited stock.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/chunta" className="btn-primary text-xs px-6 py-2.5">SHOP CHUNTA — FROM $119</Link>
+            <Link to="/chunta" className="btn-primary text-xs px-6 py-2.5">SHOP CHAUTN — FROM $119</Link>
             <a href="#featured" className="btn-outline text-xs px-6 py-2.5">VIEW ALL DROPS</a>
           </div>
         </div>

@@ -222,14 +222,14 @@ const ChuntaPage = () => {
         const shopifyFormat = {
           node: {
             id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-            title: `Panthari Chunta - ${unitColor.name}`,
+            title: `Panthari Chautn - ${unitColor.name}`,
             description: "",
             handle,
             vendor: BRAND,
             productType: "Running Shoes",
             tags: ["chunta", "running"],
             priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
-            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHUNTA — ${unitColor.name}` } }] },
+            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHAUTN — ${unitColor.name}` } }] },
             variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
             options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
           },
@@ -264,7 +264,7 @@ const ChuntaPage = () => {
         return `${c.name} (${u.size})`;
       }).join(" + ");
 
-      toast.success("Added to cart!", { description: `CHUNTA ${bundle.label}: ${unitSummary}`, position: "top-center" });
+      toast.success("Added to cart!", { description: `CHAUTN ${bundle.label}: ${unitSummary}`, position: "top-center" });
     } finally {
       setLoading(false);
     }
@@ -274,9 +274,9 @@ const ChuntaPage = () => {
     { name: "Marcus J.", text: "I'm on my feet 12 hours a day at the hospital. These are the only shoes that don't leave my feet aching by the end of my shift. Pure cloud comfort.", date: "March 2026", verified: true, image: chuntaReview1 },
     { name: "Elena R.", text: "I have plantar fasciitis and these are LIFE-CHANGING. The memory foam insole molds perfectly to my arch. Zero pain after walking all day.", date: "April 2026", verified: true, image: chuntaReview2 },
     { name: "Jessica K.", text: "Got the 3-pack for the whole family. My mom (62) says they're the most comfortable shoes she's ever worn. Walking around feels like floating.", date: "March 2026", verified: true, image: chuntaReview3 },
-    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHUNTA and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
+    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHAUTN and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
     { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
-    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHUNTA is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
+    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHAUTN is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
   ];
 
   return (
@@ -300,14 +300,14 @@ const ChuntaPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="CHUNTA" />
+                <ProductImageCarousel images={heroImages} title="CHAUTN" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
                 <div>
                   <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    Panthari® Chunta<br />Ultra-Comfort Sneakers
+                    Panthari® Chautn<br />Orthopedic Sneakers
                   </h1>
                   <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
@@ -423,7 +423,7 @@ const ChuntaPage = () => {
                 <div className="flex-1 min-w-0">
                   <span className="inline-block text-[9px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100 px-1.5 py-0.5 rounded-full mb-1">Doctor Recommended</span>
                   <p className="text-[11px] leading-snug italic mb-1">
-                    "The memory foam insole and cloud cushioning make CHUNTA the most comfortable everyday sneaker I've prescribed."
+                    "The memory foam insole and cloud cushioning make CHAUTN the most comfortable everyday sneaker I've prescribed."
                   </p>
                   <p className="text-[10px] font-bold">Dr. Michael Chen, DPM <span className="font-normal text-muted-foreground">· Board-Certified Podiatrist</span></p>
                 </div>
@@ -444,11 +444,11 @@ const ChuntaPage = () => {
               </p>
 
               <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
-                <img src={chuntaTech} alt="CHUNTA biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaTech} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
-                CHUNTA's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
+                CHAUTN's biomechanical footbed restores your natural alignment from the first step — <span className="font-bold">less pain everywhere</span>: lighter legs, happier knees, effortless posture.
               </p>
 
               <div className="grid grid-cols-3 gap-3">
@@ -477,11 +477,11 @@ const ChuntaPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-square">
-              <img src={chuntaFullbody} alt="CHUNTA biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
+              <img src={chuntaFullbody} alt="CHAUTN biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
-              CHUNTA was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
+              CHAUTN was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3">
@@ -499,14 +499,14 @@ const ChuntaPage = () => {
                     <span className="font-bold text-red-600">Problem: </span>{p.problem}
                   </p>
                   <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">CHUNTA: </span>{p.solution}
+                    <span className="font-bold text-green-600">CHAUTN: </span>{p.solution}
                   </p>
                 </div>
               ))}
             </div>
 
             <div className="rounded-3xl overflow-hidden my-6 aspect-square bg-secondary/30">
-              <img src={chuntaLifestyle} alt="CHUNTA all-day comfort" className="w-full h-full object-contain" loading="lazy" />
+              <img src={chuntaLifestyle} alt="CHAUTN all-day comfort" className="w-full h-full object-contain" loading="lazy" />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
@@ -524,7 +524,7 @@ const ChuntaPage = () => {
                     <span className="font-bold text-red-600">Problem: </span>{p.problem}
                   </p>
                   <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">CHUNTA: </span>{p.solution}
+                    <span className="font-bold text-green-600">CHAUTN: </span>{p.solution}
                   </p>
                 </div>
               ))}
@@ -541,7 +541,7 @@ const ChuntaPage = () => {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6 aspect-square bg-secondary/30">
-              <img src={chuntaTech} alt="CHUNTA comfort technology" className="w-full h-full object-contain" loading="lazy" />
+              <img src={chuntaTech} alt="CHAUTN comfort technology" className="w-full h-full object-contain" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -562,10 +562,10 @@ const ChuntaPage = () => {
           <section className="py-6">
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaHero} alt="CHUNTA in action" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaHero} alt="CHAUTN in action" className="w-full h-full object-contain" loading="lazy" />
               </div>
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaLifestyle} alt="CHUNTA on track" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaLifestyle} alt="CHAUTN on track" className="w-full h-full object-contain" loading="lazy" />
               </div>
             </div>
           </section>
@@ -594,10 +594,10 @@ const ChuntaPage = () => {
           <section className="py-6">
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaOnfoot} alt="CHUNTA on foot" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaOnfoot} alt="CHAUTN on foot" className="w-full h-full object-contain" loading="lazy" />
               </div>
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaWater} alt="CHUNTA water-resistant" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaWater} alt="CHAUTN water-resistant" className="w-full h-full object-contain" loading="lazy" />
               </div>
             </div>
           </section>
@@ -606,14 +606,14 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">COMPARISON</span>
-              <h2 className="text-2xl font-extrabold mt-1">CHUNTA vs The Competition</h2>
+              <h2 className="text-2xl font-extrabold mt-1">CHAUTN vs The Competition</h2>
             </div>
             <div className="max-w-md mx-auto rounded-2xl border border-border overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-foreground text-background">
                     <th className="text-left p-3 font-bold text-xs">Feature</th>
-                    <th className="p-3 font-bold text-xs">CHUNTA</th>
+                    <th className="p-3 font-bold text-xs">CHAUTN</th>
                     <th className="p-3 font-bold text-xs text-background/70">Others</th>
                   </tr>
                 </thead>
@@ -683,12 +683,12 @@ const ChuntaPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes CHUNTA so comfortable?", a: "CHUNTA combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "Are CHUNTA good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us CHUNTA eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
+                { q: "What makes CHAUTN so comfortable?", a: "CHAUTN combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "Are CHAUTN good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us CHAUTN eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia. Many customers report dramatic pain reduction." },
-                { q: "What sizes are available?", a: "CHUNTA is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
-                { q: "Can I wear them every day?", a: "That's exactly what they're made for. CHUNTA is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If CHUNTA isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
+                { q: "What sizes are available?", a: "CHAUTN is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
+                { q: "Can I wear them every day?", a: "That's exactly what they're made for. CHAUTN is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If CHAUTN isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
