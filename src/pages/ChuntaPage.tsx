@@ -14,11 +14,9 @@ import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
-import chuntaTech from "@/assets/chunta-tech.png";
 import chuntaHero from "@/assets/chunta-hero.png";
 import chuntaMain from "@/assets/chunta-main.png";
 import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
-import chuntaLifestyle from "@/assets/chunta-lifestyle.png";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import chuntaFullbody from "@/assets/chunta-fullbody.png";
@@ -61,7 +59,7 @@ const BUNDLES = [
   { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 217, compareAt: 807, savings: 590, tag: "Best Value" },
 ];
 
-const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
 
 const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-storm",
@@ -200,7 +198,7 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+  const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   
 
   const handleAddToCart = async () => {
@@ -444,7 +442,7 @@ const ChuntaPage = () => {
               </p>
 
               <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
-                <img src={chuntaTech} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaFullbody} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
@@ -505,9 +503,6 @@ const ChuntaPage = () => {
               ))}
             </div>
 
-            <div className="rounded-3xl overflow-hidden my-6 aspect-square bg-secondary/30">
-              <img src={chuntaLifestyle} alt="CHAUTN all-day comfort" className="w-full h-full object-contain" loading="lazy" />
-            </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
               {[
@@ -531,64 +526,9 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Comfort tech section */}
-          <section className="py-10 border-t border-border">
-            <div className="text-center mb-8">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE COMFORT TECH</span>
-              <h2 className="text-2xl font-extrabold mt-1">Engineered for All-Day Wear</h2>
-              <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-                Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
-              </p>
-            </div>
-            <div className="rounded-3xl overflow-hidden mb-6 aspect-square bg-secondary/30">
-              <img src={chuntaTech} alt="CHAUTN comfort technology" className="w-full h-full object-contain" loading="lazy" />
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { icon: "☁️", title: "Memory Foam Insole", desc: "Adapts perfectly to your foot's unique shape, cradling every arch and pressure point all day long." },
-                { icon: "🦶", title: "Cloud Cushioning", desc: "Multi-layer sole absorbs impact and protects your joints — feels like walking on pillows." },
-                { icon: "💨", title: "Breathable Knit", desc: "Lightweight engineered upper keeps your feet cool and dry during long days on your feet." },
-              ].map((s, i) => (
-                <div key={i} className="bg-secondary rounded-2xl p-4 text-center">
-                  <div className="text-2xl mb-2">{s.icon}</div>
-                  <h3 className="font-bold text-xs mb-1">{s.title}</h3>
-                  <p className="text-[11px] text-muted-foreground leading-snug">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Lifestyle images strip */}
-          <section className="py-6">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaHero} alt="CHAUTN in action" className="w-full h-full object-contain" loading="lazy" />
-              </div>
-              <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaLifestyle} alt="CHAUTN on track" className="w-full h-full object-contain" loading="lazy" />
-              </div>
-            </div>
-          </section>
 
 
-          {/* Color showcase */}
-          <section className="py-10 border-t border-border">
-            <div className="text-center mb-6">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">5 COLORWAYS</span>
-              <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-            </div>
-            <div className="grid grid-cols-5 gap-2">
-              {COLORS.map(c => (
-                <button
-                  key={c.id}
-                  onClick={() => { setSelectedColor(c.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                  className="rounded-2xl overflow-hidden bg-secondary aspect-square"
-                >
-                  <img src={c.image} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
-                </button>
-              ))}
-            </div>
-          </section>
+
 
           {/* On-foot section */}
           <section className="py-6">
