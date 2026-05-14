@@ -221,14 +221,14 @@ const ChuntaPage = () => {
         const shopifyFormat = {
           node: {
             id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-            title: `Panthari Chautn - ${unitColor.name}`,
+            title: `Panthari Ultra-Confort - ${unitColor.name}`,
             description: "",
             handle,
             vendor: BRAND,
             productType: "Running Shoes",
             tags: ["chunta", "running"],
             priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
-            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} CHAUTN — ${unitColor.name}` } }] },
+            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} Ultra-Confort — ${unitColor.name}` } }] },
             variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
             options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
           },
@@ -273,9 +273,9 @@ const ChuntaPage = () => {
     { name: "Marcus J.", text: "I'm on my feet 12 hours a day at the hospital. These are the only shoes that don't leave my feet aching by the end of my shift. Pure cloud comfort.", date: "March 2026", verified: true, image: chuntaReview1 },
     { name: "Elena R.", text: "I have plantar fasciitis and these are LIFE-CHANGING. The memory foam insole molds perfectly to my arch. Zero pain after walking all day.", date: "April 2026", verified: true, image: chuntaReview2 },
     { name: "Jessica K.", text: "Got the 3-pack for the whole family. My mom (62) says they're the most comfortable shoes she's ever worn. Walking around feels like floating.", date: "March 2026", verified: true, image: chuntaReview3 },
-    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHAUTN and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
+    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in Ultra-Confort and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
     { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
-    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHAUTN is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
+    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. Ultra-Confort is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
   ];
 
   return (
@@ -299,14 +299,14 @@ const ChuntaPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="CHAUTN" />
+                <ProductImageCarousel images={heroImages} title="Ultra-Confort" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
                 <div>
                   <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    Panthari® Chautn<br />Orthopedic Sneakers
+                    Panthari® Ultra-Confort<br />Orthopedic Sneakers
                   </h1>
                   <p className="text-sm text-muted-foreground mt-1.5">Memory Foam Insole · Cloud Cushioning · All-Day Support</p>
                 </div>
@@ -498,7 +498,7 @@ const ChuntaPage = () => {
                     <span className="font-bold text-red-600">Problem: </span>{p.problem}
                   </p>
                   <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">CHAUTN: </span>{p.solution}
+                    <span className="font-bold text-green-600">Ultra-Confort: </span>{p.solution}
                   </p>
                 </div>
               ))}
@@ -520,7 +520,7 @@ const ChuntaPage = () => {
                     <span className="font-bold text-red-600">Problem: </span>{p.problem}
                   </p>
                   <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">CHAUTN: </span>{p.solution}
+                    <span className="font-bold text-green-600">Ultra-Confort: </span>{p.solution}
                   </p>
                 </div>
               ))}
@@ -535,10 +535,10 @@ const ChuntaPage = () => {
           <section className="py-6">
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaOnfoot} alt="CHAUTN on foot" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaOnfoot} alt="Ultra-Confort on foot" className="w-full h-full object-contain" loading="lazy" />
               </div>
               <div className="rounded-3xl overflow-hidden bg-secondary/30 aspect-square">
-                <img src={chuntaWater} alt="CHAUTN water-resistant" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaWater} alt="Ultra-Confort water-resistant" className="w-full h-full object-contain" loading="lazy" />
               </div>
             </div>
           </section>
@@ -547,14 +547,14 @@ const ChuntaPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">COMPARISON</span>
-              <h2 className="text-2xl font-extrabold mt-1">CHAUTN vs The Competition</h2>
+              <h2 className="text-2xl font-extrabold mt-1">Ultra-Confort vs The Competition</h2>
             </div>
             <div className="max-w-md mx-auto rounded-2xl border border-border overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-foreground text-background">
                     <th className="text-left p-3 font-bold text-xs">Feature</th>
-                    <th className="p-3 font-bold text-xs">CHAUTN</th>
+                    <th className="p-3 font-bold text-xs">Ultra-Confort</th>
                     <th className="p-3 font-bold text-xs text-background/70">Others</th>
                   </tr>
                 </thead>
@@ -624,12 +624,12 @@ const ChuntaPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes CHAUTN so comfortable?", a: "CHAUTN combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "Are CHAUTN good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us CHAUTN eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
+                { q: "What makes Ultra-Confort so comfortable?", a: "Ultra-Confort combines a memory foam insole, multi-layer cloud cushioning, and a breathable knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "Are Ultra-Confort good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Ultra-Confort eliminates foot fatigue and back pain after long days on their feet. They're built for 12+ hours of continuous comfort." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia. Many customers report dramatic pain reduction." },
-                { q: "What sizes are available?", a: "CHAUTN is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
-                { q: "Can I wear them every day?", a: "That's exactly what they're made for. CHAUTN is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If CHAUTN isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
+                { q: "What sizes are available?", a: "Ultra-Confort is available in US sizes 7 through 13, including half sizes. The fit is true to size — we recommend ordering your regular sneaker size." },
+                { q: "Can I wear them every day?", a: "That's exactly what they're made for. Ultra-Confort is the perfect daily sneaker — comfortable enough for errands, walks, work, travel, and casual outings. The cushioning actually gets better the more you wear them." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Ultra-Confort isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
