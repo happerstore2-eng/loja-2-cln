@@ -198,7 +198,7 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
+  const heroImages = [chuntaMain, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   
 
   const handleAddToCart = async () => {
