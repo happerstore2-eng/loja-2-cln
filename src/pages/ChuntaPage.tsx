@@ -274,9 +274,9 @@ const ChuntaPage = () => {
     { name: "Marcus J.", text: "I'm on my feet 12 hours a day at the hospital. These are the only shoes that don't leave my feet aching by the end of my shift. Pure cloud comfort.", date: "March 2026", verified: true, image: chuntaReview1 },
     { name: "Elena R.", text: "I have plantar fasciitis and these are LIFE-CHANGING. The memory foam insole molds perfectly to my arch. Zero pain after walking all day.", date: "April 2026", verified: true, image: chuntaReview2 },
     { name: "Jessica K.", text: "Got the 3-pack for the whole family. My mom (62) says they're the most comfortable shoes she's ever worn. Walking around feels like floating.", date: "March 2026", verified: true, image: chuntaReview3 },
-    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHUNTA and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
+    { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in CHAUTN and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
     { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
-    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHUNTA is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
+    { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. CHAUTN is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
   ];
 
   return (
