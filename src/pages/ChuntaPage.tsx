@@ -376,12 +376,12 @@ const ChuntaPage = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={loading}
-                  className="w-full h-[56px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
+                  className="w-full h-[56px] rounded-2xl bg-[rgb(51,136,80)] text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Add to Cart — {fmt(bundle.price)}
+                      Add to Cart
                     </>
                   )}
                 </button>

@@ -889,7 +889,6 @@ export const CartDrawer = () => {
       checkoutUrl = `${checkoutUrl}${sep}discount=${coupon}`;
     }
     if (checkoutUrl) window.location.href = checkoutUrl;
-    setIsOpen(false);
   };
 
   return (
