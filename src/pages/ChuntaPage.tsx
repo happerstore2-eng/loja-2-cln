@@ -475,7 +475,7 @@ const ChuntaPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-square">
-              <img src={chuntaFullbody} alt="CHAUTN biomechanical comfort" className="w-full h-full object-cover" loading="lazy" />
+              <img src={chuntaHero} alt="CHAUTN orthopedic sneakers" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
