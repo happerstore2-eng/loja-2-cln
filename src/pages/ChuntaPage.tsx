@@ -14,7 +14,7 @@ import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
 import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
-import chuntaTech from "@/assets/chunta-tech.png";
+import chuntaHero from "@/assets/chunta-hero.png";
 import chuntaHero from "@/assets/chunta-hero.png";
 import chuntaMain from "@/assets/chunta-main.png";
 import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
@@ -60,7 +60,7 @@ const BUNDLES = [
   { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 217, compareAt: 807, savings: 590, tag: "Best Value" },
 ];
 
-const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
 
 const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-storm",
@@ -199,7 +199,7 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaTech, chuntaHero, chuntaLifestyle, chuntaOnfoot, chuntaWater];
+  const heroImages = [chuntaMain, color.image, ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   
 
   const handleAddToCart = async () => {
@@ -504,9 +504,6 @@ const ChuntaPage = () => {
               ))}
             </div>
 
-            <div className="rounded-3xl overflow-hidden my-6 aspect-square bg-secondary/30">
-              <img src={chuntaLifestyle} alt="CHAUTN all-day comfort" className="w-full h-full object-contain" loading="lazy" />
-            </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
               {[
