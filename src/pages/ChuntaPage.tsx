@@ -15,7 +15,6 @@ import chuntaGreen from "@/assets/chunta-green.png";
 import chuntaMintPurple from "@/assets/chunta-mint-purple.png";
 import chuntaOrange from "@/assets/chunta-orange.png";
 import chuntaHero from "@/assets/chunta-hero.png";
-import chuntaHero from "@/assets/chunta-hero.png";
 import chuntaMain from "@/assets/chunta-main.png";
 import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
@@ -443,7 +442,7 @@ const ChuntaPage = () => {
               </p>
 
               <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
-                <img src={chuntaTech} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
+                <img src={chuntaFullbody} alt="CHAUTN biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
