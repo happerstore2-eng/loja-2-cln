@@ -402,7 +402,7 @@ const getCartItemUnitPrice = (
 };
 
 /* ── Chunta Achievements (stacked "unlock another pair" offers) ── */
-const ChuntaAchievements = () => {
+const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
   const cartItems = useCartStore((s) => s.items);
@@ -510,6 +510,10 @@ const ChuntaAchievements = () => {
             </div>
           );
         })}
+      </div>
+      <div className="mt-2 space-y-1.5">
+        <InsolesUpsellToggle useEuro={useEuro} />
+        <SocksUpsellToggle useEuro={useEuro} />
       </div>
     </div>
   );
@@ -1255,13 +1259,11 @@ export const CartDrawer = () => {
                 {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
-                <ChuntaAchievements />
+                <ChuntaAchievements useEuro={useEuro} />
                 <UpsellCarousel />
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                <InsolesUpsellToggle useEuro={useEuro} />
-                <SocksUpsellToggle useEuro={useEuro} />
                 <ShippingProtectionToggle useEuro={useEuro} />
                 {showCompare && (
                   <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
