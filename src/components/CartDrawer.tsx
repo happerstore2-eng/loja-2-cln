@@ -1272,19 +1272,6 @@ export const CartDrawer = () => {
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
                 <ShippingProtectionToggle useEuro={useEuro} />
-                {showCompare && (
-                  <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider bg-orange-600 text-white px-2 py-0.5 rounded-full">
-                        {discountPct}% OFF
-                      </span>
-                      <span className="text-[11px] font-bold text-orange-700">You saved</span>
-                    </div>
-                    <span className="text-sm font-extrabold text-orange-700">
-                      {formatCartPrice(totalSavings, useEuro)}
-                    </span>
-                  </div>
-                )}
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
