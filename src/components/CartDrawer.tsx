@@ -1252,6 +1252,7 @@ export const CartDrawer = () => {
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
                 <InsolesUpsellToggle useEuro={useEuro} />
+                <SocksUpsellToggle useEuro={useEuro} />
                 <ShippingProtectionToggle useEuro={useEuro} />
                 {showCompare && (
                   <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
