@@ -21,6 +21,111 @@ import cmBlack from "@/assets/cloudmax/cm-black-v2.webp";
 import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue-v2.webp";
 import cmGray from "@/assets/cloudmax/cm-gray-v2.webp";
 import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
+import shippingProtectionImg from "@/assets/shipping-protection.webp";
+
+const SHIPPING_PROTECTION = {
+  variantId: "gid://shopify/ProductVariant/43077967216730",
+  handle: "kaching-cart-toggle",
+  price: 8.9,
+  title: "Shipping Protection",
+};
+
+/* ── Shipping Protection Toggle ── */
+const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
+  const items = useCartStore((s) => s.items);
+  const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+
+  const checked = items.some((i) => i.variantId === SHIPPING_PROTECTION.variantId);
+
+  const toggle = async () => {
+    if (checked) {
+      removeItem(SHIPPING_PROTECTION.variantId);
+      return;
+    }
+    const product: ShopifyProduct = {
+      node: {
+        id: SHIPPING_PROTECTION.variantId,
+        title: SHIPPING_PROTECTION.title,
+        description: "Protect your order from being lost or damaged.",
+        handle: SHIPPING_PROTECTION.handle,
+        vendor: "PANTHARI",
+        productType: "Service",
+        tags: ["shipping-protection"],
+        images: { edges: [{ node: { url: shippingProtectionImg, altText: SHIPPING_PROTECTION.title } }] },
+        variants: {
+          edges: [{
+            node: {
+              id: SHIPPING_PROTECTION.variantId,
+              title: "Default",
+              price: { amount: String(SHIPPING_PROTECTION.price), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [],
+            },
+          }],
+        },
+        options: [],
+        priceRange: { minVariantPrice: { amount: String(SHIPPING_PROTECTION.price), currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: SHIPPING_PROTECTION.variantId,
+      checkoutVariantId: SHIPPING_PROTECTION.variantId,
+      variantTitle: "Default",
+      price: { amount: String(SHIPPING_PROTECTION.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [],
+      isExternalProduct: true,
+    });
+  };
+
+  const priceLabel = useEuro
+    ? `€${(SHIPPING_PROTECTION.price * 0.93).toFixed(2)}`
+    : `$${SHIPPING_PROTECTION.price.toFixed(2)}`;
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={isLoading}
+      className={`w-full flex items-center gap-3 rounded-xl border-2 p-2.5 transition-all text-left ${
+        checked
+          ? "border-emerald-500 bg-emerald-50"
+          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+      }`}
+    >
+      <div className="w-12 h-12 rounded-lg bg-background overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <img src={shippingProtectionImg} alt="Shipping Protection" className="w-full h-full object-contain" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <p className="text-[13px] font-extrabold leading-tight">Shipping Protection</p>
+        </div>
+        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+          Protect your order from being lost or damaged.
+        </p>
+      </div>
+      <div className="flex flex-col items-end gap-1 flex-shrink-0">
+        <span className="text-[12px] font-extrabold">{priceLabel}</span>
+        <div
+          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+            checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
+          }`}
+        >
+          {checked && (
+            <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+};
 
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
