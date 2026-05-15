@@ -1236,17 +1236,13 @@ export const CartDrawer = () => {
         </button>
       </SheetTrigger>
       <SheetContent className="w-[85%] sm:max-w-md flex flex-col h-full bg-background">
-        <SheetHeader>
-          <SheetTitle className="font-display text-2xl tracking-wide">YOUR CART</SheetTitle>
-          <SheetDescription>
-            {!hasHydrated
-              ? "Loading your cart..."
-              : totalItems === 0
-                ? "Your cart is empty"
-                : `${totalItems} item${totalItems !== 1 ? "s" : ""}`}
+        <SheetHeader className="space-y-0 pb-0">
+          <SheetTitle className="font-display text-base tracking-wide">YOUR CART</SheetTitle>
+          <SheetDescription className="sr-only">
+            {!hasHydrated ? "Loading your cart..." : totalItems === 0 ? "Your cart is empty" : `${totalItems} items`}
           </SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col flex-1 pt-4 min-h-0">
+        <div className="flex flex-col flex-1 pt-2 min-h-0">
           {!hasHydrated ? (
             <div className="flex-1 flex items-center justify-center">
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
