@@ -1026,9 +1026,10 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   ];
   const currentTier = [...TIERS].reverse().find((t) => chuntaPairs >= t.pairs);
   const nextTier = TIERS.find((t) => chuntaPairs < t.pairs);
-  const currentPct = currentTier?.pct ?? 0;
-  const maxPct = 25;
-  const progress = Math.min((currentPct / maxPct) * 100, 100);
+  // Tier positions on bar: 25% / 50% / 75% / 100%
+  const positions = [25, 50, 75, 100];
+  // Progress fill based on pairs: 1→0%, 2→25%, 3→50%, 4→75%, 5+→100%
+  const progress = Math.min(Math.max(chuntaPairs - 1, 0) * 25, 100);
 
   return (
     <div className="mb-2 px-0.5">
@@ -1037,17 +1038,18 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
           ? `🏆 Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
           : "🎉 Max discount unlocked!"}
       </p>
-      <div className="relative h-1 bg-gray-200 rounded-full overflow-hidden">
+      <div className="relative h-1 bg-gray-200 rounded-full">
         <div
           className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex justify-between mt-1">
+      <div className="relative h-3.5 mt-1">
         {TIERS.map((t, i) => (
           <span
             key={i}
-            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
+            className={`absolute -translate-x-1/2 text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
+            style={{ left: `${positions[i]}%` }}
           >
             {t.pct}%
           </span>
