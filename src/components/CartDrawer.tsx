@@ -111,7 +111,7 @@ const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
       className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
         checked
           ? "border-emerald-500 bg-emerald-50"
-          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+          : "border-dashed border-orange-300 bg-orange-50 hover:border-orange-400"
       }`}
     >
       <div className="w-14 h-14 rounded-md bg-background overflow-hidden flex-shrink-0">
@@ -309,7 +309,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
       className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
         checked
           ? "border-emerald-500 bg-emerald-50"
-          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+          : "border-dashed border-orange-300 bg-orange-50 hover:border-orange-400"
       }`}
     >
       <div className="w-14 h-14 rounded-md bg-background overflow-hidden flex-shrink-0">
