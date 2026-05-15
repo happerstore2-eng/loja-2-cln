@@ -477,8 +477,9 @@ const ChuntaAchievements = () => {
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
-                <div className="flex items-baseline gap-1 mt-0.5">
+                <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
                   <span className="text-[12px] font-extrabold text-gray-800">${BASE}</span>
+                  <span className="text-[10px] text-muted-foreground line-through">$269</span>
                 </div>
                 <button
                   onClick={async () => {
