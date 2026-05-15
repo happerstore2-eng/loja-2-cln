@@ -100,17 +100,30 @@ const ChuntaAchievements = () => {
     chuntaCartItem?.variantTitle ||
     "9";
 
+  // Count chunta sneakers already in cart (any kind)
+  const chuntaInCart = cartItems
+    .filter((i) => i.product.node.handle?.startsWith("chunta-") && i.product.node.productType === "Running Shoes")
+    .reduce((sum, i) => sum + i.quantity, 0);
+
   const cartIds = cartItems.map((i) => i.product.node.id);
   const available = CHUNTA_UPSELL_COLORS.filter(
     (c) => !cartIds.some((id) => id.includes("chunta") && id.includes(c.id))
-  ).slice(0, 3);
+  ).slice(0, 4);
 
   if (available.length === 0) return null;
 
+  const BASE = 99;
+
   return (
     <div className="mb-3 space-y-2.5">
-      {available.map((c) => {
-          const product: ShopifyProduct = {
+      {available.map((c, idx) => {
+        // Tier reached if THIS pair is added: (current chunta + idx + 1) total → tier = total - 1, capped at 4
+        const totalAfter = chuntaInCart + idx + 1;
+        const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
+        const discountPct = tier * 10;
+        const tierPrice = Math.round(BASE * (1 - discountPct / 100));
+        const isUnlocked = totalAfter >= 2;
+        const product: ShopifyProduct = {
           node: {
             id: `chunta-upsell-${c.id}`,
             title: `Panthari Ultra-Confort - ${c.name}`,
@@ -126,7 +139,7 @@ const ChuntaAchievements = () => {
                   node: {
                     id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
                     title: selectedSize,
-                    price: { amount: "59.00", currencyCode: "USD" },
+                    price: { amount: String(tierPrice), currencyCode: "USD" },
                     compareAtPrice: null,
                     availableForSale: true,
                     selectedOptions: [{ name: "Size", value: selectedSize }],
@@ -135,7 +148,7 @@ const ChuntaAchievements = () => {
               ],
             },
             options: [{ name: "Size", values: [selectedSize] }],
-            priceRange: { minVariantPrice: { amount: "59.00", currencyCode: "USD" } },
+            priceRange: { minVariantPrice: { amount: String(tierPrice), currencyCode: "USD" } },
           },
         } as any;
         const variant = product.node.variants.edges[0].node;
@@ -145,22 +158,37 @@ const ChuntaAchievements = () => {
             key={c.id}
             className="rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden"
           >
-            <div className="px-3 pt-2.5 pb-1.5 flex items-center gap-1.5">
-              <span className="text-[11px]">🔥</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
-                Limited Time Offer
+            <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px]">🏆</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
+                  Tier {tier} · Unlock {discountPct}% OFF
+                </span>
+              </div>
+              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
+                +{idx + 1} pair{idx > 0 ? "s" : ""}
               </span>
+            </div>
+            <div className="px-3 pb-2">
+              <div className="relative h-1.5 bg-orange-100 rounded-full overflow-hidden">
+                <div
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all"
+                  style={{ width: `${(discountPct / 40) * 100}%` }}
+                />
+              </div>
             </div>
             <div className="px-3 pb-3 flex items-center gap-3">
               <div className="w-16 h-16 rounded-lg bg-background overflow-hidden flex-shrink-0 border border-orange-100">
                 <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-extrabold leading-tight">Get another pair with $40 OFF</p>
+                <p className="text-[13px] font-extrabold leading-tight">
+                  Add this & save {discountPct}%
+                </p>
                 <p className="text-[11px] text-muted-foreground truncate mt-0.5">Panthari Ultra-Confort - {c.name}</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-[13px] font-extrabold text-orange-700">$59</span>
-                  <span className="text-[11px] text-muted-foreground line-through">$99</span>
+                  <span className="text-[13px] font-extrabold text-orange-700">${tierPrice}</span>
+                  <span className="text-[11px] text-muted-foreground line-through">${BASE}</span>
                 </div>
               </div>
               <button
