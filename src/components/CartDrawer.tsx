@@ -1058,7 +1058,7 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   const progress = Math.min((currentPct / maxPct) * 100, 100);
 
   return (
-    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}>
+    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #1a1a1a, #000000)" }}>
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-1.5">
           <span className="text-[13px]">🏆</span>
