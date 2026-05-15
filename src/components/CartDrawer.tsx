@@ -1045,34 +1045,23 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   const progress = Math.min((currentPct / maxPct) * 100, 100);
 
   return (
-    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #1a1a1a, #000000)" }}>
-      <div className="flex items-center justify-between gap-3 mb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="text-[13px]">🏆</span>
-          <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">
-            {currentTier ? `Tier ${TIERS.indexOf(currentTier) + 1} unlocked` : "Achievements"}
-          </p>
-        </div>
-        <span className="text-[11px] font-extrabold bg-black/25 rounded-full px-2 py-0.5">
-          {currentPct}% OFF
-        </span>
-      </div>
-      <p className="text-sm font-extrabold leading-tight">
+    <div className="mb-2 px-0.5">
+      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
         {nextTier
-          ? `Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
+          ? `🏆 Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
           : "🎉 Max discount unlocked!"}
       </p>
-      <div className="relative h-1.5 bg-black/25 rounded-full overflow-hidden mt-2">
+      <div className="relative h-1 bg-gray-200 rounded-full overflow-hidden">
         <div
-          className="absolute inset-y-0 left-0 bg-white rounded-full transition-all"
+          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex justify-between mt-1.5">
+      <div className="flex justify-between mt-1">
         {TIERS.map((t, i) => (
           <span
             key={i}
-            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "opacity-100" : "opacity-50"}`}
+            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
           >
             {t.pct}%
           </span>
