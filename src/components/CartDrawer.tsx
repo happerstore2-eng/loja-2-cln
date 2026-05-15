@@ -1170,7 +1170,7 @@ export const CartDrawer = () => {
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId).map((item) => (
+                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
                 <ChuntaAchievements />
@@ -1178,6 +1178,7 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                <InsolesUpsellToggle useEuro={useEuro} />
                 <ShippingProtectionToggle useEuro={useEuro} />
                 {showCompare && (
                   <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
