@@ -1232,7 +1232,7 @@ export const CartDrawer = () => {
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
     if (checkoutUrl && chuntaPairs >= 2) {
-      const coupon = chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1';
+      const coupon = chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1';
       const sep = checkoutUrl.includes('?') ? '&' : '?';
       checkoutUrl = `${checkoutUrl}${sep}discount=${coupon}`;
     }
