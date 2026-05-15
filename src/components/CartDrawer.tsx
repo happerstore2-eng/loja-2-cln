@@ -1193,7 +1193,14 @@ export const CartDrawer = () => {
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const showChuntaIncentive = chuntaPairs > 0;
-  const finalPrice = totalPrice;
+
+  // Chunta tier discount applied to chunta shoes subtotal
+  const chuntaPct = chuntaPairs >= 5 ? 25 : chuntaPairs >= 4 ? 20 : chuntaPairs >= 3 ? 15 : chuntaPairs >= 2 ? 10 : 0;
+  const chuntaSubtotal = items
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
+  const chuntaDiscount = chuntaSubtotal * (chuntaPct / 100);
+  const finalPrice = totalPrice - chuntaDiscount;
 
   // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
   const compareTotal = items.reduce((sum, item) => {
