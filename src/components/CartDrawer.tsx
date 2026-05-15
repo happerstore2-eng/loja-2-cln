@@ -1043,49 +1043,52 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
 const CHUNTA_OFFER_DURATION_MS = 10 * 60 * 1000; // 10 minutes
 const CHUNTA_OFFER_KEY = "chunta_offer_deadline";
 
-const ChuntaIncentiveBar = ({ chuntaPairs: _chuntaPairs }: { chuntaPairs: number }) => {
-  const [remaining, setRemaining] = useState(CHUNTA_OFFER_DURATION_MS);
-
-  useEffect(() => {
-    let deadline = parseInt(localStorage.getItem(CHUNTA_OFFER_KEY) || "0", 10);
-    const now = Date.now();
-    if (!deadline || deadline < now) {
-      deadline = now + CHUNTA_OFFER_DURATION_MS;
-      localStorage.setItem(CHUNTA_OFFER_KEY, String(deadline));
-    }
-    const tick = () => {
-      const diff = deadline - Date.now();
-      if (diff <= 0) {
-        const next = Date.now() + CHUNTA_OFFER_DURATION_MS;
-        localStorage.setItem(CHUNTA_OFFER_KEY, String(next));
-        deadline = next;
-        setRemaining(CHUNTA_OFFER_DURATION_MS);
-      } else {
-        setRemaining(diff);
-      }
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const minutes = Math.floor(remaining / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
-  const mm = String(minutes).padStart(2, "0");
-  const ss = String(seconds).padStart(2, "0");
+const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
+  const TIERS = [
+    { pairs: 2, pct: 10 },
+    { pairs: 3, pct: 15 },
+    { pairs: 4, pct: 20 },
+    { pairs: 5, pct: 25 },
+  ];
+  const currentTier = [...TIERS].reverse().find((t) => chuntaPairs >= t.pairs);
+  const nextTier = TIERS.find((t) => chuntaPairs < t.pairs);
+  const currentPct = currentTier?.pct ?? 0;
+  const maxPct = 25;
+  const progress = Math.min((currentPct / maxPct) * 100, 100);
 
   return (
     <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">🔥 Limited Time Offer</p>
-          <p className="text-sm font-extrabold leading-tight mt-0.5">
-            Get another pair with $40 OFF
+      <div className="flex items-center justify-between gap-3 mb-2">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[13px]">🏆</span>
+          <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">
+            {currentTier ? `Tier ${TIERS.indexOf(currentTier) + 1} unlocked` : "Achievements"}
           </p>
         </div>
-        <div className="flex-shrink-0 bg-black/25 rounded-lg px-2.5 py-1.5 font-mono font-bold text-base tabular-nums tracking-wider">
-          {mm}:{ss}
-        </div>
+        <span className="text-[11px] font-extrabold bg-black/25 rounded-full px-2 py-0.5">
+          {currentPct}% OFF
+        </span>
+      </div>
+      <p className="text-sm font-extrabold leading-tight">
+        {nextTier
+          ? `Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
+          : "🎉 Max discount unlocked!"}
+      </p>
+      <div className="relative h-1.5 bg-black/25 rounded-full overflow-hidden mt-2">
+        <div
+          className="absolute inset-y-0 left-0 bg-white rounded-full transition-all"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+      <div className="flex justify-between mt-1.5">
+        {TIERS.map((t, i) => (
+          <span
+            key={i}
+            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "opacity-100" : "opacity-50"}`}
+          >
+            {t.pct}%
+          </span>
+        ))}
       </div>
     </div>
   );
