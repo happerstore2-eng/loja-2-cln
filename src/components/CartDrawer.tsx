@@ -313,10 +313,7 @@ const ChuntaAchievements = () => {
     .filter((i) => i.product.node.handle?.startsWith("chunta-") && i.product.node.productType === "Running Shoes")
     .reduce((sum, i) => sum + i.quantity, 0);
 
-  const cartIds = cartItems.map((i) => i.product.node.id);
-  const available = CHUNTA_UPSELL_COLORS.filter(
-    (c) => !cartIds.some((id) => id.includes("chunta") && id.includes(c.id))
-  ).slice(0, 4);
+  const available = CHUNTA_UPSELL_COLORS.slice(0, 4);
 
   if (available.length === 0) return null;
 
