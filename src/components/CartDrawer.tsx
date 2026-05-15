@@ -1097,6 +1097,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                   if (handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) {
                     return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(159 * item.quantity, useEuro)}</span>;
                   }
+                  if (isChuntaShoe && chuntaPctLine > 0) {
+                    return (
+                      <div className="flex items-center gap-1">
+                        <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(baseLineTotal, useEuro)}</span>
+                        <span className="text-[9px] font-extrabold text-orange-600 bg-orange-100 px-1 rounded">-{chuntaPctLine}%</span>
+                      </div>
+                    );
+                  }
                   if (compareLine > lineTotal) {
                     return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(compareLine, useEuro)}</span>;
                   }
