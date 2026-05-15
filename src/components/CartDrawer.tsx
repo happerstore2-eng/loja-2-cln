@@ -240,6 +240,103 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
   );
 };
 
+/* ── Cloud Comfort Socks Toggle ── */
+const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
+  const items = useCartStore((s) => s.items);
+  const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+
+  const checked = items.some((i) => i.variantId === SOCKS_UPSELL.variantId);
+
+  const toggle = async () => {
+    if (checked) {
+      removeItem(SOCKS_UPSELL.variantId);
+      return;
+    }
+    const product: ShopifyProduct = {
+      node: {
+        id: SOCKS_UPSELL.variantId,
+        title: SOCKS_UPSELL.title,
+        description: "6 pairs of breathable cushioned ankle socks.",
+        handle: SOCKS_UPSELL.handle,
+        vendor: "PANTHARI",
+        productType: "Accessory",
+        tags: ["socks-upsell"],
+        images: { edges: [{ node: { url: cloudComfortSocksImg, altText: SOCKS_UPSELL.title } }] },
+        variants: {
+          edges: [{
+            node: {
+              id: SOCKS_UPSELL.variantId,
+              title: "Default",
+              price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [],
+            },
+          }],
+        },
+        options: [],
+        priceRange: { minVariantPrice: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: SOCKS_UPSELL.variantId,
+      checkoutVariantId: SOCKS_UPSELL.variantId,
+      variantTitle: "Default",
+      price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [],
+      isExternalProduct: true,
+    });
+  };
+
+  const priceLabel = useEuro
+    ? `€${(SOCKS_UPSELL.price * 0.93).toFixed(2)}`
+    : `$${SOCKS_UPSELL.price.toFixed(2)}`;
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={isLoading}
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
+        checked
+          ? "border-emerald-500 bg-emerald-50"
+          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+      }`}
+    >
+      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
+        <img src={cloudComfortSocksImg} alt={SOCKS_UPSELL.title} className="w-full h-full object-contain" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1">
+          <Gift className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+          <p className="text-[11px] font-extrabold leading-tight truncate">{SOCKS_UPSELL.title}</p>
+        </div>
+        <p className="text-[9px] text-muted-foreground leading-tight truncate">
+          Breathable cushioned ankle socks — 6 pairs.
+        </p>
+      </div>
+      <div className="flex items-center gap-1.5 flex-shrink-0">
+        <span className="text-[11px] font-extrabold">{priceLabel}</span>
+        <div
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+            checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
+          }`}
+        >
+          {checked && (
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+};
+
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
   { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange, handle: "chunta-desert-flame", variantId: "43208636399706" },
