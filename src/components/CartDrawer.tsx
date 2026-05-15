@@ -511,6 +511,10 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
           );
         })}
       </div>
+      <div className="mt-2 space-y-1.5">
+        <InsolesUpsellToggle useEuro={useEuro} />
+        <SocksUpsellToggle useEuro={useEuro} />
+      </div>
     </div>
   );
 };
