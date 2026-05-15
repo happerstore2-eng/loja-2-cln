@@ -329,7 +329,7 @@ const ChuntaAchievements = () => {
       <div className="flex items-center justify-between mb-2 px-0.5">
         <div className="flex items-center gap-1.5">
           <span className="text-[12px]">🏆</span>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-700">
             Unlock more discounts
           </span>
         </div>
@@ -375,18 +375,18 @@ const ChuntaAchievements = () => {
           return (
             <div
               key={c.id}
-              className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden flex flex-col"
+              className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col"
             >
               <div className="px-1.5 pt-1.5 pb-1.5 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-orange-100 mb-1.5 relative">
+                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5 relative">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-1 right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
+                  <span className="absolute top-1 right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-gray-800 text-white">
                     {discountPct}% OFF
                   </span>
                 </div>
                 <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5">
-                  <span className="text-[12px] font-extrabold text-orange-700">${tierPrice}</span>
+                  <span className="text-[12px] font-extrabold text-gray-800">${tierPrice}</span>
                   <span className="text-[10px] text-muted-foreground line-through">${BASE}</span>
                 </div>
                 <button
@@ -402,7 +402,7 @@ const ChuntaAchievements = () => {
                     });
                   }}
                   disabled={isLoading}
-                  className="mt-1.5 w-full bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold py-1.5 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+                  className="mt-1.5 w-full bg-gray-800 hover:bg-gray-900 text-white text-[11px] font-bold py-1.5 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
                 >
                   {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-3 h-3" /> Add</>}
                 </button>
