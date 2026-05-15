@@ -119,8 +119,9 @@ const ChuntaAchievements = () => {
       {available.map((c, idx) => {
         // Tier reached if THIS pair is added: (current chunta + idx + 1) total → tier = total - 1, capped at 4
         const totalAfter = chuntaInCart + idx + 1;
+        const TIER_PCTS = [10, 15, 20, 25];
         const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
-        const discountPct = tier * 10;
+        const discountPct = TIER_PCTS[tier - 1];
         const tierPrice = Math.round(BASE * (1 - discountPct / 100));
         const isUnlocked = totalAfter >= 2;
         const product: ShopifyProduct = {
@@ -173,7 +174,7 @@ const ChuntaAchievements = () => {
               <div className="relative h-1.5 bg-orange-100 rounded-full overflow-hidden">
                 <div
                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all"
-                  style={{ width: `${(discountPct / 40) * 100}%` }}
+                  style={{ width: `${(discountPct / 25) * 100}%` }}
                 />
               </div>
             </div>
