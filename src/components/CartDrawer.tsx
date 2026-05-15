@@ -22,12 +22,117 @@ import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue-v2.webp";
 import cmGray from "@/assets/cloudmax/cm-gray-v2.webp";
 import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
 import shippingProtectionImg from "@/assets/shipping-protection.webp";
+import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 
 const SHIPPING_PROTECTION = {
   variantId: "gid://shopify/ProductVariant/43077967216730",
   handle: "kaching-cart-toggle",
   price: 8.9,
   title: "Shipping Protection",
+};
+
+const INSOLES_UPSELL = {
+  variantId: "gid://shopify/ProductVariant/43379292864602",
+  handle: "4d-cloud-comfort-insoles",
+  price: 18.9,
+  title: "Ultra Max Comfort Insoles",
+};
+
+/* ── Insoles Upsell Toggle ── */
+const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
+  const items = useCartStore((s) => s.items);
+  const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+
+  const checked = items.some((i) => i.variantId === INSOLES_UPSELL.variantId);
+
+  const toggle = async () => {
+    if (checked) {
+      removeItem(INSOLES_UPSELL.variantId);
+      return;
+    }
+    const product: ShopifyProduct = {
+      node: {
+        id: INSOLES_UPSELL.variantId,
+        title: INSOLES_UPSELL.title,
+        description: "Ultra-soft 4D cloud foam insoles for all-day comfort.",
+        handle: INSOLES_UPSELL.handle,
+        vendor: "PANTHARI",
+        productType: "Accessory",
+        tags: ["insoles-upsell"],
+        images: { edges: [{ node: { url: insolesUltraMaxImg, altText: INSOLES_UPSELL.title } }] },
+        variants: {
+          edges: [{
+            node: {
+              id: INSOLES_UPSELL.variantId,
+              title: "Default",
+              price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [],
+            },
+          }],
+        },
+        options: [],
+        priceRange: { minVariantPrice: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: INSOLES_UPSELL.variantId,
+      checkoutVariantId: INSOLES_UPSELL.variantId,
+      variantTitle: "Default",
+      price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [],
+      isExternalProduct: true,
+    });
+  };
+
+  const priceLabel = useEuro
+    ? `€${(INSOLES_UPSELL.price * 0.93).toFixed(2)}`
+    : `$${INSOLES_UPSELL.price.toFixed(2)}`;
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={isLoading}
+      className={`w-full flex items-center gap-3 rounded-xl border-2 p-2.5 transition-all text-left ${
+        checked
+          ? "border-emerald-500 bg-emerald-50"
+          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+      }`}
+    >
+      <div className="w-12 h-12 rounded-lg bg-background overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <img src={insolesUltraMaxImg} alt={INSOLES_UPSELL.title} className="w-full h-full object-cover" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5">
+          <Gift className="w-3.5 h-3.5 text-emerald-600" />
+          <p className="text-[13px] font-extrabold leading-tight">Ultra Max Comfort Insoles</p>
+        </div>
+        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+          4D cloud foam — all-day comfort & shock absorption.
+        </p>
+      </div>
+      <div className="flex flex-col items-end gap-1 flex-shrink-0">
+        <span className="text-[12px] font-extrabold">{priceLabel}</span>
+        <div
+          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+            checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
+          }`}
+        >
+          {checked && (
+            <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </div>
+      </div>
+    </button>
+  );
 };
 
 /* ── Shipping Protection Toggle ── */
@@ -1065,7 +1170,7 @@ export const CartDrawer = () => {
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId).map((item) => (
+                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
                 <ChuntaAchievements />
@@ -1073,6 +1178,7 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                <InsolesUpsellToggle useEuro={useEuro} />
                 <ShippingProtectionToggle useEuro={useEuro} />
                 {showCompare && (
                   <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
