@@ -329,7 +329,7 @@ const ChuntaAchievements = () => {
       <div className="flex items-center justify-between mb-2 px-0.5">
         <div className="flex items-center gap-1.5">
           <span className="text-[12px]">🏆</span>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-700">
             Unlock more discounts
           </span>
         </div>
