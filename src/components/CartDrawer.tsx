@@ -23,6 +23,7 @@ import cmGray from "@/assets/cloudmax/cm-gray-v2.webp";
 import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
 import shippingProtectionImg from "@/assets/shipping-protection.webp";
 import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
+import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 
 const SHIPPING_PROTECTION = {
   variantId: "gid://shopify/ProductVariant/43077967216730",
@@ -36,6 +37,13 @@ const INSOLES_UPSELL = {
   handle: "4d-cloud-comfort-insoles",
   price: 18.9,
   title: "Ultra Max Comfort Insoles",
+};
+
+const SOCKS_UPSELL = {
+  variantId: "gid://shopify/ProductVariant/43379292897370",
+  handle: "cloud-comfort-socks-6pack",
+  price: 16.9,
+  title: "6x Pairs of Cloud Comfort Socks",
 };
 
 /* ── Insoles Upsell Toggle ── */
@@ -212,6 +220,103 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
         </div>
         <p className="text-[9px] text-muted-foreground leading-tight truncate">
           Protect your order from being lost or damaged.
+        </p>
+      </div>
+      <div className="flex items-center gap-1.5 flex-shrink-0">
+        <span className="text-[11px] font-extrabold">{priceLabel}</span>
+        <div
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+            checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
+          }`}
+        >
+          {checked && (
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+};
+
+/* ── Cloud Comfort Socks Toggle ── */
+const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
+  const items = useCartStore((s) => s.items);
+  const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+
+  const checked = items.some((i) => i.variantId === SOCKS_UPSELL.variantId);
+
+  const toggle = async () => {
+    if (checked) {
+      removeItem(SOCKS_UPSELL.variantId);
+      return;
+    }
+    const product: ShopifyProduct = {
+      node: {
+        id: SOCKS_UPSELL.variantId,
+        title: SOCKS_UPSELL.title,
+        description: "6 pairs of breathable cushioned ankle socks.",
+        handle: SOCKS_UPSELL.handle,
+        vendor: "PANTHARI",
+        productType: "Accessory",
+        tags: ["socks-upsell"],
+        images: { edges: [{ node: { url: cloudComfortSocksImg, altText: SOCKS_UPSELL.title } }] },
+        variants: {
+          edges: [{
+            node: {
+              id: SOCKS_UPSELL.variantId,
+              title: "Default",
+              price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [],
+            },
+          }],
+        },
+        options: [],
+        priceRange: { minVariantPrice: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: SOCKS_UPSELL.variantId,
+      checkoutVariantId: SOCKS_UPSELL.variantId,
+      variantTitle: "Default",
+      price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [],
+      isExternalProduct: true,
+    });
+  };
+
+  const priceLabel = useEuro
+    ? `€${(SOCKS_UPSELL.price * 0.93).toFixed(2)}`
+    : `$${SOCKS_UPSELL.price.toFixed(2)}`;
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={isLoading}
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
+        checked
+          ? "border-emerald-500 bg-emerald-50"
+          : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
+      }`}
+    >
+      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
+        <img src={cloudComfortSocksImg} alt={SOCKS_UPSELL.title} className="w-full h-full object-contain" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1">
+          <Gift className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+          <p className="text-[11px] font-extrabold leading-tight truncate">{SOCKS_UPSELL.title}</p>
+        </div>
+        <p className="text-[9px] text-muted-foreground leading-tight truncate">
+          Breathable cushioned ankle socks — 6 pairs.
         </p>
       </div>
       <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -1147,6 +1252,7 @@ export const CartDrawer = () => {
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
                 <InsolesUpsellToggle useEuro={useEuro} />
+                <SocksUpsellToggle useEuro={useEuro} />
                 <ShippingProtectionToggle useEuro={useEuro} />
                 {showCompare && (
                   <div className="flex justify-between items-center bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
