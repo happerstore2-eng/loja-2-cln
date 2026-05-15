@@ -196,33 +196,33 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
       type="button"
       onClick={toggle}
       disabled={isLoading}
-      className={`w-full flex items-center gap-3 rounded-xl border-2 p-2.5 transition-all text-left ${
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
         checked
           ? "border-emerald-500 bg-emerald-50"
           : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
       }`}
     >
-      <div className="w-12 h-12 rounded-lg bg-background overflow-hidden flex-shrink-0 flex items-center justify-center">
+      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
         <img src={shippingProtectionImg} alt="Shipping Protection" className="w-full h-full object-contain" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <p className="text-[13px] font-extrabold leading-tight">Shipping Protection</p>
+        <div className="flex items-center gap-1">
+          <ShieldCheck className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+          <p className="text-[11px] font-extrabold leading-tight truncate">Shipping Protection</p>
         </div>
-        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+        <p className="text-[9px] text-muted-foreground leading-tight truncate">
           Protect your order from being lost or damaged.
         </p>
       </div>
-      <div className="flex flex-col items-end gap-1 flex-shrink-0">
-        <span className="text-[12px] font-extrabold">{priceLabel}</span>
+      <div className="flex items-center gap-1.5 flex-shrink-0">
+        <span className="text-[11px] font-extrabold">{priceLabel}</span>
         <div
-          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
             checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
           }`}
         >
           {checked && (
-            <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
