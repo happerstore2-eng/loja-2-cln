@@ -1065,7 +1065,7 @@ export const CartDrawer = () => {
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                {items.map((item) => (
+                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
                 <ChuntaAchievements />
