@@ -99,33 +99,33 @@ const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
       type="button"
       onClick={toggle}
       disabled={isLoading}
-      className={`w-full flex items-center gap-3 rounded-xl border-2 p-2.5 transition-all text-left ${
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
         checked
           ? "border-emerald-500 bg-emerald-50"
           : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
       }`}
     >
-      <div className="w-12 h-12 rounded-lg bg-background overflow-hidden flex-shrink-0 flex items-center justify-center">
+      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
         <img src={insolesUltraMaxImg} alt={INSOLES_UPSELL.title} className="w-full h-full object-cover" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
-          <Gift className="w-3.5 h-3.5 text-emerald-600" />
-          <p className="text-[13px] font-extrabold leading-tight">Ultra Max Comfort Insoles</p>
+        <div className="flex items-center gap-1">
+          <Gift className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+          <p className="text-[11px] font-extrabold leading-tight truncate">Ultra Max Comfort Insoles</p>
         </div>
-        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
-          4D cloud foam — all-day comfort & shock absorption.
+        <p className="text-[9px] text-muted-foreground leading-tight truncate">
+          4D cloud foam — all-day comfort.
         </p>
       </div>
-      <div className="flex flex-col items-end gap-1 flex-shrink-0">
-        <span className="text-[12px] font-extrabold">{priceLabel}</span>
+      <div className="flex items-center gap-1.5 flex-shrink-0">
+        <span className="text-[11px] font-extrabold">{priceLabel}</span>
         <div
-          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
             checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
           }`}
         >
           {checked && (
-            <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
@@ -196,33 +196,33 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
       type="button"
       onClick={toggle}
       disabled={isLoading}
-      className={`w-full flex items-center gap-3 rounded-xl border-2 p-2.5 transition-all text-left ${
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
         checked
           ? "border-emerald-500 bg-emerald-50"
           : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
       }`}
     >
-      <div className="w-12 h-12 rounded-lg bg-background overflow-hidden flex-shrink-0 flex items-center justify-center">
+      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
         <img src={shippingProtectionImg} alt="Shipping Protection" className="w-full h-full object-contain" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <p className="text-[13px] font-extrabold leading-tight">Shipping Protection</p>
+        <div className="flex items-center gap-1">
+          <ShieldCheck className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+          <p className="text-[11px] font-extrabold leading-tight truncate">Shipping Protection</p>
         </div>
-        <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+        <p className="text-[9px] text-muted-foreground leading-tight truncate">
           Protect your order from being lost or damaged.
         </p>
       </div>
-      <div className="flex flex-col items-end gap-1 flex-shrink-0">
-        <span className="text-[12px] font-extrabold">{priceLabel}</span>
+      <div className="flex items-center gap-1.5 flex-shrink-0">
+        <span className="text-[11px] font-extrabold">{priceLabel}</span>
         <div
-          className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
             checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
           }`}
         >
           {checked && (
-            <svg viewBox="0 0 12 12" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
@@ -336,12 +336,7 @@ const ChuntaAchievements = () => {
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
       </div>
       <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-1 px-1 scrollbar-hide">
-        {available.map((c, idx) => {
-          const totalAfter = chuntaInCart + idx + 1;
-          const TIER_PCTS = [10, 15, 20, 25];
-          const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
-          const discountPct = TIER_PCTS[tier - 1];
-          const tierPrice = Math.round(BASE * (1 - discountPct / 100));
+        {available.map((c) => {
           const product: ShopifyProduct = {
             node: {
               id: `chunta-upsell-${c.id}`,
@@ -358,7 +353,7 @@ const ChuntaAchievements = () => {
                     node: {
                       id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
                       title: selectedSize,
-                      price: { amount: String(tierPrice), currencyCode: "USD" },
+                      price: { amount: String(BASE), currencyCode: "USD" },
                       compareAtPrice: null,
                       availableForSale: true,
                       selectedOptions: [{ name: "Size", value: selectedSize }],
@@ -367,7 +362,7 @@ const ChuntaAchievements = () => {
                 ],
               },
               options: [{ name: "Size", values: [selectedSize] }],
-              priceRange: { minVariantPrice: { amount: String(tierPrice), currencyCode: "USD" } },
+              priceRange: { minVariantPrice: { amount: String(BASE), currencyCode: "USD" } },
             },
           } as any;
           const variant = product.node.variants.edges[0].node;
@@ -378,16 +373,12 @@ const ChuntaAchievements = () => {
               className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col"
             >
               <div className="px-1.5 pt-1.5 pb-1.5 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5 relative">
+                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-1 right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-gray-800 text-white">
-                    {discountPct}% OFF
-                  </span>
                 </div>
                 <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5">
-                  <span className="text-[12px] font-extrabold text-gray-800">${tierPrice}</span>
-                  <span className="text-[10px] text-muted-foreground line-through">${BASE}</span>
+                  <span className="text-[12px] font-extrabold text-gray-800">${BASE}</span>
                 </div>
                 <button
                   onClick={async () => {
@@ -1045,34 +1036,23 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   const progress = Math.min((currentPct / maxPct) * 100, 100);
 
   return (
-    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #1a1a1a, #000000)" }}>
-      <div className="flex items-center justify-between gap-3 mb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="text-[13px]">🏆</span>
-          <p className="text-[10px] uppercase tracking-widest font-bold opacity-90">
-            {currentTier ? `Tier ${TIERS.indexOf(currentTier) + 1} unlocked` : "Achievements"}
-          </p>
-        </div>
-        <span className="text-[11px] font-extrabold bg-black/25 rounded-full px-2 py-0.5">
-          {currentPct}% OFF
-        </span>
-      </div>
-      <p className="text-sm font-extrabold leading-tight">
+    <div className="mb-2 px-0.5">
+      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
         {nextTier
-          ? `Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
+          ? `🏆 Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
           : "🎉 Max discount unlocked!"}
       </p>
-      <div className="relative h-1.5 bg-black/25 rounded-full overflow-hidden mt-2">
+      <div className="relative h-1 bg-gray-200 rounded-full overflow-hidden">
         <div
-          className="absolute inset-y-0 left-0 bg-white rounded-full transition-all"
+          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="flex justify-between mt-1.5">
+      <div className="flex justify-between mt-1">
         {TIERS.map((t, i) => (
           <span
             key={i}
-            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "opacity-100" : "opacity-50"}`}
+            className={`text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
           >
             {t.pct}%
           </span>
