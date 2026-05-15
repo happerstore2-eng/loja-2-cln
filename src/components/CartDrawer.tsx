@@ -763,7 +763,15 @@ const UpsellCarousel = () => {
 /* ── Cart Item ── */
 const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["items"][0] }) => {
   const { updateQuantity, removeItem, addItem, items: allItems } = useCartStore();
-  const price = getCartItemUnitPrice(item, allItems);
+  const baseUnitPrice = getCartItemUnitPrice(item, allItems);
+  const handleEarly = item.product.node.handle || '';
+  const isChuntaShoeLine = handleEarly.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
+  const chuntaPairsAll = allItems
+    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const chuntaPctLine = chuntaPairsAll >= 5 ? 25 : chuntaPairsAll >= 4 ? 20 : chuntaPairsAll >= 3 ? 15 : chuntaPairsAll >= 2 ? 10 : 0;
+  const price = isChuntaShoeLine && chuntaPctLine > 0 ? baseUnitPrice * (1 - chuntaPctLine / 100) : baseUnitPrice;
+  const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
