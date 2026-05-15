@@ -402,7 +402,7 @@ const getCartItemUnitPrice = (
 };
 
 /* ── Chunta Achievements (stacked "unlock another pair" offers) ── */
-const ChuntaAchievements = () => {
+const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
   const cartItems = useCartStore((s) => s.items);
