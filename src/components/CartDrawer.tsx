@@ -336,12 +336,7 @@ const ChuntaAchievements = () => {
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
       </div>
       <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-1 px-1 scrollbar-hide">
-        {available.map((c, idx) => {
-          const totalAfter = chuntaInCart + idx + 1;
-          const TIER_PCTS = [10, 15, 20, 25];
-          const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
-          const discountPct = TIER_PCTS[tier - 1];
-          const tierPrice = Math.round(BASE * (1 - discountPct / 100));
+        {available.map((c) => {
           const product: ShopifyProduct = {
             node: {
               id: `chunta-upsell-${c.id}`,
@@ -358,7 +353,7 @@ const ChuntaAchievements = () => {
                     node: {
                       id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
                       title: selectedSize,
-                      price: { amount: String(tierPrice), currencyCode: "USD" },
+                      price: { amount: String(BASE), currencyCode: "USD" },
                       compareAtPrice: null,
                       availableForSale: true,
                       selectedOptions: [{ name: "Size", value: selectedSize }],
@@ -367,7 +362,7 @@ const ChuntaAchievements = () => {
                 ],
               },
               options: [{ name: "Size", values: [selectedSize] }],
-              priceRange: { minVariantPrice: { amount: String(tierPrice), currencyCode: "USD" } },
+              priceRange: { minVariantPrice: { amount: String(BASE), currencyCode: "USD" } },
             },
           } as any;
           const variant = product.node.variants.edges[0].node;
@@ -378,16 +373,12 @@ const ChuntaAchievements = () => {
               className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col"
             >
               <div className="px-1.5 pt-1.5 pb-1.5 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5 relative">
+                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-1 right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-gray-800 text-white">
-                    {discountPct}% OFF
-                  </span>
                 </div>
                 <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5">
-                  <span className="text-[12px] font-extrabold text-gray-800">${tierPrice}</span>
-                  <span className="text-[10px] text-muted-foreground line-through">${BASE}</span>
+                  <span className="text-[12px] font-extrabold text-gray-800">${BASE}</span>
                 </div>
                 <button
                   onClick={async () => {
