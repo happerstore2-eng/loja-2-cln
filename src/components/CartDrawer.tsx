@@ -375,27 +375,14 @@ const ChuntaAchievements = () => {
           return (
             <div
               key={c.id}
-              className="snap-start flex-shrink-0 w-[170px] rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden flex flex-col"
+              className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden flex flex-col"
             >
-              <div className="px-2 pt-2 pb-1 flex items-center justify-between gap-1">
-                <span className="text-[9px] font-bold uppercase tracking-wider text-orange-700">
-                  Tier {tier}
-                </span>
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
-                  {discountPct}% OFF
-                </span>
-              </div>
-              <div className="px-2 pb-1.5">
-                <div className="relative h-1 bg-orange-100 rounded-full overflow-hidden">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all"
-                    style={{ width: `${(discountPct / 25) * 100}%` }}
-                  />
-                </div>
-              </div>
-              <div className="px-2 pb-2 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-orange-100 mb-1.5">
+              <div className="px-1.5 pt-1.5 pb-1.5 flex-1 flex flex-col">
+                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-orange-100 mb-1.5 relative">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
+                  <span className="absolute top-1 right-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
+                    {discountPct}% OFF
+                  </span>
                 </div>
                 <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5">
@@ -1058,7 +1045,7 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   const progress = Math.min((currentPct / maxPct) * 100, 100);
 
   return (
-    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}>
+    <div className="rounded-xl px-4 py-3 mb-3 text-white" style={{ background: "linear-gradient(135deg, #1a1a1a, #000000)" }}>
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-1.5">
           <span className="text-[13px]">🏆</span>
