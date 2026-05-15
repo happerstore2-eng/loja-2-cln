@@ -299,6 +299,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const priceLabel = useEuro
     ? `€${(SOCKS_UPSELL.price * 0.93).toFixed(2)}`
     : `$${SOCKS_UPSELL.price.toFixed(2)}`;
+  const compareLabel = useEuro ? `€${(36.9 * 0.93).toFixed(2)}` : `$36.90`;
 
   return (
     <button
@@ -311,7 +312,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
           : "border-dashed border-border bg-secondary/50 hover:border-foreground/40"
       }`}
     >
-      <div className="w-9 h-9 rounded-md bg-background overflow-hidden flex-shrink-0">
+      <div className="w-14 h-14 rounded-md bg-background overflow-hidden flex-shrink-0">
         <img src={cloudComfortSocksImg} alt={SOCKS_UPSELL.title} className="w-full h-full object-contain" />
       </div>
       <div className="flex-1 min-w-0">
@@ -322,9 +323,12 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
         <p className="text-[9px] text-muted-foreground leading-tight truncate">
           Breathable cushioned ankle socks — 6 pairs.
         </p>
+        <div className="flex items-baseline gap-1 mt-0.5">
+          <span className="text-[11px] font-extrabold text-emerald-700">{priceLabel}</span>
+          <span className="text-[9px] text-muted-foreground line-through">{compareLabel}</span>
+        </div>
       </div>
-      <div className="flex items-center gap-1.5 flex-shrink-0">
-        <span className="text-[11px] font-extrabold">{priceLabel}</span>
+      <div className="flex items-center flex-shrink-0">
         <div
           className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
             checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
