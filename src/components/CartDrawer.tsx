@@ -325,104 +325,105 @@ const ChuntaAchievements = () => {
   const BASE = 99;
 
   return (
-    <div className="mb-3 space-y-2.5">
-      {available.map((c, idx) => {
-        // Tier reached if THIS pair is added: (current chunta + idx + 1) total → tier = total - 1, capped at 4
-        const totalAfter = chuntaInCart + idx + 1;
-        const TIER_PCTS = [10, 15, 20, 25];
-        const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
-        const discountPct = TIER_PCTS[tier - 1];
-        const tierPrice = Math.round(BASE * (1 - discountPct / 100));
-        const isUnlocked = totalAfter >= 2;
-        const product: ShopifyProduct = {
-          node: {
-            id: `chunta-upsell-${c.id}`,
-            title: `Panthari Ultra-Confort - ${c.name}`,
-            description: "Ultra-Comfort Sneaker",
-            handle: c.handle,
-            vendor: "PANTHARI",
-            productType: "Running Shoes",
-            tags: ["chunta", "running"],
-            images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-            variants: {
-              edges: [
-                {
-                  node: {
-                    id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
-                    title: selectedSize,
-                    price: { amount: String(tierPrice), currencyCode: "USD" },
-                    compareAtPrice: null,
-                    availableForSale: true,
-                    selectedOptions: [{ name: "Size", value: selectedSize }],
+    <div className="mb-3">
+      <div className="flex items-center justify-between mb-2 px-0.5">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[12px]">🏆</span>
+          <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
+            Unlock more discounts
+          </span>
+        </div>
+        <span className="text-[9px] text-muted-foreground">Swipe →</span>
+      </div>
+      <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-1 px-1 scrollbar-hide">
+        {available.map((c, idx) => {
+          const totalAfter = chuntaInCart + idx + 1;
+          const TIER_PCTS = [10, 15, 20, 25];
+          const tier = Math.min(Math.max(totalAfter - 1, 1), 4);
+          const discountPct = TIER_PCTS[tier - 1];
+          const tierPrice = Math.round(BASE * (1 - discountPct / 100));
+          const product: ShopifyProduct = {
+            node: {
+              id: `chunta-upsell-${c.id}`,
+              title: `Panthari Ultra-Confort - ${c.name}`,
+              description: "Ultra-Comfort Sneaker",
+              handle: c.handle,
+              vendor: "PANTHARI",
+              productType: "Running Shoes",
+              tags: ["chunta", "running"],
+              images: { edges: [{ node: { url: c.image, altText: c.name } }] },
+              variants: {
+                edges: [
+                  {
+                    node: {
+                      id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
+                      title: selectedSize,
+                      price: { amount: String(tierPrice), currencyCode: "USD" },
+                      compareAtPrice: null,
+                      availableForSale: true,
+                      selectedOptions: [{ name: "Size", value: selectedSize }],
+                    },
                   },
-                },
-              ],
+                ],
+              },
+              options: [{ name: "Size", values: [selectedSize] }],
+              priceRange: { minVariantPrice: { amount: String(tierPrice), currencyCode: "USD" } },
             },
-            options: [{ name: "Size", values: [selectedSize] }],
-            priceRange: { minVariantPrice: { amount: String(tierPrice), currencyCode: "USD" } },
-          },
-        } as any;
-        const variant = product.node.variants.edges[0].node;
+          } as any;
+          const variant = product.node.variants.edges[0].node;
 
-        return (
-          <div
-            key={c.id}
-            className="rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden"
-          >
-            <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px]">🏆</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-orange-700">
-                  Tier {tier} · Unlock {discountPct}% OFF
+          return (
+            <div
+              key={c.id}
+              className="snap-start flex-shrink-0 w-[170px] rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden flex flex-col"
+            >
+              <div className="px-2 pt-2 pb-1 flex items-center justify-between gap-1">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-orange-700">
+                  Tier {tier}
+                </span>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
+                  {discountPct}% OFF
                 </span>
               </div>
-              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-orange-600 text-white">
-                +{idx + 1} pair{idx > 0 ? "s" : ""}
-              </span>
-            </div>
-            <div className="px-3 pb-2">
-              <div className="relative h-1.5 bg-orange-100 rounded-full overflow-hidden">
-                <div
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all"
-                  style={{ width: `${(discountPct / 25) * 100}%` }}
-                />
-              </div>
-            </div>
-            <div className="px-3 pb-3 flex items-center gap-3">
-              <div className="w-16 h-16 rounded-lg bg-background overflow-hidden flex-shrink-0 border border-orange-100">
-                <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[13px] font-extrabold leading-tight">
-                  Add this & save {discountPct}%
-                </p>
-                <p className="text-[11px] text-muted-foreground truncate mt-0.5">Panthari Ultra-Confort - {c.name}</p>
-                <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-[13px] font-extrabold text-orange-700">${tierPrice}</span>
-                  <span className="text-[11px] text-muted-foreground line-through">${BASE}</span>
+              <div className="px-2 pb-1.5">
+                <div className="relative h-1 bg-orange-100 rounded-full overflow-hidden">
+                  <div
+                    className="absolute inset-y-0 left-0 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full transition-all"
+                    style={{ width: `${(discountPct / 25) * 100}%` }}
+                  />
                 </div>
               </div>
-              <button
-                onClick={async () => {
-                  await addItem({
-                    product,
-                    variantId: variant.id,
-                    variantTitle: variant.title,
-                    price: variant.price,
-                    quantity: 1,
-                    selectedOptions: variant.selectedOptions || [],
-                    isExternalProduct: false,
-                  });
-                }}
-                disabled={isLoading}
-                className="flex-shrink-0 bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold px-3 py-2 rounded-full inline-flex items-center gap-1 transition-colors disabled:opacity-50"
-              >
-                {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-3 h-3" /> Add</>}
-              </button>
+              <div className="px-2 pb-2 flex-1 flex flex-col">
+                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-orange-100 mb-1.5">
+                  <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
+                <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-[12px] font-extrabold text-orange-700">${tierPrice}</span>
+                  <span className="text-[10px] text-muted-foreground line-through">${BASE}</span>
+                </div>
+                <button
+                  onClick={async () => {
+                    await addItem({
+                      product,
+                      variantId: variant.id,
+                      variantTitle: variant.title,
+                      price: variant.price,
+                      quantity: 1,
+                      selectedOptions: variant.selectedOptions || [],
+                      isExternalProduct: false,
+                    });
+                  }}
+                  disabled={isLoading}
+                  className="mt-1.5 w-full bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold py-1.5 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+                >
+                  {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-3 h-3" /> Add</>}
+                </button>
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 };
