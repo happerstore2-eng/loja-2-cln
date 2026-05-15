@@ -319,6 +319,16 @@ export function buildCheckoutPermalink(
     return finalUrl;
   }
 
+  // Auto-apply CHUNTA3 coupon when 4+ Chunta sneakers in cart
+  if (hasChuntaProduct) {
+    const chuntaQty = items
+      .filter(i => i.handle?.startsWith('chunta-'))
+      .reduce((sum, i) => sum + i.quantity, 0);
+    if (chuntaQty >= 4) {
+      queryParts.push('discount=CHUNTA3');
+    }
+  }
+
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
   const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
   console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
