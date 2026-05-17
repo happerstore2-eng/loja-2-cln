@@ -431,19 +431,23 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   if (available.length === 0) return null;
 
   const BASE = 99;
+  // Preview discount = tier achieved if user adds 1 more pair
+  const nextPairs = chuntaInCart + 1;
+  const previewPct = nextPairs >= 5 ? 25 : nextPairs >= 4 ? 20 : nextPairs >= 3 ? 15 : nextPairs >= 2 ? 10 : 0;
+  const previewPrice = previewPct > 0 ? BASE * (1 - previewPct / 100) : BASE;
 
   return (
-    <div className="mb-3">
-      <div className="flex items-center justify-between mb-2 px-0.5">
+    <div className="mb-2">
+      <div className="flex items-center justify-between mb-1 px-0.5">
         <div className="flex items-center gap-1.5">
-          <span className="text-[12px]">🏆</span>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-700">
+          <span className="text-[11px]">🏆</span>
+          <span className="text-[9px] font-bold uppercase tracking-widest text-gray-700">
             Unlock more discounts
           </span>
         </div>
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
       </div>
-      <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-1 px-1 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1 scrollbar-hide">
         {available.map((c) => {
           const product: ShopifyProduct = {
             node: {
@@ -478,16 +482,21 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
           return (
             <div
               key={c.id}
-              className="snap-start flex-shrink-0 w-[130px] rounded-xl border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col"
+              className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative"
             >
-              <div className="px-1.5 pt-1.5 pb-1.5 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-lg bg-background overflow-hidden border border-gray-200 mb-1.5">
+              {previewPct > 0 && (
+                <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
+                  -{previewPct}%
+                </span>
+              )}
+              <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
+                <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
                 </div>
-                <p className="text-[11px] font-extrabold leading-tight truncate">{c.name}</p>
+                <p className="text-[10px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-                  <span className="text-[12px] font-extrabold text-gray-800">${BASE}</span>
-                  <span className="text-[10px] text-muted-foreground line-through">$269</span>
+                  <span className="text-[11px] font-extrabold text-emerald-700">${previewPrice.toFixed(2)}</span>
+                  <span className="text-[9px] text-muted-foreground line-through">${BASE}</span>
                 </div>
                 <button
                   onClick={async () => {
@@ -502,16 +511,16 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                     });
                   }}
                   disabled={isLoading}
-                  className="mt-1.5 w-full bg-gray-800 hover:bg-gray-900 text-white text-[11px] font-bold py-1.5 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+                  className="mt-1 w-full bg-gray-800 hover:bg-gray-900 text-white text-[10px] font-bold py-1 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
                 >
-                  {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <><Plus className="w-3 h-3" /> Add</>}
+                  {isLoading ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> Add</>}
                 </button>
               </div>
             </div>
           );
         })}
       </div>
-      <div className="mt-2 space-y-1.5">
+      <div className="mt-1.5 space-y-1">
         <InsolesUpsellToggle useEuro={useEuro} />
         <SocksUpsellToggle useEuro={useEuro} />
       </div>
