@@ -94,8 +94,9 @@ const useCountdown = () => {
   return time;
 };
 
-const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
+const ProductImageCarousel = ({ images, title, activeIndex }: { images: string[]; title: string; activeIndex?: number }) => {
   const [current, setCurrent] = useState(0);
+  useEffect(() => { if (typeof activeIndex === "number") setCurrent(activeIndex); }, [activeIndex]);
   const prev = () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
   const next = () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
 
@@ -200,7 +201,8 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [chuntaMain, chuntaHero, chuntaOnfoot, chuntaWater, ...COLORS.map(c => c.image)];
+  const heroImages = [...COLORS.map(c => c.image), chuntaMain, chuntaHero, chuntaOnfoot, chuntaWater];
+  const activeImageIndex = COLORS.findIndex(c => c.id === selectedColor);
   
 
   const handleAddToCart = async () => {
@@ -300,7 +302,7 @@ const ChuntaPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="Chonta" />
+                <ProductImageCarousel images={heroImages} title="Chonta" activeIndex={activeImageIndex} />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
