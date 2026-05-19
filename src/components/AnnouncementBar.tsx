@@ -68,43 +68,6 @@ export const AnnouncementBar = () => {
   return (
     <div className="bg-primary text-primary-foreground relative z-20">
       <div className="container mx-auto flex items-center h-12 px-4 lg:px-8">
-        {/* Left: locale selector (desktop) */}
-        <div className="hidden lg:flex items-center flex-shrink-0" ref={localeRef}>
-          <button
-            onClick={() => setShowLocale(!showLocale)}
-            className="flex items-center gap-1.5 text-[11px] tracking-wide opacity-70 hover:opacity-100 transition-opacity"
-          >
-            <Globe className="h-3.5 w-3.5" />
-            <span>{currentLang?.flag} {currentLang?.label}</span>
-            <ChevronDown className={`h-3 w-3 transition-transform ${showLocale ? "rotate-180" : ""}`} />
-          </button>
-
-          {showLocale && (
-            <div className="absolute top-12 left-4 lg:left-8 bg-background text-foreground rounded-xl shadow-2xl border border-border p-4 min-w-[240px] z-50">
-              <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
-                  {t('locale.language', language)}
-                </p>
-                <div className="space-y-0.5 max-h-48 overflow-y-auto">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => setLanguage(lang.code)}
-                      className={`w-full text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
-                        language === lang.code
-                          ? "bg-primary text-primary-foreground font-semibold"
-                          : "hover:bg-secondary"
-                      }`}
-                    >
-                      {lang.flag} {lang.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
         {/* Center: slides */}
         <div className="flex-1 flex items-center justify-center relative">
           <button
@@ -139,19 +102,6 @@ export const AnnouncementBar = () => {
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
-        </div>
-
-        {/* Right: mobile locale button */}
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <div className="lg:hidden">
-            <button
-              onClick={() => setShowLocale(!showLocale)}
-              className="flex items-center gap-1 text-[11px] opacity-70 hover:opacity-100 transition-opacity"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              <span>{currentLang?.flag}</span>
-            </button>
-          </div>
         </div>
 
         {/* Mobile locale dropdown */}
