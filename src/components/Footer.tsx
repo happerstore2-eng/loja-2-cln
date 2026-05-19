@@ -1,14 +1,6 @@
 import { Link } from "react-router-dom";
 import logoWhite from "@/assets/logo-white.png";
 
-const shopLinks = [
-  { label: "New Arrivals", href: "/collection/new-arrivals" },
-  { label: "Best Sellers", href: "/collection/best-sellers" },
-  { label: "Nike", href: "/collection/nike" },
-  { label: "Adidas", href: "/collection/adidas" },
-  { label: "New Balance", href: "/collection/new-balance" },
-  { label: "Sale", href: "/collection/sale" },
-];
 
 const helpLinks = [
   { label: "Contact Us", href: "#" },
@@ -29,19 +21,7 @@ export const Footer = () => {
   return (
     <footer className="bg-footer text-footer-foreground">
       <div className="container mx-auto px-4 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
-          <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Shop</h4>
-            <ul className="space-y-3">
-              {shopLinks.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-sm text-footer-foreground/60 hover:text-footer-foreground transition-colors">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div>
             <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Customer Support</h4>
             <div className="space-y-3 text-sm text-footer-foreground/60">
