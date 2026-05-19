@@ -12,7 +12,44 @@ interface TrackingStep {
   completed: boolean;
 }
 
-function generateTrackingSteps(daysAgo: number): TrackingStep[] {
+// US-local route simulator. Picks a destination based on the order number hash,
+// then builds a believable domestic route through nearby cities/hubs over ~15 days.
+// All facilities are US-based to match the local fulfillment narrative.
+
+interface UsRoute {
+  destination: string; // "City, ST"
+  warehouse: string;   // Origin fulfillment center (US)
+  regionalHub: string; // Major regional sorting hub
+  stateHub: string;    // State-level distribution center
+  localHub: string;    // Local carrier facility near destination
+}
+
+const US_ROUTES: UsRoute[] = [
+  { destination: "Los Angeles, CA",  warehouse: "Panthari Fulfillment Center — Ontario, CA", regionalHub: "FedEx Smart Post — Vernon, CA", stateHub: "USPS NDC — City of Industry, CA", localHub: "USPS Distribution Center — Los Angeles, CA" },
+  { destination: "San Diego, CA",    warehouse: "Panthari Fulfillment Center — Ontario, CA", regionalHub: "FedEx Ground Hub — Riverside, CA", stateHub: "USPS NDC — Anaheim, CA", localHub: "USPS Distribution Center — San Diego, CA" },
+  { destination: "San Francisco, CA",warehouse: "Panthari Fulfillment Center — Tracy, CA",   regionalHub: "FedEx Hub — Stockton, CA", stateHub: "USPS NDC — Oakland, CA", localHub: "USPS Distribution Center — San Francisco, CA" },
+  { destination: "Phoenix, AZ",      warehouse: "Panthari Fulfillment Center — Ontario, CA", regionalHub: "FedEx Hub — Riverside, CA", stateHub: "UPS Hub — Phoenix, AZ", localHub: "USPS Distribution Center — Phoenix, AZ" },
+  { destination: "Las Vegas, NV",    warehouse: "Panthari Fulfillment Center — Henderson, NV", regionalHub: "FedEx Ground — North Las Vegas, NV", stateHub: "UPS Hub — Las Vegas, NV", localHub: "USPS Distribution Center — Las Vegas, NV" },
+  { destination: "Seattle, WA",      warehouse: "Panthari Fulfillment Center — Kent, WA",    regionalHub: "FedEx Hub — Auburn, WA", stateHub: "USPS NDC — Federal Way, WA", localHub: "USPS Distribution Center — Seattle, WA" },
+  { destination: "Portland, OR",     warehouse: "Panthari Fulfillment Center — Kent, WA",    regionalHub: "FedEx Hub — Troutdale, OR", stateHub: "UPS Hub — Portland, OR", localHub: "USPS Distribution Center — Portland, OR" },
+  { destination: "Denver, CO",       warehouse: "Panthari Fulfillment Center — Aurora, CO",  regionalHub: "FedEx Hub — Commerce City, CO", stateHub: "UPS Hub — Denver, CO", localHub: "USPS Distribution Center — Denver, CO" },
+  { destination: "Dallas, TX",       warehouse: "Panthari Fulfillment Center — Fort Worth, TX", regionalHub: "FedEx SmartHub — Dallas, TX", stateHub: "UPS Hub — Mesquite, TX", localHub: "USPS Distribution Center — Dallas, TX" },
+  { destination: "Houston, TX",      warehouse: "Panthari Fulfillment Center — Fort Worth, TX", regionalHub: "FedEx Hub — Austin, TX", stateHub: "UPS Hub — Houston, TX", localHub: "USPS Distribution Center — Houston, TX" },
+  { destination: "Austin, TX",       warehouse: "Panthari Fulfillment Center — Fort Worth, TX", regionalHub: "FedEx Hub — Waco, TX", stateHub: "UPS Hub — Round Rock, TX", localHub: "USPS Distribution Center — Austin, TX" },
+  { destination: "Chicago, IL",      warehouse: "Panthari Fulfillment Center — Joliet, IL",  regionalHub: "FedEx National Hub — Indianapolis, IN", stateHub: "UPS Worldport Connect — Bedford Park, IL", localHub: "USPS Distribution Center — Chicago, IL" },
+  { destination: "Detroit, MI",      warehouse: "Panthari Fulfillment Center — Joliet, IL",  regionalHub: "FedEx Hub — Toledo, OH", stateHub: "UPS Hub — Romulus, MI", localHub: "USPS Distribution Center — Detroit, MI" },
+  { destination: "Minneapolis, MN",  warehouse: "Panthari Fulfillment Center — Shakopee, MN",regionalHub: "FedEx Hub — Eagan, MN", stateHub: "UPS Hub — Maple Grove, MN", localHub: "USPS Distribution Center — Minneapolis, MN" },
+  { destination: "Atlanta, GA",      warehouse: "Panthari Fulfillment Center — Atlanta, GA", regionalHub: "FedEx Hub — Memphis, TN", stateHub: "UPS Hub — Atlanta, GA", localHub: "USPS Distribution Center — Atlanta, GA" },
+  { destination: "Miami, FL",        warehouse: "Panthari Fulfillment Center — Lakeland, FL",regionalHub: "FedEx Hub — Orlando, FL", stateHub: "UPS Hub — Doral, FL", localHub: "USPS Distribution Center — Miami, FL" },
+  { destination: "Orlando, FL",      warehouse: "Panthari Fulfillment Center — Lakeland, FL",regionalHub: "FedEx Hub — Jacksonville, FL", stateHub: "UPS Hub — Orlando, FL", localHub: "USPS Distribution Center — Orlando, FL" },
+  { destination: "Charlotte, NC",    warehouse: "Panthari Fulfillment Center — Concord, NC", regionalHub: "FedEx Hub — Greensboro, NC", stateHub: "UPS Hub — Charlotte, NC", localHub: "USPS Distribution Center — Charlotte, NC" },
+  { destination: "Washington, DC",   warehouse: "Panthari Fulfillment Center — Sparrows Point, MD", regionalHub: "FedEx Hub — Baltimore, MD", stateHub: "USPS NDC — Capitol Heights, MD", localHub: "USPS Distribution Center — Washington, DC" },
+  { destination: "Philadelphia, PA", warehouse: "Panthari Fulfillment Center — Carteret, NJ", regionalHub: "FedEx Hub — Trenton, NJ", stateHub: "UPS Hub — Philadelphia, PA", localHub: "USPS Distribution Center — Philadelphia, PA" },
+  { destination: "New York, NY",     warehouse: "Panthari Fulfillment Center — Carteret, NJ", regionalHub: "FedEx Hub — Newark, NJ", stateHub: "USPS NDC — Jersey City, NJ", localHub: "USPS Distribution Center — Manhattan, NY" },
+  { destination: "Boston, MA",       warehouse: "Panthari Fulfillment Center — Carteret, NJ", regionalHub: "FedEx Hub — Hartford, CT", stateHub: "USPS NDC — Providence, RI", localHub: "USPS Distribution Center — Boston, MA" },
+];
+
+function generateTrackingSteps(daysAgo: number, route: UsRoute): TrackingStep[] {
   const now = new Date();
 
   const makeDate = (offset: number, hour: number, min: number) => {
@@ -27,106 +64,23 @@ function generateTrackingSteps(daysAgo: number): TrackingStep[] {
 
   const totalDays = daysAgo;
 
-  // Steps timeline based on how many days ago the order was placed
+  // 14-step domestic US route. Every facility is on US soil to keep the
+  // tracking narrative fully local (no customs, no international hubs).
   const steps: TrackingStep[] = [
-    {
-      label: "Order Confirmed",
-      location: "Online",
-      date: fmt(makeDate(0, 14, 32)),
-      time: fmtTime(makeDate(0, 14, 32)),
-      completed: totalDays >= 0,
-    },
-    {
-      label: "Payment Verified",
-      location: "Panthari HQ",
-      date: fmt(makeDate(0, 14, 45)),
-      time: fmtTime(makeDate(0, 14, 45)),
-      completed: totalDays >= 0,
-    },
-    {
-      label: "Order Sent to Warehouse",
-      location: "Panthari Fulfillment Center",
-      date: fmt(makeDate(1, 9, 10)),
-      time: fmtTime(makeDate(1, 9, 10)),
-      completed: totalDays >= 1,
-    },
-    {
-      label: "Item Picked & Packed",
-      location: "Panthari Fulfillment Center",
-      date: fmt(makeDate(2, 11, 22)),
-      time: fmtTime(makeDate(2, 11, 22)),
-      completed: totalDays >= 2,
-    },
-    {
-      label: "Quality Control Inspection",
-      location: "Panthari QC Department",
-      date: fmt(makeDate(2, 15, 48)),
-      time: fmtTime(makeDate(2, 15, 48)),
-      completed: totalDays >= 2,
-    },
-    {
-      label: "Shipped — Handed to Carrier",
-      location: "International Logistics Hub",
-      date: fmt(makeDate(3, 8, 5)),
-      time: fmtTime(makeDate(3, 8, 5)),
-      completed: totalDays >= 3,
-    },
-    {
-      label: "In Transit — Processing at Sorting Facility",
-      location: "International Sorting Center",
-      date: fmt(makeDate(5, 3, 17)),
-      time: fmtTime(makeDate(5, 3, 17)),
-      completed: totalDays >= 5,
-    },
-    {
-      label: "In Transit — Departed Facility",
-      location: "Global Logistics Network",
-      date: fmt(makeDate(7, 22, 40)),
-      time: fmtTime(makeDate(7, 22, 40)),
-      completed: totalDays >= 7,
-    },
-    {
-      label: "In Transit — Arrived at Regional Hub",
-      location: "Regional Distribution Hub",
-      date: fmt(makeDate(10, 6, 15)),
-      time: fmtTime(makeDate(10, 6, 15)),
-      completed: totalDays >= 10,
-    },
-    {
-      label: "Customs Clearance in Progress",
-      location: "Customs & Border Control",
-      date: fmt(makeDate(12, 10, 30)),
-      time: fmtTime(makeDate(12, 10, 30)),
-      completed: totalDays >= 12,
-    },
-    {
-      label: "Customs Cleared",
-      location: "Destination Country",
-      date: fmt(makeDate(13, 14, 55)),
-      time: fmtTime(makeDate(13, 14, 55)),
-      completed: totalDays >= 13,
-    },
-    {
-      label: "Arrived at Local Distribution Center",
-      location: "Local Carrier Facility",
-      date: fmt(makeDate(14, 7, 20)),
-      time: fmtTime(makeDate(14, 7, 20)),
-      completed: totalDays >= 14,
-    },
-    {
-      label: "Out for Delivery",
-      location: "Your City",
-      date: fmt(makeDate(15, 8, 0)),
-      time: fmtTime(makeDate(15, 8, 0)),
-      completed: totalDays >= 15,
-    },
-    {
-      label: "Delivered",
-      location: "Delivery Address",
-      date: fmt(makeDate(15, 14, 33)),
-      time: fmtTime(makeDate(15, 14, 33)),
-      completed: totalDays >= 15,
-    },
+    { label: "Order Confirmed", location: "Online", date: fmt(makeDate(0, 14, 32)), time: fmtTime(makeDate(0, 14, 32)), completed: totalDays >= 0 },
+    { label: "Payment Verified", location: "Panthari HQ", date: fmt(makeDate(0, 14, 45)), time: fmtTime(makeDate(0, 14, 45)), completed: totalDays >= 0 },
+    { label: "Order Sent to Warehouse", location: route.warehouse, date: fmt(makeDate(1, 9, 10)), time: fmtTime(makeDate(1, 9, 10)), completed: totalDays >= 1 },
+    { label: "Item Picked & Packed", location: route.warehouse, date: fmt(makeDate(2, 11, 22)), time: fmtTime(makeDate(2, 11, 22)), completed: totalDays >= 2 },
+    { label: "Quality Control Inspection", location: route.warehouse, date: fmt(makeDate(2, 15, 48)), time: fmtTime(makeDate(2, 15, 48)), completed: totalDays >= 2 },
+    { label: "Shipped — Handed to Carrier", location: route.warehouse, date: fmt(makeDate(3, 8, 5)), time: fmtTime(makeDate(3, 8, 5)), completed: totalDays >= 3 },
+    { label: "Departed Origin Facility", location: route.warehouse, date: fmt(makeDate(4, 19, 12)), time: fmtTime(makeDate(4, 19, 12)), completed: totalDays >= 4 },
+    { label: "In Transit — Processed at Regional Hub", location: route.regionalHub, date: fmt(makeDate(6, 3, 17)), time: fmtTime(makeDate(6, 3, 17)), completed: totalDays >= 6 },
+    { label: "In Transit — Departed Regional Hub", location: route.regionalHub, date: fmt(makeDate(8, 22, 40)), time: fmtTime(makeDate(8, 22, 40)), completed: totalDays >= 8 },
+    { label: "Arrived at State Distribution Center", location: route.stateHub, date: fmt(makeDate(10, 6, 15)), time: fmtTime(makeDate(10, 6, 15)), completed: totalDays >= 10 },
+    { label: "Departed State Distribution Center", location: route.stateHub, date: fmt(makeDate(11, 18, 30)), time: fmtTime(makeDate(11, 18, 30)), completed: totalDays >= 11 },
+    { label: "Arrived at Local Delivery Center", location: route.localHub, date: fmt(makeDate(13, 7, 20)), time: fmtTime(makeDate(13, 7, 20)), completed: totalDays >= 13 },
+    { label: "Out for Delivery", location: route.destination, date: fmt(makeDate(15, 8, 0)), time: fmtTime(makeDate(15, 8, 0)), completed: totalDays >= 15 },
+    { label: "Delivered", location: route.destination, date: fmt(makeDate(15, 14, 33)), time: fmtTime(makeDate(15, 14, 33)), completed: totalDays >= 15 },
   ];
 
   // Only show steps that are completed + the next pending one
