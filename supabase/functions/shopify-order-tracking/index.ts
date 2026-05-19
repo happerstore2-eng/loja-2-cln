@@ -113,8 +113,9 @@ async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | nul
 }
 
 async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
-  // Shopify admin search fields differ across versions / shop configurations.
-  // Try the documented variants and fall back to free-text search.
+  // Shopify Admin search rarely indexes tracking numbers reliably.
+  // First try the GraphQL hints; if nothing matches, paginate recent orders
+  // and scan fulfillments[].tracking_numbers / tracking_number client-side.
   const queries = [
     `tracking_number:${tracking}`,
     `tracking_numbers:${tracking}`,
@@ -125,6 +126,64 @@ async function fetchOrderByTracking(tracking: string): Promise<OrderResult | nul
     const node = await runGraphqlOrderQuery(q);
     if (node) return node;
   }
+  return await scanOrdersForTracking(tracking);
+}
+
+interface RestOrder {
+  name: string;
+  created_at: string;
+  financial_status?: string | null;
+  fulfillment_status?: string | null;
+  shipping_address?: ShopifyAddress | null;
+  fulfillments?: Array<{
+    tracking_number?: string | null;
+    tracking_numbers?: string[] | null;
+  }> | null;
+}
+
+async function scanOrdersForTracking(tracking: string): Promise<OrderResult | null> {
+  const target = tracking.trim().toUpperCase();
+  const fields = "name,created_at,financial_status,fulfillment_status,shipping_address,fulfillments";
+  let url: string | null =
+    `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/orders.json?status=any&limit=250&fields=${fields}`;
+  let pages = 0;
+  while (url && pages < 6) {
+    pages++;
+    const res: Response = await fetch(url, {
+      headers: {
+        "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      console.warn(`scanOrdersForTracking page ${pages} -> ${res.status}`);
+      return null;
+    }
+    const data = await res.json();
+    const orders: RestOrder[] = data.orders ?? [];
+    for (const o of orders) {
+      const nums: string[] = [];
+      for (const f of o.fulfillments ?? []) {
+        if (f.tracking_number) nums.push(f.tracking_number);
+        if (Array.isArray(f.tracking_numbers)) nums.push(...f.tracking_numbers);
+      }
+      if (nums.some((n) => (n || "").trim().toUpperCase() === target)) {
+        console.log(`scan matched order ${o.name} for tracking ${tracking}`);
+        return {
+          name: o.name,
+          created_at: o.created_at,
+          financial_status: o.financial_status ?? null,
+          fulfillment_status: o.fulfillment_status ?? null,
+          shipping_address: o.shipping_address ?? null,
+        };
+      }
+    }
+    // Parse Link header for next page (cursor pagination)
+    const link = res.headers.get("link") || res.headers.get("Link");
+    const nextMatch = link?.match(/<([^>]+)>;\s*rel="next"/);
+    url = nextMatch ? nextMatch[1] : null;
+  }
+  console.log(`scan did not match tracking ${tracking} after ${pages} page(s)`);
   return null;
 }
 
