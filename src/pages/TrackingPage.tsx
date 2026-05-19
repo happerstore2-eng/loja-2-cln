@@ -50,12 +50,29 @@ const US_ROUTES: UsRoute[] = [
   { destination: "Boston, MA",       warehouse: "Panthari Fulfillment Center — Carteret, NJ", regionalHub: "FedEx Hub — Hartford, CT", stateHub: "USPS NDC — Providence, RI", localHub: "USPS Distribution Center — Boston, MA" },
 ];
 
-function generateTrackingSteps(daysAgo: number, route: UsRoute): TrackingStep[] {
+function pickRouteForAddress(address: string | null, fallbackHash: number): UsRoute {
+  if (address) {
+    const upper = address.toUpperCase();
+    // Try to match by destination city, then by state code (", CA", " CA ", etc.)
+    const byCity = US_ROUTES.find(r => upper.includes(r.destination.split(",")[0].toUpperCase()));
+    if (byCity) return byCity;
+    const stateMatch = upper.match(/\b([A-Z]{2})\b(?:\s+\d{5})?/);
+    if (stateMatch) {
+      const st = stateMatch[1];
+      const byState = US_ROUTES.find(r => r.destination.endsWith(`, ${st}`));
+      if (byState) return byState;
+    }
+  }
+  return US_ROUTES[fallbackHash % US_ROUTES.length];
+}
+
+function generateTrackingSteps(orderDate: Date, route: UsRoute): TrackingStep[] {
   const now = new Date();
 
+  // Step N happens on orderDate + offset days at the given hour/minute.
   const makeDate = (offset: number, hour: number, min: number) => {
-    const d = new Date(now);
-    d.setDate(d.getDate() - daysAgo + offset);
+    const d = new Date(orderDate);
+    d.setDate(d.getDate() + offset);
     d.setHours(hour, min, 0, 0);
     return d;
   };
@@ -63,34 +80,43 @@ function generateTrackingSteps(daysAgo: number, route: UsRoute): TrackingStep[] 
   const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const fmtTime = (d: Date) => d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 
-  const totalDays = daysAgo;
-
-  // 14-step domestic US route. Every facility is on US soil to keep the
-  // tracking narrative fully local (no customs, no international hubs).
-  const steps: TrackingStep[] = [
-    { label: "Order Confirmed", location: "Online", date: fmt(makeDate(0, 14, 32)), time: fmtTime(makeDate(0, 14, 32)), completed: totalDays >= 0 },
-    { label: "Payment Verified", location: "Panthari HQ", date: fmt(makeDate(0, 14, 45)), time: fmtTime(makeDate(0, 14, 45)), completed: totalDays >= 0 },
-    { label: "Order Sent to Warehouse", location: route.warehouse, date: fmt(makeDate(1, 9, 10)), time: fmtTime(makeDate(1, 9, 10)), completed: totalDays >= 1 },
-    { label: "Item Picked & Packed", location: route.warehouse, date: fmt(makeDate(2, 11, 22)), time: fmtTime(makeDate(2, 11, 22)), completed: totalDays >= 2 },
-    { label: "Quality Control Inspection", location: route.warehouse, date: fmt(makeDate(2, 15, 48)), time: fmtTime(makeDate(2, 15, 48)), completed: totalDays >= 2 },
-    { label: "Shipped — Handed to Carrier", location: route.warehouse, date: fmt(makeDate(3, 8, 5)), time: fmtTime(makeDate(3, 8, 5)), completed: totalDays >= 3 },
-    { label: "Departed Origin Facility", location: route.warehouse, date: fmt(makeDate(4, 19, 12)), time: fmtTime(makeDate(4, 19, 12)), completed: totalDays >= 4 },
-    { label: "In Transit — Processed at Regional Hub", location: route.regionalHub, date: fmt(makeDate(6, 3, 17)), time: fmtTime(makeDate(6, 3, 17)), completed: totalDays >= 6 },
-    { label: "In Transit — Departed Regional Hub", location: route.regionalHub, date: fmt(makeDate(8, 22, 40)), time: fmtTime(makeDate(8, 22, 40)), completed: totalDays >= 8 },
-    { label: "Arrived at State Distribution Center", location: route.stateHub, date: fmt(makeDate(10, 6, 15)), time: fmtTime(makeDate(10, 6, 15)), completed: totalDays >= 10 },
-    { label: "Departed State Distribution Center", location: route.stateHub, date: fmt(makeDate(11, 18, 30)), time: fmtTime(makeDate(11, 18, 30)), completed: totalDays >= 11 },
-    { label: "Arrived at Local Delivery Center", location: route.localHub, date: fmt(makeDate(13, 7, 20)), time: fmtTime(makeDate(13, 7, 20)), completed: totalDays >= 13 },
-    { label: "Out for Delivery", location: route.destination, date: fmt(makeDate(15, 8, 0)), time: fmtTime(makeDate(15, 8, 0)), completed: totalDays >= 15 },
-    { label: "Delivered", location: route.destination, date: fmt(makeDate(15, 14, 33)), time: fmtTime(makeDate(15, 14, 33)), completed: totalDays >= 15 },
+  // 14-step domestic US route anchored to the real order date. A step is
+  // marked completed only once its scheduled timestamp is in the past.
+  const raw: Array<{ label: string; location: string; offset: number; h: number; m: number }> = [
+    { label: "Order Confirmed", location: "Online", offset: 0, h: orderDate.getHours(), m: orderDate.getMinutes() },
+    { label: "Payment Verified", location: "Panthari HQ", offset: 0, h: orderDate.getHours(), m: Math.min(59, orderDate.getMinutes() + 13) },
+    { label: "Order Sent to Warehouse", location: route.warehouse, offset: 1, h: 9, m: 10 },
+    { label: "Item Picked & Packed", location: route.warehouse, offset: 2, h: 11, m: 22 },
+    { label: "Quality Control Inspection", location: route.warehouse, offset: 2, h: 15, m: 48 },
+    { label: "Shipped — Handed to Carrier", location: route.warehouse, offset: 3, h: 8, m: 5 },
+    { label: "Departed Origin Facility", location: route.warehouse, offset: 4, h: 19, m: 12 },
+    { label: "In Transit — Processed at Regional Hub", location: route.regionalHub, offset: 6, h: 3, m: 17 },
+    { label: "In Transit — Departed Regional Hub", location: route.regionalHub, offset: 8, h: 22, m: 40 },
+    { label: "Arrived at State Distribution Center", location: route.stateHub, offset: 10, h: 6, m: 15 },
+    { label: "Departed State Distribution Center", location: route.stateHub, offset: 11, h: 18, m: 30 },
+    { label: "Arrived at Local Delivery Center", location: route.localHub, offset: 13, h: 7, m: 20 },
+    { label: "Out for Delivery", location: route.destination, offset: 15, h: 8, m: 0 },
+    { label: "Delivered", location: route.destination, offset: 15, h: 14, m: 33 },
   ];
 
-  // Only show steps that are completed + the next pending one
+  const steps: TrackingStep[] = raw.map(s => {
+    const d = makeDate(s.offset, s.h, s.m);
+    return {
+      label: s.label,
+      location: s.location,
+      date: fmt(d),
+      time: fmtTime(d),
+      completed: d.getTime() <= now.getTime(),
+    };
+  });
+
+  // Show all completed steps + the next pending one
   let lastCompletedIdx = -1;
   for (let i = steps.length - 1; i >= 0; i--) {
     if (steps[i].completed) { lastCompletedIdx = i; break; }
   }
   const visibleUpTo = Math.min(lastCompletedIdx + 2, steps.length);
-  return steps.slice(0, visibleUpTo);
+  return steps.slice(0, Math.max(1, visibleUpTo));
 }
 
 const TrackingPage = () => {
