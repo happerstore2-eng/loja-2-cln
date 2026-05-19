@@ -165,6 +165,7 @@ const UnitSelector = ({ unitIndex, selection, onChange }: { unitIndex: number; s
 
 const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
+  const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
