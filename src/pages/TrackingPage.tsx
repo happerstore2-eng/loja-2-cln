@@ -137,49 +137,65 @@ const TrackingPage = () => {
     setError("");
     setTrackingData(null);
 
-    // Simulate API call
-    await new Promise(r => setTimeout(r, 1500));
-
-    const trimmed = orderNumber.trim().toUpperCase();
-    if (trimmed.length < 4) {
+    const trimmed = orderNumber.trim();
+    if (trimmed.length < 2) {
       setError("Please enter a valid order number.");
       setIsSearching(false);
       return;
     }
 
-    // Hash for deterministic fallback when no DB record exists
-    const hash = trimmed.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
+    // Hash for deterministic fallback (route + days ago) when no real data is found
+    const hash = trimmed.toUpperCase().split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
 
-    // 1) Try to fetch the real order from the database (anchor date + address)
-    let orderDate: Date;
+    let orderDate: Date | null = null;
     let shippingAddress: string | null = null;
+    let resolvedNumber = trimmed;
+
+    // 1) Try Shopify Admin API (real order: created_at + shipping_address)
     try {
-      const { data } = await supabase.rpc("get_order_tracking", { order_num: trimmed });
-      const row = Array.isArray(data) ? data[0] : null;
-      if (row?.created_at) {
-        orderDate = new Date(row.created_at);
-        shippingAddress = row.shipping_address ?? null;
-      } else {
-        // Fallback: deterministic "days ago" from the order number hash
-        const daysAgo = (hash % 14) + 2;
-        orderDate = new Date();
-        orderDate.setDate(orderDate.getDate() - daysAgo);
+      const { data, error: fnError } = await supabase.functions.invoke("shopify-order-tracking", {
+        body: { order: trimmed },
+      });
+      if (!fnError && data?.found) {
+        orderDate = new Date(data.created_at);
+        shippingAddress = data.shipping_address ?? null;
+        resolvedNumber = data.order_number ?? trimmed;
       }
     } catch {
+      // fall through to next source
+    }
+
+    // 2) Fallback: local orders table (if app stored its own copy)
+    if (!orderDate) {
+      try {
+        const { data } = await supabase.rpc("get_order_tracking", { order_num: trimmed });
+        const row = Array.isArray(data) ? data[0] : null;
+        if (row?.created_at) {
+          orderDate = new Date(row.created_at);
+          shippingAddress = row.shipping_address ?? null;
+          resolvedNumber = row.order_number ?? trimmed;
+        }
+      } catch {
+        // fall through to deterministic fallback
+      }
+    }
+
+    // 3) Last-resort deterministic fallback so the page still renders
+    if (!orderDate) {
       const daysAgo = (hash % 14) + 2;
       orderDate = new Date();
       orderDate.setDate(orderDate.getDate() - daysAgo);
     }
 
-    // 2) Pick the US route from the real shipping address (city/state match)
+    // Pick the US route from the real shipping address (city/state match)
     const route = pickRouteForAddress(shippingAddress, hash);
 
-    // 3) Estimated delivery = order date + 15 days
+    // Estimated delivery = order date + 15 days
     const est = new Date(orderDate);
     est.setDate(est.getDate() + 15);
 
     setTrackingData({
-      orderNumber: trimmed,
+      orderNumber: resolvedNumber,
       steps: generateTrackingSteps(orderDate, route),
       estimatedDelivery: est.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
     });
