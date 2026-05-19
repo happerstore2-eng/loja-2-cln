@@ -320,6 +320,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
           <Gift className="w-3 h-3 text-emerald-600 flex-shrink-0" />
           <p className="text-[11px] font-extrabold leading-tight truncate">{SOCKS_UPSELL.title}</p>
         </div>
+        <p className="text-[9px] font-semibold text-muted-foreground leading-tight">One Size Fits All</p>
         <p className="text-[9px] text-muted-foreground leading-tight truncate">
           Breathable cushioned ankle socks — 6 pairs.
         </p>
