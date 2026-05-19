@@ -147,18 +147,40 @@ const TrackingPage = () => {
       return;
     }
 
-    // Generate a deterministic "days ago" and destination route based on the order number
+    // Hash for deterministic fallback when no DB record exists
     const hash = trimmed.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
-    const daysAgo = (hash % 14) + 2; // 2–15 days ago
-    const route = US_ROUTES[hash % US_ROUTES.length];
 
-    const now = new Date();
-    const est = new Date(now);
-    est.setDate(est.getDate() + Math.max(0, 15 - daysAgo) + 1);
+    // 1) Try to fetch the real order from the database (anchor date + address)
+    let orderDate: Date;
+    let shippingAddress: string | null = null;
+    try {
+      const { data } = await supabase.rpc("get_order_tracking", { order_num: trimmed });
+      const row = Array.isArray(data) ? data[0] : null;
+      if (row?.created_at) {
+        orderDate = new Date(row.created_at);
+        shippingAddress = row.shipping_address ?? null;
+      } else {
+        // Fallback: deterministic "days ago" from the order number hash
+        const daysAgo = (hash % 14) + 2;
+        orderDate = new Date();
+        orderDate.setDate(orderDate.getDate() - daysAgo);
+      }
+    } catch {
+      const daysAgo = (hash % 14) + 2;
+      orderDate = new Date();
+      orderDate.setDate(orderDate.getDate() - daysAgo);
+    }
+
+    // 2) Pick the US route from the real shipping address (city/state match)
+    const route = pickRouteForAddress(shippingAddress, hash);
+
+    // 3) Estimated delivery = order date + 15 days
+    const est = new Date(orderDate);
+    est.setDate(est.getDate() + 15);
 
     setTrackingData({
       orderNumber: trimmed,
-      steps: generateTrackingSteps(daysAgo, route),
+      steps: generateTrackingSteps(orderDate, route),
       estimatedDelivery: est.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
     });
     setIsSearching(false);
