@@ -16,17 +16,16 @@ interface ShopifyAddress {
   name?: string | null;
 }
 
-interface ShopifyOrder {
-  id: number;
+interface OrderResult {
   name: string;
-  order_number: number;
   created_at: string;
   financial_status?: string | null;
   fulfillment_status?: string | null;
   shipping_address?: ShopifyAddress | null;
 }
 
-async function fetchOrder(query: string): Promise<ShopifyOrder | null> {
+// REST search by order name (e.g. "#1024")
+async function fetchOrderByName(query: string): Promise<OrderResult | null> {
   const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/orders.json?status=any&limit=1&name=${encodeURIComponent(query)}&fields=id,name,order_number,created_at,financial_status,fulfillment_status,shipping_address`;
   const res = await fetch(url, {
     headers: {
@@ -35,12 +34,98 @@ async function fetchOrder(query: string): Promise<ShopifyOrder | null> {
     },
   });
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Shopify API error [${res.status}]: ${text.slice(0, 200)}`);
+    console.warn(`REST name lookup "${query}" -> ${res.status}`);
+    return null;
   }
   const data = await res.json();
-  const orders: ShopifyOrder[] = data.orders ?? [];
-  return orders[0] ?? null;
+  return data.orders?.[0] ?? null;
+}
+
+async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | null> {
+  const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/graphql.json`;
+  const gql = {
+    query: `
+      query($q: String!) {
+        orders(first: 1, query: $q) {
+          edges {
+            node {
+              name
+              createdAt
+              displayFinancialStatus
+              displayFulfillmentStatus
+              shippingAddress {
+                address1
+                city
+                province
+                provinceCode
+                zip
+                country
+                countryCode
+                name
+              }
+            }
+          }
+        }
+      }
+    `,
+    variables: { q: queryStr },
+  };
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(gql),
+  });
+  if (!res.ok) {
+    console.warn(`GraphQL "${queryStr}" -> ${res.status}`);
+    return null;
+  }
+  const data = await res.json();
+  if (data?.errors) {
+    console.warn(`GraphQL errors for "${queryStr}":`, JSON.stringify(data.errors));
+  }
+  const node = data?.data?.orders?.edges?.[0]?.node;
+  if (!node) {
+    console.log(`No match for "${queryStr}"`);
+    return null;
+  }
+  console.log(`Matched ${node.name} via "${queryStr}"`);
+  return {
+    name: node.name,
+    created_at: node.createdAt,
+    financial_status: node.displayFinancialStatus ?? null,
+    fulfillment_status: node.displayFulfillmentStatus ?? null,
+    shipping_address: node.shippingAddress
+      ? {
+          address1: node.shippingAddress.address1,
+          city: node.shippingAddress.city,
+          province: node.shippingAddress.province,
+          province_code: node.shippingAddress.provinceCode,
+          zip: node.shippingAddress.zip,
+          country: node.shippingAddress.country,
+          country_code: node.shippingAddress.countryCode,
+          name: node.shippingAddress.name,
+        }
+      : null,
+  };
+}
+
+async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
+  // Shopify admin search fields differ across versions / shop configurations.
+  // Try the documented variants and fall back to free-text search.
+  const queries = [
+    `tracking_number:${tracking}`,
+    `tracking_numbers:${tracking}`,
+    `fulfillment_tracking_number:${tracking}`,
+    tracking,
+  ];
+  for (const q of queries) {
+    const node = await runGraphqlOrderQuery(q);
+    if (node) return node;
+  }
+  return null;
 }
 
 Deno.serve(async (req) => {
@@ -53,35 +138,49 @@ Deno.serve(async (req) => {
       throw new Error("Shopify credentials are not configured");
     }
 
-    let orderNumber = "";
+    let raw = "";
     if (req.method === "GET") {
-      const url = new URL(req.url);
-      orderNumber = (url.searchParams.get("order") ?? "").trim();
+      raw = (new URL(req.url).searchParams.get("order") ?? "").trim();
     } else {
       const body = await req.json().catch(() => ({}));
-      orderNumber = String(body?.order ?? "").trim();
+      raw = String(body?.order ?? "").trim();
     }
 
-    if (!orderNumber || orderNumber.length < 2) {
+    if (!raw || raw.length < 2) {
       return new Response(
         JSON.stringify({ error: "Order number is required" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
 
-    // Shopify order names always start with "#" (e.g. "#1024"). Normalize.
-    const numeric = orderNumber.replace(/[^0-9]/g, "");
-    const candidates = Array.from(new Set([
-      orderNumber.startsWith("#") ? orderNumber : `#${orderNumber}`,
-      orderNumber,
-      numeric ? `#${numeric}` : "",
-      numeric,
-    ].filter(Boolean)));
+    const numeric = raw.replace(/[^0-9]/g, "");
+    const isLikelyOrderName = raw.startsWith("#") || (numeric.length > 0 && numeric.length === raw.length);
+    const isLikelyTracking = /[a-zA-Z]/.test(raw) && raw.length >= 6;
 
-    let order: ShopifyOrder | null = null;
-    for (const q of candidates) {
-      order = await fetchOrder(q);
-      if (order) break;
+    let order: OrderResult | null = null;
+
+    // 1) Order name (#1024 / 1024)
+    if (isLikelyOrderName) {
+      const candidates = Array.from(new Set([
+        raw.startsWith("#") ? raw : `#${raw}`,
+        raw,
+        numeric ? `#${numeric}` : "",
+        numeric,
+      ].filter(Boolean)));
+      for (const q of candidates) {
+        order = await fetchOrderByName(q);
+        if (order) break;
+      }
+    }
+
+    // 2) Carrier tracking number
+    if (!order && isLikelyTracking) {
+      order = await fetchOrderByTracking(raw);
+    }
+
+    // 3) Last resort: free-text search regardless
+    if (!order) {
+      order = await runGraphqlOrderQuery(raw);
     }
 
     if (!order) {
