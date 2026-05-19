@@ -332,7 +332,7 @@ const ChuntaPage = () => {
                     {COLORS.map(c => (
                       <button
                         key={c.id}
-                        onClick={() => setSelectedColor(c.id)}
+                        onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
                         className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
                       >
                         <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
