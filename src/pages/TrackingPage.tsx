@@ -120,9 +120,10 @@ const TrackingPage = () => {
       return;
     }
 
-    // Generate a deterministic "days ago" based on the order number
+    // Generate a deterministic "days ago" and destination route based on the order number
     const hash = trimmed.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
     const daysAgo = (hash % 14) + 2; // 2–15 days ago
+    const route = US_ROUTES[hash % US_ROUTES.length];
 
     const now = new Date();
     const est = new Date(now);
@@ -130,7 +131,7 @@ const TrackingPage = () => {
 
     setTrackingData({
       orderNumber: trimmed,
-      steps: generateTrackingSteps(daysAgo),
+      steps: generateTrackingSteps(daysAgo, route),
       estimatedDelivery: est.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
     });
     setIsSearching(false);
