@@ -157,6 +157,17 @@ const Index = () => {
           </div>
         </section>
 
+        {/* VIDEO REVIEW */}
+        <section className="container mx-auto px-4 lg:px-8 py-14">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground font-bold mb-2">Customer Video</p>
+            <h2 className="font-display text-3xl lg:text-4xl tracking-tight">See Chonta in Action</h2>
+          </div>
+          <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
+            <video src={videoReview} autoPlay muted loop playsInline className="w-full h-auto" />
+          </div>
+        </section>
+
         {/* REVIEWS */}
         <section className="container mx-auto px-4 lg:px-8 py-14">
           <div className="text-center max-w-2xl mx-auto mb-10">
