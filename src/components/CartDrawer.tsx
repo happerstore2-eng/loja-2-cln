@@ -522,7 +522,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
           );
         })}
       </div>
-      <div className="mt-1.5 grid grid-cols-2 gap-1">
+      <div className="mt-1.5 space-y-1">
         <SocksUpsellToggle useEuro={useEuro} />
         <InsolesUpsellToggle useEuro={useEuro} />
       </div>
@@ -1006,9 +1006,9 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   }, [isSmartwatch, item.quantity, item.variantId, updateQuantity]);
 
   return (
-    <div className="flex gap-3 p-3 bg-secondary rounded-xl">
+    <div className="flex gap-2.5 p-2 bg-secondary rounded-xl">
       {/* Image */}
-      <div className="w-[72px] h-[72px] bg-background overflow-hidden flex-shrink-0 rounded-lg">
+      <div className="w-[60px] h-[60px] bg-background overflow-hidden flex-shrink-0 rounded-lg">
         {item.product.node.images?.edges?.[0]?.node && (
           <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
         )}
@@ -1074,7 +1074,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex items-end justify-between mt-2">
+        <div className="flex items-end justify-between mt-1">
           {/* Quantity pill — hidden for smartwatch (limit 1) */}
           {isSmartwatch ? (
             <div className="text-[10px] font-semibold text-muted-foreground bg-background border border-border rounded-lg px-2.5 py-1.5">
@@ -1263,13 +1263,13 @@ export const CartDrawer = () => {
         </button>
       </SheetTrigger>
       <SheetContent className="w-[85%] sm:max-w-md flex flex-col h-full bg-background">
-        <SheetHeader className="space-y-0 pb-0">
-          <SheetTitle className="font-display text-base tracking-wide">YOUR CART</SheetTitle>
+        <SheetHeader className="space-y-0 pb-0 -mt-2">
+          <SheetTitle className="font-display text-sm tracking-wide">YOUR CART</SheetTitle>
           <SheetDescription className="sr-only">
             {!hasHydrated ? "Loading your cart..." : totalItems === 0 ? "Your cart is empty" : `${totalItems} items`}
           </SheetDescription>
         </SheetHeader>
-        <div className="flex flex-col flex-1 pt-2 min-h-0">
+        <div className="flex flex-col flex-1 pt-1 min-h-0">
           {!hasHydrated ? (
             <div className="flex-1 flex items-center justify-center">
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
@@ -1283,7 +1283,7 @@ export const CartDrawer = () => {
             </div>
           ) : (
             <>
-              <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-3 mt-2">
+              <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId).map((item) => (
