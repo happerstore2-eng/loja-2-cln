@@ -44,9 +44,90 @@ async function fetchOrderByName(query: string): Promise<OrderResult | null> {
 // GraphQL search — supports carrier tracking numbers via free-text query
 async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
   const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/graphql.json`;
-  // Shopify admin search supports tracking number / free-text matches on orders.
-  const queryStr = `(fulfillment_tracking_number:${tracking}) OR ${tracking}`;
+  // Try multiple Shopify search field variants used across API versions, then free-text.
+  const queries = [
+    `tracking_number:${tracking}`,
+    `tracking_numbers:${tracking}`,
+    `fulfillment_tracking_number:${tracking}`,
+    tracking,
+  ];
+  for (const queryStr of queries) {
+    const node = await runGraphqlOrderQuery(url, queryStr);
+    if (node) return node;
+  }
+  return null;
+}
+
+async function runGraphqlOrderQuery(url: string, queryStr: string): Promise<OrderResult | null> {
   const gql = {
+    query: `
+      query($q: String!) {
+        orders(first: 1, query: $q) {
+          edges {
+            node {
+              name
+              createdAt
+              displayFinancialStatus
+              displayFulfillmentStatus
+              shippingAddress {
+                address1
+                city
+                province
+                provinceCode
+                zip
+                country
+                countryCode
+                name
+              }
+            }
+          }
+        }
+      }
+    `,
+    variables: { q: queryStr },
+  };
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(gql),
+  });
+  if (!res.ok) {
+    console.warn(`GraphQL query "${queryStr}" -> ${res.status}`);
+    return null;
+  }
+  const data = await res.json();
+  if (data?.errors) {
+    console.warn(`GraphQL errors for "${queryStr}":`, JSON.stringify(data.errors));
+  }
+  const node = data?.data?.orders?.edges?.[0]?.node;
+  if (!node) {
+    console.log(`No match for query "${queryStr}"`);
+    return null;
+  }
+  console.log(`Matched order ${node.name} via "${queryStr}"`);
+  return {
+    name: node.name,
+    created_at: node.createdAt,
+    financial_status: node.displayFinancialStatus ?? null,
+    fulfillment_status: node.displayFulfillmentStatus ?? null,
+    shippingAddress: undefined as never,
+    shipping_address: node.shippingAddress
+      ? {
+          address1: node.shippingAddress.address1,
+          city: node.shippingAddress.city,
+          province: node.shippingAddress.province,
+          province_code: node.shippingAddress.provinceCode,
+          zip: node.shippingAddress.zip,
+          country: node.shippingAddress.country,
+          country_code: node.shippingAddress.countryCode,
+          name: node.shippingAddress.name,
+        }
+      : null,
+  } as OrderResult;
+}
     query: `
       query($q: String!) {
         orders(first: 1, query: $q) {
