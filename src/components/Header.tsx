@@ -7,14 +7,8 @@ import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Nike Mind 001", href: "/nike-mind-001" },
-  { label: "New Arrivals", href: "/collection/new-arrivals" },
-  { label: "Nike", href: "/collection/nike" },
-  { label: "Adidas", href: "/collection/adidas" },
-  { label: "New Balance", href: "/collection/new-balance" },
-  { label: "Best Sellers", href: "/collection/best-sellers" },
+  { label: "Chonta", href: "/" },
   { label: "Track Order", href: "/tracking" },
-  { label: "Sale", href: "/collection/sale" },
 ];
 
 export const Header = () => {
