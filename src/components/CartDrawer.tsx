@@ -42,7 +42,7 @@ const INSOLES_UPSELL = {
 const SOCKS_UPSELL = {
   variantId: "gid://shopify/ProductVariant/43379292635226",
   handle: "cloud-comfort-socks-6pack",
-  price: 16.9,
+  price: 9.9,
   title: "6x Pairs of Cloud Comfort Socks",
 };
 
