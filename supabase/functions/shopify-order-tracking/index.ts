@@ -115,19 +115,9 @@ async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | nul
 }
 
 async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
-  // Shopify Admin search rarely indexes tracking numbers reliably.
-  // First try the GraphQL hints; if nothing matches, paginate recent orders
-  // and scan fulfillments[].tracking_numbers / tracking_number client-side.
-  const queries = [
-    `tracking_number:${tracking}`,
-    `tracking_numbers:${tracking}`,
-    `fulfillment_tracking_number:${tracking}`,
-    tracking,
-  ];
-  for (const q of queries) {
-    const node = await runGraphqlOrderQuery(q);
-    if (node) return node;
-  }
+  // Shopify Admin's GraphQL search does fuzzy/partial matching on tracking
+  // numbers and returns false positives. Only trust an exact match against
+  // fulfillments[].tracking_number / tracking_numbers via REST.
   return await scanOrdersForTracking(tracking);
 }
 
