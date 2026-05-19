@@ -251,6 +251,16 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_order_tracking: {
+        Args: { order_num: string }
+        Returns: {
+          created_at: string
+          estimated_delivery: string
+          order_number: string
+          shipping_address: string
+          status: string
+        }[]
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string
