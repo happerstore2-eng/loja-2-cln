@@ -165,6 +165,7 @@ const UnitSelector = ({ unitIndex, selection, onChange }: { unitIndex: number; s
 
 const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
+  const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
@@ -201,8 +202,8 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [...COLORS.map(c => c.image), chuntaMain, chuntaHero, chuntaOnfoot, chuntaWater];
-  const activeImageIndex = COLORS.findIndex(c => c.id === selectedColor);
+  const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
+  const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
   
 
   const handleAddToCart = async () => {
@@ -331,7 +332,7 @@ const ChuntaPage = () => {
                     {COLORS.map(c => (
                       <button
                         key={c.id}
-                        onClick={() => setSelectedColor(c.id)}
+                        onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
                         className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
                       >
                         <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
