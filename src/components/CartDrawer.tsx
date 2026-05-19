@@ -431,8 +431,11 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   if (available.length === 0) return null;
 
   const BASE = 99;
-  // Preview discount: base 10%, +5% per chunta shoe already in cart, capped at 40%
-  const previewPct = Math.min(40, 10 + chuntaInCart * 5);
+  // Preview discount matches the tier that will be active AFTER adding this upsell pair
+  // Tiers: 2 pairs→10%, 3→15%, 4→20%, 5+→25%
+  const pairsAfterAdd = chuntaInCart + 1;
+  const previewPct =
+    pairsAfterAdd >= 5 ? 25 : pairsAfterAdd >= 4 ? 20 : pairsAfterAdd >= 3 ? 15 : pairsAfterAdd >= 2 ? 10 : 0;
   const previewPrice = BASE * (1 - previewPct / 100);
 
   return (
