@@ -208,7 +208,7 @@ const ChuntaPage = () => {
     try {
       const units = unitSelections.slice(0, bundle.qty);
       const pricePerUnit = Math.round(bundle.price / bundle.qty);
-      const comparePerUnit = 269;
+      const comparePerUnit = 189;
 
       for (let i = 0; i < units.length; i++) {
         const u = units[i];

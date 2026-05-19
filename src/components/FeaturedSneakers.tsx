@@ -27,11 +27,11 @@ interface Item {
 }
 
 const CHUNTA_ITEMS: Item[] = [
-  { title: "Ultra-Confort — Arctic Storm", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaWhiteBlue, href: "/chunta", badge: "New" },
-  { title: "Ultra-Confort — Desert Flame", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaBeigeOrange, href: "/chunta" },
-  { title: "Ultra-Confort — Neon Rush", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaGreen, href: "/chunta" },
-  { title: "Ultra-Confort — Lavender Ice", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaMintPurple, href: "/chunta" },
-  { title: "Ultra-Confort — Sunset Blaze", vendor: "Panthari", price: 119, compareAt: 269, image: chuntaOrange, href: "/chunta" },
+  { title: "Ultra-Confort — Arctic Storm", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaWhiteBlue, href: "/chunta", badge: "New" },
+  { title: "Ultra-Confort — Desert Flame", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaBeigeOrange, href: "/chunta" },
+  { title: "Ultra-Confort — Neon Rush", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaGreen, href: "/chunta" },
+  { title: "Ultra-Confort — Lavender Ice", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaMintPurple, href: "/chunta" },
+  { title: "Ultra-Confort — Sunset Blaze", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaOrange, href: "/chunta" },
 ];
 
 const MIND_ITEMS: Item[] = [
