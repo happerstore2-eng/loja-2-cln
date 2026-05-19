@@ -34,31 +34,15 @@ async function fetchOrderByName(query: string): Promise<OrderResult | null> {
     },
   });
   if (!res.ok) {
-    console.warn(`REST name lookup ${query} -> ${res.status}`);
+    console.warn(`REST name lookup "${query}" -> ${res.status}`);
     return null;
   }
   const data = await res.json();
   return data.orders?.[0] ?? null;
 }
 
-// GraphQL search — supports carrier tracking numbers via free-text query
-async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
+async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | null> {
   const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/graphql.json`;
-  // Try multiple Shopify search field variants used across API versions, then free-text.
-  const queries = [
-    `tracking_number:${tracking}`,
-    `tracking_numbers:${tracking}`,
-    `fulfillment_tracking_number:${tracking}`,
-    tracking,
-  ];
-  for (const queryStr of queries) {
-    const node = await runGraphqlOrderQuery(url, queryStr);
-    if (node) return node;
-  }
-  return null;
-}
-
-async function runGraphqlOrderQuery(url: string, queryStr: string): Promise<OrderResult | null> {
   const gql = {
     query: `
       query($q: String!) {
@@ -95,7 +79,7 @@ async function runGraphqlOrderQuery(url: string, queryStr: string): Promise<Orde
     body: JSON.stringify(gql),
   });
   if (!res.ok) {
-    console.warn(`GraphQL query "${queryStr}" -> ${res.status}`);
+    console.warn(`GraphQL "${queryStr}" -> ${res.status}`);
     return null;
   }
   const data = await res.json();
@@ -104,16 +88,15 @@ async function runGraphqlOrderQuery(url: string, queryStr: string): Promise<Orde
   }
   const node = data?.data?.orders?.edges?.[0]?.node;
   if (!node) {
-    console.log(`No match for query "${queryStr}"`);
+    console.log(`No match for "${queryStr}"`);
     return null;
   }
-  console.log(`Matched order ${node.name} via "${queryStr}"`);
+  console.log(`Matched ${node.name} via "${queryStr}"`);
   return {
     name: node.name,
     created_at: node.createdAt,
     financial_status: node.displayFinancialStatus ?? null,
     fulfillment_status: node.displayFulfillmentStatus ?? null,
-    shippingAddress: undefined as never,
     shipping_address: node.shippingAddress
       ? {
           address1: node.shippingAddress.address1,
@@ -126,68 +109,23 @@ async function runGraphqlOrderQuery(url: string, queryStr: string): Promise<Orde
           name: node.shippingAddress.name,
         }
       : null,
-  } as OrderResult;
+  };
 }
-    query: `
-      query($q: String!) {
-        orders(first: 1, query: $q) {
-          edges {
-            node {
-              name
-              createdAt
-              displayFinancialStatus
-              displayFulfillmentStatus
-              shippingAddress {
-                address1
-                city
-                province
-                provinceCode
-                zip
-                country
-                countryCode
-                name
-              }
-            }
-          }
-        }
-      }
-    `,
-    variables: { q: queryStr },
-  };
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(gql),
-  });
-  if (!res.ok) {
-    console.warn(`GraphQL tracking lookup ${tracking} -> ${res.status}`);
-    return null;
+async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
+  // Shopify admin search fields differ across versions / shop configurations.
+  // Try the documented variants and fall back to free-text search.
+  const queries = [
+    `tracking_number:${tracking}`,
+    `tracking_numbers:${tracking}`,
+    `fulfillment_tracking_number:${tracking}`,
+    tracking,
+  ];
+  for (const q of queries) {
+    const node = await runGraphqlOrderQuery(q);
+    if (node) return node;
   }
-  const data = await res.json();
-  const node = data?.data?.orders?.edges?.[0]?.node;
-  if (!node) return null;
-  return {
-    name: node.name,
-    created_at: node.createdAt,
-    financial_status: node.displayFinancialStatus ?? null,
-    fulfillment_status: node.displayFulfillmentStatus ?? null,
-    shipping_address: node.shippingAddress
-      ? {
-          address1: node.shippingAddress.address1,
-          city: node.shippingAddress.city,
-          province: node.shippingAddress.province,
-          province_code: node.shippingAddress.provinceCode,
-          zip: node.shippingAddress.zip,
-          country: node.shippingAddress.country,
-          country_code: node.shippingAddress.countryCode,
-          name: node.shippingAddress.name,
-        }
-      : null,
-  };
+  return null;
 }
 
 Deno.serve(async (req) => {
@@ -221,7 +159,7 @@ Deno.serve(async (req) => {
 
     let order: OrderResult | null = null;
 
-    // 1) Try Shopify order name (#1024, 1024)
+    // 1) Order name (#1024 / 1024)
     if (isLikelyOrderName) {
       const candidates = Array.from(new Set([
         raw.startsWith("#") ? raw : `#${raw}`,
@@ -235,14 +173,14 @@ Deno.serve(async (req) => {
       }
     }
 
-    // 2) Try carrier tracking number (e.g. SDH0096315359, YT...)
+    // 2) Carrier tracking number
     if (!order && isLikelyTracking) {
       order = await fetchOrderByTracking(raw);
     }
 
-    // 3) Last resort: free-text GraphQL search regardless of shape
+    // 3) Last resort: free-text search regardless
     if (!order) {
-      order = await fetchOrderByTracking(raw);
+      order = await runGraphqlOrderQuery(raw);
     }
 
     if (!order) {
