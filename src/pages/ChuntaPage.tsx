@@ -20,7 +20,7 @@ import chuntaMain from "@/assets/chunta-main.png";
 import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
-import chuntaFullbody from "@/assets/chunta-fullbody.png";
+import chuntaFullbody from "@/assets/feet-affect-1.gif";
 import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
