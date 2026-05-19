@@ -104,31 +104,6 @@ export const AnnouncementBar = () => {
           </button>
         </div>
 
-        {/* Mobile locale dropdown */}
-        {showLocale && (
-          <div className="lg:hidden absolute top-12 right-4 bg-background text-foreground rounded-xl shadow-2xl border border-border p-4 min-w-[280px] z-50">
-            <div className="space-y-3">
-              <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
-                  {t('locale.language', language)}
-                </p>
-                <div className="grid grid-cols-2 gap-0.5 max-h-36 overflow-y-auto">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => { setLanguage(lang.code); }}
-                      className={`text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
-                        language === lang.code ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-secondary"
-                      }`}
-                    >
-                      {lang.flag} {lang.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
