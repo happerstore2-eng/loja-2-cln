@@ -17,6 +17,7 @@ import chuntaOrange from "@/assets/chunta-orange.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
+import videoReview from "@/assets/video-review.mp4";
 
 const COLORWAYS = [
   { name: "Arctic Storm", image: chuntaWhiteBlue },
