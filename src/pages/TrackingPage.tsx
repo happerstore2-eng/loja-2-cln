@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { supabase } from "@/integrations/supabase/client";
 import { Package, Search, CheckCircle2, Circle, Truck, MapPin, Clock, ShieldCheck, Loader2 } from "lucide-react";
 
 interface TrackingStep {
