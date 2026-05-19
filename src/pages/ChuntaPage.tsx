@@ -455,7 +455,7 @@ const ChuntaPage = () => {
             </div>
             <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
               <video
-                src="/src/assets/video-review.mp4"
+                src={videoReview}
                 autoPlay
                 muted
                 loop
