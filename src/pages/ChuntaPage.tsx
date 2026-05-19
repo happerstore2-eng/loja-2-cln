@@ -202,8 +202,8 @@ const ChuntaPage = () => {
     });
   }, [selectedColor, selectedSize]);
 
-  const heroImages = [...COLORS.map(c => c.image), chuntaMain, chuntaHero, chuntaOnfoot, chuntaWater];
-  const activeImageIndex = COLORS.findIndex(c => c.id === selectedColor);
+  const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
+  const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
   
 
   const handleAddToCart = async () => {
