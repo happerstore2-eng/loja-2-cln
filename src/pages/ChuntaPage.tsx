@@ -28,6 +28,7 @@ import sunglassesBlack from "@/assets/sunglasses-black.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
+import videoReview from "@/assets/video-review.mp4";
 import chuntaReview4 from "@/assets/chunta-review4.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 
