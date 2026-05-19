@@ -1102,7 +1102,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                   const isChuntaUpsell = isChuntaShoe && (item.variantId || '').includes('upsell-');
                   const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
                   const compareUnit = isChuntaShoe
-                    ? (isChuntaUpsell ? 99 : 269)
+                    ? (isChuntaUpsell ? 99 : 189)
                     : (variantCompare > price ? variantCompare : Math.round(price * 1.45));
                   const compareLine = compareUnit * item.quantity;
                   if (handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) {
