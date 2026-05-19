@@ -7,6 +7,7 @@ import { currencies, type CurrencyCode } from "@/lib/currency";
 
 export const AnnouncementBar = () => {
   const { language, currency, setLanguage, setCurrency } = useLocaleStore();
+  useEffect(() => { if (currency !== 'USD') setCurrency('USD' as CurrencyCode); }, [currency, setCurrency]);
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [animating, setAnimating] = useState(false);
@@ -74,55 +75,30 @@ export const AnnouncementBar = () => {
             className="flex items-center gap-1.5 text-[11px] tracking-wide opacity-70 hover:opacity-100 transition-opacity"
           >
             <Globe className="h-3.5 w-3.5" />
-            <span>{currentLang?.flag} {currencyInfo.code} ({currencyInfo.symbol})</span>
+            <span>{currentLang?.flag} {currentLang?.label}</span>
             <ChevronDown className={`h-3 w-3 transition-transform ${showLocale ? "rotate-180" : ""}`} />
           </button>
 
           {showLocale && (
-            <div className="absolute top-12 left-4 lg:left-8 bg-background text-foreground rounded-xl shadow-2xl border border-border p-4 min-w-[320px] z-50">
-              <div className="grid grid-cols-2 gap-4">
-                {/* Language */}
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
-                    {t('locale.language', language)}
-                  </p>
-                  <div className="space-y-0.5 max-h-48 overflow-y-auto">
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => setLanguage(lang.code)}
-                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
-                          language === lang.code
-                            ? "bg-primary text-primary-foreground font-semibold"
-                            : "hover:bg-secondary"
-                        }`}
-                      >
-                        {lang.flag} {lang.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Currency */}
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
-                    {t('locale.currency', language)}
-                  </p>
-                  <div className="space-y-0.5 max-h-48 overflow-y-auto">
-                    {currencyList.map((c) => (
-                      <button
-                        key={c.code}
-                        onClick={() => setCurrency(c.code as CurrencyCode)}
-                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
-                          currency === c.code
-                            ? "bg-primary text-primary-foreground font-semibold"
-                            : "hover:bg-secondary"
-                        }`}
-                      >
-                        {c.symbol} {c.code}
-                      </button>
-                    ))}
-                  </div>
+            <div className="absolute top-12 left-4 lg:left-8 bg-background text-foreground rounded-xl shadow-2xl border border-border p-4 min-w-[240px] z-50">
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
+                  {t('locale.language', language)}
+                </p>
+                <div className="space-y-0.5 max-h-48 overflow-y-auto">
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      onClick={() => setLanguage(lang.code)}
+                      className={`w-full text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
+                        language === lang.code
+                          ? "bg-primary text-primary-foreground font-semibold"
+                          : "hover:bg-secondary"
+                      }`}
+                    >
+                      {lang.flag} {lang.label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -196,24 +172,6 @@ export const AnnouncementBar = () => {
                       }`}
                     >
                       {lang.flag} {lang.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2 font-semibold">
-                  {t('locale.currency', language)}
-                </p>
-                <div className="grid grid-cols-2 gap-0.5 max-h-36 overflow-y-auto">
-                  {currencyList.map((c) => (
-                    <button
-                      key={c.code}
-                      onClick={() => { setCurrency(c.code as CurrencyCode); }}
-                      className={`text-left px-2 py-1.5 text-xs rounded-lg transition-colors ${
-                        currency === c.code ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-secondary"
-                      }`}
-                    >
-                      {c.symbol} {c.code}
                     </button>
                   ))}
                 </div>
