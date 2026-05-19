@@ -460,9 +460,11 @@ const ChuntaPage = () => {
                 muted
                 loop
                 playsInline
+                controls
                 className="w-full h-auto"
               />
             </div>
+            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
           </section>
 
           {/* Pain Relief — Problems Solved */}

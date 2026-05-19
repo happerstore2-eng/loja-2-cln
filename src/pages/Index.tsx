@@ -164,7 +164,8 @@ const Index = () => {
             <h2 className="font-display text-3xl lg:text-4xl tracking-tight">See Chonta in Action</h2>
           </div>
           <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
-            <video src={videoReview} autoPlay muted loop playsInline className="w-full h-auto" />
+            <video src={videoReview} autoPlay muted loop playsInline controls className="w-full h-auto" />
+            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
           </div>
         </section>
 
