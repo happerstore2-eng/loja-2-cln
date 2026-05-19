@@ -304,7 +304,6 @@ const ChuntaPage = () => {
 
               <div className="flex flex-col gap-3.5 py-1">
                 <div>
-                  <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
                     Panthari® Chonta<br />Orthopedic Sneakers
                   </h1>
@@ -321,24 +320,6 @@ const ChuntaPage = () => {
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
-                {bundle.savings > 0 && (
-                  <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5" />
-                    You save {fmt(bundle.savings)}!
-                  </div>
-                )}
-
-                {/* Trust badges */}
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  {[
-                    { icon: <Truck className="w-3 h-3" />, text: "Free Shipping" },
-                    { icon: <Clock className="w-3 h-3" />, text: "All-Day Comfort" },
-                    { icon: <ShieldCheck className="w-3 h-3" />, text: "30-Day Guarantee" },
-                    { icon: <Award className="w-3 h-3" />, text: "Doctor Recommended" },
-                  ].map((b, i) => (
-                    <span key={i} className="flex items-center gap-1 bg-secondary px-2.5 py-1.5 rounded-full font-medium">{b.icon} {b.text}</span>
-                  ))}
-                </div>
 
                 {/* Color selection */}
                 <div className="space-y-2">
