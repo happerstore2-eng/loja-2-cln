@@ -431,7 +431,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
 
   if (available.length === 0) return null;
 
-  const BASE = 99;
+  const BASE = 79;
   // Preview discount matches the tier that will be active AFTER adding this upsell pair
   // Tiers: 2 pairs→10%, 3→15%, 4→20%, 5+→25%
   const pairsAfterAdd = chuntaInCart + 1;
