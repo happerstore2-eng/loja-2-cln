@@ -56,9 +56,9 @@ const COLORS = [
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const BUNDLES = [
-  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 99, compareAt: 189, savings: 90, tag: null },
-  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 158, compareAt: 378, savings: 220, tag: "Most Popular" },
-  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 217, compareAt: 567, savings: 350, tag: "Best Value" },
+  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 79, compareAt: 189, savings: 110, tag: null },
+  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 128, compareAt: 378, savings: 250, tag: "Most Popular" },
+  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 177, compareAt: 567, savings: 390, tag: "Best Value" },
 ];
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
@@ -569,7 +569,7 @@ const ChuntaPage = () => {
                     ["Cloud Cushioning", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Price", "$99", "$200+"],
+                    ["Price", "$79", "$200+"],
                     ["Free Shipping", true, false],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
