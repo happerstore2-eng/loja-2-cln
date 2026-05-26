@@ -239,7 +239,12 @@ export function buildCheckoutPermalink(
   // always checkout on pantharioficialus.com.
   const PANTHARI_FORCED_VARIANT_IDS = new Set([
     '43077967216730', // Shipping Protection
-    '43379292864602', // Ultra Max Comfort Insoles
+    '59563442077777', // Ultra Max Insoles US 5-5.5
+    '59563442110545', // Ultra Max Insoles US 6-7
+    '59563442143313', // Ultra Max Insoles US 7.5-8
+    '59563442176081', // Ultra Max Insoles US 8.5-9
+    '59563442208849', // Ultra Max Insoles US 9.5-10
+    '59563442241617', // Ultra Max Insoles US 11-12
     '59563444207697', // 6x Cloud Comfort Socks
   ]);
   const hasPantharForcedItem = items.some(item => {
