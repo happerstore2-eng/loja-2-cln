@@ -47,7 +47,7 @@ const BRAND = "PANTHARI";
 
 const COLORS = [
   { id: "white-blue", name: "Arctic Blue", image: chuntaWhiteBlue },
-  { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
+  { id: "beige-orange", name: "Flame Red", image: chuntaBeigeOrange },
   { id: "green", name: "Neon Green", image: chuntaGreen },
   { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple },
   { id: "orange", name: "Flame Red", image: chuntaOrange },
@@ -65,7 +65,7 @@ const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaM
 
 const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-blue",
-  "beige-orange": "chunta-desert-flame",
+  "beige-orange": "chunta-flame-red",
   "green": "chunta-neon-green",
   "mint-purple": "chunta-blue-ice",
   "orange": "chunta-flame-red",
