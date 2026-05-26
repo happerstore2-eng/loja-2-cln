@@ -252,11 +252,12 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const removeItem = useCartStore((s) => s.removeItem);
   const isLoading = useCartStore((s) => s.isLoading);
 
-  const checked = items.some((i) => i.variantId === SOCKS_UPSELL.variantId);
+  const socksInCart = items.find((i) => (i.product.node.handle || "") === "cloud-comfort-socks-6pack");
+  const checked = !!socksInCart;
 
   const toggle = async () => {
-    if (checked) {
-      removeItem(SOCKS_UPSELL.variantId);
+    if (checked && socksInCart) {
+      removeItem(socksInCart.variantId);
       return;
     }
     const product: ShopifyProduct = {
