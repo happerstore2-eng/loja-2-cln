@@ -244,15 +244,56 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
   );
 };
 
-/* ── Cloud Comfort Socks Toggle (separate checkout on own domain) ── */
-const SOCKS_CHECKOUT_DOMAIN = "pantharioficialus.com";
-
+/* ── Cloud Comfort Socks Toggle ── */
 const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
-  const handleClick = () => {
-    const numericId = SOCKS_UPSELL.variantId.replace("gid://shopify/ProductVariant/", "");
-    const params = useEuro ? "?currency=EUR" : "";
-    const url = `https://${SOCKS_CHECKOUT_DOMAIN}/cart/${numericId}:1${params}`;
-    window.open(url, "_blank");
+  const items = useCartStore((s) => s.items);
+  const addItem = useCartStore((s) => s.addItem);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+
+  const checked = items.some((i) => i.variantId === SOCKS_UPSELL.variantId);
+
+  const toggle = async () => {
+    if (checked) {
+      removeItem(SOCKS_UPSELL.variantId);
+      return;
+    }
+    const product: ShopifyProduct = {
+      node: {
+        id: SOCKS_UPSELL.variantId,
+        title: SOCKS_UPSELL.title,
+        description: "6 pairs of breathable cushioned ankle socks.",
+        handle: SOCKS_UPSELL.handle,
+        vendor: "PANTHARI",
+        productType: "Accessory",
+        tags: ["socks-upsell"],
+        images: { edges: [{ node: { url: cloudComfortSocksImg, altText: SOCKS_UPSELL.title } }] },
+        variants: {
+          edges: [{
+            node: {
+              id: SOCKS_UPSELL.variantId,
+              title: "Default",
+              price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [],
+            },
+          }],
+        },
+        options: [],
+        priceRange: { minVariantPrice: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: SOCKS_UPSELL.variantId,
+      checkoutVariantId: SOCKS_UPSELL.variantId,
+      variantTitle: "Default",
+      price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [],
+      isExternalProduct: true,
+    });
   };
 
   const priceLabel = useEuro
@@ -263,8 +304,13 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   return (
     <button
       type="button"
-      onClick={handleClick}
-      className="w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left border-dashed border-orange-300 bg-orange-50 hover:border-orange-400"
+      onClick={toggle}
+      disabled={isLoading}
+      className={`w-full flex items-center gap-2 rounded-lg border p-1.5 transition-all text-left ${
+        checked
+          ? "border-emerald-500 bg-emerald-50"
+          : "border-dashed border-orange-300 bg-orange-50 hover:border-orange-400"
+      }`}
     >
       <div className="w-14 h-14 rounded-md bg-background overflow-hidden flex-shrink-0">
         <img src={cloudComfortSocksImg} alt={SOCKS_UPSELL.title} className="w-full h-full object-contain" />
@@ -281,6 +327,19 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
         <div className="flex items-baseline gap-1 mt-0.5">
           <span className="text-[11px] font-extrabold text-emerald-700">{priceLabel}</span>
           <span className="text-[9px] text-muted-foreground line-through">{compareLabel}</span>
+        </div>
+      </div>
+      <div className="flex items-center flex-shrink-0">
+        <div
+          className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+            checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
+          }`}
+        >
+          {checked && (
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
         </div>
       </div>
     </button>
