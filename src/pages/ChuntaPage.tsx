@@ -49,7 +49,7 @@ const COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
   { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
   { id: "green", name: "Neon Rush", image: chuntaGreen },
-  { id: "mint-purple", name: "Lavender Ice", image: chuntaMintPurple },
+  { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple },
   { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
 ];
 
@@ -67,7 +67,7 @@ const COLOR_TO_HANDLE: Record<string, string> = {
   "white-blue": "chunta-arctic-storm",
   "beige-orange": "chunta-desert-flame",
   "green": "chunta-neon-rush",
-  "mint-purple": "chunta-lavender-ice",
+  "mint-purple": "chunta-blue-ice",
   "orange": "chunta-sunset-blaze",
 };
 
