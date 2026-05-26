@@ -53,11 +53,12 @@ const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const removeItem = useCartStore((s) => s.removeItem);
   const isLoading = useCartStore((s) => s.isLoading);
 
-  const checked = items.some((i) => i.variantId === INSOLES_UPSELL.variantId);
+  const insoleInCart = items.find((i) => (i.product.node.handle || "") === "4d-cloud-comfort-insoles");
+  const checked = !!insoleInCart;
 
   const toggle = async () => {
-    if (checked) {
-      removeItem(INSOLES_UPSELL.variantId);
+    if (checked && insoleInCart) {
+      removeItem(insoleInCart.variantId);
       return;
     }
     const product: ShopifyProduct = {
