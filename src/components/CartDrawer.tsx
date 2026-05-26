@@ -349,7 +349,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
 const CHUNTA_UPSELL_COLORS = [
   { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue, handle: "chunta-arctic-storm", variantId: "43208635252826" },
   { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange, handle: "chunta-desert-flame", variantId: "43208636399706" },
-  { id: "green", name: "Neon Rush", image: chuntaGreen, handle: "chunta-neon-rush", variantId: "43208636923994" },
+  { id: "green", name: "Neon Green", image: chuntaGreen, handle: "chunta-neon-green", variantId: "59391001165905" },
   { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple, handle: "chunta-blue-ice", variantId: "59391000772689" },
   { id: "orange", name: "Flame Red", image: chuntaOrange, handle: "chunta-flame-red", variantId: "59391001559121" },
 ];
