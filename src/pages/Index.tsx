@@ -20,7 +20,7 @@ import chuntaReview3 from "@/assets/chunta-review3.png";
 import videoReview from "@/assets/video-review.mp4";
 
 const COLORWAYS = [
-  { name: "Arctic Storm", image: chuntaWhiteBlue },
+  { name: "Arctic Blue", image: chuntaWhiteBlue },
   { name: "Desert Flame", image: chuntaBeigeOrange },
   { name: "Neon Green", image: chuntaGreen },
   { name: "Blue Ice", image: chuntaMintPurple },

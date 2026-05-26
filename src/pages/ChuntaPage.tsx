@@ -219,7 +219,7 @@ const ChuntaPage = () => {
         const unitColor = COLORS.find(x => x.id === u.color)!;
         const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
 
-        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-storm";
+        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-blue";
         const sizeNorm = u.size.replace(/^US\s*/i, '');
 
         const shopifyFormat = {
