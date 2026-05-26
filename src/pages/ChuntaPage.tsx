@@ -46,7 +46,7 @@ const isEurCurrency = (currency: string) => currency === 'EUR';
 const BRAND = "PANTHARI";
 
 const COLORS = [
-  { id: "white-blue", name: "Arctic Storm", image: chuntaWhiteBlue },
+  { id: "white-blue", name: "Arctic Blue", image: chuntaWhiteBlue },
   { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
   { id: "green", name: "Neon Green", image: chuntaGreen },
   { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple },
@@ -64,7 +64,7 @@ const BUNDLES = [
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
 
 const COLOR_TO_HANDLE: Record<string, string> = {
-  "white-blue": "chunta-arctic-storm",
+  "white-blue": "chunta-arctic-blue",
   "beige-orange": "chunta-desert-flame",
   "green": "chunta-neon-green",
   "mint-purple": "chunta-blue-ice",
@@ -219,7 +219,7 @@ const ChuntaPage = () => {
         const unitColor = COLORS.find(x => x.id === u.color)!;
         const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
 
-        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-storm";
+        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-blue";
         const sizeNorm = u.size.replace(/^US\s*/i, '');
 
         const shopifyFormat = {
