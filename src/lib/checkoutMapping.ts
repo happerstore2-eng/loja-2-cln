@@ -238,7 +238,7 @@ export function buildCheckoutPermalink(
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
   // always checkout on pantharioficialus.com.
   const PANTHARI_FORCED_VARIANT_IDS = new Set([
-    '43077967216730', // Shipping Protection
+    '59563444535377', // Shipping Protection
     '59563442077777', // Ultra Max Insoles US 5-5.5
     '59563442110545', // Ultra Max Insoles US 6-7
     '59563442143313', // Ultra Max Insoles US 7.5-8
