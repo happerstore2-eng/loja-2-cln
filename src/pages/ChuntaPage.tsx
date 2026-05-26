@@ -253,6 +253,15 @@ const ChuntaPage = () => {
         });
       }
 
+      // Auto-add bundled extras (insoles + socks) once per add-to-cart action,
+      // using the FIRST selected shoe size to pick the matching insole.
+      try {
+        const firstSize = units[0]?.size || selectedSize || "9";
+        await addInsolesAndSocks(addItem, firstSize);
+      } catch (e) {
+        console.warn("[Chunta] Failed to auto-add insoles/socks:", e);
+      }
+
       // Remove any previously-added sunglasses gift from cart
       const cartState = useCartStore.getState();
       cartState.items
