@@ -31,7 +31,7 @@ const CHUNTA_ITEMS: Item[] = [
   { title: "Ultra-Confort — Flame Red", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaBeigeOrange, href: "/chunta" },
   { title: "Ultra-Confort — Neon Green", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaGreen, href: "/chunta" },
   { title: "Ultra-Confort — Blue Ice", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaMintPurple, href: "/chunta" },
-  { title: "Ultra-Confort — Flame Red", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaOrange, href: "/chunta" },
+  { title: "Ultra-Confort — Sunset", vendor: "Panthari", price: 119, compareAt: 189, image: chuntaOrange, href: "/chunta" },
 ];
 
 const MIND_ITEMS: Item[] = [
