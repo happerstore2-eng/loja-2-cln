@@ -228,42 +228,7 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
       removeItem(socksInCart.variantId);
       return;
     }
-    const product: ShopifyProduct = {
-      node: {
-        id: SOCKS_UPSELL.variantId,
-        title: SOCKS_UPSELL.title,
-        description: "6 pairs of breathable cushioned ankle socks.",
-        handle: SOCKS_UPSELL.handle,
-        vendor: "PANTHARI",
-        productType: "Accessory",
-        tags: ["socks-upsell"],
-        images: { edges: [{ node: { url: cloudComfortSocksImg, altText: SOCKS_UPSELL.title } }] },
-        variants: {
-          edges: [{
-            node: {
-              id: SOCKS_UPSELL.variantId,
-              title: "Default",
-              price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
-              compareAtPrice: null,
-              availableForSale: true,
-              selectedOptions: [],
-            },
-          }],
-        },
-        options: [],
-        priceRange: { minVariantPrice: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" } },
-      },
-    } as any;
-    await addItem({
-      product,
-      variantId: SOCKS_UPSELL.variantId,
-      checkoutVariantId: SOCKS_UPSELL.variantId,
-      variantTitle: "Default",
-      price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [],
-      isExternalProduct: true,
-    });
+    await addSocksOnly(addItem);
   };
 
   const priceLabel = useEuro
