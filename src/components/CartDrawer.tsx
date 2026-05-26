@@ -26,7 +26,7 @@ import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 
 const SHIPPING_PROTECTION = {
-  variantId: "gid://shopify/ProductVariant/43077967216730",
+  variantId: "gid://shopify/ProductVariant/59563444535377",
   handle: "kaching-cart-toggle",
   price: 8.9,
   title: "Shipping Protection",
