@@ -50,7 +50,7 @@ const COLORS = [
   { id: "beige-orange", name: "Desert Flame", image: chuntaBeigeOrange },
   { id: "green", name: "Neon Rush", image: chuntaGreen },
   { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple },
-  { id: "orange", name: "Sunset Blaze", image: chuntaOrange },
+  { id: "orange", name: "Flame Red", image: chuntaOrange },
 ];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
@@ -68,7 +68,7 @@ const COLOR_TO_HANDLE: Record<string, string> = {
   "beige-orange": "chunta-desert-flame",
   "green": "chunta-neon-rush",
   "mint-purple": "chunta-blue-ice",
-  "orange": "chunta-sunset-blaze",
+  "orange": "chunta-flame-red",
 };
 
 interface UnitSelection {
