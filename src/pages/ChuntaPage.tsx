@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
-import { addInsolesAndSocks } from "@/lib/addInsolesAndSocks";
+
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
