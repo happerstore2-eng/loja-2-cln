@@ -62,42 +62,9 @@ const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
       removeItem(insoleInCart.variantId);
       return;
     }
-    const product: ShopifyProduct = {
-      node: {
-        id: INSOLES_UPSELL.variantId,
-        title: INSOLES_UPSELL.title,
-        description: "Ultra-soft 4D cloud foam insoles for all-day comfort.",
-        handle: INSOLES_UPSELL.handle,
-        vendor: "PANTHARI",
-        productType: "Accessory",
-        tags: ["insoles-upsell"],
-        images: { edges: [{ node: { url: insolesUltraMaxImg, altText: INSOLES_UPSELL.title } }] },
-        variants: {
-          edges: [{
-            node: {
-              id: INSOLES_UPSELL.variantId,
-              title: "Default",
-              price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
-              compareAtPrice: null,
-              availableForSale: true,
-              selectedOptions: [],
-            },
-          }],
-        },
-        options: [],
-        priceRange: { minVariantPrice: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" } },
-      },
-    } as any;
-    await addItem({
-      product,
-      variantId: INSOLES_UPSELL.variantId,
-      checkoutVariantId: INSOLES_UPSELL.variantId,
-      variantTitle: "Default",
-      price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [],
-      isExternalProduct: true,
-    });
+    const shoeSize =
+      items.find((i) => i.product.node.productType === "Running Shoes")?.selectedOptions.find((o) => o.name === "Size")?.value || "9";
+    await addInsolesOnly(addItem, shoeSize);
   };
 
   const priceLabel = useEuro
