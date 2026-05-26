@@ -23,7 +23,7 @@ const COLORWAYS = [
   { name: "Arctic Storm", image: chuntaWhiteBlue },
   { name: "Desert Flame", image: chuntaBeigeOrange },
   { name: "Neon Rush", image: chuntaGreen },
-  { name: "Lavender Ice", image: chuntaMintPurple },
+  { name: "Blue Ice", image: chuntaMintPurple },
   { name: "Sunset Blaze", image: chuntaOrange },
 ];
 
