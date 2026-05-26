@@ -235,16 +235,15 @@ export function buildCheckoutPermalink(
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
-  // Cloud Max checks out on pantharioficialus.com (EUR forced).
-  // pantharisports.com is the native checkout for MND, CHUNTA and CelluLift. Others use ptgbrg-4e.
+  // All MND, CHUNTA, CelluLift and Cloud Max checkouts go to pantharioficialus.com.
+  // Others use ptgbrg-4e.
   let domain: string;
-  if (hasCloudMaxProduct) {
+  if (hasCloudMaxProduct || hasMndProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
-  } else if (hasMndProduct || hasChuntaProduct || hasCelluLiftProduct) {
-    domain = 'pantharisports.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
   }
+
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
