@@ -22,7 +22,7 @@ import videoReview from "@/assets/video-review.mp4";
 const COLORWAYS = [
   { name: "Arctic Storm", image: chuntaWhiteBlue },
   { name: "Desert Flame", image: chuntaBeigeOrange },
-  { name: "Neon Rush", image: chuntaGreen },
+  { name: "Neon Green", image: chuntaGreen },
   { name: "Blue Ice", image: chuntaMintPurple },
   { name: "Flame Red", image: chuntaOrange },
 ];
