@@ -245,7 +245,7 @@ const ShippingProtectionToggle = ({ useEuro }: { useEuro: boolean }) => {
 };
 
 /* ── Cloud Comfort Socks Toggle (separate checkout on own domain) ── */
-const SOCKS_CHECKOUT_DOMAIN = "ptgbrg-4e.myshopify.com";
+const SOCKS_CHECKOUT_DOMAIN = "pantharioficialus.com";
 
 const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const handleClick = () => {

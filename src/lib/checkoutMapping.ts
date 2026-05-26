@@ -235,10 +235,22 @@ export function buildCheckoutPermalink(
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
+  // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
+  // always checkout on pantharioficialus.com.
+  const PANTHARI_FORCED_VARIANT_IDS = new Set([
+    '43077967216730', // Shipping Protection
+    '43379292864602', // Ultra Max Comfort Insoles
+    '43379292635226', // 6x Cloud Comfort Socks
+  ]);
+  const hasPantharForcedItem = items.some(item => {
+    const raw = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
+    return PANTHARI_FORCED_VARIANT_IDS.has(raw);
+  });
+
   // All MND, CHUNTA, CelluLift and Cloud Max checkouts go to pantharioficialus.com.
   // Others use ptgbrg-4e.
   let domain: string;
-  if (hasCloudMaxProduct || hasMndProduct || hasChuntaProduct || hasCelluLiftProduct) {
+  if (hasCloudMaxProduct || hasMndProduct || hasChuntaProduct || hasCelluLiftProduct || hasPantharForcedItem) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
