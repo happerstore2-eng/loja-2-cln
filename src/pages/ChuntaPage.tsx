@@ -50,7 +50,7 @@ const COLORS = [
   { id: "beige-orange", name: "Flame Red", image: chuntaBeigeOrange },
   { id: "green", name: "Neon Green", image: chuntaGreen },
   { id: "mint-purple", name: "Blue Ice", image: chuntaMintPurple },
-  { id: "orange", name: "Flame Red", image: chuntaOrange },
+  { id: "orange", name: "Sunset", image: chuntaOrange },
 ];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
