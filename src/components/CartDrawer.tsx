@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift, Tag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
+import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { formatPrice } from "@/lib/currency";
@@ -53,49 +54,17 @@ const InsolesUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const removeItem = useCartStore((s) => s.removeItem);
   const isLoading = useCartStore((s) => s.isLoading);
 
-  const checked = items.some((i) => i.variantId === INSOLES_UPSELL.variantId);
+  const insoleInCart = items.find((i) => (i.product.node.handle || "") === "4d-cloud-comfort-insoles");
+  const checked = !!insoleInCart;
 
   const toggle = async () => {
-    if (checked) {
-      removeItem(INSOLES_UPSELL.variantId);
+    if (checked && insoleInCart) {
+      removeItem(insoleInCart.variantId);
       return;
     }
-    const product: ShopifyProduct = {
-      node: {
-        id: INSOLES_UPSELL.variantId,
-        title: INSOLES_UPSELL.title,
-        description: "Ultra-soft 4D cloud foam insoles for all-day comfort.",
-        handle: INSOLES_UPSELL.handle,
-        vendor: "PANTHARI",
-        productType: "Accessory",
-        tags: ["insoles-upsell"],
-        images: { edges: [{ node: { url: insolesUltraMaxImg, altText: INSOLES_UPSELL.title } }] },
-        variants: {
-          edges: [{
-            node: {
-              id: INSOLES_UPSELL.variantId,
-              title: "Default",
-              price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
-              compareAtPrice: null,
-              availableForSale: true,
-              selectedOptions: [],
-            },
-          }],
-        },
-        options: [],
-        priceRange: { minVariantPrice: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" } },
-      },
-    } as any;
-    await addItem({
-      product,
-      variantId: INSOLES_UPSELL.variantId,
-      checkoutVariantId: INSOLES_UPSELL.variantId,
-      variantTitle: "Default",
-      price: { amount: String(INSOLES_UPSELL.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [],
-      isExternalProduct: true,
-    });
+    const shoeSize =
+      items.find((i) => i.product.node.productType === "Running Shoes")?.selectedOptions.find((o) => o.name === "Size")?.value || "9";
+    await addInsolesOnly(addItem, shoeSize);
   };
 
   const priceLabel = useEuro
@@ -251,49 +220,15 @@ const SocksUpsellToggle = ({ useEuro }: { useEuro: boolean }) => {
   const removeItem = useCartStore((s) => s.removeItem);
   const isLoading = useCartStore((s) => s.isLoading);
 
-  const checked = items.some((i) => i.variantId === SOCKS_UPSELL.variantId);
+  const socksInCart = items.find((i) => (i.product.node.handle || "") === "cloud-comfort-socks-6pack");
+  const checked = !!socksInCart;
 
   const toggle = async () => {
-    if (checked) {
-      removeItem(SOCKS_UPSELL.variantId);
+    if (checked && socksInCart) {
+      removeItem(socksInCart.variantId);
       return;
     }
-    const product: ShopifyProduct = {
-      node: {
-        id: SOCKS_UPSELL.variantId,
-        title: SOCKS_UPSELL.title,
-        description: "6 pairs of breathable cushioned ankle socks.",
-        handle: SOCKS_UPSELL.handle,
-        vendor: "PANTHARI",
-        productType: "Accessory",
-        tags: ["socks-upsell"],
-        images: { edges: [{ node: { url: cloudComfortSocksImg, altText: SOCKS_UPSELL.title } }] },
-        variants: {
-          edges: [{
-            node: {
-              id: SOCKS_UPSELL.variantId,
-              title: "Default",
-              price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
-              compareAtPrice: null,
-              availableForSale: true,
-              selectedOptions: [],
-            },
-          }],
-        },
-        options: [],
-        priceRange: { minVariantPrice: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" } },
-      },
-    } as any;
-    await addItem({
-      product,
-      variantId: SOCKS_UPSELL.variantId,
-      checkoutVariantId: SOCKS_UPSELL.variantId,
-      variantTitle: "Default",
-      price: { amount: String(SOCKS_UPSELL.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [],
-      isExternalProduct: true,
-    });
+    await addSocksOnly(addItem);
   };
 
   const priceLabel = useEuro

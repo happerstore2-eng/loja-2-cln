@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
+import { addInsolesAndSocks } from "@/lib/addInsolesAndSocks";
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
 import chuntaBeigeOrange from "@/assets/chunta-beige-orange.png";
@@ -250,6 +251,15 @@ const ChuntaPage = () => {
           ],
           isExternalProduct: false,
         });
+      }
+
+      // Auto-add bundled extras (insoles + socks) once per add-to-cart action,
+      // using the FIRST selected shoe size to pick the matching insole.
+      try {
+        const firstSize = units[0]?.size || selectedSize || "9";
+        await addInsolesAndSocks(addItem, firstSize);
+      } catch (e) {
+        console.warn("[Chunta] Failed to auto-add insoles/socks:", e);
       }
 
       // Remove any previously-added sunglasses gift from cart
