@@ -24,7 +24,7 @@ const COLORWAYS = [
   { name: "Desert Flame", image: chuntaBeigeOrange },
   { name: "Neon Rush", image: chuntaGreen },
   { name: "Blue Ice", image: chuntaMintPurple },
-  { name: "Sunset Blaze", image: chuntaOrange },
+  { name: "Flame Red", image: chuntaOrange },
 ];
 
 const FEATURES = [
