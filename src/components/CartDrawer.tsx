@@ -33,7 +33,7 @@ const SHIPPING_PROTECTION = {
 };
 
 const INSOLES_UPSELL = {
-  variantId: "gid://shopify/ProductVariant/43379292864602",
+  variantId: "gid://shopify/ProductVariant/59563442208849",
   handle: "4d-cloud-comfort-insoles",
   price: 18.9,
   title: "Ultra Max Comfort Insoles",
