@@ -240,7 +240,7 @@ export function buildCheckoutPermalink(
   const PANTHARI_FORCED_VARIANT_IDS = new Set([
     '43077967216730', // Shipping Protection
     '43379292864602', // Ultra Max Comfort Insoles
-    '43379292635226', // 6x Cloud Comfort Socks
+    '59563444207697', // 6x Cloud Comfort Socks
   ]);
   const hasPantharForcedItem = items.some(item => {
     const raw = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
