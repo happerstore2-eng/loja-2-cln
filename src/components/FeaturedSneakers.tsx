@@ -11,6 +11,7 @@ import chuntaOrange from "@/assets/chunta-orange.png";
 import blackChrome1 from "@/assets/mnd001/black-chrome-1.webp";
 import solarRed1 from "@/assets/mnd001/solar-red-1.webp";
 import smokeGrey1 from "@/assets/mnd001/smoke-grey-1.webp";
+import geodeTeal1 from "@/assets/mnd001/geode-teal-1.png";
 
 import mnd002Grey from "@/assets/mnd002/grey-1.jpg";
 import mnd002Black from "@/assets/mnd002/black-1.jpg";
