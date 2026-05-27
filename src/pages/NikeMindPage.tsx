@@ -101,7 +101,7 @@ const NikeMindPage = () => {
       selectedOptions: [{ name: "Size", value: variant.title }],
       isExternalProduct: true,
     });
-    toast.success("Added to cart", { description: `${product.title} — ${variant.title}`, position: "top-center" });
+    
     setLoadingIdx(null);
   };
 
