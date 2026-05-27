@@ -74,8 +74,8 @@ const NikeMindPage = () => {
 
   const addItem = useCartStore((s) => s.addItem);
 
-  const reviewCounts = ["(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
-  const ratings = ["5.0", "4.9", "4.9"];
+  const reviewCounts = ["(+892 Reviews)", "(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
+  const ratings = ["5.0", "5.0", "4.9", "4.9"];
 
   const handleAddToCart = async (productIdx: number) => {
     const variantId = selectedVariants[productIdx];
