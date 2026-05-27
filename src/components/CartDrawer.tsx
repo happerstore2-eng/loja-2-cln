@@ -601,8 +601,7 @@ const UpsellCarousel = () => {
         // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells
         if (hasMindItems || isOnMindPage) {
           const externalUpsells: ShopifyProduct[] = externalProducts
-            .map(p => externalProductToShopifyFormat(p))
-            .filter(p => !cartIds.includes(p.node.id));
+            .map(p => externalProductToShopifyFormat(p));
           setProducts(externalUpsells);
           return;
         }
