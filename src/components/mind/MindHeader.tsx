@@ -7,9 +7,9 @@ import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/nike-mind-001" },
-  { label: "Shop", href: "/nike-mind-001#shop" },
-  { label: "Size Guide", href: "/nike-mind-001#sizes" },
+  { label: "Shop", href: "/nike-mind-001/shop" },
   { label: "Reviews", href: "/nike-mind-001#reviews" },
+  { label: "FAQ", href: "/nike-mind-001#faq" },
   { label: "Track Order", href: "/tracking" },
 ];
 
