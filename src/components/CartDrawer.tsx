@@ -1183,16 +1183,18 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   );
 };
 
-/* ── MIND 001 Bundle Bar (2/3/4 pairs = 20/30/40% OFF) ── */
+/* ── MIND 001 Bundle Bar (2-6 pairs = 10/15/20/25/30% OFF) ── */
 const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
   const TIERS = [
-    { pairs: 2, pct: 20 },
-    { pairs: 3, pct: 30 },
-    { pairs: 4, pct: 40 },
+    { pairs: 2, pct: 10 },
+    { pairs: 3, pct: 15 },
+    { pairs: 4, pct: 20 },
+    { pairs: 5, pct: 25 },
+    { pairs: 6, pct: 30 },
   ];
   const nextTier = TIERS.find((t) => mindPairs < t.pairs);
-  const positions = [33, 66, 100];
-  const progress = Math.min(Math.max(mindPairs - 1, 0) * 33.33, 100);
+  const positions = [20, 40, 60, 80, 100];
+  const progress = Math.min(Math.max(mindPairs - 1, 0) * 20, 100);
 
   return (
     <div className="mb-2 px-0.5">
