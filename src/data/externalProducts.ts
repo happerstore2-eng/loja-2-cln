@@ -44,7 +44,7 @@ export const externalProducts: ExternalProduct[] = [
     vendor: "Nike Mind",
     productType: "Sneakers",
     price: 135,
-    compareAt: 249,
+    compareAt: 287,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
     badge: "NEW",
     variants: [
@@ -64,7 +64,7 @@ export const externalProducts: ExternalProduct[] = [
     vendor: "Nike Mind",
     productType: "Sneakers",
     price: 128,
-    compareAt: 249,
+    compareAt: 208,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
       { id: 43074570879066, title: "US 7 | UK 6" },
@@ -83,7 +83,7 @@ export const externalProducts: ExternalProduct[] = [
     vendor: "Nike Mind",
     productType: "Sneakers",
     price: 126,
-    compareAt: 249,
+    compareAt: 219,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
       { id: 43065497190490, title: "US 7 | UK 6" },
@@ -102,7 +102,7 @@ export const externalProducts: ExternalProduct[] = [
     vendor: "Nike Mind",
     productType: "Sneakers",
     price: 129,
-    compareAt: 249,
+    compareAt: 205,
     images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
     variants: [
       { id: 43074569601114, title: "US 7 | UK 6" },
