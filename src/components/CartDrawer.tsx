@@ -649,21 +649,47 @@ const UpsellCarousel = () => {
           const variant = p.node.variants.edges[0]?.node;
           const image = p.node.images.edges[0]?.node;
           const price = parseFloat(variant?.price?.amount || "0");
+          const variantCompare = parseFloat(variant?.compareAtPrice?.amount || "0");
           const isGift = p.node.productType === "Gift" || price === 0;
           const useEuro = shouldShowCartInGbp(cartItems) || p.node.handle?.startsWith('cloudmax-');
 
+          // Mind 001 preview discount: tier activated by adding this pair
+          const isMindUpsell = (p.node.tags?.includes('mnd-001') || (p.node.handle || '').startsWith('mnd-001-')) && hasMindMain;
+          const mindPairsNow = cartItems
+            .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+            .reduce((s, i) => s + i.quantity, 0);
+          const mindPairsAfter = mindPairsNow + 1;
+          const mindPreviewPct = mindPairsAfter >= 4 ? 40 : mindPairsAfter >= 3 ? 30 : mindPairsAfter >= 2 ? 20 : 0;
+          const mindPreviewPrice = price * (1 - mindPreviewPct / 100);
+          const compareUnit = variantCompare > price ? variantCompare : Math.round(price * 1.45);
+
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
+              {isMindUpsell && mindPreviewPct > 0 && (
+                <span className="absolute top-1 left-1 z-10 text-[9px] font-extrabold bg-orange-600 text-white px-1.5 py-0.5 rounded">
+                  -{mindPreviewPct}%
+                </span>
+              )}
               <div className="w-full aspect-square bg-secondary overflow-hidden">
                 {image && <img src={image.url} alt={p.node.title} className="w-full h-full object-cover" loading="lazy" />}
               </div>
               <div className="p-2">
                 <p className="text-[11px] font-semibold truncate">{p.node.title}</p>
-                <div className="flex items-center gap-1 text-[10px] mt-0.5">
+                <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
                   {isGift ? (
-                    <span className="font-bold text-orange-600">FREE</span>
+                    <span className="text-[10px] font-bold text-orange-600">FREE</span>
+                  ) : isMindUpsell ? (
+                    <>
+                      <span className="text-[11px] font-extrabold text-emerald-700">{formatCartPrice(mindPreviewPrice, useEuro)}</span>
+                      <span className="text-[9px] text-muted-foreground line-through">{formatCartPrice(compareUnit, useEuro)}</span>
+                    </>
                   ) : (
-                    <span className="font-bold">{formatCartPrice(price, useEuro)}</span>
+                    <>
+                      <span className="text-[10px] font-bold">{formatCartPrice(price, useEuro)}</span>
+                      {compareUnit > price && (
+                        <span className="text-[9px] text-muted-foreground line-through">{formatCartPrice(compareUnit, useEuro)}</span>
+                      )}
+                    </>
                   )}
                 </div>
                 {isGift ? (
@@ -1059,6 +1085,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                       <div className="flex items-center gap-1">
                         <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(baseLineTotal, useEuro)}</span>
                         <span className="text-[9px] font-extrabold text-orange-600 bg-orange-100 px-1 rounded">-{chuntaPctLine}%</span>
+                      </div>
+                    );
+                  }
+                  if (isMindShoeLine && mindPctLine > 0) {
+                    return (
+                      <div className="flex items-center gap-1">
+                        <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(compareLine, useEuro)}</span>
+                        <span className="text-[9px] font-extrabold text-orange-600 bg-orange-100 px-1 rounded">-{mindPctLine}%</span>
                       </div>
                     );
                   }
