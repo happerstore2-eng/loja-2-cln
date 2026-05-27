@@ -167,23 +167,21 @@ const MindProductPage = () => {
             {/* Size picker */}
             <div className="bg-card border border-border rounded-2xl p-5">
               <div className="flex items-center justify-between mb-4">
-                <div className="text-[13px] font-bold tracking-wide uppercase">Choose your size</div>
+                <label className="text-[13px] font-bold tracking-wide uppercase">Choose your size</label>
                 <MindSizeGuide />
               </div>
-              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
-                {product.variants.map((v) => (
-                  <button
-                    key={v.id}
-                    onClick={() => setSize(v.id)}
-                    className={`h-12 rounded-xl border-2 text-[13px] font-bold transition-all ${
-                      size === v.id
-                        ? "border-foreground bg-foreground text-background shadow-md"
-                        : "border-border bg-background text-foreground hover:border-foreground/60 hover:bg-secondary/40"
-                    }`}
-                  >
-                    {v.title}
-                  </button>
-                ))}
+              <div className="relative">
+                <select
+                  value={size ?? ""}
+                  onChange={(e) => setSize(Number(e.target.value))}
+                  className="w-full h-[52px] rounded-xl border-2 border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
+                >
+                  <option value="" disabled>Select size</option>
+                  {product.variants.map((v) => (
+                    <option key={v.id} value={v.id}>{v.title}</option>
+                  ))}
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-[60%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
               </div>
             </div>
 
