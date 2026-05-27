@@ -96,6 +96,13 @@ const MindProductPage = () => {
         isExternalProduct: true,
       });
     }
+    if (addInsoles) {
+      const firstVariant = product.variants.find((v) => v.id === sizes[0]);
+      await addInsolesOnly(addItem, firstVariant?.title || "");
+    }
+    if (addSocks) {
+      await addSocksOnly(addItem);
+    }
     toast.success(`${qty} pair${qty > 1 ? "s" : ""} added to cart`, {
       description: qty > 1 ? `Bundle discount applied — ${product.title}` : product.title,
       position: "top-center",
