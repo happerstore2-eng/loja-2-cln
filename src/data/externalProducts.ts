@@ -43,7 +43,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Geode Teal is our newest drop — a striking teal upper fades into a luminous mint sole, accented by signature yellow massage nodes. Sculpted EVA construction delivers cloud-soft step-in feel with bold, head-turning color.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 129,
+    price: 135,
     compareAt: 249,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
     badge: "NEW",
@@ -63,7 +63,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Black Chrome is a statement in stealth luxury. Featuring a glossy black leather upper with metallic chrome swoosh detailing, this sneaker commands attention with its dark, premium finish. Built for those who appreciate understated power.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 129,
+    price: 128,
     compareAt: 249,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
@@ -82,7 +82,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "Ignite your style with the MND-001 Solar Red. A vibrant solar red upper paired with bold black swoosh accents creates an eye-catching silhouette. The white midsole provides contrast and cushioning for all-day comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 129,
+    price: 126,
     compareAt: 249,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
