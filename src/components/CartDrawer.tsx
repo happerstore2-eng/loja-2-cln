@@ -1140,6 +1140,46 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   );
 };
 
+/* ── MIND 001 Bundle Bar (2/3/4 pairs = 20/30/40% OFF) ── */
+const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
+  const TIERS = [
+    { pairs: 2, pct: 20 },
+    { pairs: 3, pct: 30 },
+    { pairs: 4, pct: 40 },
+  ];
+  const nextTier = TIERS.find((t) => mindPairs < t.pairs);
+  const positions = [33, 66, 100];
+  const progress = Math.min(Math.max(mindPairs - 1, 0) * 33.33, 100);
+
+  return (
+    <div className="mb-2 px-0.5">
+      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
+        {nextTier
+          ? `🏆 Add ${nextTier.pairs - mindPairs} more pair${nextTier.pairs - mindPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
+          : "🎉 Max bundle discount unlocked!"}
+      </p>
+      <div className="relative h-1 bg-gray-200 rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all"
+          style={{ width: `${progress}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+        />
+      </div>
+      <div className="relative h-3.5 mt-1">
+        {TIERS.map((t, i) => (
+          <span
+            key={i}
+            className={`absolute -translate-x-1/2 text-[9px] font-bold tabular-nums ${mindPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
+            style={{ left: `${positions[i]}%` }}
+          >
+            {t.pct}%
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
