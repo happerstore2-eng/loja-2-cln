@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Header } from "@/components/Header";
+import { MindHeader } from "@/components/mind/MindHeader";
 import { Footer } from "@/components/Footer";
 import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -104,7 +104,7 @@ const NikeMindPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
-      <Header />
+      <MindHeader />
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Banner */}
         <div className="w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden mt-8 mb-8">
@@ -126,12 +126,12 @@ const NikeMindPage = () => {
         </div>
 
         {/* Size guide button */}
-        <div className="flex justify-center mb-10">
+        <div id="sizes" className="flex justify-center mb-10 scroll-mt-24">
           <MindSizeGuide />
         </div>
 
         {/* Products grid */}
-        <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <div id="shop" className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto scroll-mt-24">
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
@@ -206,7 +206,7 @@ const NikeMindPage = () => {
         <MindInfoSection />
 
         {/* Reviews */}
-        <MindReviews />
+        <div id="reviews" className="scroll-mt-24"><MindReviews /></div>
       </main>
 
       {/* Gallery */}
