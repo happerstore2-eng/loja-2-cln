@@ -658,7 +658,7 @@ const UpsellCarousel = () => {
             .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
             .reduce((s, i) => s + i.quantity, 0);
           const mindPairsAfter = mindPairsNow + 1;
-          const mindPreviewPct = mindPairsAfter >= 4 ? 40 : mindPairsAfter >= 3 ? 30 : mindPairsAfter >= 2 ? 20 : 0;
+          const mindPreviewPct = mindPairsAfter >= 6 ? 30 : mindPairsAfter >= 5 ? 25 : mindPairsAfter >= 4 ? 20 : mindPairsAfter >= 3 ? 15 : mindPairsAfter >= 2 ? 10 : 0;
           const mindPreviewPrice = price * (1 - mindPreviewPct / 100);
           const compareUnit = variantCompare > price ? variantCompare : Math.round(price * 1.45);
 
