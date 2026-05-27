@@ -11,6 +11,11 @@ import { MindBenefits } from "@/components/mind/MindBenefits";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
+import { MindStoreHero } from "@/components/mind/MindStoreHero";
+import { MindColorFilter } from "@/components/mind/MindColorFilter";
+import { MindLookbook } from "@/components/mind/MindLookbook";
+import { MindFAQ } from "@/components/mind/MindFAQ";
+import { MindNewsletter } from "@/components/mind/MindNewsletter";
 import { LowStockBadge } from "@/components/LowStockBadge";
 
 const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
@@ -105,25 +110,22 @@ const NikeMindPage = () => {
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
       <MindHeader />
-      <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
-        {/* Banner */}
-        <div className="w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden mt-8 mb-8">
-          <img
-            src="https://i.pinimg.com/1200x/e2/47/88/e24788d42e4eff0fdf6503a44f2b851c.jpg"
-            alt="Nike Mind 001 Collection Banner"
-            className="w-full h-auto block"
-          />
-        </div>
+      <main className="max-w-[1280px] mx-auto px-4 lg:px-8 pt-8">
+        {/* Store Hero */}
+        <MindStoreHero />
 
-        {/* Hero Header */}
+        {/* Section heading */}
         <div className="flex flex-col items-center text-center gap-4 mb-6">
           <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full">
-            🔥 Collection
+            🔥 The Collection
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
-            Choose Your Nike Mind 001
-          </h1>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
+            Choose Your Mind 001
+          </h2>
         </div>
+
+        {/* Color filter */}
+        <MindColorFilter />
 
         {/* Size guide button */}
         <div id="sizes" className="flex justify-center mb-10 scroll-mt-24">
@@ -135,7 +137,8 @@ const NikeMindPage = () => {
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
-              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)]"
+              id={product.handle}
+              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] scroll-mt-24"
             >
               {/* Image carousel */}
               <div className="relative aspect-square bg-secondary overflow-hidden">
@@ -202,11 +205,20 @@ const NikeMindPage = () => {
         {/* Benefits */}
         <MindBenefits />
 
+        {/* Lookbook */}
+        <MindLookbook />
+
         {/* Info section */}
         <MindInfoSection />
 
         {/* Reviews */}
         <div id="reviews" className="scroll-mt-24"><MindReviews /></div>
+
+        {/* FAQ */}
+        <MindFAQ />
+
+        {/* Newsletter */}
+        <MindNewsletter />
       </main>
 
       {/* Gallery */}
