@@ -14,10 +14,6 @@ import { toast } from "sonner";
 import { externalProducts, getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { MindBundleSelector } from "@/components/mind/MindBundleSelector";
 import { getDiscountedUnitPrice } from "@/lib/mindBundles";
-import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
-import { INSOLE_TITLE, INSOLE_PRICE_USD, INSOLE_COMPARE_USD, SOCKS_TITLE, SOCKS_PRICE_USD, SOCKS_COMPARE_USD } from "@/lib/insoleVariants";
-import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
-import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 
 const swatches: Record<string, string> = {
   "mnd-001-geode-teal": "#2dd4bf",
@@ -42,8 +38,6 @@ const MindProductPage = () => {
   const [qty, setQty] = useState(1);
   const [sizes, setSizes] = useState<(number | null)[]>([null]);
   const [loading, setLoading] = useState(false);
-  const [addInsoles, setAddInsoles] = useState(false);
-  const [addSocks, setAddSocks] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
 
   const ensureSizes = (n: number) => {
@@ -95,13 +89,6 @@ const MindProductPage = () => {
         selectedOptions: [{ name: "Size", value: variant.title }],
         isExternalProduct: true,
       });
-    }
-    if (addInsoles) {
-      const firstVariant = product.variants.find((v) => v.id === sizes[0]);
-      await addInsolesOnly(addItem, firstVariant?.title || "");
-    }
-    if (addSocks) {
-      await addSocksOnly(addItem);
     }
     toast.success(`${qty} pair${qty > 1 ? "s" : ""} added to cart`, {
       description: qty > 1 ? `Bundle discount applied — ${product.title}` : product.title,
@@ -278,58 +265,6 @@ const MindProductPage = () => {
               )}
             </div>
 
-            {/* Upsells */}
-            <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Frequently bought together
-              </div>
-              {[
-                {
-                  checked: addInsoles,
-                  toggle: () => setAddInsoles((v) => !v),
-                  img: insolesUltraMaxImg,
-                  title: INSOLE_TITLE,
-                  desc: "Cloud foam comfort — auto-matches your size",
-                  price: INSOLE_PRICE_USD,
-                  compare: INSOLE_COMPARE_USD,
-                },
-                {
-                  checked: addSocks,
-                  toggle: () => setAddSocks((v) => !v),
-                  img: cloudComfortSocksImg,
-                  title: SOCKS_TITLE,
-                  desc: "Breathable cushioned ankle socks",
-                  price: SOCKS_PRICE_USD,
-                  compare: SOCKS_COMPARE_USD,
-                },
-              ].map((u) => (
-                <button
-                  key={u.title}
-                  type="button"
-                  onClick={u.toggle}
-                  className={`w-full flex items-center gap-3 p-2.5 rounded-2xl border-2 transition-all text-left ${
-                    u.checked ? "border-emerald-500 bg-emerald-50" : "border-border bg-card hover:border-foreground/40"
-                  }`}
-                >
-                  <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 ${
-                    u.checked ? "bg-emerald-500 border-emerald-500" : "bg-background border-muted-foreground/40"
-                  }`}>
-                    {u.checked && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
-                  </div>
-                  <div className="w-12 h-12 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
-                    <img src={u.img} alt={u.title} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[13px] font-extrabold leading-tight truncate">{u.title}</div>
-                    <div className="text-[11px] text-muted-foreground truncate">{u.desc}</div>
-                  </div>
-                  <div className="text-right flex-shrink-0">
-                    <div className="text-[11px] text-muted-foreground line-through">${u.compare}</div>
-                    <div className="text-[13px] font-extrabold text-emerald-700">${u.price}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
 
             {/* CTA */}
             <button
