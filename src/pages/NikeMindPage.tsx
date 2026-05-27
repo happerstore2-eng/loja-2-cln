@@ -206,7 +206,7 @@ const NikeMindPage = () => {
         <MindInfoSection />
 
         {/* Reviews */}
-        <MindReviews />
+        <div id="reviews" className="scroll-mt-24"><MindReviews /></div>
       </main>
 
       {/* Gallery */}
