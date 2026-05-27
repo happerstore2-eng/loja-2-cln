@@ -330,9 +330,9 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
-  // CHUNTA: normalize prices — main shoes $79, upsells use BASE 79 minus tier discount
+  // CHUNTA: normalize prices — main shoes $99, upsells use BASE 99 minus tier discount
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
-    return 79;
+    return 99;
   }
   return parseFloat(item.price.amount);
 };
@@ -366,7 +366,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
 
   if (available.length === 0) return null;
 
-  const BASE = 79;
+  const BASE = 99;
   // Preview discount matches the tier that will be active AFTER adding this upsell pair
   // Tiers: 2 pairs→10%, 3→15%, 4→20%, 5+→25%
   const pairsAfterAdd = chuntaInCart + 1;

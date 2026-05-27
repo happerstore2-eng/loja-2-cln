@@ -131,30 +131,9 @@ export const useCartStore = create<CartStore>()(
         }
 
         // Anti-burla CHUNTA: se sobrou só upsells (sem tênis principal),
-        // converte o primeiro upsell em tênis principal (preço cheio $79).
-        const isChuntaShoe = (i: typeof newItems[number]) => {
-          const h = i.product?.node?.handle || '';
-          return h.startsWith('chunta-') && i.product?.node?.productType === 'Running Shoes';
-        };
-        const isChuntaUpsell = (i: typeof newItems[number]) =>
-          isChuntaShoe(i) && (i.variantId || '').includes('upsell-');
-        const isChuntaMain = (i: typeof newItems[number]) =>
-          isChuntaShoe(i) && !(i.variantId || '').includes('upsell-');
-
-        const hasFullChuntaShoe = newItems.some(isChuntaMain);
-        const chuntaUpsellIdx = newItems.findIndex(isChuntaUpsell);
-
-        if (!hasFullChuntaShoe && chuntaUpsellIdx !== -1) {
-          const upsell = newItems[chuntaUpsellIdx];
-          const oldVariantId = upsell.variantId || '';
-          // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($79)
-          const newVariantId = oldVariantId.replace(/upsell-/g, 'main-');
-          const newCheckoutVariantId = (upsell.checkoutVariantId || '').replace(/upsell-/g, 'main-');
-          const promoted = {
-            ...upsell,
-            variantId: newVariantId,
-            checkoutVariantId: newCheckoutVariantId,
-            price: { ...upsell.price, amount: '79' },
+        // converte o primeiro upsell em tênis principal (preço cheio $99).
+...
+            price: { ...upsell.price, amount: '99' },
           };
           newItems = newItems.map((it, idx) => (idx === chuntaUpsellIdx ? promoted : it));
         }
