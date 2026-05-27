@@ -658,7 +658,7 @@ const UpsellCarousel = () => {
             .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
             .reduce((s, i) => s + i.quantity, 0);
           const mindPairsAfter = mindPairsNow + 1;
-          const mindPreviewPct = mindPairsAfter >= 4 ? 40 : mindPairsAfter >= 3 ? 30 : mindPairsAfter >= 2 ? 20 : 0;
+          const mindPreviewPct = mindPairsAfter >= 6 ? 30 : mindPairsAfter >= 5 ? 25 : mindPairsAfter >= 4 ? 20 : mindPairsAfter >= 3 ? 15 : mindPairsAfter >= 2 ? 10 : 0;
           const mindPreviewPrice = price * (1 - mindPreviewPct / 100);
           const compareUnit = variantCompare > price ? variantCompare : Math.round(price * 1.45);
 
@@ -746,7 +746,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const mindPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
-  const mindPctLine = mindPairsAll >= 4 ? 40 : mindPairsAll >= 3 ? 30 : mindPairsAll >= 2 ? 20 : 0;
+  const mindPctLine = mindPairsAll >= 6 ? 30 : mindPairsAll >= 5 ? 25 : mindPairsAll >= 4 ? 20 : mindPairsAll >= 3 ? 15 : mindPairsAll >= 2 ? 10 : 0;
   const price = isChuntaShoeLine && chuntaPctLine > 0
     ? baseUnitPrice * (1 - chuntaPctLine / 100)
     : isMindShoeLine && mindPctLine > 0
@@ -1247,7 +1247,7 @@ export const CartDrawer = () => {
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
   const showMindIncentive = mindPairs > 0;
-  const mindPct = mindPairs >= 4 ? 40 : mindPairs >= 3 ? 30 : mindPairs >= 2 ? 20 : 0;
+  const mindPct = mindPairs >= 6 ? 30 : mindPairs >= 5 ? 25 : mindPairs >= 4 ? 20 : mindPairs >= 3 ? 15 : mindPairs >= 2 ? 10 : 0;
   const mindSubtotal = items
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);

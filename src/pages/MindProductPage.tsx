@@ -71,10 +71,6 @@ const MindProductPage = () => {
       selectedOptions: [{ name: "Size", value: variant.title }],
       isExternalProduct: true,
     });
-    toast.success("Added to cart", {
-      description: product.title,
-      position: "top-center",
-    });
     setLoading(false);
   };
 
