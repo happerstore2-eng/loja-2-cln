@@ -173,6 +173,28 @@ const MindProductPage = () => {
 
             <p className="text-muted-foreground leading-relaxed">{product.description}</p>
 
+            {/* Bundle ladder */}
+            <div className="rounded-2xl bg-gradient-to-r from-sale/10 via-sale/5 to-transparent border border-sale/20 p-4 sm:p-5">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sale mb-1">Bundle & Save</div>
+                  <h3 className="text-base sm:text-lg font-extrabold leading-tight">The more pairs, the bigger the drop.</h3>
+                </div>
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-auto">
+                  {[
+                    { qty: 2, off: 20 },
+                    { qty: 3, off: 30 },
+                    { qty: 4, off: 40 },
+                  ].map((t) => (
+                    <div key={t.qty} className="text-center bg-background border border-border rounded-xl px-3 py-2 min-w-[72px]">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{t.qty} Pairs</div>
+                      <div className="text-lg font-extrabold text-sale">-{t.off}%</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Color picker */}
             <div>
               <div className="text-[13px] font-bold tracking-wide mb-2">
