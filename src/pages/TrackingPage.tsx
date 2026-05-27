@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Header } from "@/components/Header";
+import { MindHeader } from "@/components/mind/MindHeader";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { supabase } from "@/integrations/supabase/client";
