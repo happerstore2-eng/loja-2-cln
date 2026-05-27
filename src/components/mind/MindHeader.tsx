@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Shop", href: "/nike-mind-001/shop" },
   { label: "Reviews", href: "/nike-mind-001#reviews" },
   { label: "FAQ", href: "/nike-mind-001#faq" },
-  { label: "Track Order", href: "/tracking" },
+  { label: "Track Order", href: "/nike-mind-001/tracking" },
 ];
 
 export const MindHeader = () => {
