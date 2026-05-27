@@ -12,6 +12,8 @@ import { LowStockBadge } from "@/components/LowStockBadge";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { externalProducts, getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { MindBundleSelector } from "@/components/mind/MindBundleSelector";
+import { getDiscountedUnitPrice } from "@/lib/mindBundles";
 
 const swatches: Record<string, string> = {
   "mnd-001-geode-teal": "#2dd4bf",
@@ -33,9 +35,20 @@ const MindProductPage = () => {
   const navigate = useNavigate();
   const product = getExternalProductByHandle(handle);
   const [activeImg, setActiveImg] = useState(0);
-  const [variantId, setVariantId] = useState<number | null>(null);
+  const [qty, setQty] = useState(1);
+  const [sizes, setSizes] = useState<(number | null)[]>([null]);
   const [loading, setLoading] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
+
+  const ensureSizes = (n: number) => {
+    setQty(n);
+    setSizes((prev) => {
+      const next = [...prev];
+      while (next.length < n) next.push(null);
+      next.length = n;
+      return next;
+    });
+  };
 
   if (!product) {
     return (
@@ -53,25 +66,34 @@ const MindProductPage = () => {
 
   const discount = Math.round(((product.compareAt - product.price) / product.compareAt) * 100);
   const others = externalProducts.filter((p) => p.handle !== product.handle);
+  const unitPrice = getDiscountedUnitPrice(product.price, qty);
+  const totalPrice = Math.round(unitPrice * qty * 100) / 100;
+  const totalSavings = Math.round((product.price - unitPrice) * qty * 100) / 100;
 
   const handleAddToCart = async () => {
-    if (!variantId) {
-      toast.error("Select your size first", { position: "top-center" });
+    if (sizes.some((s) => !s)) {
+      toast.error(`Select a size for all ${qty} pair${qty > 1 ? "s" : ""}`, { position: "top-center" });
       return;
     }
-    const variant = product.variants.find((v) => v.id === variantId);
-    if (!variant) return;
     setLoading(true);
-    await addItem({
-      product: externalProductToShopifyFormat(product),
-      variantId: `gid://shopify/ProductVariant/${variantId}`,
-      variantTitle: variant.title,
-      price: { amount: String(product.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [{ name: "Size", value: variant.title }],
-      isExternalProduct: true,
+    const shopifyFormat = externalProductToShopifyFormat(product);
+    for (let i = 0; i < qty; i++) {
+      const vId = sizes[i]!;
+      const variant = product.variants.find((v) => v.id === vId)!;
+      await addItem({
+        product: shopifyFormat,
+        variantId: `gid://shopify/ProductVariant/${vId}-bundle${qty}-${i}`,
+        variantTitle: variant.title,
+        price: { amount: String(unitPrice), currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Size", value: variant.title }],
+        isExternalProduct: true,
+      });
+    }
+    toast.success(`${qty} pair${qty > 1 ? "s" : ""} added to cart`, {
+      description: qty > 1 ? `Bundle discount applied — ${product.title}` : product.title,
+      position: "top-center",
     });
-    toast.success("Added to cart", { description: `${product.title} — ${variant.title}`, position: "top-center" });
     setLoading(false);
   };
 
@@ -162,27 +184,63 @@ const MindProductPage = () => {
               </div>
             </div>
 
-            {/* Size picker */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <div className="text-[13px] font-bold tracking-wide">Choose your size</div>
+            {/* Bundle selector */}
+            <MindBundleSelector qty={qty} onChange={ensureSizes} basePrice={product.price} />
+
+            {/* Size pickers — one per pair */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="text-[13px] font-bold tracking-wide">
+                  {qty > 1 ? `Choose sizes (${qty} pairs)` : "Choose your size"}
+                </div>
                 <MindSizeGuide />
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                {product.variants.map((v) => (
-                  <button
-                    key={v.id}
-                    onClick={() => setVariantId(v.id)}
-                    className={`h-12 rounded-2xl border-2 text-[13px] font-bold transition-all ${
-                      variantId === v.id
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-background hover:border-foreground"
-                    }`}
-                  >
-                    {v.title}
-                  </button>
-                ))}
+              {Array.from({ length: qty }).map((_, pairIdx) => (
+                <div key={pairIdx}>
+                  {qty > 1 && (
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                      Pair {pairIdx + 1}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    {product.variants.map((v) => (
+                      <button
+                        key={v.id}
+                        onClick={() =>
+                          setSizes((prev) => {
+                            const next = [...prev];
+                            next[pairIdx] = v.id;
+                            return next;
+                          })
+                        }
+                        className={`h-11 rounded-2xl border-2 text-[12px] font-bold transition-all ${
+                          sizes[pairIdx] === v.id
+                            ? "border-foreground bg-foreground text-background"
+                            : "border-border bg-background hover:border-foreground"
+                        }`}
+                      >
+                        {v.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Price summary */}
+            <div className="flex items-baseline justify-between bg-secondary rounded-2xl px-4 py-3">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Total {qty > 1 ? `(${qty} pairs)` : ""}
+                </div>
+                <div className="text-2xl font-extrabold">${totalPrice.toFixed(2)}</div>
               </div>
+              {totalSavings > 0 && (
+                <div className="text-right">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-sale">You save</div>
+                  <div className="text-base font-extrabold text-sale">${totalSavings.toFixed(2)}</div>
+                </div>
+              )}
             </div>
 
             {/* CTA */}
@@ -191,7 +249,7 @@ const MindProductPage = () => {
               disabled={loading}
               className="w-full h-[56px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
             >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : `Add ${qty > 1 ? `${qty} Pairs` : "To Cart"}`}
             </button>
             <LowStockBadge productKey={product.handle} />
 

@@ -168,6 +168,12 @@ const NikeMindPage = () => {
                   <span className="text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
                 </div>
 
+                <div className="flex items-center gap-2 text-[11px] font-bold bg-sale/10 text-sale rounded-full px-3 py-1.5 w-fit">
+                  🎁 Bundle & save up to 40%
+                </div>
+
+
+
                 <div className="mt-auto space-y-3 pt-3">
                   <div>
                     <label className="text-[13px] font-bold tracking-wide block mb-2">Choose your size</label>

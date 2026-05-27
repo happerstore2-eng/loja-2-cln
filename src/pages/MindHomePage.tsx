@@ -93,6 +93,30 @@ const MindHomePage = () => {
           </div>
         </section>
 
+        {/* BUNDLE LADDER */}
+        <section className="max-w-[1280px] mx-auto px-4 lg:px-8 pt-14">
+          <div className="rounded-3xl bg-gradient-to-r from-sale/10 via-sale/5 to-transparent border border-sale/20 p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sale mb-1">Bundle & Save</div>
+                <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">The more pairs, the bigger the drop.</h3>
+              </div>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-auto">
+                {[
+                  { qty: 2, off: 20 },
+                  { qty: 3, off: 30 },
+                  { qty: 4, off: 40 },
+                ].map((t) => (
+                  <div key={t.qty} className="text-center bg-background border border-border rounded-2xl px-4 py-3 min-w-[88px]">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{t.qty} Pairs</div>
+                    <div className="text-xl font-extrabold text-sale">-{t.off}%</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* COLORWAYS PREVIEW */}
         <section className="max-w-[1280px] mx-auto px-4 lg:px-8 py-16">
           <div className="text-center mb-10">
