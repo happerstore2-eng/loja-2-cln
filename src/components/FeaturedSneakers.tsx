@@ -11,6 +11,7 @@ import chuntaOrange from "@/assets/chunta-orange.png";
 import blackChrome1 from "@/assets/mnd001/black-chrome-1.webp";
 import solarRed1 from "@/assets/mnd001/solar-red-1.webp";
 import smokeGrey1 from "@/assets/mnd001/smoke-grey-1.webp";
+import geodeTeal1 from "@/assets/mnd001/geode-teal-1.png";
 
 import mnd002Grey from "@/assets/mnd002/grey-1.jpg";
 import mnd002Black from "@/assets/mnd002/black-1.jpg";
@@ -35,9 +36,10 @@ const CHUNTA_ITEMS: Item[] = [
 ];
 
 const MIND_ITEMS: Item[] = [
-  { title: "Mind 001 Black Chrome", vendor: "Nike Mind", price: 99, compareAt: 249, image: blackChrome1, href: "/product/external/mnd-001-black-chrome" },
-  { title: "Mind 001 Solar Red", vendor: "Nike Mind", price: 99, compareAt: 249, image: solarRed1, href: "/product/external/mnd-001-solar-red" },
-  { title: "Mind 001 Light Smoke Grey", vendor: "Nike Mind", price: 99, compareAt: 249, image: smokeGrey1, href: "/product/external/mnd-001-light-smoke-grey" },
+  { title: "Mind 001 Geode Teal", vendor: "Nike Mind", price: 129, compareAt: 249, image: geodeTeal1, href: "/product/external/mnd-001-geode-teal", badge: "New" },
+  { title: "Mind 001 Black Chrome", vendor: "Nike Mind", price: 129, compareAt: 249, image: blackChrome1, href: "/product/external/mnd-001-black-chrome" },
+  { title: "Mind 001 Solar Red", vendor: "Nike Mind", price: 129, compareAt: 249, image: solarRed1, href: "/product/external/mnd-001-solar-red" },
+  { title: "Mind 001 Light Smoke Grey", vendor: "Nike Mind", price: 129, compareAt: 249, image: smokeGrey1, href: "/product/external/mnd-001-light-smoke-grey" },
   { title: "Mind 002 Grey", vendor: "Nike Mind", price: 149, compareAt: 359, image: mnd002Grey, href: "/nike-mind-002" },
   { title: "Mind 002 Black", vendor: "Nike Mind", price: 149, compareAt: 359, image: mnd002Black, href: "/nike-mind-002" },
   { title: "Mind 002 Pink", vendor: "Nike Mind", price: 149, compareAt: 359, image: mnd002Pink, href: "/nike-mind-002" },
