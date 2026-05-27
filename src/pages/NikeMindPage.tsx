@@ -170,7 +170,7 @@ const NikeMindPage = () => {
                 </div>
 
                 <div className="flex items-center gap-2 text-[11px] font-bold bg-sale/10 text-sale rounded-full px-3 py-1.5 w-fit">
-                  🎁 Bundle & save up to 40%
+                  🎁 Bundle & save up to 30%
                 </div>
 
 
