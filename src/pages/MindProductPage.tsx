@@ -38,8 +38,6 @@ const MindProductPage = () => {
   const [qty, setQty] = useState(1);
   const [sizes, setSizes] = useState<(number | null)[]>([null]);
   const [loading, setLoading] = useState(false);
-  const [addInsoles, setAddInsoles] = useState(false);
-  const [addSocks, setAddSocks] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
 
   const ensureSizes = (n: number) => {
