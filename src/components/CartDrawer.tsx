@@ -1279,6 +1279,7 @@ export const CartDrawer = () => {
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
+                {showMindIncentive && <MindIncentiveBar mindPairs={mindPairs} />}
                 {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
@@ -1287,7 +1288,14 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                {showMindIncentive && (
+                  <>
+                    <InsolesUpsellToggle useEuro={useEuro} />
+                    <SocksUpsellToggle useEuro={useEuro} />
+                  </>
+                )}
                 <ShippingProtectionToggle useEuro={useEuro} />
+
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
