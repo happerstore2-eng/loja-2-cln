@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindHeader } from "@/components/mind/MindHeader";
 import { Footer } from "@/components/Footer";
@@ -159,7 +160,9 @@ const NikeMindPage = () => {
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span>{ratings[idx]} {reviewCounts[idx]}</span>
                 </div>
-                <h3 className="text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
+                <Link to={`/nike-mind-001/product/${product.handle}`} className="hover:underline underline-offset-4">
+                  <h3 className="text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
+                </Link>
                 <div className="flex items-center gap-3">
                   <span className="text-[28px] font-extrabold leading-none">${product.price}.00</span>
                   <span className="text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
@@ -196,6 +199,12 @@ const NikeMindPage = () => {
                     )}
                   </button>
                   <LowStockBadge seed1={idx} seed2={selectedVariants[idx] || product.variants[0].id} />
+                  <Link
+                    to={`/nike-mind-001/product/${product.handle}`}
+                    className="block w-full text-center h-[44px] leading-[44px] rounded-2xl border-2 border-border font-bold text-[13px] hover:border-foreground transition-all"
+                  >
+                    View Details
+                  </Link>
                 </div>
               </div>
             </div>

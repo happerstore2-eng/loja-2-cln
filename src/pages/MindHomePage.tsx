@@ -107,7 +107,7 @@ const MindHomePage = () => {
             {externalProducts.map((p) => (
               <Link
                 key={p.handle}
-                to="/nike-mind-001/shop"
+                to={`/nike-mind-001/product/${p.handle}`}
                 className="group bg-card rounded-3xl overflow-hidden border border-border hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(0,0,0,0.1)] transition-all"
               >
                 <div className="aspect-square bg-secondary overflow-hidden">
