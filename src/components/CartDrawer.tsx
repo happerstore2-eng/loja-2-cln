@@ -713,13 +713,23 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const baseUnitPrice = getCartItemUnitPrice(item, allItems);
   const handleEarly = item.product.node.handle || '';
   const isChuntaShoeLine = handleEarly.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
+  const isMindShoeLine = handleEarly.startsWith('mnd-001-');
   const chuntaPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const chuntaPctLine = chuntaPairsAll >= 5 ? 25 : chuntaPairsAll >= 4 ? 20 : chuntaPairsAll >= 3 ? 15 : chuntaPairsAll >= 2 ? 10 : 0;
-  const price = isChuntaShoeLine && chuntaPctLine > 0 ? baseUnitPrice * (1 - chuntaPctLine / 100) : baseUnitPrice;
+  const mindPairsAll = allItems
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const mindPctLine = mindPairsAll >= 4 ? 40 : mindPairsAll >= 3 ? 30 : mindPairsAll >= 2 ? 20 : 0;
+  const price = isChuntaShoeLine && chuntaPctLine > 0
+    ? baseUnitPrice * (1 - chuntaPctLine / 100)
+    : isMindShoeLine && mindPctLine > 0
+      ? baseUnitPrice * (1 - mindPctLine / 100)
+      : baseUnitPrice;
   const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
+
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
 
