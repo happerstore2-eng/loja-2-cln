@@ -27,21 +27,21 @@ import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 
 const SHIPPING_PROTECTION = {
-  variantId: "gid://shopify/ProductVariant/59563444535377",
+  variantId: "gid://shopify/ProductVariant/43077967216730",
   handle: "kaching-cart-toggle",
   price: 8.9,
   title: "Shipping Protection",
 };
 
 const INSOLES_UPSELL = {
-  variantId: "gid://shopify/ProductVariant/59563442208849",
+  variantId: "gid://shopify/ProductVariant/43379292995674",
   handle: "4d-cloud-comfort-insoles",
   price: 18.9,
   title: "Ultra Max Comfort Insoles",
 };
 
 const SOCKS_UPSELL = {
-  variantId: "gid://shopify/ProductVariant/59563444207697",
+  variantId: "gid://shopify/ProductVariant/43379292635226",
   handle: "cloud-comfort-socks-6pack",
   price: 12.9,
   title: "6x Pairs of Cloud Comfort Socks",
