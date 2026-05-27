@@ -87,7 +87,8 @@ const NikeMindJPPage = () => {
     setLoadingIdx(null);
   };
 
-  const discount = Math.round(((externalProductsJP[0].compareAt - externalProductsJP[0].price) / externalProductsJP[0].compareAt) * 100);
+  const computeDiscount = (p: typeof externalProductsJP[number]) =>
+    Math.round(((p.compareAt - p.price) / p.compareAt) * 100);
 
   return (
     <div className="min-h-screen bg-background">
@@ -121,7 +122,7 @@ const NikeMindJPPage = () => {
               <div className="relative aspect-square bg-secondary overflow-hidden">
                 <ProductImageCarousel images={product.images} title={product.titleJP} />
                 <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
-                  {discount}%オフ
+                  {computeDiscount(product)}%オフ
                 </span>
               </div>
 

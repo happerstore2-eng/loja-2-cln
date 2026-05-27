@@ -105,7 +105,8 @@ const NikeMindPage = () => {
     setLoadingIdx(null);
   };
 
-  const discount = Math.round(((externalProducts[0].compareAt - externalProducts[0].price) / externalProducts[0].compareAt) * 100);
+  const computeDiscount = (p: typeof externalProducts[number]) =>
+    Math.round(((p.compareAt - p.price) / p.compareAt) * 100);
 
   return (
     <div className="min-h-screen bg-background">
@@ -145,7 +146,7 @@ const NikeMindPage = () => {
               <div className="relative aspect-square bg-secondary overflow-hidden">
                 <ProductImageCarousel images={product.images} title={product.title} />
                 <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
-                  {discount}% OFF
+                  {computeDiscount(product)}% OFF
                 </span>
                 {product.badge && (
                   <span className="absolute top-4 right-4 bg-sale text-sale-foreground text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg z-20 animate-pulse">
