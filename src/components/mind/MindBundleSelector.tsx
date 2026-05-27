@@ -13,10 +13,10 @@ export const MindBundleSelector = ({ qty, onChange, basePrice }: Props) => {
       <div className="flex items-center justify-between mb-2">
         <div className="text-[13px] font-bold tracking-wide">Bundle & Save</div>
         <span className="text-[11px] font-bold bg-sale/15 text-sale px-2 py-1 rounded-full">
-          Up to 40% OFF
+          Up to 30% OFF
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {MIND_BUNDLE_TIERS.map((tier: BundleTier) => {
           const active = qty === tier.qty;
           const unitPrice = Math.round(basePrice * (1 - tier.discount) * 100) / 100;
@@ -30,7 +30,7 @@ export const MindBundleSelector = ({ qty, onChange, basePrice }: Props) => {
                 active
                   ? "border-foreground bg-foreground/[0.04] shadow-[0_10px_25px_rgba(0,0,0,0.08)]"
                   : "border-border bg-background hover:border-foreground/50"
-              } ${tier.qty === 4 ? "ring-1 ring-sale/40" : ""}`}
+              } ${tier.qty === 6 ? "ring-1 ring-sale/40" : ""}`}
             >
               {tier.discount > 0 && (
                 <span className="absolute -top-2 right-2 text-[10px] font-extrabold bg-sale text-sale-foreground px-2 py-0.5 rounded-full uppercase tracking-wider">

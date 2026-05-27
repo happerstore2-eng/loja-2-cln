@@ -359,14 +359,16 @@ export function buildCheckoutPermalink(
     }
   }
 
-  // Auto-apply MND bundle coupon: 2 pairs = 20OFF, 3 = 30OFF, 4+ = 40OFF
+  // Auto-apply MND bundle coupon: 2=10OFF, 3=15OFF, 4=20OFF, 5=25OFF, 6+=30OFF
   if (hasMndProduct) {
     const mndQty = items
       .filter(i => i.handle?.startsWith('mnd-001'))
       .reduce((sum, i) => sum + i.quantity, 0);
-    if (mndQty >= 4) queryParts.push('discount=40OFF');
-    else if (mndQty === 3) queryParts.push('discount=30OFF');
-    else if (mndQty === 2) queryParts.push('discount=20OFF');
+    if (mndQty >= 6) queryParts.push('discount=30OFF');
+    else if (mndQty === 5) queryParts.push('discount=25OFF');
+    else if (mndQty === 4) queryParts.push('discount=20OFF');
+    else if (mndQty === 3) queryParts.push('discount=15OFF');
+    else if (mndQty === 2) queryParts.push('discount=10OFF');
   }
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
