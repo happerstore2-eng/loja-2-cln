@@ -12,6 +12,8 @@ import { LowStockBadge } from "@/components/LowStockBadge";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { externalProducts, getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { MindBundleSelector } from "@/components/mind/MindBundleSelector";
+import { getDiscountedUnitPrice } from "@/lib/mindBundles";
 
 const swatches: Record<string, string> = {
   "mnd-001-geode-teal": "#2dd4bf",
