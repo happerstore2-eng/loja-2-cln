@@ -54,7 +54,6 @@ export const MindSizeGuideJP = () => {
                   <thead>
                     <tr className="bg-secondary">
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">US</th>
-                      <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">UK</th>
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">EU</th>
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">CM</th>
                     </tr>
@@ -63,7 +62,6 @@ export const MindSizeGuideJP = () => {
                     {sizes.map((s, i) => (
                       <tr key={i} className={`border-t border-border ${i % 2 === 0 ? "" : "bg-secondary/50"}`}>
                         <td className="px-4 py-3 font-semibold">{s.us}</td>
-                        <td className="px-4 py-3">{s.uk}</td>
                         <td className="px-4 py-3">{s.eu}</td>
                         <td className="px-4 py-3">{s.cm}</td>
                       </tr>
