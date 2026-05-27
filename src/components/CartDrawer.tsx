@@ -1197,13 +1197,24 @@ export const CartDrawer = () => {
     .reduce((sum, i) => sum + i.quantity, 0);
   const showChuntaIncentive = chuntaPairs > 0;
 
+  // Mind 001 pairs (handle starts with "mnd-001-")
+  const mindPairs = items
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showMindIncentive = mindPairs > 0;
+  const mindPct = mindPairs >= 4 ? 40 : mindPairs >= 3 ? 30 : mindPairs >= 2 ? 20 : 0;
+  const mindSubtotal = items
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
+  const mindDiscount = mindSubtotal * (mindPct / 100);
+
   // Chunta tier discount applied to chunta shoes subtotal
   const chuntaPct = chuntaPairs >= 5 ? 25 : chuntaPairs >= 4 ? 20 : chuntaPairs >= 3 ? 15 : chuntaPairs >= 2 ? 10 : 0;
   const chuntaSubtotal = items
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
   const chuntaDiscount = chuntaSubtotal * (chuntaPct / 100);
-  const finalPrice = totalPrice - chuntaDiscount;
+  const finalPrice = totalPrice - chuntaDiscount - mindDiscount;
 
   // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
   const compareTotal = items.reduce((sum, item) => {
@@ -1218,13 +1229,19 @@ export const CartDrawer = () => {
 
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl && chuntaPairs >= 2) {
-      const coupon = chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1';
+    const params: string[] = [];
+    if (chuntaPairs >= 2) {
+      params.push(`discount=${chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1'}`);
+    } else if (mindPairs >= 2) {
+      params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
+    }
+    if (checkoutUrl && params.length) {
       const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}discount=${coupon}`;
+      checkoutUrl = `${checkoutUrl}${sep}${params.join('&')}`;
     }
     if (checkoutUrl) window.location.href = checkoutUrl;
   };
+
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
