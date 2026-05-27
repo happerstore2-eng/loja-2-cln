@@ -14,6 +14,10 @@ import { toast } from "sonner";
 import { externalProducts, getExternalProductByHandle, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { MindBundleSelector } from "@/components/mind/MindBundleSelector";
 import { getDiscountedUnitPrice } from "@/lib/mindBundles";
+import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
+import { INSOLE_TITLE, INSOLE_PRICE_USD, INSOLE_COMPARE_USD, SOCKS_TITLE, SOCKS_PRICE_USD, SOCKS_COMPARE_USD } from "@/lib/insoleVariants";
+import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
+import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 
 const swatches: Record<string, string> = {
   "mnd-001-geode-teal": "#2dd4bf",
