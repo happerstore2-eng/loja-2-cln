@@ -236,26 +236,29 @@ export function buildCheckoutPermalink(
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
-  // always checkout on pantharioficialus.com.
-  const PANTHARI_FORCED_VARIANT_IDS = new Set([
-    '59563444535377', // Shipping Protection
-    '59563442077777', // Ultra Max Insoles US 5-5.5
-    '59563442110545', // Ultra Max Insoles US 6-7
-    '59563442143313', // Ultra Max Insoles US 7.5-8
-    '59563442176081', // Ultra Max Insoles US 8.5-9
-    '59563442208849', // Ultra Max Insoles US 9.5-10
-    '59563442241617', // Ultra Max Insoles US 11-12
-    '59563444207697', // 6x Cloud Comfort Socks
+  // always checkout on pantharisports.com (same store as MND-001).
+  const PANTHARI_SPORTS_FORCED_VARIANT_IDS = new Set([
+    '43077967216730', // Shipping Protection
+    '43379292864602', // Ultra Max Insoles US 5-5.5
+    '43379292897370', // Ultra Max Insoles US 6-7
+    '43379292930138', // Ultra Max Insoles US 7.5-8
+    '43379292962906', // Ultra Max Insoles US 8.5-9
+    '43379292995674', // Ultra Max Insoles US 9.5-10
+    '43379293028442', // Ultra Max Insoles US 11-12
+    '43379292635226', // 6x Cloud Comfort Socks
   ]);
-  const hasPantharForcedItem = items.some(item => {
+  const hasPantharSportsForcedItem = items.some(item => {
     const raw = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-    return PANTHARI_FORCED_VARIANT_IDS.has(raw);
+    return PANTHARI_SPORTS_FORCED_VARIANT_IDS.has(raw);
   });
 
-  // All MND, CHUNTA, CelluLift and Cloud Max checkouts go to pantharioficialus.com.
+  // MND-001 + shipping protection / insoles / socks → pantharisports.com
+  // CHUNTA, CelluLift and Cloud Max → pantharioficialus.com
   // Others use ptgbrg-4e.
   let domain: string;
-  if (hasCloudMaxProduct || hasMndProduct || hasChuntaProduct || hasCelluLiftProduct || hasPantharForcedItem) {
+  if (hasMndProduct || hasPantharSportsForcedItem) {
+    domain = 'pantharisports.com';
+  } else if (hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
