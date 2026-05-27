@@ -746,7 +746,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const mindPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
-  const mindPctLine = mindPairsAll >= 4 ? 40 : mindPairsAll >= 3 ? 30 : mindPairsAll >= 2 ? 20 : 0;
+  const mindPctLine = mindPairsAll >= 6 ? 30 : mindPairsAll >= 5 ? 25 : mindPairsAll >= 4 ? 20 : mindPairsAll >= 3 ? 15 : mindPairsAll >= 2 ? 10 : 0;
   const price = isChuntaShoeLine && chuntaPctLine > 0
     ? baseUnitPrice * (1 - chuntaPctLine / 100)
     : isMindShoeLine && mindPctLine > 0
