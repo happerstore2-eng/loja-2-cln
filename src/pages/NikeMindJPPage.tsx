@@ -87,7 +87,8 @@ const NikeMindJPPage = () => {
     setLoadingIdx(null);
   };
 
-  const discount = Math.round(((externalProductsJP[0].compareAt - externalProductsJP[0].price) / externalProductsJP[0].compareAt) * 100);
+  const computeDiscount = (p: typeof externalProductsJP[number]) =>
+    Math.round(((p.compareAt - p.price) / p.compareAt) * 100);
 
   return (
     <div className="min-h-screen bg-background">
