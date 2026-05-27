@@ -1062,6 +1062,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                       </div>
                     );
                   }
+                  if (isMindShoeLine && mindPctLine > 0) {
+                    return (
+                      <div className="flex items-center gap-1">
+                        <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(compareLine, useEuro)}</span>
+                        <span className="text-[9px] font-extrabold text-orange-600 bg-orange-100 px-1 rounded">-{mindPctLine}%</span>
+                      </div>
+                    );
+                  }
                   if (compareLine > lineTotal) {
                     return <span className="text-[11px] text-muted-foreground line-through">{formatCartPrice(compareLine, useEuro)}</span>;
                   }
