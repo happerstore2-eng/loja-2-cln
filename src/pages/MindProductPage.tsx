@@ -35,9 +35,20 @@ const MindProductPage = () => {
   const navigate = useNavigate();
   const product = getExternalProductByHandle(handle);
   const [activeImg, setActiveImg] = useState(0);
-  const [variantId, setVariantId] = useState<number | null>(null);
+  const [qty, setQty] = useState(1);
+  const [sizes, setSizes] = useState<(number | null)[]>([null]);
   const [loading, setLoading] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
+
+  const ensureSizes = (n: number) => {
+    setQty(n);
+    setSizes((prev) => {
+      const next = [...prev];
+      while (next.length < n) next.push(null);
+      next.length = n;
+      return next;
+    });
+  };
 
   if (!product) {
     return (
@@ -55,25 +66,34 @@ const MindProductPage = () => {
 
   const discount = Math.round(((product.compareAt - product.price) / product.compareAt) * 100);
   const others = externalProducts.filter((p) => p.handle !== product.handle);
+  const unitPrice = getDiscountedUnitPrice(product.price, qty);
+  const totalPrice = Math.round(unitPrice * qty * 100) / 100;
+  const totalSavings = Math.round((product.price - unitPrice) * qty * 100) / 100;
 
   const handleAddToCart = async () => {
-    if (!variantId) {
-      toast.error("Select your size first", { position: "top-center" });
+    if (sizes.some((s) => !s)) {
+      toast.error(`Select a size for all ${qty} pair${qty > 1 ? "s" : ""}`, { position: "top-center" });
       return;
     }
-    const variant = product.variants.find((v) => v.id === variantId);
-    if (!variant) return;
     setLoading(true);
-    await addItem({
-      product: externalProductToShopifyFormat(product),
-      variantId: `gid://shopify/ProductVariant/${variantId}`,
-      variantTitle: variant.title,
-      price: { amount: String(product.price), currencyCode: "USD" },
-      quantity: 1,
-      selectedOptions: [{ name: "Size", value: variant.title }],
-      isExternalProduct: true,
+    const shopifyFormat = externalProductToShopifyFormat(product);
+    for (let i = 0; i < qty; i++) {
+      const vId = sizes[i]!;
+      const variant = product.variants.find((v) => v.id === vId)!;
+      await addItem({
+        product: shopifyFormat,
+        variantId: `gid://shopify/ProductVariant/${vId}-bundle${qty}-${i}`,
+        variantTitle: variant.title,
+        price: { amount: String(unitPrice), currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Size", value: variant.title }],
+        isExternalProduct: true,
+      });
+    }
+    toast.success(`${qty} pair${qty > 1 ? "s" : ""} added to cart`, {
+      description: qty > 1 ? `Bundle discount applied — ${product.title}` : product.title,
+      position: "top-center",
     });
-    toast.success("Added to cart", { description: `${product.title} — ${variant.title}`, position: "top-center" });
     setLoading(false);
   };
 
