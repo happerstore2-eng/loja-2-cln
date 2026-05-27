@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "Are Mind 001 unisex?",
-    a: "Yes. All four colorways are designed as unisex sizing. Refer to the US/UK conversion in each size dropdown.",
+    a: "Yes. All four colorways are designed as unisex sizing. Refer to the US sizing in each size dropdown.",
   },
 ];
 
