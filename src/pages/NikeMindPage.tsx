@@ -74,8 +74,8 @@ const NikeMindPage = () => {
 
   const addItem = useCartStore((s) => s.addItem);
 
-  const reviewCounts = ["(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
-  const ratings = ["5.0", "4.9", "4.9"];
+  const reviewCounts = ["(+892 Reviews)", "(+1,472 Reviews)", "(+2,583 Reviews)", "(+3,445 Reviews)"];
+  const ratings = ["5.0", "5.0", "4.9", "4.9"];
 
   const handleAddToCart = async (productIdx: number) => {
     const variantId = selectedVariants[productIdx];
@@ -143,6 +143,11 @@ const NikeMindPage = () => {
                 <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
                   {discount}% OFF
                 </span>
+                {product.badge && (
+                  <span className="absolute top-4 right-4 bg-sale text-sale-foreground text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg z-20 animate-pulse">
+                    {product.badge}
+                  </span>
+                )}
               </div>
 
               {/* Card body */}
