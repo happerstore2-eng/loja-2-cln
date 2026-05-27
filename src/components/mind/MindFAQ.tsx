@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const faqs = [
   {
     q: "How do Mind 001 sneakers fit?",
-    a: "Mind 001 runs true to size. If you're between sizes, we recommend sizing up half a size for a more relaxed fit. Check our size guide for full US/UK/EU conversions.",
+    a: "Mind 001 runs true to size. If you're between sizes, we recommend sizing up half a size for a more relaxed fit. Check our size guide for full US/EU conversions.",
   },
   {
     q: "What makes the midsole different?",
