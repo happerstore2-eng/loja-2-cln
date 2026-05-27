@@ -713,13 +713,23 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const baseUnitPrice = getCartItemUnitPrice(item, allItems);
   const handleEarly = item.product.node.handle || '';
   const isChuntaShoeLine = handleEarly.startsWith('chunta-') && item.product.node.productType === 'Running Shoes';
+  const isMindShoeLine = handleEarly.startsWith('mnd-001-');
   const chuntaPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
   const chuntaPctLine = chuntaPairsAll >= 5 ? 25 : chuntaPairsAll >= 4 ? 20 : chuntaPairsAll >= 3 ? 15 : chuntaPairsAll >= 2 ? 10 : 0;
-  const price = isChuntaShoeLine && chuntaPctLine > 0 ? baseUnitPrice * (1 - chuntaPctLine / 100) : baseUnitPrice;
+  const mindPairsAll = allItems
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const mindPctLine = mindPairsAll >= 4 ? 40 : mindPairsAll >= 3 ? 30 : mindPairsAll >= 2 ? 20 : 0;
+  const price = isChuntaShoeLine && chuntaPctLine > 0
+    ? baseUnitPrice * (1 - chuntaPctLine / 100)
+    : isMindShoeLine && mindPctLine > 0
+      ? baseUnitPrice * (1 - mindPctLine / 100)
+      : baseUnitPrice;
   const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
+
   const isFree = price === 0;
   const useEuro = isCloudMaxCartItem(item);
 
@@ -1140,6 +1150,46 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
   );
 };
 
+/* ── MIND 001 Bundle Bar (2/3/4 pairs = 20/30/40% OFF) ── */
+const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
+  const TIERS = [
+    { pairs: 2, pct: 20 },
+    { pairs: 3, pct: 30 },
+    { pairs: 4, pct: 40 },
+  ];
+  const nextTier = TIERS.find((t) => mindPairs < t.pairs);
+  const positions = [33, 66, 100];
+  const progress = Math.min(Math.max(mindPairs - 1, 0) * 33.33, 100);
+
+  return (
+    <div className="mb-2 px-0.5">
+      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
+        {nextTier
+          ? `🏆 Add ${nextTier.pairs - mindPairs} more pair${nextTier.pairs - mindPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
+          : "🎉 Max bundle discount unlocked!"}
+      </p>
+      <div className="relative h-1 bg-gray-200 rounded-full">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all"
+          style={{ width: `${progress}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+        />
+      </div>
+      <div className="relative h-3.5 mt-1">
+        {TIERS.map((t, i) => (
+          <span
+            key={i}
+            className={`absolute -translate-x-1/2 text-[9px] font-bold tabular-nums ${mindPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
+            style={{ left: `${positions[i]}%` }}
+          >
+            {t.pct}%
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
 /* ── Main Cart Drawer ── */
 export const CartDrawer = () => {
   const { items, isLoading, getCheckoutUrl, isOpen, setIsOpen, hasHydrated } = useCartStore();
@@ -1157,13 +1207,24 @@ export const CartDrawer = () => {
     .reduce((sum, i) => sum + i.quantity, 0);
   const showChuntaIncentive = chuntaPairs > 0;
 
+  // Mind 001 pairs (handle starts with "mnd-001-")
+  const mindPairs = items
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + i.quantity, 0);
+  const showMindIncentive = mindPairs > 0;
+  const mindPct = mindPairs >= 4 ? 40 : mindPairs >= 3 ? 30 : mindPairs >= 2 ? 20 : 0;
+  const mindSubtotal = items
+    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
+    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
+  const mindDiscount = mindSubtotal * (mindPct / 100);
+
   // Chunta tier discount applied to chunta shoes subtotal
   const chuntaPct = chuntaPairs >= 5 ? 25 : chuntaPairs >= 4 ? 20 : chuntaPairs >= 3 ? 15 : chuntaPairs >= 2 ? 10 : 0;
   const chuntaSubtotal = items
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
   const chuntaDiscount = chuntaSubtotal * (chuntaPct / 100);
-  const finalPrice = totalPrice - chuntaDiscount;
+  const finalPrice = totalPrice - chuntaDiscount - mindDiscount;
 
   // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
   const compareTotal = items.reduce((sum, item) => {
@@ -1178,13 +1239,19 @@ export const CartDrawer = () => {
 
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl && chuntaPairs >= 2) {
-      const coupon = chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1';
+    const params: string[] = [];
+    if (chuntaPairs >= 2) {
+      params.push(`discount=${chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1'}`);
+    } else if (mindPairs >= 2) {
+      params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
+    }
+    if (checkoutUrl && params.length) {
       const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}discount=${coupon}`;
+      checkoutUrl = `${checkoutUrl}${sep}${params.join('&')}`;
     }
     if (checkoutUrl) window.location.href = checkoutUrl;
   };
+
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -1222,6 +1289,7 @@ export const CartDrawer = () => {
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showChuntaIncentive && <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
+                {showMindIncentive && <MindIncentiveBar mindPairs={mindPairs} />}
                 {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId).map((item) => (
                   <CartItem key={item.variantId} item={item} />
                 ))}
@@ -1230,7 +1298,14 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
+                {showMindIncentive && (
+                  <>
+                    <InsolesUpsellToggle useEuro={useEuro} />
+                    <SocksUpsellToggle useEuro={useEuro} />
+                  </>
+                )}
                 <ShippingProtectionToggle useEuro={useEuro} />
+
                 <div className="flex justify-between items-center">
                   <span className="uppercase tracking-[0.1em] text-sm font-semibold">Total</span>
                   <div className="text-right flex items-baseline gap-2">
