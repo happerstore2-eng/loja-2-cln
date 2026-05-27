@@ -73,7 +73,6 @@ export const SizeGuideButton = () => {
             <thead>
               <tr className="border-b border-border">
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">US</th>
-                <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">UK</th>
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">EU</th>
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">CM</th>
               </tr>
@@ -82,7 +81,6 @@ export const SizeGuideButton = () => {
               {sizeData.map((row) => (
                 <tr key={row.us} className="border-b border-border/50">
                   <td className="py-2 px-3">{row.us}</td>
-                  <td className="py-2 px-3">{row.uk}</td>
                   <td className="py-2 px-3">{row.eu}</td>
                   <td className="py-2 px-3">{row.cm}</td>
                 </tr>
