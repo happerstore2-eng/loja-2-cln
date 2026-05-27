@@ -2,6 +2,8 @@
  * Pulsing green dot + "Low stock" indicator.
  * Deterministic per product (and optionally per variant) so the same
  * number appears on every page for the same item.
+ *
+ * Range: 9 - 27 (inclusive).
  */
 
 function hashString(s: string): number {
@@ -13,20 +15,31 @@ function hashString(s: string): number {
   return h;
 }
 
-function getStockLeft(productKey: string, variantKey?: string | number): number {
-  const key = variantKey !== undefined ? `${productKey}::${variantKey}` : productKey;
-  const hash = hashString(key);
-  // Range: 9 - 27 (inclusive) → 19 values
+function getStockFromKey(key: string): number {
+  return (hashString(key) % 19) + 9;
+}
+
+function getStockFromSeeds(seed1: number, seed2: number): number {
+  const hash = ((seed1 * 7919) ^ (seed2 * 104729)) >>> 0;
   return (hash % 19) + 9;
 }
 
 type Props = {
-  productKey: string;
+  productKey?: string;
   variantKey?: string | number;
+  seed1?: number;
+  seed2?: number;
 };
 
-export const LowStockBadge = ({ productKey, variantKey }: Props) => {
-  const stock = getStockLeft(productKey, variantKey);
+export const LowStockBadge = ({ productKey, variantKey, seed1, seed2 }: Props) => {
+  let stock: number;
+  if (productKey !== undefined) {
+    const key = variantKey !== undefined ? `${productKey}::${variantKey}` : productKey;
+    stock = getStockFromKey(key);
+  } else {
+    stock = getStockFromSeeds(seed1 ?? 0, seed2 ?? 0);
+  }
+
   return (
     <div className="flex items-center gap-1.5 mt-2">
       <span className="relative flex h-2 w-2">
