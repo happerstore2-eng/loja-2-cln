@@ -165,20 +165,20 @@ const MindProductPage = () => {
             </div>
 
             {/* Size picker */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="text-[13px] font-bold tracking-wide">Choose your size</div>
+            <div className="bg-card border border-border rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-4">
+                <div className="text-[13px] font-bold tracking-wide uppercase">Choose your size</div>
                 <MindSizeGuide />
               </div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
                 {product.variants.map((v) => (
                   <button
                     key={v.id}
                     onClick={() => setSize(v.id)}
-                    className={`h-11 rounded-2xl border-2 text-[12px] font-bold transition-all ${
+                    className={`h-12 rounded-xl border-2 text-[13px] font-bold transition-all ${
                       size === v.id
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-background hover:border-foreground"
+                        ? "border-foreground bg-foreground text-background shadow-md"
+                        : "border-border bg-background text-foreground hover:border-foreground/60 hover:bg-secondary/40"
                     }`}
                   >
                     {v.title}
