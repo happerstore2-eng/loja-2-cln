@@ -42,15 +42,15 @@ export const StockStatus = () => (
 );
 
 const sizeData = [
-  { us: "4", uk: "3", eu: "36", cm: "22" },
-  { us: "5", uk: "4", eu: "37.5", cm: "23" },
-  { us: "6", uk: "5", eu: "38.5", cm: "24" },
-  { us: "7", uk: "6", eu: "40", cm: "25" },
-  { us: "8", uk: "7", eu: "41", cm: "26" },
-  { us: "9", uk: "8", eu: "42.5", cm: "27" },
-  { us: "10", uk: "9", eu: "44", cm: "28" },
-  { us: "11", uk: "10", eu: "45", cm: "29" },
-  { us: "12", uk: "11", eu: "46", cm: "30" },
+  { us: "4", eu: "36", cm: "22" },
+  { us: "5", eu: "37.5", cm: "23" },
+  { us: "6", eu: "38.5", cm: "24" },
+  { us: "7", eu: "40", cm: "25" },
+  { us: "8", eu: "41", cm: "26" },
+  { us: "9", eu: "42.5", cm: "27" },
+  { us: "10", eu: "44", cm: "28" },
+  { us: "11", eu: "45", cm: "29" },
+  { us: "12", eu: "46", cm: "30" },
 ];
 
 export const SizeGuideButton = () => {
@@ -73,7 +73,6 @@ export const SizeGuideButton = () => {
             <thead>
               <tr className="border-b border-border">
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">US</th>
-                <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">UK</th>
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">EU</th>
                 <th className="py-2 px-3 text-left font-semibold text-xs uppercase tracking-wider">CM</th>
               </tr>
@@ -82,7 +81,6 @@ export const SizeGuideButton = () => {
               {sizeData.map((row) => (
                 <tr key={row.us} className="border-b border-border/50">
                   <td className="py-2 px-3">{row.us}</td>
-                  <td className="py-2 px-3">{row.uk}</td>
                   <td className="py-2 px-3">{row.eu}</td>
                   <td className="py-2 px-3">{row.cm}</td>
                 </tr>

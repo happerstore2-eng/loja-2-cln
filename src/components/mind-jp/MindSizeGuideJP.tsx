@@ -5,15 +5,15 @@ export const MindSizeGuideJP = () => {
   const [open, setOpen] = useState(false);
 
   const sizes = [
-    { us: "4", uk: "3", eu: "36", cm: "22" },
-    { us: "5", uk: "4", eu: "37.5", cm: "23" },
-    { us: "6", uk: "5", eu: "38.5", cm: "24" },
-    { us: "7", uk: "6", eu: "40", cm: "25" },
-    { us: "8", uk: "7", eu: "41", cm: "26" },
-    { us: "9", uk: "8", eu: "42.5", cm: "27" },
-    { us: "10", uk: "9", eu: "43", cm: "27.5" },
-    { us: "11", uk: "10", eu: "44.5", cm: "28.5" },
-    { us: "12", uk: "11", eu: "46", cm: "29.5" },
+    { us: "4", eu: "36", cm: "22" },
+    { us: "5", eu: "37.5", cm: "23" },
+    { us: "6", eu: "38.5", cm: "24" },
+    { us: "7", eu: "40", cm: "25" },
+    { us: "8", eu: "41", cm: "26" },
+    { us: "9", eu: "42.5", cm: "27" },
+    { us: "10", eu: "43", cm: "27.5" },
+    { us: "11", eu: "44.5", cm: "28.5" },
+    { us: "12", eu: "46", cm: "29.5" },
   ];
 
   return (
@@ -54,7 +54,6 @@ export const MindSizeGuideJP = () => {
                   <thead>
                     <tr className="bg-secondary">
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">US</th>
-                      <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">UK</th>
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">EU</th>
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground">CM</th>
                     </tr>
@@ -63,7 +62,6 @@ export const MindSizeGuideJP = () => {
                     {sizes.map((s, i) => (
                       <tr key={i} className={`border-t border-border ${i % 2 === 0 ? "" : "bg-secondary/50"}`}>
                         <td className="px-4 py-3 font-semibold">{s.us}</td>
-                        <td className="px-4 py-3">{s.uk}</td>
                         <td className="px-4 py-3">{s.eu}</td>
                         <td className="px-4 py-3">{s.cm}</td>
                       </tr>
