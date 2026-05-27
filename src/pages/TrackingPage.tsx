@@ -122,6 +122,8 @@ function generateTrackingSteps(orderDate: Date, route: UsRoute): TrackingStep[] 
 }
 
 const TrackingPage = () => {
+  const location = useLocation();
+  const isMind = location.pathname.startsWith("/nike-mind-001");
   const [orderNumber, setOrderNumber] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [trackingData, setTrackingData] = useState<{
@@ -207,7 +209,7 @@ const TrackingPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
-      <Header />
+      {isMind ? <MindHeader /> : <Header />}
       <main className="container mx-auto px-4 lg:px-8 py-12 lg:py-20">
         {/* Header */}
         <div className="text-center mb-10">
