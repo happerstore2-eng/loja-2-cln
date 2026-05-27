@@ -10,6 +10,7 @@ import ProductPage from "./pages/ProductPage.tsx";
 import PolicyPage from "./pages/PolicyPage.tsx";
 import NikeMindPage from "./pages/NikeMindPage.tsx";
 import MindHomePage from "./pages/MindHomePage.tsx";
+import MindProductPage from "./pages/MindProductPage.tsx";
 import NikeMindJPPage from "./pages/NikeMindJPPage.tsx";
 import ExternalProductPage from "./pages/ExternalProductPage.tsx";
 import TrackingPage from "./pages/TrackingPage.tsx";
@@ -51,6 +52,7 @@ const AppContent = () => {
       <Route path="/policies/:slug" element={<PolicyPage />} />
       <Route path="/nike-mind-001" element={<MindHomePage />} />
       <Route path="/nike-mind-001/shop" element={<NikeMindPage />} />
+      <Route path="/nike-mind-001/product/:handle" element={<MindProductPage />} />
       <Route path="/nike-mind-001-jp" element={<NikeMindJPPage />} />
       <Route path="/product/external/:handle" element={<ExternalProductPage />} />
       <Route path="/tracking" element={<TrackingPage />} />
