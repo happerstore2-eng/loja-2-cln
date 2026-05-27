@@ -193,7 +193,7 @@ const MindProductPage = () => {
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}
             </button>
-            <LowStockBadge seed1={product.variants[0].id} seed2={variantId || 1} />
+            <LowStockBadge productKey={product.handle} />
 
             {/* Trust badges */}
             <div className="grid grid-cols-3 gap-2 pt-2">

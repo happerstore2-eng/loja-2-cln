@@ -198,7 +198,7 @@ const NikeMindPage = () => {
                       "Add To Cart"
                     )}
                   </button>
-                  <LowStockBadge seed1={idx} seed2={selectedVariants[idx] || product.variants[0].id} />
+                  <LowStockBadge productKey={product.handle} />
                   <Link
                     to={`/nike-mind-001/product/${product.handle}`}
                     className="block w-full text-center h-[44px] leading-[44px] rounded-2xl border-2 border-border font-bold text-[13px] hover:border-foreground transition-all"
