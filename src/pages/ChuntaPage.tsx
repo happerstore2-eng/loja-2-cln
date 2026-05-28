@@ -258,6 +258,7 @@ const ChuntaPage = () => {
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
   const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
     { color: "white-blue", size: "US 9" },
     { color: "beige-orange", size: "US 9" },
@@ -273,6 +274,13 @@ const ChuntaPage = () => {
   useEffect(() => { detectLocale(); }, [detectLocale]);
   // CHUNTA is always priced in USD — reset stale EUR sessions
   useEffect(() => { if (currency === 'EUR') setCurrency('USD'); }, [currency, setCurrency]);
+
+  // Show floating scroll-to-product button after scrolling
+  useEffect(() => {
+    const onScroll = () => setShowScrollBtn(window.scrollY > 500);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isEur = false;
   const fmt = (amountUsd: number) => `$${amountUsd}`;
@@ -723,6 +731,18 @@ const ChuntaPage = () => {
           </section>
         </div>
       </main>
+
+      {/* Floating scroll-to-top CTA */}
+      {showScrollBtn && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 h-[52px] px-6 rounded-full bg-[rgb(51,136,80)] text-white font-bold text-sm tracking-wide shadow-[0_8px_28px_rgba(51,136,80,0.35)] flex items-center gap-2 animate-soft-pulse"
+        >
+          <Zap className="w-4 h-4" />
+          Shop Chonta — $99
+          <ChevronR className="w-4 h-4 rotate-[-90deg]" />
+        </button>
+      )}
 
       <Footer />
     </div>
