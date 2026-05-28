@@ -20,28 +20,27 @@ const companyLinks = [
 export const Footer = () => {
   return (
     <footer className="bg-footer text-footer-foreground">
-      <div className="container mx-auto px-4 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div className="container mx-auto px-4 lg:px-8 py-10 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Customer Support</h4>
-            <div className="space-y-3 text-sm text-footer-foreground/60">
-              <p>Need help with your order? Our team is here for you.</p>
-              <p>Email: support@pantharisports.com</p>
-              <p className="pt-2 font-semibold text-footer-foreground/80">Business Hours (Eastern Time):</p>
-              <p>Monday to Friday: 9:00 AM – 5:00 PM</p>
-              <p className="text-xs italic">We'll get back to you within 24 hours.</p>
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-4">Customer Support</h4>
+            <div className="space-y-2 text-sm text-footer-foreground/60">
+              <p>Need help? Our team is here for you.</p>
+              <p>support@pantharisports.com</p>
+              <p className="pt-1 font-semibold text-footer-foreground/80">Business Hours (ET):</p>
+              <p>Mon–Fri: 9:00 AM – 5:00 PM</p>
+              <p className="text-xs italic">Reply within 24 hours.</p>
             </div>
           </div>
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Company Information</h4>
-            <div className="space-y-2 text-sm text-footer-foreground/60">
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-4">Company</h4>
+            <div className="space-y-1 text-sm text-footer-foreground/60">
               <p className="font-semibold text-footer-foreground/80">MKT MRQS LLC</p>
               <p>1209 Mountain Road Pl NE, Ste R</p>
               <p>Albuquerque, NM 87110</p>
-              <p>United States</p>
-              <p className="pt-2">EIN: 98-1835099</p>
+              <p className="pt-1">EIN: 98-1835099</p>
             </div>
-            <ul className="space-y-3 mt-6">
+            <ul className="space-y-2 mt-4">
               {companyLinks.map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-sm text-footer-foreground/60 hover:text-footer-foreground transition-colors">
@@ -51,16 +50,16 @@ export const Footer = () => {
               ))}
             </ul>
           </div>
-          <div className="col-span-2 lg:col-span-1">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">Subscribe to our emails</h4>
-            <p className="text-sm text-footer-foreground/60 mb-4">Get exclusive drops & offers.</p>
-            <form onSubmit={(e) => e.preventDefault()} className="flex max-w-sm">
+          <div>
+            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-4">Emails</h4>
+            <p className="text-sm text-footer-foreground/60 mb-3">Get exclusive drops & offers.</p>
+            <form onSubmit={(e) => e.preventDefault()} className="flex">
               <input
                 type="email"
                 placeholder="Email"
-                className="min-w-0 flex-1 px-4 py-2.5 text-sm bg-footer-foreground/10 border border-footer-foreground/20 text-footer-foreground placeholder:text-footer-foreground/40 focus:outline-none rounded-l-full"
+                className="min-w-0 flex-1 px-4 py-2 text-sm bg-footer-foreground/10 border border-footer-foreground/20 text-footer-foreground placeholder:text-footer-foreground/40 focus:outline-none rounded-l-full"
               />
-              <button type="submit" className="shrink-0 px-5 py-2.5 bg-footer-foreground text-footer text-xs uppercase tracking-[0.1em] font-semibold rounded-r-full">
+              <button type="submit" className="shrink-0 px-4 py-2 bg-footer-foreground text-footer text-xs uppercase tracking-[0.1em] font-semibold rounded-r-full">
                 Go
               </button>
             </form>
