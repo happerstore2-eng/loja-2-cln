@@ -1260,11 +1260,12 @@ const RewardBar = ({
                 style={{ background: gradient }}
               >
                 {nextTier.pct}% OFF
-              </span>
+              </span>{" "}
+              on your entire order
             </p>
           ) : (
             <p className="text-[10.5px] font-extrabold leading-tight text-foreground">
-              Max discount unlocked!
+              Max discount unlocked on your entire order!
             </p>
           )}
         </div>
