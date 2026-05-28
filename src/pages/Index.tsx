@@ -61,7 +61,7 @@ const Index = () => {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/chunta" className="inline-flex items-center gap-2 bg-foreground text-background text-xs uppercase tracking-wider font-bold px-6 py-3 rounded-full hover:opacity-90 transition">
-                  Shop Chonta — From $79 <ArrowRight className="w-3.5 h-3.5" />
+                  Shop Chonta — From $99 <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <a href="#features" className="inline-flex items-center gap-2 border border-foreground text-foreground text-xs uppercase tracking-wider font-bold px-6 py-3 rounded-full hover:bg-foreground hover:text-background transition">
                   Learn More
