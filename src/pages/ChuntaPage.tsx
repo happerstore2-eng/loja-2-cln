@@ -432,7 +432,7 @@ const ChuntaPage = () => {
               </p>
 
               <div className="rounded-3xl overflow-hidden mb-5 aspect-square bg-secondary/30">
-                <img src={chuntaFullbody} alt="Chonta biomechanical comfort" className="w-full h-full object-contain" loading="lazy" />
+                <video src={chuntaFeetVideo} autoPlay muted loop playsInline className="w-full h-full object-cover" />
               </div>
 
               <p className="text-sm leading-relaxed text-center mb-5">
