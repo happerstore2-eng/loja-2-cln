@@ -976,12 +976,12 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     }
   }, [isSmartwatch, item.quantity, item.variantId, updateQuantity]);
 
-  const handle = item.product.node.handle || '';
+  const productHandle = item.product.node.handle || '';
   const isSneaker =
     item.product.node.productType === 'Running Shoes' ||
-    handle.startsWith('chunta-') ||
-    handle.startsWith('cloudmax-') ||
-    handle.startsWith('mnd-001');
+    productHandle.startsWith('chunta-') ||
+    productHandle.startsWith('cloudmax-') ||
+    productHandle.startsWith('mnd-001');
   const colorOpt = item.selectedOptions.find(o => o.name === 'Color')?.value;
   const rawVariant = item.variantTitle || '';
   const isPureSize = /^\s*\d+(\.\d+)?\s*(cm)?\s*$/i.test(rawVariant);
