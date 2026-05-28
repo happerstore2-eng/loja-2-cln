@@ -566,19 +566,6 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Video Review */}
-          <section className="py-8 border-t border-border">
-            <div className="text-center mb-5">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
-            </div>
-            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
-              <video src={videoReview} autoPlay muted loop playsInline controls className="w-full h-auto" />
-            </div>
-            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
-          </section>
-
-          {/* Reviews */}
           <section id="reviews" className="py-10 border-t border-border scroll-mt-20">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">REVIEWS</span>
