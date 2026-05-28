@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
 import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId } from '@/lib/checkoutMapping';
+import { trackAddToCart } from '@/lib/fbPixel';
 
 export interface CartItem {
   product: ShopifyProduct;
@@ -81,6 +82,16 @@ export const useCartStore = create<CartStore>()(
               isOpen: true,
             };
           });
+
+          try {
+            trackAddToCart({
+              value: parseFloat(item.price.amount) * item.quantity,
+              currency: item.price.currencyCode || 'USD',
+              contentName: item.product?.node?.title,
+              contentId: item.product?.node?.handle,
+              quantity: item.quantity,
+            });
+          } catch (e) { /* noop */ }
         } catch (error) {
           console.error('Failed to add item:', error);
         } finally {
