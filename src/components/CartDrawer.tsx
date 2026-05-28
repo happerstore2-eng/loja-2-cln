@@ -1216,41 +1216,42 @@ const RewardBar = ({
   glowColor: string;
 }) => {
   return (
-    <div className="mb-3 rounded-2xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 p-3 shadow-sm">
-      <div className="flex items-center gap-2 mb-2">
+    <div className="mb-2 rounded-xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2.5 py-2 shadow-sm">
+      <div className="flex items-center gap-1.5 mb-1.5">
         <div
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white text-sm shadow-md"
-          style={{ background: gradient, boxShadow: `0 4px 12px ${glowColor}` }}
+          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white text-[10px] shadow-sm"
+          style={{ background: gradient, boxShadow: `0 2px 6px ${glowColor}` }}
         >
           {nextTier ? "🏆" : "🎉"}
         </div>
         <div className="min-w-0 flex-1">
           {nextTier ? (
-            <p className="text-[11.5px] font-bold leading-tight text-foreground">
+            <p className="text-[10.5px] font-bold leading-tight text-foreground">
               Add <span className="tabular-nums">{remaining}</span> more pair{remaining > 1 ? "s" : ""} to unlock{" "}
               <span
-                className="inline-block rounded-full px-1.5 py-0.5 text-white text-[10px] font-extrabold align-middle"
+                className="inline-block rounded-full px-1 py-px text-white text-[9px] font-extrabold align-middle"
                 style={{ background: gradient }}
               >
                 {nextTier.pct}% OFF
               </span>
             </p>
           ) : (
-            <p className="text-[11.5px] font-extrabold leading-tight text-foreground">
+            <p className="text-[10.5px] font-extrabold leading-tight text-foreground">
               Max discount unlocked!
             </p>
           )}
         </div>
+        {nextTier && <RewardCountdown gradient={gradient} />}
       </div>
 
-      <div className="relative h-1.5 rounded-full bg-gray-200/80 overflow-hidden">
+      <div className="relative h-1 rounded-full bg-gray-200/80 overflow-hidden">
         <div
           className="absolute inset-y-0 left-0 rounded-full transition-all duration-500 ease-out"
-          style={{ width: `${progress}%`, background: gradient, boxShadow: `0 0 8px ${glowColor}` }}
+          style={{ width: `${progress}%`, background: gradient, boxShadow: `0 0 6px ${glowColor}` }}
         />
       </div>
 
-      <div className="relative h-5 mt-1.5">
+      <div className="relative h-4 mt-1">
         {tiers.map((t, i) => {
           const isReached = reached >= t.pairs;
           return (
@@ -1260,11 +1261,11 @@ const RewardBar = ({
               style={{ left: `${positions[i]}%` }}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full transition-all ${isReached ? "scale-110" : "bg-gray-300"}`}
+                className={`h-1 w-1 rounded-full transition-all ${isReached ? "scale-110" : "bg-gray-300"}`}
                 style={isReached ? { background: gradient } : undefined}
               />
               <span
-                className={`text-[9px] font-bold tabular-nums leading-none ${isReached ? "text-foreground" : "text-muted-foreground/60"}`}
+                className={`text-[8px] font-bold tabular-nums leading-none ${isReached ? "text-foreground" : "text-muted-foreground/60"}`}
               >
                 {t.pct}%
               </span>
@@ -1275,6 +1276,35 @@ const RewardBar = ({
     </div>
   );
 };
+
+/* ── 7-min countdown badge (sessionStorage-persisted) ── */
+const REWARD_TIMER_KEY = "reward_bar_deadline";
+const REWARD_TIMER_MS = 7 * 60 * 1000;
+const RewardCountdown = ({ gradient }: { gradient: string }) => {
+  const [remaining, setRemaining] = useState(REWARD_TIMER_MS);
+  useEffect(() => {
+    let deadline = Number(sessionStorage.getItem(REWARD_TIMER_KEY) || 0);
+    if (!deadline || deadline < Date.now()) {
+      deadline = Date.now() + REWARD_TIMER_MS;
+      sessionStorage.setItem(REWARD_TIMER_KEY, String(deadline));
+    }
+    const tick = () => setRemaining(Math.max(0, deadline - Date.now()));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  const mm = Math.floor(remaining / 60000);
+  const ss = Math.floor((remaining % 60000) / 1000);
+  return (
+    <span
+      className="shrink-0 rounded-full px-1.5 py-0.5 text-white text-[9px] font-extrabold tabular-nums shadow-sm"
+      style={{ background: gradient }}
+    >
+      {String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}
+    </span>
+  );
+};
+
 
 
 
