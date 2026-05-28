@@ -454,7 +454,20 @@ const ChuntaPage = () => {
             </div>
           </section>
 
+          {/* Video Review */}
+          <section className="py-8 border-t border-border">
+            <div className="text-center mb-5">
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
+            </div>
+            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
+              <video src={videoReview} autoPlay muted loop playsInline controls className="w-full h-auto" />
+            </div>
+            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
+          </section>
+
           {/* Pain Relief — Problems Solved */}
+
           <section className="py-12 border-t border-border">
             <div className="text-center mb-7">
               <span className="inline-block bg-orange-100 text-orange-700 text-[10px] font-extrabold uppercase tracking-[0.2em] px-3 py-1 rounded-full">END THE PAIN</span>
@@ -566,17 +579,6 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Video Review */}
-          <section className="py-8 border-t border-border">
-            <div className="text-center mb-5">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
-            </div>
-            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
-              <video src={videoReview} autoPlay muted loop playsInline controls className="w-full h-auto" />
-            </div>
-            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
-          </section>
 
           <section id="reviews" className="py-10 border-t border-border scroll-mt-20">
             <div className="text-center mb-6">
