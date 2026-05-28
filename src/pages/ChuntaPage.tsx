@@ -454,83 +454,57 @@ const ChuntaPage = () => {
             </div>
           </section>
 
-          {/* Video Review */}
-          <section className="py-8 border-t border-border">
-            <div className="text-center mb-5">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
-            </div>
-            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto">
-              <video
-                src={videoReview}
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                className="w-full h-auto"
-              />
-            </div>
-            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap the speaker icon to unmute</p>
-          </section>
-
           {/* Pain Relief — Problems Solved */}
-          <section className="py-10 border-t border-border">
-            <div className="text-center mb-6">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">END THE PAIN</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Say Goodbye to Daily Aches</h2>
-              <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
-                Most everyday shoes weren't built for the human body. Flat soles and zero arch support force your feet, knees and back to absorb shock that should be cushioned.
+          <section className="py-12 border-t border-border">
+            <div className="text-center mb-7">
+              <span className="inline-block bg-orange-100 text-orange-700 text-[10px] font-extrabold uppercase tracking-[0.2em] px-3 py-1 rounded-full">END THE PAIN</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3 leading-[1.05]">Say Goodbye to<br />Daily Aches</h2>
+              <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
+                Flat soles and zero arch support force your body to absorb shock that should be cushioned.
               </p>
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 bg-secondary">
-              <img src={chuntaComfortTech} alt="Chonta comfort tech: memory foam insole, cloud cushioning, breathable knit" className="w-full h-auto object-contain" loading="lazy" />
+              <img src={chuntaComfortTech} alt="Chonta comfort tech" className="w-full h-auto object-contain" loading="lazy" />
             </div>
 
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
-              Chonta was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
+            <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed text-center mb-8">
+              Chonta protects your body from the ground up — absorbing up to <span className="font-bold text-foreground">87% of impact</span> at every step.
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               {[
-                { emoji: "🦵", title: "Leg & Calf Fatigue", problem: "Hard flat soles overwork your calves, leaving legs heavy by midday.", solution: "Cloud cushioning reduces muscle strain by up to 40%, keeping legs fresh." },
-                { emoji: "🦴", title: "Knee Pain", problem: "Each step sends 3-5x your body weight straight into your knee joints.", solution: "Triple-density foam disperses impact, easing the load on your knees." },
+                { emoji: "🦵", title: "Leg & Calf Fatigue", problem: "Hard flat soles overwork your calves, leaving legs heavy by midday.", solution: "Cloud cushioning reduces muscle strain by up to 40%." },
+                { emoji: "🦴", title: "Knee Pain", problem: "Each step sends 3-5x your body weight into your knee joints.", solution: "Triple-density foam disperses impact, easing the load on your knees." },
                 { emoji: "🧘", title: "Lower Back Pain", problem: "Misaligned feet pull on your lower back muscles all day.", solution: "Contoured arch support realigns your stance so your spine sits naturally." },
-              ].map((p, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <div className="flex items-start gap-3 mb-2">
-                    <span className="text-2xl flex-shrink-0">{p.emoji}</span>
-                    <h3 className="font-extrabold text-sm leading-tight pt-0.5">{p.title}</h3>
-                  </div>
-                  <p className="text-[12px] text-muted-foreground leading-relaxed mb-1.5">
-                    <span className="font-bold text-red-600">Problem: </span>{p.problem}
-                  </p>
-                  <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">Chonta: </span>{p.solution}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[
-                { emoji: "🦶", title: "Plantar Fasciitis", problem: "Lack of arch support causes sharp stabbing pain — especially in the morning.", solution: "Memory foam cradles your arch and heel, supporting the fascia as you walk." },
-                { emoji: "🏃", title: "Hip Discomfort", problem: "Poor support creates a slight limp pattern that strains your hips over time.", solution: "Balanced cushioning evens out your gait, freeing your hips to move." },
+                { emoji: "🦶", title: "Plantar Fasciitis", problem: "Lack of arch support causes sharp stabbing pain — especially in the morning.", solution: "Memory foam cradles your arch and heel, supporting the fascia." },
+                { emoji: "🏃", title: "Hip Discomfort", problem: "Poor support creates a slight limp pattern that strains your hips.", solution: "Balanced cushioning evens out your gait, freeing your hips to move." },
                 { emoji: "💨", title: "Swollen Feet & Ankles", problem: "Tight, unsupportive shoes restrict circulation, leaving feet swollen.", solution: "Breathable knit expands with your feet and promotes airflow." },
               ].map((p, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <div className="flex items-start gap-3 mb-2">
-                    <span className="text-2xl flex-shrink-0">{p.emoji}</span>
-                    <h3 className="font-extrabold text-sm leading-tight pt-0.5">{p.title}</h3>
+                <div key={i} className="relative bg-card border border-border rounded-2xl p-5 overflow-hidden shadow-sm">
+                  <div className="absolute -right-4 -top-4 text-7xl opacity-[0.07] select-none">{p.emoji}</div>
+                  <div className="relative flex items-center gap-3 mb-3">
+                    <div className="w-11 h-11 rounded-full bg-secondary flex items-center justify-center text-2xl flex-shrink-0">
+                      {p.emoji}
+                    </div>
+                    <h3 className="font-extrabold text-base leading-tight">{p.title}</h3>
                   </div>
-                  <p className="text-[12px] text-muted-foreground leading-relaxed mb-1.5">
-                    <span className="font-bold text-red-600">Problem: </span>{p.problem}
-                  </p>
-                  <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">Chonta: </span>{p.solution}
-                  </p>
+                  <div className="relative space-y-2.5">
+                    <div className="flex gap-2.5">
+                      <span className="flex-shrink-0 w-1 rounded-full bg-red-400" />
+                      <div className="flex-1">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-red-600 mb-0.5">Problem</p>
+                        <p className="text-[13px] text-muted-foreground leading-relaxed">{p.problem}</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2.5">
+                      <span className="flex-shrink-0 w-1 rounded-full bg-green-500" />
+                      <div className="flex-1">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-green-600 mb-0.5">Chonta Fix</p>
+                        <p className="text-[13px] text-foreground leading-relaxed">{p.solution}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
