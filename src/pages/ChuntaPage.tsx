@@ -732,6 +732,18 @@ const ChuntaPage = () => {
         </div>
       </main>
 
+      {/* Floating scroll-to-top CTA */}
+      {showScrollBtn && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 h-[52px] px-6 rounded-full bg-[rgb(51,136,80)] text-white font-bold text-sm tracking-wide shadow-[0_8px_28px_rgba(51,136,80,0.35)] flex items-center gap-2 animate-soft-pulse"
+        >
+          <Zap className="w-4 h-4" />
+          Shop Chonta — $99
+          <ChevronR className="w-4 h-4 rotate-[-90deg]" />
+        </button>
+      )}
+
       <Footer />
     </div>
   );
