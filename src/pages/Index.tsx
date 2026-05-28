@@ -197,7 +197,7 @@ const Index = () => {
             <h2 className="font-display text-3xl lg:text-5xl tracking-tight mb-4">Ready to walk on clouds?</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-7">Join thousands who upgraded their everyday comfort. 30-day risk-free trial.</p>
             <Link to="/chunta" className="inline-flex items-center gap-2 bg-background text-foreground text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-full hover:opacity-90 transition">
-              Shop Chonta — From $79 <ArrowRight className="w-3.5 h-3.5" />
+              Shop Chonta — From $99 <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>
