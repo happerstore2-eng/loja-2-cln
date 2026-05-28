@@ -29,6 +29,6 @@ export function pickInsoleVariantForShoeSize(shoeSize: string) {
 // Cloud Comfort Socks (6-pack) — one size
 export const SOCKS_HANDLE = "cloud-comfort-socks-6pack";
 export const SOCKS_TITLE = "6x Pairs of Cloud Comfort Socks";
-export const SOCKS_VARIANT_ID = "gid://shopify/ProductVariant/43379292635226";
+export const SOCKS_VARIANT_ID = "gid://shopify/ProductVariant/59563444207697";
 export const SOCKS_PRICE_USD = 12.9;
 export const SOCKS_COMPARE_USD = 36.9;
