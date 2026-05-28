@@ -31,6 +31,8 @@ import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
 import videoReview from "@/assets/video-review.mp4";
 import chuntaReview4 from "@/assets/chunta-review4.png";
+import chuntaReview5 from "@/assets/chunta-review5.png";
+import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 
 const SUNGLASSES_COLORS = [
@@ -377,6 +379,8 @@ const ChuntaPage = () => {
     { name: "Elena R.", text: "I have plantar fasciitis and these are LIFE-CHANGING. The memory foam insole molds perfectly to my arch. Zero pain after walking all day.", date: "April 2026", verified: true, image: chuntaReview2 },
     { name: "Jessica K.", text: "Got the 3-pack for the whole family. My mom (62) says they're the most comfortable shoes she's ever worn. Walking around feels like floating.", date: "March 2026", verified: true, image: chuntaReview3 },
     { name: "Sarah L.", text: "I work retail and used to come home with swollen feet every night. Two weeks in Chonta and that's completely gone. Cannot recommend enough.", date: "February 2026", verified: true, image: chuntaReview4 },
+    { name: "Tyler P.", text: "Unboxing felt premium — the packaging, the colorway, the cushioning. Hands down the comfiest pair I own and they look great with everything.", date: "May 2026", verified: true, image: chuntaReview5 },
+    { name: "Marco D.", text: "Wore them straight out of the box for a full day walking the city. Zero break-in needed, soles feel like clouds. Easily my new daily.", date: "May 2026", verified: true, image: chuntaReview6 },
     { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
     { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. Chonta is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
   ];
