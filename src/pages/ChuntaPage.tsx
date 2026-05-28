@@ -348,7 +348,6 @@ const ChuntaPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <Header />
 
       <main>
