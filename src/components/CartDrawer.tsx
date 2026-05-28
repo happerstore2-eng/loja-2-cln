@@ -1148,38 +1148,22 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
     { pairs: 4, pct: 20 },
     { pairs: 5, pct: 25 },
   ];
-  const currentTier = [...TIERS].reverse().find((t) => chuntaPairs >= t.pairs);
   const nextTier = TIERS.find((t) => chuntaPairs < t.pairs);
-  // Tier positions on bar: 25% / 50% / 75% / 100%
   const positions = [25, 50, 75, 100];
-  // Progress fill based on pairs: 1→0%, 2→25%, 3→50%, 4→75%, 5+→100%
   const progress = Math.min(Math.max(chuntaPairs - 1, 0) * 25, 100);
+  const remaining = nextTier ? nextTier.pairs - chuntaPairs : 0;
 
   return (
-    <div className="mb-2 px-0.5">
-      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
-        {nextTier
-          ? `🏆 Add ${nextTier.pairs - chuntaPairs} more pair${nextTier.pairs - chuntaPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
-          : "🎉 Max discount unlocked!"}
-      </p>
-      <div className="relative h-1 bg-gray-200 rounded-full">
-        <div
-          className="absolute inset-y-0 left-0 bg-foreground rounded-full transition-all"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-      <div className="relative h-3.5 mt-1">
-        {TIERS.map((t, i) => (
-          <span
-            key={i}
-            className={`absolute -translate-x-1/2 text-[9px] font-bold tabular-nums ${chuntaPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
-            style={{ left: `${positions[i]}%` }}
-          >
-            {t.pct}%
-          </span>
-        ))}
-      </div>
-    </div>
+    <RewardBar
+      progress={progress}
+      tiers={TIERS}
+      positions={positions}
+      reached={chuntaPairs}
+      nextTier={nextTier}
+      remaining={remaining}
+      gradient="linear-gradient(90deg, #111 0%, #333 100%)"
+      glowColor="rgba(0,0,0,0.25)"
+    />
   );
 };
 
@@ -1195,34 +1179,103 @@ const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
   const nextTier = TIERS.find((t) => mindPairs < t.pairs);
   const positions = [20, 40, 60, 80, 100];
   const progress = Math.min(Math.max(mindPairs - 1, 0) * 20, 100);
+  const remaining = nextTier ? nextTier.pairs - mindPairs : 0;
 
   return (
-    <div className="mb-2 px-0.5">
-      <p className="text-[11px] font-bold leading-tight text-foreground mb-1.5">
-        {nextTier
-          ? `🏆 Add ${nextTier.pairs - mindPairs} more pair${nextTier.pairs - mindPairs > 1 ? "s" : ""} to unlock ${nextTier.pct}% OFF`
-          : "🎉 Max bundle discount unlocked!"}
-      </p>
-      <div className="relative h-1 bg-gray-200 rounded-full">
+    <RewardBar
+      progress={progress}
+      tiers={TIERS}
+      positions={positions}
+      reached={mindPairs}
+      nextTier={nextTier}
+      remaining={remaining}
+      gradient="linear-gradient(90deg, #389458 0%, #2d7a47 100%)"
+      glowColor="rgba(56,148,88,0.35)"
+    />
+  );
+};
+
+/* ── Shared polished reward bar ── */
+const RewardBar = ({
+  progress,
+  tiers,
+  positions,
+  reached,
+  nextTier,
+  remaining,
+  gradient,
+  glowColor,
+}: {
+  progress: number;
+  tiers: { pairs: number; pct: number }[];
+  positions: number[];
+  reached: number;
+  nextTier: { pairs: number; pct: number } | undefined;
+  remaining: number;
+  gradient: string;
+  glowColor: string;
+}) => {
+  return (
+    <div className="mb-3 rounded-2xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 p-3 shadow-sm">
+      <div className="flex items-center gap-2 mb-2">
         <div
-          className="absolute inset-y-0 left-0 rounded-full transition-all"
-          style={{ width: `${progress}%`, background: "linear-gradient(90deg, #389458, #2d7a47)" }}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white text-sm shadow-md"
+          style={{ background: gradient, boxShadow: `0 4px 12px ${glowColor}` }}
+        >
+          {nextTier ? "🏆" : "🎉"}
+        </div>
+        <div className="min-w-0 flex-1">
+          {nextTier ? (
+            <p className="text-[11.5px] font-bold leading-tight text-foreground">
+              Add <span className="tabular-nums">{remaining}</span> more pair{remaining > 1 ? "s" : ""} to unlock{" "}
+              <span
+                className="inline-block rounded-full px-1.5 py-0.5 text-white text-[10px] font-extrabold align-middle"
+                style={{ background: gradient }}
+              >
+                {nextTier.pct}% OFF
+              </span>
+            </p>
+          ) : (
+            <p className="text-[11.5px] font-extrabold leading-tight text-foreground">
+              Max discount unlocked!
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="relative h-1.5 rounded-full bg-gray-200/80 overflow-hidden">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full transition-all duration-500 ease-out"
+          style={{ width: `${progress}%`, background: gradient, boxShadow: `0 0 8px ${glowColor}` }}
         />
       </div>
-      <div className="relative h-3.5 mt-1">
-        {TIERS.map((t, i) => (
-          <span
-            key={i}
-            className={`absolute -translate-x-1/2 text-[9px] font-bold tabular-nums ${mindPairs >= t.pairs ? "text-foreground" : "text-muted-foreground/60"}`}
-            style={{ left: `${positions[i]}%` }}
-          >
-            {t.pct}%
-          </span>
-        ))}
+
+      <div className="relative h-5 mt-1.5">
+        {tiers.map((t, i) => {
+          const isReached = reached >= t.pairs;
+          return (
+            <div
+              key={i}
+              className="absolute -translate-x-1/2 flex flex-col items-center gap-0.5"
+              style={{ left: `${positions[i]}%` }}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full transition-all ${isReached ? "scale-110" : "bg-gray-300"}`}
+                style={isReached ? { background: gradient } : undefined}
+              />
+              <span
+                className={`text-[9px] font-bold tabular-nums leading-none ${isReached ? "text-foreground" : "text-muted-foreground/60"}`}
+              >
+                {t.pct}%
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 };
+
 
 
 /* ── Main Cart Drawer ── */
