@@ -258,6 +258,7 @@ const ChuntaPage = () => {
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
   const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
     { color: "white-blue", size: "US 9" },
     { color: "beige-orange", size: "US 9" },
@@ -273,6 +274,13 @@ const ChuntaPage = () => {
   useEffect(() => { detectLocale(); }, [detectLocale]);
   // CHUNTA is always priced in USD — reset stale EUR sessions
   useEffect(() => { if (currency === 'EUR') setCurrency('USD'); }, [currency, setCurrency]);
+
+  // Show floating scroll-to-product button after scrolling
+  useEffect(() => {
+    const onScroll = () => setShowScrollBtn(window.scrollY > 500);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isEur = false;
   const fmt = (amountUsd: number) => `$${amountUsd}`;
