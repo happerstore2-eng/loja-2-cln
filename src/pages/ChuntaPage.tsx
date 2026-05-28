@@ -455,48 +455,7 @@ const ChuntaPage = () => {
           </section>
 
           {/* Video Review */}
-          <section className="py-8 border-t border-border">
-            <div className="text-center mb-5">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
-            </div>
-            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto relative">
-              <video
-                ref={(el) => { (window as any).__chuntaVideo = el; }}
-                src={videoReview}
-                loop
-                playsInline
-                controls={false}
-                preload="metadata"
-                className="w-full h-auto"
-                onClick={(e) => {
-                  const v = e.currentTarget;
-                  if (v.paused) {
-                    v.muted = false;
-                    v.play();
-                  } else {
-                    v.pause();
-                  }
-                }}
-              />
-              <button
-                type="button"
-                aria-label="Play video"
-                onClick={(e) => {
-                  const v = (e.currentTarget.previousSibling as HTMLVideoElement);
-                  v.muted = false;
-                  v.play();
-                  (e.currentTarget as HTMLButtonElement).style.display = 'none';
-                }}
-                className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
-              >
-                <span className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center shadow-xl">
-                  <svg viewBox="0 0 24 24" className="w-7 h-7 ml-1 fill-black"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              </button>
-            </div>
-            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap to play with sound</p>
-          </section>
+          <VideoReviewSection videoSrc={videoReview} />
 
           {/* Pain Relief — Problems Solved */}
 
