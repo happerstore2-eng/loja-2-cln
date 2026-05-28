@@ -1,0 +1,91 @@
+/**
+ * Facebook Pixel + Conversions API helper.
+ * Pixel ID is public (safe in code). Access token lives in edge function.
+ */
+import { supabase } from "@/integrations/supabase/client";
+
+export const FB_PIXEL_ID = "2321354768366677";
+
+declare global {
+  interface Window {
+    fbq?: (...args: any[]) => void;
+    _fbq?: any;
+  }
+}
+
+async function sha256(value: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value.trim().toLowerCase()));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function getFbp(): string | undefined {
+  const m = document.cookie.match(/_fbp=([^;]+)/);
+  return m?.[1];
+}
+function getFbc(): string | undefined {
+  const m = document.cookie.match(/_fbc=([^;]+)/);
+  if (m) return m[1];
+  const fbclid = new URLSearchParams(window.location.search).get("fbclid");
+  if (fbclid) return `fb.1.${Date.now()}.${fbclid}`;
+  return undefined;
+}
+
+function genEventId(): string {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+async function sendCAPI(eventName: string, eventId: string, customData: Record<string, any> = {}) {
+  try {
+    const userEmail = (await supabase.auth.getUser()).data.user?.email;
+    const userData: Record<string, string> = {};
+    if (userEmail) userData.em = await sha256(userEmail);
+    const fbp = getFbp();
+    const fbc = getFbc();
+    if (fbp) userData.fbp = fbp;
+    if (fbc) userData.fbc = fbc;
+
+    await supabase.functions.invoke("fb-conversions", {
+      body: {
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: window.location.href,
+        user_data: userData,
+        custom_data: customData,
+      },
+    });
+  } catch (e) {
+    console.warn("[FB CAPI] failed", e);
+  }
+}
+
+export function trackPageView() {
+  const eventId = genEventId();
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "PageView", {}, { eventID: eventId });
+  }
+  void sendCAPI("PageView", eventId);
+}
+
+export function trackAddToCart(params: {
+  value: number;
+  currency: string;
+  contentName?: string;
+  contentId?: string;
+  quantity?: number;
+}) {
+  const eventId = genEventId();
+  const data = {
+    value: params.value,
+    currency: params.currency,
+    content_name: params.contentName,
+    content_ids: params.contentId ? [params.contentId] : undefined,
+    content_type: "product",
+    contents: params.contentId
+      ? [{ id: params.contentId, quantity: params.quantity ?? 1 }]
+      : undefined,
+  };
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "AddToCart", data, { eventID: eventId });
+  }
+  void sendCAPI("AddToCart", eventId, data);
+}
