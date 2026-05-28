@@ -986,8 +986,9 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const rawVariant = item.variantTitle || '';
   const isPureSize = /^\s*\d+(\.\d+)?\s*(cm)?\s*$/i.test(rawVariant);
   const variantLabel = !rawVariant || isPureSize ? '' : rawVariant;
+  const sneakerColor = colorOpt || (variantLabel.includes('-') ? variantLabel.split('-').pop()?.trim() : variantLabel) || '';
   const displayName = isSneaker
-    ? `SNEAKERS — ${colorOpt || variantLabel || item.product.node.title}`
+    ? `SNEAKERS ${sneakerColor}`.trim()
     : item.product.node.title;
 
   return (
