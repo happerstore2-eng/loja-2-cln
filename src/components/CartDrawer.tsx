@@ -981,14 +981,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
       {/* Image */}
       <div className="w-[60px] h-[60px] bg-background overflow-hidden flex-shrink-0 rounded-lg">
         {item.product.node.images?.edges?.[0]?.node && (
-          <img src={item.product.node.images.edges[0].node.url} alt={item.product.node.title} className="w-full h-full object-cover" />
+          <img src={item.product.node.images.edges[0].node.url} alt={item.variantTitle || item.product.node.title} className="w-full h-full object-cover" />
         )}
       </div>
       {/* Details */}
       <div className="flex-1 min-w-0">
         <div className="flex justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <h4 className="font-bold text-sm leading-tight truncate">{item.product.node.title}</h4>
+            <h4 className="font-bold text-sm leading-tight truncate">{item.variantTitle || item.product.node.title}</h4>
             {item.selectedOptions.filter(o =>
               (o.name !== 'Size' || !hasSizeSwitcher) &&
               (o.name !== 'Color' || !hasColorSwitcher) &&
