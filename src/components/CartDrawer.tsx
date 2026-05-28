@@ -988,7 +988,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const variantLabel = !rawVariant || isPureSize ? '' : rawVariant;
   const displayName = isSneaker
     ? `SNEAKERS — ${colorOpt || variantLabel || item.product.node.title}`
-    : (variantLabel || item.product.node.title);
+    : item.product.node.title;
 
   return (
     <div className="flex gap-2.5 p-2 bg-secondary rounded-xl">
