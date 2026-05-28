@@ -433,18 +433,8 @@ const ChuntaPage = () => {
 
                 {/* Size selection */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Size: <span className="text-muted-foreground font-medium normal-case">{selectedSize}</span></label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SIZES.map(s => (
-                      <button
-                        key={s}
-                        onClick={() => setSelectedSize(s)}
-                        className={`text-[11px] font-semibold px-3 py-1.5 rounded-lg border transition-all ${selectedSize === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/30"}`}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
+                  <label className="text-xs font-bold tracking-wider uppercase block">Size:</label>
+                  <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
                 </div>
 
 
