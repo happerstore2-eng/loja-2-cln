@@ -6,7 +6,7 @@
 
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
-  'pantharisportus.com',   // Slot 0
+  'pantharioficialus.com',   // Slot 0
 ];
 
 // Legacy variant IDs saved in persisted carts -> current checkout-store variant IDs
@@ -247,9 +247,9 @@ export function buildCheckoutPermalink(
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
-  // always checkout on pantharisportus.com (same store as MND-001 and CHUNTA).
+  // always checkout on pantharioficialus.com (same store as MND-001 and CHUNTA).
   const PANTHARI_SPORTS_FORCED_VARIANT_IDS = new Set([
-    // New IDs (current pantharisportus.com store — shared with CHUNTA)
+    // New IDs (current pantharioficialus.com store — shared with CHUNTA)
     '59563444535377', // Shipping Protection
     '59563442077777', // Ultra Max Insoles US 5-5.5
     '59563442110545', // Ultra Max Insoles US 6-7
@@ -269,12 +269,12 @@ export function buildCheckoutPermalink(
     return PANTHARI_SPORTS_FORCED_VARIANT_IDS.has(raw);
   });
 
-  // MND-001 + shipping protection / insoles / socks → pantharisportus.com
+  // MND-001 + shipping protection / insoles / socks → pantharioficialus.com
   // CHUNTA, CelluLift and Cloud Max → pantharioficialus.com
   // Others use ptgbrg-4e.
   let domain: string;
   if (hasMndProduct || hasPantharSportsForcedItem) {
-    domain = 'pantharisportus.com';
+    domain = 'pantharioficialus.com';
   } else if (hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
   } else {
