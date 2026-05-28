@@ -732,18 +732,13 @@ const ChuntaPage = () => {
         </div>
       </main>
 
-      {/* Floating scroll-to-top CTA */}
+      {/* Floating scroll-to-product CTA */}
       {showScrollBtn && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 h-[52px] px-6 rounded-full bg-[rgb(51,136,80)] text-white font-bold text-sm tracking-wide shadow-[0_8px_28px_rgba(51,136,80,0.35)] flex items-center gap-2 animate-soft-pulse"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 h-[52px] px-8 rounded-full bg-foreground text-background font-bold text-sm tracking-wide shadow-[0_8px_28px_rgba(0,0,0,0.35)] flex items-center gap-2"
         >
-          <Zap className="w-4 h-4" />
-          <span className="flex items-center gap-2">
-            Shop Now
-            <span className="opacity-90">$99</span>
-            <span className="line-through opacity-50 text-xs">$237</span>
-          </span>
+          Shop Now
           <ChevronR className="w-4 h-4 rotate-[-90deg]" />
         </button>
       )}
