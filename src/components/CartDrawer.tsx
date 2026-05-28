@@ -986,7 +986,10 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const rawVariant = item.variantTitle || '';
   const isPureSize = /^\s*\d+(\.\d+)?\s*(cm)?\s*$/i.test(rawVariant);
   const variantLabel = !rawVariant || isPureSize ? '' : rawVariant;
-  const sneakerColor = colorOpt || (variantLabel.includes('-') ? variantLabel.split('-').pop()?.trim() : variantLabel) || '';
+  const titleColor = item.product.node.title?.includes(' - ')
+    ? item.product.node.title.split(' - ').pop()?.trim()
+    : item.product.node.title;
+  const sneakerColor = colorOpt || titleColor || variantLabel || '';
   const displayName = isSneaker
     ? `SNEAKERS ${sneakerColor}`.trim()
     : item.product.node.title;
