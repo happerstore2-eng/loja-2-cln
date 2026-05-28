@@ -39,14 +39,14 @@ export const Header = () => {
         scrolled ? "shadow-lg" : ""
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8">
+      <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8 relative">
         {/* Mobile menu toggle */}
-        <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
+        <button className="lg:hidden z-10" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
 
-        {/* Logo (no link) */}
-        <div className="flex items-center">
+        {/* Logo — centered */}
+        <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center">
           <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
         </div>
 
