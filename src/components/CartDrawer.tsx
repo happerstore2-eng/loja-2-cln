@@ -1195,6 +1195,33 @@ const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
   );
 };
 
+/* ── Generic Incentive Bar (any cart) ── */
+const GenericIncentiveBar = ({ pairs }: { pairs: number }) => {
+  const TIERS = [
+    { pairs: 2, pct: 10 },
+    { pairs: 3, pct: 15 },
+    { pairs: 4, pct: 20 },
+    { pairs: 5, pct: 25 },
+  ];
+  const nextTier = TIERS.find((t) => pairs < t.pairs);
+  const positions = [25, 50, 75, 100];
+  const progress = Math.min(Math.max(pairs - 1, 0) * 25, 100);
+  const remaining = nextTier ? nextTier.pairs - pairs : 0;
+  if (pairs < 1) return null;
+  return (
+    <RewardBar
+      progress={progress}
+      tiers={TIERS}
+      positions={positions}
+      reached={pairs}
+      nextTier={nextTier}
+      remaining={remaining}
+      gradient="linear-gradient(90deg, #111 0%, #333 100%)"
+      glowColor="rgba(0,0,0,0.25)"
+    />
+  );
+};
+
 /* ── Shared polished reward bar ── */
 const RewardBar = ({
   progress,
