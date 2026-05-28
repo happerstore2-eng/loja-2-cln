@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
@@ -76,6 +76,66 @@ interface UnitSelection {
   color: string;
   size: string;
 }
+
+const VideoReviewSection = ({ videoSrc }: { videoSrc: string }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const handlePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = false;
+    v.play().then(() => setIsPlaying(true)).catch(() => {});
+  };
+
+  const handleToggle = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.muted = false;
+      v.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      v.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  return (
+    <section className="py-8 border-t border-border">
+      <div className="text-center mb-5">
+        <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
+        <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
+      </div>
+      <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto relative">
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          loop
+          playsInline
+          controls={false}
+          preload="metadata"
+          className="w-full h-auto"
+          onClick={handleToggle}
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+        />
+        {!isPlaying && (
+          <button
+            type="button"
+            aria-label="Play video"
+            onClick={handlePlay}
+            className="absolute inset-0 flex items-center justify-center bg-black/30 active:bg-black/40 transition-colors z-10"
+          >
+            <span className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center shadow-xl">
+              <svg viewBox="0 0 24 24" className="w-7 h-7 ml-1 fill-black"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <p className="text-[10px] text-center text-muted-foreground mt-2">{isPlaying ? "Tap video to pause" : "Tap to play with sound"}</p>
+    </section>
+  );
+};
 
 const useCountdown = () => {
   const [time, setTime] = useState({ h: 3, m: 14, s: 52 });
@@ -455,48 +515,7 @@ const ChuntaPage = () => {
           </section>
 
           {/* Video Review */}
-          <section className="py-8 border-t border-border">
-            <div className="text-center mb-5">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Real Customer</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">See Chonta in Action</h2>
-            </div>
-            <div className="rounded-3xl overflow-hidden bg-black max-w-md mx-auto relative">
-              <video
-                ref={(el) => { (window as any).__chuntaVideo = el; }}
-                src={videoReview}
-                loop
-                playsInline
-                controls={false}
-                preload="metadata"
-                className="w-full h-auto"
-                onClick={(e) => {
-                  const v = e.currentTarget;
-                  if (v.paused) {
-                    v.muted = false;
-                    v.play();
-                  } else {
-                    v.pause();
-                  }
-                }}
-              />
-              <button
-                type="button"
-                aria-label="Play video"
-                onClick={(e) => {
-                  const v = (e.currentTarget.previousSibling as HTMLVideoElement);
-                  v.muted = false;
-                  v.play();
-                  (e.currentTarget as HTMLButtonElement).style.display = 'none';
-                }}
-                className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors"
-              >
-                <span className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center shadow-xl">
-                  <svg viewBox="0 0 24 24" className="w-7 h-7 ml-1 fill-black"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-              </button>
-            </div>
-            <p className="text-[10px] text-center text-muted-foreground mt-2">Tap to play with sound</p>
-          </section>
+          <VideoReviewSection videoSrc={videoReview} />
 
           {/* Pain Relief — Problems Solved */}
 
