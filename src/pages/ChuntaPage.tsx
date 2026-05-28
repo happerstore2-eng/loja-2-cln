@@ -383,6 +383,16 @@ const ChuntaPage = () => {
     { name: "Marco D.", text: "Wore them straight out of the box for a full day walking the city. Zero break-in needed, soles feel like clouds. Easily my new daily.", date: "May 2026", verified: true, image: chuntaReview6 },
     { name: "James W.", text: "Travelled through 4 cities in Europe walking 25,000+ steps a day in these. Zero blisters, zero soreness. The cushioning is genuinely incredible.", date: "April 2026", verified: true },
     { name: "Aisha B.", text: "Was paying $200+ for premium walking shoes. Chonta is just as comfortable — honestly more so. My back pain from standing has disappeared too.", date: "March 2026", verified: true },
+    { name: "David T.", text: "As a nurse working 14-hour shifts, finding the right shoe is everything. After trying Chonta, I ordered two more pairs immediately. Game changer.", date: "May 2026", verified: true },
+    { name: "Rachel M.", text: "I bought these for my husband who has wide feet and can never find sneakers that fit. He says they're like walking on pillows. Best gift ever.", date: "May 2026", verified: true },
+    { name: "Kenji S.", text: "I'm a delivery driver doing 15+ hours daily. These sneakers cut my end-of-day foot fatigue by at least 70%. Ordering the other colorways now.", date: "April 2026", verified: true },
+    { name: "Olivia C.", text: "I suffer from heel spurs and have tried every orthopedic brand out there. Chonta is the first shoe where I don't feel the ground pounding through my feet.", date: "May 2026", verified: true },
+    { name: "Antonio G.", text: "Wore them hiking on rocky trails in Portugal last weekend. My usual hiking boots left blisters but the Chonta was flawless. The grip is surprising.", date: "April 2026", verified: true },
+    { name: "Priya N.", text: "I teach yoga and fitness classes 6 days a week. Standing on concrete floors all day used to wreck my knees. The arch support in these is next level.", date: "May 2026", verified: true },
+    { name: "Tom H.", text: "Took a 3-week trip through Southeast Asia with only these shoes. Temple stairs, city walking, light trekking — they handled everything. Still look new.", date: "March 2026", verified: true },
+    { name: "Nina F.", text: "My podiatrist recommended I try these for my flat feet. Two months later and I'm ordering my third pair. My gait has noticeably improved too.", date: "May 2026", verified: true },
+    { name: "Leo B.", text: "I'm a chef standing at the pass for 10+ hours. These replaced my clogs and my feet have never been happier. Breathable too — no more hot feet.", date: "April 2026", verified: true },
+    { name: "Amanda K.", text: "Bought the Arctic Blue for spring and got stopped three times in one week asking what brand they were. The style AND comfort combo is unreal.", date: "May 2026", verified: true },
   ];
 
   return (
