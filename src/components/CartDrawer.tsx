@@ -1173,6 +1173,8 @@ const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
       remaining={remaining}
       gradient="linear-gradient(90deg, #111 0%, #333 100%)"
       glowColor="rgba(0,0,0,0.25)"
+      customMessage="Add 1 more pair for just $59"
+      customMaxMessage="Maximum pairs unlocked!"
     />
   );
 };
