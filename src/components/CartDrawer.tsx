@@ -1468,9 +1468,19 @@ export const CartDrawer = () => {
                   />
                 )}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId).map((item) => (
-                  <CartItem key={item.variantId} item={item} />
-                ))}
+                {(() => {
+                  const visibleItems = items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId);
+                  const firstMainChuntaIdx = visibleItems.findIndex((it) => {
+                    const h = it.product.node.handle || '';
+                    return h.startsWith('chunta-') && it.product.node.productType === 'Running Shoes' && !(it.variantId || '').includes('upsell-');
+                  });
+                  return visibleItems.map((item, idx) => (
+                    <React.Fragment key={item.variantId}>
+                      <CartItem item={item} />
+                      {idx === firstMainChuntaIdx && showChuntaIncentive && <ChuntaOfferTimer />}
+                    </React.Fragment>
+                  ));
+                })()}
                 <ChuntaAchievements useEuro={useEuro} />
                 <UpsellCarousel />
               </div>
