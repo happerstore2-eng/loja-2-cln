@@ -1374,12 +1374,8 @@ export const CartDrawer = () => {
     .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
   const mindDiscount = mindSubtotal * (mindPct / 100);
 
-  // Chunta tier discount applied to chunta shoes subtotal
-  const chuntaPct = chuntaPairs >= 5 ? 25 : chuntaPairs >= 4 ? 20 : chuntaPairs >= 3 ? 15 : chuntaPairs >= 2 ? 10 : 0;
-  const chuntaSubtotal = items
-    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
-    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
-  const chuntaDiscount = chuntaSubtotal * (chuntaPct / 100);
+  // Chunta tier pricing is already encoded per item (main $99, upsell $59)
+  const chuntaDiscount = 0;
   const finalPrice = totalPrice - chuntaDiscount - mindDiscount;
 
   // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
@@ -1397,7 +1393,11 @@ export const CartDrawer = () => {
     let checkoutUrl = getCheckoutUrl();
     const params: string[] = [];
     if (chuntaPairs >= 2) {
-      params.push(`discount=${chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1'}`);
+      const code = chuntaPairs >= 5 ? 'OFFCHONTA5'
+        : chuntaPairs >= 4 ? 'OFFCHONTA4'
+        : chuntaPairs >= 3 ? 'OFFCHONTA3'
+        : 'OFFCHONTA2';
+      params.push(`discount=${code}`);
     } else if (mindPairs >= 2) {
       params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
     }
