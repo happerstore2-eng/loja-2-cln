@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
-import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId } from '@/lib/checkoutMapping';
+import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from '@/lib/checkoutMapping';
 import { trackAddToCart } from '@/lib/fbPixel';
 
 export interface CartItem {
@@ -160,7 +160,13 @@ export const useCartStore = create<CartStore>()(
           const oldVariantId = upsell.variantId || '';
           // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($99)
           const newVariantId = oldVariantId.replace(/upsell-/g, 'main-');
-          const newCheckoutVariantId = (upsell.checkoutVariantId || '').replace(/upsell-/g, 'main-');
+          // Resolve the REAL main Shopify variant for checkout (handle is already the real chunta handle)
+          const handle = upsell.product?.node?.handle || '';
+          const sizeOption = upsell.selectedOptions.find(o => o.name === 'Size');
+          const sizeTitle = sizeOption?.value || upsell.variantTitle || '';
+          const mainCheckoutId = getMainCheckoutVariantId(handle, sizeTitle);
+          const newCheckoutVariantId = mainCheckoutId
+            || (upsell.checkoutVariantId || '').replace(/upsell-/g, 'main-');
           const promoted = {
             ...upsell,
             variantId: newVariantId,
