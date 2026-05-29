@@ -1176,8 +1176,8 @@ const CHUNTA_OFFER_KEY = "chunta_offer_deadline";
 const ChuntaOfferTimer = () => (
   <div className="-mt-1 mb-2 rounded-xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2.5 py-2 shadow-sm">
     <div className="flex items-center justify-between gap-2">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-gray-700 leading-tight">
-        🏆 2nd pair $59
+      <p className="text-[8px] font-bold uppercase tracking-wide text-gray-700 leading-tight whitespace-nowrap">
+        🏆 Add another pair for 40% OFF
       </p>
       <RewardCountdown gradient="linear-gradient(90deg, #111 0%, #333 100%)" />
     </div>
