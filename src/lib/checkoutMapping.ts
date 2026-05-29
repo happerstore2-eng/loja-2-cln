@@ -355,15 +355,8 @@ export function buildCheckoutPermalink(
     return finalUrl;
   }
 
-  // Auto-apply CHUNTA3 coupon when 4+ Chunta sneakers in cart
-  if (hasChuntaProduct) {
-    const chuntaQty = items
-      .filter(i => i.handle?.startsWith('chunta-'))
-      .reduce((sum, i) => sum + i.quantity, 0);
-    if (chuntaQty >= 4) {
-      queryParts.push('discount=CHUNTA3');
-    }
-  }
+  // CHUNTA discount codes are added by the cart drawer (OFFCHONTA2/3/4/5)
+
 
   // Auto-apply MND bundle coupon: 2=10OFF, 3=15OFF, 4=20OFF, 5=25OFF, 6+=30OFF
   if (hasMndProduct) {
