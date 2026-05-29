@@ -1151,31 +1151,19 @@ const CloudMaxIncentiveBar = ({ cloudMaxPairs }: { cloudMaxPairs: number }) => {
 const CHUNTA_OFFER_DURATION_MS = 10 * 60 * 1000; // 10 minutes
 const CHUNTA_OFFER_KEY = "chunta_offer_deadline";
 
-const ChuntaIncentiveBar = ({ chuntaPairs }: { chuntaPairs: number }) => {
-  const TIERS = [
-    { pairs: 2, pct: 10 },
-    { pairs: 3, pct: 15 },
-    { pairs: 4, pct: 20 },
-    { pairs: 5, pct: 25 },
-  ];
-  const nextTier = TIERS.find((t) => chuntaPairs < t.pairs);
-  const positions = [25, 50, 75, 100];
-  const progress = Math.min(Math.max(chuntaPairs - 1, 0) * 25, 100);
-  const remaining = nextTier ? nextTier.pairs - chuntaPairs : 0;
-
+const ChuntaIncentiveBar = () => {
   return (
-    <RewardBar
-      progress={progress}
-      tiers={TIERS}
-      positions={positions}
-      reached={chuntaPairs}
-      nextTier={nextTier}
-      remaining={remaining}
-      gradient="linear-gradient(90deg, #111 0%, #333 100%)"
-      glowColor="rgba(0,0,0,0.25)"
-      customMessage="Add 1 more pair for just $59"
-      customMaxMessage="Maximum pairs unlocked!"
-    />
+    <div className="mb-2 rounded-xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2.5 py-2.5 shadow-sm">
+      <div className="flex items-center gap-2">
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-foreground text-white text-[10px] shadow-sm">
+          🏆
+        </div>
+        <p className="text-[10.5px] font-bold leading-tight text-foreground">
+          Adicione mais um par por apenas $59
+        </p>
+        <RewardCountdown gradient="linear-gradient(90deg, #111 0%, #333 100%)" />
+      </div>
+    </div>
   );
 };
 
@@ -1455,7 +1443,7 @@ export const CartDrawer = () => {
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showChuntaIncentive ? (
-                  <ChuntaIncentiveBar chuntaPairs={chuntaPairs} />
+                  <ChuntaIncentiveBar />
                 ) : showMindIncentive ? (
                   <MindIncentiveBar mindPairs={mindPairs} />
                 ) : showCloudMaxIncentive ? null : (
