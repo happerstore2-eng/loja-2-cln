@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
-import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId } from '@/lib/checkoutMapping';
+import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from '@/lib/checkoutMapping';
 import { trackAddToCart } from '@/lib/fbPixel';
 
 export interface CartItem {
