@@ -419,7 +419,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
               className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative"
             >
               <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
-                $59
+                -{Math.round((1 - UPSELL_PRICE / ORIGINAL) * 100)}%
               </span>
               <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
                 <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
