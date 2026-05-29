@@ -474,6 +474,9 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
         })}
       </div>
       <div className="mt-1.5 space-y-1">
+        <p className="text-[10px] font-bold text-center text-orange-500 uppercase tracking-wide">
+          Don't miss out!
+        </p>
         <InsolesUpsellToggle useEuro={useEuro} />
         <SocksUpsellToggle useEuro={useEuro} />
       </div>
