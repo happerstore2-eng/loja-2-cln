@@ -367,13 +367,8 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
 
   if (available.length === 0) return null;
 
-  const BASE = 99;
-  // Preview discount matches the tier that will be active AFTER adding this upsell pair
-  // Tiers: 2 pairs→10%, 3→15%, 4→20%, 5+→25%
-  const pairsAfterAdd = chuntaInCart + 1;
-  const previewPct =
-    pairsAfterAdd >= 5 ? 25 : pairsAfterAdd >= 4 ? 20 : pairsAfterAdd >= 3 ? 15 : pairsAfterAdd >= 2 ? 10 : 0;
-  const previewPrice = BASE * (1 - previewPct / 100);
+  const UPSELL_PRICE = 59;
+  const ORIGINAL = 99;
 
   return (
     <div className="mb-2">
@@ -381,7 +376,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
         <div className="flex items-center gap-1.5">
           <span className="text-[11px]">🏆</span>
           <span className="text-[9px] font-bold uppercase tracking-widest text-gray-700">
-            Unlock more discounts
+            Adicione mais um par por apenas $59
           </span>
         </div>
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
@@ -404,7 +399,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                     node: {
                       id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
                       title: selectedSize,
-                      price: { amount: String(BASE), currencyCode: "USD" },
+                      price: { amount: String(UPSELL_PRICE), currencyCode: "USD" },
                       compareAtPrice: null,
                       availableForSale: true,
                       selectedOptions: [{ name: "Size", value: selectedSize }],
@@ -413,7 +408,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                 ],
               },
               options: [{ name: "Size", values: [selectedSize] }],
-              priceRange: { minVariantPrice: { amount: String(BASE), currencyCode: "USD" } },
+              priceRange: { minVariantPrice: { amount: String(UPSELL_PRICE), currencyCode: "USD" } },
             },
           } as any;
           const variant = product.node.variants.edges[0].node;
@@ -423,19 +418,17 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
               key={c.id}
               className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative"
             >
-              {previewPct > 0 && (
-                <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
-                  -{previewPct}%
-                </span>
-              )}
+              <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
+                $59
+              </span>
               <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
                 <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <p className="text-[10px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-                  <span className="text-[11px] font-extrabold text-emerald-700">${previewPrice.toFixed(2)}</span>
-                  <span className="text-[9px] text-muted-foreground line-through">${BASE}</span>
+                  <span className="text-[11px] font-extrabold text-emerald-700">${UPSELL_PRICE}</span>
+                  <span className="text-[9px] text-muted-foreground line-through">${ORIGINAL}</span>
                 </div>
                 <button
                   onClick={async () => {
