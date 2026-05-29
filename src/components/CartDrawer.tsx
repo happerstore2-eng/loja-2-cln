@@ -376,7 +376,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
         <div className="flex items-center gap-1.5">
           <span className="text-[11px]">🏆</span>
           <span className="text-[9px] font-bold uppercase tracking-widest text-gray-700">
-            Adicione mais um par por apenas $59
+            Add another pair for only $59
           </span>
         </div>
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
