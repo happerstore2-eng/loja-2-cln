@@ -289,6 +289,31 @@ const CHUNTA_UPSELL_COLORS = [
   { id: "orange", name: "Sunset", image: chuntaOrange, handle: "chunta-flame-red", variantId: "59391001559121" },
 ];
 
+// PROMO product variants ($59 / size) for chunta extra-pair upsell.
+// Keyed by CHUNTA_UPSELL_COLORS id → size → real Shopify numeric variantId.
+const CHUNTA_PROMO_VARIANTS: Record<string, Record<string, string>> = {
+  "white-blue": { // Arctic Blue PROMO
+    "7": "59581619961937", "7.5": "59581619994705", "8": "59581620027473", "8.5": "59581620060241",
+    "9": "59581620093009", "9.5": "59581620125777", "10": "59581620158545", "10.5": "59581620191313",
+    "11": "59581620224081", "11.5": "59581620256849", "12": "59581620289617", "13": "59581620322385",
+  },
+  "beige-orange": { // Flame Red PROMO
+    "7": "59581621305425", "7.5": "59581621338193", "8": "59581621370961", "8.5": "59581621403729",
+    "9": "59581621436497", "9.5": "59581621469265", "10": "59581621502033", "10.5": "59581621534801",
+    "11": "59581621567569", "11.5": "59581621600337", "12": "59581621633105", "13": "59581621665873",
+  },
+  "green": { // Neon Green PROMO
+    "7": "59581622157393", "7.5": "59581622190161", "8": "59581622222929", "8.5": "59581622255697",
+    "9": "59581622288465", "9.5": "59581622321233", "10": "59581622354001", "10.5": "59581622386769",
+    "11": "59581622419537", "11.5": "59581622452305", "12": "59581622485073", "13": "59581622517841",
+  },
+  "mint-purple": { // Blue Ice PROMO
+    "7": "59581624746065", "7.5": "59581624778833", "8": "59581624811601", "8.5": "59581624844369",
+    "9": "59581624877137", "9.5": "59581624909905", "10": "59581624942673", "10.5": "59581624975441",
+    "11": "59581625008209", "11.5": "59581625040977", "12": "59581625073745", "13": "59581625106513",
+  },
+};
+
 const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; tag: string; shopifyVariantId: string }> = [
   { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", tag: "New", shopifyVariantId: "43209147449434" },
   { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", tag: "New", shopifyVariantId: "43209147482202" },
@@ -432,6 +457,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                 </div>
                 <button
                   onClick={async () => {
+                    const promoId = CHUNTA_PROMO_VARIANTS[c.id]?.[selectedSize];
                     await addItem({
                       product,
                       variantId: variant.id,
@@ -440,6 +466,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                       quantity: 1,
                       selectedOptions: variant.selectedOptions || [],
                       isExternalProduct: false,
+                      ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
                     });
                   }}
                   disabled={isLoading}
@@ -1386,13 +1413,7 @@ export const CartDrawer = () => {
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
     const params: string[] = [];
-    if (chuntaPairs >= 2) {
-      const code = chuntaPairs >= 5 ? 'OFFCHONTA5'
-        : chuntaPairs >= 4 ? 'OFFCHONTA4'
-        : chuntaPairs >= 3 ? 'OFFCHONTA3'
-        : 'OFFCHONTA2';
-      params.push(`discount=${code}`);
-    } else if (mindPairs >= 2) {
+    if (mindPairs >= 2) {
       params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
     }
     if (checkoutUrl && params.length) {
