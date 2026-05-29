@@ -208,27 +208,30 @@ function normalizeSize(size: string): string {
 }
 
 /**
+ * Sync resolver: returns the main checkout variant gid for a display handle + size,
+ * or null if no mapping exists. Useful when we need to promote an upsell line to
+ * the main-price variant during cart mutations.
+ */
+export function getMainCheckoutVariantId(
+  displayHandle: string,
+  sizeTitle: string,
+): string | null {
+  const variants = VARIANT_MAP[displayHandle];
+  if (!variants) return null;
+  const normalizedSize = normalizeSize(sizeTitle);
+  const numericId = variants[normalizedSize];
+  if (!numericId) return null;
+  return `gid://shopify/ProductVariant/${numericId}`;
+}
+
+/**
  * Resolves a checkout variant ID from static mapping (no API call).
  */
 export async function resolveCheckoutVariantId(
   displayHandle: string,
   sizeTitle: string,
 ): Promise<string | null> {
-  const variants = VARIANT_MAP[displayHandle];
-  if (!variants) {
-    console.warn(`No checkout mapping for handle: ${displayHandle}`);
-    return null;
-  }
-
-  const normalizedSize = normalizeSize(sizeTitle);
-  const numericId = variants[normalizedSize];
-
-  if (!numericId) {
-    console.warn(`No matching variant for size "${sizeTitle}" in "${displayHandle}"`);
-    return null;
-  }
-
-  return `gid://shopify/ProductVariant/${numericId}`;
+  return getMainCheckoutVariantId(displayHandle, sizeTitle);
 }
 
 /**
