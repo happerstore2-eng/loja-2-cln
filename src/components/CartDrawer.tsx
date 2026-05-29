@@ -971,6 +971,31 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     const newVariant = sizeVariants.find(v => v.size === newSize);
     if (!newVariant) return;
     const qty = item.quantity;
+
+    // Preserve CHUNTA upsell identity ($59) when switching size — otherwise
+    // the item gets re-resolved to the main $99 variant on checkout.
+    const isChuntaUpsell = isChunta && (item.variantId || '').includes('upsell-');
+    if (isChuntaUpsell) {
+      const match = item.variantId.match(/upsell-(.+)-([\d.]+)$/);
+      const colorId = match?.[1];
+      const promoId = colorId ? CHUNTA_PROMO_VARIANTS[colorId]?.[newSize] : undefined;
+      const newVariantId = `gid://shopify/ProductVariant/upsell-${colorId}-${newSize}`;
+      removeItem(item.variantId);
+      await addItem({
+        product: item.product,
+        variantId: newVariantId,
+        variantTitle: newSize,
+        price: item.price,
+        quantity: qty,
+        selectedOptions: item.selectedOptions.map(o =>
+          o.name === 'Size' ? { ...o, value: newSize } : o
+        ),
+        isExternalProduct: false,
+        ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
+      });
+      return;
+    }
+
     removeItem(item.variantId);
     await addItem({
       product: item.product,
