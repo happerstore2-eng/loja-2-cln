@@ -736,16 +736,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const chuntaPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
-  const chuntaPctLine = chuntaPairsAll >= 5 ? 25 : chuntaPairsAll >= 4 ? 20 : chuntaPairsAll >= 3 ? 15 : chuntaPairsAll >= 2 ? 10 : 0;
+  const chuntaPctLine = 0; // pricing already encoded per-item (main $99, upsell $59)
   const mindPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
   const mindPctLine = mindPairsAll >= 6 ? 30 : mindPairsAll >= 5 ? 25 : mindPairsAll >= 4 ? 20 : mindPairsAll >= 3 ? 15 : mindPairsAll >= 2 ? 10 : 0;
-  const price = isChuntaShoeLine && chuntaPctLine > 0
-    ? baseUnitPrice * (1 - chuntaPctLine / 100)
-    : isMindShoeLine && mindPctLine > 0
-      ? baseUnitPrice * (1 - mindPctLine / 100)
-      : baseUnitPrice;
+  const price = isMindShoeLine && mindPctLine > 0
+    ? baseUnitPrice * (1 - mindPctLine / 100)
+    : baseUnitPrice;
   const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
 
