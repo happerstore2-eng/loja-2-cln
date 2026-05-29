@@ -1437,9 +1437,7 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
-                {showChuntaIncentive ? (
-                  <ChuntaIncentiveBar />
-                ) : showMindIncentive ? (
+                {showChuntaIncentive ? null : showMindIncentive ? (
                   <MindIncentiveBar mindPairs={mindPairs} />
                 ) : showCloudMaxIncentive ? null : (
                   <GenericIncentiveBar
