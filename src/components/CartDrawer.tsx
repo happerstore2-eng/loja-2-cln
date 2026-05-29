@@ -1413,13 +1413,7 @@ export const CartDrawer = () => {
   const handleCheckout = () => {
     let checkoutUrl = getCheckoutUrl();
     const params: string[] = [];
-    if (chuntaPairs >= 2) {
-      const code = chuntaPairs >= 5 ? 'OFFCHONTA5'
-        : chuntaPairs >= 4 ? 'OFFCHONTA4'
-        : chuntaPairs >= 3 ? 'OFFCHONTA3'
-        : 'OFFCHONTA2';
-      params.push(`discount=${code}`);
-    } else if (mindPairs >= 2) {
+    if (mindPairs >= 2) {
       params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
     }
     if (checkoutUrl && params.length) {
