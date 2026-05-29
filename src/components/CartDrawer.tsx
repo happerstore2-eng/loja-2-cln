@@ -330,9 +330,10 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
-  // CHUNTA: normalize prices — main shoes $99, upsells use BASE 99 minus tier discount
+  // CHUNTA: main shoe $99, upsell pairs flat $59 (extra pair offer)
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
-    return 99;
+    const isUpsell = (item.variantId || '').includes('upsell-');
+    return isUpsell ? 59 : 99;
   }
   return parseFloat(item.price.amount);
 };
@@ -366,13 +367,8 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
 
   if (available.length === 0) return null;
 
-  const BASE = 99;
-  // Preview discount matches the tier that will be active AFTER adding this upsell pair
-  // Tiers: 2 pairs→10%, 3→15%, 4→20%, 5+→25%
-  const pairsAfterAdd = chuntaInCart + 1;
-  const previewPct =
-    pairsAfterAdd >= 5 ? 25 : pairsAfterAdd >= 4 ? 20 : pairsAfterAdd >= 3 ? 15 : pairsAfterAdd >= 2 ? 10 : 0;
-  const previewPrice = BASE * (1 - previewPct / 100);
+  const UPSELL_PRICE = 59;
+  const ORIGINAL = 99;
 
   return (
     <div className="mb-2">
@@ -380,7 +376,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
         <div className="flex items-center gap-1.5">
           <span className="text-[11px]">🏆</span>
           <span className="text-[9px] font-bold uppercase tracking-widest text-gray-700">
-            Unlock more discounts
+            Adicione mais um par por apenas $59
           </span>
         </div>
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
@@ -403,7 +399,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                     node: {
                       id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
                       title: selectedSize,
-                      price: { amount: String(BASE), currencyCode: "USD" },
+                      price: { amount: String(UPSELL_PRICE), currencyCode: "USD" },
                       compareAtPrice: null,
                       availableForSale: true,
                       selectedOptions: [{ name: "Size", value: selectedSize }],
@@ -412,7 +408,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                 ],
               },
               options: [{ name: "Size", values: [selectedSize] }],
-              priceRange: { minVariantPrice: { amount: String(BASE), currencyCode: "USD" } },
+              priceRange: { minVariantPrice: { amount: String(UPSELL_PRICE), currencyCode: "USD" } },
             },
           } as any;
           const variant = product.node.variants.edges[0].node;
@@ -422,19 +418,17 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
               key={c.id}
               className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative"
             >
-              {previewPct > 0 && (
-                <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
-                  -{previewPct}%
-                </span>
-              )}
+              <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
+                $59
+              </span>
               <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
                 <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <p className="text-[10px] font-extrabold leading-tight truncate">{c.name}</p>
                 <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-                  <span className="text-[11px] font-extrabold text-emerald-700">${previewPrice.toFixed(2)}</span>
-                  <span className="text-[9px] text-muted-foreground line-through">${BASE}</span>
+                  <span className="text-[11px] font-extrabold text-emerald-700">${UPSELL_PRICE}</span>
+                  <span className="text-[9px] text-muted-foreground line-through">${ORIGINAL}</span>
                 </div>
                 <button
                   onClick={async () => {
@@ -742,16 +736,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const chuntaPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
     .reduce((sum, i) => sum + i.quantity, 0);
-  const chuntaPctLine = chuntaPairsAll >= 5 ? 25 : chuntaPairsAll >= 4 ? 20 : chuntaPairsAll >= 3 ? 15 : chuntaPairsAll >= 2 ? 10 : 0;
+  const chuntaPctLine = 0; // pricing already encoded per-item (main $99, upsell $59)
   const mindPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
   const mindPctLine = mindPairsAll >= 6 ? 30 : mindPairsAll >= 5 ? 25 : mindPairsAll >= 4 ? 20 : mindPairsAll >= 3 ? 15 : mindPairsAll >= 2 ? 10 : 0;
-  const price = isChuntaShoeLine && chuntaPctLine > 0
-    ? baseUnitPrice * (1 - chuntaPctLine / 100)
-    : isMindShoeLine && mindPctLine > 0
-      ? baseUnitPrice * (1 - mindPctLine / 100)
-      : baseUnitPrice;
+  const price = isMindShoeLine && mindPctLine > 0
+    ? baseUnitPrice * (1 - mindPctLine / 100)
+    : baseUnitPrice;
   const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
 
@@ -1382,12 +1374,8 @@ export const CartDrawer = () => {
     .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
   const mindDiscount = mindSubtotal * (mindPct / 100);
 
-  // Chunta tier discount applied to chunta shoes subtotal
-  const chuntaPct = chuntaPairs >= 5 ? 25 : chuntaPairs >= 4 ? 20 : chuntaPairs >= 3 ? 15 : chuntaPairs >= 2 ? 10 : 0;
-  const chuntaSubtotal = items
-    .filter((i) => (i.product.node.handle || '').startsWith('chunta-') && i.product.node.productType === 'Running Shoes')
-    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
-  const chuntaDiscount = chuntaSubtotal * (chuntaPct / 100);
+  // Chunta tier pricing is already encoded per item (main $99, upsell $59)
+  const chuntaDiscount = 0;
   const finalPrice = totalPrice - chuntaDiscount - mindDiscount;
 
   // Comparative total: sum of (compareAtPrice || 1.45x unit price) * qty across all items
@@ -1405,7 +1393,11 @@ export const CartDrawer = () => {
     let checkoutUrl = getCheckoutUrl();
     const params: string[] = [];
     if (chuntaPairs >= 2) {
-      params.push(`discount=${chuntaPairs >= 5 ? 'CHUNTA4' : chuntaPairs >= 4 ? 'CHUNTA3' : chuntaPairs >= 3 ? 'CHUNTA2' : 'CHUNTA1'}`);
+      const code = chuntaPairs >= 5 ? 'OFFCHONTA5'
+        : chuntaPairs >= 4 ? 'OFFCHONTA4'
+        : chuntaPairs >= 3 ? 'OFFCHONTA3'
+        : 'OFFCHONTA2';
+      params.push(`discount=${code}`);
     } else if (mindPairs >= 2) {
       params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
     }
