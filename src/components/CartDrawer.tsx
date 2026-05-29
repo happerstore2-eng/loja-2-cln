@@ -457,6 +457,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                 </div>
                 <button
                   onClick={async () => {
+                    const promoId = CHUNTA_PROMO_VARIANTS[c.id]?.[selectedSize];
                     await addItem({
                       product,
                       variantId: variant.id,
@@ -465,6 +466,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
                       quantity: 1,
                       selectedOptions: variant.selectedOptions || [],
                       isExternalProduct: false,
+                      ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
                     });
                   }}
                   disabled={isLoading}
