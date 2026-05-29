@@ -990,20 +990,40 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
       if (promoId) preservedCheckoutVariantId = `gid://shopify/ProductVariant/${promoId}`;
     }
 
+    if (wasChuntaUpsell) {
+      // Bypass removeItem's anti-burla promotion: replace the upsell line in-place.
+      const newSelectedOptions = item.selectedOptions.map(o =>
+        o.name === 'Size' ? { ...o, value: newSize } : o
+      );
+      useCartStore.setState((state) => ({
+        items: state.items.map((it) =>
+          it.variantId === item.variantId
+            ? {
+                ...it,
+                variantId: newVariantId,
+                variantTitle: newVariant.variant.title || newSize,
+                price: { amount: '59', currencyCode: item.price.currencyCode },
+                selectedOptions: newSelectedOptions,
+                quantity: qty,
+                ...(preservedCheckoutVariantId ? { checkoutVariantId: preservedCheckoutVariantId } : {}),
+              }
+            : it
+        ),
+      }));
+      return;
+    }
+
     removeItem(item.variantId);
     await addItem({
       product: item.product,
       variantId: newVariantId,
       variantTitle: newVariant.variant.title || newSize,
-      price: wasChuntaUpsell
-        ? { amount: '59', currencyCode: item.price.currencyCode }
-        : (newVariant.variant.price || item.price),
+      price: newVariant.variant.price || item.price,
       quantity: qty,
       selectedOptions: item.selectedOptions.map(o =>
         o.name === 'Size' ? { ...o, value: newSize } : o
       ),
       isExternalProduct: isChunta ? false : item.isExternalProduct,
-      ...(preservedCheckoutVariantId ? { checkoutVariantId: preservedCheckoutVariantId } : {}),
     });
   };
 
