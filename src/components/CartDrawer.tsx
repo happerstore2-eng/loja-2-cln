@@ -1244,6 +1244,8 @@ const RewardBar = ({
   remaining,
   gradient,
   glowColor,
+  customMessage,
+  customMaxMessage,
 }: {
   progress: number;
   tiers: { pairs: number; pct: number }[];
@@ -1253,6 +1255,8 @@ const RewardBar = ({
   remaining: number;
   gradient: string;
   glowColor: string;
+  customMessage?: string;
+  customMaxMessage?: string;
 }) => {
   return (
     <div className="mb-2 rounded-xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2.5 py-2 shadow-sm">
@@ -1265,24 +1269,29 @@ const RewardBar = ({
         </div>
         <div className="min-w-0 flex-1">
           {nextTier ? (
-            <p className="text-[10.5px] font-bold leading-tight text-foreground">
-              Add <span className="tabular-nums">{remaining}</span> more pair{remaining > 1 ? "s" : ""} to unlock{" "}
-              <span
-                className="inline-block rounded-full px-1 py-px text-white text-[9px] font-extrabold align-middle"
-                style={{ background: gradient }}
-              >
-                {nextTier.pct}% OFF
-              </span>{" "}
-              on your entire order
-            </p>
+            customMessage ? (
+              <p className="text-[10.5px] font-bold leading-tight text-foreground">{customMessage}</p>
+            ) : (
+              <p className="text-[10.5px] font-bold leading-tight text-foreground">
+                Add <span className="tabular-nums">{remaining}</span> more pair{remaining > 1 ? "s" : ""} to unlock{" "}
+                <span
+                  className="inline-block rounded-full px-1 py-px text-white text-[9px] font-extrabold align-middle"
+                  style={{ background: gradient }}
+                >
+                  {nextTier.pct}% OFF
+                </span>{" "}
+                on your entire order
+              </p>
+            )
           ) : (
             <p className="text-[10.5px] font-extrabold leading-tight text-foreground">
-              Max discount unlocked on your entire order!
+              {customMaxMessage || "Max discount unlocked on your entire order!"}
             </p>
           )}
         </div>
         {nextTier && <RewardCountdown gradient={gradient} />}
       </div>
+
 
       <div className="relative h-1 rounded-full bg-gray-200/80 overflow-hidden">
         <div
