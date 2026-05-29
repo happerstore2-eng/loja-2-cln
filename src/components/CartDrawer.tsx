@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift, Tag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -1161,11 +1161,20 @@ const ChuntaIncentiveBar = () => {
         <p className="text-[10.5px] font-bold leading-tight text-foreground">
           Adicione mais um par por apenas $59
         </p>
-        <RewardCountdown gradient="linear-gradient(90deg, #111 0%, #333 100%)" />
       </div>
     </div>
   );
 };
+
+const ChuntaOfferTimer = () => (
+  <div className="-mt-1 mb-2 rounded-xl border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2.5 py-2 shadow-sm">
+    <div className="flex items-center gap-2">
+      <p className="text-[10.5px] font-bold leading-tight text-foreground">⏱ Oferta termina em</p>
+      <RewardCountdown gradient="linear-gradient(90deg, #111 0%, #333 100%)" />
+    </div>
+  </div>
+);
+
 
 /* ── MIND 001 Bundle Bar (2-6 pairs = 10/15/20/25/30% OFF) ── */
 const MindIncentiveBar = ({ mindPairs }: { mindPairs: number }) => {
@@ -1459,9 +1468,19 @@ export const CartDrawer = () => {
                   />
                 )}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                {items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId).map((item) => (
-                  <CartItem key={item.variantId} item={item} />
-                ))}
+                {(() => {
+                  const visibleItems = items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId);
+                  const firstMainChuntaIdx = visibleItems.findIndex((it) => {
+                    const h = it.product.node.handle || '';
+                    return h.startsWith('chunta-') && it.product.node.productType === 'Running Shoes' && !(it.variantId || '').includes('upsell-');
+                  });
+                  return visibleItems.map((item, idx) => (
+                    <React.Fragment key={item.variantId}>
+                      <CartItem item={item} />
+                      {idx === firstMainChuntaIdx && showChuntaIncentive && <ChuntaOfferTimer />}
+                    </React.Fragment>
+                  ));
+                })()}
                 <ChuntaAchievements useEuro={useEuro} />
                 <UpsellCarousel />
               </div>
