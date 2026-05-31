@@ -856,7 +856,43 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
       return;
     }
 
-    // CHUNTA color swap
+    // CHUNTA color swap — preserve upsell identity ($59) if current item is an upsell
+    const isChuntaUpsell = isChunta && (item.variantId || '').includes('upsell-');
+    if (isChuntaUpsell) {
+      const promoId = CHUNTA_PROMO_VARIANTS[newColor.id]?.[sizeVal];
+      const newVariantId = `gid://shopify/ProductVariant/upsell-${newColor.id}-${sizeVal}`;
+      const newProduct: ShopifyProduct = {
+        node: {
+          id: `chunta-upsell-${newColor.id}`,
+          title: `Panthari Ultra-Confort - ${newColor.name}`,
+          description: "Carbon Racing Shoe",
+          handle: newColor.handle,
+          vendor: "PANTHARI",
+          productType: "Running Shoes",
+          tags: ["chunta", "running"],
+          images: { edges: [{ node: { url: newColor.image, altText: newColor.name } }] },
+          variants: { edges: [{ node: { id: newVariantId, title: sizeVal, price: item.price, compareAtPrice: null, availableForSale: true, selectedOptions: [{ name: "Color", value: newColor.name }, { name: "Size", value: sizeVal }] } }] },
+          options: [{ name: "Color", values: [newColor.name] }, { name: "Size", values: [sizeVal] }],
+          priceRange: { minVariantPrice: item.price },
+        },
+      } as any;
+      await addItem({
+        product: newProduct,
+        variantId: newVariantId,
+        variantTitle: sizeVal,
+        price: item.price,
+        quantity: qty,
+        selectedOptions: [
+          { name: "Color", value: newColor.name },
+          { name: "Size", value: sizeVal },
+        ],
+        isExternalProduct: false,
+        ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
+      });
+      return;
+    }
+
+    // CHUNTA color swap (main $99 item)
     const newProduct: ShopifyProduct = {
       node: {
         id: `chunta-${newColor.id}`,
@@ -884,6 +920,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
       ],
     });
   };
+
 
   // Sunglasses color/version switcher
   const isSunglasses = item.product.node.productType === 'Sunglasses' ||
