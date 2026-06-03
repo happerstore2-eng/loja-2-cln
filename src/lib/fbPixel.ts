@@ -88,5 +88,23 @@ export function trackAddToCart(params: {
   if (typeof window.fbq === "function") {
     window.fbq("track", "AddToCart", data, { eventID: eventId });
   }
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track("AddToCart", {
+      value: params.value,
+      currency: params.currency,
+      content_id: params.contentId,
+      content_name: params.contentName,
+      content_type: "product",
+      quantity: params.quantity ?? 1,
+      contents: params.contentId
+        ? [{
+            content_id: params.contentId,
+            content_name: params.contentName,
+            quantity: params.quantity ?? 1,
+            price: params.value,
+          }]
+        : undefined,
+    }, { event_id: eventId });
+  }
   void sendCAPI("AddToCart", eventId, data);
 }
