@@ -57,9 +57,6 @@ const AppContent = () => {
       <Route path="/nike-mind-001-jp" element={<NikeMindJPPage />} />
       <Route path="/product/external/:handle" element={<ExternalProductPage />} />
       <Route path="/tracking" element={<TrackingPage />} />
-      <Route path="/auth" element={<AuthPage />} />
-      <Route path="/account" element={<AccountPage />} />
-      <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
       <Route path="/collection/:slug" element={<CollectionPage />} />
        <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
