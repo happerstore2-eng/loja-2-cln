@@ -9,7 +9,8 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { t } from "@/lib/i18n";
 
 const AuthPage = () => {
-  const [isLogin, setIsLogin] = useState(true);
+  const isLogin = true;
+  const setIsLogin = (_: boolean) => {};
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -161,22 +162,6 @@ const AuthPage = () => {
           </button>
         </form>
 
-        <div className="text-center mt-6">
-          <button
-            onClick={() => {
-              setIsLogin(!isLogin);
-              setError("");
-              setSuccess("");
-            }}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            {isLogin ? (
-              <>Não tem conta? <span className="underline font-medium">Cadastre-se</span></>
-            ) : (
-              <>Já tem conta? <span className="underline font-medium">Entrar</span></>
-            )}
-          </button>
-        </div>
       </main>
       <Footer />
     </div>
