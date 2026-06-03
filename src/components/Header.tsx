@@ -68,13 +68,6 @@ export const Header = () => {
           <button aria-label="Search" className="hover:opacity-70 transition-opacity">
             <Search className="h-5 w-5" />
           </button>
-          <button
-            aria-label="Account"
-            className="hover:opacity-70 transition-opacity"
-            onClick={() => navigate(isLoggedIn ? "/account" : "/auth")}
-          >
-            <User className="h-5 w-5" />
-          </button>
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
             <Heart className="h-5 w-5" />
           </button>
