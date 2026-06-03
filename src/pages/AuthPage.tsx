@@ -9,7 +9,8 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { t } from "@/lib/i18n";
 
 const AuthPage = () => {
-  const [isLogin, setIsLogin] = useState(true);
+  const isLogin = true;
+  const setIsLogin = (_: boolean) => {};
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
