@@ -194,39 +194,24 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
   </div>
 );
 
-/* ── Size dropdown component ── */
+/* ── Size selector (grid of boxes) ── */
 const SizeDropdown = ({ sizes, selected, onChange }: { sizes: string[]; selected: string; onChange: (s: string) => void }) => {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const handler = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
   return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-background text-sm font-semibold transition-all"
-      >
-        <span>{selected}</span>
-        <svg className={`w-4 h-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-      {open && (
-        <div className="absolute z-20 mt-1 w-full max-h-48 overflow-y-auto rounded-xl border border-border bg-background shadow-lg">
-          {sizes.map(s => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => { onChange(s); setOpen(false); }}
-              className={`w-full text-left px-4 py-2.5 text-sm transition-colors first:rounded-t-xl last:rounded-b-xl ${selected === s ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-secondary"}`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="grid grid-cols-4 gap-2">
+      {sizes.map(s => (
+        <button
+          key={s}
+          type="button"
+          onClick={() => onChange(s)}
+          className={`px-2 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
+            selected === s
+              ? "border-foreground bg-foreground text-background"
+              : "border-border bg-background hover:border-foreground"
+          }`}
+        >
+          {s}
+        </button>
+      ))}
     </div>
   );
 };
