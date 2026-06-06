@@ -59,13 +59,39 @@ async function sendCAPI(eventName: string, eventId: string, customData: Record<s
   }
 }
 
+async function sendTikTokCAPI(eventName: string, eventId: string, properties: Record<string, any> = {}) {
+  try {
+    const userEmail = (await supabase.auth.getUser()).data.user?.email;
+    const userData: Record<string, string> = {};
+    if (userEmail) userData.email = await sha256(userEmail);
+    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
+    if (ttp) userData.ttp = ttp;
+    await supabase.functions.invoke("tiktok-events", {
+      body: {
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: window.location.href,
+        user_data: userData,
+        properties,
+      },
+    });
+  } catch (e) {
+    console.warn("[TikTok Events] failed", e);
+  }
+}
+
 export function trackPageView() {
   const eventId = genEventId();
   if (typeof window.fbq === "function") {
     window.fbq("track", "PageView", {}, { eventID: eventId });
   }
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track("Pageview", {}, { event_id: eventId });
+  }
   void sendCAPI("PageView", eventId);
+  void sendTikTokCAPI("Pageview", eventId);
 }
+
 
 export function trackAddToCart(params: {
   value: number;
@@ -107,4 +133,17 @@ export function trackAddToCart(params: {
     }, { event_id: eventId });
   }
   void sendCAPI("AddToCart", eventId, data);
+  void sendTikTokCAPI("AddToCart", eventId, {
+    value: params.value,
+    currency: params.currency,
+    contents: params.contentId
+      ? [{
+          content_id: params.contentId,
+          content_name: params.contentName,
+          quantity: params.quantity ?? 1,
+          price: params.value,
+        }]
+      : undefined,
+  });
 }
+
