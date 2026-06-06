@@ -616,10 +616,20 @@ const UpsellCarousel = () => {
           return;
         }
 
-        // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells
+        // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells at flat $79
         if (hasMindItems || isOnMindPage) {
-          const externalUpsells: ShopifyProduct[] = externalProducts
-            .map(p => externalProductToShopifyFormat(p));
+          const externalUpsells: ShopifyProduct[] = externalProducts.map(p => {
+            const formatted: any = externalProductToShopifyFormat(p);
+            formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => ({
+              node: {
+                ...e.node,
+                price: { amount: "79.00", currencyCode: "USD" },
+                compareAtPrice: { amount: String(p.compareAt), currencyCode: "USD" },
+              },
+            }));
+            formatted.node.priceRange = { minVariantPrice: { amount: "79.00", currencyCode: "USD" } };
+            return formatted as ShopifyProduct;
+          });
           setProducts(externalUpsells);
           return;
         }
