@@ -423,42 +423,187 @@ const ChuntaPage = () => {
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
-
-                {/* Color selection */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Color: <span className="text-muted-foreground font-medium normal-case">{color.name}</span></label>
-                  <div className="flex gap-2">
-                    {COLORS.map(c => (
-                      <button
-                        key={c.id}
-                        onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
-                        className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
-                      >
-                        <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
+                {/* Bundle Selector */}
+                <div className="space-y-2 pt-1">
+                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your bundle</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {BUNDLES.map(b => {
+                      const active = selectedBundle === b.id;
+                      const perPair = Math.round(b.price / b.qty);
+                      return (
+                        <button
+                          key={b.id}
+                          onClick={() => setSelectedBundle(b.id)}
+                          className={`relative text-left rounded-xl border-2 p-3 transition-all ${active ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5 shadow-md" : "border-border bg-background hover:border-foreground/30"}`}
+                        >
+                          {b.tag && (
+                            <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">{b.tag}</span>
+                          )}
+                          <p className="text-[11px] font-extrabold uppercase tracking-wide">{b.label}</p>
+                          <p className="text-lg font-extrabold mt-0.5">${b.price}</p>
+                          <p className="text-[10px] text-muted-foreground line-through">${b.compareAt}</p>
+                          <p className="text-[9px] text-muted-foreground mt-0.5">${perPair}/pair</p>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Size selection */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Size:</label>
-                  <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
+                {/* Per-pair color + size selectors */}
+                <div className="space-y-2 pt-1">
+                  <label className="text-xs font-bold tracking-wider uppercase block">
+                    {bundle.qty === 1 ? "Pick color & size" : `Customize your ${bundle.qty} pairs`}
+                  </label>
+                  {bundle.qty === 1 ? (
+                    <>
+                      <div className="flex gap-2 flex-wrap">
+                        {COLORS.map(c => (
+                          <button
+                            key={c.id}
+                            onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
+                            className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
+                            aria-label={c.name}
+                          >
+                            <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                      <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
+                    </>
+                  ) : (
+                    <div className="space-y-2">
+                      {Array.from({ length: bundle.qty }).map((_, idx) => (
+                        <UnitSelector
+                          key={idx}
+                          unitIndex={idx}
+                          selection={unitSelections[idx]}
+                          onChange={(s) => {
+                            setUnitSelections(prev => {
+                              const next = [...prev];
+                              next[idx] = s;
+                              if (idx === 0) { setSelectedColor(s.color); setSelectedSize(s.size); setColorPicked(true); }
+                              return next;
+                            });
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
 
+                {/* Inline One-Click Upsells */}
+                <div className="space-y-2 pt-1">
+                  <label className="text-xs font-bold tracking-wider uppercase block flex items-center gap-2">
+                    <Gift className="w-3.5 h-3.5 text-orange-600" /> Add to your order
+                  </label>
 
-                <button
-                  onClick={handleAddToCart}
-                  disabled={loading}
-                  className="w-full h-[56px] rounded-2xl bg-[rgb(51,136,80)] text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
-                >
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
-                    <>
-                      <Zap className="w-4 h-4" />
-                      Add to Cart
-                    </>
+                  {/* Sunglasses upsell */}
+                  <div className={`rounded-xl border-2 transition-all overflow-hidden ${addSunglasses ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}>
+                    <button
+                      type="button"
+                      onClick={() => setAddSunglasses(v => !v)}
+                      className="w-full flex items-center gap-3 p-3 text-left"
+                    >
+                      <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
+                        <img src={SUNGLASSES_COLORS.find(s => s.id === sunglassesColor)!.image} alt="Sunglasses" className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[13px] font-extrabold leading-tight">Add Running Sunglasses</p>
+                        <p className="text-[11px] text-muted-foreground">UV400 · Polarized</p>
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="text-sm font-extrabold text-emerald-700">$59</span>
+                          <span className="text-[10px] text-muted-foreground line-through">$99</span>
+                          <span className="text-[9px] font-bold text-orange-600 bg-orange-100 px-1 rounded">-40%</span>
+                        </div>
+                      </div>
+                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSunglasses ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
+                        {addSunglasses ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
+                      </div>
+                    </button>
+                    {addSunglasses && (
+                      <div className="px-3 pb-3 flex gap-2">
+                        {SUNGLASSES_COLORS.map(s => (
+                          <button
+                            key={s.id}
+                            onClick={(e) => { e.stopPropagation(); setSunglassesColor(s.id); }}
+                            className={`flex-1 rounded-lg border-2 p-1.5 transition-all ${sunglassesColor === s.id ? "border-foreground" : "border-border"}`}
+                          >
+                            <div className="aspect-square rounded bg-secondary overflow-hidden mb-1">
+                              <img src={s.image} alt={s.name} className="w-full h-full object-cover" />
+                            </div>
+                            <p className="text-[9px] font-bold text-center">{s.name}</p>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Free Smartwatch (only with 2+ pairs) */}
+                  {bundle.qty >= 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setAddSmartwatch(v => !v)}
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addSmartwatch ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
+                    >
+                      <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
+                        <img src={smartwatchPro} alt="Smartwatch" className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[13px] font-extrabold leading-tight">Premium Smartwatch</p>
+                        <p className="text-[11px] text-muted-foreground">Free gift with 2+ pairs</p>
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="text-sm font-extrabold text-emerald-700">FREE</span>
+                          <span className="text-[10px] text-muted-foreground line-through">$129</span>
+                        </div>
+                      </div>
+                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSmartwatch ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
+                        {addSmartwatch ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
+                      </div>
+                    </button>
                   )}
-                </button>
+
+                  {/* Shipping Protection */}
+                  <button
+                    type="button"
+                    onClick={() => setAddShippingProtection(v => !v)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addShippingProtection ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
+                  >
+                    <div className="w-14 h-14 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
+                      <ShieldCheck className="w-7 h-7 text-blue-600" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-extrabold leading-tight">Shipping Protection</p>
+                      <p className="text-[11px] text-muted-foreground">Insure against loss, theft & damage</p>
+                      <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-sm font-extrabold">$8.90</span>
+                        <span className="text-[10px] text-muted-foreground">Recommended</span>
+                      </div>
+                    </div>
+                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addShippingProtection ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
+                      {addShippingProtection ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
+                    </div>
+                  </button>
+                </div>
+
+                {/* Total + Buy Now */}
+                <div className="pt-2 border-t border-border space-y-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">Total</span>
+                    <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
+                  </div>
+                  <button
+                    onClick={handleBuyNow}
+                    disabled={loading}
+                    className="w-full h-[56px] rounded-2xl bg-[rgb(51,136,80)] text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
+                  >
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
+                      <>
+                        <Zap className="w-4 h-4" />
+                        Buy Now — Secure Checkout
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 <LowStockBadge seed1={88} seed2={13} />
 
@@ -467,6 +612,7 @@ const ChuntaPage = () => {
                   <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Authentic Product</span>
                   <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Money-Back Guarantee</span>
                 </div>
+
               </div>
             </div>
           </div>
