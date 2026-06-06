@@ -5,6 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { MND_001_PROMO_79_VARIANTS } from "@/lib/checkoutMapping";
 import { formatPrice } from "@/lib/currency";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
@@ -620,13 +621,19 @@ const UpsellCarousel = () => {
         if (hasMindItems || isOnMindPage) {
           const externalUpsells: ShopifyProduct[] = externalProducts.map(p => {
             const formatted: any = externalProductToShopifyFormat(p);
-            formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => ({
-              node: {
-                ...e.node,
-                price: { amount: "79.00", currencyCode: "USD" },
-                compareAtPrice: { amount: String(p.compareAt), currencyCode: "USD" },
-              },
-            }));
+            const promoMap = MND_001_PROMO_79_VARIANTS[p.handle];
+            formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => {
+              const sizeOpt = e.node.selectedOptions?.find((o: any) => o.name === 'Size');
+              const promoId = promoMap?.[sizeOpt?.value];
+              return {
+                node: {
+                  ...e.node,
+                  ...(promoId ? { id: `gid://shopify/ProductVariant/${promoId}` } : {}),
+                  price: { amount: "79.00", currencyCode: "USD" },
+                  compareAtPrice: { amount: String(p.compareAt), currencyCode: "USD" },
+                },
+              };
+            });
             formatted.node.priceRange = { minVariantPrice: { amount: "79.00", currencyCode: "USD" } };
             return formatted as ShopifyProduct;
           });
