@@ -205,6 +205,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 12': 47954674614530,
       'US 13': 47954674647298,
     },
+  ],
   'mnd-001-green': [
     // Slot 0 — pantharisportus.com IDs
     {
