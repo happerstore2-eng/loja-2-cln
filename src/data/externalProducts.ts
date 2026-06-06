@@ -63,7 +63,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Black Chrome is a statement in stealth luxury. Featuring a glossy black leather upper with metallic chrome swoosh detailing, this sneaker commands attention with its dark, premium finish. Built for those who appreciate understated power.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 128,
+    price: 99,
     compareAt: 208,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
