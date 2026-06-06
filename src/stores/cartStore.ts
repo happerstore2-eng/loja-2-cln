@@ -183,6 +183,34 @@ export const useCartStore = create<CartStore>()(
           newItems = newItems.map((it, idx) => (idx === chuntaUpsellIdx ? promoted : it));
         }
 
+        // Anti-burla MND 001: se sobrou só upsells PROMO ($79), promove o primeiro
+        // ao preço cheio ($99) para o cliente não burlar removendo o tênis principal.
+        const isMndShoe = (i: typeof newItems[number]) => {
+          const h = i.product?.node?.handle || '';
+          return h.startsWith('mnd-001');
+        };
+        const isMndPromo = (i: typeof newItems[number]) => {
+          const raw = (i.checkoutVariantId || '').replace('gid://shopify/ProductVariant/', '');
+          return isMndShoe(i) && (PROMO_79_ID_SET.has(raw) || i.price?.amount === '79.00' || i.price?.amount === '79');
+        };
+        const isMndMain = (i: typeof newItems[number]) => isMndShoe(i) && !isMndPromo(i);
+
+        const hasFullMndShoe = newItems.some(isMndMain);
+        const mndPromoIdx = newItems.findIndex(isMndPromo);
+
+        if (!hasFullMndShoe && mndPromoIdx !== -1) {
+          const upsell = newItems[mndPromoIdx];
+          const handle = upsell.product?.node?.handle || '';
+          const sizeOption = upsell.selectedOptions.find(o => o.name === 'Size');
+          const sizeTitle = sizeOption?.value || upsell.variantTitle || '';
+          const mainId = getRotatedMndVariantId(handle, sizeTitle) || getMainCheckoutVariantId(handle, sizeTitle);
+          const promoted = {
+            ...upsell,
+            checkoutVariantId: mainId ? `gid://shopify/ProductVariant/${mainId}` : upsell.checkoutVariantId,
+            price: { ...upsell.price, amount: '99.00' },
+          };
+          newItems = newItems.map((it, idx) => (idx === mndPromoIdx ? promoted : it));
+        }
 
         set({ items: newItems });
       },
