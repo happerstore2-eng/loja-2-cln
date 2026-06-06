@@ -27,6 +27,9 @@ import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
+import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
+import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
+import shippingProtectionImg from "@/assets/shipping-protection.webp";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
@@ -35,6 +38,7 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
 
 const SUNGLASSES_COLORS = [
   { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
@@ -253,8 +257,8 @@ const ChuntaPage = () => {
   ]);
 
   // Inline upsells (one-click toggles)
-  const [addSunglasses, setAddSunglasses] = useState(false);
-  const [sunglassesColor, setSunglassesColor] = useState("white");
+  const [addSocks, setAddSocks] = useState(false);
+  const [addInsoles, setAddInsoles] = useState(false);
   const [addSmartwatch, setAddSmartwatch] = useState(true); // free gift, on by default
   const [addShippingProtection, setAddShippingProtection] = useState(true);
 
@@ -292,10 +296,12 @@ const ChuntaPage = () => {
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
 
   // Total with upsells
-  const sunglassesPrice = 59;
+  const socksPrice = 12.9;
+  const insolesPrice = 18.9;
   const shippingProtPrice = 8.9;
   const upsellTotal =
-    (addSunglasses ? sunglassesPrice : 0) +
+    (addSocks ? socksPrice : 0) +
+    (addInsoles ? insolesPrice : 0) +
     (addShippingProtection ? shippingProtPrice : 0);
   const grandTotal = bundle.price + upsellTotal;
 
@@ -317,13 +323,22 @@ const ChuntaPage = () => {
         items.push({ checkoutVariantId: variantId, quantity: 1, handle });
       }
 
-      // Sunglasses upsell
-      if (addSunglasses) {
-        const sg = SUNGLASSES_COLORS.find(s => s.id === sunglassesColor)!;
+      // 6x Cloud Comfort Socks upsell
+      if (addSocks) {
         items.push({
-          checkoutVariantId: `gid://shopify/ProductVariant/${sg.variantId}`,
+          checkoutVariantId: SOCKS_VARIANT_ID,
           quantity: 1,
-          handle: `chunta-sunglasses-${sg.id}`,
+          handle: "cloud-comfort-socks-6pack",
+        });
+      }
+
+      // Ultra Max Comfort Insoles upsell (auto-pick size from main selection)
+      if (addInsoles) {
+        const ins = pickInsoleVariantForShoeSize(selectedSize);
+        items.push({
+          checkoutVariantId: ins.variantId,
+          quantity: 1,
+          handle: "4d-cloud-comfort-insoles",
         });
       }
 
@@ -497,46 +512,51 @@ const ChuntaPage = () => {
                     <Gift className="w-3.5 h-3.5 text-orange-600" /> Add to your order
                   </label>
 
-                  {/* Sunglasses upsell */}
-                  <div className={`rounded-xl border-2 transition-all overflow-hidden ${addSunglasses ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}>
-                    <button
-                      type="button"
-                      onClick={() => setAddSunglasses(v => !v)}
-                      className="w-full flex items-center gap-3 p-3 text-left"
-                    >
-                      <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
-                        <img src={SUNGLASSES_COLORS.find(s => s.id === sunglassesColor)!.image} alt="Sunglasses" className="w-full h-full object-cover" />
+                  {/* 6x Cloud Comfort Socks one-click upsell */}
+                  <button
+                    type="button"
+                    onClick={() => setAddSocks(v => !v)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addSocks ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
+                  >
+                    <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
+                      <img src={cloudComfortSocksImg} alt="6x Cloud Comfort Socks" className="w-full h-full object-contain" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-extrabold leading-tight">6x Pairs of Cloud Comfort Socks</p>
+                      <p className="text-[11px] text-muted-foreground">Breathable cushioned — One size fits all</p>
+                      <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-sm font-extrabold text-emerald-700">$12.90</span>
+                        <span className="text-[10px] text-muted-foreground line-through">$36.90</span>
+                        <span className="text-[9px] font-bold text-orange-600 bg-orange-100 px-1 rounded">-65%</span>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-extrabold leading-tight">Add Running Sunglasses</p>
-                        <p className="text-[11px] text-muted-foreground">UV400 · Polarized</p>
-                        <div className="flex items-baseline gap-1.5 mt-0.5">
-                          <span className="text-sm font-extrabold text-emerald-700">$59</span>
-                          <span className="text-[10px] text-muted-foreground line-through">$99</span>
-                          <span className="text-[9px] font-bold text-orange-600 bg-orange-100 px-1 rounded">-40%</span>
-                        </div>
+                    </div>
+                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSocks ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
+                      {addSocks ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
+                    </div>
+                  </button>
+
+                  {/* Ultra Max Comfort Insoles one-click upsell */}
+                  <button
+                    type="button"
+                    onClick={() => setAddInsoles(v => !v)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addInsoles ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
+                  >
+                    <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
+                      <img src={insolesUltraMaxImg} alt="Ultra Max Comfort Insoles" className="w-full h-full object-cover" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-extrabold leading-tight">Ultra Max Comfort Insoles</p>
+                      <p className="text-[11px] text-muted-foreground">4D cloud foam — sized to your pick</p>
+                      <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-sm font-extrabold text-emerald-700">$18.90</span>
+                        <span className="text-[10px] text-muted-foreground line-through">$59.00</span>
+                        <span className="text-[9px] font-bold text-orange-600 bg-orange-100 px-1 rounded">-68%</span>
                       </div>
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSunglasses ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
-                        {addSunglasses ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
-                      </div>
-                    </button>
-                    {addSunglasses && (
-                      <div className="px-3 pb-3 flex gap-2">
-                        {SUNGLASSES_COLORS.map(s => (
-                          <button
-                            key={s.id}
-                            onClick={(e) => { e.stopPropagation(); setSunglassesColor(s.id); }}
-                            className={`flex-1 rounded-lg border-2 p-1.5 transition-all ${sunglassesColor === s.id ? "border-foreground" : "border-border"}`}
-                          >
-                            <div className="aspect-square rounded bg-secondary overflow-hidden mb-1">
-                              <img src={s.image} alt={s.name} className="w-full h-full object-cover" />
-                            </div>
-                            <p className="text-[9px] font-bold text-center">{s.name}</p>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                    </div>
+                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addInsoles ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
+                      {addInsoles ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
+                    </div>
+                  </button>
 
                   {/* Free Smartwatch (only with 2+ pairs) */}
                   {bundle.qty >= 2 && (
@@ -568,8 +588,8 @@ const ChuntaPage = () => {
                     onClick={() => setAddShippingProtection(v => !v)}
                     className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addShippingProtection ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
                   >
-                    <div className="w-14 h-14 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                      <ShieldCheck className="w-7 h-7 text-blue-600" />
+                    <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
+                      <img src={shippingProtectionImg} alt="Shipping Protection" className="w-full h-full object-contain" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-extrabold leading-tight">Shipping Protection</p>
