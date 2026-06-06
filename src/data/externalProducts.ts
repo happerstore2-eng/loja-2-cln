@@ -43,7 +43,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Geode Teal is our newest drop — a striking teal upper fades into a luminous mint sole, accented by signature yellow massage nodes. Sculpted EVA construction delivers cloud-soft step-in feel with bold, head-turning color.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 135,
+    price: 99,
     compareAt: 287,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
     badge: "NEW",
