@@ -1480,17 +1480,10 @@ export const CartDrawer = () => {
   const showCompare = totalSavings > 0;
 
   const handleCheckout = () => {
-    let checkoutUrl = getCheckoutUrl();
-    const params: string[] = [];
-    if (mindPairs >= 2) {
-      params.push(`discount=${mindPairs >= 4 ? 'MIND4' : mindPairs >= 3 ? 'MIND3' : 'MIND2'}`);
-    }
-    if (checkoutUrl && params.length) {
-      const sep = checkoutUrl.includes('?') ? '&' : '?';
-      checkoutUrl = `${checkoutUrl}${sep}${params.join('&')}`;
-    }
+    const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) window.location.href = checkoutUrl;
   };
+
 
 
   return (
