@@ -27,6 +27,9 @@ import smartwatchGift from "@/assets/smartwatch-gift.png";
 import sunglassesWhite from "@/assets/sunglasses-white.png";
 import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
+import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
+import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
+import shippingProtectionImg from "@/assets/shipping-protection.webp";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
@@ -35,6 +38,7 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
 
 const SUNGLASSES_COLORS = [
   { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
