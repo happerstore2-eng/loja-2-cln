@@ -82,7 +82,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "Ignite your style with the MND-001 Solar Red. A vibrant solar red upper paired with bold black swoosh accents creates an eye-catching silhouette. The white midsole provides contrast and cushioning for all-day comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 126,
+    price: 99,
     compareAt: 219,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
