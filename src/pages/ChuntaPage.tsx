@@ -492,12 +492,12 @@ const ChuntaPage = () => {
                   </label>
                   {bundle.qty === 1 ? (
                     <>
-                      <div className="flex gap-2 flex-wrap">
+                      <div className="grid grid-cols-5 gap-2">
                         {COLORS.map(c => (
                           <button
                             key={c.id}
                             onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
-                            className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
+                            className={`aspect-square rounded-2xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-lg scale-[1.02]" : "border-border hover:border-foreground/30"}`}
                             aria-label={c.name}
                           >
                             <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
