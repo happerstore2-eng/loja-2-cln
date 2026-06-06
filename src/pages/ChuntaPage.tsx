@@ -35,12 +35,6 @@ import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
 
-const SUNGLASSES_COLORS = [
-  { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
-  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "43209147482202" },
-  { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
-];
-
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
   'DE','FR','IT','ES','PT','NL','BE','AT','FI','IE','GR','LU','SK','SI','EE','LV','LT','MT','CY','HR',
