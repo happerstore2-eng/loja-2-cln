@@ -256,6 +256,28 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
 };
 
 /**
+ * Promo $79 upsell variant IDs for Mind 001 colorways.
+ * Used by the cart drawer "Add another pair — only $79" upsell card.
+ * Maps display handle → size title → numeric variant ID on pantharisportus.com.
+ */
+export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {
+  'mnd-001-white': {
+    'US 7': 47954680119554,
+    'US 7.5': 47954680152322,
+    'US 8': 47954680185090,
+    'US 8.5': 47954680217858,
+    'US 9': 47954680250626,
+    'US 9.5': 47954680283394,
+    'US 10': 47954680316162,
+    'US 10.5': 47954680348930,
+    'US 11': 47954680381698,
+    'US 11.5': 47954680414466,
+    'US 12': 47954680447234,
+    'US 13': 47954680480002,
+  },
+};
+
+/**
  * Returns the currently active rotation slot index for a given handle.
  * Rotates every 30 minutes based on UTC epoch.
  */
