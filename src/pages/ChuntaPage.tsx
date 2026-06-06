@@ -313,6 +313,10 @@ const ChuntaPage = () => {
     (addInsoles ? insolesPrice : 0) +
     (addShippingProtection ? shippingProtPrice : 0);
   const grandTotal = bundle.price + upsellTotal;
+  const grandCompareAt = bundle.compareAt +
+    (addSocks ? 36.90 : 0) +
+    (addInsoles ? 59.00 : 0) +
+    (addShippingProtection ? shippingProtPrice : 0);
 
   const handleBuyNow = async () => {
     setLoading(true);
@@ -586,7 +590,10 @@ const ChuntaPage = () => {
                 <div className="pt-2 border-t border-border space-y-2">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">Total</span>
-                    <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-sm text-muted-foreground line-through">${grandCompareAt.toFixed(2)}</span>
+                      <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
+                    </div>
                   </div>
                   <button
                     onClick={handleBuyNow}
