@@ -133,4 +133,17 @@ export function trackAddToCart(params: {
     }, { event_id: eventId });
   }
   void sendCAPI("AddToCart", eventId, data);
+  void sendTikTokCAPI("AddToCart", eventId, {
+    value: params.value,
+    currency: params.currency,
+    contents: params.contentId
+      ? [{
+          content_id: params.contentId,
+          content_name: params.contentName,
+          quantity: params.quantity ?? 1,
+          price: params.value,
+        }]
+      : undefined,
+  });
 }
+
