@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR, Plus } from "lucide-react";
 import { buildCheckoutPermalink, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { toast } from "sonner";
-import smartwatchPro from "@/assets/smartwatch-gift.png";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -23,10 +22,6 @@ import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import chuntaFeetVideo from "@/assets/chunta-feet-video.mov";
-import smartwatchGift from "@/assets/smartwatch-gift.png";
-import sunglassesWhite from "@/assets/sunglasses-white.png";
-import sunglassesPink from "@/assets/sunglasses-pink.png";
-import sunglassesBlack from "@/assets/sunglasses-black.png";
 import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 import shippingProtectionImg from "@/assets/shipping-protection.webp";
