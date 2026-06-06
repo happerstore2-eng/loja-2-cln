@@ -590,7 +590,10 @@ const ChuntaPage = () => {
                 <div className="pt-2 border-t border-border space-y-2">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">Total</span>
-                    <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-sm text-muted-foreground line-through">${grandCompareAt.toFixed(2)}</span>
+                      <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
+                    </div>
                   </div>
                   <button
                     onClick={handleBuyNow}
