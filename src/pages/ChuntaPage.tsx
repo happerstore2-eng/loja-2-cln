@@ -33,7 +33,11 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
+import {
+  pickChuntaInsoleVariantForShoeSize,
+  CHUNTA_SOCKS_6X_VARIANT_ID,
+  CHUNTA_SHIPPING_PROTECTION_VARIANT_ID,
+} from "@/lib/chuntaUpsellVariants";
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
@@ -339,7 +343,7 @@ const ChuntaPage = () => {
       // 6x Cloud Comfort Socks upsell
       if (addSocks) {
         items.push({
-          checkoutVariantId: SOCKS_VARIANT_ID,
+          checkoutVariantId: CHUNTA_SOCKS_6X_VARIANT_ID,
           quantity: 1,
           handle: "cloud-comfort-socks-6pack",
         });
@@ -347,7 +351,7 @@ const ChuntaPage = () => {
 
       // Ultra Max Comfort Insoles upsell (auto-pick size from main selection)
       if (addInsoles) {
-        const ins = pickInsoleVariantForShoeSize(selectedSize);
+        const ins = pickChuntaInsoleVariantForShoeSize(selectedSize);
         items.push({
           checkoutVariantId: ins.variantId,
           quantity: 1,
@@ -355,10 +359,10 @@ const ChuntaPage = () => {
         });
       }
 
-      // Shipping Protection (Chonta store variant — adjust id if different)
+      // Shipping Protection (Chunta store)
       if (addShippingProtection) {
         items.push({
-          checkoutVariantId: `gid://shopify/ProductVariant/59563444535377`,
+          checkoutVariantId: CHUNTA_SHIPPING_PROTECTION_VARIANT_ID,
           quantity: 1,
           handle: "chunta-shipping-protection",
         });
