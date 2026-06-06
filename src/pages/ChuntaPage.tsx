@@ -275,7 +275,6 @@ const ChuntaPage = () => {
   // Inline upsells (one-click toggles)
   const [addSocks, setAddSocks] = useState(false);
   const [addInsoles, setAddInsoles] = useState(false);
-  const [addSmartwatch, setAddSmartwatch] = useState(true); // free gift, on by default
   const [addShippingProtection, setAddShippingProtection] = useState(true);
 
   const countdown = useCountdown();
@@ -355,15 +354,6 @@ const ChuntaPage = () => {
           checkoutVariantId: ins.variantId,
           quantity: 1,
           handle: "4d-cloud-comfort-insoles",
-        });
-      }
-
-      // Free smartwatch gift (only with 2+ pairs)
-      if (addSmartwatch && bundle.qty >= 2) {
-        items.push({
-          checkoutVariantId: `gid://shopify/ProductVariant/43208643117146`,
-          quantity: 1,
-          handle: "chunta-smartwatch",
         });
       }
 
@@ -575,29 +565,6 @@ const ChuntaPage = () => {
                   </button>
 
                   {/* Free Smartwatch (only with 2+ pairs) */}
-                  {bundle.qty >= 2 && (
-                    <button
-                      type="button"
-                      onClick={() => setAddSmartwatch(v => !v)}
-                      className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addSmartwatch ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
-                    >
-                      <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
-                        <img src={smartwatchPro} alt="Smartwatch" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-extrabold leading-tight">Premium Smartwatch</p>
-                        <p className="text-[11px] text-muted-foreground">Free gift with 2+ pairs</p>
-                        <div className="flex items-baseline gap-1.5 mt-0.5">
-                          <span className="text-sm font-extrabold text-emerald-700">FREE</span>
-                          <span className="text-[10px] text-muted-foreground line-through">$129</span>
-                        </div>
-                      </div>
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSmartwatch ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
-                        {addSmartwatch ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
-                      </div>
-                    </button>
-                  )}
-
                   {/* Shipping Protection */}
                   <button
                     type="button"
