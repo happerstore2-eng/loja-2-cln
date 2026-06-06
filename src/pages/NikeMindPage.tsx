@@ -12,7 +12,7 @@ import { MindBenefits } from "@/components/mind/MindBenefits";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
-import { MindColorFilter } from "@/components/mind/MindColorFilter";
+
 import { MindLookbook } from "@/components/mind/MindLookbook";
 import { MindFAQ } from "@/components/mind/MindFAQ";
 import { MindNewsletter } from "@/components/mind/MindNewsletter";
@@ -83,11 +83,12 @@ const NikeMindPage = () => {
   const ratings = ["5.0", "5.0", "4.9", "4.9", "5.0", "4.9"];
 
   const handleAddToCart = async (productIdx: number) => {
-    const variantId = selectedVariants[productIdx];
-    if (!variantId) return;
     const product = externalProducts[productIdx];
+    const variantId = selectedVariants[productIdx] || product.variants[0]?.id;
+    if (!variantId) return;
     const variant = product.variants.find(v => v.id === variantId);
     if (!variant) return;
+
 
     const shopifyFormat = externalProductToShopifyFormat(product);
     setLoadingIdx(productIdx);
@@ -122,8 +123,8 @@ const NikeMindPage = () => {
           </h2>
         </div>
 
-        {/* Color filter */}
-        <MindColorFilter />
+
+
 
         {/* Size guide button */}
         <div id="sizes" className="flex justify-center mb-10 scroll-mt-24">
@@ -192,7 +193,7 @@ const NikeMindPage = () => {
                   </div>
                   <button
                     onClick={() => handleAddToCart(idx)}
-                    disabled={!selectedVariants[idx] || loadingIdx === idx}
+                    disabled={loadingIdx === idx}
                     className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
