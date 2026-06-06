@@ -23,6 +23,12 @@ import geodeTeal3 from "@/assets/mnd001/geode-teal-3.png";
 import geodeTeal4 from "@/assets/mnd001/geode-teal-4.png";
 import geodeTeal5 from "@/assets/mnd001/geode-teal-5.png";
 
+import blue1 from "@/assets/mnd001/blue-1.png";
+import blue2 from "@/assets/mnd001/blue-2.png";
+import blue3 from "@/assets/mnd001/blue-3.png";
+import blue4 from "@/assets/mnd001/blue-4.png";
+import blue5 from "@/assets/mnd001/blue-5.png";
+
 export interface ExternalProduct {
   handle: string;
   title: string;
