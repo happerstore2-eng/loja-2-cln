@@ -234,10 +234,10 @@ const NikeMindPage = () => {
               Shop the Collection
             </a>
 
-            <div className="inline-flex items-center gap-2 bg-secondary text-foreground text-sm font-bold px-4 py-2 rounded-full mb-10">
+            <a href="#reviews" className="inline-flex items-center gap-2 bg-secondary text-foreground text-sm font-bold px-4 py-2 rounded-full mb-10 hover:bg-foreground hover:text-background transition-colors cursor-pointer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span>4.9 · 8,392 reviews</span>
-            </div>
+            </a>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
               <div className="flex items-start gap-3">
