@@ -619,9 +619,15 @@ const UpsellCarousel = () => {
 
         // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells at flat $79
         if (hasMindItems || isOnMindPage) {
+          // Alias map: page handle → PROMO_79 key
+          const promoHandleAlias: Record<string, string> = {
+            'mnd-001-solar-red': 'mnd-001-red',
+            'mnd-001-light-smoke-grey': 'mnd-001-grey',
+          };
           const externalUpsells: ShopifyProduct[] = externalProducts.map(p => {
             const formatted: any = externalProductToShopifyFormat(p);
-            const promoMap = MND_001_PROMO_79_VARIANTS[p.handle];
+            const promoKey = promoHandleAlias[p.handle] || p.handle;
+            const promoMap = MND_001_PROMO_79_VARIANTS[promoKey];
             formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => {
               const sizeOpt = e.node.selectedOptions?.find((o: any) => o.name === 'Size');
               const promoId = promoMap?.[sizeOpt?.value];
