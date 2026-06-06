@@ -43,7 +43,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Geode Teal is our newest drop — a striking teal upper fades into a luminous mint sole, accented by signature yellow massage nodes. Sculpted EVA construction delivers cloud-soft step-in feel with bold, head-turning color.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 135,
+    price: 99,
     compareAt: 287,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
     badge: "NEW",
@@ -63,7 +63,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Black Chrome is a statement in stealth luxury. Featuring a glossy black leather upper with metallic chrome swoosh detailing, this sneaker commands attention with its dark, premium finish. Built for those who appreciate understated power.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 128,
+    price: 99,
     compareAt: 208,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
     variants: [
@@ -82,7 +82,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "Ignite your style with the MND-001 Solar Red. A vibrant solar red upper paired with bold black swoosh accents creates an eye-catching silhouette. The white midsole provides contrast and cushioning for all-day comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 126,
+    price: 99,
     compareAt: 219,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
     variants: [
@@ -101,7 +101,7 @@ export const externalProducts: ExternalProduct[] = [
     description: "The MND-001 Light Smoke Grey is effortless versatility. A clean smoke grey mesh upper with white swoosh detailing offers a refined, everyday aesthetic. Lightweight construction and Air cushioning deliver cloud-like comfort.",
     vendor: "Nike Mind",
     productType: "Sneakers",
-    price: 129,
+    price: 99,
     compareAt: 205,
     images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
     variants: [
