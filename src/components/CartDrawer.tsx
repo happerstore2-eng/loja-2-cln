@@ -685,21 +685,15 @@ const UpsellCarousel = () => {
           const isGift = p.node.productType === "Gift" || price === 0;
           const useEuro = shouldShowCartInGbp(cartItems) || p.node.handle?.startsWith('cloudmax-');
 
-          // Mind 001 preview discount: tier activated by adding this pair
           const isMindUpsell = (p.node.tags?.includes('mnd-001') || (p.node.handle || '').startsWith('mnd-001-')) && hasMindMain;
-          const mindPairsNow = cartItems
-            .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
-            .reduce((s, i) => s + i.quantity, 0);
-          const mindPairsAfter = mindPairsNow + 1;
-          const mindPreviewPct = mindPairsAfter >= 6 ? 30 : mindPairsAfter >= 5 ? 25 : mindPairsAfter >= 4 ? 20 : mindPairsAfter >= 3 ? 15 : mindPairsAfter >= 2 ? 10 : 0;
-          const mindPreviewPrice = price * (1 - mindPreviewPct / 100);
           const compareUnit = variantCompare > price ? variantCompare : Math.round(price * 1.45);
+          const discountPctBadge = compareUnit > price ? Math.round((1 - price / compareUnit) * 100) : 0;
 
           return (
             <div key={p.node.id} className="flex-shrink-0 w-[140px] snap-start bg-background border border-border rounded-xl overflow-hidden relative">
-              {isMindUpsell && mindPreviewPct > 0 && (
+              {isMindUpsell && discountPctBadge > 0 && (
                 <span className="absolute top-1 left-1 z-10 text-[9px] font-extrabold bg-orange-600 text-white px-1.5 py-0.5 rounded">
-                  -{mindPreviewPct}%
+                  -{discountPctBadge}%
                 </span>
               )}
               <div className="w-full aspect-square bg-secondary overflow-hidden">
@@ -710,14 +704,9 @@ const UpsellCarousel = () => {
                 <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
                   {isGift ? (
                     <span className="text-[10px] font-bold text-orange-600">FREE</span>
-                  ) : isMindUpsell ? (
-                    <>
-                      <span className="text-[11px] font-extrabold text-emerald-700">{formatCartPrice(mindPreviewPrice, useEuro)}</span>
-                      <span className="text-[9px] text-muted-foreground line-through">{formatCartPrice(compareUnit, useEuro)}</span>
-                    </>
                   ) : (
                     <>
-                      <span className="text-[10px] font-bold">{formatCartPrice(price, useEuro)}</span>
+                      <span className="text-[11px] font-extrabold text-emerald-700">{formatCartPrice(price, useEuro)}</span>
                       {compareUnit > price && (
                         <span className="text-[9px] text-muted-foreground line-through">{formatCartPrice(compareUnit, useEuro)}</span>
                       )}
