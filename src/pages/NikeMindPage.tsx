@@ -157,10 +157,10 @@ const NikeMindPage = () => {
 
               {/* Card body */}
               <div className="p-5 flex flex-col flex-1 gap-3">
-                <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  <span>{ratings[idx]} {reviewCounts[idx]}</span>
-                </div>
+                <a href="#reviews" className="flex items-center gap-2 text-muted-foreground text-sm font-medium hover:text-foreground transition-colors cursor-pointer w-fit">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="text-amber-500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span className="underline-offset-2 hover:underline">{ratings[idx]} {reviewCounts[idx]}</span>
+                </a>
                 <Link to={`/nike-mind-001/product/${product.handle}`} className="hover:underline underline-offset-4">
                   <h3 className="text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
                 </Link>
@@ -234,10 +234,10 @@ const NikeMindPage = () => {
               Shop the Collection
             </a>
 
-            <div className="inline-flex items-center gap-2 bg-secondary text-foreground text-sm font-bold px-4 py-2 rounded-full mb-10">
+            <a href="#reviews" className="inline-flex items-center gap-2 bg-secondary text-foreground text-sm font-bold px-4 py-2 rounded-full mb-10 hover:bg-foreground hover:text-background transition-colors cursor-pointer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span>4.9 · 8,392 reviews</span>
-            </div>
+            </a>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
               <div className="flex items-start gap-3">
