@@ -12,7 +12,7 @@ import { MindBenefits } from "@/components/mind/MindBenefits";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
-import { MindColorFilter } from "@/components/mind/MindColorFilter";
+
 import { MindLookbook } from "@/components/mind/MindLookbook";
 import { MindFAQ } from "@/components/mind/MindFAQ";
 import { MindNewsletter } from "@/components/mind/MindNewsletter";
