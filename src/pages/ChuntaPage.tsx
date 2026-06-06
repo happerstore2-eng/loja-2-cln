@@ -257,8 +257,8 @@ const ChuntaPage = () => {
   ]);
 
   // Inline upsells (one-click toggles)
-  const [addSunglasses, setAddSunglasses] = useState(false);
-  const [sunglassesColor, setSunglassesColor] = useState("white");
+  const [addSocks, setAddSocks] = useState(false);
+  const [addInsoles, setAddInsoles] = useState(false);
   const [addSmartwatch, setAddSmartwatch] = useState(true); // free gift, on by default
   const [addShippingProtection, setAddShippingProtection] = useState(true);
 
@@ -296,10 +296,12 @@ const ChuntaPage = () => {
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
 
   // Total with upsells
-  const sunglassesPrice = 59;
+  const socksPrice = 12.9;
+  const insolesPrice = 18.9;
   const shippingProtPrice = 8.9;
   const upsellTotal =
-    (addSunglasses ? sunglassesPrice : 0) +
+    (addSocks ? socksPrice : 0) +
+    (addInsoles ? insolesPrice : 0) +
     (addShippingProtection ? shippingProtPrice : 0);
   const grandTotal = bundle.price + upsellTotal;
 
