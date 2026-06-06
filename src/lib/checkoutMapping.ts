@@ -230,7 +230,23 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 13': 47954677432578,
     },
   ],
-};
+  'mnd-001-red': [
+    // Slot 0 — pantharisportus.com IDs
+    {
+      'US 7': 47954629853442,
+      'US 7.5': 47954629886210,
+      'US 8': 47954629918978,
+      'US 8.5': 47954629951746,
+      'US 9': 47954629984514,
+      'US 9.5': 47954630017282,
+      'US 10': 47954630050050,
+      'US 10.5': 47954630082818,
+      'US 11': 47954630115586,
+      'US 11.5': 47954630148354,
+      'US 12': 47954630181122,
+      'US 13': 47954630213890,
+    },
+  ],
 
 /**
  * Returns the currently active rotation slot index for a given handle.
