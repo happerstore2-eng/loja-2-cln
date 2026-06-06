@@ -123,8 +123,8 @@ const NikeMindPage = () => {
           </h2>
         </div>
 
-        {/* Color filter */}
-        <MindColorFilter />
+
+
 
         {/* Size guide button */}
         <div id="sizes" className="flex justify-center mb-10 scroll-mt-24">
