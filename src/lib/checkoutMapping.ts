@@ -6,7 +6,7 @@
 
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
-  'pantharioficialus.com',   // Slot 0
+  'pantharisportus.com',   // Slot 0
 ];
 
 // Legacy variant IDs saved in persisted carts -> current checkout-store variant IDs
