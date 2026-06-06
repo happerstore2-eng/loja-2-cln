@@ -458,11 +458,10 @@ export function buildCheckoutPermalink(
     '47954698010882', // Ultra Max Insoles US 9.5-10
     '47954698043650', // Ultra Max Insoles US 11-12
     '47954697322754', // 6x Cloud Comfort Socks
-    // Legacy IDs (kept for older persisted carts)
-    '59563444535377',
-    '59563442077777', '59563442110545', '59563442143313',
-    '59563442176081', '59563442208849', '59563442241617',
-    '59563444207697',
+    // Legacy IDs (kept for older persisted carts) — Mind 001 store only.
+    // NOTE: Chunta upsell IDs (5956344..., 5956344420...) intentionally NOT
+    // listed here — they belong to the Chunta store (pantharioficialus.com)
+    // and must route there via hasChuntaProduct, not pantharisportus.com.
     '43077967216730',
     '43379292864602', '43379292897370', '43379292930138',
     '43379292962906', '43379292995674', '43379293028442',
