@@ -193,7 +193,7 @@ const NikeMindPage = () => {
                   </div>
                   <button
                     onClick={() => handleAddToCart(idx)}
-                    disabled={!selectedVariants[idx] || loadingIdx === idx}
+                    disabled={loadingIdx === idx}
                     className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
