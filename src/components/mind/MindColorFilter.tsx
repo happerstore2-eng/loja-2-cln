@@ -2,6 +2,7 @@ import { externalProducts } from "@/data/externalProducts";
 
 const swatches: Record<string, string> = {
   "mnd-001-geode-teal": "#2dd4bf",
+  "mnd-001-blue": "#1e3a8a",
   "mnd-001-black-chrome": "#1a1a1a",
   "mnd-001-light-smoke-grey": "#c7c7c7",
   "mnd-001-solar-red": "#ef4444",
