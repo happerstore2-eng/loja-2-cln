@@ -559,17 +559,9 @@ export function buildCheckoutPermalink(
   // CHUNTA discount codes are added by the cart drawer (OFFCHONTA2/3/4/5)
 
 
-  // Auto-apply MND bundle coupon: 2=10OFF, 3=15OFF, 4=20OFF, 5=25OFF, 6+=30OFF
-  if (hasMndProduct) {
-    const mndQty = items
-      .filter(i => i.handle?.startsWith('mnd-001'))
-      .reduce((sum, i) => sum + i.quantity, 0);
-    if (mndQty >= 6) queryParts.push('discount=30OFF');
-    else if (mndQty === 5) queryParts.push('discount=25OFF');
-    else if (mndQty === 4) queryParts.push('discount=20OFF');
-    else if (mndQty === 3) queryParts.push('discount=15OFF');
-    else if (mndQty === 2) queryParts.push('discount=10OFF');
-  }
+  // MND-001: no automatic discount codes — upsell items already use the
+  // PROMO $79 variants, so applying an extra bundle coupon would double-discount.
+
 
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
   const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
