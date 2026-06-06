@@ -1527,18 +1527,6 @@ export const CartDrawer = () => {
           ) : (
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
-                {showChuntaIncentive || showMindIncentive || showCloudMaxIncentive ? null : (
-                  <GenericIncentiveBar
-                    pairs={items
-                      .filter(
-                        (it) =>
-                          it.variantId !== SHIPPING_PROTECTION.variantId &&
-                          it.variantId !== INSOLES_UPSELL.variantId &&
-                          it.variantId !== SOCKS_UPSELL.variantId,
-                      )
-                      .reduce((sum, it) => sum + it.quantity, 0)}
-                  />
-                )}
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
                 {(() => {
                   const visibleItems = items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId);
