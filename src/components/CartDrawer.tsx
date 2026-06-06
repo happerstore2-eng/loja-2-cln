@@ -623,6 +623,7 @@ const UpsellCarousel = () => {
           const promoHandleAlias: Record<string, string> = {
             'mnd-001-solar-red': 'mnd-001-red',
             'mnd-001-light-smoke-grey': 'mnd-001-grey',
+            'mnd-001-blue': 'mnd-001-black-blue',
           };
           const externalUpsells: ShopifyProduct[] = externalProducts.map(p => {
             const formatted: any = externalProductToShopifyFormat(p);
