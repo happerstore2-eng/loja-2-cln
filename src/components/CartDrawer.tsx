@@ -786,10 +786,10 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   const mindPairsAll = allItems
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
-  const mindPctLine = mindPairsAll >= 6 ? 30 : mindPairsAll >= 5 ? 25 : mindPairsAll >= 4 ? 20 : mindPairsAll >= 3 ? 15 : mindPairsAll >= 2 ? 10 : 0;
-  const price = isMindShoeLine && mindPctLine > 0
-    ? baseUnitPrice * (1 - mindPctLine / 100)
-    : baseUnitPrice;
+  // No in-cart bundle discount for MND: each pair is already priced individually
+  // (main $99 / upsell $79). Keeps the first pair at its full original price.
+  const mindPctLine = 0;
+  const price = baseUnitPrice;
   const baseLineTotal = baseUnitPrice * item.quantity;
   const lineTotal = price * item.quantity;
 
