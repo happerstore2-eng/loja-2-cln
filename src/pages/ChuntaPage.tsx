@@ -199,24 +199,45 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
   </div>
 );
 
-/* ── Size selector (grid of boxes) ── */
+/* ── Size selector (collapsible dropdown box) ── */
 const SizeDropdown = ({ sizes, selected, onChange }: { sizes: string[]; selected: string; onChange: (s: string) => void }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, []);
   return (
-    <div className="grid grid-cols-4 gap-2">
-      {sizes.map(s => (
-        <button
-          key={s}
-          type="button"
-          onClick={() => onChange(s)}
-          className={`px-2 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
-            selected === s
-              ? "border-foreground bg-foreground text-background"
-              : "border-border bg-background hover:border-foreground"
-          }`}
-        >
-          {s}
-        </button>
-      ))}
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 border-border bg-background text-sm font-bold hover:border-foreground transition-all"
+      >
+        <span>Size: <span className="font-extrabold">{selected}</span></span>
+        <ChevronR className={`w-4 h-4 transition-transform ${open ? "rotate-90" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute z-30 left-0 right-0 mt-2 rounded-xl border-2 border-border bg-background shadow-xl p-2 grid grid-cols-4 gap-2 max-h-64 overflow-auto">
+          {sizes.map(s => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => { onChange(s); setOpen(false); }}
+              className={`px-2 py-2.5 rounded-lg border text-xs font-semibold transition-all ${
+                selected === s
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-background hover:border-foreground"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -225,14 +246,14 @@ const SizeDropdown = ({ sizes, selected, onChange }: { sizes: string[]; selected
 const UnitSelector = ({ unitIndex, selection, onChange }: { unitIndex: number; selection: UnitSelection; onChange: (s: UnitSelection) => void }) => {
   const color = COLORS.find(c => c.id === selection.color)!;
   return (
-    <div className="bg-secondary/50 border border-border rounded-xl p-3 space-y-2">
+    <div className="bg-secondary/50 border border-border rounded-xl p-3 space-y-2.5">
       <p className="text-xs font-bold">Pair {unitIndex + 1}: <span className="text-muted-foreground font-medium">{color.name} · {selection.size}</span></p>
-      <div className="flex gap-1.5">
+      <div className="grid grid-cols-5 gap-2">
         {COLORS.map(c => (
           <button
             key={c.id}
             onClick={() => onChange({ ...selection, color: c.id })}
-            className={`w-9 h-9 rounded-lg overflow-hidden border-2 transition-all ${selection.color === c.id ? "border-foreground shadow-sm" : "border-transparent hover:border-foreground/20"}`}
+            className={`aspect-square rounded-xl overflow-hidden border-2 transition-all ${selection.color === c.id ? "border-foreground shadow-md" : "border-transparent hover:border-foreground/20"}`}
           >
             <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
           </button>
