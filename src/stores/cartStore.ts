@@ -1,7 +1,14 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
-import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from '@/lib/checkoutMapping';
+import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
+
+// Flat set of every PROMO $79 variant ID (across colorways/sizes) so we can
+// detect upsell items at checkout time and avoid overwriting them with the
+// $99 main rotation ID.
+const PROMO_79_ID_SET = new Set<string>(
+  Object.values(MND_001_PROMO_79_VARIANTS).flatMap(sizeMap => Object.values(sizeMap).map(String))
+);
 import { trackAddToCart } from '@/lib/fbPixel';
 
 export interface CartItem {
@@ -190,10 +197,15 @@ export const useCartStore = create<CartStore>()(
         const resolvedItems = items.map(item => {
           const handle = item.product?.node?.handle || '';
           if (item.isExternalProduct && handle.startsWith('mnd-001')) {
+            // Preserve PROMO $79 upsell IDs — don't rotate them to the $99 main.
+            const currentRaw = (item.checkoutVariantId || '').replace('gid://shopify/ProductVariant/', '');
+            if (PROMO_79_ID_SET.has(currentRaw)) {
+              return { ...item, handle };
+            }
             const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
             const sizeTitle = sizeOption?.value || item.variantTitle;
             const rotatedId = getRotatedMndVariantId(handle, sizeTitle);
-            console.log('[Checkout] MND rotation:', { handle, sizeTitle, rotatedId, slot: Math.floor(Date.now() / 1_800_000) % 2 });
+            console.log('[Checkout] MND rotation:', { handle, sizeTitle, rotatedId });
             if (rotatedId) {
               return {
                 ...item,
