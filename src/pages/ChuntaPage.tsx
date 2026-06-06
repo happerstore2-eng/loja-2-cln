@@ -245,25 +245,27 @@ const ChuntaPage = () => {
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
   const [loading, setLoading] = useState(false);
-  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
   const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
     { color: "white-blue", size: "US 9" },
     { color: "beige-orange", size: "US 9" },
     { color: "green", size: "US 9" },
   ]);
-  const addItem = useCartStore((s) => s.addItem);
-  
+
+  // Inline upsells (one-click toggles)
+  const [addSunglasses, setAddSunglasses] = useState(false);
+  const [sunglassesColor, setSunglassesColor] = useState("white");
+  const [addSmartwatch, setAddSmartwatch] = useState(true); // free gift, on by default
+  const [addShippingProtection, setAddShippingProtection] = useState(true);
+
   const countdown = useCountdown();
 
   const currency = useLocaleStore((s) => s.currency);
   const setCurrency = useLocaleStore((s) => s.setCurrency);
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);
-  // CHUNTA is always priced in USD — reset stale EUR sessions
   useEffect(() => { if (currency === 'EUR') setCurrency('USD'); }, [currency, setCurrency]);
 
-  // Show floating scroll-to-product button after scrolling
   useEffect(() => {
     const onScroll = () => setShowScrollBtn(window.scrollY > 500);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -288,77 +290,76 @@ const ChuntaPage = () => {
 
   const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
-  
 
-  const handleAddToCart = async () => {
+  // Total with upsells
+  const sunglassesPrice = 59;
+  const shippingProtPrice = 8.9;
+  const upsellTotal =
+    (addSunglasses ? sunglassesPrice : 0) +
+    (addShippingProtection ? shippingProtPrice : 0);
+  const grandTotal = bundle.price + upsellTotal;
+
+  const handleBuyNow = async () => {
     setLoading(true);
-
     try {
-      const units = unitSelections.slice(0, bundle.qty);
-      const pricePerUnit = Math.round(bundle.price / bundle.qty);
-      const comparePerUnit = 189;
+      const items: Array<{ checkoutVariantId: string; quantity: number; handle: string }> = [];
 
-      for (let i = 0; i < units.length; i++) {
-        const u = units[i];
-        const unitColor = COLORS.find(x => x.id === u.color)!;
-        const unitPrice = i === units.length - 1 ? bundle.price - pricePerUnit * (units.length - 1) : pricePerUnit;
-
+      // Bundle pairs
+      for (let i = 0; i < bundle.qty; i++) {
+        const u = unitSelections[i];
         const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-blue";
-        const sizeNorm = u.size.replace(/^US\s*/i, '');
+        const variantId = getMainCheckoutVariantId(handle, u.size);
+        if (!variantId) {
+          toast.error("Variant not available. Please pick another size.");
+          setLoading(false);
+          return;
+        }
+        items.push({ checkoutVariantId: variantId, quantity: 1, handle });
+      }
 
-        const shopifyFormat = {
-          node: {
-            id: `gid://external/chunta-${u.color}-${u.size}-${bundle.id}-${i}`,
-            title: `Panthari Chonta - ${unitColor.name}`,
-            description: "",
-            handle,
-            vendor: BRAND,
-            productType: "Running Shoes",
-            tags: ["chunta", "running"],
-            priceRange: { minVariantPrice: { amount: String(unitPrice), currencyCode: "USD" } },
-            images: { edges: [{ node: { url: unitColor.image, altText: `${BRAND} Chonta — ${unitColor.name}` } }] },
-            variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${i}`, title: `${unitColor.name} / ${u.size}`, price: { amount: String(unitPrice), currencyCode: "USD" }, compareAtPrice: { amount: String(comparePerUnit), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: unitColor.name }, { name: "Size", value: u.size }] } }] },
-            options: [{ name: "Color", values: [unitColor.name] }, { name: "Size", values: [u.size] }],
-          },
-        };
-
-        await addItem({
-          product: shopifyFormat,
-          variantId: `gid://shopify/ProductVariant/chunta-${u.color}-${sizeNorm}-${bundle.id}-${i}`,
-          variantTitle: `${unitColor.name} / ${u.size}`,
-          price: { amount: String(unitPrice), currencyCode: "USD" },
+      // Sunglasses upsell
+      if (addSunglasses) {
+        const sg = SUNGLASSES_COLORS.find(s => s.id === sunglassesColor)!;
+        items.push({
+          checkoutVariantId: `gid://shopify/ProductVariant/${sg.variantId}`,
           quantity: 1,
-          selectedOptions: [
-            { name: "Color", value: unitColor.name },
-            { name: "Size", value: sizeNorm },
-          ],
-          isExternalProduct: false,
+          handle: `chunta-sunglasses-${sg.id}`,
         });
       }
 
+      // Free smartwatch gift (only with 2+ pairs)
+      if (addSmartwatch && bundle.qty >= 2) {
+        items.push({
+          checkoutVariantId: `gid://shopify/ProductVariant/43208643117146`,
+          quantity: 1,
+          handle: "chunta-smartwatch",
+        });
+      }
 
+      // Shipping Protection (Chonta store variant — adjust id if different)
+      if (addShippingProtection) {
+        items.push({
+          checkoutVariantId: `gid://shopify/ProductVariant/59563444535377`,
+          quantity: 1,
+          handle: "chunta-shipping-protection",
+        });
+      }
 
+      let url = buildCheckoutPermalink(items);
 
-      // Remove any previously-added sunglasses gift from cart
-      const cartState = useCartStore.getState();
-      cartState.items
-        .filter(it =>
-          it.product.node.handle === "chunta-sunglasses" ||
-          it.product.node.handle?.startsWith("chunta-sunglasses-") ||
-          (it.product.node.tags?.includes("sunglasses") && it.product.node.tags?.includes("gift"))
-        )
-        .forEach(it => cartState.removeItem(it.variantId));
+      // Bundle discount codes (configured on Chonta store: OFFCHONTA2 / OFFCHONTA3)
+      if (bundle.qty >= 2) {
+        url += (url.includes('?') ? '&' : '?') + `discount=OFFCHONTA${bundle.qty}`;
+      }
 
-      const unitSummary = units.map(u => {
-        const c = COLORS.find(x => x.id === u.color)!;
-        return `${c.name} (${u.size})`;
-      }).join(" + ");
-
-      toast.success("Added to cart!", { description: `Chonta ${bundle.label}: ${unitSummary}`, position: "top-center" });
-    } finally {
+      window.location.href = url;
+    } catch (e) {
+      console.error('[chunta:buyNow] failed', e);
+      toast.error("Checkout failed. Please try again.");
       setLoading(false);
     }
   };
+
 
   const reviews = [
     { name: "Marcus J.", text: "I'm on my feet 12 hours a day at the hospital. These are the only shoes that don't leave my feet aching by the end of my shift. Pure cloud comfort.", date: "March 2026", verified: true, image: chuntaReview1 },
