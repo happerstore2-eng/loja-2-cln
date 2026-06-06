@@ -313,6 +313,10 @@ const ChuntaPage = () => {
     (addInsoles ? insolesPrice : 0) +
     (addShippingProtection ? shippingProtPrice : 0);
   const grandTotal = bundle.price + upsellTotal;
+  const grandCompareAt = bundle.compareAt +
+    (addSocks ? 36.90 : 0) +
+    (addInsoles ? 59.00 : 0) +
+    (addShippingProtection ? shippingProtPrice : 0);
 
   const handleBuyNow = async () => {
     setLoading(true);
