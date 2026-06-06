@@ -247,6 +247,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
       'US 13': 47954630213890,
     },
   ],
+};
 
 /**
  * Returns the currently active rotation slot index for a given handle.
