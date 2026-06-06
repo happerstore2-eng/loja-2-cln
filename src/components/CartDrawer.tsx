@@ -5,6 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { MND_001_PROMO_79_VARIANTS } from "@/lib/checkoutMapping";
 import { formatPrice } from "@/lib/currency";
 import { homeProducts, homeProductToShopifyFormat } from "@/data/homeProducts";
 import { LowStockBadge } from "@/components/LowStockBadge";
