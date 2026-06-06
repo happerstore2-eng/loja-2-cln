@@ -1454,11 +1454,8 @@ export const CartDrawer = () => {
     .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
     .reduce((sum, i) => sum + i.quantity, 0);
   const showMindIncentive = mindPairs > 0;
-  const mindPct = mindPairs >= 6 ? 30 : mindPairs >= 5 ? 25 : mindPairs >= 4 ? 20 : mindPairs >= 3 ? 15 : mindPairs >= 2 ? 10 : 0;
-  const mindSubtotal = items
-    .filter((i) => (i.product.node.handle || '').startsWith('mnd-001-'))
-    .reduce((sum, i) => sum + getCartItemUnitPrice(i, items) * i.quantity, 0);
-  const mindDiscount = mindSubtotal * (mindPct / 100);
+  const mindPct = 0;
+  const mindDiscount = 0;
 
   // Chunta tier pricing is already encoded per item (main $99, upsell $59)
   const chuntaDiscount = 0;
