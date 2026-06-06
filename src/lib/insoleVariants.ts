@@ -5,12 +5,12 @@ export const INSOLE_PRICE_USD = 18.9;
 export const INSOLE_COMPARE_USD = 59;
 
 export const INSOLE_SIZE_VARIANTS: Array<{ size: string; variantId: string }> = [
-  { size: "US 5 - 5.5",  variantId: "gid://shopify/ProductVariant/59563442077777" },
-  { size: "US 6 - 7",    variantId: "gid://shopify/ProductVariant/59563442110545" },
-  { size: "US 7.5 - 8",  variantId: "gid://shopify/ProductVariant/59563442143313" },
-  { size: "US 8.5 - 9",  variantId: "gid://shopify/ProductVariant/59563442176081" },
-  { size: "US 9.5 - 10", variantId: "gid://shopify/ProductVariant/59563442208849" },
-  { size: "US 11 - 12",  variantId: "gid://shopify/ProductVariant/59563442241617" },
+  { size: "US 5 - 5.5",  variantId: "gid://shopify/ProductVariant/47954697879810" },
+  { size: "US 6 - 7",    variantId: "gid://shopify/ProductVariant/47954697912578" },
+  { size: "US 7.5 - 8",  variantId: "gid://shopify/ProductVariant/47954697945346" },
+  { size: "US 8.5 - 9",  variantId: "gid://shopify/ProductVariant/47954697978114" },
+  { size: "US 9.5 - 10", variantId: "gid://shopify/ProductVariant/47954698010882" },
+  { size: "US 11 - 12",  variantId: "gid://shopify/ProductVariant/47954698043650" },
 ];
 
 export const INSOLE_VARIANT_IDS = new Set(INSOLE_SIZE_VARIANTS.map(v => v.variantId));
