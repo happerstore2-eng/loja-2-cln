@@ -658,10 +658,15 @@ const UpsellCarousel = () => {
 
   if (products.length === 0) return null;
 
+  const hasMindMainLocal = cartItems.some(
+    (i) => (i.product.node.handle || "").startsWith("mnd-001-")
+  );
+  const headerLabel = hasMindMainLocal ? "🔥 Add another pair — only $79" : "Complete your order";
+
   return (
     <div className="mb-3">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Complete your order</p>
+        <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">{headerLabel}</p>
         <div className="flex gap-1">
           <button onClick={() => scroll(-1)} className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground">
             <ChevronLeft className="w-3 h-3" />
