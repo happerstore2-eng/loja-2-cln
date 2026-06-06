@@ -748,7 +748,10 @@ const UpsellCarousel = () => {
                             quantity: 1,
                             selectedOptions: variant.selectedOptions || [],
                             isExternalProduct: !isMappedShoe,
-                            checkoutVariantId: isMappedShoe ? undefined : variant.id,
+                            // Always pass variant.id as checkoutVariantId so the
+                            // upsell PROMO_79 mapping isn't overridden by the
+                            // store's MND rotation ($99) fallback.
+                            checkoutVariantId: variant.id,
                           });
                         }}
                         disabled={isLoading || !allowed}
