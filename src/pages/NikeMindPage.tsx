@@ -12,7 +12,6 @@ import { MindBenefits } from "@/components/mind/MindBenefits";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindGallery } from "@/components/mind/MindGallery";
-import { MindStoreHero } from "@/components/mind/MindStoreHero";
 import { MindColorFilter } from "@/components/mind/MindColorFilter";
 import { MindLookbook } from "@/components/mind/MindLookbook";
 import { MindFAQ } from "@/components/mind/MindFAQ";
@@ -113,9 +112,6 @@ const NikeMindPage = () => {
       <AnnouncementBar />
       <MindHeader />
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8 pt-8">
-        {/* Store Hero */}
-        <MindStoreHero />
-
         {/* Section heading */}
         <div className="flex flex-col items-center text-center gap-4 mb-6">
           <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full">
