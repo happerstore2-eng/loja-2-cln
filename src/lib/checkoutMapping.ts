@@ -272,18 +272,22 @@ export function buildCheckoutPermalink(
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
-  // always checkout on pantharioficialus.com (same store as MND-001 and CHUNTA).
+  // checkout on pantharisportus.com (same store as MND-001).
   const PANTHARI_SPORTS_FORCED_VARIANT_IDS = new Set([
-    // New IDs (current pantharioficialus.com store — shared with CHUNTA)
-    '59563444535377', // Shipping Protection
-    '59563442077777', // Ultra Max Insoles US 5-5.5
-    '59563442110545', // Ultra Max Insoles US 6-7
-    '59563442143313', // Ultra Max Insoles US 7.5-8
-    '59563442176081', // Ultra Max Insoles US 8.5-9
-    '59563442208849', // Ultra Max Insoles US 9.5-10
-    '59563442241617', // Ultra Max Insoles US 11-12
-    '59563444207697', // 6x Cloud Comfort Socks
+    // New IDs (pantharisportus.com store — shared with MND-001)
+    '47954689392898', // Shipping Protection
+    '47954697879810', // Ultra Max Insoles US 5-5.5
+    '47954697912578', // Ultra Max Insoles US 6-7
+    '47954697945346', // Ultra Max Insoles US 7.5-8
+    '47954697978114', // Ultra Max Insoles US 8.5-9
+    '47954698010882', // Ultra Max Insoles US 9.5-10
+    '47954698043650', // Ultra Max Insoles US 11-12
+    '47954697322754', // 6x Cloud Comfort Socks
     // Legacy IDs (kept for older persisted carts)
+    '59563444535377',
+    '59563442077777', '59563442110545', '59563442143313',
+    '59563442176081', '59563442208849', '59563442241617',
+    '59563444207697',
     '43077967216730',
     '43379292864602', '43379292897370', '43379292930138',
     '43379292962906', '43379292995674', '43379293028442',
@@ -294,12 +298,12 @@ export function buildCheckoutPermalink(
     return PANTHARI_SPORTS_FORCED_VARIANT_IDS.has(raw);
   });
 
-  // MND-001 + shipping protection / insoles / socks → pantharioficialus.com
+  // MND-001 + shipping protection / insoles / socks → pantharisportus.com
   // CHUNTA, CelluLift and Cloud Max → pantharioficialus.com
   // Others use ptgbrg-4e.
   let domain: string;
   if (hasMndProduct || hasPantharSportsForcedItem) {
-    domain = 'pantharioficialus.com';
+    domain = 'pantharisportus.com';
   } else if (hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
   } else {
