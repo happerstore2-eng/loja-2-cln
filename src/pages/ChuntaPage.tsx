@@ -323,13 +323,22 @@ const ChuntaPage = () => {
         items.push({ checkoutVariantId: variantId, quantity: 1, handle });
       }
 
-      // Sunglasses upsell
-      if (addSunglasses) {
-        const sg = SUNGLASSES_COLORS.find(s => s.id === sunglassesColor)!;
+      // 6x Cloud Comfort Socks upsell
+      if (addSocks) {
         items.push({
-          checkoutVariantId: `gid://shopify/ProductVariant/${sg.variantId}`,
+          checkoutVariantId: SOCKS_VARIANT_ID,
           quantity: 1,
-          handle: `chunta-sunglasses-${sg.id}`,
+          handle: "cloud-comfort-socks-6pack",
+        });
+      }
+
+      // Ultra Max Comfort Insoles upsell (auto-pick size from main selection)
+      if (addInsoles) {
+        const ins = pickInsoleVariantForShoeSize(selectedSize);
+        items.push({
+          checkoutVariantId: ins.variantId,
+          quantity: 1,
+          handle: "4d-cloud-comfort-insoles",
         });
       }
 
