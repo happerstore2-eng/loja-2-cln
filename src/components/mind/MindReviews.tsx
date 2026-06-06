@@ -29,6 +29,39 @@ const customerReviews = [
   },
 ];
 
+const extraReviews = [
+  { name: "Marcus L.", time: "2 days ago", text: "Fit true to size, premium feel and the cushion is unreal." },
+  { name: "Sophia K.", time: "4 days ago", text: "My feet don't hurt at the end of the day anymore. Worth every penny." },
+  { name: "Lucas P.", time: "5 days ago", text: "Shipping was faster than expected. Packaging on point." },
+  { name: "Aiden B.", time: "6 days ago", text: "Comfort + clean look. I already ordered a second pair." },
+  { name: "Mia C.", time: "1 week ago", text: "Walked all day in NYC, zero blisters. Massage nodes really work." },
+  { name: "Noah S.", time: "1 week ago", text: "The colorway looks even better in person. Compliments daily." },
+  { name: "Isabella V.", time: "1 week ago", text: "I'm a nurse on 12h shifts, these saved my feet. Highly recommend." },
+  { name: "Liam G.", time: "2 weeks ago", text: "Worth the hype. Fits like a glove and looks fire with anything." },
+  { name: "Emma H.", time: "2 weeks ago", text: "Super lightweight. Like walking on clouds, no exaggeration." },
+  { name: "Mason F.", time: "2 weeks ago", text: "Bought 2 colorways. Bundle discount was a no-brainer." },
+  { name: "Ava D.", time: "2 weeks ago", text: "Customer support replied in minutes. Great brand overall." },
+  { name: "Logan Y.", time: "3 weeks ago", text: "Best sneaker purchase I made this year. No regrets." },
+  { name: "Charlotte N.", time: "3 weeks ago", text: "Gym, errands, dates — they go with everything." },
+  { name: "Elijah Z.", time: "3 weeks ago", text: "Insole feels custom-made for my arch. Game changer." },
+  { name: "Amelia O.", time: "3 weeks ago", text: "Lightweight, breathable, and the sole grip is excellent." },
+  { name: "Jackson Q.", time: "1 month ago", text: "Honestly skeptical at first but completely converted now." },
+  { name: "Harper E.", time: "1 month ago", text: "Look way more expensive than they are. Subtle and clean." },
+  { name: "Sebastian U.", time: "1 month ago", text: "My back pain reduced after switching to these full time." },
+  { name: "Evelyn A.", time: "1 month ago", text: "Easy returns process, but I kept them. Perfect fit." },
+  { name: "Henry I.", time: "1 month ago", text: "Quality stitching, durable materials. Built to last." },
+  { name: "Abigail J.", time: "5 weeks ago", text: "I run errands all day, my feet thank me every time." },
+  { name: "Owen R.", time: "5 weeks ago", text: "Pre-sale was smooth, got my size, delivered on time." },
+  { name: "Scarlett M.", time: "6 weeks ago", text: "I wore these to a wedding. Comfortable AND looked great." },
+  { name: "Benjamin W.", time: "6 weeks ago", text: "Friends keep asking where I got them. 10/10." },
+  { name: "Aria T.", time: "6 weeks ago", text: "Lightweight but supportive. Perfect balance." },
+  { name: "Wyatt K.", time: "2 months ago", text: "Standing teacher all day — these are my new go-to." },
+  { name: "Layla X.", time: "2 months ago", text: "True to size. Order your normal size with confidence." },
+  { name: "Carter B.", time: "2 months ago", text: "Sole has great traction even in rain. Surprised." },
+  { name: "Zoe S.", time: "2 months ago", text: "Color stays crisp after weeks of wear. Quality build." },
+  { name: "Julian H.", time: "2 months ago", text: "Already planning to gift a pair to my dad. Best sneaker ever." },
+];
+
 export const MindReviews = () => (
   <section className="py-16 lg:py-24">
     <div className="text-center mb-10">
@@ -74,6 +107,42 @@ export const MindReviews = () => (
           </div>
         </div>
       ))}
+    </div>
+
+    {/* Horizontal scrolling extra reviews */}
+    <div className="mt-12 max-w-6xl mx-auto">
+      <div className="flex items-center justify-between px-4 sm:px-0 mb-4">
+        <h3 className="text-lg font-extrabold tracking-tight">More verified reviews</h3>
+        <span className="text-xs text-muted-foreground font-medium hidden sm:block">Swipe to see more →</span>
+      </div>
+      <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex gap-4 pb-4 snap-x snap-mandatory">
+          {extraReviews.map((r, i) => (
+            <div
+              key={i}
+              className="snap-start shrink-0 w-[280px] bg-card rounded-2xl border border-border p-5 flex flex-col gap-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-full bg-foreground text-background flex items-center justify-center text-xs font-bold">
+                    {r.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="text-[13px] font-bold leading-tight">{r.name}</p>
+                    <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
+                  </div>
+                </div>
+                <span className="text-[10px] text-muted-foreground font-medium">{r.time}</span>
+              </div>
+              <p className="text-[13px] text-muted-foreground leading-relaxed">"{r.text}"</p>
+              <div className="mt-auto inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                Verified purchase
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 );
