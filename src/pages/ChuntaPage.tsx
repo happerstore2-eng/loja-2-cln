@@ -33,7 +33,11 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
+import {
+  pickChuntaInsoleVariantForShoeSize,
+  CHUNTA_SOCKS_6X_VARIANT_ID,
+  CHUNTA_SHIPPING_PROTECTION_VARIANT_ID,
+} from "@/lib/chuntaUpsellVariants";
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
