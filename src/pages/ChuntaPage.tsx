@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR, Plus } from "lucide-react";
 import { buildCheckoutPermalink, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { toast } from "sonner";
-import smartwatchPro from "@/assets/smartwatch-gift.png";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -23,10 +22,6 @@ import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import chuntaFeetVideo from "@/assets/chunta-feet-video.mov";
-import smartwatchGift from "@/assets/smartwatch-gift.png";
-import sunglassesWhite from "@/assets/sunglasses-white.png";
-import sunglassesPink from "@/assets/sunglasses-pink.png";
-import sunglassesBlack from "@/assets/sunglasses-black.png";
 import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
 import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 import shippingProtectionImg from "@/assets/shipping-protection.webp";
@@ -39,12 +34,6 @@ import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 import { pickInsoleVariantForShoeSize, SOCKS_VARIANT_ID } from "@/lib/insoleVariants";
-
-const SUNGLASSES_COLORS = [
-  { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
-  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "43209147482202" },
-  { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
-];
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
@@ -280,7 +269,6 @@ const ChuntaPage = () => {
   // Inline upsells (one-click toggles)
   const [addSocks, setAddSocks] = useState(false);
   const [addInsoles, setAddInsoles] = useState(false);
-  const [addSmartwatch, setAddSmartwatch] = useState(true); // free gift, on by default
   const [addShippingProtection, setAddShippingProtection] = useState(true);
 
   const countdown = useCountdown();
@@ -360,15 +348,6 @@ const ChuntaPage = () => {
           checkoutVariantId: ins.variantId,
           quantity: 1,
           handle: "4d-cloud-comfort-insoles",
-        });
-      }
-
-      // Free smartwatch gift (only with 2+ pairs)
-      if (addSmartwatch && bundle.qty >= 2) {
-        items.push({
-          checkoutVariantId: `gid://shopify/ProductVariant/43208643117146`,
-          quantity: 1,
-          handle: "chunta-smartwatch",
         });
       }
 
@@ -580,29 +559,6 @@ const ChuntaPage = () => {
                   </button>
 
                   {/* Free Smartwatch (only with 2+ pairs) */}
-                  {bundle.qty >= 2 && (
-                    <button
-                      type="button"
-                      onClick={() => setAddSmartwatch(v => !v)}
-                      className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addSmartwatch ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5" : "border-border bg-background"}`}
-                    >
-                      <div className="w-14 h-14 rounded-lg bg-secondary overflow-hidden flex-shrink-0">
-                        <img src={smartwatchPro} alt="Smartwatch" className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-extrabold leading-tight">Premium Smartwatch</p>
-                        <p className="text-[11px] text-muted-foreground">Free gift with 2+ pairs</p>
-                        <div className="flex items-baseline gap-1.5 mt-0.5">
-                          <span className="text-sm font-extrabold text-emerald-700">FREE</span>
-                          <span className="text-[10px] text-muted-foreground line-through">$129</span>
-                        </div>
-                      </div>
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${addSmartwatch ? "bg-[rgb(51,136,80)] border-[rgb(51,136,80)] text-white" : "border-border"}`}>
-                        {addSmartwatch ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
-                      </div>
-                    </button>
-                  )}
-
                   {/* Shipping Protection */}
                   <button
                     type="button"
