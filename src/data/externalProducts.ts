@@ -29,6 +29,13 @@ import blue3 from "@/assets/mnd001/blue-3.png";
 import blue4 from "@/assets/mnd001/blue-4.png";
 import blue5 from "@/assets/mnd001/blue-5.png";
 
+import white1 from "@/assets/mnd001/white-1.png";
+import white2 from "@/assets/mnd001/white-2.png";
+import white3 from "@/assets/mnd001/white-3.png";
+import white4 from "@/assets/mnd001/white-4.png";
+import white5 from "@/assets/mnd001/white-5.png";
+import white6 from "@/assets/mnd001/white-6.png";
+
 export interface ExternalProduct {
   handle: string;
   title: string;
@@ -72,6 +79,26 @@ export const externalProducts: ExternalProduct[] = [
     price: 99,
     compareAt: 245,
     images: [blue1, blue2, blue3, blue4, blue5],
+    badge: "NEW",
+    variants: [
+      { id: 43420731408474, title: "US 7" },
+      { id: 43420731441242, title: "US 8" },
+      { id: 43420731474010, title: "US 9" },
+      { id: 43420731506778, title: "US 10" },
+      { id: 43420731539546, title: "US 11" },
+      { id: 43420731572314, title: "US 12" },
+      { id: 43420731605082, title: "US 13" },
+    ],
+  },
+  {
+    handle: "mnd-001-white",
+    title: "Mind 001 White",
+    description: "The MND-001 White is pure, statement minimalism. A clean triple-white perforated upper sits above a sculpted EVA midsole with signature crimson massage nodes underfoot — a bold pop of color in every step. Cloud-soft cushioning, all-day comfort.",
+    vendor: "Nike Mind",
+    productType: "Sneakers",
+    price: 99,
+    compareAt: 235,
+    images: [white1, white2, white3, white4, white5, white6],
     badge: "NEW",
     variants: [
       { id: 43420731408474, title: "US 7" },
