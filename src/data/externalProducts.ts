@@ -23,6 +23,12 @@ import geodeTeal3 from "@/assets/mnd001/geode-teal-3.png";
 import geodeTeal4 from "@/assets/mnd001/geode-teal-4.png";
 import geodeTeal5 from "@/assets/mnd001/geode-teal-5.png";
 
+import blue1 from "@/assets/mnd001/blue-1.png";
+import blue2 from "@/assets/mnd001/blue-2.png";
+import blue3 from "@/assets/mnd001/blue-3.png";
+import blue4 from "@/assets/mnd001/blue-4.png";
+import blue5 from "@/assets/mnd001/blue-5.png";
+
 export interface ExternalProduct {
   handle: string;
   title: string;
@@ -46,6 +52,26 @@ export const externalProducts: ExternalProduct[] = [
     price: 99,
     compareAt: 287,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
+    badge: "NEW",
+    variants: [
+      { id: 43420731408474, title: "US 7" },
+      { id: 43420731441242, title: "US 8" },
+      { id: 43420731474010, title: "US 9" },
+      { id: 43420731506778, title: "US 10" },
+      { id: 43420731539546, title: "US 11" },
+      { id: 43420731572314, title: "US 12" },
+      { id: 43420731605082, title: "US 13" },
+    ],
+  },
+  {
+    handle: "mnd-001-blue",
+    title: "Mind 001 Blue",
+    description: "The MND-001 Blue fuses deep midnight navy with an electric royal blue sole and gold swoosh detailing. Perforated upper for breathability, sculpted EVA construction, and signature massage nodes underfoot deliver a premium step-in feel with a bold contrast finish.",
+    vendor: "Nike Mind",
+    productType: "Sneakers",
+    price: 99,
+    compareAt: 245,
+    images: [blue1, blue2, blue3, blue4, blue5],
     badge: "NEW",
     variants: [
       { id: 43420731408474, title: "US 7" },
