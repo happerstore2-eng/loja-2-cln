@@ -112,22 +112,19 @@ const NikeMindPage = () => {
     <div className="min-h-screen bg-background">
       <AnnouncementBar />
       <MindHeader />
-      <main className="max-w-[1280px] mx-auto px-4 lg:px-8 pt-8">
+      <main className="max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-8 pt-5 sm:pt-8">
         {/* Section heading */}
-        <div className="flex flex-col items-center text-center gap-4 mb-6">
-          <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+        <div className="flex flex-col items-center text-center gap-2.5 sm:gap-4 mb-4 sm:mb-6">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2 bg-secondary text-foreground text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 sm:px-4 sm:py-2 rounded-full">
             🔥 The Collection
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
+          <h2 className="font-display text-xl sm:text-4xl lg:text-5xl tracking-tight font-extrabold">
             Choose Your Mind 001
           </h2>
         </div>
 
-
-
-
         {/* Size guide button */}
-        <div id="sizes" className="flex justify-center mb-10 scroll-mt-24">
+        <div id="sizes" className="flex justify-center mb-5 sm:mb-10 scroll-mt-24">
           <MindSizeGuide />
         </div>
 
@@ -137,64 +134,62 @@ const NikeMindPage = () => {
             <div
               key={idx}
               id={product.handle}
-              className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] scroll-mt-24"
+              className="bg-card rounded-2xl sm:rounded-3xl overflow-hidden border border-border transition-all duration-300 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.05)] scroll-mt-24"
             >
               {/* Image carousel */}
               <div className="relative aspect-square bg-secondary overflow-hidden">
                 <ProductImageCarousel images={product.images} title={product.title} />
-                <span className="absolute top-4 left-4 bg-foreground text-background text-[13px] font-bold px-3.5 py-2 rounded-full shadow-lg z-20">
+                <span className="absolute top-2 left-2 sm:top-4 sm:left-4 bg-foreground text-background text-[10px] sm:text-[13px] font-bold px-2 py-1 sm:px-3.5 sm:py-2 rounded-full shadow-lg z-20">
                   {computeDiscount(product)}% OFF
                 </span>
                 {product.badge && (
-                  <span className="absolute top-4 right-4 bg-sale text-sale-foreground text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg z-20 animate-pulse">
+                  <span className="absolute top-2 right-2 sm:top-4 sm:right-4 bg-sale text-sale-foreground text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-3 sm:py-1.5 rounded-full shadow-lg z-20 animate-pulse">
                     {product.badge}
                   </span>
                 )}
               </div>
 
               {/* Card body */}
-              <div className="p-3 sm:p-5 flex flex-col flex-1 gap-2 sm:gap-3">
-                <a href="#reviews" className="flex items-center gap-1.5 text-muted-foreground text-[11px] sm:text-sm font-medium hover:text-foreground transition-colors cursor-pointer w-fit">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-amber-500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <div className="p-2.5 sm:p-5 flex flex-col flex-1 gap-1.5 sm:gap-3">
+                <a href="#reviews" className="flex items-center gap-1 sm:gap-1.5 text-muted-foreground text-[10px] sm:text-sm font-medium hover:text-foreground transition-colors cursor-pointer w-fit">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" className="text-amber-500 sm:w-[13px] sm:h-[13px]"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span className="underline-offset-2 hover:underline">{ratings[idx]} {reviewCounts[idx]}</span>
                 </a>
                 <Link to={`/nike-mind-001/product/${product.handle}`} className="hover:underline underline-offset-4">
-                  <h3 className="text-[15px] sm:text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
+                  <h3 className="text-[13px] sm:text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
                 </Link>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="text-[20px] sm:text-[28px] font-extrabold leading-none">${product.price}.00</span>
-                  <span className="text-[13px] sm:text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
+                <div className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2 gap-y-0.5">
+                  <span className="text-[17px] sm:text-[28px] font-extrabold leading-none">${product.price}.00</span>
+                  <span className="text-[11px] sm:text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px] font-bold bg-sale/10 text-sale rounded-full px-3 py-1.5 w-fit">
+                <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold bg-sale/10 text-sale rounded-full px-3 py-1.5 w-fit">
                   🎁 Bundle & save up to 30%
                 </div>
 
-
-
-                <div className="mt-auto space-y-3 pt-3">
+                <div className="mt-auto space-y-2 sm:space-y-3 pt-2 sm:pt-3">
                   <div>
-                    <label className="text-[13px] font-bold tracking-wide block mb-2">Choose your size</label>
+                    <label className="text-[11px] sm:text-[13px] font-bold tracking-wide block mb-1.5 sm:mb-2">Choose your size</label>
                     <div className="relative">
                       <select
                         value={selectedVariants[idx] || ""}
                         onChange={(e) =>
                           setSelectedVariants((prev) => ({ ...prev, [idx]: Number(e.target.value) }))
                         }
-                        className="w-full h-[52px] rounded-2xl border border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
+                        className="w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl border border-border bg-background px-3 pr-9 sm:px-4 sm:pr-12 text-[12px] sm:text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground transition-all"
                       >
                         <option value="" disabled>Select size</option>
                         {product.variants.map((v) => (
                           <option key={v.id} value={v.id}>{v.title}</option>
                         ))}
                       </select>
-                      <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
+                      <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-[65%] w-2 h-2 sm:w-2.5 sm:h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
                     </div>
                   </div>
                   <button
                     onClick={() => handleAddToCart(idx)}
                     disabled={loadingIdx === idx}
-                    className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
+                    className="w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl bg-foreground text-background font-bold text-[12px] sm:text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.12)] sm:shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -205,7 +200,7 @@ const NikeMindPage = () => {
                   <LowStockBadge productKey={product.handle} />
                   <Link
                     to={`/nike-mind-001/product/${product.handle}`}
-                    className="block w-full text-center h-[44px] leading-[44px] rounded-2xl border-2 border-border font-bold text-[13px] hover:border-foreground transition-all"
+                    className="block w-full text-center h-[36px] leading-[36px] sm:h-[44px] sm:leading-[44px] rounded-xl sm:rounded-2xl border-2 border-border font-bold text-[11px] sm:text-[13px] hover:border-foreground transition-all"
                   >
                     View Details
                   </Link>
