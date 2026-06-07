@@ -204,9 +204,13 @@ export const useCartStore = create<CartStore>()(
           const sizeOption = upsell.selectedOptions.find(o => o.name === 'Size');
           const sizeTitle = sizeOption?.value || upsell.variantTitle || '';
           const mainId = getRotatedMndVariantId(handle, sizeTitle) || getMainCheckoutVariantId(handle, sizeTitle);
+          const mainGid = mainId ? `gid://shopify/ProductVariant/${mainId}` : upsell.variantId;
           const promoted = {
             ...upsell,
-            checkoutVariantId: mainId ? `gid://shopify/ProductVariant/${mainId}` : upsell.checkoutVariantId,
+            // Swap variantId to the main $99 variant so re-adding the $79 upsell
+            // creates a new line item instead of bumping the promoted one's qty.
+            variantId: mainGid,
+            checkoutVariantId: mainGid,
             price: { ...upsell.price, amount: '99.00' },
           };
           newItems = newItems.map((it, idx) => (idx === mndPromoIdx ? promoted : it));
