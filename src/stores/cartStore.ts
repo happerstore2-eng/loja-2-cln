@@ -9,7 +9,7 @@ import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantI
 const PROMO_79_ID_SET = new Set<string>(
   Object.values(MND_001_PROMO_79_VARIANTS).flatMap(sizeMap => Object.values(sizeMap).map(String))
 );
-import { trackAddToCart } from '@/lib/fbPixel';
+
 
 export interface CartItem {
   product: ShopifyProduct;
@@ -90,15 +90,6 @@ export const useCartStore = create<CartStore>()(
             };
           });
 
-          try {
-            trackAddToCart({
-              value: parseFloat(item.price.amount) * item.quantity,
-              currency: item.price.currencyCode || 'USD',
-              contentName: item.product?.node?.title,
-              contentId: item.product?.node?.handle,
-              quantity: item.quantity,
-            });
-          } catch (e) { /* noop */ }
         } catch (error) {
           console.error('Failed to add item:', error);
         } finally {
