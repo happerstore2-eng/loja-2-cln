@@ -132,7 +132,7 @@ const NikeMindPage = () => {
         </div>
 
         {/* Products grid */}
-        <div id="shop" className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto scroll-mt-24">
+        <div id="shop" className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 max-w-5xl mx-auto scroll-mt-24">
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
@@ -153,17 +153,17 @@ const NikeMindPage = () => {
               </div>
 
               {/* Card body */}
-              <div className="p-5 flex flex-col flex-1 gap-3">
-                <a href="#reviews" className="flex items-center gap-2 text-muted-foreground text-sm font-medium hover:text-foreground transition-colors cursor-pointer w-fit">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="text-amber-500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <div className="p-3 sm:p-5 flex flex-col flex-1 gap-2 sm:gap-3">
+                <a href="#reviews" className="flex items-center gap-1.5 text-muted-foreground text-[11px] sm:text-sm font-medium hover:text-foreground transition-colors cursor-pointer w-fit">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-amber-500"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span className="underline-offset-2 hover:underline">{ratings[idx]} {reviewCounts[idx]}</span>
                 </a>
                 <Link to={`/nike-mind-001/product/${product.handle}`} className="hover:underline underline-offset-4">
-                  <h3 className="text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
+                  <h3 className="text-[15px] sm:text-[22px] font-extrabold leading-tight">{product.title.replace("Sneaker MND-001 ", "")}</h3>
                 </Link>
-                <div className="flex items-center gap-3">
-                  <span className="text-[28px] font-extrabold leading-none">${product.price}.00</span>
-                  <span className="text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-[20px] sm:text-[28px] font-extrabold leading-none">${product.price}.00</span>
+                  <span className="text-[13px] sm:text-[17px] text-muted-foreground line-through font-medium">${product.compareAt}.00</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-[11px] font-bold bg-sale/10 text-sale rounded-full px-3 py-1.5 w-fit">
