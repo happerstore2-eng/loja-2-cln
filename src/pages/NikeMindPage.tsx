@@ -132,7 +132,7 @@ const NikeMindPage = () => {
         </div>
 
         {/* Products grid */}
-        <div id="shop" className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto scroll-mt-24">
+        <div id="shop" className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 max-w-5xl mx-auto scroll-mt-24">
           {externalProducts.map((product, idx) => (
             <div
               key={idx}
