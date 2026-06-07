@@ -9,7 +9,7 @@ import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantI
 const PROMO_79_ID_SET = new Set<string>(
   Object.values(MND_001_PROMO_79_VARIANTS).flatMap(sizeMap => Object.values(sizeMap).map(String))
 );
-import { trackAddToCart } from '@/lib/fbPixel';
+
 
 export interface CartItem {
   product: ShopifyProduct;
