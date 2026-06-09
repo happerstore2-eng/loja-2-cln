@@ -185,20 +185,20 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
   ],
 
   'mnd-001-blue': [
-    // Blue colorway is Black/Blue — pantharisportus.com IDs ($99)
+    // Blue colorway → "Sneakers Slide - Black/Blue" on pantharioficialus.com ($99)
     {
-      'US 7': 47954674286850,
-      'US 7.5': 47954674319618,
-      'US 8': 47954674352386,
-      'US 8.5': 47954674385154,
-      'US 9': 47954674417922,
-      'US 9.5': 47954674450690,
-      'US 10': 47954674483458,
-      'US 10.5': 47954674516226,
-      'US 11': 47954674548994,
-      'US 11.5': 47954674581762,
-      'US 12': 47954674614530,
-      'US 13': 47954674647298,
+      'US 7':    59628081872977,
+      'US 7.5':  59628081905745,
+      'US 8':    59628081938513,
+      'US 8.5':  59628081971281,
+      'US 9':    59628082004049,
+      'US 9.5':  59628082036817,
+      'US 10':   59628082069585,
+      'US 10.5': 59628082102353,
+      'US 11':   59628082135121,
+      'US 11.5': 59628082167889,
+      'US 12':   59628082200657,
+      'US 13':   59628082233425,
     },
   ],
 
@@ -220,20 +220,20 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
     },
   ],
   'mnd-001-black-blue': [
-    // Slot 0 — pantharisportus.com IDs
+    // Same as mnd-001-blue → pantharioficialus.com
     {
-      'US 7': 47954674286850,
-      'US 7.5': 47954674319618,
-      'US 8': 47954674352386,
-      'US 8.5': 47954674385154,
-      'US 9': 47954674417922,
-      'US 9.5': 47954674450690,
-      'US 10': 47954674483458,
-      'US 10.5': 47954674516226,
-      'US 11': 47954674548994,
-      'US 11.5': 47954674581762,
-      'US 12': 47954674614530,
-      'US 13': 47954674647298,
+      'US 7':    59628081872977,
+      'US 7.5':  59628081905745,
+      'US 8':    59628081938513,
+      'US 8.5':  59628081971281,
+      'US 9':    59628082004049,
+      'US 9.5':  59628082036817,
+      'US 10':   59628082069585,
+      'US 10.5': 59628082102353,
+      'US 11':   59628082135121,
+      'US 11.5': 59628082167889,
+      'US 12':   59628082200657,
+      'US 13':   59628082233425,
     },
   ],
   'mnd-001-green': [
@@ -334,20 +334,9 @@ export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> =
     'US 12': 47954678841602,
     'US 13': 47954678874370,
   },
-  'mnd-001-black-blue': {
-    'US 7': 47954679300354,
-    'US 7.5': 47954679333122,
-    'US 8': 47954679365890,
-    'US 8.5': 47954679398658,
-    'US 9': 47954679431426,
-    'US 9.5': 47954679464194,
-    'US 10': 47954679496962,
-    'US 10.5': 47954679529730,
-    'US 11': 47954679562498,
-    'US 11.5': 47954679595266,
-    'US 12': 47954679628034,
-    'US 13': 47954679660802,
-  },
+  // NOTE: 'mnd-001-blue' / 'mnd-001-black-blue' intentionally omitted —
+  // that colorway now routes to pantharioficialus.com (different store),
+  // so the pantharisportus $79 promo variant would not resolve there.
   'mnd-001-black-chrome': {
     'US 7': 47954681954562,
     'US 7.5': 47954681987330,
@@ -440,6 +429,15 @@ export function buildCheckoutPermalink(
   options?: { currency?: string }
 ): string {
   const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
+  // mnd-001-blue (Black/Blue) checks out on pantharioficialus.com — different store.
+  const hasMndBlueProduct = items.some(item =>
+    item.handle === 'mnd-001-blue' || item.handle === 'mnd-001-black-blue'
+  );
+  const hasOtherMndProduct = items.some(item => {
+    const h = item.handle || '';
+    return (h.startsWith('mnd-001') || h.startsWith('mnd-002'))
+      && h !== 'mnd-001-blue' && h !== 'mnd-001-black-blue';
+  });
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
@@ -472,22 +470,42 @@ export function buildCheckoutPermalink(
     return PANTHARI_SPORTS_FORCED_VARIANT_IDS.has(raw);
   });
 
-  // MND-001 + shipping protection / insoles / socks → pantharisportus.com
-  // CHUNTA, CelluLift and Cloud Max → pantharioficialus.com
-  // Others use ptgbrg-4e.
+  // Routing:
+  // - mnd-001-blue (alone, no other MND) + CHUNTA / CelluLift / Cloud Max → pantharioficialus.com
+  // - Other MND-001/002 + shipping/insoles/socks upsell → pantharisportus.com
+  // - Default → ptgbrg-4e
   let domain: string;
-  if (hasMndProduct || hasPantharSportsForcedItem) {
+  if (hasOtherMndProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
     domain = 'pantharisportus.com';
-  } else if (hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
+  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
   }
 
+  // When checkout is on pantharioficialus.com (Chunta store), remap the
+  // pantharisportus.com shipping-protection / insoles / socks variant IDs
+  // to their Chunta-store equivalents so they actually resolve.
+  const PANTHARI_SPORTS_TO_CHUNTA_REMAP: Record<string, string> = {
+    '47954689392898': '59563444535377', // Shipping Protection
+    '47954697322754': '59563444207697', // 6x Cloud Comfort Socks
+    '47954697879810': '59563442077777', // Insoles US 5-5.5
+    '47954697912578': '59563442110545', // Insoles US 6-7
+    '47954697945346': '59563442143313', // Insoles US 7.5-8
+    '47954697978114': '59563442176081', // Insoles US 8.5-9
+    '47954698010882': '59563442208849', // Insoles US 9.5-10
+    '47954698043650': '59563442241617', // Insoles US 11-12
+  };
+  const remapForChuntaStore = domain === 'pantharioficialus.com';
+
+
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-    const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+    let numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+    if (remapForChuntaStore && PANTHARI_SPORTS_TO_CHUNTA_REMAP[numericId]) {
+      numericId = PANTHARI_SPORTS_TO_CHUNTA_REMAP[numericId];
+    }
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
