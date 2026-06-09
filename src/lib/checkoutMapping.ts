@@ -272,8 +272,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
   ],
 };
 
-// Mind 001 handles that now check out on pantharioficialus.com.
-// Geode-teal/green remains on pantharisportus.com (no new IDs migrated yet).
+// Mind 001 handles that now check out on pantharioficialus.com (all colorways migrated).
 export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>([
   'mnd-001-black-chrome',
   'mnd-001-solar-red',
@@ -283,29 +282,16 @@ export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>([
   'mnd-001-white',
   'mnd-001-blue',
   'mnd-001-black-blue',
+  'mnd-001-geode-teal',
+  'mnd-001-green',
 ]);
 
 /**
  * Promo upsell variant IDs for Mind 001 colorways still on pantharisportus.com.
- * Migrated colorways (black/red/grey/white/blue) now route to pantharioficialus.com
- * and use their MAIN $99 variant as the upsell (adds another pair at $99).
+ * All colorways migrated to pantharioficialus.com → empty; upsells now use the
+ * MAIN $99 variant via getRotatedMndVariantId.
  */
-export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {
-  'mnd-001-green': {
-    'US 7': 47954678513922,
-    'US 7.5': 47954678546690,
-    'US 8': 47954678579458,
-    'US 8.5': 47954678612226,
-    'US 9': 47954678644994,
-    'US 9.5': 47954678677762,
-    'US 10': 47954678710530,
-    'US 10.5': 47954678743298,
-    'US 11': 47954678776066,
-    'US 11.5': 47954678808834,
-    'US 12': 47954678841602,
-    'US 13': 47954678874370,
-  },
-};
+export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {};
 
 /**
  * Returns the currently active rotation slot index for a given handle.
