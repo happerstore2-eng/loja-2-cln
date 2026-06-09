@@ -383,15 +383,18 @@ export function buildCheckoutPermalink(
   options?: { currency?: string }
 ): string {
   const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
-  // mnd-001-blue (Black/Blue) checks out on pantharioficialus.com — different store.
-  const hasMndBlueProduct = items.some(item =>
-    item.handle === 'mnd-001-blue' || item.handle === 'mnd-001-black-blue'
+  // Mind 001 colorways migrated to pantharioficialus.com (black/red/grey/white/blue).
+  const hasMndOficialProduct = items.some(item =>
+    MND_001_PANTHAR_OFICIAL_HANDLES.has(item.handle || '')
   );
+  // MND-001 colorways still on pantharisportus.com (geode-teal/green) + all MND-002.
   const hasOtherMndProduct = items.some(item => {
     const h = item.handle || '';
-    return (h.startsWith('mnd-001') || h.startsWith('mnd-002'))
-      && h !== 'mnd-001-blue' && h !== 'mnd-001-black-blue';
+    if (!h.startsWith('mnd-001') && !h.startsWith('mnd-002')) return false;
+    return !MND_001_PANTHAR_OFICIAL_HANDLES.has(h);
   });
+  // Backwards-compat alias used further down.
+  const hasMndBlueProduct = hasMndOficialProduct;
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
