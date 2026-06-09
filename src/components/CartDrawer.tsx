@@ -617,7 +617,9 @@ const UpsellCarousel = () => {
           return;
         }
 
-        // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells at flat $79
+        // If cart has Mind 001 items OR user is on Mind page, show Mind 001 upsells.
+        // Migrated colorways (pantharioficialus.com) use their MAIN $99 variant.
+        // Geode-teal still uses its PROMO $79 variant on pantharisportus.com.
         if (hasMindItems || isOnMindPage) {
           // Alias map: page handle → PROMO_79 key
           const promoHandleAlias: Record<string, string> = {
@@ -629,27 +631,34 @@ const UpsellCarousel = () => {
           const externalUpsells: ShopifyProduct[] = externalProducts
             .filter(p => {
               const promoKey = promoHandleAlias[p.handle] || p.handle;
-              return !!MND_001_PROMO_79_VARIANTS[promoKey];
+              return !!MND_001_PROMO_79_VARIANTS[promoKey]
+                || MND_001_PANTHAR_OFICIAL_HANDLES.has(p.handle);
             })
             .map(p => {
-            const formatted: any = externalProductToShopifyFormat(p);
-            const promoKey = promoHandleAlias[p.handle] || p.handle;
-            const promoMap = MND_001_PROMO_79_VARIANTS[promoKey];
-            formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => {
-              const sizeOpt = e.node.selectedOptions?.find((o: any) => o.name === 'Size');
-              const promoId = promoMap?.[sizeOpt?.value];
-              return {
-                node: {
-                  ...e.node,
-                  ...(promoId ? { id: `gid://shopify/ProductVariant/${promoId}` } : {}),
-                  price: { amount: "79.00", currencyCode: "USD" },
-                  compareAtPrice: { amount: String(p.compareAt), currencyCode: "USD" },
-                },
-              };
+              const formatted: any = externalProductToShopifyFormat(p);
+              const promoKey = promoHandleAlias[p.handle] || p.handle;
+              const promoMap = MND_001_PROMO_79_VARIANTS[promoKey];
+              const isOficial = MND_001_PANTHAR_OFICIAL_HANDLES.has(p.handle);
+              const upsellUnitPrice = isOficial && !promoMap ? '99.00' : '79.00';
+              formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => {
+                const sizeOpt = e.node.selectedOptions?.find((o: any) => o.name === 'Size');
+                const sizeVal = sizeOpt?.value;
+                // Prefer PROMO_79 ID; otherwise use the rotated MAIN variant ($99).
+                const promoId = promoMap?.[sizeVal];
+                const mainId = !promoId && sizeVal ? getRotatedMndVariantId(p.handle, sizeVal) : null;
+                const resolvedId = promoId || mainId;
+                return {
+                  node: {
+                    ...e.node,
+                    ...(resolvedId ? { id: `gid://shopify/ProductVariant/${resolvedId}` } : {}),
+                    price: { amount: upsellUnitPrice, currencyCode: "USD" },
+                    compareAtPrice: { amount: String(p.compareAt), currencyCode: "USD" },
+                  },
+                };
+              });
+              formatted.node.priceRange = { minVariantPrice: { amount: upsellUnitPrice, currencyCode: "USD" } };
+              return formatted as ShopifyProduct;
             });
-            formatted.node.priceRange = { minVariantPrice: { amount: "79.00", currencyCode: "USD" } };
-            return formatted as ShopifyProduct;
-          });
           setProducts(externalUpsells);
           return;
         }
