@@ -690,7 +690,7 @@ const UpsellCarousel = () => {
   const hasMindMainLocal = cartItems.some(
     (i) => (i.product.node.handle || "").startsWith("mnd-001-")
   );
-  const headerLabel = hasMindMainLocal ? "🔥 Add another pair — only $79" : "Complete your order";
+  const headerLabel = hasMindMainLocal ? "🔥 Add another pair" : "Complete your order";
 
   return (
     <div className="mb-3">
