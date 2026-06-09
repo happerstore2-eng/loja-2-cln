@@ -502,7 +502,10 @@ export function buildCheckoutPermalink(
 
   const lineItems = items.map(item => {
     const rawNumericId = item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '');
-    const numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+    let numericId = LEGACY_VARIANT_ID_REMAP[rawNumericId] || rawNumericId;
+    if (remapForChuntaStore && PANTHARI_SPORTS_TO_CHUNTA_REMAP[numericId]) {
+      numericId = PANTHARI_SPORTS_TO_CHUNTA_REMAP[numericId];
+    }
     return `${numericId}:${item.quantity}`;
   }).join(',');
 
