@@ -167,20 +167,20 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
   ],
 
   'mnd-001-geode-teal': [
-    // Geode Teal colorway is Green — pantharisportus.com IDs ($99)
+    // pantharioficialus.com — Sneakers Slide - Green ($99)
     {
-      'US 7': 47954677072130,
-      'US 7.5': 47954677104898,
-      'US 8': 47954677137666,
-      'US 8.5': 47954677170434,
-      'US 9': 47954677203202,
-      'US 9.5': 47954677235970,
-      'US 10': 47954677268738,
-      'US 10.5': 47954677301506,
-      'US 11': 47954677334274,
-      'US 11.5': 47954677367042,
-      'US 12': 47954677399810,
-      'US 13': 47954677432578,
+      'US 7':    59628098912337,
+      'US 7.5':  59628098945105,
+      'US 8':    59628098977873,
+      'US 8.5':  59628099010641,
+      'US 9':    59628099043409,
+      'US 9.5':  59628099076177,
+      'US 10':   59628099108945,
+      'US 10.5': 59628099141713,
+      'US 11':   59628099174481,
+      'US 11.5': 59628099207249,
+      'US 12':   59628099240017,
+      'US 13':   59628099272785,
     },
   ],
 
@@ -237,20 +237,20 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
     },
   ],
   'mnd-001-green': [
-    // Alias for Geode Teal — pantharisportus.com IDs ($99)
+    // Alias for Geode Teal — pantharioficialus.com ($99)
     {
-      'US 7': 47954677072130,
-      'US 7.5': 47954677104898,
-      'US 8': 47954677137666,
-      'US 8.5': 47954677170434,
-      'US 9': 47954677203202,
-      'US 9.5': 47954677235970,
-      'US 10': 47954677268738,
-      'US 10.5': 47954677301506,
-      'US 11': 47954677334274,
-      'US 11.5': 47954677367042,
-      'US 12': 47954677399810,
-      'US 13': 47954677432578,
+      'US 7':    59628098912337,
+      'US 7.5':  59628098945105,
+      'US 8':    59628098977873,
+      'US 8.5':  59628099010641,
+      'US 9':    59628099043409,
+      'US 9.5':  59628099076177,
+      'US 10':   59628099108945,
+      'US 10.5': 59628099141713,
+      'US 11':   59628099174481,
+      'US 11.5': 59628099207249,
+      'US 12':   59628099240017,
+      'US 13':   59628099272785,
     },
   ],
   'mnd-001-red': [
@@ -272,8 +272,7 @@ const MND_ROTATION: Record<string, RotationSlot[]> = {
   ],
 };
 
-// Mind 001 handles that now check out on pantharioficialus.com.
-// Geode-teal/green remains on pantharisportus.com (no new IDs migrated yet).
+// Mind 001 handles that now check out on pantharioficialus.com (all colorways migrated).
 export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>([
   'mnd-001-black-chrome',
   'mnd-001-solar-red',
@@ -283,29 +282,16 @@ export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>([
   'mnd-001-white',
   'mnd-001-blue',
   'mnd-001-black-blue',
+  'mnd-001-geode-teal',
+  'mnd-001-green',
 ]);
 
 /**
  * Promo upsell variant IDs for Mind 001 colorways still on pantharisportus.com.
- * Migrated colorways (black/red/grey/white/blue) now route to pantharioficialus.com
- * and use their MAIN $99 variant as the upsell (adds another pair at $99).
+ * All colorways migrated to pantharioficialus.com → empty; upsells now use the
+ * MAIN $99 variant via getRotatedMndVariantId.
  */
-export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {
-  'mnd-001-green': {
-    'US 7': 47954678513922,
-    'US 7.5': 47954678546690,
-    'US 8': 47954678579458,
-    'US 8.5': 47954678612226,
-    'US 9': 47954678644994,
-    'US 9.5': 47954678677762,
-    'US 10': 47954678710530,
-    'US 10.5': 47954678743298,
-    'US 11': 47954678776066,
-    'US 11.5': 47954678808834,
-    'US 12': 47954678841602,
-    'US 13': 47954678874370,
-  },
-};
+export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {};
 
 /**
  * Returns the currently active rotation slot index for a given handle.
