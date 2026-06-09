@@ -626,7 +626,12 @@ const UpsellCarousel = () => {
             'mnd-001-blue': 'mnd-001-black-blue',
             'mnd-001-geode-teal': 'mnd-001-green',
           };
-          const externalUpsells: ShopifyProduct[] = externalProducts.map(p => {
+          const externalUpsells: ShopifyProduct[] = externalProducts
+            .filter(p => {
+              const promoKey = promoHandleAlias[p.handle] || p.handle;
+              return !!MND_001_PROMO_79_VARIANTS[promoKey];
+            })
+            .map(p => {
             const formatted: any = externalProductToShopifyFormat(p);
             const promoKey = promoHandleAlias[p.handle] || p.handle;
             const promoMap = MND_001_PROMO_79_VARIANTS[promoKey];
