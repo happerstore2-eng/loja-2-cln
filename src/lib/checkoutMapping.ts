@@ -286,53 +286,11 @@ export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>([
 ]);
 
 /**
- * Promo $79 upsell variant IDs for Mind 001 colorways.
- * Used by the cart drawer "Add another pair — only $79" upsell card.
- * Maps display handle → size title → numeric variant ID on pantharisportus.com.
+ * Promo upsell variant IDs for Mind 001 colorways still on pantharisportus.com.
+ * Migrated colorways (black/red/grey/white/blue) now route to pantharioficialus.com
+ * and use their MAIN $99 variant as the upsell (adds another pair at $99).
  */
 export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {
-  'mnd-001-white': {
-    'US 7': 47954680119554,
-    'US 7.5': 47954680152322,
-    'US 8': 47954680185090,
-    'US 8.5': 47954680217858,
-    'US 9': 47954680250626,
-    'US 9.5': 47954680283394,
-    'US 10': 47954680316162,
-    'US 10.5': 47954680348930,
-    'US 11': 47954680381698,
-    'US 11.5': 47954680414466,
-    'US 12': 47954680447234,
-    'US 13': 47954680480002,
-  },
-  'mnd-001-red': {
-    'US 7': 47954685755650,
-    'US 7.5': 47954685788418,
-    'US 8': 47954685821186,
-    'US 8.5': 47954685853954,
-    'US 9': 47954685886722,
-    'US 9.5': 47954685919490,
-    'US 10': 47954685952258,
-    'US 10.5': 47954685985026,
-    'US 11': 47954686017794,
-    'US 11.5': 47954686050562,
-    'US 12': 47954686083330,
-    'US 13': 47954686116098,
-  },
-  'mnd-001-grey': {
-    'US 7': 47954681528578,
-    'US 7.5': 47954681561346,
-    'US 8': 47954681594114,
-    'US 8.5': 47954681626882,
-    'US 9': 47954681659650,
-    'US 9.5': 47954681692418,
-    'US 10': 47954681725186,
-    'US 10.5': 47954681757954,
-    'US 11': 47954681790722,
-    'US 11.5': 47954681823490,
-    'US 12': 47954681856258,
-    'US 13': 47954681889026,
-  },
   'mnd-001-green': {
     'US 7': 47954678513922,
     'US 7.5': 47954678546690,
@@ -346,23 +304,6 @@ export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> =
     'US 11.5': 47954678808834,
     'US 12': 47954678841602,
     'US 13': 47954678874370,
-  },
-  // NOTE: 'mnd-001-blue' / 'mnd-001-black-blue' intentionally omitted —
-  // that colorway now routes to pantharioficialus.com (different store),
-  // so the pantharisportus $79 promo variant would not resolve there.
-  'mnd-001-black-chrome': {
-    'US 7': 47954681954562,
-    'US 7.5': 47954681987330,
-    'US 8': 47954682020098,
-    'US 8.5': 47954682052866,
-    'US 9': 47954682085634,
-    'US 9.5': 47954682118402,
-    'US 10': 47954682151170,
-    'US 10.5': 47954682183938,
-    'US 11': 47954682216706,
-    'US 11.5': 47954682249474,
-    'US 12': 47954682282242,
-    'US 13': 47954682315010,
   },
 };
 
