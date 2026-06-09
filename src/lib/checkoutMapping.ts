@@ -429,6 +429,15 @@ export function buildCheckoutPermalink(
   options?: { currency?: string }
 ): string {
   const hasMndProduct = items.some(item => item.handle?.startsWith('mnd-001') || item.handle?.startsWith('mnd-002'));
+  // mnd-001-blue (Black/Blue) checks out on pantharioficialus.com — different store.
+  const hasMndBlueProduct = items.some(item =>
+    item.handle === 'mnd-001-blue' || item.handle === 'mnd-001-black-blue'
+  );
+  const hasOtherMndProduct = items.some(item => {
+    const h = item.handle || '';
+    return (h.startsWith('mnd-001') || h.startsWith('mnd-002'))
+      && h !== 'mnd-001-blue' && h !== 'mnd-001-black-blue';
+  });
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
@@ -461,17 +470,34 @@ export function buildCheckoutPermalink(
     return PANTHARI_SPORTS_FORCED_VARIANT_IDS.has(raw);
   });
 
-  // MND-001 + shipping protection / insoles / socks → pantharisportus.com
-  // CHUNTA, CelluLift and Cloud Max → pantharioficialus.com
-  // Others use ptgbrg-4e.
+  // Routing:
+  // - mnd-001-blue (alone, no other MND) + CHUNTA / CelluLift / Cloud Max → pantharioficialus.com
+  // - Other MND-001/002 + shipping/insoles/socks upsell → pantharisportus.com
+  // - Default → ptgbrg-4e
   let domain: string;
-  if (hasMndProduct || hasPantharSportsForcedItem) {
+  if (hasOtherMndProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
     domain = 'pantharisportus.com';
-  } else if (hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
+  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
   }
+
+  // When checkout is on pantharioficialus.com (Chunta store), remap the
+  // pantharisportus.com shipping-protection / insoles / socks variant IDs
+  // to their Chunta-store equivalents so they actually resolve.
+  const PANTHARI_SPORTS_TO_CHUNTA_REMAP: Record<string, string> = {
+    '47954689392898': '59563444535377', // Shipping Protection
+    '47954697322754': '59563444207697', // 6x Cloud Comfort Socks
+    '47954697879810': '59563442077777', // Insoles US 5-5.5
+    '47954697912578': '59563442110545', // Insoles US 6-7
+    '47954697945346': '59563442143313', // Insoles US 7.5-8
+    '47954697978114': '59563442176081', // Insoles US 8.5-9
+    '47954698010882': '59563442208849', // Insoles US 9.5-10
+    '47954698043650': '59563442241617', // Insoles US 11-12
+  };
+  const remapForChuntaStore = domain === 'pantharioficialus.com';
+
 
 
   const lineItems = items.map(item => {
