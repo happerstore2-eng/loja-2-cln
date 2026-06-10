@@ -180,11 +180,11 @@ const NikeMind001AllPage = () => {
       for (let i = 0; i < bundle.qty; i++) {
         const u = unitSelections[i];
         const handle = u.color;
-        const sizeNorm = u.size.replace(/^US\s*/i, "").trim();
-        const rotated = getRotatedMndVariantId(handle, sizeNorm);
+        const sizeFull = u.size.startsWith("US ") ? u.size : `US ${u.size}`;
+        const rotated = getRotatedMndVariantId(handle, sizeFull);
         const variantId = rotated
           ? `gid://shopify/ProductVariant/${rotated}`
-          : getMainCheckoutVariantId(handle, sizeNorm);
+          : getMainCheckoutVariantId(handle, sizeFull);
         if (!variantId) {
           toast.error("Variant not available. Pick another size or color.");
           setLoading(false);
