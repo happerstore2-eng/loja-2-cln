@@ -167,7 +167,11 @@ const NikeMind001AllPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const heroImages = useMemo(() => color.images, [color]);
+  const heroImages = useMemo(
+    () => (colorPicked ? color.images : COLORWAYS.map((c) => c.image)),
+    [colorPicked, color]
+  );
+  const heroActiveIndex = colorPicked ? 0 : COLORWAYS.findIndex((c) => c.id === selectedColor);
 
   const handleBuyNow = async () => {
     setLoading(true);
