@@ -202,31 +202,9 @@ const NikeMind001AllPage = () => {
 
 
   return (
-    <div className="min-h-screen bg-white text-black">
-      {/* Top urgency strip */}
-      <div className="bg-black text-white text-center py-2.5 px-4">
-        <p className="text-xs font-bold flex items-center justify-center gap-2">
-          <Timer className="w-3.5 h-3.5" />
-          <span>Flash Drop ends in {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
-          <span className="mx-1">·</span>
-          <span>Up to {discount}% OFF</span>
-        </p>
-      </div>
-
-      {/* Minimal Nike-style header (no cart) */}
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-40">
-        <div className="max-w-[1280px] mx-auto h-14 px-4 lg:px-8 flex items-center justify-between">
-          <div className="bg-black rounded-md px-3 py-1.5 flex items-center">
-            <img src={pantheriLogo} alt="Panthari" className="h-5 w-auto" />
-          </div>
-          <nav className="hidden sm:flex items-center gap-7 text-[13px] font-medium">
-            <a href="#shop" className="hover:text-orange-600">Shop</a>
-            <a href="#reviews" className="hover:text-orange-600">Reviews</a>
-            <a href="#faq" className="hover:text-orange-600">FAQ</a>
-          </nav>
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.2em]">NIKE MIND 001</span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background text-foreground">
+      <AnnouncementBar />
+      <Header />
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Hero / product */}
