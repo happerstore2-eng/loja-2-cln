@@ -234,7 +234,9 @@ const NikeMind001AllPage = () => {
       {/* Minimal Nike-style header (no cart) */}
       <header className="border-b border-gray-200 bg-white sticky top-0 z-40">
         <div className="max-w-[1280px] mx-auto h-14 px-4 lg:px-8 flex items-center justify-between">
-          <Swoosh className="h-6 w-auto text-black" />
+          <div className="bg-black rounded-md px-3 py-1.5 flex items-center">
+            <img src={pantheriLogo} alt="Panthari" className="h-5 w-auto" />
+          </div>
           <nav className="hidden sm:flex items-center gap-7 text-[13px] font-medium">
             <a href="#shop" className="hover:text-orange-600">Shop</a>
             <a href="#reviews" className="hover:text-orange-600">Reviews</a>
