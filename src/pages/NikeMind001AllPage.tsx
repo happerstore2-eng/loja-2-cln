@@ -9,12 +9,8 @@ import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
 import pantheriLogo from "@/assets/logo-white.png";
 
-/* ── Nike-style Swoosh logo (inline SVG) ── */
-const Swoosh = ({ className = "h-6 w-auto" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 192 72" fill="currentColor" aria-hidden="true">
-    <path d="M180.5 14.6c-3.7 9.9-12.8 20.8-25.3 28.9C140 53.7 122 60 105.8 60c-12.8 0-22.4-4-27.4-11.5-3-4.4-4.1-9.4-3.4-15 .6-4.7 2.4-9.5 5.4-14.3-2.2 2.6-4.3 5.6-6 8.7-3.4 6-5 11.7-4.7 17 .2 4.1 1.7 7.7 4.5 10.7 5.4 5.8 14.5 8.8 25.7 8.8 17.6 0 39-7.4 56-19.4 13.3-9.4 22.7-21 24.6-30.4z"/>
-  </svg>
-);
+/* Swoosh removed — using Panthari store style */
+const Swoosh = (_: { className?: string }) => null;
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
