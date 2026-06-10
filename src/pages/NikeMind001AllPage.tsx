@@ -420,6 +420,8 @@ const NikeMind001AllPage = () => {
         </section>
       </main>
 
+      <MindGallery />
+
       <Footer />
 
       {/* Floating CTA */}
