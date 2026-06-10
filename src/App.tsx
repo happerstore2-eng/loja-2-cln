@@ -25,6 +25,7 @@ import CloudMaxPage from "./pages/CloudMaxPage.tsx";
 import NikeMind002Page from "./pages/NikeMind002Page.tsx";
 import CelluLiftPage from "./pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "./pages/CelluLiftJPPage.tsx";
+import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
