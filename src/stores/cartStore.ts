@@ -91,6 +91,17 @@ export const useCartStore = create<CartStore>()(
             };
           });
 
+          try {
+            trackAddToCart({
+              value: parseFloat(item.price.amount) * item.quantity,
+              currency: item.price.currencyCode || 'USD',
+              contentName: item.product?.node?.title,
+              contentId: checkoutVariantId,
+              quantity: item.quantity,
+            });
+          } catch (e) {
+            console.warn('[AddToCart tracking] failed', e);
+          }
         } catch (error) {
           console.error('Failed to add item:', error);
         } finally {
