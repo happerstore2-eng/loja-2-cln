@@ -372,41 +372,13 @@ const NikeMind001AllPage = () => {
         </section>
 
 
-        {/* Reviews grid */}
-        <section id="reviews" className="py-12 border-t border-gray-200 scroll-mt-20">
-          <div className="text-center mb-7">
-            <Swoosh className="h-5 w-auto text-orange-600 mx-auto mb-2" />
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.25em] text-gray-600">Customer Reviews</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-1">3,128 Five-Star Stories</h2>
-            <div className="flex items-center justify-center gap-2 mt-2">
-              <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-orange-500 text-orange-500" />)}</div>
-              <span className="text-sm text-gray-600 font-medium">4.9 / 5 average</span>
-            </div>
-          </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {reviews.map((r, i) => (
-              <div key={i} className="bg-white border border-gray-200 rounded-3xl overflow-hidden">
-                {r.image && (
-                  <img src={r.image} alt={`Review by ${r.name}`} className="w-full aspect-square object-cover" loading="lazy" />
-                )}
-                <div className="p-5">
-                  <div className="flex items-center gap-0.5 mb-2">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-orange-500 text-orange-500" />)}
-                  </div>
-                  <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
-                  <div className="flex items-center justify-between text-[11px] text-gray-600">
-                    <span className="font-bold">{r.name}</span>
-                    <span>{r.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1 mt-1.5">
-                    <Check className="w-3 h-3 text-green-600" />
-                    <span className="text-[10px] text-gray-500">Verified Purchase</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Info section — description & feature cards */}
+        <MindInfoSection />
+
+        {/* Reviews — shared with Mind 001 page */}
+        <div id="reviews" className="scroll-mt-20">
+          <MindReviews />
+        </div>
 
         {/* FAQ */}
         <section id="faq" className="py-12 border-t border-gray-200">
