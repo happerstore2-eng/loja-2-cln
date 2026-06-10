@@ -25,6 +25,7 @@ import CloudMaxPage from "./pages/CloudMaxPage.tsx";
 import NikeMind002Page from "./pages/NikeMind002Page.tsx";
 import CelluLiftPage from "./pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "./pages/CelluLiftJPPage.tsx";
+import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -52,6 +53,7 @@ const AppContent = () => {
       <Route path="/policies/:slug" element={<PolicyPage />} />
       <Route path="/nike-mind-001" element={<MindHomePage />} />
       <Route path="/nike-mind-001/shop" element={<NikeMindPage />} />
+      <Route path="/nike-mind-001/all" element={<NikeMind001AllPage />} />
       <Route path="/nike-mind-001/product/:handle" element={<MindProductPage />} />
       <Route path="/nike-mind-001/tracking" element={<TrackingPage />} />
       <Route path="/nike-mind-001-jp" element={<NikeMindJPPage />} />
