@@ -5,6 +5,7 @@ import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantI
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
 import testimonialPerson from "@/assets/mnd001/testimonial-person.jpg";
+import pantheriLogo from "@/assets/logo-white.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
@@ -233,7 +234,9 @@ const NikeMind001AllPage = () => {
       {/* Minimal Nike-style header (no cart) */}
       <header className="border-b border-gray-200 bg-white sticky top-0 z-40">
         <div className="max-w-[1280px] mx-auto h-14 px-4 lg:px-8 flex items-center justify-between">
-          <Swoosh className="h-6 w-auto text-black" />
+          <div className="bg-black rounded-md px-3 py-1.5 flex items-center">
+            <img src={pantheriLogo} alt="Panthari" className="h-5 w-auto" />
+          </div>
           <nav className="hidden sm:flex items-center gap-7 text-[13px] font-medium">
             <a href="#shop" className="hover:text-orange-600">Shop</a>
             <a href="#reviews" className="hover:text-orange-600">Reviews</a>
@@ -383,26 +386,6 @@ const NikeMind001AllPage = () => {
           ))}
         </section>
 
-        {/* Real customer hero */}
-        <section className="py-10 border-t border-gray-200">
-          <div className="grid md:grid-cols-2 gap-6 items-center">
-            <div className="rounded-3xl overflow-hidden aspect-square bg-[#f5f5f5]">
-              <img src={testimonialPerson} alt="Customer wearing Nike Mind 001" width={1024} height={1024} className="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div className="px-2">
-              <Swoosh className="h-5 w-auto text-orange-600 mb-3" />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.25em] text-gray-600">Real Customer</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 leading-[1.05]">"Most comfortable pair I've ever worn."</h2>
-              <p className="text-[15px] text-gray-700 mt-4 leading-relaxed">
-                "I bought a pair on a whim and now I own three. The Mind 001 is the only sneaker I want on my feet — work, gym, weekends. Period."
-              </p>
-              <p className="text-sm font-bold mt-4">— Daniel R., Los Angeles · Verified Buyer</p>
-              <div className="flex items-center gap-1 mt-1.5">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-orange-500 text-orange-500" />)}
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Reviews grid */}
         <section id="reviews" className="py-12 border-t border-gray-200 scroll-mt-20">
