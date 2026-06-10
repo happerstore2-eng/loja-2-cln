@@ -310,7 +310,7 @@ const NikeMind001AllPage = () => {
                 </div>
               </div>
               <button onClick={handleBuyNow} disabled={loading}
-                className="w-full h-[58px] rounded-full bg-black text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(0,0,0,0.25)]">
+                className="w-full h-[58px] rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Buy Now — Secure Checkout</>)}
               </button>
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-600 pt-1">
