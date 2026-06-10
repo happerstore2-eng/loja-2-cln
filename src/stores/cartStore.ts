@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
 import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
+import { trackAddToCart } from '@/lib/fbPixel';
 
 // Flat set of every PROMO $79 variant ID (across colorways/sizes) so we can
 // detect upsell items at checkout time and avoid overwriting them with the
@@ -90,6 +91,17 @@ export const useCartStore = create<CartStore>()(
             };
           });
 
+          try {
+            trackAddToCart({
+              value: parseFloat(item.price.amount) * item.quantity,
+              currency: item.price.currencyCode || 'USD',
+              contentName: item.product?.node?.title,
+              contentId: checkoutVariantId,
+              quantity: item.quantity,
+            });
+          } catch (e) {
+            console.warn('[AddToCart tracking] failed', e);
+          }
         } catch (error) {
           console.error('Failed to add item:', error);
         } finally {
