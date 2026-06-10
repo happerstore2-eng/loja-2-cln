@@ -167,7 +167,11 @@ const NikeMind001AllPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const heroImages = useMemo(() => color.images, [color]);
+  const heroImages = useMemo(
+    () => (colorPicked ? color.images : COLORWAYS.map((c) => c.image)),
+    [colorPicked, color]
+  );
+  const heroActiveIndex = colorPicked ? 0 : COLORWAYS.findIndex((c) => c.id === selectedColor);
 
   const handleBuyNow = async () => {
     setLoading(true);
@@ -210,7 +214,7 @@ const NikeMind001AllPage = () => {
         {/* Hero / product */}
         <section id="shop" className="pt-5 pb-8 grid md:grid-cols-2 gap-6">
           <div className="aspect-square rounded-3xl overflow-hidden bg-[#f5f5f5]">
-            <HeroCarousel images={heroImages} />
+            <HeroCarousel images={heroImages} activeIndex={heroActiveIndex} />
           </div>
 
           <div className="flex flex-col gap-4 py-1">
