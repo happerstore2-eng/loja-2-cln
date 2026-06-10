@@ -4,14 +4,10 @@ import { toast } from "sonner";
 import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
-import testimonialPerson from "@/assets/mnd001/testimonial-person.jpg";
+import { MindReviews } from "@/components/mind/MindReviews";
+import { MindInfoSection } from "@/components/mind/MindInfoSection";
+import { MindGallery } from "@/components/mind/MindGallery";
 import pantheriLogo from "@/assets/logo-white.png";
-import chuntaReview1 from "@/assets/chunta-review1.png";
-import chuntaReview2 from "@/assets/chunta-review2.png";
-import chuntaReview3 from "@/assets/chunta-review3.png";
-import chuntaReview4 from "@/assets/chunta-review4.png";
-import chuntaReview5 from "@/assets/chunta-review5.png";
-import chuntaReview6 from "@/assets/chunta-review6.png";
 
 /* ── Nike-style Swoosh logo (inline SVG) ── */
 const Swoosh = ({ className = "h-6 w-auto" }: { className?: string }) => (
