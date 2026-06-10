@@ -6,12 +6,15 @@ import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Chonta", href: "/" },
-  { label: "Track Order", href: "/tracking" },
+  { label: "Home", href: "/", external: false },
+  { label: "Track Order", href: "https://t.17track.net/en", external: true },
 ];
 
-export const Header = () => {
+interface HeaderProps {
+  showCart?: boolean;
+}
+
+export const Header = ({ showCart = true }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -52,15 +55,27 @@ export const Header = () => {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.href}
-              className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                to={link.href}
+                className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
 
         {/* Icons */}
@@ -71,23 +86,36 @@ export const Header = () => {
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
             <Heart className="h-5 w-5" />
           </button>
-          <CartDrawer />
+          {showCart && <CartDrawer />}
         </div>
       </div>
 
       {/* Mobile Nav */}
       {mobileOpen && (
         <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.href}
-              className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                to={link.href}
+                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
       )}
     </header>
