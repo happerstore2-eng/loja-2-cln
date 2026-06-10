@@ -203,17 +203,6 @@ const NikeMind001AllPage = () => {
     }
   };
 
-  const reviews = [
-    { name: "Marcus J.", text: "Best sneakers I've ever owned. The cushioning is unreal — I wear them every single day to the gym and around the city.", date: "March 2026", image: chuntaReview1 },
-    { name: "Elena R.", text: "I bought the Geode Teal and they sold out the next week. So glad I got them — comfort is on another level, looks even better in person.", date: "April 2026", image: chuntaReview2 },
-    { name: "Jessica K.", text: "Got the 3-pack for me, my brother, and my dad. Everyone is obsessed. The Solar Red is FIRE in person.", date: "March 2026", image: chuntaReview3 },
-    { name: "Sarah L.", text: "Walked all day at Disney without a single sore step. Worth every penny — I'm coming back for the White colorway next.", date: "February 2026", image: chuntaReview4 },
-    { name: "Tyler P.", text: "Unboxing felt premium. The build quality justifies the price 10x over. Cleanest pair of sneakers in my rotation.", date: "May 2026", image: chuntaReview5 },
-    { name: "Marco D.", text: "Wore them straight out the box for a full day in NYC. Zero break-in needed. New daily driver.", date: "May 2026", image: chuntaReview6 },
-    { name: "James W.", text: "These look unreal with denim. The Black Chrome is exactly what I was looking for — premium look, daily comfort.", date: "April 2026" },
-    { name: "Aisha B.", text: "Was about to pay $250 for another brand. So happy I tried these instead. Comfort beats anything I've owned.", date: "March 2026" },
-    { name: "David T.", text: "Working 14-hour shifts on my feet. The Mind 001 saved my knees. Already ordered my third pair.", date: "May 2026" },
-  ];
 
   return (
     <div className="min-h-screen bg-white text-black">
