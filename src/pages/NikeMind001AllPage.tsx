@@ -4,17 +4,14 @@ import { toast } from "sonner";
 import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
-import pantheriLogo from "@/assets/logo-white.png";
 
-/* ── Nike-style Swoosh logo (inline SVG) ── */
-const Swoosh = ({ className = "h-6 w-auto" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 192 72" fill="currentColor" aria-hidden="true">
-    <path d="M180.5 14.6c-3.7 9.9-12.8 20.8-25.3 28.9C140 53.7 122 60 105.8 60c-12.8 0-22.4-4-27.4-11.5-3-4.4-4.1-9.4-3.4-15 .6-4.7 2.4-9.5 5.4-14.3-2.2 2.6-4.3 5.6-6 8.7-3.4 6-5 11.7-4.7 17 .2 4.1 1.7 7.7 4.5 10.7 5.4 5.8 14.5 8.8 25.7 8.8 17.6 0 39-7.4 56-19.4 13.3-9.4 22.7-21 24.6-30.4z"/>
-  </svg>
-);
+/* Swoosh removed — using Panthari store style */
+const Swoosh = (_: { className?: string }) => null;
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
@@ -205,31 +202,9 @@ const NikeMind001AllPage = () => {
 
 
   return (
-    <div className="min-h-screen bg-white text-black">
-      {/* Top urgency strip */}
-      <div className="bg-black text-white text-center py-2.5 px-4">
-        <p className="text-xs font-bold flex items-center justify-center gap-2">
-          <Timer className="w-3.5 h-3.5" />
-          <span>Flash Drop ends in {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
-          <span className="mx-1">·</span>
-          <span>Up to {discount}% OFF</span>
-        </p>
-      </div>
-
-      {/* Minimal Nike-style header (no cart) */}
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-40">
-        <div className="max-w-[1280px] mx-auto h-14 px-4 lg:px-8 flex items-center justify-between">
-          <div className="bg-black rounded-md px-3 py-1.5 flex items-center">
-            <img src={pantheriLogo} alt="Panthari" className="h-5 w-auto" />
-          </div>
-          <nav className="hidden sm:flex items-center gap-7 text-[13px] font-medium">
-            <a href="#shop" className="hover:text-orange-600">Shop</a>
-            <a href="#reviews" className="hover:text-orange-600">Reviews</a>
-            <a href="#faq" className="hover:text-orange-600">FAQ</a>
-          </nav>
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.2em]">NIKE MIND 001</span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background text-foreground">
+      <AnnouncementBar />
+      <Header />
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Hero / product */}
@@ -335,7 +310,7 @@ const NikeMind001AllPage = () => {
                 </div>
               </div>
               <button onClick={handleBuyNow} disabled={loading}
-                className="w-full h-[58px] rounded-full bg-black text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(0,0,0,0.25)]">
+                className="w-full h-[58px] rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Buy Now — Secure Checkout</>)}
               </button>
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-600 pt-1">
@@ -347,14 +322,6 @@ const NikeMind001AllPage = () => {
           </div>
         </section>
 
-        {/* Brand strip */}
-        <section className="py-5 border-y border-gray-200 flex items-center justify-center gap-10 text-black/70">
-          <Swoosh className="h-5 w-auto" />
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.3em]">Just Do It</span>
-          <Swoosh className="h-5 w-auto" />
-          <span className="hidden sm:inline text-[11px] font-extrabold uppercase tracking-[0.3em]">Air Cushioned</span>
-          <Swoosh className="h-5 w-auto" />
-        </section>
 
         {/* Feature blocks */}
         <section className="py-12 grid sm:grid-cols-3 gap-5">
