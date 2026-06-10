@@ -4,10 +4,11 @@ import { toast } from "sonner";
 import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
-import pantheriLogo from "@/assets/logo-white.png";
 
 /* Swoosh removed — using Panthari store style */
 const Swoosh = (_: { className?: string }) => null;
