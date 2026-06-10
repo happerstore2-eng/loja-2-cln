@@ -6,12 +6,15 @@ import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Chonta", href: "/" },
-  { label: "Track Order", href: "/tracking" },
+  { label: "Home", href: "/", external: false },
+  { label: "Track Order", href: "https://t.17track.net/en", external: true },
 ];
 
-export const Header = () => {
+interface HeaderProps {
+  showCart?: boolean;
+}
+
+export const Header = ({ showCart = true }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
