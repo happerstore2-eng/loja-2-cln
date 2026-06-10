@@ -322,14 +322,6 @@ const NikeMind001AllPage = () => {
           </div>
         </section>
 
-        {/* Brand strip */}
-        <section className="py-5 border-y border-gray-200 flex items-center justify-center gap-10 text-black/70">
-          <Swoosh className="h-5 w-auto" />
-          <span className="text-[11px] font-extrabold uppercase tracking-[0.3em]">Just Do It</span>
-          <Swoosh className="h-5 w-auto" />
-          <span className="hidden sm:inline text-[11px] font-extrabold uppercase tracking-[0.3em]">Air Cushioned</span>
-          <Swoosh className="h-5 w-auto" />
-        </section>
 
         {/* Feature blocks */}
         <section className="py-12 grid sm:grid-cols-3 gap-5">
