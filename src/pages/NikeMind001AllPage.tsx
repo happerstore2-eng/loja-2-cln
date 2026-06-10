@@ -383,26 +383,6 @@ const NikeMind001AllPage = () => {
           ))}
         </section>
 
-        {/* Real customer hero */}
-        <section className="py-10 border-t border-gray-200">
-          <div className="grid md:grid-cols-2 gap-6 items-center">
-            <div className="rounded-3xl overflow-hidden aspect-square bg-[#f5f5f5]">
-              <img src={testimonialPerson} alt="Customer wearing Nike Mind 001" width={1024} height={1024} className="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div className="px-2">
-              <Swoosh className="h-5 w-auto text-orange-600 mb-3" />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.25em] text-gray-600">Real Customer</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold mt-2 leading-[1.05]">"Most comfortable pair I've ever worn."</h2>
-              <p className="text-[15px] text-gray-700 mt-4 leading-relaxed">
-                "I bought a pair on a whim and now I own three. The Mind 001 is the only sneaker I want on my feet — work, gym, weekends. Period."
-              </p>
-              <p className="text-sm font-bold mt-4">— Daniel R., Los Angeles · Verified Buyer</p>
-              <div className="flex items-center gap-1 mt-1.5">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-orange-500 text-orange-500" />)}
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Reviews grid */}
         <section id="reviews" className="py-12 border-t border-gray-200 scroll-mt-20">
