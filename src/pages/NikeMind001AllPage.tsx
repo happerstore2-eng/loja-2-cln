@@ -5,6 +5,7 @@ import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantI
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
 import testimonialPerson from "@/assets/mnd001/testimonial-person.jpg";
+import pantheriLogo from "@/assets/logo-white.png";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
