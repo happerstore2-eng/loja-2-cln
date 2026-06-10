@@ -4,14 +4,10 @@ import { toast } from "sonner";
 import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { externalProducts } from "@/data/externalProducts";
 import { Footer } from "@/components/Footer";
-import testimonialPerson from "@/assets/mnd001/testimonial-person.jpg";
+import { MindReviews } from "@/components/mind/MindReviews";
+import { MindInfoSection } from "@/components/mind/MindInfoSection";
+import { MindGallery } from "@/components/mind/MindGallery";
 import pantheriLogo from "@/assets/logo-white.png";
-import chuntaReview1 from "@/assets/chunta-review1.png";
-import chuntaReview2 from "@/assets/chunta-review2.png";
-import chuntaReview3 from "@/assets/chunta-review3.png";
-import chuntaReview4 from "@/assets/chunta-review4.png";
-import chuntaReview5 from "@/assets/chunta-review5.png";
-import chuntaReview6 from "@/assets/chunta-review6.png";
 
 /* ── Nike-style Swoosh logo (inline SVG) ── */
 const Swoosh = ({ className = "h-6 w-auto" }: { className?: string }) => (
@@ -207,17 +203,6 @@ const NikeMind001AllPage = () => {
     }
   };
 
-  const reviews = [
-    { name: "Marcus J.", text: "Best sneakers I've ever owned. The cushioning is unreal — I wear them every single day to the gym and around the city.", date: "March 2026", image: chuntaReview1 },
-    { name: "Elena R.", text: "I bought the Geode Teal and they sold out the next week. So glad I got them — comfort is on another level, looks even better in person.", date: "April 2026", image: chuntaReview2 },
-    { name: "Jessica K.", text: "Got the 3-pack for me, my brother, and my dad. Everyone is obsessed. The Solar Red is FIRE in person.", date: "March 2026", image: chuntaReview3 },
-    { name: "Sarah L.", text: "Walked all day at Disney without a single sore step. Worth every penny — I'm coming back for the White colorway next.", date: "February 2026", image: chuntaReview4 },
-    { name: "Tyler P.", text: "Unboxing felt premium. The build quality justifies the price 10x over. Cleanest pair of sneakers in my rotation.", date: "May 2026", image: chuntaReview5 },
-    { name: "Marco D.", text: "Wore them straight out the box for a full day in NYC. Zero break-in needed. New daily driver.", date: "May 2026", image: chuntaReview6 },
-    { name: "James W.", text: "These look unreal with denim. The Black Chrome is exactly what I was looking for — premium look, daily comfort.", date: "April 2026" },
-    { name: "Aisha B.", text: "Was about to pay $250 for another brand. So happy I tried these instead. Comfort beats anything I've owned.", date: "March 2026" },
-    { name: "David T.", text: "Working 14-hour shifts on my feet. The Mind 001 saved my knees. Already ordered my third pair.", date: "May 2026" },
-  ];
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -387,41 +372,13 @@ const NikeMind001AllPage = () => {
         </section>
 
 
-        {/* Reviews grid */}
-        <section id="reviews" className="py-12 border-t border-gray-200 scroll-mt-20">
-          <div className="text-center mb-7">
-            <Swoosh className="h-5 w-auto text-orange-600 mx-auto mb-2" />
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.25em] text-gray-600">Customer Reviews</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mt-1">3,128 Five-Star Stories</h2>
-            <div className="flex items-center justify-center gap-2 mt-2">
-              <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-orange-500 text-orange-500" />)}</div>
-              <span className="text-sm text-gray-600 font-medium">4.9 / 5 average</span>
-            </div>
-          </div>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {reviews.map((r, i) => (
-              <div key={i} className="bg-white border border-gray-200 rounded-3xl overflow-hidden">
-                {r.image && (
-                  <img src={r.image} alt={`Review by ${r.name}`} className="w-full aspect-square object-cover" loading="lazy" />
-                )}
-                <div className="p-5">
-                  <div className="flex items-center gap-0.5 mb-2">
-                    {[...Array(5)].map((_, j) => <Star key={j} className="w-3.5 h-3.5 fill-orange-500 text-orange-500" />)}
-                  </div>
-                  <p className="text-[13px] leading-relaxed mb-3">{r.text}</p>
-                  <div className="flex items-center justify-between text-[11px] text-gray-600">
-                    <span className="font-bold">{r.name}</span>
-                    <span>{r.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1 mt-1.5">
-                    <Check className="w-3 h-3 text-green-600" />
-                    <span className="text-[10px] text-gray-500">Verified Purchase</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Info section — description & feature cards */}
+        <MindInfoSection />
+
+        {/* Reviews — shared with Mind 001 page */}
+        <div id="reviews" className="scroll-mt-20">
+          <MindReviews />
+        </div>
 
         {/* FAQ */}
         <section id="faq" className="py-12 border-t border-gray-200">
@@ -462,6 +419,8 @@ const NikeMind001AllPage = () => {
           </div>
         </section>
       </main>
+
+      <MindGallery />
 
       <Footer />
 
