@@ -111,7 +111,6 @@ const Chanel25MiniPage = () => {
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">${PRICE}</span>
             <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
-            <span className="text-[10px] font-bold uppercase bg-foreground text-background px-2 py-0.5 rounded">−97%</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
 
@@ -159,7 +158,7 @@ const Chanel25MiniPage = () => {
           {/* CTA */}
           <button
             onClick={handleBuy}
-            className="mt-5 w-full bg-foreground text-background py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
           </button>
