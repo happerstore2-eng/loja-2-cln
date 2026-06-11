@@ -33,8 +33,8 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE = 189;
-const COMPARE_AT = 420;
+const PRICE = 199;
+const COMPARE_AT = 6700;
 
 const faqs = [
   { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
@@ -111,7 +111,7 @@ const Chanel25MiniPage = () => {
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">${PRICE}</span>
             <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
-            <span className="text-[10px] font-bold uppercase bg-foreground text-background px-2 py-0.5 rounded">−55%</span>
+            <span className="text-[10px] font-bold uppercase bg-foreground text-background px-2 py-0.5 rounded">−97%</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
 
