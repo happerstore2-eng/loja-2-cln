@@ -18,7 +18,9 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bag1, bag2, bag3, bag4];
+const IMAGES = [bag2, bag1, bag3, bag4];
+
+const CHECKOUT_URL = `https://pantharioficialus.com/cart/59638507339857:1`;
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "Absolutely in love. The leather is so soft and the chain is stunning —", highlight: "looks identical to the boutique piece." },
