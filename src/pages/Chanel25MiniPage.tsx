@@ -19,7 +19,19 @@ import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
 const IMAGES = [bag1, bag2, bag3, bag4];
-const REVIEW_PHOTOS = [review1, review2, review3, review4, review5, review6, review7, review8, review9, review10];
+
+const REVIEWS = [
+  { name: "Sophia M.", time: "2 days ago", image: review1, text: "Absolutely in love with this mini. The leather feels incredibly soft and the gold chain is stunning —", highlight: "looks identical to the boutique piece." },
+  { name: "Emma R.", time: "5 days ago", image: review2, text: "I was skeptical at first but the quality blew me away. The stitching is flawless and the CC closure is perfect —", highlight: "got so many compliments already." },
+  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The earrings were such a sweet surprise! They match the bag beautifully and the whole package felt luxurious —", highlight: "best online purchase this year." },
+  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was faster than expected and the packaging was gorgeous. The mini size is so practical for everyday —", highlight: "fits my phone, cards and lipstick." },
+  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Honestly cannot believe the price. The hardware is heavy, the lambskin is buttery and the white piping is so chic —", highlight: "feels like a real designer bag." },
+  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Wore it to brunch and three strangers asked where I got it. The proportions are perfect and the chain hangs beautifully —", highlight: "instant wardrobe favorite." },
+  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "I'm a longtime collector and this exceeded my expectations. The drawstring detail is so well executed —", highlight: "elegant beyond the price tag." },
+  { name: "Amelia C.", time: "3 weeks ago", image: review8, text: "Bought one for my sister and one for me. We both adore them. The free earrings made the gift even more special —", highlight: "ordering a second color next." },
+  { name: "Harper L.", time: "1 month ago", image: review9, text: "The bag arrived perfectly wrapped and the dust bag is a beautiful touch. Compact but holds so much —", highlight: "my new everyday carry." },
+  { name: "Ella S.", time: "1 month ago", image: review10, text: "Customer service was excellent and the bag is a true statement piece. Worth every single dollar —", highlight: "Panthari did not disappoint." },
+];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
