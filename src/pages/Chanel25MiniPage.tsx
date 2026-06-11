@@ -78,7 +78,7 @@ const Chanel25MiniPage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         {/* Gallery */}
         <div>
-          <div className="aspect-square rounded-2xl overflow-hidden flex items-center justify-center" style={{ backgroundColor: '#EDE9E0' }}>
+          <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-3" />
           </div>
           <div className="grid grid-cols-4 gap-2 mt-2">
@@ -86,8 +86,7 @@ const Chanel25MiniPage = () => {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 ${active === i ? "border-foreground" : "border-transparent"}`}
-                style={{ backgroundColor: '#EDE9E0' }}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-secondary/30 ${active === i ? "border-foreground" : "border-transparent"}`}
               >
                 <img src={src} alt="" className="w-full h-full object-contain p-1" />
               </button>
@@ -196,7 +195,7 @@ const Chanel25MiniPage = () => {
           </div>
           <div className="grid grid-cols-3 gap-3 mt-6">
             <div className="bg-background rounded-2xl p-3 text-center">
-              <div className="aspect-square rounded-xl overflow-hidden mb-2" style={{ backgroundColor: '#EDE9E0' }}>
+              <div className="aspect-square rounded-xl overflow-hidden bg-secondary/40 mb-2">
                 <img src={bag1} alt="Bag" className="w-full h-full object-contain p-2" />
               </div>
               <p className="text-[11px] sm:text-sm font-semibold leading-tight">CHANEL 25 Mini Bag</p>
