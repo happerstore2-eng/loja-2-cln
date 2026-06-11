@@ -158,7 +158,7 @@ const Chanel25MiniPage = () => {
           {/* CTA */}
           <button
             onClick={handleBuy}
-            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
           </button>
