@@ -6,8 +6,9 @@ import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
+import earrings from "@/assets/chanel25black/earrings.png";
 
-const IMAGES = [bag2, bag1, bag3, bag4];
+const IMAGES = [bag1, bag2, bag3, bag4];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
