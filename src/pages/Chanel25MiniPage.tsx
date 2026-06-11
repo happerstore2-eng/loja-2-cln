@@ -33,8 +33,8 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE = 189;
-const COMPARE_AT = 420;
+const PRICE = 199;
+const COMPARE_AT = 6700;
 
 const faqs = [
   { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
