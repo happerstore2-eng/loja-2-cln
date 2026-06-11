@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift } from "lucide-react";
-import chanelLogo from "@/assets/chanel-logo.png";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
@@ -59,14 +59,7 @@ const Chanel25MiniPage = () => {
         Free Worldwide Shipping · Limited Mini Edition
       </div>
 
-      {/* Header */}
-      <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-40">
-        <div className="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="text-sm tracking-widest uppercase">← Back</Link>
-          <img src={chanelLogo} alt="CHANEL" className="h-6 object-contain" />
-          <div className="w-12" />
-        </div>
-      </header>
+      <Header />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-8 lg:py-14 grid lg:grid-cols-2 gap-10 lg:gap-16">
@@ -245,9 +238,7 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
-      <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} · Independent reseller. Not affiliated with CHANEL S.A.
-      </footer>
+      <Footer />
     </div>
   );
 };
