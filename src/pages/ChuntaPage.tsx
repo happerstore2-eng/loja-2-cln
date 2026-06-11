@@ -22,9 +22,6 @@ import chuntaHeroArt from "@/assets/chunta-hero-art.jpg";
 import chuntaOnfoot from "@/assets/chunta-onfoot.png";
 import chuntaWater from "@/assets/chunta-water.png";
 import chuntaFeetVideo from "@/assets/chunta-feet-video.mov";
-import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
-import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
-import shippingProtectionImg from "@/assets/shipping-protection.webp";
 import chuntaReview1 from "@/assets/chunta-review1.png";
 import chuntaReview2 from "@/assets/chunta-review2.png";
 import chuntaReview3 from "@/assets/chunta-review3.png";
@@ -33,11 +30,6 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import {
-  pickChuntaInsoleVariantForShoeSize,
-  CHUNTA_SOCKS_6X_VARIANT_ID,
-  CHUNTA_SHIPPING_PROTECTION_VARIANT_ID,
-} from "@/lib/chuntaUpsellVariants";
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
