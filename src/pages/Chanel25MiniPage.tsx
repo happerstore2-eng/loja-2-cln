@@ -7,17 +7,22 @@ import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
 import earrings from "@/assets/chanel25black/earrings.png";
+import review1 from "@/assets/chanel25black/review-1.png";
+import review2 from "@/assets/chanel25black/review-2.png";
+import review3 from "@/assets/chanel25black/review-3.png";
+import review4 from "@/assets/chanel25black/review-4.png";
+import review5 from "@/assets/chanel25black/review-5.png";
+import review6 from "@/assets/chanel25black/review-6.png";
+import review7 from "@/assets/chanel25black/review-7.png";
+import review8 from "@/assets/chanel25black/review-8.png";
+import review9 from "@/assets/chanel25black/review-9.png";
+import review10 from "@/assets/chanel25black/review-10.png";
 
 const IMAGES = [bag1, bag2, bag3, bag4];
+const REVIEW_PHOTOS = [review1, review2, review3, review4, review5, review6, review7, review8, review9, review10];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
-
-const reviews = [
-  { name: "Sophia L.", rating: 5, text: "Absolutely stunning. The quilting and leather feel premium — looks identical to the boutique piece I tried in Paris.", date: "3 days ago" },
-  { name: "Camila R.", rating: 5, text: "I get compliments every time I wear it. The chain is heavy and the white piping is so chic.", date: "1 week ago" },
-  { name: "Ava M.", rating: 5, text: "Worth every dollar. The drawstring CC detail and the structured shape are perfect.", date: "2 weeks ago" },
-];
 
 const faqs = [
   { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
@@ -202,18 +207,18 @@ const Chanel25MiniPage = () => {
 
       {/* Reviews */}
       <section className="bg-secondary/40 py-16 lg:py-24">
-        <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-          <h2 className="font-serif text-3xl lg:text-4xl text-center">Loved by Thousands</h2>
-          <div className="grid md:grid-cols-3 gap-5 mt-10">
-            {reviews.map((r) => (
-              <div key={r.name} className="bg-background rounded-2xl p-6 border border-border">
-                <div className="flex">
-                  {[...Array(r.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-foreground text-foreground" />
-                  ))}
-                </div>
-                <p className="text-sm mt-3 leading-relaxed">"{r.text}"</p>
-                <p className="text-xs text-muted-foreground mt-4 uppercase tracking-wider">— {r.name} · {r.date}</p>
+        <div className="container mx-auto px-4 lg:px-8 max-w-6xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground text-center">Depoimentos</p>
+          <h2 className="font-serif text-3xl lg:text-4xl text-center mt-3">Clientes mostrando a bolsa</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-10">
+            {REVIEW_PHOTOS.map((src, index) => (
+              <div key={index} className="overflow-hidden rounded-2xl border border-border bg-background">
+                <img
+                  src={src}
+                  alt={`Depoimento visual da Bolsa CHANEL 25 Mini ${index + 1}`}
+                  className="w-full aspect-[3/4] object-cover"
+                  loading="lazy"
+                />
               </div>
             ))}
           </div>
