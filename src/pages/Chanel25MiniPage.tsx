@@ -59,14 +59,7 @@ const Chanel25MiniPage = () => {
         Free Worldwide Shipping · Limited Mini Edition
       </div>
 
-      {/* Header */}
-      <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur z-40">
-        <div className="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="text-sm tracking-widest uppercase">← Back</Link>
-          <img src={chanelLogo} alt="CHANEL" className="h-6 object-contain" />
-          <div className="w-12" />
-        </div>
-      </header>
+      <Header />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-8 lg:py-14 grid lg:grid-cols-2 gap-10 lg:gap-16">
