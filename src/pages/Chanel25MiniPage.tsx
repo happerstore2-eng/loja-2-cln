@@ -6,8 +6,9 @@ import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
+import earrings from "@/assets/chanel25black/earrings.png";
 
-const IMAGES = [bag2, bag1, bag3, bag4];
+const IMAGES = [bag1, bag2, bag3, bag4];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
@@ -133,15 +134,18 @@ const Chanel25MiniPage = () => {
           </div>
 
           {/* Free gift block */}
-          <div className="mt-6 border-2 border-foreground rounded-2xl p-5 bg-foreground/5 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center flex-shrink-0">
-              <Gift className="w-5 h-5" />
+          <div className="mt-6 border-2 border-foreground rounded-2xl p-4 bg-foreground/5 flex items-center gap-4">
+            <div className="w-20 h-20 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
+              <img src={earrings} alt="Free CHANEL CC Earrings" className="w-full h-full object-cover" />
             </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.25em] font-bold">Limited Time Offer</p>
-              <p className="font-serif text-lg mt-1">Free CHANEL Earrings With Every Order</p>
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <Gift className="w-4 h-4" />
+                <p className="text-[10px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
+              </div>
+              <p className="font-serif text-lg mt-1 leading-tight">CHANEL CC Crystal Earrings</p>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                Order today and receive a complimentary pair of signature CHANEL CC earrings — included free with your bag.
+                A complimentary pair of signature CHANEL CC earrings — included free with every bag, today only.
               </p>
             </div>
           </div>
