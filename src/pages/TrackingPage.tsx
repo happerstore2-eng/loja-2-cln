@@ -176,7 +176,6 @@ const TrackingPage = () => {
         const row = Array.isArray(data) ? data[0] : null;
         if (row?.created_at) {
           orderDate = new Date(row.created_at);
-          shippingAddress = row.shipping_address ?? null;
           resolvedNumber = row.order_number ?? trimmed;
         }
       } catch {
