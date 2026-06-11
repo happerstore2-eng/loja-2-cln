@@ -132,6 +132,20 @@ const Chanel25MiniPage = () => {
             </div>
           </div>
 
+          {/* Free gift block */}
+          <div className="mt-6 border-2 border-foreground rounded-2xl p-5 bg-foreground/5 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center flex-shrink-0">
+              <Gift className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] font-bold">Limited Time Offer</p>
+              <p className="font-serif text-lg mt-1">Free CHANEL Earrings With Every Order</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                Order today and receive a complimentary pair of signature CHANEL CC earrings — included free with your bag.
+              </p>
+            </div>
+          </div>
+
           {/* CTA */}
           <button
             onClick={handleBuy}
