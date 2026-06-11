@@ -195,7 +195,7 @@ const Chanel25MiniPage = () => {
           </div>
           <div className="grid grid-cols-3 gap-3 mt-6">
             <div className="bg-background rounded-2xl p-3 text-center">
-              <div className="aspect-square rounded-xl overflow-hidden mb-2" style={{ backgroundColor: '#EDE9E0' }}>
+              <div className="aspect-square rounded-xl overflow-hidden bg-secondary/40 mb-2">
                 <img src={bag1} alt="Bag" className="w-full h-full object-contain p-2" />
               </div>
               <p className="text-[11px] sm:text-sm font-semibold leading-tight">CHANEL 25 Mini Bag</p>
