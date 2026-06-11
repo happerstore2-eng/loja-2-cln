@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import * as crypto from 'node:crypto'
+import { Buffer } from 'node:buffer'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -25,24 +26,31 @@ Deno.serve(async (req) => {
   // Read the raw body for HMAC verification
   const rawBody = await req.text()
   
-  // Verify Shopify HMAC if secret is configured
-  if (shopifyWebhookSecret) {
-    const hmacHeader = req.headers.get('x-shopify-hmac-sha256')
-    if (!hmacHeader) {
-      return new Response(JSON.stringify({ error: 'Missing HMAC' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
-    const hmac = crypto.createHmac('sha256', shopifyWebhookSecret)
-    hmac.update(rawBody)
-    const computed = hmac.digest('base64')
-    if (computed !== hmacHeader) {
-      return new Response(JSON.stringify({ error: 'Invalid HMAC' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
+  // Fail-closed: refuse to process webhooks unless the HMAC secret is configured
+  if (!shopifyWebhookSecret) {
+    console.error('SHOPIFY_WEBHOOK_SECRET is not configured — refusing webhook')
+    return new Response(JSON.stringify({ error: 'Webhook secret not configured' }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+  const hmacHeader = req.headers.get('x-shopify-hmac-sha256')
+  if (!hmacHeader) {
+    return new Response(JSON.stringify({ error: 'Missing HMAC' }), {
+      status: 401,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+  const hmac = crypto.createHmac('sha256', shopifyWebhookSecret)
+  hmac.update(rawBody)
+  const computed = hmac.digest('base64')
+  const a = Buffer.from(computed)
+  const b = Buffer.from(hmacHeader)
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return new Response(JSON.stringify({ error: 'Invalid HMAC' }), {
+      status: 401,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
   }
 
   const topic = req.headers.get('x-shopify-topic')

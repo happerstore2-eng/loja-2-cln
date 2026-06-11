@@ -242,8 +242,10 @@ Deno.serve(async (req) => {
     }
 
     const addr = order.shipping_address ?? null;
+    // Privacy: only return city/state/country — never street-level address or zip —
+    // since this endpoint is unauthenticated and Shopify order numbers can be enumerated.
     const shipping_address = addr
-      ? [addr.address1, addr.city, addr.province_code ?? addr.province, addr.zip, addr.country_code ?? addr.country]
+      ? [addr.city, addr.province_code ?? addr.province, addr.country_code ?? addr.country]
           .filter(Boolean)
           .join(", ")
       : null;

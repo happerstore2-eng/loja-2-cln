@@ -257,7 +257,6 @@ export type Database = {
           created_at: string
           estimated_delivery: string
           order_number: string
-          shipping_address: string
           status: string
         }[]
       }
