@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift } from "lucide-react";
 import chanelLogo from "@/assets/chanel-logo.png";
-import bag1 from "@/assets/chanel25/bag-1.png";
-import bag2 from "@/assets/chanel25/bag-2.png";
-import bag3 from "@/assets/chanel25/bag-3.png";
-import bag4 from "@/assets/chanel25/bag-4.png";
-import bag5 from "@/assets/chanel25/bag-5.png";
+import bag1 from "@/assets/chanel25black/bag-1.png";
+import bag2 from "@/assets/chanel25black/bag-2.png";
+import bag3 from "@/assets/chanel25black/bag-3.png";
+import bag4 from "@/assets/chanel25black/bag-4.png";
 
-const IMAGES = [bag2, bag1, bag5, bag3, bag4];
+const IMAGES = [bag2, bag1, bag3, bag4];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
@@ -70,7 +69,7 @@ const Chanel25MiniPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-4" />
           </div>
-          <div className="grid grid-cols-5 gap-2 mt-3">
+          <div className="grid grid-cols-4 gap-2 mt-3">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
@@ -130,6 +129,20 @@ const Chanel25MiniPage = () => {
               <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-10">−</button>
               <span className="w-10 text-center">{qty}</span>
               <button onClick={() => setQty(qty + 1)} className="w-10 h-10">+</button>
+            </div>
+          </div>
+
+          {/* Free gift block */}
+          <div className="mt-6 border-2 border-foreground rounded-2xl p-5 bg-foreground/5 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center flex-shrink-0">
+              <Gift className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] font-bold">Limited Time Offer</p>
+              <p className="font-serif text-lg mt-1">Free CHANEL Earrings With Every Order</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                Order today and receive a complimentary pair of signature CHANEL CC earrings — included free with your bag.
+              </p>
             </div>
           </div>
 
