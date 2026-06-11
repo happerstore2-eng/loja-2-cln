@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift } from "lucide-react";
 import chanelLogo from "@/assets/chanel-logo.png";
-import bag1 from "@/assets/chanel25/bag-1.png";
-import bag2 from "@/assets/chanel25/bag-2.png";
-import bag3 from "@/assets/chanel25/bag-3.png";
-import bag4 from "@/assets/chanel25/bag-4.png";
-import bag5 from "@/assets/chanel25/bag-5.png";
+import bag1 from "@/assets/chanel25black/bag-1.png";
+import bag2 from "@/assets/chanel25black/bag-2.png";
+import bag3 from "@/assets/chanel25black/bag-3.png";
+import bag4 from "@/assets/chanel25black/bag-4.png";
 
-const IMAGES = [bag2, bag1, bag5, bag3, bag4];
+const IMAGES = [bag2, bag1, bag3, bag4];
 
 const PRICE = 189;
 const COMPARE_AT = 420;
