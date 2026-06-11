@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift } from "lucide-react";
-import chanelLogo from "@/assets/chanel-logo.png";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
