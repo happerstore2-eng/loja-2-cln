@@ -24,9 +24,9 @@ const COLORWAYS = externalProducts.map((p) => ({
 }));
 
 const BUNDLES = [
-  { id: "1x", qty: 1, price: 159, compareAt: 379, label: "1 Pair", tag: null },
-  { id: "2x", qty: 2, price: 269, compareAt: 649, label: "2 Pairs", tag: "Most Popular" },
-  { id: "3x", qty: 3, price: 349, compareAt: 849, label: "3 Pairs", tag: "Best Value" },
+  { id: "1x", qty: 1, price: 129, compareAt: 299, label: "1 Pair", tag: null },
+  { id: "2x", qty: 2, price: 199, compareAt: 459, label: "2 Pairs", tag: "Most Popular" },
+  { id: "3x", qty: 3, price: 249, compareAt: 599, label: "3 Pairs", tag: "Best Value" },
 ];
 
 interface UnitSelection { color: string; size: string; }
