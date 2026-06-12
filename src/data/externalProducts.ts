@@ -17,24 +17,11 @@ import smokeGrey3 from "@/assets/mnd001/smoke-grey-3.webp";
 import smokeGrey4 from "@/assets/mnd001/smoke-grey-4.webp";
 import smokeGrey5 from "@/assets/mnd001/smoke-grey-5.webp";
 
-import geodeTeal1 from "@/assets/mnd001/geode-teal-1.png";
-import geodeTeal2 from "@/assets/mnd001/geode-teal-2.png";
-import geodeTeal3 from "@/assets/mnd001/geode-teal-3.png";
-import geodeTeal4 from "@/assets/mnd001/geode-teal-4.png";
-import geodeTeal5 from "@/assets/mnd001/geode-teal-5.png";
-
 import blue1 from "@/assets/mnd001/blue-1.png";
 import blue2 from "@/assets/mnd001/blue-2.png";
 import blue3 from "@/assets/mnd001/blue-3.png";
 import blue4 from "@/assets/mnd001/blue-4.png";
 import blue5 from "@/assets/mnd001/blue-5.png";
-
-import white1 from "@/assets/mnd001/white-1.png";
-import white2 from "@/assets/mnd001/white-2.png";
-import white3 from "@/assets/mnd001/white-3.png";
-import white4 from "@/assets/mnd001/white-4.png";
-import white5 from "@/assets/mnd001/white-5.png";
-import white6 from "@/assets/mnd001/white-6.png";
 
 export interface ExternalProduct {
   handle: string;
