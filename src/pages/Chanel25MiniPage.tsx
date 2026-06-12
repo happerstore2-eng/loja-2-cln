@@ -20,7 +20,7 @@ import review10 from "@/assets/chanel25black/review-10.png";
 
 const IMAGES = [bag2, bag1, bag3, bag4];
 
-const CHECKOUT_URL = `https://pantharioficialus.com/cart/59638507339857:1`;
+
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "Absolutely in love. The leather is so soft and the chain is stunning —", highlight: "looks identical to the boutique piece." },
@@ -64,7 +64,25 @@ const Chanel25MiniPage = () => {
   const [qty, setQty] = useState(1);
 
   const handleBuy = () => {
-    window.location.href = `https://pantharioficialus.com/cart/59638507339857:${qty}`;
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://storepanthari.com/cart/add';
+
+    const idInput = document.createElement('input');
+    idInput.type = 'hidden';
+    idInput.name = 'id';
+    idInput.value = '54031113486549';
+
+    const qtyInput = document.createElement('input');
+    qtyInput.type = 'hidden';
+    qtyInput.name = 'quantity';
+    qtyInput.value = String(qty);
+
+    form.appendChild(idInput);
+    form.appendChild(qtyInput);
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
   };
 
   return (
