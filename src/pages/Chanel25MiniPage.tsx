@@ -64,25 +64,7 @@ const Chanel25MiniPage = () => {
   const [qty, setQty] = useState(1);
 
   const handleBuy = () => {
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://storepanthari.com/cart/add';
-
-    const idInput = document.createElement('input');
-    idInput.type = 'hidden';
-    idInput.name = 'id';
-    idInput.value = '54031113486549';
-
-    const qtyInput = document.createElement('input');
-    qtyInput.type = 'hidden';
-    qtyInput.name = 'quantity';
-    qtyInput.value = String(qty);
-
-    form.appendChild(idInput);
-    form.appendChild(qtyInput);
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
+    window.location.href = `https://storepanthari.com/cart/54031113486549:${qty}?checkout`;
   };
 
   return (
