@@ -1,0 +1,299 @@
+import { useState } from "react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Lock, Sparkles, Package, Zap, Wind } from "lucide-react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import vomero1 from "@/assets/vomero/vomero-1.png";
+import vomero2 from "@/assets/vomero/vomero-2.png";
+import vomero3 from "@/assets/vomero/vomero-3.png";
+import vomero4 from "@/assets/vomero/vomero-4.png";
+
+const IMAGES = [vomero1, vomero2, vomero3, vomero4];
+const PRICE = 180;
+const COMPARE_AT = 320;
+const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
+
+const REVIEWS = [
+  { name: "Marcus J.", time: "3 days ago", text: "Most comfortable pair I've ever worn — the ZoomX cushion is", highlight: "like walking on clouds." },
+  { name: "Priya S.", time: "1 week ago", text: "Wore them all day in the city, zero fatigue. The Air Zoom unit really delivers —", highlight: "worth every dollar." },
+  { name: "Daniel R.", time: "2 weeks ago", text: "Premium build, perfect cream color. Compliments everywhere I go —", highlight: "instant rotation favorite." },
+  { name: "Lina K.", time: "3 weeks ago", text: "Light, breathable mesh and the bounce is unreal —", highlight: "best running shoe I've owned." },
+  { name: "Tomás A.", time: "1 month ago", text: "Sleek silhouette, true to size, and the orange Air sole pops perfectly —", highlight: "10/10 recommend." },
+];
+
+const faqs = [
+  { q: "What size should I order?", a: "Runs true to size. If you're between sizes, we recommend going up half a size for the most comfortable fit." },
+  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 7–12 business days, with full tracking." },
+  { q: "Is the cushioning really that responsive?", a: "Yes — the dual Air Zoom units paired with ZoomX foam deliver elite-level energy return, ideal for runners and all-day wear." },
+  { q: "What is your return policy?", a: "Free 30-day returns. If they don't fit perfectly, send them back for a full refund — no questions asked." },
+  { q: "Are they good for running?", a: "Engineered for max-cushion daily training and recovery runs. Also exceptional for walking, gym, and lifestyle wear." },
+];
+
+const FAQItem = ({ q, a }: { q: string; a: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+      <div className="flex justify-between items-center gap-4">
+        <span className="text-sm font-medium">{q}</span>
+        <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </div>
+      {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
+    </button>
+  );
+};
+
+const VomeroPage = () => {
+  const [active, setActive] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [size, setSize] = useState<string | null>(null);
+
+  const handleBuy = () => {
+    if (!size) {
+      const el = document.getElementById("size-picker");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.classList.add("ring-2", "ring-orange-500", "rounded-2xl");
+      setTimeout(() => el?.classList.remove("ring-2", "ring-orange-500", "rounded-2xl"), 1500);
+      return;
+    }
+    window.location.href = `https://storepanthari.com/cart/54031113486549:${qty}?checkout`;
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
+        Free Worldwide Shipping · 30-Day Returns
+      </div>
+
+      <Header />
+
+      <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
+        <div>
+          <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-contain p-3" />
+          </div>
+          <div className="grid grid-cols-4 gap-2 mt-2">
+            {IMAGES.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-secondary/30 ${active === i ? "border-foreground" : "border-transparent"}`}
+              >
+                <img src={src} alt="" className="w-full h-full object-contain p-1" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">New Drop · Max Cushion</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl mt-2 leading-tight font-bold">Vomero Premium</h1>
+          <p className="text-sm text-muted-foreground mt-1">Cream / Total Orange · ZoomX + Air</p>
+
+          <div className="flex items-center gap-2 mt-3">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-foreground text-foreground" />
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">1,284 reviews</span>
+          </div>
+
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="text-3xl sm:text-4xl font-semibold">${PRICE}</span>
+            <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
+            <span className="text-[10px] uppercase tracking-wider bg-orange-500 text-white px-2 py-0.5 rounded-full font-bold">44% OFF</span>
+          </div>
+          <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
+
+          <ul className="space-y-1.5 mt-5 text-sm">
+            {[
+              "Dual Air Zoom + ZoomX cushioning",
+              "Breathable engineered mesh upper",
+              "Plush foam tongue & collar",
+              "Durable rubber outsole with traction pods",
+            ].map((f) => (
+              <li key={f} className="flex items-center gap-2">
+                <Check className="w-4 h-4 shrink-0" /> {f}
+              </li>
+            ))}
+          </ul>
+
+          {/* Size picker */}
+          <div id="size-picker" className="mt-6 p-3 transition">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs uppercase tracking-wider font-semibold">Select Size</span>
+              <span className="text-[10px] text-muted-foreground">US sizing</span>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {SIZES.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setSize(s)}
+                  className={`py-2 rounded-lg text-xs font-semibold border transition ${
+                    size === s
+                      ? "bg-foreground text-background border-foreground"
+                      : "bg-background border-border hover:border-foreground"
+                  }`}
+                >
+                  {s.replace("US ", "")}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 flex items-center gap-4 px-3">
+            <span className="text-xs uppercase tracking-wider">Quantity</span>
+            <div className="flex items-center border border-border rounded-full">
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
+              <span className="w-9 text-center text-sm">{qty}</span>
+              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
+            </div>
+          </div>
+
+          <button
+            onClick={handleBuy}
+            className="mt-5 w-full bg-orange-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-orange-700 transition flex items-center justify-center gap-2"
+          >
+            <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
+            <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+            <div className="text-center">
+              <Truck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">Free Shipping</p>
+            </div>
+            <div className="text-center">
+              <RotateCcw className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
+            </div>
+            <div className="text-center">
+              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">Quality Guaranteed</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tech specs */}
+      <section className="bg-secondary/40 py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-4xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Technology</p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Engineered for Maximum Comfort</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 text-left">
+            {[
+              { icon: Zap, label: "ZoomX Foam", v: "Elite energy return" },
+              { icon: Sparkles, label: "Dual Air Zoom", v: "Responsive cushioning" },
+              { icon: Wind, label: "Mesh Upper", v: "Cool & breathable" },
+              { icon: Package, label: "Daily Trainer", v: "Run & lifestyle" },
+            ].map((s) => (
+              <div key={s.label} className="bg-background rounded-xl p-4">
+                <s.icon className="w-5 h-5 mb-2 text-orange-600" />
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</p>
+                <p className="text-sm font-semibold mt-0.5">{s.v}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detail */}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Maximum Cushion. Premium Feel.</h2>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            The Vomero Premium pairs ZoomX foam with a dual Air Zoom unit for legendary impact absorption and explosive energy return. A cream knit upper with hits of total orange delivers a clean, premium silhouette built for daily training, recovery runs, and effortless everyday wear.
+          </p>
+        </div>
+        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-2 gap-2 sm:gap-3 max-w-4xl">
+          {IMAGES.map((src, i) => (
+            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
+              <img src={src} alt="" className="w-full h-full object-contain p-3" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="bg-secondary/40 py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
+          <div className="text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonials</p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Loved by Runners & Creatives</h2>
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="text-xs text-muted-foreground">4.9/5 · 1,284 reviews</span>
+            </div>
+          </div>
+
+          <div className="space-y-3 mt-6">
+            {REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-bold">{r.name}</p>
+                  <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                </div>
+                <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                  "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Shipping */}
+      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
+        <div className="grid sm:grid-cols-3 gap-3">
+          {[
+            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: RotateCcw, t: "30-Day Free Returns", d: "Don't love them? Send them back, full refund." },
+            { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
+          ].map((b) => (
+            <div key={b.t} className="bg-secondary/40 rounded-2xl p-4 text-center">
+              <b.icon className="w-5 h-5 mx-auto mb-2" />
+              <p className="text-sm font-semibold">{b.t}</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
+        <h2 className="font-display font-bold text-2xl sm:text-3xl text-center mb-4">Frequently Asked</h2>
+        {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-foreground text-background py-12">
+        <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Drop</p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — ${PRICE}</h2>
+          <p className="mt-2 text-sm opacity-80">Free worldwide shipping, ships in 24 hours.</p>
+          <button
+            onClick={handleBuy}
+            className="mt-6 w-full sm:w-auto bg-orange-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-orange-700 transition inline-flex items-center justify-center gap-2"
+          >
+            <ShoppingBag className="w-4 h-4" /> Buy Now
+          </button>
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
+            <Lock className="w-3 h-3" /> Secure encrypted checkout
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default VomeroPage;
