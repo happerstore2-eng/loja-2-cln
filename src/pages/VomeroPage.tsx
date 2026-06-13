@@ -5,8 +5,14 @@ import { Footer } from "@/components/Footer";
 import vomero1 from "@/assets/vomero/vomero-1.png";
 import vomero2 from "@/assets/vomero/vomero-2.png";
 import vomero3 from "@/assets/vomero/vomero-3.png";
+import vomero4 from "@/assets/vomero/vomero-4.png";
+import vomeroLife1 from "@/assets/vomero/vomero-life-1.png";
+import vomeroLife2 from "@/assets/vomero/vomero-life-2.png";
+import vomeroLife3 from "@/assets/vomero/vomero-life-3.png";
+import vomeroLife4 from "@/assets/vomero/vomero-life-4.png";
 
-const IMAGES = [vomero1, vomero2, vomero3];
+const IMAGES = [vomero1, vomero2, vomero3, vomero4];
+const LIFESTYLE_IMAGES = [vomeroLife1, vomeroLife2, vomeroLife3, vomeroLife4];
 const PRICE = 180;
 const COMPARE_AT = 320;
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
@@ -69,7 +75,7 @@ const VomeroPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-contain p-3" />
           </div>
-          <div className="grid grid-cols-3 gap-2 mt-2">
+          <div className="grid grid-cols-4 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
@@ -207,10 +213,10 @@ const VomeroPage = () => {
             The Vomero Premium pairs ZoomX foam with a dual Air Zoom unit for legendary impact absorption and explosive energy return. A cream knit upper with hits of total orange delivers a clean, premium silhouette built for daily training, recovery runs, and effortless everyday wear.
           </p>
         </div>
-        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-3 gap-2 sm:gap-3 max-w-4xl">
-          {IMAGES.map((src, i) => (
+        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-4xl">
+          {LIFESTYLE_IMAGES.map((src, i) => (
             <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-contain p-3" />
+              <img src={src} alt="Vomero on-foot lifestyle" className="w-full h-full object-cover" />
             </div>
           ))}
         </div>
