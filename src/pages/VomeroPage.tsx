@@ -108,7 +108,8 @@ const VomeroPage = () => {
       setTimeout(() => el?.classList.remove("ring-2", "ring-orange-500", "rounded-2xl"), 1500);
       return;
     }
-    window.location.href = `https://storepanthari.com/cart/54031113486549:${qty}?checkout`;
+    const variantId = SIZE_VARIANTS[size];
+    window.location.href = `https://pantharisportus.com/cart/${variantId}:${qty}?checkout`;
   };
 
   return (
