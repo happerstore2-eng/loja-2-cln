@@ -5,9 +5,8 @@ import { Footer } from "@/components/Footer";
 import vomero1 from "@/assets/vomero/vomero-1.png";
 import vomero2 from "@/assets/vomero/vomero-2.png";
 import vomero3 from "@/assets/vomero/vomero-3.png";
-import vomero4 from "@/assets/vomero/vomero-4.png";
 
-const IMAGES = [vomero1, vomero2, vomero3, vomero4];
+const IMAGES = [vomero1, vomero2, vomero3];
 const PRICE = 180;
 const COMPARE_AT = 320;
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
@@ -70,7 +69,7 @@ const VomeroPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-contain p-3" />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div className="grid grid-cols-3 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
@@ -151,7 +150,7 @@ const VomeroPage = () => {
 
           <button
             onClick={handleBuy}
-            className="mt-5 w-full bg-orange-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-orange-700 transition flex items-center justify-center gap-2"
+            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
           </button>
@@ -190,7 +189,7 @@ const VomeroPage = () => {
               { icon: Package, label: "Daily Trainer", v: "Run & lifestyle" },
             ].map((s) => (
               <div key={s.label} className="bg-background rounded-xl p-4">
-                <s.icon className="w-5 h-5 mb-2 text-orange-600" />
+                <s.icon className="w-5 h-5 mb-2 text-green-600" />
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</p>
                 <p className="text-sm font-semibold mt-0.5">{s.v}</p>
               </div>
@@ -208,7 +207,7 @@ const VomeroPage = () => {
             The Vomero Premium pairs ZoomX foam with a dual Air Zoom unit for legendary impact absorption and explosive energy return. A cream knit upper with hits of total orange delivers a clean, premium silhouette built for daily training, recovery runs, and effortless everyday wear.
           </p>
         </div>
-        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-2 gap-2 sm:gap-3 max-w-4xl">
+        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-3 gap-2 sm:gap-3 max-w-4xl">
           {IMAGES.map((src, i) => (
             <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
               <img src={src} alt="" className="w-full h-full object-contain p-3" />
@@ -281,7 +280,7 @@ const VomeroPage = () => {
           <p className="mt-2 text-sm opacity-80">Free worldwide shipping, ships in 24 hours.</p>
           <button
             onClick={handleBuy}
-            className="mt-6 w-full sm:w-auto bg-orange-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-orange-700 transition inline-flex items-center justify-center gap-2"
+            className="mt-6 w-full sm:w-auto bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition inline-flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Buy Now
           </button>
