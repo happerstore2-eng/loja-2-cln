@@ -6,16 +6,43 @@ import vomero1 from "@/assets/vomero/vomero-1.png";
 import vomero2 from "@/assets/vomero/vomero-2.png";
 import vomero3 from "@/assets/vomero/vomero-3.png";
 import vomero4 from "@/assets/vomero/vomero-4.png";
+import vomero5 from "@/assets/vomero/vomero-5.png";
 import vomeroLife1 from "@/assets/vomero/vomero-life-1.png";
 import vomeroLife2 from "@/assets/vomero/vomero-life-2.png";
 import vomeroLife3 from "@/assets/vomero/vomero-life-3.png";
 import vomeroLife4 from "@/assets/vomero/vomero-life-4.png";
 
-const IMAGES = [vomero1, vomero2, vomero3, vomero4];
-const LIFESTYLE_IMAGES = [vomeroLife1, vomeroLife2, vomeroLife3, vomeroLife4];
+const IMAGES = [vomero1, vomero2, vomero3, vomero4, vomero5];
 const PRICE = 180;
 const COMPARE_AT = 320;
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
+
+const STORY_BLOCKS = [
+  {
+    image: vomeroLife4,
+    eyebrow: "Premium Air Cushion",
+    title: "The orange Zoom that everyone notices",
+    text: "Dual visible Air Zoom unit wrapped in cream foam. The signature orange capsule isn't just visual — it returns energy on every stride, so long walks feel like floating.",
+  },
+  {
+    image: vomeroLife1,
+    eyebrow: "Built for the Streets",
+    title: "All-day comfort, zero compromise",
+    text: "Whether you're commuting, training, or running errands, the ZoomX midsole keeps your feet fresh from sunrise to last call. Lightweight, plush, and built to last.",
+  },
+  {
+    image: vomeroLife2,
+    eyebrow: "Engineered Mesh Upper",
+    title: "Breathable from the first step",
+    text: "Sculpted knit mesh wraps your foot in a glove-like fit. Cool airflow, structured support, and a premium hand-feel that holds up wear after wear.",
+  },
+  {
+    image: vomeroLife3,
+    eyebrow: "Cream / Total Orange",
+    title: "Effortless to style, easy to love",
+    text: "A clean cream silhouette with hits of total orange. Pair with shorts, denim, or joggers — this is the lifestyle sneaker that does everything, looking sharp doing it.",
+  },
+];
 
 const REVIEWS = [
   { name: "Marcus J.", time: "3 days ago", text: "Most comfortable pair I've ever worn — the ZoomX cushion is", highlight: "like walking on clouds." },
@@ -73,16 +100,16 @@ const VomeroPage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-contain p-3" />
+            <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div className="grid grid-cols-5 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
                 className={`aspect-square rounded-lg overflow-hidden border-2 bg-secondary/30 ${active === i ? "border-foreground" : "border-transparent"}`}
               >
-                <img src={src} alt="" className="w-full h-full object-contain p-1" />
+                <img src={src} alt="" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -156,7 +183,7 @@ const VomeroPage = () => {
 
           <button
             onClick={handleBuy}
-            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
           >
             <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
           </button>
@@ -204,21 +231,53 @@ const VomeroPage = () => {
         </div>
       </section>
 
-      {/* Detail */}
-      <section className="py-10 lg:py-16">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+      {/* Story blocks — alternating image + copy */}
+      <section className="py-10 lg:py-20">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center mb-10">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Maximum Cushion. Premium Feel.</h2>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            The Vomero Premium pairs ZoomX foam with a dual Air Zoom unit for legendary impact absorption and explosive energy return. A cream knit upper with hits of total orange delivers a clean, premium silhouette built for daily training, recovery runs, and effortless everyday wear.
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Built different. Worn everywhere.</h2>
+          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+            Every detail of the Vomero Premium was engineered to deliver max comfort and unmistakable style. Here's what makes them special.
           </p>
         </div>
-        <div className="container mx-auto px-4 lg:px-8 mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-4xl">
-          {LIFESTYLE_IMAGES.map((src, i) => (
-            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
-              <img src={src} alt="Vomero on-foot lifestyle" className="w-full h-full object-cover" />
+
+        <div className="container mx-auto px-4 lg:px-8 max-w-5xl space-y-10 lg:space-y-20">
+          {STORY_BLOCKS.map((block, i) => (
+            <div
+              key={i}
+              className={`grid lg:grid-cols-2 gap-6 lg:gap-12 items-center ${
+                i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
+              }`}
+            >
+              <div className="aspect-square sm:aspect-[4/5] rounded-2xl overflow-hidden bg-secondary/30">
+                <img src={block.image} alt={block.title} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div className="px-1">
+                <p className="text-[10px] uppercase tracking-[0.3em] text-orange-500 font-semibold">{block.eyebrow}</p>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2 leading-tight">
+                  {block.title}
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">{block.text}</p>
+                <div className="mt-4 flex items-center gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1 bg-secondary/60 rounded-full px-3 py-1">
+                    <Check className="w-3 h-3 text-green-600" /> Premium quality
+                  </span>
+                  <span className="inline-flex items-center gap-1 bg-secondary/60 rounded-full px-3 py-1">
+                    <Check className="w-3 h-3 text-green-600" /> True to size
+                  </span>
+                </div>
+              </div>
             </div>
           ))}
+        </div>
+
+        <div className="container mx-auto px-4 lg:px-8 max-w-5xl mt-10 text-center">
+          <button
+            onClick={handleBuy}
+            className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:bg-green-700 transition"
+          >
+            <ShoppingBag className="w-4 h-4" /> Get Yours — ${PRICE}
+          </button>
         </div>
       </section>
 
