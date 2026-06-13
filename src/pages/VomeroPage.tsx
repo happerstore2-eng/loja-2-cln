@@ -11,8 +11,16 @@ import vomeroLife1 from "@/assets/vomero/vomero-life-1.png";
 import vomeroLife2 from "@/assets/vomero/vomero-life-2.png";
 import vomeroLife3 from "@/assets/vomero/vomero-life-3.png";
 import vomeroLife4 from "@/assets/vomero/vomero-life-4.png";
+import ugc1 from "@/assets/vomero/ugc-1.png";
+import ugc2 from "@/assets/vomero/ugc-2.png";
+import ugc3 from "@/assets/vomero/ugc-3.png";
+import ugc4 from "@/assets/vomero/ugc-4.png";
+import ugc5 from "@/assets/vomero/ugc-5.png";
+import ugc6 from "@/assets/vomero/ugc-6.png";
+import ugc7 from "@/assets/vomero/ugc-7.png";
 
 const IMAGES = [vomero1, vomero2, vomero3, vomero4, vomero5];
+const UGC_IMAGES = [ugc1, ugc2, ugc3, ugc4, ugc5, ugc6, ugc7];
 const PRICE = 180;
 const COMPARE_AT = 320;
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
@@ -45,11 +53,11 @@ const STORY_BLOCKS = [
 ];
 
 const REVIEWS = [
-  { name: "Marcus J.", time: "3 days ago", text: "Most comfortable pair I've ever worn — the ZoomX cushion is", highlight: "like walking on clouds." },
-  { name: "Priya S.", time: "1 week ago", text: "Wore them all day in the city, zero fatigue. The Air Zoom unit really delivers —", highlight: "worth every dollar." },
-  { name: "Daniel R.", time: "2 weeks ago", text: "Premium build, perfect cream color. Compliments everywhere I go —", highlight: "instant rotation favorite." },
-  { name: "Lina K.", time: "3 weeks ago", text: "Light, breathable mesh and the bounce is unreal —", highlight: "best running shoe I've owned." },
-  { name: "Tomás A.", time: "1 month ago", text: "Sleek silhouette, true to size, and the orange Air sole pops perfectly —", highlight: "10/10 recommend." },
+  { name: "Marcus J.", time: "3 days ago", text: "Most comfortable pair I've ever worn — the ZoomX cushion is", highlight: "like walking on clouds.", photo: ugc1 },
+  { name: "Priya S.", time: "1 week ago", text: "Wore them all day in the city, zero fatigue. The Air Zoom unit really delivers —", highlight: "worth every dollar.", photo: ugc2 },
+  { name: "Daniel R.", time: "2 weeks ago", text: "Premium build, perfect cream color. Compliments everywhere I go —", highlight: "instant rotation favorite.", photo: ugc4 },
+  { name: "Lina K.", time: "3 weeks ago", text: "Light, breathable mesh and the bounce is unreal —", highlight: "best running shoe I've owned.", photo: ugc5 },
+  { name: "Tomás A.", time: "1 month ago", text: "Sleek silhouette, true to size, and the orange Air sole pops perfectly —", highlight: "10/10 recommend.", photo: ugc6 },
 ];
 
 const faqs = [
@@ -297,17 +305,34 @@ const VomeroPage = () => {
             </div>
           </div>
 
+          {/* UGC photo grid */}
+          <div className="mt-6">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center mb-3">From real customers</p>
+            <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+              {UGC_IMAGES.map((src, i) => (
+                <div key={i} className="aspect-square rounded-lg overflow-hidden bg-secondary/30">
+                  <img src={src} alt={`Customer photo ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="space-y-3 mt-6">
             {REVIEWS.map((r, i) => (
               <div key={i} className="bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                <div className="flex items-start gap-3">
+                  <img src={r.photo} alt={`${r.name}'s pair`} className="w-16 h-16 rounded-xl object-cover shrink-0" loading="lazy" />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold">{r.name}</p>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                    </div>
+                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★ <span className="text-[10px] text-muted-foreground ml-1">Verified buyer</span></p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                      "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                    </p>
+                  </div>
                 </div>
-                <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                  "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
-                </p>
               </div>
             ))}
           </div>
