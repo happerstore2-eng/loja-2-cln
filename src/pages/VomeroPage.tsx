@@ -23,7 +23,21 @@ const IMAGES = [vomero1, vomero2, vomero3, vomero4, vomero5];
 const UGC_IMAGES = [ugc1, ugc2, ugc3, ugc4, ugc5, ugc6, ugc7];
 const PRICE = 180;
 const COMPARE_AT = 320;
-const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
+const SIZE_VARIANTS: Record<string, string> = {
+  "US 7": "47986142150914",
+  "US 7.5": "47986142183682",
+  "US 8": "47986142216450",
+  "US 8.5": "47986142249218",
+  "US 9": "47986142281986",
+  "US 9.5": "47986142314754",
+  "US 10": "47986142347522",
+  "US 10.5": "47986142380290",
+  "US 11": "47986142413058",
+  "US 11.5": "47986142445826",
+  "US 12": "47986142478594",
+  "US 13": "47986142511362",
+};
+const SIZES = Object.keys(SIZE_VARIANTS);
 
 const STORY_BLOCKS = [
   {
