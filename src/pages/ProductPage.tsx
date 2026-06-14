@@ -10,6 +10,7 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/ProductTrustElements";
 import { Loader2, Minus, Plus, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
+import { trackInitiateCheckout } from "@/lib/fbPixel";
 
 const ProductPage = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -55,8 +56,21 @@ const ProductPage = () => {
 
   const handleBuyNow = async () => {
     await handleAddToCart();
-    const checkoutUrl = useCartStore.getState().getCheckoutUrl();
-    if (checkoutUrl) window.open(checkoutUrl, '_blank');
+    const state = useCartStore.getState();
+    const checkoutUrl = state.getCheckoutUrl();
+    if (checkoutUrl) {
+      try {
+        const totalItems = state.items.reduce((s, i) => s + i.quantity, 0);
+        const totalValue = state.items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0);
+        trackInitiateCheckout({
+          value: totalValue,
+          currency: state.items[0]?.price?.currencyCode || 'USD',
+          numItems: totalItems,
+          contentIds: state.items.map(i => i.checkoutVariantId || i.variantId),
+        });
+      } catch {}
+      window.open(checkoutUrl, '_blank');
+    }
   };
 
   if (loading) {

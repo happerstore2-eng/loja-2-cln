@@ -11,6 +11,7 @@ declare global {
     fbq?: (...args: any[]) => void;
     _fbq?: any;
     ttq?: any;
+    pintrk?: (...args: any[]) => void;
   }
 }
 
@@ -80,6 +81,27 @@ async function sendTikTokCAPI(eventName: string, eventId: string, properties: Re
   }
 }
 
+async function sendPinterestCAPI(eventName: string, eventId: string, customData: Record<string, any> = {}) {
+  try {
+    const userEmail = (await supabase.auth.getUser()).data.user?.email;
+    const userData: Record<string, string> = {};
+    if (userEmail) userData.em = await sha256(userEmail);
+    const fbp = getFbp();
+    if (fbp) userData.fbp = fbp;
+    await supabase.functions.invoke("pinterest-events", {
+      body: {
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: window.location.href,
+        user_data: userData,
+        custom_data: customData,
+      },
+    });
+  } catch (e) {
+    console.warn("[Pinterest CAPI] failed", e);
+  }
+}
+
 export function trackPageView() {
   const eventId = genEventId();
   if (typeof window.fbq === "function") {
@@ -88,8 +110,12 @@ export function trackPageView() {
   if (window.ttq && typeof window.ttq.track === "function") {
     window.ttq.track("Pageview", {}, { event_id: eventId });
   }
+  if (typeof window.pintrk === "function") {
+    window.pintrk("track", "pagevisit", { event_id: eventId });
+  }
   void sendCAPI("PageView", eventId);
   void sendTikTokCAPI("Pageview", eventId);
+  void sendPinterestCAPI("page_visit", eventId);
 }
 
 
@@ -145,5 +171,64 @@ export function trackAddToCart(params: {
         }]
       : undefined,
   });
+  const pinData = {
+    value: params.value.toFixed(2),
+    currency: params.currency,
+    order_quantity: params.quantity ?? 1,
+    line_items: params.contentId
+      ? [{
+          product_id: params.contentId,
+          product_name: params.contentName,
+          product_quantity: params.quantity ?? 1,
+          product_price: params.value,
+        }]
+      : undefined,
+  };
+  if (typeof window.pintrk === "function") {
+    window.pintrk("track", "addtocart", { ...pinData, event_id: eventId });
+  }
+  void sendPinterestCAPI("add_to_cart", eventId, pinData);
+}
+
+export function trackInitiateCheckout(params: {
+  value: number;
+  currency: string;
+  numItems?: number;
+  contentIds?: string[];
+}) {
+  const eventId = genEventId();
+  const data = {
+    value: params.value,
+    currency: params.currency,
+    num_items: params.numItems,
+    content_ids: params.contentIds,
+    content_type: "product",
+  };
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "InitiateCheckout", data, { eventID: eventId });
+  }
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track("InitiateCheckout", {
+      value: params.value,
+      currency: params.currency,
+      contents: (params.contentIds || []).map((id) => ({ content_id: id, quantity: 1 })),
+    }, { event_id: eventId });
+  }
+  const pinData = {
+    value: params.value.toFixed(2),
+    currency: params.currency,
+    order_quantity: params.numItems ?? 1,
+    line_items: (params.contentIds || []).map((id) => ({ product_id: id })),
+  };
+  if (typeof window.pintrk === "function") {
+    window.pintrk("track", "checkout", { ...pinData, event_id: eventId });
+  }
+  void sendCAPI("InitiateCheckout", eventId, data);
+  void sendTikTokCAPI("InitiateCheckout", eventId, {
+    value: params.value,
+    currency: params.currency,
+    contents: (params.contentIds || []).map((id) => ({ content_id: id, quantity: 1 })),
+  });
+  void sendPinterestCAPI("checkout", eventId, pinData);
 }
 
