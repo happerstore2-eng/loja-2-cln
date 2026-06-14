@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ShoppingCart, Minus, Plus, Trash2, Loader2, ChevronLeft, ChevronRight, ShieldCheck, Lock, Gift, Tag } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { addInsolesOnly, addSocksOnly } from "@/lib/addInsolesAndSocks";
+import { trackInitiateCheckout } from "@/lib/fbPixel";
 import { storefrontApiRequest, PRODUCTS_QUERY, ShopifyProduct } from "@/lib/shopify";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { MND_001_PROMO_79_VARIANTS, MND_001_PANTHAR_OFICIAL_HANDLES, getRotatedMndVariantId } from "@/lib/checkoutMapping";
@@ -1506,7 +1507,17 @@ export const CartDrawer = () => {
 
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
-    if (checkoutUrl) window.location.href = checkoutUrl;
+    if (checkoutUrl) {
+      try {
+        trackInitiateCheckout({
+          value: finalPrice,
+          currency: items[0]?.price?.currencyCode || 'USD',
+          numItems: totalItems,
+          contentIds: items.map(i => i.checkoutVariantId || i.variantId),
+        });
+      } catch {}
+      window.location.href = checkoutUrl;
+    }
   };
 
 
