@@ -19,4 +19,6 @@ project_id = "qxbdvukdezmcsonsstre"
     verify_jwt = true
   [functions.tiktok-events]
     verify_jwt = true
+  [functions.pinterest-events]
+    verify_jwt = true
 
