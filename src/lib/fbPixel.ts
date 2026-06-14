@@ -11,6 +11,7 @@ declare global {
     fbq?: (...args: any[]) => void;
     _fbq?: any;
     ttq?: any;
+    pintrk?: (...args: any[]) => void;
   }
 }
 
