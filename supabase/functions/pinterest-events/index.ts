@@ -1,8 +1,8 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
-const AD_ACCOUNT_TAG_ID = "2613058923546";
+const AD_ACCOUNT_ID = "549770248744";
 const ACCESS_TOKEN = Deno.env.get("PINTEREST_API_TOKEN")!;
-const ENDPOINT = `https://api.pinterest.com/v5/conversion_events/${AD_ACCOUNT_TAG_ID}`;
+const ENDPOINT = `https://api.pinterest.com/v5/ad_accounts/${AD_ACCOUNT_ID}/events`;
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
