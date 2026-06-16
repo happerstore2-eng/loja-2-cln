@@ -60,8 +60,8 @@ const COLORS = [
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
-const SINGLE_PRICE = 119;
-const SINGLE_COMPARE = 229;
+const SINGLE_PRICE = 129;
+const SINGLE_COMPARE = 249;
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
 
