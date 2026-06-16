@@ -138,27 +138,15 @@ const NikeMind001AllPage = () => {
   const [selectedColor, setSelectedColor] = useState(COLORWAYS[0].id);
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [selectedBundle, setSelectedBundle] = useState("1x");
+  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
-  const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
-    { color: COLORWAYS[0].id, size: "US 9" },
-    { color: COLORWAYS[1]?.id || COLORWAYS[0].id, size: "US 9" },
-    { color: COLORWAYS[2]?.id || COLORWAYS[0].id, size: "US 9" },
-  ]);
 
+  const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
-  const bundle = BUNDLES.find((b) => b.id === selectedBundle)!;
   const color = COLORWAYS.find((c) => c.id === selectedColor)!;
-  const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
-
-  useEffect(() => {
-    setUnitSelections((prev) => {
-      const next = [...prev];
-      next[0] = { color: selectedColor, size: selectedSize };
-      return next;
-    });
-  }, [selectedColor, selectedSize]);
+  const discount = Math.round(((SINGLE_COMPARE - SINGLE_PRICE) / SINGLE_COMPARE) * 100);
+  const bundle = { qty: quantity, price: SINGLE_PRICE * quantity, compareAt: SINGLE_COMPARE * quantity };
 
   useEffect(() => {
     const onScroll = () => setShowScrollBtn(window.scrollY > 600);
@@ -172,33 +160,37 @@ const NikeMind001AllPage = () => {
   );
   const heroActiveIndex = colorPicked ? 0 : COLORWAYS.findIndex((c) => c.id === selectedColor);
 
-  const handleBuyNow = async () => {
+  const handleAddToCart = async () => {
     setLoading(true);
     try {
-      const items: Array<{ checkoutVariantId: string; quantity: number; handle: string; isExternalProduct?: boolean }> = [];
-      for (let i = 0; i < bundle.qty; i++) {
-        const u = unitSelections[i];
-        const handle = u.color;
-        const sizeFull = u.size.startsWith("US ") ? u.size : `US ${u.size}`;
-        const rotated = getRotatedMndVariantId(handle, sizeFull);
-        const variantId = rotated
-          ? `gid://shopify/ProductVariant/${rotated}`
-          : getMainCheckoutVariantId(handle, sizeFull);
-        if (!variantId) {
-          toast.error("Variant not available. Pick another size or color.");
-          setLoading(false);
-          return;
-        }
-        items.push({ checkoutVariantId: variantId, quantity: 1, handle, isExternalProduct: true });
+      const product = externalProducts.find((p) => p.handle === selectedColor);
+      if (!product) {
+        toast.error("Product not available.");
+        setLoading(false);
+        return;
       }
-      let url = buildCheckoutPermalink(items);
-      if (bundle.qty >= 2) {
-        url += (url.includes("?") ? "&" : "?") + `discount=${bundle.qty}OFF`;
+      const variant = product.variants.find((v) => v.title === selectedSize);
+      if (!variant) {
+        toast.error("Size not available.");
+        setLoading(false);
+        return;
       }
-      window.location.href = url;
+      const shopifyFormat = externalProductToShopifyFormat(product);
+      await addItem({
+        product: shopifyFormat,
+        variantId: `gid://shopify/ProductVariant/${variant.id}`,
+        variantTitle: variant.title,
+        price: { amount: String(product.price), currencyCode: "USD" },
+        quantity,
+        selectedOptions: [{ name: "Size", value: variant.title }],
+        isExternalProduct: true,
+      });
+      useCartStore.getState().setIsOpen(true);
+      toast.success("Added to cart!", { position: "top-center" });
     } catch (e) {
-      console.error("[mnd-001-all:buyNow] failed", e);
-      toast.error("Checkout failed. Please try again.");
+      console.error("[mnd-001-all:addToCart] failed", e);
+      toast.error("Failed to add. Please try again.");
+    } finally {
       setLoading(false);
     }
   };
@@ -207,7 +199,8 @@ const NikeMind001AllPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <AnnouncementBar />
-      <Header showCart={false} />
+      <Header />
+
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Hero / product */}
