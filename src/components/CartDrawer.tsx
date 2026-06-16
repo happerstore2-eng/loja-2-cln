@@ -1169,11 +1169,18 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   }, [isSmartwatch, item.quantity, item.variantId, updateQuantity]);
 
   const productHandle = item.product.node.handle || '';
-  const isSneaker =
-    item.product.node.productType === 'Running Shoes' ||
+  const isSneakerHandle =
     productHandle.startsWith('chunta-') ||
     productHandle.startsWith('cloudmax-') ||
     productHandle.startsWith('mnd-001');
+  const isSunglassesProduct =
+    item.product.node.productType === 'Sunglasses' ||
+    item.product.node.tags?.includes('sunglasses') ||
+    productHandle.startsWith('chunta-sunglasses') ||
+    productHandle.startsWith('sunglasses-');
+  const isSneaker =
+    !isSunglassesProduct &&
+    (item.product.node.productType === 'Running Shoes' || isSneakerHandle);
   const colorOpt = item.selectedOptions.find(o => o.name === 'Color')?.value;
   const rawVariant = item.variantTitle || '';
   const isPureSize = /^\s*\d+(\.\d+)?\s*(cm)?\s*$/i.test(rawVariant);
