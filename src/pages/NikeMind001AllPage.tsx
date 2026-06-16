@@ -60,7 +60,7 @@ const HeroCarousel = ({ images, activeIndex }: { images: string[]; activeIndex?:
       <div className="w-full h-full overflow-hidden">
         <div className="flex h-full transition-transform duration-300 ease-out" style={{ transform: `translateX(-${current * 100}%)` }}>
           {images.map((img, i) => (
-            <img key={i} src={img} alt={`Nike Mind 001 — view ${i + 1}`} className="w-full h-full object-contain flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
+            <img key={i} src={img} alt={`Nike Mind 001 — view ${i + 1}`} className="w-full h-full object-cover flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
           ))}
         </div>
       </div>
