@@ -1224,7 +1224,10 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
         </div>
         <div className="text-right flex flex-col items-end gap-0.5">
           {isFree ? (
-            <span className="text-[12px] font-extrabold text-emerald-700">FREE 🎁</span>
+            <div className="flex items-center gap-1">
+              <span className="text-[10px] text-muted-foreground line-through">{formatCartPrice(59 * item.quantity, useEuro)}</span>
+              <span className="text-[12px] font-extrabold text-emerald-700">FREE 🎁</span>
+            </div>
           ) : (
             <span className="text-[12px] font-extrabold text-emerald-800">{formatCartPrice(lineTotal, useEuro)}</span>
           )}
