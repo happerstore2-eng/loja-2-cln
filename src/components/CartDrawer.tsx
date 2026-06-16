@@ -1193,6 +1193,53 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     ? `SNEAKERS ${sneakerColor}`.trim()
     : item.product.node.title;
 
+  // Compact gift-style render for sunglasses (paid or free)
+  if (isSunglasses) {
+    const sgColor = item.selectedOptions.find(o => o.name === 'Color')?.value
+      || item.product.node.title?.split('—').pop()?.trim()
+      || '';
+    const lineTotal = parseFloat(item.price.amount) * item.quantity;
+    return (
+      <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50">
+        <div className="w-9 h-9 bg-white rounded-md overflow-hidden flex-shrink-0 border border-emerald-200">
+          {item.product.node.images?.edges?.[0]?.node && (
+            <img src={item.product.node.images.edges[0].node.url} alt="Sunglasses" className="w-full h-full object-contain" />
+          )}
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 flex items-center gap-1">
+            🕶️ Sunglasses {sgColor && <span className="text-emerald-700/80 normal-case font-bold">· {sgColor}</span>}
+          </p>
+          {isSunglasses && currentSunglassesId && sunglassesOptions.length > 0 && (
+            <select
+              value={currentSunglassesId}
+              onChange={(e) => handleSunglassesChange(e.target.value)}
+              className="mt-0.5 text-[10px] bg-white border border-emerald-200 rounded px-1 py-0.5 text-emerald-800 font-semibold"
+            >
+              {sunglassesOptions.map(o => (
+                <option key={o.id} value={o.id}>{o.title.split('—').pop()?.trim()}</option>
+              ))}
+            </select>
+          )}
+        </div>
+        <div className="text-right flex flex-col items-end gap-0.5">
+          {isFree ? (
+            <span className="text-[12px] font-extrabold text-emerald-700">FREE 🎁</span>
+          ) : (
+            <span className="text-[12px] font-extrabold text-emerald-800">{formatCartPrice(lineTotal, useEuro)}</span>
+          )}
+          <button
+            onClick={() => removeItem(item.variantId)}
+            className="text-emerald-700/70 hover:text-emerald-900"
+            aria-label="Remove"
+          >
+            <Trash2 className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex gap-2.5 p-2 bg-secondary rounded-xl">
       {/* Image */}
