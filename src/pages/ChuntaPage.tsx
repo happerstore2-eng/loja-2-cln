@@ -447,73 +447,49 @@ const ChuntaPage = () => {
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
-                {/* Bundle Selector */}
+                {/* Color + size selector */}
                 <div className="space-y-2 pt-1">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your bundle</label>
+                  <label className="text-xs font-bold tracking-wider uppercase block">Pick color & size</label>
+                  <div className="grid grid-cols-5 gap-2">
+                    {COLORS.map(c => (
+                      <button
+                        key={c.id}
+                        onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
+                        className={`aspect-square rounded-2xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-lg scale-[1.02]" : "border-border hover:border-foreground/30"}`}
+                        aria-label={c.name}
+                      >
+                        <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                  <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
+                </div>
+
+                {/* FREE Sunglasses Gift */}
+                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">🎁</span>
+                    <div className="flex-1">
+                      <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">FREE Running Sunglasses</p>
+                      <p className="text-[10px] text-emerald-700/80">Included with your order — pick a color</p>
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700 line-through">$59</span>
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
-                    {BUNDLES.map(b => {
-                      const active = selectedBundle === b.id;
-                      const perPair = Math.round(b.price / b.qty);
-                      return (
-                        <button
-                          key={b.id}
-                          onClick={() => setSelectedBundle(b.id)}
-                          className={`relative text-left rounded-xl border-2 p-3 transition-all ${active ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5 shadow-md" : "border-border bg-background hover:border-foreground/30"}`}
-                        >
-                          {b.tag && (
-                            <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">{b.tag}</span>
-                          )}
-                          <p className="text-[11px] font-extrabold uppercase tracking-wide">{b.label}</p>
-                          <p className="text-lg font-extrabold mt-0.5">${b.price}</p>
-                          <p className="text-[10px] text-muted-foreground line-through">${b.compareAt}</p>
-                          <p className="text-[9px] text-muted-foreground mt-0.5">${perPair}/pair</p>
-                        </button>
-                      );
-                    })}
+                    {SUNGLASSES_COLORS.map(s => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSelectedSunglassesColor(s.id)}
+                        className={`rounded-xl overflow-hidden border-2 bg-white transition-all ${selectedSunglassesColor === s.id ? "border-emerald-600 shadow-md" : "border-transparent hover:border-emerald-300"}`}
+                      >
+                        <img src={s.image} alt={s.name} className="w-full h-14 object-contain" />
+                        <p className="text-[10px] font-bold text-center pb-1">{s.name}</p>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Per-pair color + size selectors */}
-                <div className="space-y-2 pt-1">
-                  <label className="text-xs font-bold tracking-wider uppercase block">
-                    {bundle.qty === 1 ? "Pick color & size" : `Customize your ${bundle.qty} pairs`}
-                  </label>
-                  {bundle.qty === 1 ? (
-                    <>
-                      <div className="grid grid-cols-5 gap-2">
-                        {COLORS.map(c => (
-                          <button
-                            key={c.id}
-                            onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
-                            className={`aspect-square rounded-2xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-lg scale-[1.02]" : "border-border hover:border-foreground/30"}`}
-                            aria-label={c.name}
-                          >
-                            <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
-                          </button>
-                        ))}
-                      </div>
-                      <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
-                    </>
-                  ) : (
-                    <div className="space-y-2">
-                      {Array.from({ length: bundle.qty }).map((_, idx) => (
-                        <UnitSelector
-                          key={idx}
-                          unitIndex={idx}
-                          selection={unitSelections[idx]}
-                          onChange={(s) => {
-                            setUnitSelections(prev => {
-                              const next = [...prev];
-                              next[idx] = s;
-                              if (idx === 0) { setSelectedColor(s.color); setSelectedSize(s.size); setColorPicked(true); }
-                              return next;
-                            });
-                          }}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
 
                 {/* Total + Buy Now */}
                 <div className="pt-2 border-t border-border space-y-2">
