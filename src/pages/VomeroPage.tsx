@@ -23,7 +23,7 @@ import ugc5 from "@/assets/vomero/ugc-5.png";
 import ugc6 from "@/assets/vomero/ugc-6.png";
 import ugc7 from "@/assets/vomero/ugc-7.png";
 
-const IMAGES = [vomero1, vomero2, vomero3, vomero4, vomero5];
+const IMAGES = [vomero5, vomero1, vomero2, vomero3, vomero4];
 const UGC_IMAGES = [ugc1, ugc2, ugc3, ugc4, ugc5, ugc6, ugc7];
 const PRICE = 180;
 const COMPARE_AT = 320;
