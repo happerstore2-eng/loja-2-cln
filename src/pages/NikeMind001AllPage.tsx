@@ -138,7 +138,6 @@ const NikeMind001AllPage = () => {
   const [selectedColor, setSelectedColor] = useState(COLORWAYS[0].id);
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
 
@@ -146,7 +145,8 @@ const NikeMind001AllPage = () => {
   const countdown = useCountdown();
   const color = COLORWAYS.find((c) => c.id === selectedColor)!;
   const discount = Math.round(((SINGLE_COMPARE - SINGLE_PRICE) / SINGLE_COMPARE) * 100);
-  const bundle = { qty: quantity, price: SINGLE_PRICE * quantity, compareAt: SINGLE_COMPARE * quantity };
+  const bundle = { qty: 1, price: SINGLE_PRICE, compareAt: SINGLE_COMPARE };
+
 
   useEffect(() => {
     const onScroll = () => setShowScrollBtn(window.scrollY > 600);
