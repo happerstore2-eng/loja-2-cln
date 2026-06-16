@@ -125,7 +125,7 @@ const VomeroPage = () => {
         vendor: "PANTHARI",
         productType: "Running Shoes",
         tags: ["vomero", "running"],
-        images: { edges: [{ node: { url: IMAGES[0], altText: "Nike Vomero Premium" } }] },
+        images: { edges: [{ node: { url: IMAGES[1], altText: "Nike Vomero Premium" } }] },
         variants: { edges: [] },
         options: [{ name: "Size", values: [size] }],
         priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
