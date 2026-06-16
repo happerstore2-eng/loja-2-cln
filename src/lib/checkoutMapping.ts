@@ -393,6 +393,8 @@ export function buildCheckoutPermalink(
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
+  const hasVomeroProduct = items.some(item => item.handle?.startsWith('vomero'));
+
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
   // checkout on pantharisportus.com (same store as MND-001).
