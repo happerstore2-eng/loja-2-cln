@@ -494,7 +494,8 @@ const SunglassesUpsellCompact = () => {
       i.product.node.tags?.includes("sunglasses") ||
       (i.product.node.handle || "").startsWith("chunta-sunglasses")
   );
-  if (!hasChunta || hasSunglasses) return null;
+  const onChuntaPage = typeof window !== "undefined" && window.location.pathname.startsWith("/chunta");
+  if (!onChuntaPage || !hasChunta || hasSunglasses) return null;
 
   const options = CHUNTA_EXTRA_UPSELLS.filter((e) => e.id.startsWith("sunglasses-"));
 
