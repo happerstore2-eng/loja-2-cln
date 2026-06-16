@@ -121,7 +121,7 @@ const KirariPage = () => {
       variantTitle: selectedProduct.title, price: { amount: String(selectedProduct.price), currencyCode: "USD" },
       quantity: 1, selectedOptions: [{ name: "Pack", value: selectedProduct.title }], isExternalProduct: true,
     });
-    toast.success("Added to cart", { description: `${BRAND} — ${selectedProduct.title}`, position: "top-center" });
+    // toast removed: ("Added to cart", { description: `${BRAND} — ${selectedProduct.title}`, position: "top-center" });
     setLoading(false);
   };
 

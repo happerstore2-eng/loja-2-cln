@@ -187,7 +187,7 @@ const NikeMind001AllPage = () => {
         isExternalProduct: true,
       });
       useCartStore.getState().setIsOpen(true);
-      toast.success("Added to cart!", { position: "top-center" });
+      // toast removed: ("Added to cart!", { position: "top-center" });
     } catch (e) {
       console.error("[mnd-001-all:addToCart] failed", e);
       toast.error("Failed to add. Please try again.");

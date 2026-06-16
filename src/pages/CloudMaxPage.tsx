@@ -168,7 +168,7 @@ const CloudMaxPage = () => {
         )
         .forEach(it => cartState.removeItem(it.variantId));
 
-      toast.success("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
+      // toast removed: ("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
     } finally {
       setLoading(false);
     }

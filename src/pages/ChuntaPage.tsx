@@ -373,7 +373,7 @@ const ChuntaPage = () => {
       });
 
       useCartStore.getState().setIsOpen(true);
-      toast.success("Added to cart + FREE Gift!", { position: "top-center" });
+      // toast removed: ("Added to cart + FREE Gift!", { position: "top-center" });
     } catch (e) {
       console.error('[chunta:addToCart] failed', e);
       toast.error("Failed to add. Please try again.");
