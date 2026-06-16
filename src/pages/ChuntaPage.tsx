@@ -512,7 +512,8 @@ const ChuntaPage = () => {
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                       <>
                         <Zap className="w-4 h-4" />
-                        Buy Now — Secure Checkout
+                        Add to Cart
+
                       </>
                     )}
                   </button>
