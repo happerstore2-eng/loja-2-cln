@@ -119,13 +119,13 @@ const VomeroPage = () => {
     const product: ShopifyProduct = {
       node: {
         id: `vomero-premium-${sizeKey}`,
-        title: "Vomero Premium",
+        title: "Nike Vomero Premium",
         description: "Cream / Total Orange · ZoomX + Air",
         handle: "vomero-premium",
         vendor: "PANTHARI",
         productType: "Running Shoes",
         tags: ["vomero", "running"],
-        images: { edges: [{ node: { url: IMAGES[0], altText: "Vomero Premium" } }] },
+        images: { edges: [{ node: { url: IMAGES[0], altText: "Nike Vomero Premium" } }] },
         variants: { edges: [] },
         options: [{ name: "Size", values: [size] }],
         priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
@@ -141,7 +141,7 @@ const VomeroPage = () => {
       selectedOptions: [{ name: "Size", value: size }],
     });
     setIsOpen(true);
-    toast.success("Added to cart!", { description: `Vomero Premium · ${size}`, position: "top-center" });
+    toast.success("Added to cart!", { description: `Nike Vomero Premium · ${size}`, position: "top-center" });
   };
 
   return (
@@ -156,7 +156,7 @@ const VomeroPage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Vomero Premium Sneaker" className="w-full h-full object-cover" />
+            <img src={IMAGES[active]} alt="Nike Vomero Premium Sneaker" className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-5 gap-2 mt-2">
             {IMAGES.map((src, i) => (
@@ -173,7 +173,7 @@ const VomeroPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">New Drop · Max Cushion</p>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl mt-2 leading-tight font-bold">Vomero Premium</h1>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl mt-2 leading-tight font-bold">Nike Vomero Premium</h1>
           <p className="text-sm text-muted-foreground mt-1">Cream / Total Orange · ZoomX + Air</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -293,7 +293,7 @@ const VomeroPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Built different. Worn everywhere.</h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            Every detail of the Vomero Premium was engineered to deliver max comfort and unmistakable style. Here's what makes them special.
+            Every detail of the Nike Vomero Premium was engineered to deliver max comfort and unmistakable style. Here's what makes them special.
           </p>
         </div>
 
