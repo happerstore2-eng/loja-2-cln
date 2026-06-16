@@ -244,56 +244,36 @@ const NikeMind001AllPage = () => {
               </div>
             </div>
 
-            {/* Bundle pricing */}
+            {/* Size selector */}
             <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Choose your bundle</label>
-              <div className="grid grid-cols-3 gap-2">
-                {BUNDLES.map((b) => {
-                  const active = selectedBundle === b.id;
-                  const perPair = Math.round(b.price / b.qty);
-                  return (
-                    <button key={b.id} onClick={() => setSelectedBundle(b.id)}
-                      className={`relative text-left rounded-2xl border-2 p-3 transition-all ${active ? "border-black bg-black text-white shadow-md" : "border-gray-200 bg-white hover:border-black/50"}`}>
-                      {b.tag && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">{b.tag}</span>
-                      )}
-                      <p className="text-[11px] font-extrabold uppercase tracking-wide">{b.label}</p>
-                      <p className="text-xl font-extrabold mt-0.5">${b.price}</p>
-                      <p className={`text-[10px] line-through ${active ? "text-white/60" : "text-gray-500"}`}>${b.compareAt}</p>
-                      <p className={`text-[9px] mt-0.5 ${active ? "text-white/80" : "text-gray-500"}`}>${perPair}/pair</p>
-                    </button>
-                  );
-                })}
-              </div>
-              {bundle.qty >= 2 && (
-                <p className="text-[11px] text-orange-700 font-bold flex items-center gap-1.5 mt-1">
-                  <Check className="w-3.5 h-3.5" /> Code <span className="bg-orange-100 px-1.5 py-0.5 rounded font-extrabold">{bundle.qty}OFF</span> auto-applied at checkout
-                </p>
-              )}
+              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Pick your size</label>
+              <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
             </div>
 
-            {/* Per-pair selector */}
+            {/* Quantity selector */}
             <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">
-                {bundle.qty === 1 ? "Pick your size" : `Customize your ${bundle.qty} pairs`}
-              </label>
-              {bundle.qty === 1 ? (
-                <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
-              ) : (
-                <div className="space-y-2">
-                  {Array.from({ length: bundle.qty }).map((_, idx) => (
-                    <UnitSelector key={idx} unitIndex={idx} selection={unitSelections[idx]}
-                      onChange={(s) => {
-                        setUnitSelections((prev) => {
-                          const next = [...prev];
-                          next[idx] = s;
-                          if (idx === 0) { setSelectedColor(s.color); setSelectedSize(s.size); setColorPicked(true); }
-                          return next;
-                        });
-                      }} />
-                  ))}
-                </div>
-              )}
+              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Quantity</label>
+              <div className="inline-flex items-center border-2 border-black rounded-full overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
+                  disabled={quantity <= 1}
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <span className="px-5 py-2.5 text-sm font-extrabold min-w-[3rem] text-center">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
+                  disabled={quantity >= 10}
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {/* CTA */}
@@ -305,10 +285,11 @@ const NikeMind001AllPage = () => {
                   <span className="text-2xl font-extrabold">${bundle.price}</span>
                 </div>
               </div>
-              <button onClick={handleBuyNow} disabled={loading}
+              <button onClick={handleAddToCart} disabled={loading}
                 className="w-full h-[58px] rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Buy Now — Secure Checkout</>)}
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Add to Cart</>)}
               </button>
+
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-600 pt-1">
                 <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free Shipping</span>
                 <span className="flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> 30-Day Returns</span>
