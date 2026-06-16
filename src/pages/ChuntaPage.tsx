@@ -462,7 +462,28 @@ const ChuntaPage = () => {
                       </button>
                     ))}
                   </div>
-                  <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
+                  <div id="size-picker" className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Select Size</label>
+                      <span className="text-[10px] text-gray-500">US sizing</span>
+                    </div>
+                    <div className="grid grid-cols-6 gap-2">
+                      {SIZES.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => setSelectedSize(s)}
+                          className={`py-2.5 rounded-lg text-xs font-semibold border transition ${
+                            selectedSize === s
+                              ? "bg-black text-white border-black"
+                              : "bg-white border-gray-300 hover:border-black"
+                          }`}
+                        >
+                          {s.replace("US ", "")}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* FREE Sunglasses Gift */}
