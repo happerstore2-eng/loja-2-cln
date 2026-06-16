@@ -1,14 +1,15 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Zap, Package, Timer, ChevronRight as ChevronR } from "lucide-react";
+import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Zap, Package, Timer, Minus, Plus, ChevronRight as ChevronR } from "lucide-react";
 import { toast } from "sonner";
-import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
-import { externalProducts } from "@/data/externalProducts";
+import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { useCartStore } from "@/stores/cartStore";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
+
 
 /* Swoosh removed — using Panthari store style */
 const Swoosh = (_: { className?: string }) => null;
