@@ -542,10 +542,7 @@ const SunglassesUpsellCompact = () => {
 
   return (
     <div className="rounded-lg border border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 px-2 py-1.5 mb-1">
-      <div className="flex items-center justify-between mb-1">
-        <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">🕶️ Add Sunglasses · $59</p>
-        <span className="text-[9px] font-bold text-amber-700">-50% OFF</span>
-      </div>
+
       <div className="flex gap-1.5">
         {options.map((o) => (
           <button
