@@ -262,14 +262,9 @@ const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
+  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
-  const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
-    { color: "white-blue", size: "US 9" },
-    { color: "beige-orange", size: "US 9" },
-    { color: "green", size: "US 9" },
-  ]);
 
   const countdown = useCountdown();
 
@@ -288,18 +283,9 @@ const ChuntaPage = () => {
   const isEur = false;
   const fmt = (amountUsd: number) => `$${amountUsd}`;
 
-  const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
+  const bundle = { qty: 1, price: SINGLE_PRICE, compareAt: SINGLE_COMPARE };
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
-
-  // Sync unit 1 with main selectors
-  useEffect(() => {
-    setUnitSelections(prev => {
-      const next = [...prev];
-      next[0] = { color: selectedColor, size: selectedSize };
-      return next;
-    });
-  }, [selectedColor, selectedSize]);
 
   const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
@@ -309,6 +295,7 @@ const ChuntaPage = () => {
   const grandCompareAt = bundle.compareAt;
 
   const addItem = useCartStore((s) => s.addItem);
+
 
   const handleBuyNow = async () => {
     setLoading(true);
