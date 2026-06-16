@@ -33,6 +33,15 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
+
+const SUNGLASSES_COLORS = [
+  { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
+  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "43209147482202" },
+  { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
+];
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
@@ -51,11 +60,8 @@ const COLORS = [
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
-const BUNDLES = [
-  { id: "chunta-1x", qty: 1, label: "1 Pair", price: 119, compareAt: 229, savings: 110, tag: null },
-  { id: "chunta-2x", qty: 2, label: "2 Pairs", price: 189, compareAt: 378, savings: 189, tag: "Most Popular" },
-  { id: "chunta-3x", qty: 3, label: "3 Pairs", price: 249, compareAt: 567, savings: 318, tag: "Best Value" },
-];
+const SINGLE_PRICE = 119;
+const SINGLE_COMPARE = 229;
 
 const GALLERY_IMAGES = [chuntaWhiteBlue, chuntaBeigeOrange, chuntaGreen, chuntaMintPurple, chuntaOrange, chuntaHero, chuntaOnfoot, chuntaWater];
 
@@ -256,14 +262,9 @@ const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [selectedBundle, setSelectedBundle] = useState("chunta-1x");
+  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
-  const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
-    { color: "white-blue", size: "US 9" },
-    { color: "beige-orange", size: "US 9" },
-    { color: "green", size: "US 9" },
-  ]);
 
   const countdown = useCountdown();
 
@@ -282,18 +283,9 @@ const ChuntaPage = () => {
   const isEur = false;
   const fmt = (amountUsd: number) => `$${amountUsd}`;
 
-  const bundle = BUNDLES.find(b => b.id === selectedBundle)!;
+  const bundle = { qty: 1, price: SINGLE_PRICE, compareAt: SINGLE_COMPARE };
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
-
-  // Sync unit 1 with main selectors
-  useEffect(() => {
-    setUnitSelections(prev => {
-      const next = [...prev];
-      next[0] = { color: selectedColor, size: selectedSize };
-      return next;
-    });
-  }, [selectedColor, selectedSize]);
 
   const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
@@ -304,57 +296,84 @@ const ChuntaPage = () => {
 
   const addItem = useCartStore((s) => s.addItem);
 
+
   const handleBuyNow = async () => {
     setLoading(true);
     try {
-      // Group pairs by color+size so identical selections bump quantity
-      const groups = new Map<string, { color: string; size: string; qty: number }>();
-      for (let i = 0; i < bundle.qty; i++) {
-        const u = unitSelections[i];
-        const key = `${u.color}|${u.size}`;
-        const existing = groups.get(key);
-        if (existing) existing.qty += 1;
-        else groups.set(key, { color: u.color, size: u.size, qty: 1 });
+      const handle = COLOR_TO_HANDLE[selectedColor] || "chunta-arctic-blue";
+      const colorObj = COLORS.find(c => c.id === selectedColor)!;
+
+      if (!getMainCheckoutVariantId(handle, selectedSize)) {
+        toast.error("Variant not available. Please pick another size.");
+        setLoading(false);
+        return;
       }
 
-      for (const g of groups.values()) {
-        const handle = COLOR_TO_HANDLE[g.color] || "chunta-arctic-blue";
-        const colorObj = COLORS.find(c => c.id === g.color)!;
-        // Pre-flight: ensure size variant exists
-        if (!getMainCheckoutVariantId(handle, g.size)) {
-          toast.error("Variant not available. Please pick another size.");
-          setLoading(false);
-          return;
-        }
+      const product: ShopifyProduct = {
+        node: {
+          id: `chunta-${selectedColor}-${selectedSize}`,
+          title: `Panthari Chonta — ${colorObj.name}`,
+          description: "Orthopedic Sneakers",
+          handle,
+          vendor: BRAND,
+          productType: "Running Shoes",
+          tags: ["chunta", "running"],
+          images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
+          variants: { edges: [] },
+          options: [{ name: "Size", values: [selectedSize] }],
+          priceRange: { minVariantPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" } },
+        },
+      } as any;
 
-        const product: ShopifyProduct = {
-          node: {
-            id: `chunta-${g.color}-${g.size}`,
-            title: `Panthari Chonta — ${colorObj.name}`,
-            description: "Orthopedic Sneakers",
-            handle,
-            vendor: BRAND,
-            productType: "Running Shoes",
-            tags: ["chunta", "running"],
-            images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
-            variants: { edges: [] },
-            options: [{ name: "Size", values: [g.size] }],
-            priceRange: { minVariantPrice: { amount: "99", currencyCode: "USD" } },
-          },
-        } as any;
+      await addItem({
+        product,
+        variantId: `gid://shopify/ProductVariant/main-${selectedColor}-${selectedSize}`,
+        variantTitle: selectedSize,
+        price: { amount: String(SINGLE_PRICE), currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Size", value: selectedSize }],
+      });
 
-        await addItem({
-          product,
-          variantId: `gid://shopify/ProductVariant/main-${g.color}-${g.size}`,
-          variantTitle: g.size,
-          price: { amount: "99", currencyCode: "USD" },
-          quantity: g.qty,
-          selectedOptions: [{ name: "Size", value: g.size }],
-        });
-      }
+      // FREE Sunglasses Gift
+      const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
+      const cartState = useCartStore.getState();
+      cartState.items
+        .filter(it =>
+          it.product.node.handle === "chunta-sunglasses" ||
+          it.variantId === STABLE_SG_VARIANT_ID
+        )
+        .forEach(it => cartState.removeItem(it.variantId));
+
+      const sunglassesProduct: ShopifyProduct = {
+        node: {
+          id: "gid://external/chunta-sunglasses-gift",
+          title: "Performance Running Sunglasses",
+          description: "FREE Gift",
+          handle: "chunta-sunglasses",
+          vendor: BRAND,
+          productType: "Gift",
+          tags: ["gift", "sunglasses", "chunta"],
+          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+          images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
+          variants: { edges: [] },
+          options: [{ name: "Color", values: [sgColor.name] }],
+        },
+      } as any;
+
+      await addItem({
+        product: sunglassesProduct,
+        variantId: STABLE_SG_VARIANT_ID,
+        checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+        variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+        price: { amount: "0", currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Color", value: sgColor.name }],
+        isExternalProduct: true,
+      });
 
       useCartStore.getState().setIsOpen(true);
-      toast.success("Added to cart!", { position: "top-center" });
+      toast.success("Added to cart + FREE Gift!", { position: "top-center" });
     } catch (e) {
       console.error('[chunta:addToCart] failed', e);
       toast.error("Failed to add. Please try again.");
@@ -362,6 +381,7 @@ const ChuntaPage = () => {
       setLoading(false);
     }
   };
+
 
 
 
@@ -427,73 +447,49 @@ const ChuntaPage = () => {
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
-                {/* Bundle Selector */}
+                {/* Color + size selector */}
                 <div className="space-y-2 pt-1">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your bundle</label>
+                  <label className="text-xs font-bold tracking-wider uppercase block">Pick color & size</label>
+                  <div className="grid grid-cols-5 gap-2">
+                    {COLORS.map(c => (
+                      <button
+                        key={c.id}
+                        onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
+                        className={`aspect-square rounded-2xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-lg scale-[1.02]" : "border-border hover:border-foreground/30"}`}
+                        aria-label={c.name}
+                      >
+                        <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                  <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
+                </div>
+
+                {/* FREE Sunglasses Gift */}
+                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">🎁</span>
+                    <div className="flex-1">
+                      <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">FREE Running Sunglasses</p>
+                      <p className="text-[10px] text-emerald-700/80">Included with your order — pick a color</p>
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-700 line-through">$59</span>
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
-                    {BUNDLES.map(b => {
-                      const active = selectedBundle === b.id;
-                      const perPair = Math.round(b.price / b.qty);
-                      return (
-                        <button
-                          key={b.id}
-                          onClick={() => setSelectedBundle(b.id)}
-                          className={`relative text-left rounded-xl border-2 p-3 transition-all ${active ? "border-[rgb(51,136,80)] bg-[rgb(51,136,80)]/5 shadow-md" : "border-border bg-background hover:border-foreground/30"}`}
-                        >
-                          {b.tag && (
-                            <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">{b.tag}</span>
-                          )}
-                          <p className="text-[11px] font-extrabold uppercase tracking-wide">{b.label}</p>
-                          <p className="text-lg font-extrabold mt-0.5">${b.price}</p>
-                          <p className="text-[10px] text-muted-foreground line-through">${b.compareAt}</p>
-                          <p className="text-[9px] text-muted-foreground mt-0.5">${perPair}/pair</p>
-                        </button>
-                      );
-                    })}
+                    {SUNGLASSES_COLORS.map(s => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSelectedSunglassesColor(s.id)}
+                        className={`rounded-xl overflow-hidden border-2 bg-white transition-all ${selectedSunglassesColor === s.id ? "border-emerald-600 shadow-md" : "border-transparent hover:border-emerald-300"}`}
+                      >
+                        <img src={s.image} alt={s.name} className="w-full h-14 object-contain" />
+                        <p className="text-[10px] font-bold text-center pb-1">{s.name}</p>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Per-pair color + size selectors */}
-                <div className="space-y-2 pt-1">
-                  <label className="text-xs font-bold tracking-wider uppercase block">
-                    {bundle.qty === 1 ? "Pick color & size" : `Customize your ${bundle.qty} pairs`}
-                  </label>
-                  {bundle.qty === 1 ? (
-                    <>
-                      <div className="grid grid-cols-5 gap-2">
-                        {COLORS.map(c => (
-                          <button
-                            key={c.id}
-                            onClick={() => { setSelectedColor(c.id); setColorPicked(true); }}
-                            className={`aspect-square rounded-2xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-lg scale-[1.02]" : "border-border hover:border-foreground/30"}`}
-                            aria-label={c.name}
-                          >
-                            <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
-                          </button>
-                        ))}
-                      </div>
-                      <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
-                    </>
-                  ) : (
-                    <div className="space-y-2">
-                      {Array.from({ length: bundle.qty }).map((_, idx) => (
-                        <UnitSelector
-                          key={idx}
-                          unitIndex={idx}
-                          selection={unitSelections[idx]}
-                          onChange={(s) => {
-                            setUnitSelections(prev => {
-                              const next = [...prev];
-                              next[idx] = s;
-                              if (idx === 0) { setSelectedColor(s.color); setSelectedSize(s.size); setColorPicked(true); }
-                              return next;
-                            });
-                          }}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
 
                 {/* Total + Buy Now */}
                 <div className="pt-2 border-t border-border space-y-2">
