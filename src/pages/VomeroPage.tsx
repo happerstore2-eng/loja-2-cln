@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Lock, Sparkles, Package, Zap, Wind } from "lucide-react";
 import { Header } from "@/components/Header";
+import { toast } from "sonner";
+import { useCartStore } from "@/stores/cartStore";
+import type { ShopifyProduct } from "@/lib/shopify";
+
 import { Footer } from "@/components/Footer";
 import vomero1 from "@/assets/vomero/vomero-1.png";
 import vomero2 from "@/assets/vomero/vomero-2.png";
