@@ -138,7 +138,6 @@ const NikeMind001AllPage = () => {
   const [selectedColor, setSelectedColor] = useState(COLORWAYS[0].id);
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
 
@@ -146,7 +145,8 @@ const NikeMind001AllPage = () => {
   const countdown = useCountdown();
   const color = COLORWAYS.find((c) => c.id === selectedColor)!;
   const discount = Math.round(((SINGLE_COMPARE - SINGLE_PRICE) / SINGLE_COMPARE) * 100);
-  const bundle = { qty: quantity, price: SINGLE_PRICE * quantity, compareAt: SINGLE_COMPARE * quantity };
+  const bundle = { qty: 1, price: SINGLE_PRICE, compareAt: SINGLE_COMPARE };
+
 
   useEffect(() => {
     const onScroll = () => setShowScrollBtn(window.scrollY > 600);
@@ -181,7 +181,7 @@ const NikeMind001AllPage = () => {
         variantId: `gid://shopify/ProductVariant/${variant.id}`,
         variantTitle: variant.title,
         price: { amount: String(product.price), currencyCode: "USD" },
-        quantity,
+        quantity: 1,
         selectedOptions: [{ name: "Size", value: variant.title }],
         isExternalProduct: true,
       });
@@ -244,37 +244,30 @@ const NikeMind001AllPage = () => {
               </div>
             </div>
 
-            {/* Size selector */}
-            <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Pick your size</label>
-              <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
-            </div>
-
-            {/* Quantity selector */}
-            <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Quantity</label>
-              <div className="inline-flex items-center border-2 border-black rounded-full overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
-                  disabled={quantity <= 1}
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-5 py-2.5 text-sm font-extrabold min-w-[3rem] text-center">{quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
-                  disabled={quantity >= 10}
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
+            {/* Size selector — Vomero style */}
+            <div id="size-picker" className="space-y-2 pt-1">
+              <div className="flex items-center justify-between">
+                <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Select Size</label>
+                <span className="text-[10px] text-gray-500">US sizing</span>
+              </div>
+              <div className="grid grid-cols-6 gap-2">
+                {SIZES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSelectedSize(s)}
+                    className={`py-2.5 rounded-lg text-xs font-semibold border transition ${
+                      selectedSize === s
+                        ? "bg-black text-white border-black"
+                        : "bg-white border-gray-300 hover:border-black"
+                    }`}
+                  >
+                    {s.replace("US ", "")}
+                  </button>
+                ))}
               </div>
             </div>
+
 
             {/* CTA */}
             <div className="pt-3 border-t border-gray-200 space-y-2">
