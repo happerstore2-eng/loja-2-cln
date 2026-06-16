@@ -420,7 +420,7 @@ const VomeroPage = () => {
             onClick={handleBuy}
             className="mt-6 w-full sm:w-auto bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition inline-flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now
+            <ShoppingBag className="w-4 h-4" /> Add to Cart
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
