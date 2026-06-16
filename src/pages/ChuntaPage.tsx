@@ -2,12 +2,15 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, ChevronRight as ChevronR } from "lucide-react";
 import { buildCheckoutPermalink, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { toast } from "sonner";
+import { useCartStore } from "@/stores/cartStore";
+import type { ShopifyProduct } from "@/lib/shopify";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
+
 
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
