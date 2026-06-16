@@ -64,7 +64,7 @@ export const ProductCard = ({ product }: Props) => {
         selectedOptions: firstVariant.selectedOptions || [],
       });
     }
-    toast.success("Added to cart", { description: node.title, position: "top-center" });
+    // toast removed: ("Added to cart", { description: node.title, position: "top-center" });
     // Auto-open cart on mobile
     if (window.innerWidth < 768) {
       useCartStore.getState().setIsOpen(true);

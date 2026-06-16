@@ -54,7 +54,7 @@ const ExternalProductPage = () => {
       quantity,
       selectedOptions: [{ name: "Size", value: selectedVariant.title }],
     });
-    toast.success("Added to cart", { description: product.title, position: "top-center" });
+    // toast removed: ("Added to cart", { description: product.title, position: "top-center" });
     if (window.innerWidth < 768) useCartStore.getState().setIsOpen(true);
   };
 

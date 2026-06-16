@@ -141,7 +141,7 @@ const VomeroPage = () => {
       selectedOptions: [{ name: "Size", value: size }],
     });
     setIsOpen(true);
-    toast.success("Added to cart!", { description: `Nike Vomero Premium · ${size}`, position: "top-center" });
+    // toast removed: ("Added to cart!", { description: `Nike Vomero Premium · ${size}`, position: "top-center" });
   };
 
   return (
