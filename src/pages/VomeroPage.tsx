@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Lock, Sparkles, Package, Zap, Wind } from "lucide-react";
 import { Header } from "@/components/Header";
+import { toast } from "sonner";
+import { useCartStore } from "@/stores/cartStore";
+import type { ShopifyProduct } from "@/lib/shopify";
+
 import { Footer } from "@/components/Footer";
 import vomero1 from "@/assets/vomero/vomero-1.png";
 import vomero2 from "@/assets/vomero/vomero-2.png";
@@ -99,8 +103,10 @@ const VomeroPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState<string | null>(null);
+  const addItem = useCartStore((s) => s.addItem);
+  const setIsOpen = useCartStore((s) => s.setIsOpen);
 
-  const handleBuy = () => {
+  const handleBuy = async () => {
     if (!size) {
       const el = document.getElementById("size-picker");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -109,11 +115,38 @@ const VomeroPage = () => {
       return;
     }
     const variantId = SIZE_VARIANTS[size];
-    window.location.href = `https://pantharisportus.com/cart/${variantId}:${qty}?checkout`;
+    const sizeKey = size.replace(/^US\s*/i, '');
+    const product: ShopifyProduct = {
+      node: {
+        id: `vomero-premium-${sizeKey}`,
+        title: "Vomero Premium",
+        description: "Cream / Total Orange · ZoomX + Air",
+        handle: "vomero-premium",
+        vendor: "PANTHARI",
+        productType: "Running Shoes",
+        tags: ["vomero", "running"],
+        images: { edges: [{ node: { url: IMAGES[0], altText: "Vomero Premium" } }] },
+        variants: { edges: [] },
+        options: [{ name: "Size", values: [size] }],
+        priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
+      },
+    } as any;
+
+    await addItem({
+      product,
+      variantId: `gid://shopify/ProductVariant/${variantId}`,
+      variantTitle: size,
+      price: { amount: String(PRICE), currencyCode: "USD" },
+      quantity: qty,
+      selectedOptions: [{ name: "Size", value: size }],
+    });
+    setIsOpen(true);
+    toast.success("Added to cart!", { description: `Vomero Premium · ${size}`, position: "top-center" });
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+
       <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
         Free Worldwide Shipping · 30-Day Returns
       </div>
@@ -208,7 +241,7 @@ const VomeroPage = () => {
             onClick={handleBuy}
             className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
+            <ShoppingBag className="w-4 h-4" /> Add to Cart — ${PRICE * qty}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -387,7 +420,7 @@ const VomeroPage = () => {
             onClick={handleBuy}
             className="mt-6 w-full sm:w-auto bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition inline-flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now
+            <ShoppingBag className="w-4 h-4" /> Add to Cart
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout

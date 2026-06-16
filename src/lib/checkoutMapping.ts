@@ -100,7 +100,14 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   'cloudmax-smartwatch': { '1': 59407872229457, 'Pro X': 59407872229457 },
   // CelluLift Pro
   'cellulift-pro': { 'Pearl White': 43282144690266, 'Default': 43282144690266 },
+  // Vomero Premium (pantharisportus.com store)
+  'vomero-premium': {
+    '7': 47986142150914, '7.5': 47986142183682, '8': 47986142216450, '8.5': 47986142249218,
+    '9': 47986142281986, '9.5': 47986142314754, '10': 47986142347522, '10.5': 47986142380290,
+    '11': 47986142413058, '11.5': 47986142445826, '12': 47986142478594, '13': 47986142511362,
+  },
 };
+
 
 /**
  * MND-001 checkout link rotation.
@@ -386,6 +393,8 @@ export function buildCheckoutPermalink(
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
+  const hasVomeroProduct = items.some(item => item.handle?.startsWith('vomero'));
+
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
   // checkout on pantharisportus.com (same store as MND-001).
@@ -418,7 +427,7 @@ export function buildCheckoutPermalink(
   // - Other MND-001/002 + shipping/insoles/socks upsell → pantharisportus.com
   // - Default → ptgbrg-4e
   let domain: string;
-  if (hasOtherMndProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
+  if (hasOtherMndProduct || hasVomeroProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
     domain = 'pantharisportus.com';
   } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
