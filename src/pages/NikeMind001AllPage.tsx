@@ -1,14 +1,15 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Zap, Package, Timer, ChevronRight as ChevronR } from "lucide-react";
+import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Zap, Package, Timer, Minus, Plus, ChevronRight as ChevronR } from "lucide-react";
 import { toast } from "sonner";
-import { buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
-import { externalProducts } from "@/data/externalProducts";
+import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
+import { useCartStore } from "@/stores/cartStore";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
+
 
 /* Swoosh removed — using Panthari store style */
 const Swoosh = (_: { className?: string }) => null;
@@ -23,11 +24,9 @@ const COLORWAYS = externalProducts.map((p) => ({
   handle: p.handle,
 }));
 
-const BUNDLES = [
-  { id: "1x", qty: 1, price: 129, compareAt: 299, label: "1 Pair", tag: null },
-  { id: "2x", qty: 2, price: 199, compareAt: 459, label: "2 Pairs", tag: "Most Popular" },
-  { id: "3x", qty: 3, price: 269, compareAt: 629, label: "3 Pairs", tag: "Best Value" },
-];
+const SINGLE_PRICE = 129;
+const SINGLE_COMPARE = 299;
+
 
 interface UnitSelection { color: string; size: string; }
 
@@ -139,27 +138,15 @@ const NikeMind001AllPage = () => {
   const [selectedColor, setSelectedColor] = useState(COLORWAYS[0].id);
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [selectedBundle, setSelectedBundle] = useState("1x");
+  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
-  const [unitSelections, setUnitSelections] = useState<UnitSelection[]>([
-    { color: COLORWAYS[0].id, size: "US 9" },
-    { color: COLORWAYS[1]?.id || COLORWAYS[0].id, size: "US 9" },
-    { color: COLORWAYS[2]?.id || COLORWAYS[0].id, size: "US 9" },
-  ]);
 
+  const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
-  const bundle = BUNDLES.find((b) => b.id === selectedBundle)!;
   const color = COLORWAYS.find((c) => c.id === selectedColor)!;
-  const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
-
-  useEffect(() => {
-    setUnitSelections((prev) => {
-      const next = [...prev];
-      next[0] = { color: selectedColor, size: selectedSize };
-      return next;
-    });
-  }, [selectedColor, selectedSize]);
+  const discount = Math.round(((SINGLE_COMPARE - SINGLE_PRICE) / SINGLE_COMPARE) * 100);
+  const bundle = { qty: quantity, price: SINGLE_PRICE * quantity, compareAt: SINGLE_COMPARE * quantity };
 
   useEffect(() => {
     const onScroll = () => setShowScrollBtn(window.scrollY > 600);
@@ -173,33 +160,37 @@ const NikeMind001AllPage = () => {
   );
   const heroActiveIndex = colorPicked ? 0 : COLORWAYS.findIndex((c) => c.id === selectedColor);
 
-  const handleBuyNow = async () => {
+  const handleAddToCart = async () => {
     setLoading(true);
     try {
-      const items: Array<{ checkoutVariantId: string; quantity: number; handle: string; isExternalProduct?: boolean }> = [];
-      for (let i = 0; i < bundle.qty; i++) {
-        const u = unitSelections[i];
-        const handle = u.color;
-        const sizeFull = u.size.startsWith("US ") ? u.size : `US ${u.size}`;
-        const rotated = getRotatedMndVariantId(handle, sizeFull);
-        const variantId = rotated
-          ? `gid://shopify/ProductVariant/${rotated}`
-          : getMainCheckoutVariantId(handle, sizeFull);
-        if (!variantId) {
-          toast.error("Variant not available. Pick another size or color.");
-          setLoading(false);
-          return;
-        }
-        items.push({ checkoutVariantId: variantId, quantity: 1, handle, isExternalProduct: true });
+      const product = externalProducts.find((p) => p.handle === selectedColor);
+      if (!product) {
+        toast.error("Product not available.");
+        setLoading(false);
+        return;
       }
-      let url = buildCheckoutPermalink(items);
-      if (bundle.qty >= 2) {
-        url += (url.includes("?") ? "&" : "?") + `discount=${bundle.qty}OFF`;
+      const variant = product.variants.find((v) => v.title === selectedSize);
+      if (!variant) {
+        toast.error("Size not available.");
+        setLoading(false);
+        return;
       }
-      window.location.href = url;
+      const shopifyFormat = externalProductToShopifyFormat(product);
+      await addItem({
+        product: shopifyFormat,
+        variantId: `gid://shopify/ProductVariant/${variant.id}`,
+        variantTitle: variant.title,
+        price: { amount: String(product.price), currencyCode: "USD" },
+        quantity,
+        selectedOptions: [{ name: "Size", value: variant.title }],
+        isExternalProduct: true,
+      });
+      useCartStore.getState().setIsOpen(true);
+      toast.success("Added to cart!", { position: "top-center" });
     } catch (e) {
-      console.error("[mnd-001-all:buyNow] failed", e);
-      toast.error("Checkout failed. Please try again.");
+      console.error("[mnd-001-all:addToCart] failed", e);
+      toast.error("Failed to add. Please try again.");
+    } finally {
       setLoading(false);
     }
   };
@@ -208,7 +199,8 @@ const NikeMind001AllPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <AnnouncementBar />
-      <Header showCart={false} />
+      <Header />
+
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Hero / product */}
@@ -252,56 +244,36 @@ const NikeMind001AllPage = () => {
               </div>
             </div>
 
-            {/* Bundle pricing */}
+            {/* Size selector */}
             <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Choose your bundle</label>
-              <div className="grid grid-cols-3 gap-2">
-                {BUNDLES.map((b) => {
-                  const active = selectedBundle === b.id;
-                  const perPair = Math.round(b.price / b.qty);
-                  return (
-                    <button key={b.id} onClick={() => setSelectedBundle(b.id)}
-                      className={`relative text-left rounded-2xl border-2 p-3 transition-all ${active ? "border-black bg-black text-white shadow-md" : "border-gray-200 bg-white hover:border-black/50"}`}>
-                      {b.tag && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">{b.tag}</span>
-                      )}
-                      <p className="text-[11px] font-extrabold uppercase tracking-wide">{b.label}</p>
-                      <p className="text-xl font-extrabold mt-0.5">${b.price}</p>
-                      <p className={`text-[10px] line-through ${active ? "text-white/60" : "text-gray-500"}`}>${b.compareAt}</p>
-                      <p className={`text-[9px] mt-0.5 ${active ? "text-white/80" : "text-gray-500"}`}>${perPair}/pair</p>
-                    </button>
-                  );
-                })}
-              </div>
-              {bundle.qty >= 2 && (
-                <p className="text-[11px] text-orange-700 font-bold flex items-center gap-1.5 mt-1">
-                  <Check className="w-3.5 h-3.5" /> Code <span className="bg-orange-100 px-1.5 py-0.5 rounded font-extrabold">{bundle.qty}OFF</span> auto-applied at checkout
-                </p>
-              )}
+              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Pick your size</label>
+              <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
             </div>
 
-            {/* Per-pair selector */}
+            {/* Quantity selector */}
             <div className="space-y-2 pt-1">
-              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">
-                {bundle.qty === 1 ? "Pick your size" : `Customize your ${bundle.qty} pairs`}
-              </label>
-              {bundle.qty === 1 ? (
-                <SizeDropdown sizes={SIZES} selected={selectedSize} onChange={setSelectedSize} />
-              ) : (
-                <div className="space-y-2">
-                  {Array.from({ length: bundle.qty }).map((_, idx) => (
-                    <UnitSelector key={idx} unitIndex={idx} selection={unitSelections[idx]}
-                      onChange={(s) => {
-                        setUnitSelections((prev) => {
-                          const next = [...prev];
-                          next[idx] = s;
-                          if (idx === 0) { setSelectedColor(s.color); setSelectedSize(s.size); setColorPicked(true); }
-                          return next;
-                        });
-                      }} />
-                  ))}
-                </div>
-              )}
+              <label className="text-[11px] font-extrabold tracking-[0.2em] uppercase block">Quantity</label>
+              <div className="inline-flex items-center border-2 border-black rounded-full overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
+                  disabled={quantity <= 1}
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <span className="px-5 py-2.5 text-sm font-extrabold min-w-[3rem] text-center">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  className="px-4 py-2.5 hover:bg-black hover:text-white transition-colors disabled:opacity-30"
+                  disabled={quantity >= 10}
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             {/* CTA */}
@@ -313,10 +285,11 @@ const NikeMind001AllPage = () => {
                   <span className="text-2xl font-extrabold">${bundle.price}</span>
                 </div>
               </div>
-              <button onClick={handleBuyNow} disabled={loading}
+              <button onClick={handleAddToCart} disabled={loading}
                 className="w-full h-[58px] rounded-full bg-green-600 hover:bg-green-700 text-white font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Buy Now — Secure Checkout</>)}
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Add to Cart</>)}
               </button>
+
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-600 pt-1">
                 <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free Shipping</span>
                 <span className="flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> 30-Day Returns</span>
