@@ -395,7 +395,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   if (available.length === 0) return null;
 
   const UPSELL_PRICE = 59;
-  const ORIGINAL = 99;
+  const ORIGINAL = 129;
 
   return (
     <div className="mb-2">
