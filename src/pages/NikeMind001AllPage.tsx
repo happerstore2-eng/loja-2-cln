@@ -24,11 +24,9 @@ const COLORWAYS = externalProducts.map((p) => ({
   handle: p.handle,
 }));
 
-const BUNDLES = [
-  { id: "1x", qty: 1, price: 129, compareAt: 299, label: "1 Pair", tag: null },
-  { id: "2x", qty: 2, price: 199, compareAt: 459, label: "2 Pairs", tag: "Most Popular" },
-  { id: "3x", qty: 3, price: 269, compareAt: 629, label: "3 Pairs", tag: "Best Value" },
-];
+const SINGLE_PRICE = 129;
+const SINGLE_COMPARE = 299;
+
 
 interface UnitSelection { color: string; size: string; }
 
