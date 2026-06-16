@@ -51,8 +51,9 @@ Deno.serve(async (req) => {
     const result = await res.json();
     if (!res.ok) {
       console.error('Pinterest CAPI error:', result);
-      return new Response(JSON.stringify({ error: result }), {
-        status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      // Degrade gracefully so client doesn't surface a 502 runtime error
+      return new Response(JSON.stringify({ ok: false, fallback: true, error: result }), {
+        status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
