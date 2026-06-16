@@ -475,13 +475,6 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
           );
         })}
       </div>
-      <div className="mt-1.5 space-y-1">
-        <p className="text-[10px] font-bold text-center text-orange-500 uppercase tracking-wide">
-          Don't miss out!
-        </p>
-        <InsolesUpsellToggle useEuro={useEuro} />
-        <SocksUpsellToggle useEuro={useEuro} />
-      </div>
     </div>
   );
 };
@@ -1575,12 +1568,6 @@ export const CartDrawer = () => {
               </div>
 
               <div className="flex-shrink-0 space-y-2.5 pt-4 border-t border-border">
-                {showMindIncentive && (
-                  <>
-                    <InsolesUpsellToggle useEuro={useEuro} />
-                    <SocksUpsellToggle useEuro={useEuro} />
-                  </>
-                )}
                 <ShippingProtectionToggle useEuro={useEuro} />
 
                 <div className="flex justify-between items-center">
