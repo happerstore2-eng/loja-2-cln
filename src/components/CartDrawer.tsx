@@ -479,6 +479,89 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   );
 };
 
+/* ── Sunglasses Upsell (compact, top of cart) ── */
+const SunglassesUpsellCompact = () => {
+  const addItem = useCartStore((s) => s.addItem);
+  const isLoading = useCartStore((s) => s.isLoading);
+  const cartItems = useCartStore((s) => s.items);
+
+  const hasChunta = cartItems.some(
+    (i) => i.product.node.handle?.startsWith("chunta-") && i.product.node.productType === "Running Shoes"
+  );
+  const hasSunglasses = cartItems.some(
+    (i) =>
+      i.product.node.productType === "Sunglasses" ||
+      i.product.node.tags?.includes("sunglasses") ||
+      (i.product.node.handle || "").startsWith("chunta-sunglasses")
+  );
+  if (!hasChunta || hasSunglasses) return null;
+
+  const options = CHUNTA_EXTRA_UPSELLS.filter((e) => e.id.startsWith("sunglasses-"));
+
+  const handleAdd = async (opt: typeof options[number]) => {
+    const product: ShopifyProduct = {
+      node: {
+        id: `gid://external/${opt.id}`,
+        title: opt.title,
+        description: "Performance Running Sunglasses",
+        handle: opt.id,
+        vendor: "PANTHARI",
+        productType: "Sunglasses",
+        tags: ["chunta", "sunglasses"],
+        images: { edges: [{ node: { url: opt.image, altText: opt.title } }] },
+        variants: {
+          edges: [
+            {
+              node: {
+                id: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+                title: opt.title,
+                price: { amount: opt.price, currencyCode: "USD" },
+                compareAtPrice: null,
+                availableForSale: true,
+                selectedOptions: [{ name: "Type", value: opt.title }],
+              },
+            },
+          ],
+        },
+        options: [{ name: "Type", values: [opt.title] }],
+        priceRange: { minVariantPrice: { amount: opt.price, currencyCode: "USD" } },
+      },
+    } as any;
+    await addItem({
+      product,
+      variantId: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+      variantTitle: opt.title,
+      price: { amount: opt.price, currencyCode: "USD" },
+      quantity: 1,
+      selectedOptions: [{ name: "Type", value: opt.title }],
+      isExternalProduct: true,
+      checkoutVariantId: `gid://shopify/ProductVariant/${opt.shopifyVariantId}`,
+    } as any);
+  };
+
+  return (
+    <div className="rounded-lg border border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 px-2 py-1.5 mb-1">
+      <div className="flex items-center justify-between mb-1">
+        <p className="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">🕶️ Add Sunglasses · $59</p>
+        <span className="text-[9px] font-bold text-amber-700">-50% OFF</span>
+      </div>
+      <div className="flex gap-1.5">
+        {options.map((o) => (
+          <button
+            key={o.id}
+            onClick={() => handleAdd(o)}
+            disabled={isLoading}
+            className="flex-1 flex items-center gap-1 bg-white border border-amber-200 hover:border-amber-500 rounded-md px-1 py-1 transition-colors disabled:opacity-50"
+          >
+            <img src={o.image} alt={o.title} className="w-7 h-7 object-contain flex-shrink-0" />
+            <Plus className="w-3 h-3 text-amber-700" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 /* ── Upsell Carousel (auto-scroll horizontal) ── */
 const UpsellCarousel = () => {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
@@ -1550,6 +1633,7 @@ export const CartDrawer = () => {
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
+                <SunglassesUpsellCompact />
                 {(() => {
                   const visibleItems = items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId);
                   const firstMainChuntaIdx = visibleItems.findIndex((it) => {
