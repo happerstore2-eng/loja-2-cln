@@ -103,8 +103,10 @@ const VomeroPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState<string | null>(null);
+  const addItem = useCartStore((s) => s.addItem);
+  const setIsOpen = useCartStore((s) => s.setIsOpen);
 
-  const handleBuy = () => {
+  const handleBuy = async () => {
     if (!size) {
       const el = document.getElementById("size-picker");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -113,11 +115,38 @@ const VomeroPage = () => {
       return;
     }
     const variantId = SIZE_VARIANTS[size];
-    window.location.href = `https://pantharisportus.com/cart/${variantId}:${qty}?checkout`;
+    const sizeKey = size.replace(/^US\s*/i, '');
+    const product: ShopifyProduct = {
+      node: {
+        id: `vomero-premium-${sizeKey}`,
+        title: "Vomero Premium",
+        description: "Cream / Total Orange · ZoomX + Air",
+        handle: "vomero-premium",
+        vendor: "PANTHARI",
+        productType: "Running Shoes",
+        tags: ["vomero", "running"],
+        images: { edges: [{ node: { url: IMAGES[0], altText: "Vomero Premium" } }] },
+        variants: { edges: [] },
+        options: [{ name: "Size", values: [size] }],
+        priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
+      },
+    } as any;
+
+    await addItem({
+      product,
+      variantId: `gid://shopify/ProductVariant/${variantId}`,
+      variantTitle: size,
+      price: { amount: String(PRICE), currencyCode: "USD" },
+      quantity: qty,
+      selectedOptions: [{ name: "Size", value: size }],
+    });
+    setIsOpen(true);
+    toast.success("Added to cart!", { description: `Vomero Premium · ${size}`, position: "top-center" });
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+
       <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
         Free Worldwide Shipping · 30-Day Returns
       </div>
