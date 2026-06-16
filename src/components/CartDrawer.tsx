@@ -357,10 +357,10 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
-  // CHUNTA: main shoe $99, upsell pairs flat $59 (extra pair offer)
+  // CHUNTA: main shoe $129, upsell pairs flat $59 (extra pair offer)
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
     const isUpsell = (item.variantId || '').includes('upsell-');
-    return isUpsell ? 59 : 99;
+    return isUpsell ? 59 : 129;
   }
   return parseFloat(item.price.amount);
 };
@@ -395,7 +395,7 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   if (available.length === 0) return null;
 
   const UPSELL_PRICE = 59;
-  const ORIGINAL = 99;
+  const ORIGINAL = 129;
 
   return (
     <div className="mb-2">
@@ -1337,7 +1337,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
                   const isChuntaUpsell = isChuntaShoe && (item.variantId || '').includes('upsell-');
                   const variantCompare = parseFloat(item.product.node.variants?.edges?.[0]?.node?.compareAtPrice?.amount || '0');
                   const compareUnit = isChuntaShoe
-                    ? (isChuntaUpsell ? 99 : 237)
+                    ? (isChuntaUpsell ? 129 : 249)
                     : (variantCompare > price ? variantCompare : Math.round(price * 1.45));
                   const compareLine = compareUnit * item.quantity;
                   if (handle.startsWith('cellulift') || item.product.node.tags?.includes('cellulift')) {
