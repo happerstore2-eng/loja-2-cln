@@ -427,7 +427,7 @@ export function buildCheckoutPermalink(
   // - Other MND-001/002 + shipping/insoles/socks upsell → pantharisportus.com
   // - Default → ptgbrg-4e
   let domain: string;
-  if (hasOtherMndProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
+  if (hasOtherMndProduct || hasVomeroProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
     domain = 'pantharisportus.com';
   } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
     domain = 'pantharioficialus.com';
