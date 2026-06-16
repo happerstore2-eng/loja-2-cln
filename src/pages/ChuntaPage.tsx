@@ -300,54 +300,80 @@ const ChuntaPage = () => {
   const handleBuyNow = async () => {
     setLoading(true);
     try {
-      // Group pairs by color+size so identical selections bump quantity
-      const groups = new Map<string, { color: string; size: string; qty: number }>();
-      for (let i = 0; i < bundle.qty; i++) {
-        const u = unitSelections[i];
-        const key = `${u.color}|${u.size}`;
-        const existing = groups.get(key);
-        if (existing) existing.qty += 1;
-        else groups.set(key, { color: u.color, size: u.size, qty: 1 });
+      const handle = COLOR_TO_HANDLE[selectedColor] || "chunta-arctic-blue";
+      const colorObj = COLORS.find(c => c.id === selectedColor)!;
+
+      if (!getMainCheckoutVariantId(handle, selectedSize)) {
+        toast.error("Variant not available. Please pick another size.");
+        setLoading(false);
+        return;
       }
 
-      for (const g of groups.values()) {
-        const handle = COLOR_TO_HANDLE[g.color] || "chunta-arctic-blue";
-        const colorObj = COLORS.find(c => c.id === g.color)!;
-        // Pre-flight: ensure size variant exists
-        if (!getMainCheckoutVariantId(handle, g.size)) {
-          toast.error("Variant not available. Please pick another size.");
-          setLoading(false);
-          return;
-        }
+      const product: ShopifyProduct = {
+        node: {
+          id: `chunta-${selectedColor}-${selectedSize}`,
+          title: `Panthari Chonta — ${colorObj.name}`,
+          description: "Orthopedic Sneakers",
+          handle,
+          vendor: BRAND,
+          productType: "Running Shoes",
+          tags: ["chunta", "running"],
+          images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
+          variants: { edges: [] },
+          options: [{ name: "Size", values: [selectedSize] }],
+          priceRange: { minVariantPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" } },
+        },
+      } as any;
 
-        const product: ShopifyProduct = {
-          node: {
-            id: `chunta-${g.color}-${g.size}`,
-            title: `Panthari Chonta — ${colorObj.name}`,
-            description: "Orthopedic Sneakers",
-            handle,
-            vendor: BRAND,
-            productType: "Running Shoes",
-            tags: ["chunta", "running"],
-            images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
-            variants: { edges: [] },
-            options: [{ name: "Size", values: [g.size] }],
-            priceRange: { minVariantPrice: { amount: "99", currencyCode: "USD" } },
-          },
-        } as any;
+      await addItem({
+        product,
+        variantId: `gid://shopify/ProductVariant/main-${selectedColor}-${selectedSize}`,
+        variantTitle: selectedSize,
+        price: { amount: String(SINGLE_PRICE), currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Size", value: selectedSize }],
+      });
 
-        await addItem({
-          product,
-          variantId: `gid://shopify/ProductVariant/main-${g.color}-${g.size}`,
-          variantTitle: g.size,
-          price: { amount: "99", currencyCode: "USD" },
-          quantity: g.qty,
-          selectedOptions: [{ name: "Size", value: g.size }],
-        });
-      }
+      // FREE Sunglasses Gift
+      const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
+      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
+      const cartState = useCartStore.getState();
+      cartState.items
+        .filter(it =>
+          it.product.node.handle === "chunta-sunglasses" ||
+          it.variantId === STABLE_SG_VARIANT_ID
+        )
+        .forEach(it => cartState.removeItem(it.variantId));
+
+      const sunglassesProduct: ShopifyProduct = {
+        node: {
+          id: "gid://external/chunta-sunglasses-gift",
+          title: "Performance Running Sunglasses",
+          description: "FREE Gift",
+          handle: "chunta-sunglasses",
+          vendor: BRAND,
+          productType: "Gift",
+          tags: ["gift", "sunglasses", "chunta"],
+          priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
+          images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
+          variants: { edges: [] },
+          options: [{ name: "Color", values: [sgColor.name] }],
+        },
+      } as any;
+
+      await addItem({
+        product: sunglassesProduct,
+        variantId: STABLE_SG_VARIANT_ID,
+        checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
+        variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+        price: { amount: "0", currencyCode: "USD" },
+        quantity: 1,
+        selectedOptions: [{ name: "Color", value: sgColor.name }],
+        isExternalProduct: true,
+      });
 
       useCartStore.getState().setIsOpen(true);
-      toast.success("Added to cart!", { position: "top-center" });
+      toast.success("Added to cart + FREE Gift!", { position: "top-center" });
     } catch (e) {
       console.error('[chunta:addToCart] failed', e);
       toast.error("Failed to add. Please try again.");
@@ -355,6 +381,7 @@ const ChuntaPage = () => {
       setLoading(false);
     }
   };
+
 
 
 
