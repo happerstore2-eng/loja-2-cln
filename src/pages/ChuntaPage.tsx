@@ -302,38 +302,67 @@ const ChuntaPage = () => {
   const grandTotal = bundle.price;
   const grandCompareAt = bundle.compareAt;
 
+  const addItem = useCartStore((s) => s.addItem);
+
   const handleBuyNow = async () => {
     setLoading(true);
     try {
-      const items: Array<{ checkoutVariantId: string; quantity: number; handle: string }> = [];
-
-      // Bundle pairs
+      // Group pairs by color+size so identical selections bump quantity
+      const groups = new Map<string, { color: string; size: string; qty: number }>();
       for (let i = 0; i < bundle.qty; i++) {
         const u = unitSelections[i];
-        const handle = COLOR_TO_HANDLE[u.color] || "chunta-arctic-blue";
-        const variantId = getMainCheckoutVariantId(handle, u.size);
-        if (!variantId) {
+        const key = `${u.color}|${u.size}`;
+        const existing = groups.get(key);
+        if (existing) existing.qty += 1;
+        else groups.set(key, { color: u.color, size: u.size, qty: 1 });
+      }
+
+      for (const g of groups.values()) {
+        const handle = COLOR_TO_HANDLE[g.color] || "chunta-arctic-blue";
+        const colorObj = COLORS.find(c => c.id === g.color)!;
+        // Pre-flight: ensure size variant exists
+        if (!getMainCheckoutVariantId(handle, g.size)) {
           toast.error("Variant not available. Please pick another size.");
           setLoading(false);
           return;
         }
-        items.push({ checkoutVariantId: variantId, quantity: 1, handle });
+
+        const product: ShopifyProduct = {
+          node: {
+            id: `chunta-${g.color}-${g.size}`,
+            title: `Panthari Chonta — ${colorObj.name}`,
+            description: "Orthopedic Sneakers",
+            handle,
+            vendor: BRAND,
+            productType: "Running Shoes",
+            tags: ["chunta", "running"],
+            images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
+            variants: { edges: [] },
+            options: [{ name: "Size", values: [g.size] }],
+            priceRange: { minVariantPrice: { amount: "99", currencyCode: "USD" } },
+          },
+        } as any;
+
+        await addItem({
+          product,
+          variantId: `gid://shopify/ProductVariant/main-${g.color}-${g.size}`,
+          variantTitle: g.size,
+          price: { amount: "99", currencyCode: "USD" },
+          quantity: g.qty,
+          selectedOptions: [{ name: "Size", value: g.size }],
+        });
       }
 
-      let url = buildCheckoutPermalink(items);
-
-      // Bundle discount codes (configured on Chonta store: OFFCHONTA2 / OFFCHONTA3)
-      if (bundle.qty >= 2) {
-        url += (url.includes('?') ? '&' : '?') + `discount=OFFCHONTA${bundle.qty}`;
-      }
-
-      window.location.href = url;
+      useCartStore.getState().setIsOpen(true);
+      toast.success("Added to cart!", { position: "top-center" });
     } catch (e) {
-      console.error('[chunta:buyNow] failed', e);
-      toast.error("Checkout failed. Please try again.");
+      console.error('[chunta:addToCart] failed', e);
+      toast.error("Failed to add. Please try again.");
+    } finally {
       setLoading(false);
     }
   };
+
 
 
   const reviews = [
