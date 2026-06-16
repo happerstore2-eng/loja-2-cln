@@ -9,6 +9,7 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
 import { MindGallery } from "@/components/mind/MindGallery";
+import mind001AllHero from "@/assets/mind001-all-hero.png";
 
 
 /* Swoosh removed — using Panthari store style */
@@ -155,10 +156,10 @@ const NikeMind001AllPage = () => {
   }, []);
 
   const heroImages = useMemo(
-    () => (colorPicked ? color.images : COLORWAYS.map((c) => c.image)),
+    () => (colorPicked ? color.images : [mind001AllHero, ...COLORWAYS.map((c) => c.image)]),
     [colorPicked, color]
   );
-  const heroActiveIndex = colorPicked ? 0 : COLORWAYS.findIndex((c) => c.id === selectedColor);
+  const heroActiveIndex = colorPicked ? 0 : 0;
 
   const handleAddToCart = async () => {
     setLoading(true);
@@ -293,20 +294,6 @@ const NikeMind001AllPage = () => {
         </section>
 
 
-        {/* Feature blocks */}
-        <section className="py-12 grid sm:grid-cols-3 gap-5">
-          {[
-            { title: "Sculpted Cushioning", text: "Multi-density foam pods absorb impact at every step for cloud-like comfort." },
-            { title: "Breathable Mesh Upper", text: "Engineered knit keeps your foot cool and locked in — even on long days." },
-            { title: "Daily-Driver Build", text: "Reinforced toe and grippy outsole built for city streets and beyond." },
-          ].map((f, i) => (
-            <div key={i} className="rounded-3xl border border-gray-200 bg-[#fafafa] p-6">
-              <Swoosh className="h-5 w-auto text-orange-600 mb-3" />
-              <h3 className="text-lg font-extrabold mb-1">{f.title}</h3>
-              <p className="text-sm text-gray-600 leading-relaxed">{f.text}</p>
-            </div>
-          ))}
-        </section>
 
 
         {/* Info section — description & feature cards */}
