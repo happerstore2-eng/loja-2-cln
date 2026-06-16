@@ -33,6 +33,15 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import sunglassesWhite from "@/assets/sunglasses-white.png";
+import sunglassesPink from "@/assets/sunglasses-pink.png";
+import sunglassesBlack from "@/assets/sunglasses-black.png";
+
+const SUNGLASSES_COLORS = [
+  { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
+  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "43209147482202" },
+  { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
+];
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
