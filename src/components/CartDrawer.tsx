@@ -1299,7 +1299,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
               <div className="mt-1 flex items-center gap-1">
                 <span className="text-[11px] text-muted-foreground">Size:</span>
                 <select
-                  value={sizeOption!.value}
+                  value={normalizeShoeSize(sizeOption!.value)}
                   onChange={(e) => handleSizeChange(e.target.value)}
                   className="text-[11px] font-semibold bg-background border border-border rounded px-1.5 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
                 >
