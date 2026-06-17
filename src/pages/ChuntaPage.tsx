@@ -321,7 +321,6 @@ const ChuntaPage = () => {
           productType: "Running Shoes",
           tags: ["chunta", "running"],
           images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
-          variants: { edges: [] },
           variants: { edges: [
             { node: { id: `gid://shopify/ProductVariant/main-${selectedColor}-${sizeValue}`, title: sizeValue, price: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_COMPARE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: sizeValue }] } }
           ] },
