@@ -85,10 +85,10 @@ const NikeMindPage = () => {
 
   const handleAddToCart = async (productIdx: number) => {
     const product = externalProducts[productIdx];
-    const variantId = selectedVariants[productIdx] || product.variants[0]?.id;
-    if (!variantId) return;
-    const variant = product.variants.find(v => v.id === variantId);
+    const variantIdx = selectedVariants[productIdx] ?? 0;
+    const variant = product.variants[variantIdx];
     if (!variant) return;
+    const variantId = variant.id;
 
 
     const shopifyFormat = externalProductToShopifyFormat(product);
