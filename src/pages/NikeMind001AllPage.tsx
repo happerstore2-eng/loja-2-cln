@@ -3,6 +3,7 @@ import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Za
 import { toast } from "sonner";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { useCartStore } from "@/stores/cartStore";
+import { getRotatedMndVariantId } from "@/lib/checkoutMapping";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
@@ -178,9 +179,14 @@ const NikeMind001AllPage = () => {
       }
       const shopifyFormat = externalProductToShopifyFormat(product);
       const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
+      const rotatedId = getRotatedMndVariantId(product.handle, normalizedSize);
+      const checkoutVariantId = rotatedId
+        ? `gid://shopify/ProductVariant/${rotatedId}`
+        : `gid://shopify/ProductVariant/${variant.id}`;
       await addItem({
         product: shopifyFormat,
-        variantId: `gid://shopify/ProductVariant/${variant.id}`,
+        variantId: `gid://shopify/ProductVariant/${variant.id}::${normalizedSize}`,
+        checkoutVariantId,
         variantTitle: normalizedSize,
         price: { amount: String(product.price), currencyCode: "USD" },
         quantity: 1,
