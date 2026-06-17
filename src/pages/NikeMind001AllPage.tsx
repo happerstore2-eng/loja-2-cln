@@ -179,10 +179,14 @@ const NikeMind001AllPage = () => {
       }
       const shopifyFormat = externalProductToShopifyFormat(product);
       const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
+      const rotatedId = getRotatedMndVariantId(product.handle, normalizedSize);
+      const checkoutVariantId = rotatedId
+        ? `gid://shopify/ProductVariant/${rotatedId}`
+        : `gid://shopify/ProductVariant/${variant.id}`;
       await addItem({
         product: shopifyFormat,
         variantId: `gid://shopify/ProductVariant/${variant.id}::${normalizedSize}`,
-        checkoutVariantId: `gid://shopify/ProductVariant/${variant.id}`,
+        checkoutVariantId,
         variantTitle: normalizedSize,
         price: { amount: String(product.price), currencyCode: "USD" },
         quantity: 1,
