@@ -5,7 +5,7 @@ import { externalProducts, externalProductToShopifyFormat } from "@/data/externa
 import { useCartStore } from "@/stores/cartStore";
 import { getRotatedMndVariantId } from "@/lib/checkoutMapping";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { MindHeader } from "@/components/mind/MindHeader";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
