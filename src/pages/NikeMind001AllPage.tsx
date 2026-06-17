@@ -5,7 +5,7 @@ import { externalProducts, externalProductToShopifyFormat } from "@/data/externa
 import { useCartStore } from "@/stores/cartStore";
 import { getRotatedMndVariantId } from "@/lib/checkoutMapping";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { MindHeader } from "@/components/mind/MindHeader";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { MindReviews } from "@/components/mind/MindReviews";
 import { MindInfoSection } from "@/components/mind/MindInfoSection";
@@ -207,7 +207,7 @@ const NikeMind001AllPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <AnnouncementBar />
-      <Header />
+      <MindHeader />
 
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
