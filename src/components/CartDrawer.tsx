@@ -340,6 +340,106 @@ const getCartItemUnitPrice = (
   return parseFloat(item.price.amount);
 };
 
+/* ── Chunta Upsell Card (single colorway, with size picker) ── */
+const CHUNTA_UPSELL_SIZES = ['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','13'];
+const ChuntaUpsellCard = ({
+  color,
+  defaultSize,
+  upsellPrice,
+  original,
+  isLoading,
+  addItem,
+}: {
+  color: typeof CHUNTA_UPSELL_COLORS[number];
+  defaultSize: string;
+  upsellPrice: number;
+  original: number;
+  isLoading: boolean;
+  addItem: ReturnType<typeof useCartStore.getState>["addItem"];
+}) => {
+  const [size, setSize] = useState(defaultSize);
+  useEffect(() => { setSize(defaultSize); }, [defaultSize]);
+
+  const product: ShopifyProduct = {
+    node: {
+      id: `chunta-upsell-${color.id}`,
+      title: `Panthari Ultra-Confort - ${color.name}`,
+      description: "Ultra-Comfort Sneaker",
+      handle: color.handle,
+      vendor: "PANTHARI",
+      productType: "Running Shoes",
+      tags: ["chunta", "running"],
+      images: { edges: [{ node: { url: color.image, altText: color.name } }] },
+      variants: {
+        edges: [
+          {
+            node: {
+              id: `gid://shopify/ProductVariant/upsell-${color.id}-${size}`,
+              title: size,
+              price: { amount: String(upsellPrice), currencyCode: "USD" },
+              compareAtPrice: null,
+              availableForSale: true,
+              selectedOptions: [{ name: "Size", value: size }],
+            },
+          },
+        ],
+      },
+      options: [{ name: "Size", values: [size] }],
+      priceRange: { minVariantPrice: { amount: String(upsellPrice), currencyCode: "USD" } },
+    },
+  } as any;
+  const variant = product.node.variants.edges[0].node;
+
+  return (
+    <div className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative">
+      <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
+        -{Math.round((1 - upsellPrice / original) * 100)}%
+      </span>
+      <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
+        <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
+          <img src={color.image} alt={color.name} className="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <p className="text-[10px] font-extrabold leading-tight truncate">{color.name}</p>
+        <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
+          <span className="text-[11px] font-extrabold text-emerald-700">${upsellPrice}</span>
+          <span className="text-[9px] text-muted-foreground line-through">${original}</span>
+        </div>
+        <div className="mt-1 flex items-center gap-1">
+          <span className="text-[8px] text-muted-foreground">Size:</span>
+          <select
+            value={size}
+            onChange={(e) => setSize(e.target.value)}
+            className="flex-1 text-[9px] font-semibold bg-background border border-border rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
+          >
+            {CHUNTA_UPSELL_SIZES.map(s => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        <button
+          onClick={async () => {
+            const promoId = CHUNTA_PROMO_VARIANTS[color.id]?.[size];
+            await addItem({
+              product,
+              variantId: variant.id,
+              variantTitle: variant.title,
+              price: variant.price,
+              quantity: 1,
+              selectedOptions: variant.selectedOptions || [],
+              isExternalProduct: false,
+              ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
+            });
+          }}
+          disabled={isLoading}
+          className="mt-1 w-full bg-gray-800 hover:bg-gray-900 text-white text-[10px] font-bold py-1 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+        >
+          {isLoading ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> Add</>}
+        </button>
+      </div>
+    </div>
+  );
+};
+
 /* ── Chunta Achievements (stacked "unlock another pair" offers) ── */
 const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   const addItem = useCartStore((s) => s.addItem);
