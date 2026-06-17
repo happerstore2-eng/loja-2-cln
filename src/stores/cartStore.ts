@@ -59,7 +59,7 @@ export const useCartStore = create<CartStore>()(
           if (isChuntaUpsell) {
             const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
             const sizeTitle = sizeOption?.value || item.variantTitle;
-            const colorId = (item.variantId || '').match(/upsell-(.+)-[\d.]+$/)?.[1];
+            const colorId = (item.variantId || '').match(/upsell-(.+)-[^-]+$/)?.[1];
             checkoutVariantId = (colorId && getChuntaPromoCheckoutVariantId(colorId, sizeTitle))
               || getChuntaPromoCheckoutVariantId(item.product.node.handle, sizeTitle)
               || checkoutVariantId;
