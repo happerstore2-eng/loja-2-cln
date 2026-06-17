@@ -38,9 +38,9 @@ import sunglassesPink from "@/assets/sunglasses-pink.png";
 import sunglassesBlack from "@/assets/sunglasses-black.png";
 
 const SUNGLASSES_COLORS = [
-  { id: "white", name: "White", image: sunglassesWhite, variantId: "43209147449434" },
-  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "43209147482202" },
-  { id: "black", name: "Black", image: sunglassesBlack, variantId: "43209147514970" },
+  { id: "white", name: "White", image: sunglassesWhite, variantId: "59660168200273" },
+  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "59660175048785" },
+  { id: "black", name: "Black", image: sunglassesBlack, variantId: "59660181340241" },
 ];
 
 // EUR-equivalent countries
