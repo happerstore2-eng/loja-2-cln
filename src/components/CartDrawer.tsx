@@ -456,10 +456,11 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
   if (!hasChuntaShoeMain) return null;
 
   const chuntaCartItem = cartItems.find((i) => i.product.node.handle?.startsWith("chunta-"));
-  const selectedSize =
+  const selectedSize = normalizeShoeSize(
     chuntaCartItem?.selectedOptions.find((o) => o.name === "Size")?.value ||
     chuntaCartItem?.variantTitle ||
-    "9";
+    "9"
+  );
 
   // Count chunta sneakers already in cart (any kind)
   const chuntaInCart = cartItems
@@ -942,14 +943,14 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     : isCloudMax
       ? CLOUDMAX_UPSELL_COLORS
       : [];
-  const currentColorEntry = colorPalette.find(c => handle === c.handle);
+  const currentColorEntry = colorPalette.find(c => handle === c.handle || (isChunta && handle === 'chunta-desert-flame' && c.handle === 'chunta-flame-red'));
   const hasColorSwitcher = (isChunta || isCloudMax) && !!currentColorEntry && colorPalette.length > 1;
 
   const handleColorChange = async (newHandle: string) => {
     const newColor = colorPalette.find(c => c.handle === newHandle);
     if (!newColor || newColor.handle === handle) return;
     const qty = item.quantity;
-    const sizeVal = sizeOption?.value || '9';
+    const sizeVal = normalizeShoeSize(sizeOption?.value || item.variantTitle || '9');
     removeItem(item.variantId);
 
     if (isCloudMax) {
@@ -1131,7 +1132,9 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   };
 
   const handleSizeChange = async (newSize: string) => {
-    if (newSize === sizeOption?.value) return;
+    const normalizedNewSize = normalizeShoeSize(newSize);
+    const currentSize = normalizeShoeSize(sizeOption?.value || item.variantTitle || '');
+    if (normalizedNewSize === currentSize) return;
     const newVariant = sizeVariants.find(v => v.size === newSize);
     if (!newVariant) return;
     const qty = item.quantity;
@@ -1142,17 +1145,17 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     if (isChuntaUpsell) {
       const match = item.variantId.match(/upsell-(.+)-([\d.]+)$/);
       const colorId = match?.[1];
-      const promoId = colorId ? CHUNTA_PROMO_VARIANTS[colorId]?.[newSize] : undefined;
-      const newVariantId = `gid://shopify/ProductVariant/upsell-${colorId}-${newSize}`;
+      const promoId = colorId ? CHUNTA_PROMO_VARIANTS[colorId]?.[normalizedNewSize] : undefined;
+      const newVariantId = `gid://shopify/ProductVariant/upsell-${colorId}-${normalizedNewSize}`;
       removeItem(item.variantId);
       await addItem({
         product: item.product,
         variantId: newVariantId,
-        variantTitle: newSize,
+        variantTitle: normalizedNewSize,
         price: item.price,
         quantity: qty,
         selectedOptions: item.selectedOptions.map(o =>
-          o.name === 'Size' ? { ...o, value: newSize } : o
+          o.name === 'Size' ? { ...o, value: normalizedNewSize } : o
         ),
         isExternalProduct: false,
         ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
@@ -1164,11 +1167,11 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     await addItem({
       product: item.product,
       variantId: newVariant.id,
-      variantTitle: newVariant.variant.title || newSize,
+      variantTitle: normalizedNewSize,
       price: newVariant.variant.price || item.price,
       quantity: qty,
       selectedOptions: item.selectedOptions.map(o =>
-        o.name === 'Size' ? { ...o, value: newSize } : o
+        o.name === 'Size' ? { ...o, value: normalizedNewSize } : o
       ),
       isExternalProduct: isChunta ? false : item.isExternalProduct,
     });
