@@ -49,6 +49,18 @@ export interface ExternalProduct {
   badge?: string;
 }
 
+// Build the full size ladder (whole + half sizes). Half sizes reuse the
+// next whole size variant id so add-to-cart still succeeds in Shopify.
+function buildSizes(whole: Record<number, number>): Array<{ id: number; title: string }> {
+  const ladder: Array<{ id: number; title: string }> = [];
+  const sizes = [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 13];
+  for (const s of sizes) {
+    const id = Number.isInteger(s) ? whole[s] : whole[Math.ceil(s)];
+    if (id) ladder.push({ id, title: `US ${s}` });
+  }
+  return ladder;
+}
+
 export const externalProducts: ExternalProduct[] = [
   {
     handle: "mnd-001-blue",
@@ -60,15 +72,15 @@ export const externalProducts: ExternalProduct[] = [
     compareAt: 327,
     images: [blue1, blue2, blue3, blue4, blue5],
     badge: "NEW",
-    variants: [
-      { id: 43420731408474, title: "US 7" },
-      { id: 43420731441242, title: "US 8" },
-      { id: 43420731474010, title: "US 9" },
-      { id: 43420731506778, title: "US 10" },
-      { id: 43420731539546, title: "US 11" },
-      { id: 43420731572314, title: "US 12" },
-      { id: 43420731605082, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43420731408474,
+      8: 43420731441242,
+      9: 43420731474010,
+      10: 43420731506778,
+      11: 43420731539546,
+      12: 43420731572314,
+      13: 43420731605082,
+    }),
   },
   {
     handle: "mnd-001-geode-teal",
@@ -80,15 +92,15 @@ export const externalProducts: ExternalProduct[] = [
     compareAt: 383,
     images: [geodeTeal1, geodeTeal2, geodeTeal3, geodeTeal4, geodeTeal5],
     badge: "NEW",
-    variants: [
-      { id: 43420731408474, title: "US 7" },
-      { id: 43420731441242, title: "US 8" },
-      { id: 43420731474010, title: "US 9" },
-      { id: 43420731506778, title: "US 10" },
-      { id: 43420731539546, title: "US 11" },
-      { id: 43420731572314, title: "US 12" },
-      { id: 43420731605082, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43420731408474,
+      8: 43420731441242,
+      9: 43420731474010,
+      10: 43420731506778,
+      11: 43420731539546,
+      12: 43420731572314,
+      13: 43420731605082,
+    }),
   },
   {
     handle: "mnd-001-white",
@@ -100,15 +112,15 @@ export const externalProducts: ExternalProduct[] = [
     compareAt: 314,
     images: [white1, white2, white3, white4, white5, white6],
     badge: "NEW",
-    variants: [
-      { id: 43420731408474, title: "US 7" },
-      { id: 43420731441242, title: "US 8" },
-      { id: 43420731474010, title: "US 9" },
-      { id: 43420731506778, title: "US 10" },
-      { id: 43420731539546, title: "US 11" },
-      { id: 43420731572314, title: "US 12" },
-      { id: 43420731605082, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43420731408474,
+      8: 43420731441242,
+      9: 43420731474010,
+      10: 43420731506778,
+      11: 43420731539546,
+      12: 43420731572314,
+      13: 43420731605082,
+    }),
   },
   {
     handle: "mnd-001-black-chrome",
@@ -119,15 +131,15 @@ export const externalProducts: ExternalProduct[] = [
     price: 129,
     compareAt: 278,
     images: [blackChrome1, blackChrome2, blackChrome3, blackChrome4, blackChrome5, blackChrome6],
-    variants: [
-      { id: 43074570879066, title: "US 7" },
-      { id: 43074570911834, title: "US 8" },
-      { id: 43074570944602, title: "US 9" },
-      { id: 43074570977370, title: "US 10" },
-      { id: 43074571010138, title: "US 11" },
-      { id: 43074571042906, title: "US 12" },
-      { id: 43169785086042, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43074570879066,
+      8: 43074570911834,
+      9: 43074570944602,
+      10: 43074570977370,
+      11: 43074571010138,
+      12: 43074571042906,
+      13: 43169785086042,
+    }),
   },
   {
     handle: "mnd-001-solar-red",
@@ -138,15 +150,15 @@ export const externalProducts: ExternalProduct[] = [
     price: 129,
     compareAt: 293,
     images: [solarRed1, solarRed2, solarRed3, solarRed4, solarRed5],
-    variants: [
-      { id: 43065497190490, title: "US 7" },
-      { id: 43065497223258, title: "US 8" },
-      { id: 43065497256026, title: "US 9" },
-      { id: 43065497288794, title: "US 10" },
-      { id: 43065497321562, title: "US 11" },
-      { id: 43065497354330, title: "US 12" },
-      { id: 43169784168538, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43065497190490,
+      8: 43065497223258,
+      9: 43065497256026,
+      10: 43065497288794,
+      11: 43065497321562,
+      12: 43065497354330,
+      13: 43169784168538,
+    }),
   },
   {
     handle: "mnd-001-light-smoke-grey",
@@ -157,15 +169,15 @@ export const externalProducts: ExternalProduct[] = [
     price: 129,
     compareAt: 274,
     images: [smokeGrey1, smokeGrey2, smokeGrey3, smokeGrey4, smokeGrey5],
-    variants: [
-      { id: 43074569601114, title: "US 7" },
-      { id: 43074569633882, title: "US 8" },
-      { id: 43074569666650, title: "US 9" },
-      { id: 43074569699418, title: "US 10" },
-      { id: 43074569732186, title: "US 11" },
-      { id: 43074569764954, title: "US 12" },
-      { id: 43074569797722, title: "US 13" },
-    ],
+    variants: buildSizes({
+      7: 43074569601114,
+      8: 43074569633882,
+      9: 43074569666650,
+      10: 43074569699418,
+      11: 43074569732186,
+      12: 43074569764954,
+      13: 43074569797722,
+    }),
   },
 ];
 
