@@ -731,7 +731,7 @@ const UpsellCarousel = () => {
               const promoKey = promoHandleAlias[p.handle] || p.handle;
               const promoMap = MND_001_PROMO_79_VARIANTS[promoKey];
               const isOficial = MND_001_PANTHAR_OFICIAL_HANDLES.has(p.handle);
-              const upsellUnitPrice = isOficial && !promoMap ? '99.00' : '79.00';
+              const upsellUnitPrice = '79.00';
               formatted.node.variants.edges = formatted.node.variants.edges.map((e: any) => {
                 const sizeOpt = e.node.selectedOptions?.find((o: any) => o.name === 'Size');
                 const sizeVal = sizeOpt?.value;
