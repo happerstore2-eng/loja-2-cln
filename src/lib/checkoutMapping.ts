@@ -108,6 +108,23 @@ const VARIANT_MAP: Record<string, VariantMap> = {
   },
 };
 
+// CHUNTA $59 PROMO product variants used only for extra-pair upsells.
+export const CHUNTA_PROMO_VARIANTS: Record<string, Record<string, string>> = {
+  'white-blue': { '7': '59581619961937', '7.5': '59581619994705', '8': '59581620027473', '8.5': '59581620060241', '9': '59581620093009', '9.5': '59581620125777', '10': '59581620158545', '10.5': '59581620191313', '11': '59581620224081', '11.5': '59581620256849', '12': '59581620289617', '13': '59581620322385' },
+  'beige-orange': { '7': '59581621305425', '7.5': '59581621338193', '8': '59581621370961', '8.5': '59581621403729', '9': '59581621436497', '9.5': '59581621469265', '10': '59581621502033', '10.5': '59581621534801', '11': '59581621567569', '11.5': '59581621600337', '12': '59581621633105', '13': '59581621665873' },
+  'green': { '7': '59581622157393', '7.5': '59581622190161', '8': '59581622222929', '8.5': '59581622255697', '9': '59581622288465', '9.5': '59581622321233', '10': '59581622354001', '10.5': '59581622386769', '11': '59581622419537', '11.5': '59581622452305', '12': '59581622485073', '13': '59581622517841' },
+  'mint-purple': { '7': '59581624746065', '7.5': '59581624778833', '8': '59581624811601', '8.5': '59581624844369', '9': '59581624877137', '9.5': '59581624909905', '10': '59581624942673', '10.5': '59581624975441', '11': '59581625008209', '11.5': '59581625040977', '12': '59581625073745', '13': '59581625106513' },
+  'orange': { '7': '59581619503185', '7.5': '59581619535953', '8': '59581619568721', '8.5': '59581619601489', '9': '59581619634257', '9.5': '59581619667025', '10': '59581619699793', '10.5': '59581619732561', '11': '59581619765329', '11.5': '59581619798097', '12': '59581619830865', '13': '59581619863633' },
+};
+
+const CHUNTA_PROMO_HANDLE_TO_COLOR_ID: Record<string, string> = {
+  'chunta-arctic-blue': 'white-blue',
+  'chunta-desert-flame': 'beige-orange',
+  'chunta-flame-red': 'beige-orange',
+  'chunta-neon-green': 'green',
+  'chunta-blue-ice': 'mint-purple',
+};
+
 
 /**
  * MND-001 checkout link rotation.
@@ -355,6 +372,18 @@ export function getMainCheckoutVariantId(
   const numericId = variants[normalizedSize];
   if (!numericId) return null;
   return `gid://shopify/ProductVariant/${numericId}`;
+}
+
+export function getChuntaPromoCheckoutVariantId(
+  colorOrHandle: string,
+  sizeTitle: string,
+): string | null {
+  const colorId = CHUNTA_PROMO_VARIANTS[colorOrHandle]
+    ? colorOrHandle
+    : CHUNTA_PROMO_HANDLE_TO_COLOR_ID[colorOrHandle];
+  if (!colorId) return null;
+  const numericId = CHUNTA_PROMO_VARIANTS[colorId]?.[normalizeSize(sizeTitle)];
+  return numericId ? `gid://shopify/ProductVariant/${numericId}` : null;
 }
 
 /**
