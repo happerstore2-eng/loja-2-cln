@@ -132,13 +132,14 @@ const VomeroPage = () => {
       },
     } as any;
 
+    const normalizedSize = size.replace(/^US\s*/i, '').trim();
     await addItem({
       product,
       variantId: `gid://shopify/ProductVariant/${variantId}`,
-      variantTitle: size,
+      variantTitle: normalizedSize,
       price: { amount: String(PRICE), currencyCode: "USD" },
       quantity: qty,
-      selectedOptions: [{ name: "Size", value: size }],
+      selectedOptions: [{ name: "Size", value: normalizedSize }],
     });
     setIsOpen(true);
     // toast removed: ("Added to cart!", { description: `Nike Vomero Premium · ${size}`, position: "top-center" });

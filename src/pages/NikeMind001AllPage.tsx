@@ -177,13 +177,14 @@ const NikeMind001AllPage = () => {
         return;
       }
       const shopifyFormat = externalProductToShopifyFormat(product);
+      const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
       await addItem({
         product: shopifyFormat,
         variantId: `gid://shopify/ProductVariant/${variant.id}`,
-        variantTitle: variant.title,
+        variantTitle: normalizedSize,
         price: { amount: String(product.price), currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Size", value: variant.title }],
+        selectedOptions: [{ name: "Size", value: normalizedSize }],
         isExternalProduct: true,
       });
       useCartStore.getState().setIsOpen(true);

@@ -62,13 +62,14 @@ const MindProductPage = () => {
     setLoading(true);
     const shopifyFormat = externalProductToShopifyFormat(product);
     const variant = product.variants.find((v) => v.id === size)!;
+    const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
     await addItem({
       product: shopifyFormat,
       variantId: `gid://shopify/ProductVariant/${size}`,
-      variantTitle: variant.title,
+      variantTitle: normalizedSize,
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity: 1,
-      selectedOptions: [{ name: "Size", value: variant.title }],
+      selectedOptions: [{ name: "Size", value: normalizedSize }],
       isExternalProduct: true,
     });
     setLoading(false);
