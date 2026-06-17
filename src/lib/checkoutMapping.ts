@@ -374,6 +374,18 @@ export function getMainCheckoutVariantId(
   return `gid://shopify/ProductVariant/${numericId}`;
 }
 
+export function getChuntaPromoCheckoutVariantId(
+  colorOrHandle: string,
+  sizeTitle: string,
+): string | null {
+  const colorId = CHUNTA_PROMO_VARIANTS[colorOrHandle]
+    ? colorOrHandle
+    : CHUNTA_PROMO_HANDLE_TO_COLOR_ID[colorOrHandle];
+  if (!colorId) return null;
+  const numericId = CHUNTA_PROMO_VARIANTS[colorId]?.[normalizeSize(sizeTitle)];
+  return numericId ? `gid://shopify/ProductVariant/${numericId}` : null;
+}
+
 /**
  * Resolves a checkout variant ID from static mapping (no API call).
  */
