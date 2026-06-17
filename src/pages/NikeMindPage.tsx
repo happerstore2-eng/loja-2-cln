@@ -75,6 +75,7 @@ const ProductImageCarousel = ({ images, title }: { images: string[]; title: stri
 
 const NikeMindPage = () => {
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
+  // selectedVariants stores the VARIANT INDEX (not id) so half-sizes that share an id with whole sizes keep distinct titles.
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
 
   const addItem = useCartStore((s) => s.addItem);
