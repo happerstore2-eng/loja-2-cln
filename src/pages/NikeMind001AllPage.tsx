@@ -3,6 +3,7 @@ import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Za
 import { toast } from "sonner";
 import { externalProducts, externalProductToShopifyFormat } from "@/data/externalProducts";
 import { useCartStore } from "@/stores/cartStore";
+import { getRotatedMndVariantId } from "@/lib/checkoutMapping";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
