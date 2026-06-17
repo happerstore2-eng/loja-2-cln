@@ -348,7 +348,8 @@ export function getRotatedMndVariantId(handle: string, sizeTitle: string): numbe
   if (!slots) return null;
   const slotIndex = getActiveSlotIndex(handle);
   const slot = slots[slotIndex];
-  return slot[sizeTitle] ?? null;
+  const normalizedSize = normalizeSize(sizeTitle);
+  return slot[sizeTitle] ?? slot[normalizedSize] ?? slot[`US ${normalizedSize}`] ?? null;
 }
 
 /**
