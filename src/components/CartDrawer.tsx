@@ -317,9 +317,9 @@ const CHUNTA_PROMO_VARIANTS: Record<string, Record<string, string>> = {
 };
 
 const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; tag: string; shopifyVariantId: string }> = [
-  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", tag: "New", shopifyVariantId: "43209147449434" },
-  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", tag: "New", shopifyVariantId: "43209147482202" },
-  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", tag: "New", shopifyVariantId: "43209147514970" },
+  { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", tag: "New", shopifyVariantId: "59660168200273" },
+  { id: "sunglasses-pink", title: "Running Sunglasses — Pink", image: sunglassesPink, price: "59.00", tag: "New", shopifyVariantId: "59660175048785" },
+  { id: "sunglasses-black", title: "Running Sunglasses — Black", image: sunglassesBlack, price: "59.00", tag: "New", shopifyVariantId: "59660181340241" },
 ];
 
 const CLOUDMAX_UPSELL_COLORS = [
