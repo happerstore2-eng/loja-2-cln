@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
-import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
+import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, getChuntaPromoCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
 import { trackAddToCart } from '@/lib/fbPixel';
 
 // Flat set of every PROMO $79 variant ID (across colorways/sizes) so we can
@@ -51,6 +51,19 @@ export const useCartStore = create<CartStore>()(
         set({ isLoading: true });
         try {
           let checkoutVariantId = item.checkoutVariantId;
+          const isChuntaUpsell =
+            (item.variantId || '').includes('upsell-') &&
+            (item.product?.node?.handle || '').startsWith('chunta-') &&
+            item.product?.node?.productType === 'Running Shoes';
+
+          if (isChuntaUpsell) {
+            const sizeOption = item.selectedOptions.find(o => o.name === 'Size');
+            const sizeTitle = sizeOption?.value || item.variantTitle;
+            const colorId = (item.variantId || '').match(/upsell-(.+)-[\d.]+$/)?.[1];
+            checkoutVariantId = (colorId && getChuntaPromoCheckoutVariantId(colorId, sizeTitle))
+              || getChuntaPromoCheckoutVariantId(item.product.node.handle, sizeTitle)
+              || checkoutVariantId;
+          }
           if (!checkoutVariantId) {
             if (item.isExternalProduct) {
               // Try rotated MND variant first
