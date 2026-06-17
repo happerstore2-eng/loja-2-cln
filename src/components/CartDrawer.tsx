@@ -314,7 +314,13 @@ const CHUNTA_PROMO_VARIANTS: Record<string, Record<string, string>> = {
     "9": "59581624877137", "9.5": "59581624909905", "10": "59581624942673", "10.5": "59581624975441",
     "11": "59581625008209", "11.5": "59581625040977", "12": "59581625073745", "13": "59581625106513",
   },
+  "orange": { // Sunset PROMO
+    "7": "59581619503185", "7.5": "59581619535953", "8": "59581619568721", "8.5": "59581619601489",
+    "9": "59581619634257", "9.5": "59581619667025", "10": "59581619699793", "10.5": "59581619732561",
+    "11": "59581619765329", "11.5": "59581619798097", "12": "59581619830865", "13": "59581619863633",
+  },
 };
+
 
 const CHUNTA_EXTRA_UPSELLS: Array<{ id: string; title: string; image: string; price: string; tag: string; shopifyVariantId: string }> = [
   { id: "sunglasses-white", title: "Running Sunglasses — White", image: sunglassesWhite, price: "59.00", tag: "New", shopifyVariantId: "59660168200273" },
