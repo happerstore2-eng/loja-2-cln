@@ -378,77 +378,17 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
       </div>
       <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1 scrollbar-hide">
-        {available.map((c) => {
-          const product: ShopifyProduct = {
-            node: {
-              id: `chunta-upsell-${c.id}`,
-              title: `Panthari Ultra-Confort - ${c.name}`,
-              description: "Ultra-Comfort Sneaker",
-              handle: c.handle,
-              vendor: "PANTHARI",
-              productType: "Running Shoes",
-              tags: ["chunta", "running"],
-              images: { edges: [{ node: { url: c.image, altText: c.name } }] },
-              variants: {
-                edges: [
-                  {
-                    node: {
-                      id: `gid://shopify/ProductVariant/upsell-${c.id}-${selectedSize}`,
-                      title: selectedSize,
-                      price: { amount: String(UPSELL_PRICE), currencyCode: "USD" },
-                      compareAtPrice: null,
-                      availableForSale: true,
-                      selectedOptions: [{ name: "Size", value: selectedSize }],
-                    },
-                  },
-                ],
-              },
-              options: [{ name: "Size", values: [selectedSize] }],
-              priceRange: { minVariantPrice: { amount: String(UPSELL_PRICE), currencyCode: "USD" } },
-            },
-          } as any;
-          const variant = product.node.variants.edges[0].node;
-
-          return (
-            <div
-              key={c.id}
-              className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative"
-            >
-              <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
-                -{Math.round((1 - UPSELL_PRICE / ORIGINAL) * 100)}%
-              </span>
-              <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
-                <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
-                  <img src={c.image} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-                </div>
-                <p className="text-[10px] font-extrabold leading-tight truncate">{c.name}</p>
-                <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-                  <span className="text-[11px] font-extrabold text-emerald-700">${UPSELL_PRICE}</span>
-                  <span className="text-[9px] text-muted-foreground line-through">${ORIGINAL}</span>
-                </div>
-                <button
-                  onClick={async () => {
-                    const promoId = CHUNTA_PROMO_VARIANTS[c.id]?.[selectedSize];
-                    await addItem({
-                      product,
-                      variantId: variant.id,
-                      variantTitle: variant.title,
-                      price: variant.price,
-                      quantity: 1,
-                      selectedOptions: variant.selectedOptions || [],
-                      isExternalProduct: false,
-                      ...(promoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${promoId}` } : {}),
-                    });
-                  }}
-                  disabled={isLoading}
-                  className="mt-1 w-full bg-gray-800 hover:bg-gray-900 text-white text-[10px] font-bold py-1 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
-                >
-                  {isLoading ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> Add</>}
-                </button>
-              </div>
-            </div>
-          );
-        })}
+        {available.map((c) => (
+          <ChuntaUpsellCard
+            key={c.id}
+            color={c}
+            defaultSize={selectedSize}
+            upsellPrice={UPSELL_PRICE}
+            original={ORIGINAL}
+            isLoading={isLoading}
+            addItem={addItem}
+          />
+        ))}
       </div>
     </div>
   );
