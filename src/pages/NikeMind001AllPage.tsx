@@ -15,7 +15,7 @@ import mind001AllHero from "@/assets/mind001-all-hero.png";
 /* Swoosh removed — using Panthari store style */
 const Swoosh = (_: { className?: string }) => null;
 
-const SIZES = ["US 7", "US 8", "US 9", "US 10", "US 11", "US 12", "US 13"];
+const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const COLORWAYS = externalProducts.map((p) => ({
   id: p.handle,
