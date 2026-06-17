@@ -55,17 +55,17 @@ const MindProductPage = () => {
   const others = externalProducts.filter((p) => p.handle !== product.handle);
 
   const handleAddToCart = async () => {
-    if (!size) {
+    if (size === null) {
       toast.error("Select a size", { position: "top-center" });
       return;
     }
     setLoading(true);
     const shopifyFormat = externalProductToShopifyFormat(product);
-    const variant = product.variants.find((v) => v.id === size)!;
+    const variant = product.variants[size];
     const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
     await addItem({
       product: shopifyFormat,
-      variantId: `gid://shopify/ProductVariant/${size}`,
+      variantId: `gid://shopify/ProductVariant/${variant.id}::${normalizedSize}`,
       variantTitle: normalizedSize,
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity: 1,
@@ -174,8 +174,8 @@ const MindProductPage = () => {
                   className="w-full h-[52px] rounded-xl border-2 border-border bg-background px-4 pr-12 text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground focus:shadow-[0_8px_22px_rgba(0,0,0,0.06)] transition-all"
                 >
                   <option value="" disabled>Select size</option>
-                  {product.variants.map((v) => (
-                    <option key={v.id} value={v.id}>{v.title}</option>
+                  {product.variants.map((v, vi) => (
+                    <option key={vi} value={vi}>{v.title}</option>
                   ))}
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-[60%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />

@@ -914,7 +914,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
   let sizeVariants = allVariants
     .map(v => {
       const sizeOpt = v.node.selectedOptions?.find(o => o.name === 'Size');
-      return sizeOpt ? { id: v.node.id, size: sizeOpt.value, variant: v.node } : null;
+      return sizeOpt ? { id: v.node.id, size: normalizeShoeSize(sizeOpt.value), variant: v.node } : null;
     })
     .filter((v): v is { id: string; size: string; variant: any } => v !== null);
 
@@ -1166,7 +1166,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     removeItem(item.variantId);
     await addItem({
       product: item.product,
-      variantId: newVariant.id,
+      variantId: handle.startsWith('mnd-001-') ? `${newVariant.id}::${normalizedNewSize}` : newVariant.id,
       variantTitle: normalizedNewSize,
       price: newVariant.variant.price || item.price,
       quantity: qty,
