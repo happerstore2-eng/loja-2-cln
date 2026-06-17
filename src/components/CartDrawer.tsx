@@ -342,6 +342,7 @@ const getCartItemUnitPrice = (
 
 /* ── Chunta Upsell Card (single colorway, with size picker) ── */
 const CHUNTA_UPSELL_SIZES = ['7','7.5','8','8.5','9','9.5','10','10.5','11','11.5','12','13'];
+const normalizeShoeSize = (size: string) => size.replace(/^US\s*/i, '').trim();
 const ChuntaUpsellCard = ({
   color,
   defaultSize,
@@ -357,8 +358,8 @@ const ChuntaUpsellCard = ({
   isLoading: boolean;
   addItem: ReturnType<typeof useCartStore.getState>["addItem"];
 }) => {
-  const [size, setSize] = useState(defaultSize);
-  useEffect(() => { setSize(defaultSize); }, [defaultSize]);
+  const [size, setSize] = useState(normalizeShoeSize(defaultSize));
+  useEffect(() => { setSize(normalizeShoeSize(defaultSize)); }, [defaultSize]);
 
   const product: ShopifyProduct = {
     node: {
@@ -412,7 +413,7 @@ const ChuntaUpsellCard = ({
             className="flex-1 text-[9px] font-semibold bg-background border border-border rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-foreground"
           >
             {CHUNTA_UPSELL_SIZES.map(s => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>US {s}</option>
             ))}
           </select>
         </div>
