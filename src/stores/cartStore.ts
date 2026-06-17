@@ -151,40 +151,10 @@ export const useCartStore = create<CartStore>()(
           newItems = newItems.map((it, idx) => (idx === cmUpsellIdx ? promoted : it));
         }
 
-        // Anti-burla CHUNTA: se sobrou só upsells (sem tênis principal),
-        // converte o primeiro upsell em tênis principal (preço cheio $99).
-        const isChuntaShoe = (i: typeof newItems[number]) => {
-          const h = i.product?.node?.handle || '';
-          return h.startsWith('chunta-') && i.product?.node?.productType === 'Running Shoes';
-        };
-        const isChuntaUpsell = (i: typeof newItems[number]) =>
-          isChuntaShoe(i) && (i.variantId || '').includes('upsell-');
-        const isChuntaMain = (i: typeof newItems[number]) =>
-          isChuntaShoe(i) && !(i.variantId || '').includes('upsell-');
-
-        const hasFullChuntaShoe = newItems.some(isChuntaMain);
-        const chuntaUpsellIdx = newItems.findIndex(isChuntaUpsell);
-
-        if (!hasFullChuntaShoe && chuntaUpsellIdx !== -1) {
-          const upsell = newItems[chuntaUpsellIdx];
-          const oldVariantId = upsell.variantId || '';
-          // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($129)
-          const newVariantId = oldVariantId.replace(/upsell-/g, 'main-');
-          // Resolve the REAL main Shopify variant for checkout (handle is already the real chunta handle)
-          const handle = upsell.product?.node?.handle || '';
-          const sizeOption = upsell.selectedOptions.find(o => o.name === 'Size');
-          const sizeTitle = sizeOption?.value || upsell.variantTitle || '';
-          const mainCheckoutId = getMainCheckoutVariantId(handle, sizeTitle);
-          const newCheckoutVariantId = mainCheckoutId
-            || (upsell.checkoutVariantId || '').replace(/upsell-/g, 'main-');
-          const promoted = {
-            ...upsell,
-            variantId: newVariantId,
-            checkoutVariantId: newCheckoutVariantId,
-            price: { ...upsell.price, amount: '129' },
-          };
-          newItems = newItems.map((it, idx) => (idx === chuntaUpsellIdx ? promoted : it));
-        }
+        // CHUNTA upsells permanecem sempre como variantes promo ($59).
+        // Não promovemos para preço cheio: o checkoutVariantId aponta para a
+        // variante Shopify promo de $59, então cobrar $129 visual seria
+        // inconsistente com o valor real cobrado no checkout.
 
         // Anti-burla MND 001: se sobrou só upsells PROMO ($79), promove o primeiro
         // ao preço cheio ($99) para o cliente não burlar removendo o tênis principal.
