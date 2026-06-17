@@ -59,6 +59,7 @@ const COLORS = [
 ];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
+const normalizeShoeSize = (size: string) => size.replace(/^US\s*/i, '').trim();
 
 const SINGLE_PRICE = 129;
 const SINGLE_COMPARE = 249;
@@ -302,6 +303,7 @@ const ChuntaPage = () => {
     try {
       const handle = COLOR_TO_HANDLE[selectedColor] || "chunta-arctic-blue";
       const colorObj = COLORS.find(c => c.id === selectedColor)!;
+      const sizeValue = normalizeShoeSize(selectedSize);
 
       if (!getMainCheckoutVariantId(handle, selectedSize)) {
         toast.error("Variant not available. Please pick another size.");
@@ -311,7 +313,7 @@ const ChuntaPage = () => {
 
       const product: ShopifyProduct = {
         node: {
-          id: `chunta-${selectedColor}-${selectedSize}`,
+          id: `chunta-${selectedColor}-${sizeValue}`,
           title: `Panthari Chonta — ${colorObj.name}`,
           description: "Orthopedic Sneakers",
           handle,
@@ -319,19 +321,21 @@ const ChuntaPage = () => {
           productType: "Running Shoes",
           tags: ["chunta", "running"],
           images: { edges: [{ node: { url: colorObj.image, altText: colorObj.name } }] },
-          variants: { edges: [] },
-          options: [{ name: "Size", values: [selectedSize] }],
+          variants: { edges: [
+            { node: { id: `gid://shopify/ProductVariant/main-${selectedColor}-${sizeValue}`, title: sizeValue, price: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_COMPARE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Size", value: sizeValue }] } }
+          ] },
+          options: [{ name: "Size", values: [sizeValue] }],
           priceRange: { minVariantPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" } },
         },
       } as any;
 
       await addItem({
         product,
-        variantId: `gid://shopify/ProductVariant/main-${selectedColor}-${selectedSize}`,
-        variantTitle: selectedSize,
+        variantId: `gid://shopify/ProductVariant/main-${selectedColor}-${sizeValue}`,
+        variantTitle: sizeValue,
         price: { amount: String(SINGLE_PRICE), currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Size", value: selectedSize }],
+        selectedOptions: [{ name: "Size", value: sizeValue }],
       });
 
       // FREE Sunglasses Gift
