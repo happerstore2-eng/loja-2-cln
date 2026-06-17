@@ -55,7 +55,7 @@ const MindProductPage = () => {
   const others = externalProducts.filter((p) => p.handle !== product.handle);
 
   const handleAddToCart = async () => {
-    if (!size) {
+    if (size === null) {
       toast.error("Select a size", { position: "top-center" });
       return;
     }
