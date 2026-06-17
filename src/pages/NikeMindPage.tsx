@@ -75,6 +75,7 @@ const ProductImageCarousel = ({ images, title }: { images: string[]; title: stri
 
 const NikeMindPage = () => {
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
+  // selectedVariants stores the VARIANT INDEX (not id) so half-sizes that share an id with whole sizes keep distinct titles.
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
 
   const addItem = useCartStore((s) => s.addItem);
@@ -84,10 +85,10 @@ const NikeMindPage = () => {
 
   const handleAddToCart = async (productIdx: number) => {
     const product = externalProducts[productIdx];
-    const variantId = selectedVariants[productIdx] || product.variants[0]?.id;
-    if (!variantId) return;
-    const variant = product.variants.find(v => v.id === variantId);
+    const variantIdx = selectedVariants[productIdx] ?? 0;
+    const variant = product.variants[variantIdx];
     if (!variant) return;
+    const variantId = variant.id;
 
 
     const shopifyFormat = externalProductToShopifyFormat(product);
@@ -173,15 +174,15 @@ const NikeMindPage = () => {
                     <label className="text-[11px] sm:text-[13px] font-bold tracking-wide block mb-1.5 sm:mb-2">Choose your size</label>
                     <div className="relative">
                       <select
-                        value={selectedVariants[idx] || ""}
+                        value={selectedVariants[idx] ?? ""}
                         onChange={(e) =>
                           setSelectedVariants((prev) => ({ ...prev, [idx]: Number(e.target.value) }))
                         }
                         className="w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl border border-border bg-background px-3 pr-9 sm:px-4 sm:pr-12 text-[12px] sm:text-[15px] font-bold appearance-none cursor-pointer focus:outline-none focus:border-foreground transition-all"
                       >
                         <option value="" disabled>Select size</option>
-                        {product.variants.map((v) => (
-                          <option key={v.id} value={v.id}>{v.title}</option>
+                        {product.variants.map((v, vi) => (
+                          <option key={vi} value={vi}>{v.title}</option>
                         ))}
                       </select>
                       <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-[65%] w-2 h-2 sm:w-2.5 sm:h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
