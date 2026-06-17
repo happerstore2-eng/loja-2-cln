@@ -1166,7 +1166,7 @@ const CartItem = ({ item }: { item: ReturnType<typeof useCartStore.getState>["it
     removeItem(item.variantId);
     await addItem({
       product: item.product,
-      variantId: newVariant.id,
+      variantId: handle.startsWith('mnd-001-') ? `${newVariant.id}::${normalizedNewSize}` : newVariant.id,
       variantTitle: normalizedNewSize,
       price: newVariant.variant.price || item.price,
       quantity: qty,

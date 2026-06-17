@@ -96,7 +96,7 @@ const NikeMindPage = () => {
     const normalizedSize = variant.title.replace(/^US\s*/i, '').trim();
     await addItem({
       product: shopifyFormat,
-      variantId: `gid://shopify/ProductVariant/${variantId}`,
+      variantId: `gid://shopify/ProductVariant/${variantId}::${normalizedSize}`,
       variantTitle: normalizedSize,
       price: { amount: String(product.price), currencyCode: "USD" },
       quantity: 1,
