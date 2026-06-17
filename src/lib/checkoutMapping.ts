@@ -316,7 +316,22 @@ export const MND_001_PANTHAR_OFICIAL_HANDLES = new Set<string>();
  * All colorways migrated to pantharioficialus.com → empty; upsells now use the
  * MAIN $99 variant via getRotatedMndVariantId.
  */
-export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {};
+export const MND_001_PROMO_79_VARIANTS: Record<string, Record<string, number>> = {
+  'mnd-001-green': {
+    'US 7': 47954678513922,
+    'US 7.5': 47954678546690,
+    'US 8': 47954678579458,
+    'US 8.5': 47954678612226,
+    'US 9': 47954678644994,
+    'US 9.5': 47954678677762,
+    'US 10': 47954678710530,
+    'US 10.5': 47954678743298,
+    'US 11': 47954678776066,
+    'US 11.5': 47954678808834,
+    'US 12': 47954678841602,
+    'US 13': 47954678874370,
+  },
+};
 
 /**
  * Returns the currently active rotation slot index for a given handle.
