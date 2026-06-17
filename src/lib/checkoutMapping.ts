@@ -535,9 +535,14 @@ export function buildCheckoutPermalink(
   // PROMO $79 variants, so applying an extra bundle coupon would double-discount.
 
 
+  // Auto-apply SUNFREE coupon for CHUNTA carts (free sunglasses gift).
+  if (hasChuntaProduct) {
+    queryParts.push('discount=SUNFREE');
+  }
+
   const params = queryParts.length > 0 ? `?${queryParts.join('&')}` : '';
   const finalUrl = `https://${domain}/cart/${lineItems}${params}`;
-  console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
+  console.log('[buildCheckoutPermalink]', { domain, hasMndProduct, hasChuntaProduct, finalUrl, items: items.map(i => ({ handle: i.handle, qty: i.quantity })) });
   return finalUrl;
 }
 

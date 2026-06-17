@@ -168,7 +168,7 @@ export const useCartStore = create<CartStore>()(
         if (!hasFullChuntaShoe && chuntaUpsellIdx !== -1) {
           const upsell = newItems[chuntaUpsellIdx];
           const oldVariantId = upsell.variantId || '';
-          // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($99)
+          // Strip "upsell-" from variantId so getCartItemUnitPrice treats it as main ($129)
           const newVariantId = oldVariantId.replace(/upsell-/g, 'main-');
           // Resolve the REAL main Shopify variant for checkout (handle is already the real chunta handle)
           const handle = upsell.product?.node?.handle || '';
@@ -181,7 +181,7 @@ export const useCartStore = create<CartStore>()(
             ...upsell,
             variantId: newVariantId,
             checkoutVariantId: newCheckoutVariantId,
-            price: { ...upsell.price, amount: '99' },
+            price: { ...upsell.price, amount: '129' },
           };
           newItems = newItems.map((it, idx) => (idx === chuntaUpsellIdx ? promoted : it));
         }
