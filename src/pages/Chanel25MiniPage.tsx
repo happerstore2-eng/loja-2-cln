@@ -64,7 +64,7 @@ const Chanel25MiniPage = () => {
   const [qty, setQty] = useState(1);
 
   const handleBuy = () => {
-    window.location.href = `https://storepanthari.com/cart/54031113486549:${qty}?checkout`;
+    window.location.href = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
   };
 
   return (
