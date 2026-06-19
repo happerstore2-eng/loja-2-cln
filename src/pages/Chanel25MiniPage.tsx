@@ -37,8 +37,24 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE = 199;
-const COMPARE_AT = 6700;
+const PRICE_USD = 199;
+const COMPARE_AT_USD = 6700;
+
+// Currencies routed to the localized checkout (Canada, Europe, Oceania).
+// All other regions stay on the default USD checkout.
+const CHECKOUT_CURRENCIES: CurrencyCode[] = [
+  'CAD', // Canada
+  'EUR', // Europe
+  'AUD', 'NZD', // Oceania
+];
+
+const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
+  const info = currencies[code];
+  const converted = amountUsd * info.rate;
+  // Round like Shopify: 2 decimals (or 0 for JPY-style), no trailing .00 for integers feel
+  const fixed = converted.toFixed(info.decimals);
+  return `${info.symbol}${fixed}`;
+};
 
 const faqs = [
   { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
