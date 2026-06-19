@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
+import { useLocaleStore } from "@/stores/localeStore";
+import { currencies, type CurrencyCode } from "@/lib/currency";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import bag1 from "@/assets/chanel25black/bag-1.png";
@@ -35,8 +37,24 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE = 199;
-const COMPARE_AT = 6700;
+const PRICE_USD = 199;
+const COMPARE_AT_USD = 6700;
+
+// Currencies routed to the localized checkout (Canada, Europe, Oceania).
+// All other regions stay on the default USD checkout.
+const CHECKOUT_CURRENCIES: CurrencyCode[] = [
+  'CAD', // Canada
+  'EUR', // Europe
+  'AUD', 'NZD', // Oceania
+];
+
+const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
+  const info = currencies[code];
+  const converted = amountUsd * info.rate;
+  // Round like Shopify: 2 decimals (or 0 for JPY-style), no trailing .00 for integers feel
+  const fixed = converted.toFixed(info.decimals);
+  return `${info.symbol}${fixed}`;
+};
 
 const faqs = [
   { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
@@ -62,9 +80,18 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const localeCurrency = useLocaleStore((s) => s.currency);
+  const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
+  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+
+  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
+  const compareLabel = formatLocalized(COMPARE_AT_USD, displayCurrency);
+  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
   const handleBuy = () => {
-    window.location.href = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
+    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
+    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
+    window.location.href = url;
   };
 
   return (
@@ -111,8 +138,8 @@ const Chanel25MiniPage = () => {
           </div>
 
           <div className="flex items-baseline gap-2 mt-4">
-            <span className="text-3xl sm:text-4xl font-semibold">${PRICE}</span>
-            <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
+            <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
+            <span className="text-base text-muted-foreground line-through">{compareLabel}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
 
@@ -162,7 +189,7 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
+            <ShoppingBag className="w-4 h-4" /> Buy Now — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -326,7 +353,7 @@ const Chanel25MiniPage = () => {
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Mini Edition</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — ${PRICE}</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleBuy}
