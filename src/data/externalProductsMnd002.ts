@@ -28,7 +28,7 @@ export const mnd002Products: Mnd002Product[] = [
     title: "Mind 002 Grey",
     colorName: "Grey",
     description: "The MND-002 Grey redefines modern minimalism. A smooth grey upper with chrome swoosh detailing and signature orange-dot outsole delivers both clean aesthetics and superior grip.",
-    price: 149,
+    price: 99,
     compareAt: 359,
     images: [grey1, greyDetail, greyInbox],
     variants: [
@@ -46,7 +46,7 @@ export const mnd002Products: Mnd002Product[] = [
     title: "Mind 002 Black",
     colorName: "Black",
     description: "The MND-002 Black is stealth performance. An all-black upper with tonal swoosh and the signature orange-dot traction system ensures confidence in every step.",
-    price: 149,
+    price: 99,
     compareAt: 359,
     images: [black1, blackLifestyle],
     variants: [
@@ -64,7 +64,7 @@ export const mnd002Products: Mnd002Product[] = [
     title: "Mind 002 Pink",
     colorName: "Pink",
     description: "The MND-002 Pink combines soft femininity with bold performance. A dusty rose upper paired with metallic swoosh and the iconic orange-dot outsole creates a standout silhouette.",
-    price: 149,
+    price: 99,
     compareAt: 359,
     images: [pink1, pink2, pink3, pink4, pink5, pink6, pink7],
     variants: [
