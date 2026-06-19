@@ -40,6 +40,14 @@ const PRESS_PHOTOS = [review2, review8, review10, review4];
 const PRICE_USD = 199;
 const COMPARE_AT_USD = 6700;
 
+// Fixed regional prices — override conversion rates for these currencies
+const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
+  CAD: 289,   // Canada
+  EUR: 179,   // Europe
+  AUD: 289,   // Oceania
+  NZD: 289,   // Oceania
+};
+
 // Currencies routed to the localized checkout (Canada, Europe, Oceania).
 // All other regions stay on the default USD checkout.
 const CHECKOUT_CURRENCIES: CurrencyCode[] = [
@@ -50,8 +58,11 @@ const CHECKOUT_CURRENCIES: CurrencyCode[] = [
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const converted = amountUsd * info.rate;
-  // Round like Shopify: 2 decimals (or 0 for JPY-style), no trailing .00 for integers feel
+  const fixedPrice = REGIONAL_PRICES[code];
+  // If a fixed regional price exists, scale proportionally from the $199 base
+  const converted = fixedPrice !== undefined
+    ? amountUsd * (fixedPrice / PRICE_USD)
+    : amountUsd * info.rate;
   const fixed = converted.toFixed(info.decimals);
   return `${info.symbol}${fixed}`;
 };
