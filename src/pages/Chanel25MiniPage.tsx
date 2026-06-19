@@ -80,9 +80,18 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const localeCurrency = useLocaleStore((s) => s.currency);
+  const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
+  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+
+  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
+  const compareLabel = formatLocalized(COMPARE_AT_USD, displayCurrency);
+  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
   const handleBuy = () => {
-    window.location.href = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
+    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
+    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
+    window.location.href = url;
   };
 
   return (
