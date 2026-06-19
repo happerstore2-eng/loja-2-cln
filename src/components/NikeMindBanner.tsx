@@ -24,7 +24,7 @@ export const NikeMindBanner = () => {
             NIKE MIND 001
           </h3>
           <p className="text-white/70 text-sm sm:text-base max-w-md mb-4">
-            3 colorways. Limited edition. From $129.
+            3 colorways. Limited edition. From $99.
           </p>
           <span className="inline-flex w-fit bg-white text-black uppercase tracking-[0.15em] font-semibold text-xs sm:text-sm px-6 py-3 rounded-full group-hover:bg-white/90 transition-colors">
             SHOP NOW →

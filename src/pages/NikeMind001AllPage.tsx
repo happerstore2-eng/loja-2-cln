@@ -26,7 +26,7 @@ const COLORWAYS = externalProducts.map((p) => ({
   handle: p.handle,
 }));
 
-const SINGLE_PRICE = 129;
+const SINGLE_PRICE = 99;
 const SINGLE_COMPARE = 299;
 
 
