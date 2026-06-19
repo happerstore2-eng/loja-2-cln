@@ -3,6 +3,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
 import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, getChuntaPromoCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
 import { trackAddToCart } from '@/lib/fbPixel';
+import { externalProducts } from '@/data/externalProducts';
+import { externalProductsJP } from '@/data/externalProductsJP';
+import { mnd002Products } from '@/data/externalProductsMnd002';
 
 // Flat set of every PROMO $79 variant ID (across colorways/sizes) so we can
 // detect upsell items at checkout time and avoid overwriting them with the
