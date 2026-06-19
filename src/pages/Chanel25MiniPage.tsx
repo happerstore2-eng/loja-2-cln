@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
+import { useLocaleStore } from "@/stores/localeStore";
+import { currencies, type CurrencyCode } from "@/lib/currency";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import bag1 from "@/assets/chanel25black/bag-1.png";
