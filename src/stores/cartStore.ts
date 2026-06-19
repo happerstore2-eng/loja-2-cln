@@ -3,6 +3,9 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { ShopifyProduct } from '@/lib/shopify';
 import { resolveCheckoutVariantId, buildCheckoutPermalink, getRotatedMndVariantId, getMainCheckoutVariantId, getChuntaPromoCheckoutVariantId, MND_001_PROMO_79_VARIANTS } from '@/lib/checkoutMapping';
 import { trackAddToCart } from '@/lib/fbPixel';
+import { externalProducts } from '@/data/externalProducts';
+import { externalProductsJP } from '@/data/externalProductsJP';
+import { mnd002Products } from '@/data/externalProductsMnd002';
 
 // Flat set of every PROMO $79 variant ID (across colorways/sizes) so we can
 // detect upsell items at checkout time and avoid overwriting them with the
@@ -246,6 +249,40 @@ export const useCartStore = create<CartStore>()(
       partialize: (state) => ({ items: state.items }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
+        if (!state || !state.items) return;
+
+        // Sync Nike Mind prices when they change across deployments
+        const updatedItems = state.items.map((item) => {
+          const handle = item.product?.node?.handle || '';
+          const currency = item.price?.currencyCode || 'USD';
+
+          if (handle.startsWith('mnd-001-') && currency === 'USD') {
+            // Keep promo $79 upsell prices intact
+            if (item.price?.amount === '79.00' || item.price?.amount === '79') return item;
+            const current = externalProducts.find(p => p.handle === handle);
+            if (current && item.price.amount !== String(current.price)) {
+              return { ...item, price: { ...item.price, amount: String(current.price) } };
+            }
+          }
+          if (handle.startsWith('mnd-001-') && currency === 'JPY') {
+            const current = externalProductsJP.find(p => p.handle === handle);
+            if (current && item.price.amount !== String(current.price)) {
+              return { ...item, price: { ...item.price, amount: String(current.price) } };
+            }
+          }
+          if (handle.startsWith('mnd-002-') && currency === 'USD') {
+            const current = mnd002Products.find(p => p.handle === handle);
+            if (current && item.price.amount !== String(current.price)) {
+              return { ...item, price: { ...item.price, amount: String(current.price) } };
+            }
+          }
+          return item;
+        });
+
+        const hasChanges = updatedItems.some((item, i) => item.price.amount !== state.items[i].price.amount);
+        if (hasChanges) {
+          state.items = updatedItems;
+        }
       },
     }
   )
