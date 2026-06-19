@@ -59,10 +59,18 @@ const CHECKOUT_CURRENCIES: CurrencyCode[] = [
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
   const fixedPrice = REGIONAL_PRICES[code];
-  // If a fixed regional price exists, scale proportionally from the $199 base
-  const converted = fixedPrice !== undefined
-    ? amountUsd * (fixedPrice / PRICE_USD)
-    : amountUsd * info.rate;
+  let converted: number;
+  if (fixedPrice !== undefined) {
+    converted = amountUsd * (fixedPrice / PRICE_USD);
+    // Round large compare-at prices to nearest 100 for cleaner display
+    if (converted > 1000) {
+      converted = Math.round(converted / 100) * 100;
+    } else {
+      converted = Math.round(converted);
+    }
+  } else {
+    converted = amountUsd * info.rate;
+  }
   const fixed = converted.toFixed(info.decimals);
   return `${info.symbol}${fixed}`;
 };
