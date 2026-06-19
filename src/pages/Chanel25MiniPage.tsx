@@ -138,8 +138,8 @@ const Chanel25MiniPage = () => {
           </div>
 
           <div className="flex items-baseline gap-2 mt-4">
-            <span className="text-3xl sm:text-4xl font-semibold">${PRICE}</span>
-            <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
+            <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
+            <span className="text-base text-muted-foreground line-through">{compareLabel}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
 
@@ -189,7 +189,7 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now — ${PRICE * qty}
+            <ShoppingBag className="w-4 h-4" /> Buy Now — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -353,7 +353,7 @@ const Chanel25MiniPage = () => {
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Mini Edition</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — ${PRICE}</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleBuy}
