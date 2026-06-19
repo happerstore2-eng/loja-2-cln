@@ -126,7 +126,7 @@ const Chanel25MiniPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · Limited Mini Edition</p>
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">Mini Bag Chanel 25</h1>
+          <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">CHANEL 25 Mini Bag</h1>
 
           <div className="flex items-center gap-2 mt-2">
             <div className="flex">
