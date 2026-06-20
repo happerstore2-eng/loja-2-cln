@@ -38,45 +38,89 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const CountdownTimer = () => {
-  const [timeLeft, setTimeLeft] = useState(14 * 60 * 60); // 14 hours in seconds
+const PURCHASE_DATA = [
+  { name: "Sarah J.", city: "New York, NY" },
+  { name: "Emily R.", city: "Los Angeles, CA" },
+  { name: "Jessica M.", city: "Chicago, IL" },
+  { name: "Amanda K.", city: "Houston, TX" },
+  { name: "Rachel T.", city: "Phoenix, AZ" },
+  { name: "Lauren B.", city: "Philadelphia, PA" },
+  { name: "Megan S.", city: "San Antonio, TX" },
+  { name: "Ashley W.", city: "San Diego, CA" },
+  { name: "Nicole C.", city: "Dallas, TX" },
+  { name: "Stephanie L.", city: "San Jose, CA" },
+  { name: "Elizabeth H.", city: "Austin, TX" },
+  { name: "Brittany G.", city: "Jacksonville, FL" },
+  { name: "Tiffany P.", city: "Fort Worth, TX" },
+  { name: "Amber D.", city: "Columbus, OH" },
+  { name: "Crystal F.", city: "Charlotte, NC" },
+  { name: "Michelle V.", city: "San Francisco, CA" },
+  { name: "Kimberly N.", city: "Indianapolis, IN" },
+  { name: "Rebecca Z.", city: "Seattle, WA" },
+  { name: "Laura Y.", city: "Denver, CO" },
+  { name: "Melissa X.", city: "Washington, DC" },
+];
+
+const LivePurchaseNotifications = () => {
+  const [visible, setVisible] = useState(false);
+  const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
+  const [stockCount, setStockCount] = useState(20);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+    const showNotification = () => {
+      if (stockCount > 3) {
+        setCurrent(PURCHASE_DATA[index % PURCHASE_DATA.length]);
+        setVisible(true);
+        setStockCount((prev) => Math.max(3, prev - 1));
+        setIndex((prev) => prev + 1);
 
-  const hours = Math.floor(timeLeft / 3600);
-  const minutes = Math.floor((timeLeft % 3600) / 60);
-  const seconds = timeLeft % 60;
+        setTimeout(() => setVisible(false), 4000);
+      }
+    };
 
-  const pad = (n: number) => n.toString().padStart(2, '0');
+    // Show first notification after 3s, then every 8-15s randomly
+    const firstTimer = setTimeout(showNotification, 3000);
+    let intervalTimer: ReturnType<typeof setInterval>;
+
+    const startInterval = () => {
+      intervalTimer = setInterval(() => {
+        showNotification();
+      }, 8000 + Math.random() * 7000);
+    };
+
+    const delayedStart = setTimeout(startInterval, 3000);
+
+    return () => {
+      clearTimeout(firstTimer);
+      clearTimeout(delayedStart);
+      clearInterval(intervalTimer);
+    };
+  }, [stockCount, index]);
 
   return (
-    <div className="flex items-center justify-center gap-2 text-red-700">
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(hours)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Hours</div>
+    <>
+      {visible && current && (
+        <div className="fixed bottom-4 left-4 z-50 animate-in slide-in-from-left fade-in duration-500">
+          <div className="bg-background border border-border shadow-lg rounded-xl p-3 flex items-center gap-3 max-w-[280px]">
+            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5 text-green-600" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold truncate">{current.name}</p>
+              <p className="text-xs text-muted-foreground truncate">{current.city}</p>
+              <p className="text-[10px] text-green-600 font-medium mt-0.5">just purchased this bag</p>
+            </div>
+            <button onClick={() => setVisible(false)} className="text-muted-foreground hover:text-foreground shrink-0 text-xs">✕</button>
+          </div>
+        </div>
+      )}
+      <div className="mt-3 text-center">
+        <p className="text-xs text-red-600 font-semibold">
+          Only {stockCount} pieces left in stock
+        </p>
       </div>
-      <span className="text-lg font-bold">:</span>
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(minutes)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Min</div>
-      </div>
-      <span className="text-lg font-bold">:</span>
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(seconds)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Sec</div>
-      </div>
-    </div>
+    </>
   );
 };
 
