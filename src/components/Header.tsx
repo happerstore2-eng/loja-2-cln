@@ -12,9 +12,10 @@ const navLinks = [
 
 interface HeaderProps {
   showCart?: boolean;
+  hideHomeLink?: boolean;
 }
 
-export const Header = ({ showCart = true }: HeaderProps) => {
+export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
