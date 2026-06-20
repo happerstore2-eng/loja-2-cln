@@ -295,7 +295,7 @@ const Chanel25MiniPage = () => {
                   </div>
                   <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                    "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                    "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
                   </p>
                 </div>
               </div>
