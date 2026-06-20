@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
-const PIXEL_ID = "2321354768366677";
+const PIXEL_ID = "2045382523038174";
 const ACCESS_TOKEN = Deno.env.get("FACEBOOK_CONVERSIONS_API_TOKEN")!;
 const ENDPOINT = `https://graph.facebook.com/v21.0/${PIXEL_ID}/events`;
 
