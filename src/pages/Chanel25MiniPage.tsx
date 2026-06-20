@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -37,6 +37,48 @@ const REVIEWS = [
 ];
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
+
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState(14 * 60 * 60); // 14 hours in seconds
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const hours = Math.floor(timeLeft / 3600);
+  const minutes = Math.floor((timeLeft % 3600) / 60);
+  const seconds = timeLeft % 60;
+
+  const pad = (n: number) => n.toString().padStart(2, '0');
+
+  return (
+    <div className="flex items-center justify-center gap-2 text-red-700">
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(hours)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Hours</div>
+      </div>
+      <span className="text-lg font-bold">:</span>
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(minutes)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Min</div>
+      </div>
+      <span className="text-lg font-bold">:</span>
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(seconds)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Sec</div>
+      </div>
+    </div>
+  );
+};
 
 const PRICE_USD = 199;
 const COMPARE_AT_USD = 6700;
@@ -221,8 +263,18 @@ const Chanel25MiniPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">COLLECTION CHANGE SALE · LIMITED STOCK</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">To make room for our new collection, the remaining pieces from our current inventory are now available at a special promotional price.</h2>
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              Only 20 pieces left in stock
+            </div>
+            <div className="mt-2">
+              <CountdownTimer />
+            </div>
+          </div>
           
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
