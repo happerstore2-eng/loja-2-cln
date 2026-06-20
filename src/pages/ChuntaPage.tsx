@@ -491,12 +491,12 @@ const ChuntaPage = () => {
                 </div>
 
                 {/* FREE 2nd Pair — Buy 1 Get 1 FREE */}
-                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2">
+                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🎁</span>
                     <div className="flex-1">
                       <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">Buy 1 · Get 2nd Pair FREE</p>
-                      <p className="text-[10px] text-emerald-700/80">Pick the colorway for your free pair (same size)</p>
+                      <p className="text-[10px] text-emerald-700/80">Pick the colorway & size for your free pair</p>
                     </div>
                     <span className="text-[10px] font-bold text-emerald-700 line-through">${SINGLE_PRICE}</span>
                   </div>
@@ -512,6 +512,28 @@ const ChuntaPage = () => {
                         <img src={c.image} alt={c.name} className="w-full aspect-square object-cover" />
                       </button>
                     ))}
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-emerald-800">Free pair size</label>
+                      <span className="text-[9px] text-emerald-700/70">US sizing</span>
+                    </div>
+                    <div className="grid grid-cols-6 gap-1.5">
+                      {SIZES.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => setSelectedFreePairSize(s)}
+                          className={`py-2 rounded-lg text-[11px] font-semibold border transition ${
+                            selectedFreePairSize === s
+                              ? "bg-emerald-600 text-white border-emerald-600"
+                              : "bg-white border-emerald-200 text-emerald-800 hover:border-emerald-500"
+                          }`}
+                        >
+                          {s.replace("US ", "")}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
