@@ -14,7 +14,7 @@ import heel from "@/assets/chanel-sneakers/heel.png";
 const IMAGES = [side, main, detailCc, heel];
 const GALLERY = [side, detailCc, heel, main];
 
-const SIZES = ["US 5", "US 5.5", "US 6.5", "US 7.5", "US 8", "US 9", "US 10", "US 10.5"];
+const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const REVIEWS = [
   { name: "Camille D.", time: "3 days ago", text: "Absolutely stunning. The silver shines beautifully and they're so comfortable for walking all day in Paris." },
@@ -140,23 +140,63 @@ const ChanelSneakersPage = () => {
   const [active, setActive] = useState(0);
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
+  const [loading, setLoading] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+  const addItem = useCartStore((s) => s.addItem);
 
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = () => {
+  const handleAddToCart = async () => {
     if (!size) {
+      toast.error("Select a size", { position: "top-center" });
       const el = document.getElementById("size-selector");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    // TODO: replace with real Shopify variant ID per size
-    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout&attributes[size]=${encodeURIComponent(size)}`;
-    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
-    window.location.href = url;
+    setLoading(true);
+
+    const normalizedSize = size.replace(/^US\s*/i, '').trim();
+    const product = {
+      node: {
+        id: "gid://external/chanel-sneakers",
+        title: "CHANEL Sneakers — Fabric & Laminated White & Silver",
+        description: "Premium fabric mesh upper with laminated metallic silver lambskin leather overlays.",
+        handle: "chanel-sneakers",
+        vendor: "CHANEL",
+        productType: "Sneakers",
+        tags: ["chanel", "sneakers"],
+        priceRange: { minVariantPrice: { amount: String(PRICE_USD), currencyCode: "USD" } },
+        images: { edges: IMAGES.map(url => ({ node: { url, altText: "CHANEL Sneakers" } })) },
+        variants: {
+          edges: [{
+            node: {
+              id: "gid://shopify/ProductVariant/59638507339857",
+              title: normalizedSize,
+              price: { amount: String(PRICE_USD), currencyCode: "USD" },
+              compareAtPrice: { amount: String(PRICE_USD * 1.45), currencyCode: "USD" },
+              availableForSale: true,
+              selectedOptions: [{ name: "Size", value: normalizedSize }],
+            },
+          }],
+        },
+        options: [{ name: "Size", values: SIZES }],
+      },
+    };
+
+    await addItem({
+      product,
+      variantId: `gid://shopify/ProductVariant/59638507339857::${normalizedSize}`,
+      variantTitle: normalizedSize,
+      price: { amount: String(PRICE_USD), currencyCode: "USD" },
+      quantity: qty,
+      selectedOptions: [{ name: "Size", value: normalizedSize }],
+      isExternalProduct: true,
+      checkoutVariantId: "gid://shopify/ProductVariant/59638507339857",
+    });
+    setLoading(false);
   };
 
   return (
