@@ -38,6 +38,48 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState(14 * 60 * 60); // 14 hours in seconds
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const hours = Math.floor(timeLeft / 3600);
+  const minutes = Math.floor((timeLeft % 3600) / 60);
+  const seconds = timeLeft % 60;
+
+  const pad = (n: number) => n.toString().padStart(2, '0');
+
+  return (
+    <div className="flex items-center justify-center gap-2 text-red-700">
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(hours)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Hours</div>
+      </div>
+      <span className="text-lg font-bold">:</span>
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(minutes)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Min</div>
+      </div>
+      <span className="text-lg font-bold">:</span>
+      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
+        <div className="text-lg font-bold leading-none">{pad(seconds)}</div>
+        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Sec</div>
+      </div>
+    </div>
+  );
+};
+
 const PRICE_USD = 199;
 const COMPARE_AT_USD = 6700;
 
