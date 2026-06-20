@@ -4,7 +4,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 
-export const FB_PIXEL_ID = "2321354768366677";
+export const FB_PIXEL_ID = "2045382523038174";
 
 declare global {
   interface Window {
