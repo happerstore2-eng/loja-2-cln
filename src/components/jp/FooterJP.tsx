@@ -45,15 +45,7 @@ export const FooterJP = () => {
             </div>
           </div>
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] font-semibold mb-6">会社情報</h4>
-            <div className="space-y-2 text-sm text-footer-foreground/60">
-              <p className="font-semibold text-footer-foreground/80">MKT MRQS LLC</p>
-              <p>1209 Mountain Road Pl NE, Ste R</p>
-              <p>Albuquerque, NM 87110</p>
-              <p>アメリカ合衆国</p>
-              <p className="pt-2">EIN: 98-1835099</p>
-            </div>
-            <ul className="space-y-3 mt-6">
+            <ul className="space-y-3">
               {companyLinks.map((l) => (
                 <li key={l.label}>
                   <Link to={l.href} className="text-sm text-footer-foreground/60 hover:text-footer-foreground transition-colors">
