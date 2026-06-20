@@ -159,7 +159,6 @@ const Chanel25MiniPage = () => {
 
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
-            <span className="text-base text-muted-foreground line-through">{compareLabel}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
 
