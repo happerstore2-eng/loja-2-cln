@@ -137,7 +137,7 @@ const Chanel25MiniPage = () => {
                 onClick={() => setActive(i)}
                 className={`aspect-square rounded-lg overflow-hidden border-2 bg-secondary/30 ${active === i ? "border-foreground" : "border-transparent"}`}
               >
-                <img src={src} alt="" className="w-full h-full object-contain p-1" />
+                <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
               </button>
             ))}
           </div>
