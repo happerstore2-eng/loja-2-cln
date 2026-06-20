@@ -33,15 +33,7 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import sunglassesWhite from "@/assets/sunglasses-white.png";
-import sunglassesPink from "@/assets/sunglasses-pink.png";
-import sunglassesBlack from "@/assets/sunglasses-black.png";
-
-const SUNGLASSES_COLORS = [
-  { id: "white", name: "White", image: sunglassesWhite, variantId: "59660168200273" },
-  { id: "pink", name: "Pink", image: sunglassesPink, variantId: "59660175048785" },
-  { id: "black", name: "Black", image: sunglassesBlack, variantId: "59660181340241" },
-];
+import { CHUNTA_PROMO_VARIANTS } from "@/lib/checkoutMapping";
 
 // EUR-equivalent countries
 const EUR_COUNTRIES = new Set([
@@ -263,7 +255,7 @@ const ChuntaPage = () => {
   const [selectedColor, setSelectedColor] = useState("white-blue");
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
-  const [selectedSunglassesColor, setSelectedSunglassesColor] = useState("white");
+  const [selectedFreePairColor, setSelectedFreePairColor] = useState("beige-orange");
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
 
@@ -338,42 +330,48 @@ const ChuntaPage = () => {
         selectedOptions: [{ name: "Size", value: sizeValue }],
       });
 
-      // FREE Sunglasses Gift
-      const sgColor = SUNGLASSES_COLORS.find(c => c.id === selectedSunglassesColor)!;
-      const STABLE_SG_VARIANT_ID = "gid://shopify/ProductVariant/chunta-sunglasses-gift";
+      // FREE 2nd Pair Gift (BOGO — Buy 1 Get 1 FREE)
+      const freeColor = COLORS.find(c => c.id === selectedFreePairColor) || COLORS[1];
+      const freeHandle = COLOR_TO_HANDLE[freeColor.id] || "chunta-flame-red";
+      const freePromoId = CHUNTA_PROMO_VARIANTS[freeColor.id]?.[sizeValue];
+      const freeVariantId = `gid://shopify/ProductVariant/upsell-${freeColor.id}-${sizeValue}`;
+
+      // Remove any previous free pair to avoid duplicates
       const cartState = useCartStore.getState();
       cartState.items
         .filter(it =>
           it.product.node.handle === "chunta-sunglasses" ||
-          it.variantId === STABLE_SG_VARIANT_ID
+          (it.variantId || "").startsWith("gid://shopify/ProductVariant/upsell-") &&
+          (it.product.node.handle || "").startsWith("chunta-") &&
+          it.price?.amount === "0"
         )
         .forEach(it => cartState.removeItem(it.variantId));
 
-      const sunglassesProduct: ShopifyProduct = {
+      const freeProduct: ShopifyProduct = {
         node: {
-          id: "gid://external/chunta-sunglasses-gift",
-          title: "Performance Running Sunglasses",
-          description: "FREE Gift",
-          handle: "chunta-sunglasses",
+          id: `chunta-upsell-${freeColor.id}`,
+          title: `Panthari® Chonta — ${freeColor.name}`,
+          description: "FREE 2nd Pair",
+          handle: freeHandle,
           vendor: BRAND,
-          productType: "Gift",
-          tags: ["gift", "sunglasses", "chunta"],
+          productType: "Running Shoes",
+          tags: ["chunta", "running", "free-pair"],
+          images: { edges: [{ node: { url: freeColor.image, altText: freeColor.name } }] },
+          variants: { edges: [{ node: { id: freeVariantId, title: sizeValue, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }] } }] },
+          options: [{ name: "Color", values: [freeColor.name] }, { name: "Size", values: [sizeValue] }],
           priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
-          images: { edges: [{ node: { url: sgColor.image, altText: `Running Sunglasses — ${sgColor.name}` } }] },
-          variants: { edges: [] },
-          options: [{ name: "Color", values: [sgColor.name] }],
         },
       } as any;
 
       await addItem({
-        product: sunglassesProduct,
-        variantId: STABLE_SG_VARIANT_ID,
-        checkoutVariantId: `gid://shopify/ProductVariant/${sgColor.variantId}`,
-        variantTitle: `FREE Gift 🎁 — ${sgColor.name}`,
+        product: freeProduct,
+        variantId: freeVariantId,
+        variantTitle: sizeValue,
         price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Color", value: sgColor.name }],
-        isExternalProduct: true,
+        selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }],
+        isExternalProduct: false,
+        ...(freePromoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${freePromoId}` } : {}),
       });
 
       useCartStore.getState().setIsOpen(true);
@@ -490,30 +488,31 @@ const ChuntaPage = () => {
                   </div>
                 </div>
 
-                {/* FREE Sunglasses Gift */}
+                {/* FREE 2nd Pair — Buy 1 Get 1 FREE */}
                 <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🎁</span>
                     <div className="flex-1">
-                      <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">FREE Running Sunglasses</p>
-                      <p className="text-[10px] text-emerald-700/80">Included with your order — pick a color</p>
+                      <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">Buy 1 · Get 2nd Pair FREE</p>
+                      <p className="text-[10px] text-emerald-700/80">Pick the colorway for your free pair (same size)</p>
                     </div>
-                    <span className="text-[10px] font-bold text-emerald-700 line-through">$59</span>
+                    <span className="text-[10px] font-bold text-emerald-700 line-through">${SINGLE_PRICE}</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {SUNGLASSES_COLORS.map(s => (
+                  <div className="grid grid-cols-5 gap-2">
+                    {COLORS.map(c => (
                       <button
-                        key={s.id}
+                        key={c.id}
                         type="button"
-                        onClick={() => setSelectedSunglassesColor(s.id)}
-                        className={`rounded-xl overflow-hidden border-2 bg-white transition-all ${selectedSunglassesColor === s.id ? "border-emerald-600 shadow-md" : "border-transparent hover:border-emerald-300"}`}
+                        onClick={() => setSelectedFreePairColor(c.id)}
+                        className={`rounded-xl overflow-hidden border-2 bg-white transition-all ${selectedFreePairColor === c.id ? "border-emerald-600 shadow-md" : "border-transparent hover:border-emerald-300"}`}
+                        aria-label={c.name}
                       >
-                        <img src={s.image} alt={s.name} className="w-full h-14 object-contain" />
-                        <p className="text-[10px] font-bold text-center pb-1">{s.name}</p>
+                        <img src={c.image} alt={c.name} className="w-full aspect-square object-cover" />
                       </button>
                     ))}
                   </div>
                 </div>
+
 
 
                 {/* Total + Buy Now */}

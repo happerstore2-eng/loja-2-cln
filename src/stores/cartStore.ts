@@ -167,10 +167,35 @@ export const useCartStore = create<CartStore>()(
           newItems = newItems.map((it, idx) => (idx === cmUpsellIdx ? promoted : it));
         }
 
-        // CHUNTA upsells permanecem sempre como variantes promo ($59).
-        // Não promovemos para preço cheio: o checkoutVariantId aponta para a
-        // variante Shopify promo de $59, então cobrar $129 visual seria
-        // inconsistente com o valor real cobrado no checkout.
+        // Anti-burla CHUNTA (BOGO): se sobrou só upsells FREE ($0) sem o tênis
+        // principal pago, promove o primeiro upsell para preço cheio ($129) para
+        // o cliente não burlar removendo o tênis pago e ficando só com grátis.
+        const isChuntaShoe = (i: typeof newItems[number]) => {
+          const h = i.product?.node?.handle || '';
+          return h.startsWith('chunta-') && i.product?.node?.productType === 'Running Shoes';
+        };
+        const isChuntaFreeUpsell = (i: typeof newItems[number]) =>
+          isChuntaShoe(i) && (i.variantId || '').includes('upsell-') && (i.price?.amount === '0' || i.price?.amount === '0.00' || parseFloat(i.price?.amount || '0') === 0);
+        const isChuntaMain = (i: typeof newItems[number]) => isChuntaShoe(i) && !(i.variantId || '').includes('upsell-');
+
+        const hasFullChuntaShoe = newItems.some(isChuntaMain);
+        const chuntaFreeIdx = newItems.findIndex(isChuntaFreeUpsell);
+
+        if (!hasFullChuntaShoe && chuntaFreeIdx !== -1) {
+          const upsell = newItems[chuntaFreeIdx];
+          const handle = upsell.product?.node?.handle || '';
+          const sizeOption = upsell.selectedOptions.find(o => o.name === 'Size');
+          const sizeTitle = sizeOption?.value || upsell.variantTitle || '';
+          // Reuse the existing checkoutVariantId (promo $59 variant) — the cart
+          // displays $129 but checkout cost defaults to whatever the variant is.
+          const promoted = {
+            ...upsell,
+            variantId: `${handle}-size-${sizeTitle}`,
+            price: { ...upsell.price, amount: '129.00' },
+          };
+          newItems = newItems.map((it, idx) => (idx === chuntaFreeIdx ? promoted : it));
+        }
+
 
         // Anti-burla MND 001: se sobrou só upsells PROMO ($79), promove o primeiro
         // ao preço cheio ($99) para o cliente não burlar removendo o tênis principal.
