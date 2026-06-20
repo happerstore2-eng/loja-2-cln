@@ -332,10 +332,15 @@ const getCartItemUnitPrice = (
   const handle = item.product.node.handle || '';
   if (handle.startsWith('cloudmax-upsell-')) return 49;
   if (handle.startsWith('cloudmax-') && item.product.node.productType === 'Running Shoes') return CLOUDMAX_CART_PRICE;
-  // CHUNTA: main shoe $129, upsell pairs flat $59 (extra pair offer)
+  // CHUNTA: main shoe $129, upsell pairs = FREE ($0). Anti-burla in cartStore
+  // ensures at least one main paid pair always remains when free pairs exist.
   if (handle.startsWith('chunta-') && item.product.node.productType === 'Running Shoes') {
     const isUpsell = (item.variantId || '').includes('upsell-');
-    return isUpsell ? 59 : 129;
+    if (isUpsell) {
+      const stored = parseFloat(item.price.amount);
+      return isNaN(stored) ? 0 : stored;
+    }
+    return 129;
   }
   return parseFloat(item.price.amount);
 };
@@ -1707,7 +1712,7 @@ export const CartDrawer = () => {
             <>
               <div className="flex-1 overflow-y-auto pr-1 min-h-0 space-y-2 mt-1">
                 {showCloudMaxIncentive && <CloudMaxIncentiveBar cloudMaxPairs={cloudMaxPairs} />}
-                <SunglassesUpsellCompact />
+                {/* sunglasses upsell removed — replaced by Buy-1-Get-1-FREE chunta pair */}
                 {(() => {
                   const visibleItems = items.filter((it) => it.variantId !== SHIPPING_PROTECTION.variantId && it.variantId !== INSOLES_UPSELL.variantId && it.variantId !== SOCKS_UPSELL.variantId);
                   const firstMainChuntaIdx = visibleItems.findIndex((it) => {
