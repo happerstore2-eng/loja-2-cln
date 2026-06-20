@@ -180,6 +180,8 @@ const ChanelSneakersPage = () => {
     setLoading(true);
 
     const normalizedSize = size.replace(/^US\s*/i, '').trim();
+    const variantNumericId = SIZE_TO_VARIANT_ID[normalizedSize] || SIZE_TO_VARIANT_ID["9"];
+    const variantGid = `gid://shopify/ProductVariant/${variantNumericId}`;
     const product = {
       node: {
         id: "gid://external/chanel-sneakers",
@@ -194,7 +196,7 @@ const ChanelSneakersPage = () => {
         variants: {
           edges: [{
             node: {
-              id: "gid://shopify/ProductVariant/59638507339857",
+              id: variantGid,
               title: normalizedSize,
               price: { amount: String(PRICE_USD), currencyCode: "USD" },
               compareAtPrice: { amount: String(PRICE_USD * 1.45), currencyCode: "USD" },
@@ -209,13 +211,13 @@ const ChanelSneakersPage = () => {
 
     await addItem({
       product,
-      variantId: `gid://shopify/ProductVariant/59638507339857::${normalizedSize}`,
+      variantId: `${variantGid}::${normalizedSize}`,
       variantTitle: normalizedSize,
       price: { amount: String(PRICE_USD), currencyCode: "USD" },
       quantity: qty,
       selectedOptions: [{ name: "Size", value: normalizedSize }],
       isExternalProduct: true,
-      checkoutVariantId: "gid://shopify/ProductVariant/59638507339857",
+      checkoutVariantId: variantGid,
     });
     setLoading(false);
   };
