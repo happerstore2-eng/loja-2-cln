@@ -128,7 +128,7 @@ const Chanel25MiniPage = () => {
         {/* Gallery */}
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-3" />
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-1 sm:p-3" />
           </div>
           <div className="grid grid-cols-5 gap-2 mt-2">
             {IMAGES.map((src, i) => (
@@ -137,7 +137,7 @@ const Chanel25MiniPage = () => {
                 onClick={() => setActive(i)}
                 className={`aspect-square rounded-lg overflow-hidden border-2 bg-secondary/30 ${active === i ? "border-foreground" : "border-transparent"}`}
               >
-                <img src={src} alt="" className="w-full h-full object-contain p-1" />
+                <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
               </button>
             ))}
           </div>
