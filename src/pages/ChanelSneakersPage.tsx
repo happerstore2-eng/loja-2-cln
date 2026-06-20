@@ -335,28 +335,6 @@ const ChanelSneakersPage = () => {
       </section>
 
 
-      {/* Detail */}
-      <section className="py-10 lg:py-16">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Modern Icon</h3>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Designed for women who blend sport and sophistication, these sneakers fuse a breathable white fabric mesh upper with laminated metallic silver leather overlays. The embossed CC logo, sculpted wave midsole and signature heel branding give the sneaker an unmistakable silhouette that elevates every outfit.
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Lightweight, cushioned and built for all-day wear — a versatile sneaker that takes you from city streets to evenings out.
-          </p>
-
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love Them</p>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Breathable fabric mesh upper</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Laminated metallic silver lambskin overlays</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Embossed CC logo and signature heel branding</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Sculpted wave midsole for comfort</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Durable rubber outsole with grip</li>
-          </ul>
-        </div>
-      </section>
 
       {/* Reviews */}
       <section className="bg-secondary/40 py-10 lg:py-16">
