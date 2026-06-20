@@ -9,6 +9,12 @@ import { Footer } from "@/components/Footer";
 import img1 from "@/assets/chanel-sneakers/new-1.png.asset.json";
 import img2 from "@/assets/chanel-sneakers/new-2.png.asset.json";
 import img3 from "@/assets/chanel-sneakers/new-3.png.asset.json";
+import review1 from "@/assets/chanel-sneakers/review-1.png.asset.json";
+import review2 from "@/assets/chanel-sneakers/review-2.png.asset.json";
+import review3 from "@/assets/chanel-sneakers/review-3.png.asset.json";
+import review4 from "@/assets/chanel-sneakers/review-4.png.asset.json";
+import review5 from "@/assets/chanel-sneakers/review-5.png.asset.json";
+import review6 from "@/assets/chanel-sneakers/review-6.png.asset.json";
 
 const IMAGES = [img1.url, img2.url, img3.url];
 const GALLERY = [img1.url, img2.url, img3.url];
@@ -16,12 +22,12 @@ const GALLERY = [img1.url, img2.url, img3.url];
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const REVIEWS = [
-  { name: "Camille D.", time: "3 days ago", text: "These sneakers are absolutely stunning. The silver leather shines beautifully and they're so comfortable for walking all day." },
-  { name: "Sophia M.", time: "5 days ago", text: "Best sneakers I've ever owned. The CC logo, the mesh and the stitching are flawless. Got tons of compliments already." },
-  { name: "Olivia K.", time: "1 week ago", text: "The sneakers fit true to size. Super lightweight and the silver/white combo goes with every outfit." },
-  { name: "Isabella T.", time: "1 week ago", text: "The sneakers arrived incredibly fast and packaged like a luxury item. Honestly indistinguishable from the boutique pair." },
-  { name: "Emma R.", time: "2 weeks ago", text: "I'm obsessed with these sneakers. The metallic silver is iridescent in the light and the mesh upper feels premium." },
-  { name: "Charlotte W.", time: "3 weeks ago", text: "Best sneaker purchase of the year. Comfortable from day one — no break-in needed." },
+  { name: "Camille D.", time: "3 days ago", text: "These sneakers are absolutely stunning. The silver leather shines beautifully and they're so comfortable for walking all day.", image: review1.url },
+  { name: "Sophia M.", time: "5 days ago", text: "Best sneakers I've ever owned. The CC logo, the mesh and the stitching are flawless. Got tons of compliments already.", image: review2.url },
+  { name: "Olivia K.", time: "1 week ago", text: "The sneakers fit true to size. Super lightweight and the silver/white combo goes with every outfit.", image: review3.url },
+  { name: "Isabella T.", time: "1 week ago", text: "The sneakers arrived incredibly fast and packaged like a luxury item. Honestly indistinguishable from the boutique pair.", image: review4.url },
+  { name: "Emma R.", time: "2 weeks ago", text: "I'm obsessed with these sneakers. The metallic silver is iridescent in the light and the mesh upper feels premium.", image: review5.url },
+  { name: "Charlotte W.", time: "3 weeks ago", text: "Best sneaker purchase of the year. Comfortable from day one — no break-in needed.", image: review6.url },
 ];
 
 const PURCHASE_DATA = [
@@ -378,15 +384,22 @@ const ChanelSneakersPage = () => {
             </div>
           </div>
 
-          <div className="space-y-3 mt-6">
+          <div className="space-y-4 mt-6">
             {REVIEWS.map((r, i) => (
               <div key={i} className="bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                <div className="grid sm:grid-cols-[120px_1fr] gap-4 items-start">
+                  <div className="aspect-[4/5] rounded-xl overflow-hidden bg-secondary">
+                    <img src={r.image} alt={`${r.name} showing the CHANEL sneakers`} className="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold">{r.name}</p>
+                      <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                    </div>
+                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
+                  </div>
                 </div>
-                <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
               </div>
             ))}
           </div>
