@@ -160,7 +160,6 @@ const Chanel25MiniPage = () => {
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Free worldwide shipping</p>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
