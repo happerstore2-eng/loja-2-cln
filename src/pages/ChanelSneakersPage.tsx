@@ -91,13 +91,13 @@ const LivePurchaseNotifications = () => {
   );
 };
 
-const PRICE_USD = 160;
+const PRICE_USD = 140;
 
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
-  CAD: 219,
-  EUR: 149,
-  AUD: 239,
-  NZD: 249,
+  CAD: 189,
+  EUR: 129,
+  AUD: 209,
+  NZD: 219,
 };
 
 const CHECKOUT_CURRENCIES: CurrencyCode[] = ['CAD', 'EUR', 'AUD', 'NZD'];
