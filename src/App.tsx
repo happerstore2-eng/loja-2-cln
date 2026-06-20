@@ -27,6 +27,7 @@ import CelluLiftPage from "./pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "./pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "./pages/Chanel25MiniPage.tsx";
+import ChanelSneakersPage from "./pages/ChanelSneakersPage.tsx";
 import VomeroPage from "./pages/VomeroPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -73,6 +74,7 @@ const AppContent = () => {
        <Route path="/cellulift" element={<CelluLiftPage />} />
        <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
        <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
+       <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
        <Route path="/vomero" element={<VomeroPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
