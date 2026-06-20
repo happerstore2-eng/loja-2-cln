@@ -259,20 +259,6 @@ const Chanel25MiniPage = () => {
             white piping. The drawstring opens to reveal a structured interior with a signature interlaced
             chain detail.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 text-left">
-            {[
-              { icon: Sparkles, label: "Lambskin", v: "Genuine soft leather" },
-              { icon: ShieldCheck, label: "Hardware", v: "Gold-tone polished" },
-              { icon: Heart, label: "Lining", v: "Fully structured" },
-              { icon: Package, label: "Size", v: "18 × 18 × 9 cm" },
-            ].map((s) => (
-              <div key={s.label} className="bg-secondary/40 rounded-xl p-3">
-                <s.icon className="w-4 h-4 mb-2" />
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</p>
-                <p className="text-sm font-semibold mt-0.5">{s.v}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
