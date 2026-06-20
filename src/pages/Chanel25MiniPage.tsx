@@ -260,6 +260,18 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
+
+      {/* Lifestyle gallery */}
+      <section className="container mx-auto px-4 lg:px-8 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+          {PRESS_PHOTOS.map((src, i) => (
+            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
+              <img src={src} alt="" className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
@@ -276,7 +288,7 @@ const Chanel25MiniPage = () => {
               <CountdownTimer />
             </div>
           </div>
-          
+
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
@@ -299,17 +311,6 @@ const Chanel25MiniPage = () => {
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
             To make room for our upcoming collection, the final units of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
           </p>
-        </div>
-      </section>
-
-      {/* Lifestyle gallery */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {PRESS_PHOTOS.map((src, i) => (
-            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
         </div>
       </section>
 
