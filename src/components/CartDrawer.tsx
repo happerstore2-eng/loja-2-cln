@@ -635,6 +635,13 @@ const UpsellCarousel = () => {
           setProducts([]);
           return;
         }
+        // CHANEL Sneakers: no upsells at all
+        const isOnChanelSneakersPage = window.location.pathname.includes('chanel-sneakers');
+        const hasChanelSneakersItems = cartItems.some(i => i.product.node.handle === 'chanel-sneakers');
+        if (isOnChanelSneakersPage || hasChanelSneakersItems) {
+          setProducts([]);
+          return;
+        }
         const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring') && !i.product.node.tags?.includes('cellulift') && !i.product.node.handle?.startsWith('cellulift'));
         const isOnMindPage = window.location.pathname.includes('nike-mind');
         const isOnRingPage = window.location.pathname.includes('ring');
