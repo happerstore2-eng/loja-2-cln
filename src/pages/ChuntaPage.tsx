@@ -33,6 +33,7 @@ import chuntaReview4 from "@/assets/chunta-review4.png";
 import chuntaReview5 from "@/assets/chunta-review5.png";
 import chuntaReview6 from "@/assets/chunta-review6.png";
 import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
+import chuntaPromoHero from "@/assets/chunta-promo-hero.png.asset.json";
 import { CHUNTA_PROMO_VARIANTS } from "@/lib/checkoutMapping";
 
 // EUR-equivalent countries
@@ -280,7 +281,7 @@ const ChuntaPage = () => {
   const color = COLORS.find(c => c.id === selectedColor)!;
   const discount = Math.round(((bundle.compareAt - bundle.price) / bundle.compareAt) * 100);
 
-  const heroImages = [chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
+  const heroImages = [chuntaPromoHero.url, chuntaMain, ...COLORS.map(c => c.image), chuntaHero, chuntaOnfoot, chuntaWater];
   const activeImageIndex = colorPicked ? COLORS.findIndex(c => c.id === selectedColor) + 1 : undefined;
 
   // Total with upsells
