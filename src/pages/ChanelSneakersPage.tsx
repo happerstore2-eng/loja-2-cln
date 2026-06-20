@@ -277,10 +277,11 @@ const ChanelSneakersPage = () => {
           </div>
 
           <button
-            onClick={handleBuy}
-            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
+            onClick={handleAddToCart}
+            disabled={loading}
+            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now — {totalLabel}
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -423,10 +424,11 @@ const ChanelSneakersPage = () => {
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
           <button
-            onClick={handleBuy}
-            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            onClick={handleAddToCart}
+            disabled={loading}
+            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : "Add to Cart"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
