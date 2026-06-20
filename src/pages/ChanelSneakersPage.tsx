@@ -1,0 +1,400 @@
+import { useState, useEffect, useRef } from "react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Lock } from "lucide-react";
+import { useLocaleStore } from "@/stores/localeStore";
+import { currencies, type CurrencyCode } from "@/lib/currency";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import main from "@/assets/chanel-sneakers/main.png";
+import side from "@/assets/chanel-sneakers/side.png";
+import detailCc from "@/assets/chanel-sneakers/detail-cc.png";
+import heel from "@/assets/chanel-sneakers/heel.png";
+
+const IMAGES = [side, main, detailCc, heel];
+const GALLERY = [side, detailCc, heel, main];
+
+const SIZES = ["EU 35", "EU 36", "EU 37", "EU 38", "EU 39", "EU 40", "EU 41", "EU 42"];
+
+const REVIEWS = [
+  { name: "Camille D.", time: "3 days ago", text: "Absolutely stunning. The silver shines beautifully and they're so comfortable for walking all day in Paris." },
+  { name: "Sophia M.", time: "5 days ago", text: "1:1 quality is no joke. The CC logo and stitching are perfect. Got tons of compliments already." },
+  { name: "Olivia K.", time: "1 week ago", text: "Fit true to size. Super lightweight and the silver/white combo goes with everything." },
+  { name: "Isabella T.", time: "1 week ago", text: "Came incredibly fast and packaged like a luxury item. Honestly indistinguishable from boutique." },
+  { name: "Emma R.", time: "2 weeks ago", text: "I'm obsessed. The metallic silver is iridescent in the light and the mesh feels premium." },
+  { name: "Charlotte W.", time: "3 weeks ago", text: "Best purchase of the year. Comfortable from day one, no break-in needed." },
+];
+
+const PURCHASE_DATA = [
+  { name: "Sarah J.", city: "New York, NY" },
+  { name: "Emily R.", city: "Los Angeles, CA" },
+  { name: "Jessica M.", city: "Chicago, IL" },
+  { name: "Amanda K.", city: "Houston, TX" },
+  { name: "Rachel T.", city: "Phoenix, AZ" },
+  { name: "Lauren B.", city: "Philadelphia, PA" },
+  { name: "Megan S.", city: "Miami, FL" },
+  { name: "Ashley W.", city: "San Diego, CA" },
+  { name: "Nicole C.", city: "Dallas, TX" },
+  { name: "Stephanie L.", city: "San Jose, CA" },
+];
+
+const LivePurchaseNotifications = () => {
+  const [visible, setVisible] = useState(false);
+  const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
+  const [stockCount, setStockCount] = useState(18);
+  const indexRef = useRef(0);
+  const stockRef = useRef(18);
+
+  useEffect(() => {
+    const showNotification = () => {
+      if (stockRef.current > 3) {
+        const data = PURCHASE_DATA[indexRef.current % PURCHASE_DATA.length];
+        setCurrent(data);
+        setVisible(true);
+        stockRef.current = Math.max(3, stockRef.current - 1);
+        setStockCount(stockRef.current);
+        indexRef.current += 1;
+        setTimeout(() => setVisible(false), 4000);
+      }
+    };
+    const firstTimer = setTimeout(showNotification, 3000);
+    const intervalTimer = setInterval(showNotification, 120000);
+    return () => {
+      clearTimeout(firstTimer);
+      clearInterval(intervalTimer);
+    };
+  }, []);
+
+  return (
+    <>
+      {visible && current && (
+        <div className="fixed bottom-4 left-4 z-50 animate-in slide-in-from-left fade-in duration-500">
+          <div className="bg-background border border-border shadow-lg rounded-xl p-3 flex items-center gap-3 max-w-[280px]">
+            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5 text-green-600" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold truncate">{current.name}</p>
+              <p className="text-xs text-muted-foreground truncate">{current.city}</p>
+              <p className="text-[10px] text-green-600 font-medium mt-0.5">just purchased these sneakers</p>
+            </div>
+            <button onClick={() => setVisible(false)} className="text-muted-foreground hover:text-foreground shrink-0 text-xs">✕</button>
+          </div>
+        </div>
+      )}
+      <div className="mt-3 text-center">
+        <p className="text-xs text-red-600 font-semibold">
+          Only {stockCount} pairs left in stock
+        </p>
+      </div>
+    </>
+  );
+};
+
+const PRICE_USD = 160;
+
+const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
+  CAD: 219,
+  EUR: 149,
+  AUD: 239,
+  NZD: 249,
+};
+
+const CHECKOUT_CURRENCIES: CurrencyCode[] = ['CAD', 'EUR', 'AUD', 'NZD'];
+
+const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
+  const info = currencies[code];
+  const fixedPrice = REGIONAL_PRICES[code];
+  let converted: number;
+  if (fixedPrice !== undefined) {
+    converted = amountUsd * (fixedPrice / PRICE_USD);
+    converted = Math.round(converted);
+  } else {
+    converted = amountUsd * info.rate;
+  }
+  return `${info.symbol}${converted.toFixed(info.decimals)}`;
+};
+
+const faqs = [
+  { q: "What materials are the sneakers made of?", a: "Premium fabric mesh upper with laminated metallic silver lambskin leather overlays. Rubber outsole for durability and grip." },
+  { q: "How do they fit?", a: "True to size. If you're between sizes or have wider feet, we recommend going up half a size." },
+  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
+  { q: "What is your return policy?", a: "Free 30-day returns. If they don't fit perfectly, send them back for a full refund." },
+  { q: "Is this 1:1 quality?", a: "Yes — every detail is replicated from the original: the laminated silver leather, the embossed CC logo, the wave midsole, the heel branding and the diamond-pattern emboss." },
+];
+
+const FAQItem = ({ q, a }: { q: string; a: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+      <div className="flex justify-between items-center gap-4">
+        <span className="text-sm font-medium">{q}</span>
+        <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </div>
+      {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
+    </button>
+  );
+};
+
+const ChanelSneakersPage = () => {
+  const [active, setActive] = useState(0);
+  const [size, setSize] = useState<string | null>(null);
+  const [qty, setQty] = useState(1);
+  const localeCurrency = useLocaleStore((s) => s.currency);
+  const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
+  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+
+  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
+  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+
+  const handleBuy = () => {
+    if (!size) {
+      const el = document.getElementById("size-selector");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    // TODO: replace with real Shopify variant ID per size
+    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout&attributes[size]=${encodeURIComponent(size)}`;
+    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
+    window.location.href = url;
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
+        Free Shipping · 1:1 Top Quality · Limited Stock
+      </div>
+
+      <Header hideHomeLink />
+
+      {/* Hero / Product */}
+      <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
+        <div>
+          <div className="aspect-square bg-[#f5f3ee] rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src={IMAGES[active]} alt="CHANEL Sneakers Fabric & Laminated White & Silver" className="w-full h-full object-contain p-1 sm:p-3" />
+          </div>
+          <div className="grid grid-cols-4 gap-2 mt-2">
+            {IMAGES.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-[#f5f3ee] ${active === i ? "border-foreground" : "border-transparent"}`}
+              >
+                <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
+          <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">
+            CHANEL Sneakers — Fabric & Laminated White & Silver
+          </h1>
+
+          <div className="flex items-center gap-2 mt-2">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-foreground text-foreground" />
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">1,284 reviews</span>
+          </div>
+
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
+          </div>
+
+          {/* Size selector */}
+          <div id="size-selector" className="mt-6">
+            <div className="flex items-center justify-between">
+              <span className="text-xs uppercase tracking-wider font-semibold">Select Size</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">EU sizing</span>
+            </div>
+            <div className="grid grid-cols-4 gap-2 mt-3">
+              {SIZES.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setSize(s)}
+                  className={`py-2.5 rounded-full border text-xs font-medium transition ${
+                    size === s ? "bg-foreground text-background border-foreground" : "border-border hover:border-foreground"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Quantity */}
+          <div className="mt-5 flex items-center gap-4">
+            <span className="text-xs uppercase tracking-wider">Quantity</span>
+            <div className="flex items-center border border-border rounded-full">
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
+              <span className="w-9 text-center text-sm">{qty}</span>
+              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
+            </div>
+          </div>
+
+          <button
+            onClick={handleBuy}
+            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
+          >
+            <ShoppingBag className="w-4 h-4" /> Buy Now — {totalLabel}
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
+            <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+            <div className="text-center">
+              <Truck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">Free Shipping</p>
+            </div>
+            <div className="text-center">
+              <RotateCcw className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
+            </div>
+            <div className="text-center">
+              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">1:1 Top Quality</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stock + Promo */}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              Limited Stock — Selling Fast
+            </div>
+            <div className="mt-2">
+              <LivePurchaseNotifications />
+            </div>
+          </div>
+
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            To make room for our upcoming collection, the final pairs of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
+          </p>
+        </div>
+      </section>
+
+      {/* Lifestyle gallery */}
+      <section className="container mx-auto px-4 lg:px-8 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+          {GALLERY.map((src, i) => (
+            <div key={i} className="aspect-square bg-[#f5f3ee] rounded-xl overflow-hidden">
+              <img src={src} alt="" className="w-full h-full object-contain p-2" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Detail */}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
+          <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Modern Icon</h3>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            Designed for women who blend sport and sophistication, these sneakers fuse a breathable white mesh upper with laminated metallic silver leather overlays. The embossed CC logo, sculpted wave midsole, and signature heel branding deliver an unmistakable silhouette that elevates every outfit.
+          </p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            Lightweight, cushioned, and built for all-day wear — from city streets to evenings out.
+          </p>
+
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love Them</p>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left inline-block">
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Breathable fabric mesh upper</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Laminated metallic silver lambskin overlays</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Embossed CC logo and signature heel branding</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Sculpted wave midsole for comfort</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Durable rubber outsole with grip</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="bg-secondary/40 py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
+          <div className="text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonials</p>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">What Our Customers Say</h2>
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="text-xs text-muted-foreground">4.9/5 · 1,284 reviews</span>
+            </div>
+          </div>
+
+          <div className="space-y-3 mt-6">
+            {REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-bold">{r.name}</p>
+                  <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                </div>
+                <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Shipping & guarantee */}
+      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
+        <div className="grid sm:grid-cols-3 gap-3">
+          {[
+            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: RotateCcw, t: "30-Day Free Returns", d: "Wrong fit? Send them back, full refund." },
+            { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
+          ].map((b) => (
+            <div key={b.t} className="bg-secondary/40 rounded-2xl p-4 text-center">
+              <b.icon className="w-5 h-5 mx-auto mb-2" />
+              <p className="text-sm font-semibold">{b.t}</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
+        <h2 className="font-serif text-2xl sm:text-3xl text-center mb-4">Frequently Asked</h2>
+        {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
+      </section>
+
+      {/* Final CTA */}
+      <section className="bg-foreground text-background py-12">
+        <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
+          <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
+          <button
+            onClick={handleBuy}
+            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+          >
+            <ShoppingBag className="w-4 h-4" /> Buy Now
+          </button>
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
+            <Lock className="w-3 h-3" /> Secure encrypted checkout
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ChanelSneakersPage;
