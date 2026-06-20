@@ -346,10 +346,10 @@ const ChanelSneakersPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
           <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Modern Icon</h3>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Designed for women who blend sport and sophistication, these sneakers fuse a breathable white mesh upper with laminated metallic silver leather overlays. The embossed CC logo, sculpted wave midsole, and signature heel branding deliver an unmistakable silhouette that elevates every outfit.
+            Designed for women who blend sport and sophistication, these sneakers fuse a breathable white fabric mesh upper with laminated metallic silver leather overlays. The embossed CC logo, sculpted wave midsole and signature heel branding give the sneaker an unmistakable silhouette that elevates every outfit.
           </p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Lightweight, cushioned, and built for all-day wear — from city streets to evenings out.
+            Lightweight, cushioned and built for all-day wear — a versatile sneaker that takes you from city streets to evenings out.
           </p>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love Them</p>
