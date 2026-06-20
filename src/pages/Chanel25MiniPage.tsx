@@ -65,38 +65,33 @@ const LivePurchaseNotifications = () => {
   const [visible, setVisible] = useState(false);
   const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
   const [stockCount, setStockCount] = useState(20);
-  const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
+  const stockRef = useRef(20);
 
   useEffect(() => {
     const showNotification = () => {
-      if (stockCount > 3) {
-        setCurrent(PURCHASE_DATA[index % PURCHASE_DATA.length]);
+      if (stockRef.current > 3) {
+        const data = PURCHASE_DATA[indexRef.current % PURCHASE_DATA.length];
+        setCurrent(data);
         setVisible(true);
-        setStockCount((prev) => Math.max(3, prev - 1));
-        setIndex((prev) => prev + 1);
+        stockRef.current = Math.max(3, stockRef.current - 1);
+        setStockCount(stockRef.current);
+        indexRef.current += 1;
 
         setTimeout(() => setVisible(false), 4000);
       }
     };
 
-    // Show first notification after 3s, then every 8-15s randomly
     const firstTimer = setTimeout(showNotification, 3000);
-    let intervalTimer: ReturnType<typeof setInterval>;
-
-    const startInterval = () => {
-      intervalTimer = setInterval(() => {
-        showNotification();
-      }, 8000 + Math.random() * 7000);
-    };
-
-    const delayedStart = setTimeout(startInterval, 3000);
+    const intervalTimer = setInterval(() => {
+      showNotification();
+    }, 8000 + Math.random() * 7000);
 
     return () => {
       clearTimeout(firstTimer);
-      clearTimeout(delayedStart);
       clearInterval(intervalTimer);
     };
-  }, [stockCount, index]);
+  }, []);
 
   return (
     <>
