@@ -26,14 +26,14 @@ const IMAGES = [bagMain, bag1, bag2, bag4];
 
 
 const REVIEWS = [
-  { name: "Sophia M.", time: "2 days ago", image: review1, text: "Absolutely in love. The leather is so soft and the chain is stunning —", highlight: "looks identical to the boutique piece." },
-  { name: "Emma R.", time: "5 days ago", image: review2, text: "Quality blew me away. Stitching is flawless and the CC closure is perfect —", highlight: "so many compliments already." },
-  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The free earrings were such a sweet surprise! Whole package felt luxurious —", highlight: "best online purchase this year." },
-  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was fast and packaging gorgeous. The mini size is so practical —", highlight: "fits phone, cards and lipstick." },
-  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Cannot believe the price. Heavy hardware, buttery lambskin, chic white piping —", highlight: "feels like a real designer bag." },
-  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Wore it to brunch and three strangers asked where I got it —", highlight: "instant wardrobe favorite." },
-  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "Longtime collector here and this exceeded my expectations —", highlight: "elegant beyond the price tag." },
-  { name: "Harper L.", time: "1 month ago", image: review9, text: "Beautifully wrapped and the dust bag is a lovely touch —", highlight: "my new everyday carry." },
+  { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected here in New York.", highlight: "" },
+  { name: "Emma R.", time: "5 days ago", image: review2, text: "The bag is even more beautiful in person. The quality surprised me, and the free gift was such a nice bonus. I'm obsessed!", highlight: "" },
+  { name: "Olivia K.", time: "1 week ago", image: review3, text: "I wasn't expecting the earrings to be this beautiful. The whole package felt premium from start to finish. Definitely worth it.", highlight: "" },
+  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast to New York. The bag arrived perfectly packaged and the complimentary earrings were stunning.", highlight: "" },
+  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Such a beautiful bag for the price. The earrings were a lovely surprise and I've already received so many compliments.", highlight: "" },
+  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Everything arrived in less than a week. The bag looks amazing and the free earrings made the purchase feel even more special.", highlight: "" },
+  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "I honestly didn't expect it to look this good. The craftsmanship is beautiful and the free earrings were the perfect finishing touch.", highlight: "" },
+  { name: "Harper L.", time: "1 month ago", image: review9, text: "The presentation was amazing. Beautiful bag, beautiful earrings, and super fast delivery. I'll definitely order again.", highlight: "" },
 ];
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
@@ -295,7 +295,7 @@ const Chanel25MiniPage = () => {
                   </div>
                   <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                    "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                    "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
                   </p>
                 </div>
               </div>
