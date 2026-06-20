@@ -119,7 +119,7 @@ const LivePurchaseNotifications = () => {
   );
 };
 
-const PRICE_USD = 199;
+const PRICE_USD = 185;
 const COMPARE_AT_USD = 6700;
 
 // Fixed regional prices — override conversion rates for these currencies
