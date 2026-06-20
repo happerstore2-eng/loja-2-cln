@@ -221,12 +221,30 @@ const Chanel25MiniPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Crafted for the Everyday Icon</h2>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">COLLECTION CHANGE SALE · LIMITED STOCK</p>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">To make room for our new collection, the remaining pieces from our current inventory are now available at a special promotional price.</h2>
+          
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
+          <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Every CHANEL 25 Mini is meticulously assembled in soft lambskin and accented with hand-applied
-            white piping. The drawstring opens to reveal a structured interior with a signature interlaced
-            chain detail.
+            Designed for women who appreciate timeless style, the CHANEL 25 Mini combines elegance, practicality, and everyday sophistication. Crafted in soft lambskin with refined white piping accents, this iconic silhouette features a spacious interior, signature chain detailing, and a versatile design that transitions effortlessly from day to night.
+          </p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            Its luxurious finish and carefully crafted details make it the perfect statement piece for any occasion.
+          </p>
+
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left inline-block">
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
+          </ul>
+
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            To make room for our upcoming collection, the final units of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
           </p>
         </div>
       </section>
