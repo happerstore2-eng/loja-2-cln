@@ -21,6 +21,8 @@ export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) =
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
+  const visibleLinks = hideHomeLink ? navLinks.filter((l) => l.label !== "Home") : navLinks;
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setIsLoggedIn(!!session);
