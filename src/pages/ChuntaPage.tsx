@@ -257,6 +257,7 @@ const ChuntaPage = () => {
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedFreePairColor, setSelectedFreePairColor] = useState("beige-orange");
+  const [selectedFreePairSize, setSelectedFreePairSize] = useState("US 9");
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
 
