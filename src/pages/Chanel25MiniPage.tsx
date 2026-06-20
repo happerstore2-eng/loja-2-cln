@@ -160,21 +160,7 @@ const Chanel25MiniPage = () => {
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
-
-          {/* Features */}
-          <ul className="space-y-1.5 mt-5 text-sm">
-            {[
-              "100% Quilted Lambskin Leather",
-              "Polished Gold-Tone Hardware",
-              "Adjustable Interlaced Chain Strap",
-              "Signature CC Drawstring Closure",
-            ].map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <Check className="w-4 h-4 shrink-0" /> {f}
-              </li>
-            ))}
-          </ul>
+          <p className="text-xs text-muted-foreground mt-1">Free worldwide shipping</p>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
