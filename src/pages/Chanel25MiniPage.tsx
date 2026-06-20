@@ -85,7 +85,7 @@ const LivePurchaseNotifications = () => {
     const firstTimer = setTimeout(showNotification, 3000);
     const intervalTimer = setInterval(() => {
       showNotification();
-    }, 8000 + Math.random() * 7000);
+    }, 120000);
 
     return () => {
       clearTimeout(firstTimer);
