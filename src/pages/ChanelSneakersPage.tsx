@@ -17,12 +17,12 @@ const GALLERY = [side, detailCc, heel, main];
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const REVIEWS = [
-  { name: "Camille D.", time: "3 days ago", text: "Absolutely stunning. The silver shines beautifully and they're so comfortable for walking all day in Paris." },
-  { name: "Sophia M.", time: "5 days ago", text: "1:1 quality is no joke. The CC logo and stitching are perfect. Got tons of compliments already." },
-  { name: "Olivia K.", time: "1 week ago", text: "Fit true to size. Super lightweight and the silver/white combo goes with everything." },
-  { name: "Isabella T.", time: "1 week ago", text: "Came incredibly fast and packaged like a luxury item. Honestly indistinguishable from boutique." },
-  { name: "Emma R.", time: "2 weeks ago", text: "I'm obsessed. The metallic silver is iridescent in the light and the mesh feels premium." },
-  { name: "Charlotte W.", time: "3 weeks ago", text: "Best purchase of the year. Comfortable from day one, no break-in needed." },
+  { name: "Camille D.", time: "3 days ago", text: "These sneakers are absolutely stunning. The silver leather shines beautifully and they're so comfortable for walking all day." },
+  { name: "Sophia M.", time: "5 days ago", text: "Best sneakers I've ever owned. The CC logo, the mesh and the stitching are flawless. Got tons of compliments already." },
+  { name: "Olivia K.", time: "1 week ago", text: "The sneakers fit true to size. Super lightweight and the silver/white combo goes with every outfit." },
+  { name: "Isabella T.", time: "1 week ago", text: "The sneakers arrived incredibly fast and packaged like a luxury item. Honestly indistinguishable from the boutique pair." },
+  { name: "Emma R.", time: "2 weeks ago", text: "I'm obsessed with these sneakers. The metallic silver is iridescent in the light and the mesh upper feels premium." },
+  { name: "Charlotte W.", time: "3 weeks ago", text: "Best sneaker purchase of the year. Comfortable from day one — no break-in needed." },
 ];
 
 const PURCHASE_DATA = [
