@@ -21,6 +21,22 @@ const GALLERY = [img1.url, img2.url, img3.url];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
+// Map size → checkout variant ID on pantharioficialus.com (product: sneakers-model-silver)
+const SIZE_TO_VARIANT_ID: Record<string, string> = {
+  "7": "59677863280721",
+  "7.5": "59677863313489",
+  "8": "59677863346257",
+  "8.5": "59677863379025",
+  "9": "59677863411793",
+  "9.5": "59677863444561",
+  "10": "59677863477329",
+  "10.5": "59677863510097",
+  "11": "59677863542865",
+  "11.5": "59677863575633",
+  "12": "59677863608401",
+  "13": "59677863641169",
+};
+
 const REVIEWS = [
   { name: "Camille D.", time: "3 days ago", text: "These sneakers are absolutely stunning. The silver leather shines beautifully and they're so comfortable for walking all day.", image: review1.url },
   { name: "Sophia M.", time: "5 days ago", text: "Best sneakers I've ever owned. The CC logo, the mesh and the stitching are flawless. Got tons of compliments already.", image: review2.url },
@@ -164,6 +180,8 @@ const ChanelSneakersPage = () => {
     setLoading(true);
 
     const normalizedSize = size.replace(/^US\s*/i, '').trim();
+    const variantNumericId = SIZE_TO_VARIANT_ID[normalizedSize] || SIZE_TO_VARIANT_ID["9"];
+    const variantGid = `gid://shopify/ProductVariant/${variantNumericId}`;
     const product = {
       node: {
         id: "gid://external/chanel-sneakers",
@@ -178,7 +196,7 @@ const ChanelSneakersPage = () => {
         variants: {
           edges: [{
             node: {
-              id: "gid://shopify/ProductVariant/59638507339857",
+              id: variantGid,
               title: normalizedSize,
               price: { amount: String(PRICE_USD), currencyCode: "USD" },
               compareAtPrice: { amount: String(PRICE_USD * 1.45), currencyCode: "USD" },
@@ -193,13 +211,13 @@ const ChanelSneakersPage = () => {
 
     await addItem({
       product,
-      variantId: `gid://shopify/ProductVariant/59638507339857::${normalizedSize}`,
+      variantId: `${variantGid}::${normalizedSize}`,
       variantTitle: normalizedSize,
       price: { amount: String(PRICE_USD), currencyCode: "USD" },
       quantity: qty,
       selectedOptions: [{ name: "Size", value: normalizedSize }],
       isExternalProduct: true,
-      checkoutVariantId: "gid://shopify/ProductVariant/59638507339857",
+      checkoutVariantId: variantGid,
     });
     setLoading(false);
   };
