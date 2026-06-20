@@ -334,16 +334,6 @@ const ChanelSneakersPage = () => {
         </div>
       </section>
 
-      {/* Lifestyle gallery */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {GALLERY.map((src, i) => (
-            <div key={i} className="aspect-square bg-[#f5f3ee] rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-contain p-2" />
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Detail */}
       <section className="py-10 lg:py-16">
