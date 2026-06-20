@@ -58,7 +58,7 @@ export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) =
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) =>
+          {visibleLinks.map((link) =>
             link.external ? (
               <a
                 key={link.label}
@@ -96,7 +96,7 @@ export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) =
       {/* Mobile Nav */}
       {mobileOpen && (
         <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
-          {navLinks.map((link) =>
+          {visibleLinks.map((link) =>
             link.external ? (
               <a
                 key={link.label}
