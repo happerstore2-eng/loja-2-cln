@@ -12,7 +12,7 @@ import heel from "@/assets/chanel-sneakers/heel.png";
 const IMAGES = [side, main, detailCc, heel];
 const GALLERY = [side, detailCc, heel, main];
 
-const SIZES = ["EU 35", "EU 36", "EU 37", "EU 38", "EU 39", "EU 40", "EU 41", "EU 42"];
+const SIZES = ["US 5", "US 5.5", "US 6.5", "US 7.5", "US 8", "US 9", "US 10", "US 10.5"];
 
 const REVIEWS = [
   { name: "Camille D.", time: "3 days ago", text: "Absolutely stunning. The silver shines beautifully and they're so comfortable for walking all day in Paris." },
@@ -207,7 +207,7 @@ const ChanelSneakersPage = () => {
           <div id="size-selector" className="mt-6">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-wider font-semibold">Select Size</span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">EU sizing</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">US sizing</span>
             </div>
             <div className="grid grid-cols-4 gap-2 mt-3">
               {SIZES.map((s) => (
