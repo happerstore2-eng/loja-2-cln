@@ -6,13 +6,12 @@ import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import main from "@/assets/chanel-sneakers/main.png";
-import side from "@/assets/chanel-sneakers/side.png";
-import detailCc from "@/assets/chanel-sneakers/detail-cc.png";
-import heel from "@/assets/chanel-sneakers/heel.png";
+import img1 from "@/assets/chanel-sneakers/new-1.png.asset.json";
+import img2 from "@/assets/chanel-sneakers/new-2.png.asset.json";
+import img3 from "@/assets/chanel-sneakers/new-3.png.asset.json";
 
-const IMAGES = [side, main, detailCc, heel];
-const GALLERY = [side, detailCc, heel, main];
+const IMAGES = [img1.url, img2.url, img3.url];
+const GALLERY = [img1.url, img2.url, img3.url];
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
