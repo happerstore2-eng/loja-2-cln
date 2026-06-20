@@ -328,7 +328,28 @@ const Chanel25MiniPage = () => {
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            To make room for our upcoming collection, the final units of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
+          </p>
+        </div>
+      </section>
+
+      {/* Lifestyle gallery */}
+      <section className="container mx-auto px-4 lg:px-8 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+          {PRESS_PHOTOS.map((src, i) => (
+            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
+              <img src={src} alt="" className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Detail */}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
           <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
             Designed for women who appreciate timeless style, the CHANEL 25 Mini combines elegance, practicality, and everyday sophistication. Crafted in soft lambskin with refined white piping accents, this iconic silhouette features a spacious interior, signature chain detailing, and a versatile design that transitions effortlessly from day to night.
@@ -345,11 +366,6 @@ const Chanel25MiniPage = () => {
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
             <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
-
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for our upcoming collection, the final units of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
-          </p>
         </div>
       </section>
 
