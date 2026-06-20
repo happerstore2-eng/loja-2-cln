@@ -384,15 +384,22 @@ const ChanelSneakersPage = () => {
             </div>
           </div>
 
-          <div className="space-y-3 mt-6">
+          <div className="space-y-4 mt-6">
             {REVIEWS.map((r, i) => (
               <div key={i} className="bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                <div className="grid sm:grid-cols-[120px_1fr] gap-4 items-start">
+                  <div className="aspect-[4/5] rounded-xl overflow-hidden bg-secondary">
+                    <img src={r.image} alt={`${r.name} showing the CHANEL sneakers`} className="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold">{r.name}</p>
+                      <span className="text-[10px] text-muted-foreground">{r.time}</span>
+                    </div>
+                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
+                  </div>
                 </div>
-                <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
               </div>
             ))}
           </div>
