@@ -218,36 +218,6 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
-      {/* What's in the box */}
-      <section className="bg-secondary/40 py-10 lg:py-16">
-        <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-          <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Set</p>
-            <h2 className="font-serif text-2xl sm:text-3xl mt-2">What's in the Box</h2>
-          </div>
-          <div className="grid grid-cols-3 gap-3 mt-6">
-            <div className="bg-background rounded-2xl p-3 text-center">
-              <div className="aspect-square rounded-xl overflow-hidden bg-secondary/40 mb-2">
-                <img src={bag1} alt="Bag" className="w-full h-full object-contain p-2" />
-              </div>
-              <p className="text-[11px] sm:text-sm font-semibold leading-tight">CHANEL 25 Mini Bag</p>
-            </div>
-            <div className="bg-background rounded-2xl p-3 text-center">
-              <div className="aspect-square rounded-xl overflow-hidden bg-secondary/40 mb-2 flex items-center justify-center">
-                <img src={earrings} alt="Earrings" className="w-full h-full object-cover" />
-              </div>
-              <p className="text-[11px] sm:text-sm font-semibold leading-tight">CC Crystal Earrings <span className="block text-[9px] uppercase tracking-wider text-muted-foreground mt-0.5">Free Gift</span></p>
-            </div>
-            <div className="bg-background rounded-2xl p-3 text-center">
-              <div className="aspect-square rounded-xl overflow-hidden bg-secondary/40 mb-2 flex items-center justify-center">
-                <Package className="w-10 h-10 text-foreground/60" />
-              </div>
-              <p className="text-[11px] sm:text-sm font-semibold leading-tight">Dust Bag & Gift Box</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
