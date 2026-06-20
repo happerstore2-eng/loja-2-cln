@@ -4,6 +4,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
