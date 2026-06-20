@@ -161,7 +161,7 @@ const ProductImageCarousel = ({ images, title, activeIndex }: { images: string[]
       <div className="w-full h-full overflow-hidden">
         <div className="flex h-full transition-transform duration-350 ease-out" style={{ transform: `translateX(-${current * 100}%)` }}>
           {images.map((img, i) => (
-            <img key={i} src={img} alt={`${title} - ${i + 1}`} className="w-full h-full object-cover flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
+            <img key={i} src={img} alt={`${title} - ${i + 1}`} className="w-full h-full object-cover object-top flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
           ))}
         </div>
       </div>
