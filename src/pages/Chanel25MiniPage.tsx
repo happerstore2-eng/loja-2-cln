@@ -226,7 +226,7 @@ const Chanel25MiniPage = () => {
 
         {/* Info */}
         <div className="flex flex-col">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · Limited Mini Edition</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
           <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">CHANEL 25 Mini Bag</h1>
 
           <div className="flex items-center gap-2 mt-2">
@@ -428,7 +428,7 @@ const Chanel25MiniPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Mini Edition</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
