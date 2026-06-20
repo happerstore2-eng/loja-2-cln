@@ -120,7 +120,7 @@ const Chanel25MiniPage = () => {
         Free Shipping · Free Gift Included Today
       </div>
 
-      <Header />
+      <Header hideHomeLink />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
