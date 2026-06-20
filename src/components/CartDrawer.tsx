@@ -351,30 +351,29 @@ const normalizeShoeSize = (size: string) => size.replace(/^US\s*/i, '').trim();
 const ChuntaUpsellCard = ({
   color,
   defaultSize,
-  upsellPrice,
-  original,
   isLoading,
   addItem,
 }: {
   color: typeof CHUNTA_UPSELL_COLORS[number];
   defaultSize: string;
-  upsellPrice: number;
-  original: number;
+  upsellPrice?: number;
+  original?: number;
   isLoading: boolean;
   addItem: ReturnType<typeof useCartStore.getState>["addItem"];
 }) => {
   const [size, setSize] = useState(normalizeShoeSize(defaultSize));
   useEffect(() => { setSize(normalizeShoeSize(defaultSize)); }, [defaultSize]);
 
+  const ORIGINAL = 129;
   const product: ShopifyProduct = {
     node: {
       id: `chunta-upsell-${color.id}`,
       title: `Panthari Ultra-Confort - ${color.name}`,
-      description: "Ultra-Comfort Sneaker",
+      description: "FREE Bonus Pair",
       handle: color.handle,
       vendor: "PANTHARI",
       productType: "Running Shoes",
-      tags: ["chunta", "running"],
+      tags: ["chunta", "running", "free-pair"],
       images: { edges: [{ node: { url: color.image, altText: color.name } }] },
       variants: {
         edges: [
@@ -382,24 +381,24 @@ const ChuntaUpsellCard = ({
             node: {
               id: `gid://shopify/ProductVariant/upsell-${color.id}-${size}`,
               title: size,
-              price: { amount: String(upsellPrice), currencyCode: "USD" },
-              compareAtPrice: null,
+              price: { amount: "0", currencyCode: "USD" },
+              compareAtPrice: { amount: String(ORIGINAL), currencyCode: "USD" },
               availableForSale: true,
-              selectedOptions: [{ name: "Size", value: size }],
+              selectedOptions: [{ name: "Color", value: color.name }, { name: "Size", value: size }],
             },
           },
         ],
       },
-      options: [{ name: "Size", values: [size] }],
-      priceRange: { minVariantPrice: { amount: String(upsellPrice), currencyCode: "USD" } },
+      options: [{ name: "Color", values: [color.name] }, { name: "Size", values: [size] }],
+      priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
     },
   } as any;
   const variant = product.node.variants.edges[0].node;
 
   return (
-    <div className="snap-start flex-shrink-0 w-[108px] rounded-lg border border-gray-300 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden flex flex-col relative">
-      <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-orange-600 text-white px-1 py-0.5 rounded">
-        -{Math.round((1 - upsellPrice / original) * 100)}%
+    <div className="snap-start flex-shrink-0 w-[108px] rounded-lg border-2 border-emerald-400 bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden flex flex-col relative">
+      <span className="absolute top-1 left-1 z-10 text-[8px] font-extrabold bg-emerald-600 text-white px-1 py-0.5 rounded">
+        FREE 🎁
       </span>
       <div className="px-1 pt-1 pb-1 flex-1 flex flex-col">
         <div className="aspect-square w-full rounded-md bg-background overflow-hidden border border-gray-200 mb-1">
@@ -407,8 +406,8 @@ const ChuntaUpsellCard = ({
         </div>
         <p className="text-[10px] font-extrabold leading-tight truncate">{color.name}</p>
         <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
-          <span className="text-[11px] font-extrabold text-emerald-700">${upsellPrice}</span>
-          <span className="text-[9px] text-muted-foreground line-through">${original}</span>
+          <span className="text-[11px] font-extrabold text-emerald-700">FREE</span>
+          <span className="text-[9px] text-muted-foreground line-through">${ORIGINAL}</span>
         </div>
         <div className="mt-1 flex items-center gap-1">
           <span className="text-[8px] text-muted-foreground">Size:</span>
@@ -437,9 +436,9 @@ const ChuntaUpsellCard = ({
             });
           }}
           disabled={isLoading}
-          className="mt-1 w-full bg-gray-800 hover:bg-gray-900 text-white text-[10px] font-bold py-1 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
+          className="mt-1 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold py-1 rounded-full inline-flex items-center justify-center gap-1 transition-colors disabled:opacity-50"
         >
-          {isLoading ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> Add</>}
+          {isLoading ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <><Plus className="w-2.5 h-2.5" /> Add FREE</>}
         </button>
       </div>
     </div>
