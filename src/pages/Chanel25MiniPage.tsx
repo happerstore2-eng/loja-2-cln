@@ -4,6 +4,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
@@ -20,7 +21,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bag2, bag1, bag3, bag4];
+const IMAGES = [bagMain, bag1, bag2, bag3, bag4];
 
 
 
@@ -129,7 +130,7 @@ const Chanel25MiniPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-3" />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div className="grid grid-cols-5 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
