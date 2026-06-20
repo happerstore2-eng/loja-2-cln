@@ -257,6 +257,7 @@ const ChuntaPage = () => {
   const [colorPicked, setColorPicked] = useState(false);
   const [selectedSize, setSelectedSize] = useState("US 9");
   const [selectedFreePairColor, setSelectedFreePairColor] = useState("beige-orange");
+  const [selectedFreePairSize, setSelectedFreePairSize] = useState("US 9");
   const [loading, setLoading] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
 
@@ -334,8 +335,9 @@ const ChuntaPage = () => {
       // FREE 2nd Pair Gift (BOGO — Buy 1 Get 1 FREE)
       const freeColor = COLORS.find(c => c.id === selectedFreePairColor) || COLORS[1];
       const freeHandle = COLOR_TO_HANDLE[freeColor.id] || "chunta-flame-red";
-      const freePromoId = CHUNTA_PROMO_VARIANTS[freeColor.id]?.[sizeValue];
-      const freeVariantId = `gid://shopify/ProductVariant/upsell-${freeColor.id}-${sizeValue}`;
+      const freeSizeValue = normalizeShoeSize(selectedFreePairSize);
+      const freePromoId = CHUNTA_PROMO_VARIANTS[freeColor.id]?.[freeSizeValue];
+      const freeVariantId = `gid://shopify/ProductVariant/upsell-${freeColor.id}-${freeSizeValue}`;
 
       // Remove any previous free pair to avoid duplicates
       const cartState = useCartStore.getState();
@@ -358,8 +360,8 @@ const ChuntaPage = () => {
           productType: "Running Shoes",
           tags: ["chunta", "running", "free-pair"],
           images: { edges: [{ node: { url: freeColor.image, altText: freeColor.name } }] },
-          variants: { edges: [{ node: { id: freeVariantId, title: sizeValue, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }] } }] },
-          options: [{ name: "Color", values: [freeColor.name] }, { name: "Size", values: [sizeValue] }],
+          variants: { edges: [{ node: { id: freeVariantId, title: freeSizeValue, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: freeSizeValue }] } }] },
+          options: [{ name: "Color", values: [freeColor.name] }, { name: "Size", values: [freeSizeValue] }],
           priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
         },
       } as any;
@@ -367,10 +369,10 @@ const ChuntaPage = () => {
       await addItem({
         product: freeProduct,
         variantId: freeVariantId,
-        variantTitle: sizeValue,
+        variantTitle: freeSizeValue,
         price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }],
+        selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: freeSizeValue }],
         isExternalProduct: false,
         ...(freePromoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${freePromoId}` } : {}),
       });
@@ -490,12 +492,12 @@ const ChuntaPage = () => {
                 </div>
 
                 {/* FREE 2nd Pair — Buy 1 Get 1 FREE */}
-                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2">
+                <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-3 space-y-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🎁</span>
                     <div className="flex-1">
                       <p className="text-[12px] font-extrabold uppercase tracking-wide text-emerald-700">Buy 1 · Get 2nd Pair FREE</p>
-                      <p className="text-[10px] text-emerald-700/80">Pick the colorway for your free pair (same size)</p>
+                      <p className="text-[10px] text-emerald-700/80">Pick the colorway & size for your free pair</p>
                     </div>
                     <span className="text-[10px] font-bold text-emerald-700 line-through">${SINGLE_PRICE}</span>
                   </div>
@@ -511,6 +513,28 @@ const ChuntaPage = () => {
                         <img src={c.image} alt={c.name} className="w-full aspect-square object-cover" />
                       </button>
                     ))}
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-emerald-800">Free pair size</label>
+                      <span className="text-[9px] text-emerald-700/70">US sizing</span>
+                    </div>
+                    <div className="grid grid-cols-6 gap-1.5">
+                      {SIZES.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => setSelectedFreePairSize(s)}
+                          className={`py-2 rounded-lg text-[11px] font-semibold border transition ${
+                            selectedFreePairSize === s
+                              ? "bg-emerald-600 text-white border-emerald-600"
+                              : "bg-white border-emerald-200 text-emerald-800 hover:border-emerald-500"
+                          }`}
+                        >
+                          {s.replace("US ", "")}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

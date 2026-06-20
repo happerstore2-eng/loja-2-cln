@@ -1721,7 +1721,7 @@ export const CartDrawer = () => {
                     </React.Fragment>
                   ));
                 })()}
-                <ChuntaAchievements useEuro={useEuro} />
+                
                 <UpsellCarousel />
               </div>
 
