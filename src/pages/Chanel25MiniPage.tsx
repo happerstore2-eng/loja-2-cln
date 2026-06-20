@@ -300,17 +300,6 @@ const Chanel25MiniPage = () => {
       </section>
 
 
-      {/* Lifestyle gallery */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {PRESS_PHOTOS.map((src, i) => (
-            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
