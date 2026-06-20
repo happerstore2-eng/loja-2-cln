@@ -475,12 +475,10 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
 
   if (available.length === 0) return null;
 
-  const UPSELL_PRICE = 59;
-  const ORIGINAL = 129;
-
   return (
     <div className="mb-2">
-      <div className="flex items-center justify-end mb-1 px-0.5">
+      <div className="flex items-center justify-between mb-1 px-0.5">
+        <span className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">🎁 Add another FREE pair</span>
         <span className="text-[9px] text-muted-foreground">Swipe →</span>
       </div>
       <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1 scrollbar-hide">
@@ -489,8 +487,6 @@ const ChuntaAchievements = ({ useEuro = false }: { useEuro?: boolean }) => {
             key={c.id}
             color={c}
             defaultSize={selectedSize}
-            upsellPrice={UPSELL_PRICE}
-            original={ORIGINAL}
             isLoading={isLoading}
             addItem={addItem}
           />
@@ -1430,12 +1426,12 @@ const CHUNTA_OFFER_KEY = "chunta_offer_deadline";
 
 
 const ChuntaOfferTimer = () => (
-  <div className="mb-1 rounded-lg border border-foreground/10 bg-gradient-to-br from-white to-gray-50 px-2 py-1 shadow-sm">
+  <div className="mb-1 rounded-lg border-2 border-emerald-400 bg-gradient-to-br from-emerald-50 to-teal-50 px-2 py-1.5 shadow-sm">
     <div className="flex items-center justify-between gap-1.5">
-      <p className="text-[9px] font-bold uppercase tracking-wide text-gray-700 leading-tight whitespace-nowrap text-center flex-1">
-        🏆 Add another pair for 40% OFF
+      <p className="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 leading-tight whitespace-nowrap text-center flex-1">
+        🎁 Buy 1 · Get 2nd Pair FREE
       </p>
-      <RewardCountdown gradient="linear-gradient(90deg, #111 0%, #333 100%)" />
+      <RewardCountdown gradient="linear-gradient(90deg, #389458 0%, #2d7a47 100%)" />
     </div>
   </div>
 );
