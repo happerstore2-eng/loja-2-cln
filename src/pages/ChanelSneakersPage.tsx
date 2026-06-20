@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
+import { useCartStore } from "@/stores/cartStore";
+import { toast } from "sonner";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import main from "@/assets/chanel-sneakers/main.png";
@@ -12,7 +14,7 @@ import heel from "@/assets/chanel-sneakers/heel.png";
 const IMAGES = [side, main, detailCc, heel];
 const GALLERY = [side, detailCc, heel, main];
 
-const SIZES = ["US 5", "US 5.5", "US 6.5", "US 7.5", "US 8", "US 9", "US 10", "US 10.5"];
+const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
 const REVIEWS = [
   { name: "Camille D.", time: "3 days ago", text: "Absolutely stunning. The silver shines beautifully and they're so comfortable for walking all day in Paris." },
@@ -138,23 +140,63 @@ const ChanelSneakersPage = () => {
   const [active, setActive] = useState(0);
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
+  const [loading, setLoading] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+  const addItem = useCartStore((s) => s.addItem);
 
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = () => {
+  const handleAddToCart = async () => {
     if (!size) {
+      toast.error("Select a size", { position: "top-center" });
       const el = document.getElementById("size-selector");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    // TODO: replace with real Shopify variant ID per size
-    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout&attributes[size]=${encodeURIComponent(size)}`;
-    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
-    window.location.href = url;
+    setLoading(true);
+
+    const normalizedSize = size.replace(/^US\s*/i, '').trim();
+    const product = {
+      node: {
+        id: "gid://external/chanel-sneakers",
+        title: "CHANEL Sneakers — Fabric & Laminated White & Silver",
+        description: "Premium fabric mesh upper with laminated metallic silver lambskin leather overlays.",
+        handle: "chanel-sneakers",
+        vendor: "CHANEL",
+        productType: "Sneakers",
+        tags: ["chanel", "sneakers"],
+        priceRange: { minVariantPrice: { amount: String(PRICE_USD), currencyCode: "USD" } },
+        images: { edges: IMAGES.map(url => ({ node: { url, altText: "CHANEL Sneakers" } })) },
+        variants: {
+          edges: [{
+            node: {
+              id: "gid://shopify/ProductVariant/59638507339857",
+              title: normalizedSize,
+              price: { amount: String(PRICE_USD), currencyCode: "USD" },
+              compareAtPrice: { amount: String(PRICE_USD * 1.45), currencyCode: "USD" },
+              availableForSale: true,
+              selectedOptions: [{ name: "Size", value: normalizedSize }],
+            },
+          }],
+        },
+        options: [{ name: "Size", values: SIZES }],
+      },
+    };
+
+    await addItem({
+      product,
+      variantId: `gid://shopify/ProductVariant/59638507339857::${normalizedSize}`,
+      variantTitle: normalizedSize,
+      price: { amount: String(PRICE_USD), currencyCode: "USD" },
+      quantity: qty,
+      selectedOptions: [{ name: "Size", value: normalizedSize }],
+      isExternalProduct: true,
+      checkoutVariantId: "gid://shopify/ProductVariant/59638507339857",
+    });
+    setLoading(false);
   };
 
   return (
@@ -235,10 +277,11 @@ const ChanelSneakersPage = () => {
           </div>
 
           <button
-            onClick={handleBuy}
-            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
+            onClick={handleAddToCart}
+            disabled={loading}
+            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now — {totalLabel}
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -381,10 +424,11 @@ const ChanelSneakersPage = () => {
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
           <button
-            onClick={handleBuy}
-            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            onClick={handleAddToCart}
+            disabled={loading}
+            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="w-4 h-4" /> Buy Now
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : "Add to Cart"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout

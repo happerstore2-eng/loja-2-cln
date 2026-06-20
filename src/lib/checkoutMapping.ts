@@ -420,6 +420,7 @@ export function buildCheckoutPermalink(
   });
   // Backwards-compat alias used further down.
   const hasMndBlueProduct = hasMndOficialProduct;
+  const hasChanelProduct = items.some(item => item.handle === 'chanel-sneakers');
   const hasKirariProduct = items.some(item => item.handle?.startsWith('kirari'));
   const hasChuntaProduct = items.some(item => item.handle?.startsWith('chunta-'));
   const hasCloudMaxProduct = items.some(item => item.handle?.startsWith('cloudmax-'));
@@ -461,7 +462,7 @@ export function buildCheckoutPermalink(
   let domain: string;
   if (hasOtherMndProduct || hasVomeroProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
     domain = 'pantharisportus.com';
-  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct) {
+  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct || hasChanelProduct) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
