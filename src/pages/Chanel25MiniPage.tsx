@@ -21,7 +21,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bag2, bag1, bag3, bag4];
+const IMAGES = [bagMain, bag1, bag2, bag3, bag4];
 
 
 
