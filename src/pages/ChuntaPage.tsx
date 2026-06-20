@@ -335,8 +335,9 @@ const ChuntaPage = () => {
       // FREE 2nd Pair Gift (BOGO — Buy 1 Get 1 FREE)
       const freeColor = COLORS.find(c => c.id === selectedFreePairColor) || COLORS[1];
       const freeHandle = COLOR_TO_HANDLE[freeColor.id] || "chunta-flame-red";
-      const freePromoId = CHUNTA_PROMO_VARIANTS[freeColor.id]?.[sizeValue];
-      const freeVariantId = `gid://shopify/ProductVariant/upsell-${freeColor.id}-${sizeValue}`;
+      const freeSizeValue = normalizeShoeSize(selectedFreePairSize);
+      const freePromoId = CHUNTA_PROMO_VARIANTS[freeColor.id]?.[freeSizeValue];
+      const freeVariantId = `gid://shopify/ProductVariant/upsell-${freeColor.id}-${freeSizeValue}`;
 
       // Remove any previous free pair to avoid duplicates
       const cartState = useCartStore.getState();
@@ -359,8 +360,8 @@ const ChuntaPage = () => {
           productType: "Running Shoes",
           tags: ["chunta", "running", "free-pair"],
           images: { edges: [{ node: { url: freeColor.image, altText: freeColor.name } }] },
-          variants: { edges: [{ node: { id: freeVariantId, title: sizeValue, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }] } }] },
-          options: [{ name: "Color", values: [freeColor.name] }, { name: "Size", values: [sizeValue] }],
+          variants: { edges: [{ node: { id: freeVariantId, title: freeSizeValue, price: { amount: "0", currencyCode: "USD" }, compareAtPrice: { amount: String(SINGLE_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: freeSizeValue }] } }] },
+          options: [{ name: "Color", values: [freeColor.name] }, { name: "Size", values: [freeSizeValue] }],
           priceRange: { minVariantPrice: { amount: "0", currencyCode: "USD" } },
         },
       } as any;
@@ -368,10 +369,10 @@ const ChuntaPage = () => {
       await addItem({
         product: freeProduct,
         variantId: freeVariantId,
-        variantTitle: sizeValue,
+        variantTitle: freeSizeValue,
         price: { amount: "0", currencyCode: "USD" },
         quantity: 1,
-        selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: sizeValue }],
+        selectedOptions: [{ name: "Color", value: freeColor.name }, { name: "Size", value: freeSizeValue }],
         isExternalProduct: false,
         ...(freePromoId ? { checkoutVariantId: `gid://shopify/ProductVariant/${freePromoId}` } : {}),
       });
