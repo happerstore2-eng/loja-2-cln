@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -38,45 +38,84 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const CountdownTimer = () => {
-  const [timeLeft, setTimeLeft] = useState(14 * 60 * 60); // 14 hours in seconds
+const PURCHASE_DATA = [
+  { name: "Sarah J.", city: "New York, NY" },
+  { name: "Emily R.", city: "Los Angeles, CA" },
+  { name: "Jessica M.", city: "Chicago, IL" },
+  { name: "Amanda K.", city: "Houston, TX" },
+  { name: "Rachel T.", city: "Phoenix, AZ" },
+  { name: "Lauren B.", city: "Philadelphia, PA" },
+  { name: "Megan S.", city: "San Antonio, TX" },
+  { name: "Ashley W.", city: "San Diego, CA" },
+  { name: "Nicole C.", city: "Dallas, TX" },
+  { name: "Stephanie L.", city: "San Jose, CA" },
+  { name: "Elizabeth H.", city: "Austin, TX" },
+  { name: "Brittany G.", city: "Jacksonville, FL" },
+  { name: "Tiffany P.", city: "Fort Worth, TX" },
+  { name: "Amber D.", city: "Columbus, OH" },
+  { name: "Crystal F.", city: "Charlotte, NC" },
+  { name: "Michelle V.", city: "San Francisco, CA" },
+  { name: "Kimberly N.", city: "Indianapolis, IN" },
+  { name: "Rebecca Z.", city: "Seattle, WA" },
+  { name: "Laura Y.", city: "Denver, CO" },
+  { name: "Melissa X.", city: "Washington, DC" },
+];
+
+const LivePurchaseNotifications = () => {
+  const [visible, setVisible] = useState(false);
+  const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
+  const [stockCount, setStockCount] = useState(20);
+  const indexRef = useRef(0);
+  const stockRef = useRef(20);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
+    const showNotification = () => {
+      if (stockRef.current > 3) {
+        const data = PURCHASE_DATA[indexRef.current % PURCHASE_DATA.length];
+        setCurrent(data);
+        setVisible(true);
+        stockRef.current = Math.max(3, stockRef.current - 1);
+        setStockCount(stockRef.current);
+        indexRef.current += 1;
+
+        setTimeout(() => setVisible(false), 4000);
+      }
+    };
+
+    const firstTimer = setTimeout(showNotification, 3000);
+    const intervalTimer = setInterval(() => {
+      showNotification();
+    }, 8000 + Math.random() * 7000);
+
+    return () => {
+      clearTimeout(firstTimer);
+      clearInterval(intervalTimer);
+    };
   }, []);
 
-  const hours = Math.floor(timeLeft / 3600);
-  const minutes = Math.floor((timeLeft % 3600) / 60);
-  const seconds = timeLeft % 60;
-
-  const pad = (n: number) => n.toString().padStart(2, '0');
-
   return (
-    <div className="flex items-center justify-center gap-2 text-red-700">
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(hours)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Hours</div>
+    <>
+      {visible && current && (
+        <div className="fixed bottom-4 left-4 z-50 animate-in slide-in-from-left fade-in duration-500">
+          <div className="bg-background border border-border shadow-lg rounded-xl p-3 flex items-center gap-3 max-w-[280px]">
+            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5 text-green-600" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold truncate">{current.name}</p>
+              <p className="text-xs text-muted-foreground truncate">{current.city}</p>
+              <p className="text-[10px] text-green-600 font-medium mt-0.5">just purchased this bag</p>
+            </div>
+            <button onClick={() => setVisible(false)} className="text-muted-foreground hover:text-foreground shrink-0 text-xs">✕</button>
+          </div>
+        </div>
+      )}
+      <div className="mt-3 text-center">
+        <p className="text-xs text-red-600 font-semibold">
+          Only {stockCount} pieces left in stock
+        </p>
       </div>
-      <span className="text-lg font-bold">:</span>
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(minutes)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Min</div>
-      </div>
-      <span className="text-lg font-bold">:</span>
-      <div className="bg-red-100 rounded-lg px-3 py-2 min-w-[3rem]">
-        <div className="text-lg font-bold leading-none">{pad(seconds)}</div>
-        <div className="text-[9px] uppercase tracking-wider mt-0.5 opacity-70">Sec</div>
-      </div>
-    </div>
+    </>
   );
 };
 
@@ -282,10 +321,10 @@ const Chanel25MiniPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Only 20 pieces left in stock
+              Limited Stock — Selling Fast
             </div>
             <div className="mt-2">
-              <CountdownTimer />
+              <LivePurchaseNotifications />
             </div>
           </div>
 
