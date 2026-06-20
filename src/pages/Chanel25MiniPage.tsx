@@ -130,7 +130,7 @@ const Chanel25MiniPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-3" />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div className="grid grid-cols-5 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
