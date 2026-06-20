@@ -221,8 +221,18 @@ const Chanel25MiniPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">COLLECTION CHANGE SALE · LIMITED STOCK</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">To make room for our new collection, the remaining pieces from our current inventory are now available at a special promotional price.</h2>
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              Only 20 pieces left in stock
+            </div>
+            <div className="mt-2">
+              <CountdownTimer />
+            </div>
+          </div>
           
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
