@@ -263,6 +263,7 @@ const Chanel25MiniPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
           <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
             <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
