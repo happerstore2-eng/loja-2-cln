@@ -127,10 +127,16 @@ const VomeroColPage = () => {
     setModalOpen(true);
   };
 
+  const variantId = getVariantId(color.name, talla);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
       toast.error("Completa todos los campos requeridos");
+      return;
+    }
+    if (!variantId) {
+      toast.error("Variante no encontrada. Selecciona color y talla.");
       return;
     }
     setSubmitting(true);
@@ -142,6 +148,7 @@ const VomeroColPage = () => {
           color: color.name,
           talla,
           cantidad,
+          variantId,
         },
       });
       if (error || (data && (data as any).error)) {
