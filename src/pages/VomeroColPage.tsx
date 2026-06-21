@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -108,6 +108,41 @@ const VomeroColPage = () => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+
+  // TikTok Pixel dedicado para ZoomX (D8RU6SRC77U5NRSHL22G) + CAPI
+  const zoomxPixelLoaded = useRef(false);
+  useEffect(() => {
+    if (zoomxPixelLoaded.current) return;
+    zoomxPixelLoaded.current = true;
+
+    const PIXEL_ID = "D8RU6SRC77U5NRSHL22G";
+    try {
+      const w = window as any;
+      if (w.ttq && typeof w.ttq.load === "function") {
+        w.ttq.load(PIXEL_ID);
+        const inst = typeof w.ttq.instance === "function" ? w.ttq.instance(PIXEL_ID) : w.ttq;
+        if (inst && typeof inst.page === "function") inst.page();
+      }
+    } catch (e) {
+      console.warn("[TikTok ZoomX pixel] failed", e);
+    }
+
+    const eventId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
+    supabase.functions
+      .invoke("tiktok-events-zoomx", {
+        body: {
+          event_name: "Pageview",
+          event_id: eventId,
+          event_source_url: window.location.href,
+          user_data: ttp ? { ttp } : {},
+          properties: {},
+        },
+      })
+      .catch((e) => console.warn("[TikTok ZoomX CAPI] failed", e));
+  }, []);
+
+
 
   const color = COLORS[colorIdx];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
