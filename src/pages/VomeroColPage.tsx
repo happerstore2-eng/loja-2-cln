@@ -434,15 +434,15 @@ const VomeroColPage = () => {
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Lo que dicen nuestros clientes</h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3 mt-6">
-            {REVIEWS.map((r) => (
-              <div key={r.name} className="bg-card border border-border rounded-2xl p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground">{r.city}</span>
-                </div>
-                <p className="text-amber-500 text-xs mt-0.5">★★★★★</p>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
+          <div className="grid grid-cols-2 gap-3 mt-6">
+            {[
+              { src: tiffHero.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffPair.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffSide.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffSocks.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+            ].map((img, i) => (
+              <div key={i} className="rounded-2xl overflow-hidden bg-card border border-border">
+                <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
               </div>
             ))}
           </div>
