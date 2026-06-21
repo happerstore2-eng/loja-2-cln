@@ -202,10 +202,26 @@ export default function DashboardCodPage() {
     };
   }, [load]);
 
+  // Normaliza linhas: se cantidad parecer corrompida (>20 ou 0), deriva do total / preço unitário.
+  // Converte total de COP -> BRL.
+  const normalized = useMemo(() => {
+    const unit = Math.max(1, settings.unitPriceCop);
+    return orders.map((o) => {
+      let qtd = Number(o.cantidad) || 0;
+      const totalCop = Number(o.total) || 0;
+      if (qtd <= 0 || qtd > 20) {
+        const derived = Math.round(totalCop / unit);
+        qtd = Math.max(1, Math.min(10, derived || 1));
+      }
+      const totalBrl = totalCop * settings.copToBrl;
+      return { ...o, cantidad: qtd, totalBrl, totalCop };
+    });
+  }, [orders, settings.copToBrl, settings.unitPriceCop]);
+
   const filtered = useMemo(() => {
     const [a, b] = rangeBounds(range, from, to);
     const ql = q.trim().toLowerCase();
-    return orders.filter(o => {
+    return normalized.filter(o => {
       const d = parseFecha(o.fecha);
       if (a && (!d || d < a)) return false;
       if (b && (!d || d > b)) return false;
@@ -215,12 +231,12 @@ export default function DashboardCodPage() {
       }
       return true;
     });
-  }, [orders, range, from, to, q]);
+  }, [normalized, range, from, to, q]);
 
   const stats = useMemo(() => {
     const pedidos = filtered.length;
     const unidades = filtered.reduce((s, o) => s + o.cantidad, 0);
-    const faturamentoBruto = filtered.reduce((s, o) => s + o.total, 0);
+    const faturamentoBruto = filtered.reduce((s, o) => s + o.totalBrl, 0);
     const taxa = Math.max(0, Math.min(100, settings.deliveryRate)) / 100;
     const faturamentoPrevisto = faturamentoBruto * taxa;
     const custoProduto = unidades * settings.productCost * taxa;
