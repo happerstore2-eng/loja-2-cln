@@ -427,6 +427,7 @@ export function buildCheckoutPermalink(
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
   const hasVomeroProduct = items.some(item => item.handle?.startsWith('vomero'));
+  const hasRevyveProduct = items.some(item => item.handle?.startsWith('revyve-'));
 
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
