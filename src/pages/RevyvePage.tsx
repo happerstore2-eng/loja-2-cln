@@ -17,6 +17,7 @@ import rev3 from "@/assets/revyve/review-3.png.asset.json";
 import rev4 from "@/assets/revyve/review-4.png.asset.json";
 import rev5 from "@/assets/revyve/review-5.png.asset.json";
 import rev6 from "@/assets/revyve/review-6.png.asset.json";
+import serumImg from "@/assets/revyve/serum.png.asset.json";
 
 const hero = img1;
 const IMAGES = [img1.url, img2.url, img3.url, img4.url, img5.url, img6.url];
@@ -122,7 +123,7 @@ const RevyvePage = () => {
             handle: "revyve-red-light-cap",
             vendor: "Revyve",
             productType: "Hair Care",
-            tags: ["red-light", "hair"],
+            tags: ["revyve", "red-light", "hair"],
             priceRange: { minVariantPrice: { amount: String(CAP_PRICE), currencyCode: "USD" } },
             images: { edges: IMAGES.map(url => ({ node: { url, altText: "Revyve Red Light Cap" } })) },
             variants: { edges: [{ node: { id: capGid, title: "Default", price: { amount: String(CAP_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [] } }] },
@@ -149,9 +150,9 @@ const RevyvePage = () => {
               handle: "revyve-serum",
               vendor: "Revyve",
               productType: "Hair Care",
-              tags: ["serum", "hair"],
+              tags: ["revyve", "serum", "hair"],
               priceRange: { minVariantPrice: { amount: String(SERUM_PRICE), currencyCode: "USD" } },
-              images: { edges: [] },
+              images: { edges: [{ node: { url: serumImg.url, altText: "Botanical Hair Support Serum" } }] },
               variants: { edges: [{ node: { id: serumGid, title: "Default", price: { amount: String(SERUM_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [] } }] },
               options: [],
             },
@@ -181,24 +182,7 @@ const RevyvePage = () => {
       </div>
       <Header hideHomeLink />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-b from-zinc-950 to-zinc-900 text-white">
-        <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-red-400">Red Light Therapy</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-3 leading-[1.05]">Upgrade your hair care routine</h1>
-            <p className="mt-5 text-white/80 leading-relaxed max-w-md">
-              Discover our Red Light Laser Cap, a lightweight red light therapy device designed to help promote hair growth for men and women. Comfortable, easy to wear, and made for daily use.
-            </p>
-            <a href="#buy" className="mt-7 inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 transition px-7 py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold">
-              <ShoppingBag className="w-4 h-4" /> Shop now
-            </a>
-          </div>
-          <div className="aspect-square rounded-3xl overflow-hidden bg-zinc-900">
-            <img src={hero.url} alt="Revyve Red Light Cap" className="w-full h-full object-cover" />
-          </div>
-        </div>
-      </section>
+      {/* Hero removed per request */}
 
       {/* Product / buy */}
       <section id="buy" className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-16">
@@ -217,22 +201,23 @@ const RevyvePage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-red-600">Revyve · Best Seller</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2 leading-tight">Red Light Laser Cap</h2>
+          <h1 className="text-3xl sm:text-4xl font-bold mt-2 leading-tight">Revyve — Red Light Laser Cap</h1>
           <div className="flex items-center gap-2 mt-2">
             <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}</div>
             <span className="text-xs text-muted-foreground">2,418 reviews</span>
           </div>
           <div className="flex items-baseline gap-3 mt-4">
             <span className="text-4xl font-bold">${unitPrice}</span>
-            <span className="text-lg text-muted-foreground line-through">${Math.round(unitPrice * 1.45)}</span>
-            <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">SAVE 30%</span>
+            <span className="text-lg text-muted-foreground line-through">${bundle ? 199 + SERUM_PRICE : 199}</span>
+            <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">SAVE 55%</span>
           </div>
 
           {/* Bundle selector */}
           <div className="mt-6 space-y-3">
             <p className="text-xs uppercase tracking-wider font-semibold">Choose your kit</p>
-            <button onClick={() => setBundle(false)} className={`w-full text-left rounded-2xl border-2 p-4 transition ${!bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
-              <div className="flex items-center justify-between">
+            <button onClick={() => setBundle(false)} className={`w-full text-left rounded-2xl border-2 p-4 transition flex items-center gap-3 ${!bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
+              <img src={img1.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900" />
+              <div className="flex-1 flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-sm">Red Light Cap</p>
                   <p className="text-xs text-muted-foreground mt-0.5">Just the cap — start your routine</p>
@@ -240,9 +225,13 @@ const RevyvePage = () => {
                 <span className="font-bold">${CAP_PRICE}</span>
               </div>
             </button>
-            <button onClick={() => setBundle(true)} className={`w-full text-left rounded-2xl border-2 p-4 transition relative ${bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
+            <button onClick={() => setBundle(true)} className={`w-full text-left rounded-2xl border-2 p-4 transition relative flex items-center gap-3 ${bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
               <span className="absolute -top-2 right-3 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Best Value</span>
-              <div className="flex items-center justify-between">
+              <div className="flex -space-x-2">
+                <img src={img1.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900 border-2 border-background" />
+                <img src={serumImg.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900 border-2 border-background" />
+              </div>
+              <div className="flex-1 flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-sm">Cap + Botanical Hair Serum</p>
                   <p className="text-xs text-muted-foreground mt-0.5">Complete hair support routine</p>
@@ -264,7 +253,7 @@ const RevyvePage = () => {
             </div>
           </div>
 
-          <button onClick={handleAddToCart} disabled={loading} className="mt-5 w-full bg-red-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-red-700 transition flex items-center justify-center gap-2 disabled:opacity-60">
+          <button onClick={handleAddToCart} disabled={loading} className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2 disabled:opacity-60">
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — $${total}`}
           </button>
 

@@ -642,6 +642,37 @@ const UpsellCarousel = () => {
           setProducts([]);
           return;
         }
+
+        // REVYVE: only show the Botanical Serum as upsell (no shoes / other categories)
+        const isOnRevyvePage = window.location.pathname.includes('revyve');
+        const hasRevyveItems = cartItems.some(i => i.product.node.tags?.includes('revyve') || i.product.node.handle?.startsWith('revyve-'));
+        if (isOnRevyvePage || hasRevyveItems) {
+          const hasSerum = cartItems.some(i => i.product.node.handle === 'revyve-serum');
+          if (hasSerum) { setProducts([]); return; }
+          const serumGid = `gid://shopify/ProductVariant/52265345155354`;
+          const serumUpsell: ShopifyProduct = {
+            node: {
+              id: "gid://external/revyve-serum",
+              title: "Botanical Hair Support Serum",
+              description: "Boost hair growth with our botanical serum",
+              handle: "revyve-serum",
+              vendor: "Revyve",
+              productType: "Hair Care",
+              tags: ["revyve", "serum"],
+              images: { edges: [{ node: { url: "/__l5e/assets-v1/revyve/serum.png", altText: "Serum" } }] },
+              variants: { edges: [{ node: { id: serumGid, title: "Default", price: { amount: "29.00", currencyCode: "USD" }, compareAtPrice: { amount: "49.00", currencyCode: "USD" }, availableForSale: true, selectedOptions: [] } }] },
+              options: [],
+              priceRange: { minVariantPrice: { amount: "29.00", currencyCode: "USD" } },
+            },
+          } as any;
+          // Pull serum image URL from asset pointer at runtime
+          try {
+            const mod = await import("@/assets/revyve/serum.png.asset.json");
+            (serumUpsell.node.images.edges[0].node as any).url = (mod as any).default?.url || (mod as any).url;
+          } catch {}
+          setProducts([serumUpsell]);
+          return;
+        }
         const hasMindItems = cartItems.some(i => i.isExternalProduct && !i.product.node.tags?.includes('ring') && !i.product.node.tags?.includes('cellulift') && !i.product.node.handle?.startsWith('cellulift'));
         const isOnMindPage = window.location.pathname.includes('nike-mind');
         const isOnRingPage = window.location.pathname.includes('ring');
