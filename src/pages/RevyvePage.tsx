@@ -4,11 +4,15 @@ import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import hero from "@/assets/revyve/hero.png.asset.json";
-import detail from "@/assets/revyve/detail.png.asset.json";
-import lifestyle from "@/assets/revyve/lifestyle.png.asset.json";
+import img1 from "@/assets/revyve/main-1.png.asset.json";
+import img2 from "@/assets/revyve/main-2.png.asset.json";
+import img3 from "@/assets/revyve/main-3.png.asset.json";
+import img4 from "@/assets/revyve/main-4.png.asset.json";
+import img5 from "@/assets/revyve/main-5.png.asset.json";
+import img6 from "@/assets/revyve/main-6.png.asset.json";
 
-const IMAGES = [hero.url, detail.url, lifestyle.url];
+const hero = img1;
+const IMAGES = [img1.url, img2.url, img3.url, img4.url, img5.url, img6.url];
 
 const VIDEO_1 = "https://tryspectrumlabs.com/cdn/shop/videos/c/vp/a8cb78e2c2984e65a7df552844756110/a8cb78e2c2984e65a7df552844756110.HD-1080p-7.2Mbps-82531504.mp4?v=0";
 const VIDEO_2 = "https://tryspectrumlabs.com/cdn/shop/videos/c/vp/bab37155e9d14b9281c34c0e3474a1ec/bab37155e9d14b9281c34c0e3474a1ec.HD-1080p-7.2Mbps-82530985.mp4?v=0";
@@ -192,7 +196,7 @@ const RevyvePage = () => {
           <div className="aspect-square rounded-2xl overflow-hidden bg-secondary/40">
             <img src={IMAGES[active]} alt="Revyve Red Light Cap" className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-3 gap-2 mt-2">
+          <div className="grid grid-cols-6 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button key={i} onClick={() => setActive(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${active === i ? "border-foreground" : "border-transparent"}`}>
                 <img src={src} alt="" className="w-full h-full object-cover" />
