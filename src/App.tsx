@@ -29,6 +29,7 @@ import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "./pages/Chanel25MiniPage.tsx";
 import ChanelSneakersPage from "./pages/ChanelSneakersPage.tsx";
 import VomeroPage from "./pages/VomeroPage.tsx";
+import RevyvePage from "./pages/RevyvePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
