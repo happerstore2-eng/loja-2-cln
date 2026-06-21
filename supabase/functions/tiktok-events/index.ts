@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
-const PIXEL_CODE = "D7EHNLBC77U751P3IMJG";
+const PIXEL_CODE = "D8RRVUBC77U2JEPM5B0G";
 const ACCESS_TOKEN = Deno.env.get("TIKTOK_EVENTS_API_TOKEN")!;
 const ENDPOINT = "https://business-api.tiktok.com/open_api/v1.3/event/track/";
 
