@@ -649,7 +649,7 @@ const UpsellCarousel = () => {
         if (isOnRevyvePage || hasRevyveItems) {
           const hasSerum = cartItems.some(i => i.product.node.handle === 'revyve-serum');
           if (hasSerum) { setProducts([]); return; }
-          const serumGid = `gid://shopify/ProductVariant/52265345155354`;
+          const serumGid = `gid://shopify/ProductVariant/59677942480977`;
           const serumUpsell: ShopifyProduct = {
             node: {
               id: "gid://external/revyve-serum",

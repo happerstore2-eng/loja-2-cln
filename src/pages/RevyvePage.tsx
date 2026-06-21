@@ -29,9 +29,9 @@ const CAP_PRICE = 89;
 const SERUM_PRICE = 29;
 const BUNDLE_PRICE = CAP_PRICE + SERUM_PRICE;
 
-// Checkout variant IDs (replace with your store's once available)
-const CAP_VARIANT_ID = "52265345155353";
-const SERUM_VARIANT_ID = "52265345155354";
+// Checkout variant IDs (pantharioficialus.com)
+const CAP_VARIANT_ID = "59677941629009";
+const SERUM_VARIANT_ID = "59677942480977";
 
 const MARQUEE = ["Red light therapy", "Lightweight comfort", "Daily wear design"];
 const MARQUEE_2 = ["Gentle light", "Everyday wear", "Hair care support"];
