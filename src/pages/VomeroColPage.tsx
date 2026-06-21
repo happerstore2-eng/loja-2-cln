@@ -260,6 +260,14 @@ const VomeroColPage = () => {
       currency: "COP",
       contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
     });
+    fireZoomxFbEvent("InitiateCheckout", {
+      value: total,
+      currency: "COP",
+      content_ids: variantIdNow ? [variantIdNow] : undefined,
+      content_name: `Nike Vomero ZoomX ${color.name}`,
+      content_type: "product",
+      num_items: cantidad,
+    });
     setModalOpen(true);
   };
 
