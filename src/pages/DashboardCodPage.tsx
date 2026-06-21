@@ -44,15 +44,19 @@ function parseFecha(s: string): Date | null {
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 type Settings = {
-  productCost: number;
-  deliveryRate: number;
-  adSpendByDate: Record<string, number>;
+  productCost: number;       // custo do produto em BRL por unidade
+  deliveryRate: number;      // % de entrega
+  adSpendByDate: Record<string, number>; // ads em BRL
+  copToBrl: number;          // taxa de conversão COP -> BRL
+  unitPriceCop: number;      // preço unitário em COP (para derivar cantidad quando vier corrompida)
 };
 
 const DEFAULT_SETTINGS: Settings = {
-  productCost: 45000,
+  productCost: 55,
   deliveryRate: 40,
   adSpendByDate: {},
+  copToBrl: 0.0012,
+  unitPriceCop: 249000,
 };
 
 function useSettings() {
@@ -134,13 +138,13 @@ export default function DashboardCodPage() {
       const newOnes = list.filter(o => !seenIds.has(`${o.fecha}|${o.telefono}|${o.total}`));
       if (newOnes.length && seenIds.size > 0) {
         newOnes.forEach(o => {
-          toast.success(`Nova venda — ${fmtBRL(o.total)}`, {
+          toast.success(`Nova venda — ${fmtBRL(o.total * settings.copToBrl)}`, {
             description: `${o.nombre} · ${o.ciudad}`,
           });
           if ("Notification" in window && Notification.permission === "granted") {
             try {
               new Notification("Nova venda COD", {
-                body: `${fmtBRL(o.total)} — ${o.nombre} (${o.ciudad})`,
+                body: `${fmtBRL(o.total * settings.copToBrl)} — ${o.nombre} (${o.ciudad})`,
                 icon: "/cod-icon.svg",
               });
             } catch {}
@@ -198,10 +202,26 @@ export default function DashboardCodPage() {
     };
   }, [load]);
 
+  // Normaliza linhas: se cantidad parecer corrompida (>20 ou 0), deriva do total / preço unitário.
+  // Converte total de COP -> BRL.
+  const normalized = useMemo(() => {
+    const unit = Math.max(1, settings.unitPriceCop);
+    return orders.map((o) => {
+      let qtd = Number(o.cantidad) || 0;
+      const totalCop = Number(o.total) || 0;
+      if (qtd <= 0 || qtd > 20) {
+        const derived = Math.round(totalCop / unit);
+        qtd = Math.max(1, Math.min(10, derived || 1));
+      }
+      const totalBrl = totalCop * settings.copToBrl;
+      return { ...o, cantidad: qtd, totalBrl, totalCop };
+    });
+  }, [orders, settings.copToBrl, settings.unitPriceCop]);
+
   const filtered = useMemo(() => {
     const [a, b] = rangeBounds(range, from, to);
     const ql = q.trim().toLowerCase();
-    return orders.filter(o => {
+    return normalized.filter(o => {
       const d = parseFecha(o.fecha);
       if (a && (!d || d < a)) return false;
       if (b && (!d || d > b)) return false;
@@ -211,12 +231,12 @@ export default function DashboardCodPage() {
       }
       return true;
     });
-  }, [orders, range, from, to, q]);
+  }, [normalized, range, from, to, q]);
 
   const stats = useMemo(() => {
     const pedidos = filtered.length;
     const unidades = filtered.reduce((s, o) => s + o.cantidad, 0);
-    const faturamentoBruto = filtered.reduce((s, o) => s + o.total, 0);
+    const faturamentoBruto = filtered.reduce((s, o) => s + o.totalBrl, 0);
     const taxa = Math.max(0, Math.min(100, settings.deliveryRate)) / 100;
     const faturamentoPrevisto = faturamentoBruto * taxa;
     const custoProduto = unidades * settings.productCost * taxa;
@@ -369,7 +389,7 @@ export default function DashboardCodPage() {
                       <TableCell className="text-slate-300">{o.ciudad}</TableCell>
                       <TableCell className="text-slate-400 text-xs">{o.color} / {o.talla}</TableCell>
                       <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
-                      <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.total)}</TableCell>
+                      <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -392,8 +412,29 @@ export default function DashboardCodPage() {
               <button onClick={() => setShowSettings(false)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
             </div>
 
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label className="text-slate-400 text-xs mb-1 block">Câmbio COP → BRL</Label>
+                <Input
+                  type="number" step="0.0001"
+                  value={settings.copToBrl}
+                  onChange={(e) => setSettings({ ...settings, copToBrl: Number(e.target.value) || 0 })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <Label className="text-slate-400 text-xs mb-1 block">Preço unitário (COP)</Label>
+                <Input
+                  type="number"
+                  value={settings.unitPriceCop}
+                  onChange={(e) => setSettings({ ...settings, unitPriceCop: Number(e.target.value) || 1 })}
+                  className={inputCls}
+                />
+              </div>
+            </div>
+
             <div>
-              <Label className="text-slate-400 text-xs mb-1 block">Custo do produto (Vomero CO) — por unidade</Label>
+              <Label className="text-slate-400 text-xs mb-1 block">Custo do produto (BRL) — por unidade</Label>
               <Input
                 type="number"
                 value={settings.productCost}
