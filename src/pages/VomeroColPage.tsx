@@ -526,13 +526,6 @@ const VomeroColPage = () => {
                 className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
             </div>
 
-            <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Nota (opcional)</label>
-              <textarea maxLength={300} rows={2}
-                value={form.notas} onChange={(e) => setForm({ ...form, notas: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-            </div>
-
             <button
               type="submit"
               disabled={submitting}
