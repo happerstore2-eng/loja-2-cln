@@ -225,9 +225,27 @@ const VomeroColPage = () => {
       if (error || (data && (data as any).error)) {
         throw new Error(error?.message || (data as any).error || "Error");
       }
+      const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
+      // FB + TikTok principal + Pinterest
+      trackPurchase({
+        value: total,
+        currency: "COP",
+        numItems: cantidad,
+        contentIds: variantId ? [variantId] : undefined,
+        contentName: `Nike Vomero ZoomX ${color.name}`,
+        orderId: orderId ? String(orderId) : undefined,
+      });
+      // Pixel ZoomX dedicado
+      fireZoomxEvent("CompletePayment", {
+        value: total,
+        currency: "COP",
+        contents: variantId ? [{ content_id: variantId, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+        order_id: orderId ? String(orderId) : undefined,
+      });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
+
     } catch (err: any) {
       toast.error("No pudimos registrar tu pedido. Intenta de nuevo.");
     } finally {
