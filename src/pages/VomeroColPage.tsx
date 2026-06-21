@@ -28,8 +28,8 @@ const COLORS = [
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "todo-negro", name: "Todo Negro", swatch: "#111111", img: allBlack.url },
-  { id: "negro-suela-blanca", name: "Negro Suela Blanca", swatch: "#f3ead3", img: blackCream.url },
   { id: "negro-rayas-blanca", name: "Negro Rayas Blanca", swatch: "#f5f5f5", img: blackWhite.url },
+  { id: "negro-suela-blanca", name: "Negro Suela Blanca", swatch: "#f3ead3", img: blackCream.url },
 ];
 
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
@@ -47,13 +47,13 @@ const VARIANT_IDS: Record<string, Record<string, string>> = {
     "36": "596806", "37": "596807", "38": "596808", "39": "596809",
     "40": "596810", "41": "596811", "42": "596812", "43": "596813",
   },
-  "Negro Suela Blanca": {
-    "36": "596814", "37": "596815", "38": "596816", "39": "596817",
-    "40": "596818", "41": "596819", "42": "596820", "43": "596821",
-  },
   "Negro Rayas Blanca": {
     "36": "596822", "37": "596823", "38": "596824", "39": "596825",
     "40": "596826", "41": "596827", "42": "596828", "43": "596829",
+  },
+  "Negro Suela Blanca": {
+    "36": "596814", "37": "596815", "38": "596816", "39": "596817",
+    "40": "596818", "41": "596819", "42": "596820", "43": "596821",
   },
 };
 
