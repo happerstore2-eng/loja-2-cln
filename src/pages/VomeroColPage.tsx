@@ -121,7 +121,7 @@ const VomeroColPage = () => {
   if (done) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <Header showCart={false} hideHomeLink />
+        <HeaderCO />
         <div className="flex items-center justify-center px-4 py-20">
           <div className="max-w-md w-full text-center bg-card border border-border rounded-2xl p-8 shadow-lg">
             <div className="w-16 h-16 mx-auto rounded-full bg-green-600 text-white flex items-center justify-center mb-4">
@@ -139,14 +139,14 @@ const VomeroColPage = () => {
             <p className="mt-6 text-xs text-muted-foreground">Pago 100% contra entrega · Envío gratis a toda Colombia</p>
           </div>
         </div>
-        <Footer />
+        <FooterCO />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header showCart={false} hideHomeLink />
+      <HeaderCO />
 
       {/* Promo bar */}
       <div className="bg-green-600 text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
@@ -457,7 +457,7 @@ const VomeroColPage = () => {
         </div>
       </section>
 
-      <Footer />
+      <FooterCO />
 
       {/* Order modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
