@@ -212,6 +212,31 @@ const VomeroColPage = () => {
       .catch((e) => console.warn("[TikTok ZoomX CAPI event] failed", e));
   };
 
+  // Dispara evento somente no Facebook Pixel ZoomX (browser + CAPI)
+  const ZOOMX_FB_PIXEL_ID = "2321354768366677";
+  const fireZoomxFbEvent = (eventName: string, customData: Record<string, any> = {}, eventId?: string) => {
+    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    try {
+      const w = window as any;
+      if (w.fbq && typeof w.fbq === "function") {
+        w.fbq("trackSingle", ZOOMX_FB_PIXEL_ID, eventName, customData, { eventID: eid });
+      }
+    } catch (e) {
+      console.warn("[FB ZoomX pixel event] failed", e);
+    }
+    supabase.functions
+      .invoke("fb-conversions-zoomx", {
+        body: {
+          event_name: eventName,
+          event_id: eid,
+          event_source_url: window.location.href,
+          user_data: {},
+          custom_data: customData,
+        },
+      })
+      .catch((e) => console.warn("[FB ZoomX CAPI event] failed", e));
+  };
+
   const color = COLORS[colorIdx];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
