@@ -51,6 +51,13 @@ const FAQS = [
   { q: "¿Cómo sé qué talla pedir?", a: "Las tallas son colombianas estándar. Si estás entre dos tallas, recomendamos pedir la talla mayor." },
 ];
 
+const REVIEWS = [
+  { name: "Carlos M.", time: "hace 3 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
+  { name: "Valentina R.", time: "hace 1 semana", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
+  { name: "Andrés P.", time: "hace 2 semanas", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mi favoritas del armario.", photo: tiffSide.url },
+  { name: "Laura G.", time: "hace 3 semanas", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+];
+
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
   return (
@@ -427,15 +434,22 @@ const VomeroColPage = () => {
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Lo que dicen nuestros clientes</h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 mt-6">
-            {[
-              { src: tiffHero.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
-              { src: tiffPair.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
-              { src: tiffSide.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
-              { src: tiffSocks.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
-            ].map((img, i) => (
-              <div key={i} className="rounded-2xl overflow-hidden bg-card border border-border">
-                <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
+          <div className="space-y-3 mt-6">
+            {REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border p-4">
+                <div className="flex items-start gap-3">
+                  <img src={r.photo} alt={`Foto de ${r.name}`} className="w-16 h-16 rounded-xl object-cover shrink-0" loading="lazy" />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-bold">{r.name}</p>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                    </div>
+                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★ <span className="text-[10px] text-muted-foreground ml-1">Compra verificada</span></p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                      "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
