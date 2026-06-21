@@ -143,7 +143,33 @@ const VomeroColPage = () => {
       .catch((e) => console.warn("[TikTok ZoomX CAPI] failed", e));
   }, []);
 
-
+  // Dispara evento somente no pixel ZoomX (browser + CAPI)
+  const fireZoomxEvent = (eventName: string, properties: Record<string, any> = {}, eventId?: string) => {
+    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    try {
+      const w = window as any;
+      if (w.ttq && typeof w.ttq.instance === "function") {
+        const inst = w.ttq.instance("D8RU6SRC77U5NRSHL22G");
+        if (inst && typeof inst.track === "function") {
+          inst.track(eventName, properties, { event_id: eid });
+        }
+      }
+    } catch (e) {
+      console.warn("[TikTok ZoomX pixel event] failed", e);
+    }
+    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
+    supabase.functions
+      .invoke("tiktok-events-zoomx", {
+        body: {
+          event_name: eventName,
+          event_id: eid,
+          event_source_url: window.location.href,
+          user_data: ttp ? { ttp } : {},
+          properties,
+        },
+      })
+      .catch((e) => console.warn("[TikTok ZoomX CAPI event] failed", e));
+  };
 
   const color = COLORS[colorIdx];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
@@ -154,8 +180,23 @@ const VomeroColPage = () => {
       document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    const variantIdNow = getVariantId(color.name, talla);
+    // FB + TikTok principal (helper) + Pinterest
+    trackInitiateCheckout({
+      value: total,
+      currency: "COP",
+      numItems: cantidad,
+      contentIds: variantIdNow ? [variantIdNow] : undefined,
+    });
+    // Pixel ZoomX dedicado
+    fireZoomxEvent("InitiateCheckout", {
+      value: total,
+      currency: "COP",
+      contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+    });
     setModalOpen(true);
   };
+
 
   const variantId = getVariantId(color.name, talla);
 
