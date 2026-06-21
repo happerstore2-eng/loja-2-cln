@@ -412,8 +412,29 @@ export default function DashboardCodPage() {
               <button onClick={() => setShowSettings(false)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
             </div>
 
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label className="text-slate-400 text-xs mb-1 block">Câmbio COP → BRL</Label>
+                <Input
+                  type="number" step="0.0001"
+                  value={settings.copToBrl}
+                  onChange={(e) => setSettings({ ...settings, copToBrl: Number(e.target.value) || 0 })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <Label className="text-slate-400 text-xs mb-1 block">Preço unitário (COP)</Label>
+                <Input
+                  type="number"
+                  value={settings.unitPriceCop}
+                  onChange={(e) => setSettings({ ...settings, unitPriceCop: Number(e.target.value) || 1 })}
+                  className={inputCls}
+                />
+              </div>
+            </div>
+
             <div>
-              <Label className="text-slate-400 text-xs mb-1 block">Custo do produto (Vomero CO) — por unidade</Label>
+              <Label className="text-slate-400 text-xs mb-1 block">Custo do produto (BRL) — por unidade</Label>
               <Input
                 type="number"
                 value={settings.productCost}
