@@ -24,7 +24,7 @@ const COLORS = [
   { id: "negro-blanco", name: "Negro / Blanco", swatch: "#f5f5f5", img: blackWhite.url },
 ];
 
-const SIZES = ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];
+const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
 
 const DEPARTAMENTOS = [
   "Amazonas","Antioquia","Arauca","Atlántico","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca",
