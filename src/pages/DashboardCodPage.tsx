@@ -389,7 +389,7 @@ export default function DashboardCodPage() {
                       <TableCell className="text-slate-300">{o.ciudad}</TableCell>
                       <TableCell className="text-slate-400 text-xs">{o.color} / {o.talla}</TableCell>
                       <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
-                      <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.total)}</TableCell>
+                      <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
