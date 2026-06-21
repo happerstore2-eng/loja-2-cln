@@ -43,13 +43,6 @@ const DEPARTAMENTOS = [
   "Sucre","Tolima","Valle del Cauca","Vaupés","Vichada",
 ];
 
-const REVIEWS = [
-  { name: "Andrés M.", city: "Bogotá", text: "Llegaron en 3 días, súper cómodos. La amortiguación ZoomX es brutal." },
-  { name: "Camila R.", city: "Medellín", text: "Pagué al recibir, todo perfecto. Los uso para caminar y entrenar." },
-  { name: "Juan D.", city: "Cali", text: "Calidad altísima por el precio. Me llegó la talla exacta." },
-  { name: "Laura P.", city: "Barranquilla", text: "Hermosos, livianos y muy bien terminados. Repetiré color." },
-];
-
 const FAQS = [
   { q: "¿Cómo funciona el pago contra entrega?", a: "Realizas tu pedido sin pagar nada por adelantado. Pagas en efectivo al transportador cuando recibas el producto en tu domicilio." },
   { q: "¿En cuánto tiempo llega?", a: "Entregamos en aproximadamente 3 días hábiles a nivel nacional. En zonas rurales puede tardar de 4 a 6 días hábiles." },
