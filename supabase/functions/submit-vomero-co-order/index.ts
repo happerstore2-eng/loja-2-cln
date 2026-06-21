@@ -1,0 +1,75 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+
+const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
+const SHEET_NAME = "Pedidos";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  try {
+    const body = await req.json();
+    const required = ["nombre", "telefono", "departamento", "ciudad", "direccion", "color", "talla"];
+    for (const k of required) {
+      if (!body?.[k] || String(body[k]).trim().length === 0) {
+        return new Response(JSON.stringify({ error: `Campo requerido: ${k}` }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+
+    const cantidad = Math.max(1, Math.min(10, parseInt(body.cantidad ?? "1", 10) || 1));
+    const total = 249000 * cantidad;
+    const fecha = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
+
+    const row = [
+      fecha,
+      String(body.nombre).slice(0, 120),
+      String(body.telefono).slice(0, 40),
+      String(body.email ?? "").slice(0, 160),
+      String(body.departamento).slice(0, 80),
+      String(body.ciudad).slice(0, 80),
+      String(body.direccion).slice(0, 300),
+      String(body.color).slice(0, 60),
+      String(body.talla).slice(0, 20),
+      cantidad,
+      total,
+    ];
+
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    const GS_KEY = Deno.env.get("GOOGLE_SHEETS_API_KEY");
+    if (!LOVABLE_API_KEY || !GS_KEY) {
+      return new Response(JSON.stringify({ error: "Misconfigured server" }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:K:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "X-Connection-Api-Key": GS_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ values: [row] }),
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      console.error("Sheets append failed", res.status, text);
+      return new Response(JSON.stringify({ error: "No se pudo registrar el pedido" }), {
+        status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(JSON.stringify({ ok: true, total }), {
+      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    console.error(e);
+    return new Response(JSON.stringify({ error: "Error inesperado" }), {
+      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
