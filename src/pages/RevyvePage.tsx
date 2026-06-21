@@ -386,13 +386,21 @@ const RevyvePage = () => {
               <span className="text-xs text-muted-foreground">4.9/5 · 2,418 reviews</span>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-4 mt-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
             {REVIEWS.map((r) => (
-              <div key={r.name} className="bg-background rounded-2xl border border-border p-5">
-                <p className="text-amber-500 text-sm">★★★★★</p>
-                <p className="font-bold text-sm mt-2">{r.title}</p>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">"{r.text}"</p>
-                <p className="text-xs font-semibold mt-3">— {r.name}</p>
+              <div key={r.name} className="bg-background rounded-2xl border border-border overflow-hidden flex flex-col">
+                <div className="aspect-square bg-secondary">
+                  <img src={r.image} alt={`${r.name} before and after`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <p className="text-amber-500 text-sm">★★★★★</p>
+                    <p className="text-[10px] uppercase tracking-wider text-red-600 font-semibold">{r.days}</p>
+                  </div>
+                  <p className="font-bold text-sm mt-2">{r.title}</p>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed flex-1">"{r.text}"</p>
+                  <p className="text-xs font-semibold mt-3">— {r.name}</p>
+                </div>
               </div>
             ))}
           </div>
