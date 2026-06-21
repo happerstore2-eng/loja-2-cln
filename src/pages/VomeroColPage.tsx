@@ -6,14 +6,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
+import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
 import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
+import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
+import detailZoomx from "@/assets/vomero-co/detail-zoomx.jpg.asset.json";
+import soleDetail from "@/assets/vomero-co/sole-detail.jpg.asset.json";
 import tiffHero from "@/assets/vomero-co/tiff-hero.jpg.asset.json";
-import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
 import tiffPair from "@/assets/vomero-co/tiff-pair.jpg.asset.json";
+import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
 import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
 
 const PRICE = 249000;
@@ -22,7 +26,7 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS = [
-  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: tiffHero.url },
+  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco / Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "negro-total", name: "Negro Total", swatch: "#111111", img: allBlack.url },
   { id: "blanco-verde-neon", name: "Blanco / Verde Neón", swatch: "#c6ff3a", img: whiteVolt.url },
@@ -37,13 +41,6 @@ const DEPARTAMENTOS = [
   "Cesar","Chocó","Córdoba","Cundinamarca","Bogotá D.C.","Guainía","Guaviare","Huila","La Guajira","Magdalena",
   "Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander",
   "Sucre","Tolima","Valle del Cauca","Vaupés","Vichada",
-];
-
-const REVIEWS = [
-  { name: "Andrés M.", city: "Bogotá", text: "Llegaron en 3 días, súper cómodos. La amortiguación ZoomX es brutal." },
-  { name: "Camila R.", city: "Medellín", text: "Pagué al recibir, todo perfecto. Los uso para caminar y entrenar." },
-  { name: "Juan D.", city: "Cali", text: "Calidad altísima por el precio. Me llegó la talla exacta." },
-  { name: "Laura P.", city: "Barranquilla", text: "Hermosos, livianos y muy bien terminados. Repetiré color." },
 ];
 
 const FAQS = [
@@ -320,7 +317,7 @@ const VomeroColPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffPair.url} alt="Nike Vomero ZoomX par completo" className="w-full h-full object-cover" loading="lazy" />
+              <img src={beachPair.url} alt="Nike Vomero ZoomX par completo" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Premium</p>
@@ -371,13 +368,13 @@ const VomeroColPage = () => {
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffSide.url} alt="Detalle lateral de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
+              <img src={detailZoomx.url} alt="Detalle lateral de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffSocks.url} alt="Nike Vomero ZoomX en uso" className="w-full h-full object-cover" loading="lazy" />
+              <img src={soleDetail.url} alt="Nike Vomero ZoomX en uso" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Construcción</p>
@@ -430,15 +427,15 @@ const VomeroColPage = () => {
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Lo que dicen nuestros clientes</h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3 mt-6">
-            {REVIEWS.map((r) => (
-              <div key={r.name} className="bg-card border border-border rounded-2xl p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground">{r.city}</span>
-                </div>
-                <p className="text-amber-500 text-xs mt-0.5">★★★★★</p>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-1">"{r.text}"</p>
+          <div className="grid grid-cols-2 gap-3 mt-6">
+            {[
+              { src: tiffHero.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffPair.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffSide.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+              { src: tiffSocks.url, alt: "Depoimento de cliente con Nike Vomero ZoomX" },
+            ].map((img, i) => (
+              <div key={i} className="rounded-2xl overflow-hidden bg-card border border-border">
+                <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
               </div>
             ))}
           </div>
