@@ -427,6 +427,7 @@ export function buildCheckoutPermalink(
   const hasCelluLiftProduct = items.some(item => item.handle?.startsWith('cellulift'));
   const hasCelluLiftJpProduct = items.some(item => item.handle?.endsWith('-jp') && item.handle?.startsWith('cellulift'));
   const hasVomeroProduct = items.some(item => item.handle?.startsWith('vomero'));
+  const hasRevyveProduct = items.some(item => item.handle?.startsWith('revyve-'));
 
 
   // Shipping Protection, Ultra Max Insoles and 6x Cloud Comfort Socks
@@ -460,9 +461,9 @@ export function buildCheckoutPermalink(
   // - Other MND-001/002 + shipping/insoles/socks upsell → pantharisportus.com
   // - Default → ptgbrg-4e
   let domain: string;
-  if (hasOtherMndProduct || hasVomeroProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct)) {
+  if (hasOtherMndProduct || hasVomeroProduct || (hasPantharSportsForcedItem && !hasMndBlueProduct && !hasCloudMaxProduct && !hasChuntaProduct && !hasCelluLiftProduct && !hasRevyveProduct)) {
     domain = 'pantharisportus.com';
-  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct || hasChanelProduct) {
+  } else if (hasMndBlueProduct || hasCloudMaxProduct || hasChuntaProduct || hasCelluLiftProduct || hasChanelProduct || hasRevyveProduct) {
     domain = 'pantharioficialus.com';
   } else {
     domain = CHECKOUT_STORE_DOMAIN;
