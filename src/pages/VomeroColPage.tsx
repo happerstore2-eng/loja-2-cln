@@ -9,6 +9,9 @@ import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
+import detailZoomx from "@/assets/vomero-co/detail-zoomx.jpg.asset.json";
+import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
+import soleDetail from "@/assets/vomero-co/sole-detail.jpg.asset.json";
 
 const PRICE = 249000;
 const COMPARE = 780000;
@@ -16,13 +19,14 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS = [
+  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco / Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "negro-total", name: "Negro Total", swatch: "#111111", img: allBlack.url },
   { id: "blanco-verde-neon", name: "Blanco / Verde Neón", swatch: "#c6ff3a", img: whiteVolt.url },
   { id: "negro-crema", name: "Negro / Crema", swatch: "#f3ead3", img: blackCream.url },
-  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "negro-blanco", name: "Negro / Blanco", swatch: "#f5f5f5", img: blackWhite.url },
 ];
+
 
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
 
