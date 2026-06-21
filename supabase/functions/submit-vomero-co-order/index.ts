@@ -22,11 +22,10 @@ Deno.serve(async (req) => {
     const total = 249000 * cantidad;
     const fecha = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
 
+    const nombreCompleto = `${String(body.nombres).trim()} ${String(body.apellidos ?? "").trim()}`.trim();
     const row = [
       fecha,
-      String(body.nombres).slice(0, 80),
-      String(body.apellidos ?? "").slice(0, 80),
-      String(body.cedula ?? "").slice(0, 20),
+      nombreCompleto.slice(0, 160),
       String(body.telefono).slice(0, 40),
       String(body.email ?? "").slice(0, 160),
       String(body.departamento).slice(0, 80),
@@ -36,7 +35,6 @@ Deno.serve(async (req) => {
       String(body.talla).slice(0, 20),
       cantidad,
       total,
-      String(body.notas ?? "").slice(0, 300),
     ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -47,7 +45,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:N:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:K:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
     const res = await fetch(url, {
       method: "POST",
       headers: {
