@@ -3,8 +3,8 @@ import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sp
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { HeaderCO } from "@/components/HeaderCO";
+import { FooterCO } from "@/components/FooterCO";
 
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
