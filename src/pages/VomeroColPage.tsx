@@ -70,8 +70,8 @@ const VomeroColPage = () => {
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({
-    nombres: "", apellidos: "", cedula: "", telefono: "", email: "",
-    departamento: "", ciudad: "", direccion: "", notas: "",
+    nombres: "", apellidos: "", telefono: "",
+    departamento: "", ciudad: "", direccion: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
