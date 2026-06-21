@@ -107,6 +107,9 @@ export function trackPageView() {
   if (typeof window.fbq === "function") {
     window.fbq("track", "PageView", {}, { eventID: eventId });
   }
+  if (window.ttq && typeof window.ttq.page === "function") {
+    window.ttq.page();
+  }
   if (window.ttq && typeof window.ttq.track === "function") {
     window.ttq.track("Pageview", {}, { event_id: eventId });
   }
