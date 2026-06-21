@@ -17,6 +17,7 @@ import rev3 from "@/assets/revyve/review-3.png.asset.json";
 import rev4 from "@/assets/revyve/review-4.png.asset.json";
 import rev5 from "@/assets/revyve/review-5.png.asset.json";
 import rev6 from "@/assets/revyve/review-6.png.asset.json";
+import serumImg from "@/assets/revyve/serum.png.asset.json";
 
 const hero = img1;
 const IMAGES = [img1.url, img2.url, img3.url, img4.url, img5.url, img6.url];
