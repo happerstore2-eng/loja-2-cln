@@ -9,7 +9,6 @@ import { FooterCO } from "@/components/FooterCO";
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
-import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
 import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
