@@ -138,13 +138,13 @@ export default function DashboardCodPage() {
       const newOnes = list.filter(o => !seenIds.has(`${o.fecha}|${o.telefono}|${o.total}`));
       if (newOnes.length && seenIds.size > 0) {
         newOnes.forEach(o => {
-          toast.success(`Nova venda — ${fmtBRL(o.total)}`, {
+          toast.success(`Nova venda — ${fmtBRL(o.total * settings.copToBrl)}`, {
             description: `${o.nombre} · ${o.ciudad}`,
           });
           if ("Notification" in window && Notification.permission === "granted") {
             try {
               new Notification("Nova venda COD", {
-                body: `${fmtBRL(o.total)} — ${o.nombre} (${o.ciudad})`,
+                body: `${fmtBRL(o.total * settings.copToBrl)} — ${o.nombre} (${o.ciudad})`,
                 icon: "/cod-icon.svg",
               });
             } catch {}
