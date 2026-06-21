@@ -44,15 +44,19 @@ function parseFecha(s: string): Date | null {
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 type Settings = {
-  productCost: number;
-  deliveryRate: number;
-  adSpendByDate: Record<string, number>;
+  productCost: number;       // custo do produto em BRL por unidade
+  deliveryRate: number;      // % de entrega
+  adSpendByDate: Record<string, number>; // ads em BRL
+  copToBrl: number;          // taxa de conversão COP -> BRL
+  unitPriceCop: number;      // preço unitário em COP (para derivar cantidad quando vier corrompida)
 };
 
 const DEFAULT_SETTINGS: Settings = {
-  productCost: 45000,
+  productCost: 55,
   deliveryRate: 40,
   adSpendByDate: {},
+  copToBrl: 0.0012,
+  unitPriceCop: 249000,
 };
 
 function useSettings() {
