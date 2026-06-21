@@ -28,8 +28,8 @@ const COLORS = [
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "todo-negro", name: "Todo Negro", swatch: "#111111", img: allBlack.url },
-  { id: "negro-suela-blanca", name: "Negro Suela Blanca", swatch: "#f3ead3", img: blackCream.url },
   { id: "negro-rayas-blanca", name: "Negro Rayas Blanca", swatch: "#f5f5f5", img: blackWhite.url },
+  { id: "negro-suela-blanca", name: "Negro Suela Blanca", swatch: "#f3ead3", img: blackCream.url },
 ];
 
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
