@@ -51,6 +51,13 @@ const FAQS = [
   { q: "¿Cómo sé qué talla pedir?", a: "Las tallas son colombianas estándar. Si estás entre dos tallas, recomendamos pedir la talla mayor." },
 ];
 
+const REVIEWS = [
+  { name: "Carlos M.", time: "hace 3 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
+  { name: "Valentina R.", time: "hace 1 semana", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
+  { name: "Andrés P.", time: "hace 2 semanas", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mi favoritas del armario.", photo: tiffSide.url },
+  { name: "Laura G.", time: "hace 3 semanas", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+];
+
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
   return (
