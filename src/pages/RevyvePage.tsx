@@ -11,6 +11,13 @@ import img4 from "@/assets/revyve/main-4.png.asset.json";
 import img5 from "@/assets/revyve/main-5.png.asset.json";
 import img6 from "@/assets/revyve/main-6.png.asset.json";
 
+import rev1 from "@/assets/revyve/review-1.png.asset.json";
+import rev2 from "@/assets/revyve/review-2.png.asset.json";
+import rev3 from "@/assets/revyve/review-3.png.asset.json";
+import rev4 from "@/assets/revyve/review-4.png.asset.json";
+import rev5 from "@/assets/revyve/review-5.png.asset.json";
+import rev6 from "@/assets/revyve/review-6.png.asset.json";
+
 const hero = img1;
 const IMAGES = [img1.url, img2.url, img3.url, img4.url, img5.url, img6.url];
 
@@ -29,9 +36,12 @@ const MARQUEE = ["Red light therapy", "Lightweight comfort", "Daily wear design"
 const MARQUEE_2 = ["Gentle light", "Everyday wear", "Hair care support"];
 
 const REVIEWS = [
-  { name: "Ricardo M.", title: "Worth It", text: "Honestly, I just throw it on for about 20 minutes while I'm chilling watching TV. That's it. After a few months, I started noticing real changes, and now my hair actually looks full again." },
-  { name: "Mark T.", title: "Didn't Expect This", text: "I was honestly skeptical at first. I've tried a bunch of stuff before and nothing really stuck. But after using it consistently for a few months, I started noticing less shedding and my hair looking thicker. It just feels healthier overall." },
-  { name: "Ben R.", title: "Super Easy", text: "I use it while I'm relaxing at night, usually just watching TV or scrolling on my phone. It's become part of my routine without even thinking about it. A few months in, I could actually see the difference especially around my hairline." },
+  { name: "Ricardo M.", title: "Worth It", days: "Day 1 → Day 90", text: "Honestly, I just throw it on for about 20 minutes while I'm chilling watching TV. That's it. After a few months, I started noticing real changes, and now my hair actually looks full again.", image: rev1.url },
+  { name: "Mark T.", title: "Didn't Expect This", days: "Day 1 → Day 40", text: "I was honestly skeptical at first. I've tried a bunch of stuff before and nothing really stuck. But after using it consistently, I started noticing less shedding and my hair looking thicker.", image: rev2.url },
+  { name: "Ben R.", title: "Super Easy", days: "Day 1 → Day 82", text: "I use it while I'm relaxing at night, usually just watching TV or scrolling on my phone. It's become part of my routine without even thinking about it. A few months in, I could actually see the difference especially around my hairline.", image: rev3.url },
+  { name: "Marcus J.", title: "Real Difference", days: "Day 1 → Day 90", text: "I've been using it consistently and the change in density is unreal. My barber even noticed and asked what I was doing differently.", image: rev4.url },
+  { name: "Sarah L.", title: "My Part Filled In", days: "Day 1 → Day 90", text: "I noticed my part getting wider over the past year and started panicking. After 3 months with the cap, it's visibly filled in. So relieved.", image: rev5.url },
+  { name: "Emily K.", title: "Worth Every Penny", days: "Day 1 → Day 90", text: "Was losing hair after pregnancy and nothing worked. This cap was the only thing that actually helped me regain density on the crown.", image: rev6.url },
 ];
 
 const COMPARISONS = [
@@ -376,13 +386,21 @@ const RevyvePage = () => {
               <span className="text-xs text-muted-foreground">4.9/5 · 2,418 reviews</span>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-4 mt-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
             {REVIEWS.map((r) => (
-              <div key={r.name} className="bg-background rounded-2xl border border-border p-5">
-                <p className="text-amber-500 text-sm">★★★★★</p>
-                <p className="font-bold text-sm mt-2">{r.title}</p>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">"{r.text}"</p>
-                <p className="text-xs font-semibold mt-3">— {r.name}</p>
+              <div key={r.name} className="bg-background rounded-2xl border border-border overflow-hidden flex flex-col">
+                <div className="aspect-square bg-secondary">
+                  <img src={r.image} alt={`${r.name} before and after`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <p className="text-amber-500 text-sm">★★★★★</p>
+                    <p className="text-[10px] uppercase tracking-wider text-red-600 font-semibold">{r.days}</p>
+                  </div>
+                  <p className="font-bold text-sm mt-2">{r.title}</p>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed flex-1">"{r.text}"</p>
+                  <p className="text-xs font-semibold mt-3">— {r.name}</p>
+                </div>
               </div>
             ))}
           </div>
