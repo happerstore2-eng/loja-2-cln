@@ -8,7 +8,7 @@ Deno.serve(async (req) => {
 
   try {
     const body = await req.json();
-    const required = ["nombre", "telefono", "departamento", "ciudad", "direccion", "color", "talla"];
+    const required = ["nombres", "telefono", "departamento", "ciudad", "direccion", "color", "talla"];
     for (const k of required) {
       if (!body?.[k] || String(body[k]).trim().length === 0) {
         return new Response(JSON.stringify({ error: `Campo requerido: ${k}` }), {
@@ -24,7 +24,9 @@ Deno.serve(async (req) => {
 
     const row = [
       fecha,
-      String(body.nombre).slice(0, 120),
+      String(body.nombres).slice(0, 80),
+      String(body.apellidos ?? "").slice(0, 80),
+      String(body.cedula ?? "").slice(0, 20),
       String(body.telefono).slice(0, 40),
       String(body.email ?? "").slice(0, 160),
       String(body.departamento).slice(0, 80),
@@ -34,6 +36,7 @@ Deno.serve(async (req) => {
       String(body.talla).slice(0, 20),
       cantidad,
       total,
+      String(body.notas ?? "").slice(0, 300),
     ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -44,7 +47,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:K:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:N:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
     const res = await fetch(url, {
       method: "POST",
       headers: {

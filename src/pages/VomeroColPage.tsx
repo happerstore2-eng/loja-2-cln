@@ -1,17 +1,20 @@
 import { useMemo, useState } from "react";
-import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown } from "lucide-react";
+import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
 import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
 import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
-import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
-import detailZoomx from "@/assets/vomero-co/detail-zoomx.jpg.asset.json";
-import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
-import soleDetail from "@/assets/vomero-co/sole-detail.jpg.asset.json";
+import tiffHero from "@/assets/vomero-co/tiff-hero.jpg.asset.json";
+import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
+import tiffPair from "@/assets/vomero-co/tiff-pair.jpg.asset.json";
+import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
 
 const PRICE = 249000;
 const COMPARE = 780000;
@@ -19,14 +22,13 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS = [
-  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: whiteTiffany.url },
+  { id: "blanco-tiffany", name: "Blanco / Tiffany", swatch: "#7de7d7", img: tiffHero.url },
   { id: "blanco-dorado", name: "Blanco / Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "negro-total", name: "Negro Total", swatch: "#111111", img: allBlack.url },
   { id: "blanco-verde-neon", name: "Blanco / Verde Neón", swatch: "#c6ff3a", img: whiteVolt.url },
   { id: "negro-crema", name: "Negro / Crema", swatch: "#f3ead3", img: blackCream.url },
   { id: "negro-blanco", name: "Negro / Blanco", swatch: "#f5f5f5", img: blackWhite.url },
 ];
-
 
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
 
@@ -46,7 +48,7 @@ const REVIEWS = [
 
 const FAQS = [
   { q: "¿Cómo funciona el pago contra entrega?", a: "Realizas tu pedido sin pagar nada por adelantado. Pagas en efectivo al transportador cuando recibas el producto en tu domicilio." },
-  { q: "¿En cuánto tiempo llega?", a: "Entregamos en 2 a 5 días hábiles en las principales ciudades y de 4 a 8 días hábiles en zonas rurales." },
+  { q: "¿En cuánto tiempo llega?", a: "Entregamos en aproximadamente 3 días hábiles a nivel nacional. En zonas rurales puede tardar de 4 a 6 días hábiles." },
   { q: "¿Puedo cambiar la talla?", a: "Sí. Tienes 7 días para solicitar cambio de talla sin costo si el producto no ha sido usado." },
   { q: "¿El envío tiene costo?", a: "El envío es GRATIS a toda Colombia." },
   { q: "¿Cómo sé qué talla pedir?", a: "Las tallas son colombianas estándar. Si estás entre dos tallas, recomendamos pedir la talla mayor." },
@@ -69,8 +71,10 @@ const VomeroColPage = () => {
   const [colorIdx, setColorIdx] = useState(0);
   const [talla, setTalla] = useState<string | null>(null);
   const [cantidad, setCantidad] = useState(1);
+  const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({
-    nombre: "", telefono: "", email: "", departamento: "", ciudad: "", direccion: "", notas: "",
+    nombres: "", apellidos: "", cedula: "", telefono: "", email: "",
+    departamento: "", ciudad: "", direccion: "", notas: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -78,18 +82,18 @@ const VomeroColPage = () => {
   const color = COLORS[colorIdx];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
-  const scrollToForm = () => {
-    document.getElementById("order-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const openOrder = () => {
+    if (!talla) {
+      toast.error("Selecciona una talla primero");
+      document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setModalOpen(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!talla) {
-      toast.error("Selecciona una talla");
-      document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    if (!form.nombre || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
+    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
       toast.error("Completa todos los campos requeridos");
       return;
     }
@@ -98,6 +102,7 @@ const VomeroColPage = () => {
       const { data, error } = await supabase.functions.invoke("submit-vomero-co-order", {
         body: {
           ...form,
+          nombre: `${form.nombres} ${form.apellidos}`.trim(),
           color: color.name,
           talla,
           cantidad,
@@ -107,6 +112,7 @@ const VomeroColPage = () => {
         throw new Error(error?.message || (data as any).error || "Error");
       }
       setDone(true);
+      setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       toast.error("No pudimos registrar tu pedido. Intenta de nuevo.");
@@ -117,37 +123,38 @@ const VomeroColPage = () => {
 
   if (done) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
-        <div className="max-w-md w-full text-center bg-card border border-border rounded-2xl p-8 shadow-lg">
-          <div className="w-16 h-16 mx-auto rounded-full bg-green-600 text-white flex items-center justify-center mb-4">
-            <Check className="w-8 h-8" />
+      <div className="min-h-screen bg-background text-foreground">
+        <Header showCart={false} hideHomeLink />
+        <div className="flex items-center justify-center px-4 py-20">
+          <div className="max-w-md w-full text-center bg-card border border-border rounded-2xl p-8 shadow-lg">
+            <div className="w-16 h-16 mx-auto rounded-full bg-green-600 text-white flex items-center justify-center mb-4">
+              <Check className="w-8 h-8" />
+            </div>
+            <h1 className="text-2xl font-bold">¡Pedido confirmado!</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Recibimos tu pedido de <strong>Nike Vomero ZoomX · {color.name} · Talla {talla}</strong>.
+              Te contactaremos por WhatsApp al <strong>{form.telefono}</strong> para confirmar la entrega.
+            </p>
+            <p className="mt-4 text-base font-semibold">Total a pagar al recibir: {formatCOP(total)}</p>
+            <p className="mt-2 text-sm text-green-700 font-semibold flex items-center justify-center gap-1">
+              <Clock className="w-4 h-4" /> Recibe en aprox. 3 días hábiles
+            </p>
+            <p className="mt-6 text-xs text-muted-foreground">Pago 100% contra entrega · Envío gratis a toda Colombia</p>
           </div>
-          <h1 className="text-2xl font-bold">¡Pedido confirmado!</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Recibimos tu pedido de <strong>Nike Vomero ZoomX · {color.name} · Talla {talla}</strong>.
-            Te contactaremos por WhatsApp al <strong>{form.telefono}</strong> para confirmar la entrega.
-          </p>
-          <p className="mt-4 text-base font-semibold">Total a pagar al recibir: {formatCOP(total)}</p>
-          <p className="mt-6 text-xs text-muted-foreground">Pago 100% contra entrega · Envío gratis a toda Colombia</p>
         </div>
+        <Footer />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Top bar */}
-      <div className="bg-foreground text-background text-[11px] sm:text-xs text-center py-2 tracking-[0.18em] uppercase">
-        🇨🇴 Pago Contra Entrega · Envío Gratis a Toda Colombia
-      </div>
+      <Header showCart={false} hideHomeLink />
 
-      {/* Minimal brand bar — no nav, no cart */}
-      <header className="border-b border-border">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <span className="font-display font-bold text-lg tracking-tight">Nike · ZoomX</span>
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground hidden sm:inline">Oferta por tiempo limitado</span>
-        </div>
-      </header>
+      {/* Promo bar */}
+      <div className="bg-green-600 text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
+        🇨🇴 Pago Contra Entrega · Envío Gratis · Recibe en 3 días
+      </div>
 
       {/* Hero / product */}
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
@@ -189,6 +196,15 @@ const VomeroColPage = () => {
             <span className="text-[10px] uppercase tracking-wider bg-red-600 text-white px-2 py-1 rounded-full font-bold">68% OFF</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
+
+          {/* Delivery banner */}
+          <div className="mt-4 flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 rounded-xl px-4 py-3">
+            <Clock className="w-5 h-5 text-green-700 shrink-0" />
+            <div>
+              <p className="text-sm font-bold text-green-800 dark:text-green-300">Recibe en 3 días hábiles</p>
+              <p className="text-[11px] text-green-700/80 dark:text-green-400/80">Entrega rápida a todo Colombia</p>
+            </div>
+          </div>
 
           <ul className="space-y-1.5 mt-5 text-sm">
             {[
@@ -249,10 +265,10 @@ const VomeroColPage = () => {
           </div>
 
           <button
-            onClick={scrollToForm}
+            onClick={openOrder}
             className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg"
           >
-            <Banknote className="w-4 h-4" /> Pedir Ahora · Pago Contra Entrega
+            <Banknote className="w-4 h-4" /> Paga al Recibir
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -302,10 +318,9 @@ const VomeroColPage = () => {
       <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 max-w-6xl space-y-16">
 
-          {/* Block 1: Beach pair */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={beachPair.url} alt="Nike Vomero ZoomX en la playa" className="w-full h-full object-cover" loading="lazy" />
+              <img src={tiffPair.url} alt="Nike Vomero ZoomX par completo" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Premium</p>
@@ -314,8 +329,8 @@ const VomeroColPage = () => {
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 El Nike Vomero ZoomX combina una silueta deportiva moderna con detalles cuidadosamente
-                pensados. La paleta de colores Blanco / Tiffany aporta frescura y un toque urbano que
-                funciona tanto para entrenar como para tu día a día. Cada par está diseñado para sentirse
+                pensados. La paleta Blanco / Tiffany aporta frescura y un toque urbano que funciona
+                tanto para entrenar como para tu día a día. Cada par está diseñado para sentirse
                 tan bien como se ve.
               </p>
               <ul className="mt-5 space-y-2 text-sm">
@@ -333,7 +348,6 @@ const VomeroColPage = () => {
             </div>
           </div>
 
-          {/* Block 2: ZoomX detail */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="order-2 lg:order-1">
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Tecnología ZoomX</p>
@@ -344,7 +358,6 @@ const VomeroColPage = () => {
                 La entresuela <strong>ZoomX</strong> es la tecnología de amortiguación más avanzada
                 jamás desarrollada para correr. Devuelve hasta un <strong>85% de la energía</strong>
                 en cada zancada, reduciendo la fatiga y permitiéndote llegar más lejos sin esfuerzo.
-                Ya sea que corras 5K o camines todo el día, sentirás la diferencia desde el primer paso.
               </p>
               <div className="grid grid-cols-2 gap-3 mt-6">
                 <div className="bg-card border border-border rounded-xl p-4">
@@ -358,14 +371,13 @@ const VomeroColPage = () => {
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={detailZoomx.url} alt="Detalle de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
+              <img src={tiffSide.url} alt="Detalle lateral de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
 
-          {/* Block 3: Sole */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={soleDetail.url} alt="Suela y amortiguación" className="w-full h-full object-cover" loading="lazy" />
+              <img src={tiffSocks.url} alt="Nike Vomero ZoomX en uso" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Construcción</p>
@@ -374,9 +386,8 @@ const VomeroColPage = () => {
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 La suela de caucho de alta densidad ofrece un agarre excepcional en superficies secas y
-                húmedas. Los patrones direccionales en la zona de impacto distribuyen el peso de forma
-                uniforme, mientras que el refuerzo en el talón aporta estabilidad en cada apoyo.
-                Una zapatilla pensada para acompañarte kilómetro tras kilómetro.
+                húmedas. Los patrones direccionales distribuyen el peso de forma uniforme, mientras que
+                el refuerzo en el talón aporta estabilidad en cada apoyo.
               </p>
               <ul className="mt-5 space-y-2 text-sm">
                 <li className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> Caucho resistente a la abrasión</li>
@@ -387,7 +398,6 @@ const VomeroColPage = () => {
             </div>
           </div>
 
-          {/* Why choose us */}
           <div className="bg-secondary/40 rounded-3xl p-6 sm:p-10 text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">¿Por qué comprar con nosotros?</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Compra 100% segura en Colombia</h2>
@@ -395,12 +405,12 @@ const VomeroColPage = () => {
               <div className="bg-background rounded-2xl p-5">
                 <Banknote className="w-6 h-6 text-green-600 mb-2" />
                 <p className="text-sm font-bold">Paga al recibir</p>
-                <p className="text-xs text-muted-foreground mt-1">No envías dinero por adelantado. Pagas en efectivo cuando el transportador te entregue el producto en tu casa.</p>
+                <p className="text-xs text-muted-foreground mt-1">No envías dinero por adelantado. Pagas en efectivo cuando el transportador te entregue el producto.</p>
               </div>
               <div className="bg-background rounded-2xl p-5">
                 <Truck className="w-6 h-6 text-green-600 mb-2" />
-                <p className="text-sm font-bold">Envío gratis</p>
-                <p className="text-xs text-muted-foreground mt-1">Cubrimos todo el territorio colombiano sin costo extra. Entregas de 2 a 5 días en ciudades principales.</p>
+                <p className="text-sm font-bold">Recibe en 3 días</p>
+                <p className="text-xs text-muted-foreground mt-1">Envío GRATIS a todo el territorio colombiano. Entregas en aproximadamente 3 días hábiles.</p>
               </div>
               <div className="bg-background rounded-2xl p-5">
                 <ShieldCheck className="w-6 h-6 text-green-600 mb-2" />
@@ -414,8 +424,7 @@ const VomeroColPage = () => {
       </section>
 
       {/* Reviews */}
-      <section className="py-10 lg:py-14">
-
+      <section className="py-10 lg:py-14 bg-secondary/30">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
@@ -436,87 +445,6 @@ const VomeroColPage = () => {
         </div>
       </section>
 
-      {/* Order form */}
-      <section id="order-form" className="bg-foreground text-background py-12 lg:py-16">
-        <div className="container mx-auto px-4 max-w-2xl">
-          <div className="text-center mb-6">
-            <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Completa tu pedido</p>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Pago Contra Entrega</h2>
-            <p className="mt-2 text-sm opacity-80">Sin pagos por adelantado. Pagas en efectivo al recibir.</p>
-          </div>
-
-          <div className="bg-background text-foreground rounded-2xl p-5 sm:p-7 shadow-2xl">
-            {/* Summary */}
-            <div className="flex items-center gap-3 pb-4 border-b border-border">
-              <img src={color.img} alt="" className="w-16 h-16 rounded-lg object-cover" />
-              <div className="flex-1">
-                <p className="text-sm font-semibold">Nike Vomero ZoomX</p>
-                <p className="text-xs text-muted-foreground">{color.name} · Talla {talla ?? "—"} · x{cantidad}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-lg font-bold text-green-600">{formatCOP(total)}</p>
-                <p className="text-[10px] text-muted-foreground line-through">{formatCOP(COMPARE * cantidad)}</p>
-              </div>
-            </div>
-
-            <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider">Nombre completo *</label>
-                <input required value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
-                  <input required type="tel" inputMode="tel" placeholder="3001234567"
-                    value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider">Correo (opcional)</label>
-                  <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider">Departamento *</label>
-                  <select required value={form.departamento} onChange={(e) => setForm({ ...form, departamento: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600">
-                    <option value="">Selecciona...</option>
-                    {DEPARTAMENTOS.map((d) => <option key={d} value={d}>{d}</option>)}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider">Ciudad / Municipio *</label>
-                  <input required value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
-                    className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-                </div>
-              </div>
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-wider">Dirección completa *</label>
-                <input required placeholder="Carrera 00 # 00-00, Barrio, Apto"
-                  value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 mt-2"
-              >
-                <Banknote className="w-4 h-4" />
-                {submitting ? "Enviando..." : `Confirmar Pedido · ${formatCOP(total)}`}
-              </button>
-              <p className="text-[11px] text-center text-muted-foreground">
-                <Lock className="w-3 h-3 inline mr-1" />
-                Pago 100% contra entrega · Envío gratis · No pagas nada ahora
-              </p>
-            </form>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="container mx-auto px-4 py-10 lg:py-14 max-w-2xl">
         <h2 className="font-display font-bold text-2xl sm:text-3xl text-center mb-4">Preguntas Frecuentes</h2>
@@ -524,17 +452,118 @@ const VomeroColPage = () => {
 
         <div className="text-center mt-8">
           <button
-            onClick={scrollToForm}
-            className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full uppercase tracking-[0.18em] text-xs font-bold transition inline-flex items-center gap-2"
+            onClick={openOrder}
+            className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full uppercase tracking-[0.18em] text-xs font-bold transition inline-flex items-center gap-2 shadow-lg"
           >
-            <Banknote className="w-4 h-4" /> Pedir Ahora · {formatCOP(PRICE)}
+            <Banknote className="w-4 h-4" /> Paga al Recibir · {formatCOP(PRICE)}
           </button>
         </div>
       </section>
 
-      <footer className="border-t border-border py-6 text-center text-[11px] text-muted-foreground">
-        © {new Date().getFullYear()} · Nike Vomero ZoomX Colombia · Pago Contra Entrega
-      </footer>
+      <Footer />
+
+      {/* Order modal */}
+      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-display text-xl">Paga al Recibir</DialogTitle>
+            <DialogDescription>
+              Completa tus datos. Sin pagos por adelantado · Recibe en 3 días.
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Summary */}
+          <div className="flex items-center gap-3 pb-3 border-b border-border">
+            <img src={color.img} alt="" className="w-14 h-14 rounded-lg object-cover" />
+            <div className="flex-1">
+              <p className="text-sm font-semibold">Nike Vomero ZoomX</p>
+              <p className="text-xs text-muted-foreground">{color.name} · Talla {talla ?? "—"} · x{cantidad}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-base font-bold text-green-600">{formatCOP(total)}</p>
+              <p className="text-[10px] text-muted-foreground line-through">{formatCOP(COMPARE * cantidad)}</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Nombres *</label>
+                <input required maxLength={80} value={form.nombres} onChange={(e) => setForm({ ...form, nombres: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Apellidos</label>
+                <input maxLength={80} value={form.apellidos} onChange={(e) => setForm({ ...form, apellidos: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Cédula (opcional)</label>
+                <input maxLength={20} inputMode="numeric" value={form.cedula} onChange={(e) => setForm({ ...form, cedula: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
+                <input required type="tel" inputMode="tel" placeholder="3001234567" maxLength={20}
+                  value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Email (opcional)</label>
+              <input type="email" maxLength={160} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Departamento *</label>
+                <select required value={form.departamento} onChange={(e) => setForm({ ...form, departamento: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600">
+                  <option value="">Selecciona...</option>
+                  {DEPARTAMENTOS.map((d) => <option key={d} value={d}>{d}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Ciudad / Municipio *</label>
+                <input required maxLength={80} value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Dirección y Barrio *</label>
+              <input required placeholder="Carrera 00 # 00-00, Barrio, Apto" maxLength={300}
+                value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })}
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+            </div>
+
+            <div>
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Nota (opcional)</label>
+              <textarea maxLength={300} rows={2}
+                value={form.notas} onChange={(e) => setForm({ ...form, notas: e.target.value })}
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2"
+            >
+              <Banknote className="w-4 h-4" />
+              {submitting ? "Enviando..." : `Confirmar Pedido · ${formatCOP(total)}`}
+            </button>
+            <p className="text-[11px] text-center text-muted-foreground">
+              <Lock className="w-3 h-3 inline mr-1" />
+              Pago 100% contra entrega · Envío gratis · Recibe en 3 días
+            </p>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
