@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { trackInitiateCheckout, trackPurchase } from "@/lib/fbPixel";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { HeaderCO } from "@/components/HeaderCO";
@@ -142,7 +143,33 @@ const VomeroColPage = () => {
       .catch((e) => console.warn("[TikTok ZoomX CAPI] failed", e));
   }, []);
 
-
+  // Dispara evento somente no pixel ZoomX (browser + CAPI)
+  const fireZoomxEvent = (eventName: string, properties: Record<string, any> = {}, eventId?: string) => {
+    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    try {
+      const w = window as any;
+      if (w.ttq && typeof w.ttq.instance === "function") {
+        const inst = w.ttq.instance("D8RU6SRC77U5NRSHL22G");
+        if (inst && typeof inst.track === "function") {
+          inst.track(eventName, properties, { event_id: eid });
+        }
+      }
+    } catch (e) {
+      console.warn("[TikTok ZoomX pixel event] failed", e);
+    }
+    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
+    supabase.functions
+      .invoke("tiktok-events-zoomx", {
+        body: {
+          event_name: eventName,
+          event_id: eid,
+          event_source_url: window.location.href,
+          user_data: ttp ? { ttp } : {},
+          properties,
+        },
+      })
+      .catch((e) => console.warn("[TikTok ZoomX CAPI event] failed", e));
+  };
 
   const color = COLORS[colorIdx];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
@@ -153,8 +180,23 @@ const VomeroColPage = () => {
       document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    const variantIdNow = getVariantId(color.name, talla);
+    // FB + TikTok principal (helper) + Pinterest
+    trackInitiateCheckout({
+      value: total,
+      currency: "COP",
+      numItems: cantidad,
+      contentIds: variantIdNow ? [variantIdNow] : undefined,
+    });
+    // Pixel ZoomX dedicado
+    fireZoomxEvent("InitiateCheckout", {
+      value: total,
+      currency: "COP",
+      contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+    });
     setModalOpen(true);
   };
+
 
   const variantId = getVariantId(color.name, talla);
 
@@ -183,9 +225,27 @@ const VomeroColPage = () => {
       if (error || (data && (data as any).error)) {
         throw new Error(error?.message || (data as any).error || "Error");
       }
+      const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
+      // FB + TikTok principal + Pinterest
+      trackPurchase({
+        value: total,
+        currency: "COP",
+        numItems: cantidad,
+        contentIds: variantId ? [variantId] : undefined,
+        contentName: `Nike Vomero ZoomX ${color.name}`,
+        orderId: orderId ? String(orderId) : undefined,
+      });
+      // Pixel ZoomX dedicado
+      fireZoomxEvent("CompletePayment", {
+        value: total,
+        currency: "COP",
+        contents: variantId ? [{ content_id: variantId, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+        order_id: orderId ? String(orderId) : undefined,
+      });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
+
     } catch (err: any) {
       toast.error("No pudimos registrar tu pedido. Intenta de nuevo.");
     } finally {

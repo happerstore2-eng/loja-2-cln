@@ -235,3 +235,51 @@ export function trackInitiateCheckout(params: {
   void sendPinterestCAPI("checkout", eventId, pinData);
 }
 
+export function trackPurchase(params: {
+  value: number;
+  currency: string;
+  numItems?: number;
+  contentIds?: string[];
+  contentName?: string;
+  orderId?: string;
+}) {
+  const eventId = params.orderId || genEventId();
+  const data = {
+    value: params.value,
+    currency: params.currency,
+    num_items: params.numItems,
+    content_ids: params.contentIds,
+    content_name: params.contentName,
+    content_type: "product",
+    contents: (params.contentIds || []).map((id) => ({ id, quantity: 1 })),
+  };
+  if (typeof window.fbq === "function") {
+    window.fbq("track", "Purchase", data, { eventID: eventId });
+  }
+  if (window.ttq && typeof window.ttq.track === "function") {
+    window.ttq.track("CompletePayment", {
+      value: params.value,
+      currency: params.currency,
+      contents: (params.contentIds || []).map((id) => ({ content_id: id, quantity: 1 })),
+    }, { event_id: eventId });
+  }
+  const pinData = {
+    value: params.value.toFixed(2),
+    currency: params.currency,
+    order_quantity: params.numItems ?? 1,
+    order_id: params.orderId,
+    line_items: (params.contentIds || []).map((id) => ({ product_id: id })),
+  };
+  if (typeof window.pintrk === "function") {
+    window.pintrk("track", "checkout", { ...pinData, event_id: eventId });
+  }
+  void sendCAPI("Purchase", eventId, data);
+  void sendTikTokCAPI("CompletePayment", eventId, {
+    value: params.value,
+    currency: params.currency,
+    contents: (params.contentIds || []).map((id) => ({ content_id: id, quantity: 1 })),
+  });
+  void sendPinterestCAPI("checkout", eventId, pinData);
+}
+
+
