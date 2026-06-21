@@ -1,0 +1,19 @@
+{
+  "name": "COD Dashboard",
+  "short_name": "COD",
+  "description": "Dashboard de pedidos COD",
+  "start_url": "/dashboard-cod",
+  "scope": "/dashboard-cod",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00ff66",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/cod-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

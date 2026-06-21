@@ -31,6 +31,7 @@ import ChanelSneakersPage from "./pages/ChanelSneakersPage.tsx";
 import VomeroPage from "./pages/VomeroPage.tsx";
 import VomeroColPage from "./pages/VomeroColPage.tsx";
 import RevyvePage from "./pages/RevyvePage.tsx";
+import DashboardCodPage from "./pages/DashboardCodPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -80,6 +81,7 @@ const AppContent = () => {
        <Route path="/vomero" element={<VomeroPage />} />
        <Route path="/vomero-co" element={<VomeroColPage />} />
        <Route path="/revyve" element={<RevyvePage />} />
+       <Route path="/dashboard-cod" element={<DashboardCodPage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
