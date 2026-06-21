@@ -7,7 +7,7 @@ import logoWhite from "@/assets/logo-white.png";
 
 const navLinks = [
   { label: "Home", href: "/", external: false },
-  { label: "Track Order", href: "https://t.17track.net/en", external: true },
+  { label: "Track Order", href: "/tracking", external: false },
 ];
 
 interface HeaderProps {
