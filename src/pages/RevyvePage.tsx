@@ -196,7 +196,7 @@ const RevyvePage = () => {
           <div className="aspect-square rounded-2xl overflow-hidden bg-secondary/40">
             <img src={IMAGES[active]} alt="Revyve Red Light Cap" className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-3 gap-2 mt-2">
+          <div className="grid grid-cols-6 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button key={i} onClick={() => setActive(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${active === i ? "border-foreground" : "border-transparent"}`}>
                 <img src={src} alt="" className="w-full h-full object-cover" />
