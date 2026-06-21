@@ -25,7 +25,6 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS = [
-  { id: "blanco-amarillo", name: "Blanco Amarillo", swatch: "#c6ff3a", img: whiteVolt.url },
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "todo-negro", name: "Todo Negro", swatch: "#111111", img: allBlack.url },
