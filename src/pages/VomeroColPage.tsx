@@ -496,23 +496,10 @@ const VomeroColPage = () => {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Cédula (opcional)</label>
-                <input maxLength={20} inputMode="numeric" value={form.cedula} onChange={(e) => setForm({ ...form, cedula: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-              </div>
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
-                <input required type="tel" inputMode="tel" placeholder="3001234567" maxLength={20}
-                  value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-              </div>
-            </div>
-
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Email (opcional)</label>
-              <input type="email" maxLength={160} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
+              <input required type="tel" inputMode="tel" placeholder="3001234567" maxLength={20}
+                value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
                 className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
             </div>
 
