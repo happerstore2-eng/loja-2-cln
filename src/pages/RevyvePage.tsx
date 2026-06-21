@@ -182,24 +182,7 @@ const RevyvePage = () => {
       </div>
       <Header hideHomeLink />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-b from-zinc-950 to-zinc-900 text-white">
-        <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-red-400">Red Light Therapy</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-3 leading-[1.05]">Upgrade your hair care routine</h1>
-            <p className="mt-5 text-white/80 leading-relaxed max-w-md">
-              Discover our Red Light Laser Cap, a lightweight red light therapy device designed to help promote hair growth for men and women. Comfortable, easy to wear, and made for daily use.
-            </p>
-            <a href="#buy" className="mt-7 inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 transition px-7 py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold">
-              <ShoppingBag className="w-4 h-4" /> Shop now
-            </a>
-          </div>
-          <div className="aspect-square rounded-3xl overflow-hidden bg-zinc-900">
-            <img src={hero.url} alt="Revyve Red Light Cap" className="w-full h-full object-cover" />
-          </div>
-        </div>
-      </section>
+      {/* Hero removed per request */}
 
       {/* Product / buy */}
       <section id="buy" className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-16">
