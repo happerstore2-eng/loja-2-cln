@@ -29,6 +29,7 @@ import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "./pages/Chanel25MiniPage.tsx";
 import ChanelSneakersPage from "./pages/ChanelSneakersPage.tsx";
 import VomeroPage from "./pages/VomeroPage.tsx";
+import VomeroColPage from "./pages/VomeroColPage.tsx";
 import RevyvePage from "./pages/RevyvePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -77,6 +78,7 @@ const AppContent = () => {
        <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
        <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
        <Route path="/vomero" element={<VomeroPage />} />
+       <Route path="/vomero-co" element={<VomeroColPage />} />
        <Route path="/revyve" element={<RevyvePage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
