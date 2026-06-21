@@ -33,9 +33,9 @@ Deno.serve(async (req) => {
       String(body.direccion).slice(0, 300),
       String(body.color).slice(0, 60),
       String(body.talla).slice(0, 20),
+      String(body.variantId).slice(0, 60),
       cantidad,
       total,
-      String(body.variantId).slice(0, 60),
     ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
