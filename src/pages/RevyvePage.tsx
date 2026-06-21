@@ -201,22 +201,23 @@ const RevyvePage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-red-600">Revyve · Best Seller</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2 leading-tight">Red Light Laser Cap</h2>
+          <h1 className="text-3xl sm:text-4xl font-bold mt-2 leading-tight">Revyve — Red Light Laser Cap</h1>
           <div className="flex items-center gap-2 mt-2">
             <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}</div>
             <span className="text-xs text-muted-foreground">2,418 reviews</span>
           </div>
           <div className="flex items-baseline gap-3 mt-4">
             <span className="text-4xl font-bold">${unitPrice}</span>
-            <span className="text-lg text-muted-foreground line-through">${Math.round(unitPrice * 1.45)}</span>
-            <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">SAVE 30%</span>
+            <span className="text-lg text-muted-foreground line-through">${bundle ? 199 + SERUM_PRICE : 199}</span>
+            <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">SAVE 55%</span>
           </div>
 
           {/* Bundle selector */}
           <div className="mt-6 space-y-3">
             <p className="text-xs uppercase tracking-wider font-semibold">Choose your kit</p>
-            <button onClick={() => setBundle(false)} className={`w-full text-left rounded-2xl border-2 p-4 transition ${!bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
-              <div className="flex items-center justify-between">
+            <button onClick={() => setBundle(false)} className={`w-full text-left rounded-2xl border-2 p-4 transition flex items-center gap-3 ${!bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
+              <img src={img1.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900" />
+              <div className="flex-1 flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-sm">Red Light Cap</p>
                   <p className="text-xs text-muted-foreground mt-0.5">Just the cap — start your routine</p>
@@ -224,9 +225,13 @@ const RevyvePage = () => {
                 <span className="font-bold">${CAP_PRICE}</span>
               </div>
             </button>
-            <button onClick={() => setBundle(true)} className={`w-full text-left rounded-2xl border-2 p-4 transition relative ${bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
+            <button onClick={() => setBundle(true)} className={`w-full text-left rounded-2xl border-2 p-4 transition relative flex items-center gap-3 ${bundle ? "border-red-600 bg-red-50/50" : "border-border"}`}>
               <span className="absolute -top-2 right-3 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Best Value</span>
-              <div className="flex items-center justify-between">
+              <div className="flex -space-x-2">
+                <img src={img1.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900 border-2 border-background" />
+                <img src={serumImg.url} alt="" className="w-14 h-14 rounded-lg object-cover bg-zinc-900 border-2 border-background" />
+              </div>
+              <div className="flex-1 flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-sm">Cap + Botanical Hair Serum</p>
                   <p className="text-xs text-muted-foreground mt-0.5">Complete hair support routine</p>
