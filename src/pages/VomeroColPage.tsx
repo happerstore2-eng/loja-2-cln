@@ -298,8 +298,124 @@ const VomeroColPage = () => {
         </div>
       </section>
 
+      {/* Editorial / image story */}
+      <section className="py-12 lg:py-20">
+        <div className="container mx-auto px-4 max-w-6xl space-y-16">
+
+          {/* Block 1: Beach pair */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="rounded-3xl overflow-hidden bg-secondary/30">
+              <img src={beachPair.url} alt="Nike Vomero ZoomX en la playa" className="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Premium</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
+                Estilo que se adapta a cada paso
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                El Nike Vomero ZoomX combina una silueta deportiva moderna con detalles cuidadosamente
+                pensados. La paleta de colores Blanco / Tiffany aporta frescura y un toque urbano que
+                funciona tanto para entrenar como para tu día a día. Cada par está diseñado para sentirse
+                tan bien como se ve.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {[
+                  "Upper de malla ingenieril ultra-transpirable",
+                  "Sistema de cordones ajustable y seguro",
+                  "Refuerzos estratégicos para mayor durabilidad",
+                  "Estética premium digna de las mejores zapatillas del mercado",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Block 2: ZoomX detail */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="order-2 lg:order-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Tecnología ZoomX</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
+                La espuma más reactiva, ahora a tus pies
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                La entresuela <strong>ZoomX</strong> es la tecnología de amortiguación más avanzada
+                jamás desarrollada para correr. Devuelve hasta un <strong>85% de la energía</strong>
+                en cada zancada, reduciendo la fatiga y permitiéndote llegar más lejos sin esfuerzo.
+                Ya sea que corras 5K o camines todo el día, sentirás la diferencia desde el primer paso.
+              </p>
+              <div className="grid grid-cols-2 gap-3 mt-6">
+                <div className="bg-card border border-border rounded-xl p-4">
+                  <p className="text-2xl font-bold text-green-600">85%</p>
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-1">Retorno de energía</p>
+                </div>
+                <div className="bg-card border border-border rounded-xl p-4">
+                  <p className="text-2xl font-bold text-green-600">-30%</p>
+                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-1">Menos fatiga</p>
+                </div>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
+              <img src={detailZoomx.url} alt="Detalle de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </div>
+
+          {/* Block 3: Sole */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="rounded-3xl overflow-hidden bg-secondary/30">
+              <img src={soleDetail.url} alt="Suela y amortiguación" className="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Construcción</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
+                Suela diseñada para durar
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                La suela de caucho de alta densidad ofrece un agarre excepcional en superficies secas y
+                húmedas. Los patrones direccionales en la zona de impacto distribuyen el peso de forma
+                uniforme, mientras que el refuerzo en el talón aporta estabilidad en cada apoyo.
+                Una zapatilla pensada para acompañarte kilómetro tras kilómetro.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                <li className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> Caucho resistente a la abrasión</li>
+                <li className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> Agarre multidireccional</li>
+                <li className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> Estabilidad reforzada en el talón</li>
+                <li className="flex items-start gap-2"><Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> Peso ligero: solo 280g (talla 40)</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Why choose us */}
+          <div className="bg-secondary/40 rounded-3xl p-6 sm:p-10 text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">¿Por qué comprar con nosotros?</p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Compra 100% segura en Colombia</h2>
+            <div className="grid sm:grid-cols-3 gap-4 mt-6 text-left">
+              <div className="bg-background rounded-2xl p-5">
+                <Banknote className="w-6 h-6 text-green-600 mb-2" />
+                <p className="text-sm font-bold">Paga al recibir</p>
+                <p className="text-xs text-muted-foreground mt-1">No envías dinero por adelantado. Pagas en efectivo cuando el transportador te entregue el producto en tu casa.</p>
+              </div>
+              <div className="bg-background rounded-2xl p-5">
+                <Truck className="w-6 h-6 text-green-600 mb-2" />
+                <p className="text-sm font-bold">Envío gratis</p>
+                <p className="text-xs text-muted-foreground mt-1">Cubrimos todo el territorio colombiano sin costo extra. Entregas de 2 a 5 días en ciudades principales.</p>
+              </div>
+              <div className="bg-background rounded-2xl p-5">
+                <ShieldCheck className="w-6 h-6 text-green-600 mb-2" />
+                <p className="text-sm font-bold">Garantía de cambio</p>
+                <p className="text-xs text-muted-foreground mt-1">Tienes 7 días para cambiar la talla o el color sin costo si el producto no ha sido usado.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
       {/* Reviews */}
       <section className="py-10 lg:py-14">
+
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
