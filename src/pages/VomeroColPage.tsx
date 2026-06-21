@@ -9,7 +9,6 @@ import { FooterCO } from "@/components/FooterCO";
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
-import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
 import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
@@ -26,7 +25,6 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS = [
-  { id: "blanco-amarillo", name: "Blanco Amarillo", swatch: "#c6ff3a", img: whiteVolt.url },
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-dorado", name: "Blanco Dorado", swatch: "#e8d8a8", img: whiteGold.url },
   { id: "todo-negro", name: "Todo Negro", swatch: "#111111", img: allBlack.url },
@@ -37,10 +35,6 @@ const COLORS = [
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
 
 const VARIANT_IDS: Record<string, Record<string, string>> = {
-  "Blanco Amarillo": {
-    "36": "596782", "37": "596783", "38": "596784", "39": "596785",
-    "40": "596786", "41": "596787", "42": "596788", "43": "596789",
-  },
   "Blanco Azul": {
     "36": "596790", "37": "596791", "38": "596792", "39": "596793",
     "40": "596794", "41": "596795", "42": "596796", "43": "596797",
