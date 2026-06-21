@@ -110,13 +110,13 @@ const VomeroColPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // TikTok Pixel dedicado para ZoomX (D8RU6SRC77U5NRSHL22G) + CAPI
+  // TikTok Pixel dedicado para ZoomX (D8RULBBC77U2I8M6N20G) + CAPI
   const zoomxPixelLoaded = useRef(false);
   useEffect(() => {
     if (zoomxPixelLoaded.current) return;
     zoomxPixelLoaded.current = true;
 
-    const PIXEL_ID = "D8RU6SRC77U5NRSHL22G";
+    const PIXEL_ID = "D8RULBBC77U2I8M6N20G";
     try {
       const w = window as any;
       if (w.ttq && typeof w.ttq.load === "function") {
@@ -149,7 +149,7 @@ const VomeroColPage = () => {
     try {
       const w = window as any;
       if (w.ttq && typeof w.ttq.instance === "function") {
-        const inst = w.ttq.instance("D8RU6SRC77U5NRSHL22G");
+        const inst = w.ttq.instance("D8RULBBC77U2I8M6N20G");
         if (inst && typeof inst.track === "function") {
           inst.track(eventName, properties, { event_id: eid });
         }
