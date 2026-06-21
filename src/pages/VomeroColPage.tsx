@@ -324,7 +324,7 @@ const VomeroColPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffPair.url} alt="Nike Vomero ZoomX par completo" className="w-full h-full object-cover" loading="lazy" />
+              <img src={beachPair.url} alt="Nike Vomero ZoomX par completo" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Premium</p>
@@ -375,13 +375,13 @@ const VomeroColPage = () => {
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffSide.url} alt="Detalle lateral de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
+              <img src={detailZoomx.url} alt="Detalle lateral de la entresuela ZoomX" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={tiffSocks.url} alt="Nike Vomero ZoomX en uso" className="w-full h-full object-cover" loading="lazy" />
+              <img src={soleDetail.url} alt="Nike Vomero ZoomX en uso" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Construcción</p>
