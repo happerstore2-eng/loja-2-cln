@@ -77,6 +77,7 @@ const AppContent = () => {
        <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
        <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
        <Route path="/vomero" element={<VomeroPage />} />
+       <Route path="/revyve" element={<RevyvePage />} />
       <Route path="*" element={<NotFound />} />
      </Routes>
     </>
