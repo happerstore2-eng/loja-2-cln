@@ -123,7 +123,7 @@ const RevyvePage = () => {
             handle: "revyve-red-light-cap",
             vendor: "Revyve",
             productType: "Hair Care",
-            tags: ["red-light", "hair"],
+            tags: ["revyve", "red-light", "hair"],
             priceRange: { minVariantPrice: { amount: String(CAP_PRICE), currencyCode: "USD" } },
             images: { edges: IMAGES.map(url => ({ node: { url, altText: "Revyve Red Light Cap" } })) },
             variants: { edges: [{ node: { id: capGid, title: "Default", price: { amount: String(CAP_PRICE), currencyCode: "USD" }, availableForSale: true, selectedOptions: [] } }] },
