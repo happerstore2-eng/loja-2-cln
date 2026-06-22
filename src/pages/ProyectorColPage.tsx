@@ -635,12 +635,12 @@ const ProyectorColPage = () => {
               <div>
                 <label className="text-[11px] font-semibold uppercase tracking-wider">Nombres *</label>
                 <input required maxLength={80} value={form.nombres} onChange={(e) => setForm({ ...form, nombres: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
               </div>
               <div>
                 <label className="text-[11px] font-semibold uppercase tracking-wider">Apellidos</label>
                 <input maxLength={80} value={form.apellidos} onChange={(e) => setForm({ ...form, apellidos: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
               </div>
             </div>
 
@@ -648,30 +648,30 @@ const ProyectorColPage = () => {
               <label className="text-[11px] font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
               <input required type="tel" inputMode="tel" placeholder="3001234567" maxLength={20}
                 value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Departamento *</label>
-                <select required value={form.departamento} onChange={(e) => setForm({ ...form, departamento: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600">
-                  <option value="">Selecciona...</option>
-                  {DEPARTAMENTOS.map((d) => <option key={d} value={d}>{d}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Ciudad / Municipio *</label>
-                <input required maxLength={80} value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
-              </div>
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
             </div>
 
             <div>
               <label className="text-[11px] font-semibold uppercase tracking-wider">Dirección y Barrio *</label>
               <input required placeholder="Carrera 00 # 00-00, Barrio, Apto" maxLength={300}
                 value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-600" />
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-2">
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Departamento *</label>
+                <select required value={form.departamento} onChange={(e) => setForm({ ...form, departamento: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600">
+                  <option value="">Selecciona...</option>
+                  {DEPARTAMENTOS.map((d) => <option key={d} value={d}>{d}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold uppercase tracking-wider">Ciudad *</label>
+                <input required maxLength={80} value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
+                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+              </div>
             </div>
 
             <button type="submit" disabled={submitting}
