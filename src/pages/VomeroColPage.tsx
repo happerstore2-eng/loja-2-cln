@@ -701,7 +701,6 @@ const VomeroColPage = () => {
             </div>
             <div className="text-right">
               <p className="text-base font-bold text-green-600">{formatCOP(total)}</p>
-              <p className="text-[10px] text-muted-foreground line-through">{formatCOP(COMPARE * cantidad)}</p>
             </div>
           </div>
 
