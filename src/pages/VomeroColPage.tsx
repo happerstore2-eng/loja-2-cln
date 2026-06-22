@@ -112,6 +112,81 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
+const PAGE_SIZE = 4;
+const ReviewsList = () => {
+  const [page, setPage] = useState(0);
+  const totalPages = Math.ceil(REVIEWS.length / PAGE_SIZE);
+  const pageReviews = REVIEWS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const goPage = (p: number) => {
+    setPage(p);
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("reviews");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  return (
+    <>
+      <div className="space-y-4 mt-6">
+        {pageReviews.map((r, i) => (
+          <div key={`${page}-${i}`} className="bg-background rounded-2xl border border-border p-5 shadow-sm">
+            <div className="flex items-start gap-4">
+              <img src={r.photo} alt={`Foto de ${r.name}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0" loading="lazy" />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="text-sm sm:text-base font-bold">{r.name}</p>
+                    <p className="text-[11px] text-muted-foreground">{r.city}</p>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                </div>
+                <div className="flex items-center gap-2 mt-1">
+                  <div className="flex">
+                    {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
+                  </div>
+                  <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
+                </div>
+                <p className="text-sm text-foreground/80 leading-relaxed mt-2">
+                  "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
+        <button
+          onClick={() => goPage(Math.max(0, page - 1))}
+          disabled={page === 0}
+          className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40"
+        >
+          ← Anterior
+        </button>
+        {Array.from({ length: totalPages }).map((_, p) => (
+          <button
+            key={p}
+            onClick={() => goPage(p)}
+            className={`w-9 h-9 rounded-full text-xs font-bold border transition ${
+              p === page ? "bg-foreground text-background border-foreground" : "border-border hover:bg-secondary"
+            }`}
+          >
+            {p + 1}
+          </button>
+        ))}
+        <button
+          onClick={() => goPage(Math.min(totalPages - 1, page + 1))}
+          disabled={page === totalPages - 1}
+          className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40"
+        >
+          Siguiente →
+        </button>
+      </div>
+      <p className="text-center text-[11px] text-muted-foreground mt-3">
+        Mostrando {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, REVIEWS.length)} de {REVIEWS.length} reseñas en esta página · {REVIEW_COUNT.toLocaleString("es-CO")} en total
+      </p>
+    </>
+  );
+};
+
 const VomeroColPage = () => {
   const [colorIdx, setColorIdx] = useState(0);
   const [talla, setTalla] = useState<string | null>(null);
