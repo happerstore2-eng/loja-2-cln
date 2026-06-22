@@ -677,7 +677,7 @@ const ProyectorColPage = () => {
             <button type="submit" disabled={submitting}
               className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2">
               <Banknote className="w-4 h-4" />
-              {submitting ? "Enviando..." : `Confirmar Pedido · ${formatCOP(total)}`}
+              {submitting ? "Enviando..." : "Confirmar Pedido"}
             </button>
             <p className="text-[11px] text-center text-muted-foreground">
               <Lock className="w-3 h-3 inline mr-1" />
