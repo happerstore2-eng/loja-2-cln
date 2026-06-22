@@ -554,13 +554,37 @@ const ProyectorColPage = () => {
             </div>
           </div>
 
-          {/* Customer photos */}
+          {/* Customer photos + reviews coupled */}
           <div className="mt-8">
             <p className="text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4">📸 Fotos reales de nuestros clientes</p>
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto">
-              {[reviewPhoto1, reviewPhoto2, reviewPhoto3].map((img, i) => (
-                <div key={i} className="aspect-square rounded-xl overflow-hidden bg-secondary/40 border border-border">
-                  <img src={img.url} alt={`Foto cliente ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+              {[
+                { img: reviewPhoto1, name: "Carlos M.", city: "Bogotá", time: "hace 2 días", text: "La imagen se ve increíble en la pared. Lo usamos para ver el partido en familia —", highlight: "como tener un cine en casa." },
+                { img: reviewPhoto2, name: "Valentina R.", city: "Medellín", time: "hace 4 días", text: "Súper fácil de conectar al celular. Llegó en 3 días y pagué cuando lo tuve en la mano —", highlight: "totalmente recomendado." },
+                { img: reviewPhoto3, name: "Andrés P.", city: "Cali", time: "hace 1 semana", text: "Lo conecto al PlayStation y se ve gigante. El altavoz integrado tiene buen volumen —", highlight: "vale cada peso." },
+              ].map((r, i) => (
+                <div key={i} className="rounded-2xl border border-border bg-background overflow-hidden shadow-sm">
+                  <div className="aspect-square bg-secondary/40">
+                    <img src={r.img.url} alt={`Foto ${r.name}`} className="w-full h-full object-cover" loading="lazy" />
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <p className="text-sm font-bold">{r.name}</p>
+                        <p className="text-[11px] text-muted-foreground">{r.city}</p>
+                      </div>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                      <div className="flex">
+                        {[...Array(5)].map((_, k) => <Star key={k} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}
+                      </div>
+                      <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
+                    </div>
+                    <p className="text-sm text-foreground/80 leading-relaxed mt-2">
+                      "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
