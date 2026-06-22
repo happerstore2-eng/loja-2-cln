@@ -502,27 +502,6 @@ const VomeroColPage = () => {
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
-          {/* Delivery banner */}
-          <div className="mt-4 flex items-center gap-3 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 rounded-xl px-4 py-3">
-            <Clock className="w-5 h-5 text-green-700 shrink-0" />
-            <div>
-              <p className="text-sm font-bold text-green-800 dark:text-green-300">Recibe en 3 días hábiles</p>
-              <p className="text-[11px] text-green-700/80 dark:text-green-400/80">Entrega rápida a todo Colombia</p>
-            </div>
-          </div>
-
-          <ul className="space-y-1.5 mt-5 text-sm">
-            {[
-              "Amortiguación ZoomX de máxima respuesta",
-              "Diseño liviano y transpirable",
-              "Suela duradera con excelente agarre",
-              "Ideal para correr, entrenar y uso diario",
-            ].map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-green-600 shrink-0" /> {f}
-              </li>
-            ))}
-          </ul>
 
           {/* Color picker */}
           <div className="mt-6">
