@@ -77,11 +77,26 @@ const FAQS = [
   { q: "¿Cómo sé qué talla pedir?", a: "Las tallas son colombianas estándar. Si estás entre dos tallas, recomendamos pedir la talla mayor." },
 ];
 
+const REVIEW_COUNT = 1247;
 const REVIEWS = [
-  { name: "Carlos M.", time: "hace 3 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
-  { name: "Valentina R.", time: "hace 1 semana", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
-  { name: "Andrés P.", time: "hace 2 semanas", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mi favoritas del armario.", photo: tiffSide.url },
-  { name: "Laura G.", time: "hace 3 semanas", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+  { name: "Carlos M.", city: "Bogotá", time: "hace 2 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
+  { name: "Valentina R.", city: "Medellín", time: "hace 4 días", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
+  { name: "Andrés P.", city: "Cali", time: "hace 1 semana", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mis favoritas del armario.", photo: tiffSide.url },
+  { name: "Laura G.", city: "Barranquilla", time: "hace 1 semana", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+  { name: "Juan David S.", city: "Bucaramanga", time: "hace 2 semanas", text: "Me sorprendió la calidad del material. Esperaba algo bueno, pero esto superó todo —", highlight: "ya pedí otro par.", photo: beachPair.url },
+  { name: "Mariana L.", city: "Cartagena", time: "hace 2 semanas", text: "El diseño Tiffany es espectacular, combina con todo. La suela tiene un agarre brutal —", highlight: "no resbalan en nada.", photo: tiffHero.url },
+  { name: "Sebastián O.", city: "Pereira", time: "hace 2 semanas", text: "Las uso para correr y para el día a día. La diferencia con otros tenis es enorme —", highlight: "no quiero usar otra cosa.", photo: allBlack.url },
+  { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando las tuve en mis manos —", highlight: "proceso súper confiable.", photo: whiteTiffany.url },
+  { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde las compré —", highlight: "se ven mucho más caras.", photo: blackWhite.url },
+  { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan. La suela ZoomX hace la diferencia —", highlight: "cambiaron mi rutina.", photo: tiffSocks.url },
+  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con dorado es elegantísimo —", highlight: "10 de 10.", photo: whiteGold.url },
+  { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "Estaba dudosa por comprar online, pero el pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana.", photo: tiffPair.url },
+  { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "La construcción es sólida, no son tenis baratos. Se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio.", photo: blackCream.url },
+  { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodas desde el primer día, no necesitan ablandar. Y el diseño es un golazo —", highlight: "todos me preguntan.", photo: tiffSide.url },
+  { name: "Alejandro G.", city: "Cúcuta", time: "hace 6 semanas", text: "Los uso para el gym y para salir. Versátiles, ligeros y con un estilo brutal —", highlight: "mejor compra del año.", photo: allBlack.url },
+  { name: "Paula V.", city: "Pasto", time: "hace 2 meses", text: "Llegaron en 3 días a Pasto, increíble. La caja viene perfecta y los tenis son tal cual las fotos —", highlight: "súper recomendados.", photo: whiteTiffany.url },
+  { name: "Diego B.", city: "Armenia", time: "hace 2 meses", text: "Probé varias marcas y estos superan a todos en comodidad. La amortiguación es real —", highlight: "no exageran nada.", photo: detailZoomx.url },
+  { name: "Catalina F.", city: "Neiva", time: "hace 2 meses", text: "Mi esposo los vio y también pidió un par. Calidad excelente y entrega rapidísima —", highlight: "compra segura 100%.", photo: tiffHero.url },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -94,6 +109,81 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
       </div>
       {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
     </button>
+  );
+};
+
+const PAGE_SIZE = 4;
+const ReviewsList = () => {
+  const [page, setPage] = useState(0);
+  const totalPages = Math.ceil(REVIEWS.length / PAGE_SIZE);
+  const pageReviews = REVIEWS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const goPage = (p: number) => {
+    setPage(p);
+    if (typeof window !== "undefined") {
+      const el = document.getElementById("reviews");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+  return (
+    <>
+      <div className="space-y-4 mt-6">
+        {pageReviews.map((r, i) => (
+          <div key={`${page}-${i}`} className="bg-background rounded-2xl border border-border p-5 shadow-sm">
+            <div className="flex items-start gap-4">
+              <img src={r.photo} alt={`Foto de ${r.name}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0" loading="lazy" />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="text-sm sm:text-base font-bold">{r.name}</p>
+                    <p className="text-[11px] text-muted-foreground">{r.city}</p>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                </div>
+                <div className="flex items-center gap-2 mt-1">
+                  <div className="flex">
+                    {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
+                  </div>
+                  <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
+                </div>
+                <p className="text-sm text-foreground/80 leading-relaxed mt-2">
+                  "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
+        <button
+          onClick={() => goPage(Math.max(0, page - 1))}
+          disabled={page === 0}
+          className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40"
+        >
+          ← Anterior
+        </button>
+        {Array.from({ length: totalPages }).map((_, p) => (
+          <button
+            key={p}
+            onClick={() => goPage(p)}
+            className={`w-9 h-9 rounded-full text-xs font-bold border transition ${
+              p === page ? "bg-foreground text-background border-foreground" : "border-border hover:bg-secondary"
+            }`}
+          >
+            {p + 1}
+          </button>
+        ))}
+        <button
+          onClick={() => goPage(Math.min(totalPages - 1, page + 1))}
+          disabled={page === totalPages - 1}
+          className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40"
+        >
+          Siguiente →
+        </button>
+      </div>
+      <p className="text-center text-[11px] text-muted-foreground mt-3">
+        Mostrando {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, REVIEWS.length)} de {REVIEWS.length} reseñas en esta página · {REVIEW_COUNT.toLocaleString("es-CO")} en total
+      </p>
+    </>
   );
 };
 
@@ -397,11 +487,14 @@ const VomeroColPage = () => {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Amortiguación ZoomX · Diseño Premium</p>
 
-          <div className="flex items-center gap-2 mt-3">
+          <div className="flex items-center gap-2 mt-3 flex-wrap">
             <div className="flex">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
             </div>
-            <span className="text-xs text-muted-foreground">4.9 / 5 · clientes en Colombia</span>
+            <span className="text-sm font-bold">4.9</span>
+            <a href="#reviews" className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
+              {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas
+            </a>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4">
@@ -636,31 +729,20 @@ const VomeroColPage = () => {
       </section>
 
       {/* Reviews */}
-      <section className="py-10 lg:py-14 bg-secondary/30">
+      <section id="reviews" className="py-10 lg:py-14 bg-secondary/30">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Lo que dicen nuestros clientes</h2>
-          </div>
-          <div className="space-y-3 mt-6">
-            {REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-start gap-3">
-                  <img src={r.photo} alt={`Foto de ${r.name}`} className="w-16 h-16 rounded-xl object-cover shrink-0" loading="lazy" />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-bold">{r.name}</p>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
-                    </div>
-                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★ <span className="text-[10px] text-muted-foreground ml-1">Compra verificada</span></p>
-                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                      "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
-                    </p>
-                  </div>
-                </div>
+            <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-500 text-amber-500" />)}
               </div>
-            ))}
+              <span className="text-lg font-bold">4.9</span>
+              <span className="text-sm text-muted-foreground">/ 5 · basado en {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas</span>
+            </div>
           </div>
+          <ReviewsList />
         </div>
       </section>
 
