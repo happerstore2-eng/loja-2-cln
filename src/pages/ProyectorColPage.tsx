@@ -12,6 +12,10 @@ import productImg from "@/assets/proyector-co/product.png.asset.json";
 import mainImg1 from "@/assets/proyector-co/main-1.png.asset.json";
 import conexionesImg from "@/assets/proyector-co/conexiones.png.asset.json";
 import cineImg from "@/assets/proyector-co/cine.png.asset.json";
+import mainImg2 from "@/assets/proyector-co/main-2.png.asset.json";
+import reviewPhoto1 from "@/assets/proyector-co/review-photo-1.png.asset.json";
+import reviewPhoto2 from "@/assets/proyector-co/review-photo-2.png.asset.json";
+import reviewPhoto3 from "@/assets/proyector-co/review-photo-3.png.asset.json";
 
 const PRICE = 249000;
 const PRODUCT_NAME = "Proyector Ultra HD Panthari";
@@ -136,7 +140,7 @@ const ProyectorColPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  const images = [heroImg.url, productImg.url, mainImg1.url, conexionesImg.url, cineImg.url];
+  const images = [heroImg.url, productImg.url, mainImg2.url, mainImg1.url, conexionesImg.url, cineImg.url];
 
   // Pixels TikTok + Facebook dedicado ZoomX + CAPI
   const pixelLoaded = useRef(false);
@@ -300,7 +304,7 @@ const ProyectorColPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
             <img src={images[imgIdx]} alt={PRODUCT_NAME} className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-5 gap-2 mt-2">
+          <div className="grid grid-cols-6 gap-2 mt-2">
             {images.map((src, i) => (
               <button key={i} onClick={() => setImgIdx(i)}
                 className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`}>
@@ -550,6 +554,19 @@ const ProyectorColPage = () => {
               <span className="text-sm text-muted-foreground">/ 5 · basado en {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas</span>
             </div>
           </div>
+
+          {/* Customer photos */}
+          <div className="mt-8">
+            <p className="text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4">📸 Fotos reales de nuestros clientes</p>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto">
+              {[reviewPhoto1, reviewPhoto2, reviewPhoto3].map((img, i) => (
+                <div key={i} className="aspect-square rounded-xl overflow-hidden bg-secondary/40 border border-border">
+                  <img src={img.url} alt={`Foto cliente ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+
           <ReviewsList />
         </div>
       </section>
