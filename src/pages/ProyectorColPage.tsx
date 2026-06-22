@@ -431,24 +431,23 @@ const ProyectorColPage = () => {
         <div className="container mx-auto px-4 max-w-6xl space-y-16">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={heroImg.url} alt="Proyector en uso familiar" className="w-full h-full object-cover" loading="lazy" />
+              <img src={mainImg1.url} alt="Proyector Ultra HD Panthari" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Experiencia Premium</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Compacto</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
-                Convierte cualquier pared en una pantalla gigante
+                Pequeño por fuera, gigante por dentro
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                Disfruta de tus películas favoritas, partidos de fútbol y series como si estuvieras en el cine.
-                El proyector Panthari proyecta una imagen nítida y brillante de hasta 150 pulgadas, perfecta
-                para reuniones familiares, fiestas o noches especiales en casa.
+                Diseño portátil y elegante que cabe en la palma de tu mano. Llévalo a cualquier parte y
+                transforma cualquier espacio en tu sala de cine personal en segundos.
               </p>
               <ul className="mt-5 space-y-2 text-sm">
                 {[
-                  "Hasta 150 pulgadas de proyección",
-                  "Compatible con celulares, laptops, consolas y USB",
                   "Diseño compacto y portátil",
                   "Fácil de instalar — listo en minutos",
+                  "Ideal para casa, oficina o viajes",
+                  "Acabado premium amarillo y blanco",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> <span>{f}</span>
@@ -460,9 +459,9 @@ const ProyectorColPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Conectividad Total</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Conexiones Ilimitadas</p>
               <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
-                Conecta todo lo que quieras ver
+                Conecta cualquier dispositivo y disfrútalo
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Con entradas <strong>HDMI</strong>, <strong>USB</strong>, <strong>AV</strong> y salida de audio,
@@ -475,13 +474,41 @@ const ProyectorColPage = () => {
                   <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-1">Resolución HD</p>
                 </div>
                 <div className="bg-card border border-border rounded-xl p-4">
-                  <p className="text-2xl font-bold text-green-600">150"</p>
+                  <p className="text-2xl font-bold text-green-600">80"</p>
                   <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-1">Pantalla máx</p>
                 </div>
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={productImg.url} alt="Detalle del proyector" className="w-full h-full object-cover" loading="lazy" />
+              <img src={conexionesImg.url} alt="Conexiones ilimitadas — HDMI, USB, AV" className="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="rounded-3xl overflow-hidden bg-secondary/30">
+              <img src={cineImg.url} alt="Cine privado — pantalla hasta 80 pulgadas" className="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Cine Privado</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2 leading-tight">
+                Pantalla personalizada de hasta 80 pulgadas
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Disfruta de una pantalla gigante de hasta <strong>80 pulgadas</strong> para compartir con toda
+                la familia. Ajusta el tamaño moviendo el proyector entre 0.8m y 2.0m de la pared para la experiencia perfecta.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {[
+                  "Pantalla ajustable de 24\" a 80\"",
+                  "Imagen nítida y brillante",
+                  "Perfecto para películas y fútbol",
+                  "Ideal para reuniones familiares",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" /> <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
