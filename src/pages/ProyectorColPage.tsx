@@ -140,7 +140,7 @@ const ProyectorColPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  const images = [heroImg.url, productImg.url, mainImg1.url, conexionesImg.url, cineImg.url];
+  const images = [heroImg.url, productImg.url, mainImg2.url, mainImg1.url, conexionesImg.url, cineImg.url];
 
   // Pixels TikTok + Facebook dedicado ZoomX + CAPI
   const pixelLoaded = useRef(false);
