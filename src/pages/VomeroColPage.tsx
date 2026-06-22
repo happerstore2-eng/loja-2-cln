@@ -77,11 +77,26 @@ const FAQS = [
   { q: "¿Cómo sé qué talla pedir?", a: "Las tallas son colombianas estándar. Si estás entre dos tallas, recomendamos pedir la talla mayor." },
 ];
 
+const REVIEW_COUNT = 1247;
 const REVIEWS = [
-  { name: "Carlos M.", time: "hace 3 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
-  { name: "Valentina R.", time: "hace 1 semana", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
-  { name: "Andrés P.", time: "hace 2 semanas", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mi favoritas del armario.", photo: tiffSide.url },
-  { name: "Laura G.", time: "hace 3 semanas", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+  { name: "Carlos M.", city: "Bogotá", time: "hace 2 días", text: "La amortiguación ZoomX es increíble — se siente", highlight: "como caminar sobre nubes.", photo: tiffHero.url },
+  { name: "Valentina R.", city: "Medellín", time: "hace 4 días", text: "Llevo usándolas todo el día y cero fatiga. El color Tiffany es más lindo en persona —", highlight: "vale cada peso.", photo: tiffPair.url },
+  { name: "Andrés P.", city: "Cali", time: "hace 1 semana", text: "Calidad premium, silueta moderna y el ajuste es perfecto. Las uso para entrenar y salir —", highlight: "mis favoritas del armario.", photo: tiffSide.url },
+  { name: "Laura G.", city: "Barranquilla", time: "hace 1 semana", text: "Livianas, transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendadas.", photo: tiffSocks.url },
+  { name: "Juan David S.", city: "Bucaramanga", time: "hace 2 semanas", text: "Me sorprendió la calidad del material. Esperaba algo bueno, pero esto superó todo —", highlight: "ya pedí otro par.", photo: beachPair.url },
+  { name: "Mariana L.", city: "Cartagena", time: "hace 2 semanas", text: "El diseño Tiffany es espectacular, combina con todo. La suela tiene un agarre brutal —", highlight: "no resbalan en nada.", photo: tiffHero.url },
+  { name: "Sebastián O.", city: "Pereira", time: "hace 2 semanas", text: "Las uso para correr y para el día a día. La diferencia con otros tenis es enorme —", highlight: "no quiero usar otra cosa.", photo: allBlack.url },
+  { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando las tuve en mis manos —", highlight: "proceso súper confiable.", photo: whiteTiffany.url },
+  { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde las compré —", highlight: "se ven mucho más caras.", photo: blackWhite.url },
+  { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan. La suela ZoomX hace la diferencia —", highlight: "cambiaron mi rutina.", photo: tiffSocks.url },
+  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con dorado es elegantísimo —", highlight: "10 de 10.", photo: whiteGold.url },
+  { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "Estaba dudosa por comprar online, pero el pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana.", photo: tiffPair.url },
+  { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "La construcción es sólida, no son tenis baratos. Se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio.", photo: blackCream.url },
+  { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodas desde el primer día, no necesitan ablandar. Y el diseño es un golazo —", highlight: "todos me preguntan.", photo: tiffSide.url },
+  { name: "Alejandro G.", city: "Cúcuta", time: "hace 6 semanas", text: "Los uso para el gym y para salir. Versátiles, ligeros y con un estilo brutal —", highlight: "mejor compra del año.", photo: allBlack.url },
+  { name: "Paula V.", city: "Pasto", time: "hace 2 meses", text: "Llegaron en 3 días a Pasto, increíble. La caja viene perfecta y los tenis son tal cual las fotos —", highlight: "súper recomendados.", photo: whiteTiffany.url },
+  { name: "Diego B.", city: "Armenia", time: "hace 2 meses", text: "Probé varias marcas y estos superan a todos en comodidad. La amortiguación es real —", highlight: "no exageran nada.", photo: detailZoomx.url },
+  { name: "Catalina F.", city: "Neiva", time: "hace 2 meses", text: "Mi esposo los vio y también pidió un par. Calidad excelente y entrega rapidísima —", highlight: "compra segura 100%.", photo: tiffHero.url },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
