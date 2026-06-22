@@ -11,6 +11,7 @@ import heroImg from "@/assets/proyector-co/hero.png.asset.json";
 import productImg from "@/assets/proyector-co/product.png.asset.json";
 import mainImg1 from "@/assets/proyector-co/main-1.png.asset.json";
 import conexionesImg from "@/assets/proyector-co/conexiones.png.asset.json";
+import cineImg from "@/assets/proyector-co/cine.png.asset.json";
 import mainImg2 from "@/assets/proyector-co/main-2.png.asset.json";
 import reviewPhoto1 from "@/assets/proyector-co/review-photo-1.png.asset.json";
 import reviewPhoto2 from "@/assets/proyector-co/review-photo-2.png.asset.json";
