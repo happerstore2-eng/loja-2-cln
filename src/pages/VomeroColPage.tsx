@@ -532,10 +532,12 @@ const VomeroColPage = () => {
                 <button
                   key={c.id}
                   onClick={() => setColorIdx(i)}
-                  className={`w-9 h-9 rounded-full border-2 ring-1 ring-border ${colorIdx === i ? "border-foreground scale-110" : "border-background"} transition`}
-                  style={{ backgroundColor: c.swatch }}
+                  className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${colorIdx === i ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name}
-                />
+                  title={c.name}
+                >
+                  <img src={c.img} alt={c.name} className="w-full h-full object-cover" />
+                </button>
               ))}
             </div>
           </div>
