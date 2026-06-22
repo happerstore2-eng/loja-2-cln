@@ -582,6 +582,26 @@ const VomeroColPage = () => {
             <Lock className="w-3 h-3" /> Sin pagos por adelantado · Pagas al recibir
           </div>
 
+          <div className="mt-5 space-y-3 text-sm">
+            <div className="flex items-center gap-2 text-green-700 dark:text-green-400 font-semibold">
+              <Banknote className="w-4 h-4 shrink-0" />
+              <span>Pago contra entrega · Envío gratis</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock className="w-4 h-4 text-green-600 shrink-0" />
+              <div>
+                <p className="font-semibold">Recibe en 3 días hábiles</p>
+                <p className="text-xs text-muted-foreground">Entrega rápida a todo Colombia</p>
+              </div>
+            </div>
+            <ul className="space-y-1.5 text-foreground/80">
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600 shrink-0" /> Amortiguación ZoomX de máxima respuesta</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600 shrink-0" /> Diseño liviano y transpirable</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600 shrink-0" /> Suela duradera con excelente agarre</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600 shrink-0" /> Ideal para correr, entrenar y uso diario</li>
+            </ul>
+          </div>
+
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
