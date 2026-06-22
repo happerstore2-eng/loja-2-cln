@@ -554,6 +554,19 @@ const ProyectorColPage = () => {
               <span className="text-sm text-muted-foreground">/ 5 · basado en {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas</span>
             </div>
           </div>
+
+          {/* Customer photos */}
+          <div className="mt-8">
+            <p className="text-center text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-4">📸 Fotos reales de nuestros clientes</p>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto">
+              {[reviewPhoto1, reviewPhoto2, reviewPhoto3].map((img, i) => (
+                <div key={i} className="aspect-square rounded-xl overflow-hidden bg-secondary/40 border border-border">
+                  <img src={img.url} alt={`Foto cliente ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+
           <ReviewsList />
         </div>
       </section>
