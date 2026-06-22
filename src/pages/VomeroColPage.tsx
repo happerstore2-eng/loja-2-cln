@@ -412,11 +412,14 @@ const VomeroColPage = () => {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Amortiguación ZoomX · Diseño Premium</p>
 
-          <div className="flex items-center gap-2 mt-3">
+          <div className="flex items-center gap-2 mt-3 flex-wrap">
             <div className="flex">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
             </div>
-            <span className="text-xs text-muted-foreground">4.9 / 5 · clientes en Colombia</span>
+            <span className="text-sm font-bold">4.9</span>
+            <a href="#reviews" className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
+              {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas
+            </a>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4">
