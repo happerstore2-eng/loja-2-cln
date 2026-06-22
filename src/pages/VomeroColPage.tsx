@@ -21,7 +21,6 @@ import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
 import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
 
 const PRICE = 249000;
-const COMPARE = 780000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
@@ -407,8 +406,6 @@ const VomeroColPage = () => {
 
           <div className="flex items-baseline gap-3 mt-4">
             <span className="text-3xl sm:text-4xl font-bold text-green-600">{formatCOP(PRICE)}</span>
-            <span className="text-base text-muted-foreground line-through">{formatCOP(COMPARE)}</span>
-            <span className="text-[10px] uppercase tracking-wider bg-red-600 text-white px-2 py-1 rounded-full font-bold">68% OFF</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
@@ -703,7 +700,6 @@ const VomeroColPage = () => {
             </div>
             <div className="text-right">
               <p className="text-base font-bold text-green-600">{formatCOP(total)}</p>
-              <p className="text-[10px] text-muted-foreground line-through">{formatCOP(COMPARE * cantidad)}</p>
             </div>
           </div>
 
