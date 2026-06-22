@@ -654,31 +654,20 @@ const VomeroColPage = () => {
       </section>
 
       {/* Reviews */}
-      <section className="py-10 lg:py-14 bg-secondary/30">
+      <section id="reviews" className="py-10 lg:py-14 bg-secondary/30">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonios</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl mt-2">Lo que dicen nuestros clientes</h2>
-          </div>
-          <div className="space-y-3 mt-6">
-            {REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-start gap-3">
-                  <img src={r.photo} alt={`Foto de ${r.name}`} className="w-16 h-16 rounded-xl object-cover shrink-0" loading="lazy" />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-bold">{r.name}</p>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
-                    </div>
-                    <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★ <span className="text-[10px] text-muted-foreground ml-1">Compra verificada</span></p>
-                    <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                      "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
-                    </p>
-                  </div>
-                </div>
+            <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-500 text-amber-500" />)}
               </div>
-            ))}
+              <span className="text-lg font-bold">4.9</span>
+              <span className="text-sm text-muted-foreground">/ 5 · basado en {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas</span>
+            </div>
           </div>
+          <ReviewsList />
         </div>
       </section>
 
