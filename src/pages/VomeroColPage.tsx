@@ -20,7 +20,7 @@ import tiffPair from "@/assets/vomero-co/tiff-pair.jpg.asset.json";
 import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
 import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
 
-const PRICE = 249000;
+const PRICE = 229000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 

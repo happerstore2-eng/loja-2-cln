@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
     }
 
     const cantidad = Math.max(1, Math.min(10, parseInt(body.cantidad ?? "1", 10) || 1));
-    const total = 249000 * cantidad;
+    const total = 229000 * cantidad;
     const fecha = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
 
     const nombreCompleto = `${String(body.nombres).trim()} ${String(body.apellidos ?? "").trim()}`.trim();
