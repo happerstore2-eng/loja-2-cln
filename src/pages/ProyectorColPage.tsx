@@ -9,6 +9,9 @@ import { FooterCO } from "@/components/FooterCO";
 
 import heroImg from "@/assets/proyector-co/hero.png.asset.json";
 import productImg from "@/assets/proyector-co/product.png.asset.json";
+import mainImg1 from "@/assets/proyector-co/main-1.png.asset.json";
+import conexionesImg from "@/assets/proyector-co/conexiones.png.asset.json";
+import cineImg from "@/assets/proyector-co/cine.png.asset.json";
 
 const PRICE = 249000;
 const PRODUCT_NAME = "Proyector Ultra HD Panthari";
