@@ -39,3 +39,17 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },
 ];
+
+/** Check if a real pathname matches a route pattern (with :params or trailing *). */
+export function pathMatchesPattern(pathname: string, pattern: string): boolean {
+  if (pattern === pathname) return true;
+  const regex = new RegExp(
+    "^" +
+      pattern
+        .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/:[^/]+/g, "[^/]+")
+        .replace(/\*/g, ".*") +
+      "$",
+  );
+  return regex.test(pathname);
+}

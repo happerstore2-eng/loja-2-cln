@@ -3,7 +3,7 @@
  * Pixels are injected lazily — first time a pixel is needed, we add fbq / ttq init.
  */
 import { supabase } from "@/integrations/supabase/client";
-import { pathMatchesPattern } from "@/lib/appRoutes";
+import { pathMatchesPattern } from "@/lib/routeMeta";
 
 export type ActivePixel = {
   id: string;

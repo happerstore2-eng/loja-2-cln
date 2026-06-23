@@ -36,7 +36,9 @@ import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
-import { APP_ROUTE_META, type AppRouteMeta } from "@/lib/routeMeta";
+import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
+
+export { pathMatchesPattern };
 
 export type AppRoute = AppRouteMeta & {
   /** Component to render */
@@ -80,17 +82,3 @@ export const APP_ROUTES: AppRoute[] = APP_ROUTE_META.map((route) => ({
   ...route,
   component: routeComponents[route.path],
 }));
-
-/** Check if a real pathname matches a route pattern (with :params or trailing *). */
-export function pathMatchesPattern(pathname: string, pattern: string): boolean {
-  if (pattern === pathname) return true;
-  const regex = new RegExp(
-    "^" +
-      pattern
-        .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-        .replace(/:[^/]+/g, "[^/]+")
-        .replace(/\*/g, ".*") +
-      "$",
-  );
-  return regex.test(pathname);
-}
