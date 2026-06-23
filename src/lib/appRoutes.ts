@@ -36,50 +36,50 @@ import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
+import { APP_ROUTE_META, type AppRouteMeta } from "@/lib/routeMeta";
 
-export type AppRoute = {
-  /** Route pattern as used by react-router (can contain :params and *) */
-  path: string;
-  /** Friendly label shown in the pixel dashboard */
-  label: string;
+export type AppRoute = AppRouteMeta & {
   /** Component to render */
   component: ComponentType;
-  /** Hide from the pixel-dashboard page picker (still routed). */
-  hideFromPixelDashboard?: boolean;
 };
 
-export const APP_ROUTES: AppRoute[] = [
-  { path: "/", label: "Home", component: Index },
-  { path: "/product/:handle", label: "Produto (Shopify)", component: ProductPage },
-  { path: "/policies/:slug", label: "Políticas", component: PolicyPage },
-  { path: "/nike-mind-001", label: "Nike Mind 001 — Landing", component: MindHomePage },
-  { path: "/nike-mind-001/shop", label: "Nike Mind 001 — Shop", component: NikeMindPage },
-  { path: "/nike-mind-001/all", label: "Nike Mind 001 — All", component: NikeMind001AllPage },
-  { path: "/nike-mind-001/product/:handle", label: "Nike Mind 001 — Produto", component: MindProductPage },
-  { path: "/nike-mind-001/tracking", label: "Nike Mind 001 — Tracking", component: TrackingPage },
-  { path: "/nike-mind-001-jp", label: "Nike Mind 001 JP", component: NikeMindJPPage },
-  { path: "/product/external/:handle", label: "Produto Externo", component: ExternalProductPage },
-  { path: "/tracking", label: "Tracking", component: TrackingPage },
-  { path: "/unsubscribe", label: "Unsubscribe", component: UnsubscribePage, hideFromPixelDashboard: true },
-  { path: "/collection/:slug", label: "Coleção", component: CollectionPage },
-  { path: "/quilted-luxe-ring", label: "Quilted Luxe Ring", component: RingLandingPage },
-  { path: "/bodylift-pro", label: "BodyLift Pro", component: BodyLiftProPage },
-  { path: "/qimgo-whitening-jp", label: "QimGo Whitening JP", component: QimGoJPPage },
-  { path: "/kirari-whitening", label: "Kirari Whitening", component: KirariPage },
-  { path: "/chunta", label: "Chunta", component: ChuntaPage },
-  { path: "/cloud-max", label: "Cloud Max", component: CloudMaxPage },
-  { path: "/nike-mind-002", label: "Nike Mind 002", component: NikeMind002Page },
-  { path: "/cellulift", label: "CelluLift", component: CelluLiftPage },
-  { path: "/cellulift-jp", label: "CelluLift JP", component: CelluLiftJPPage },
-  { path: "/chanel-25-mini", label: "Chanel 25 Mini", component: Chanel25MiniPage },
-  { path: "/chanel-sneakers", label: "Chanel Sneakers", component: ChanelSneakersPage },
-  { path: "/vomero", label: "Vomero", component: VomeroPage },
-  { path: "/vomero-co", label: "Vomero CO", component: VomeroColPage },
-  { path: "/proyector-co", label: "Proyector CO", component: ProyectorColPage },
-  { path: "/revyve", label: "Revyve", component: RevyvePage },
-  { path: "/dashboard-cod", label: "Dashboard COD", component: DashboardCodPage, hideFromPixelDashboard: true },
-  { path: "/admin-pixels", label: "Admin Pixels", component: AdminPixelsPage, hideFromPixelDashboard: true },
-];
+const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], ComponentType> = {
+  "/": Index,
+  "/product/:handle": ProductPage,
+  "/policies/:slug": PolicyPage,
+  "/nike-mind-001": MindHomePage,
+  "/nike-mind-001/shop": NikeMindPage,
+  "/nike-mind-001/all": NikeMind001AllPage,
+  "/nike-mind-001/product/:handle": MindProductPage,
+  "/nike-mind-001/tracking": TrackingPage,
+  "/nike-mind-001-jp": NikeMindJPPage,
+  "/product/external/:handle": ExternalProductPage,
+  "/tracking": TrackingPage,
+  "/unsubscribe": UnsubscribePage,
+  "/collection/:slug": CollectionPage,
+  "/quilted-luxe-ring": RingLandingPage,
+  "/bodylift-pro": BodyLiftProPage,
+  "/qimgo-whitening-jp": QimGoJPPage,
+  "/kirari-whitening": KirariPage,
+  "/chunta": ChuntaPage,
+  "/cloud-max": CloudMaxPage,
+  "/nike-mind-002": NikeMind002Page,
+  "/cellulift": CelluLiftPage,
+  "/cellulift-jp": CelluLiftJPPage,
+  "/chanel-25-mini": Chanel25MiniPage,
+  "/chanel-sneakers": ChanelSneakersPage,
+  "/vomero": VomeroPage,
+  "/vomero-co": VomeroColPage,
+  "/proyector-co": ProyectorColPage,
+  "/revyve": RevyvePage,
+  "/dashboard-cod": DashboardCodPage,
+  "/admin-pixels": AdminPixelsPage,
+};
+
+export const APP_ROUTES: AppRoute[] = APP_ROUTE_META.map((route) => ({
+  ...route,
+  component: routeComponents[route.path],
+}));
 
 /** Check if a real pathname matches a route pattern (with :params or trailing *). */
 export function pathMatchesPattern(pathname: string, pattern: string): boolean {
