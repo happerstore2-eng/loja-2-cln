@@ -79,7 +79,7 @@ const REVIEWS = [
   { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando las tuve en mis manos —", highlight: "proceso súper confiable.", photo: whiteTiffany.url },
   { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde las compré —", highlight: "se ven mucho más caras.", photo: blackWhite.url },
   { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan. La suela ZoomX hace la diferencia —", highlight: "cambiaron mi rutina.", photo: tiffSocks.url },
-  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con dorado es elegantísimo —", highlight: "10 de 10.", photo: whiteGold.url },
+  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con verde es espectacular —", highlight: "10 de 10.", photo: whiteVolt.url },
   { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "Estaba dudosa por comprar online, pero el pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana.", photo: tiffPair.url },
   { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "La construcción es sólida, no son tenis baratos. Se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio.", photo: blackCream.url },
   { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodas desde el primer día, no necesitan ablandar. Y el diseño es un golazo —", highlight: "todos me preguntan.", photo: tiffSide.url },
