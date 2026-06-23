@@ -534,7 +534,7 @@ const VomeroColPage = () => {
               {COLORS.map((c, i) => (
                 <button
                   key={c.id}
-                  onClick={() => setColorIdx(i)}
+                  onClick={() => { setColorIdx(i); setImgIdx(0); }}
                   className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${colorIdx === i ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name}
                   title={c.name}
