@@ -7,7 +7,7 @@ export type AppRouteMeta = {
   hideFromPixelDashboard?: boolean;
 };
 
-export const APP_ROUTE_META = [
+export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/", label: "Home" },
   { path: "/product/:handle", label: "Produto (Shopify)" },
   { path: "/policies/:slug", label: "Políticas" },
@@ -38,4 +38,4 @@ export const APP_ROUTE_META = [
   { path: "/revyve", label: "Revyve" },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },
-] as const satisfies readonly AppRouteMeta[];
+];
