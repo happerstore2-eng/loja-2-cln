@@ -480,17 +480,17 @@ const VomeroColPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
-            <img src={color.gallery[Math.min(imgIdx, color.gallery.length - 1)] ?? color.img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
+            <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-6 gap-2 mt-2">
-            {color.gallery.map((src, i) => (
+            {GALLERY.map((item, i) => (
               <button
-                key={`${color.id}-${i}`}
+                key={`${item.colorId}-${i}`}
                 onClick={() => setImgIdx(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 ${(imgIdx === i || (imgIdx >= color.gallery.length && i === 0)) ? "border-foreground" : "border-transparent"}`}
+                className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`}
                 aria-label={`Ver imagen ${i + 1}`}
               >
-                <img src={src} alt={`${color.name} ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={item.src} alt={`${COLORS.find(c => c.id === item.colorId)?.name} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
