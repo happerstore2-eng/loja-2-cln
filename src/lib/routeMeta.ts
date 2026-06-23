@@ -1,0 +1,41 @@
+export type AppRouteMeta = {
+  /** Route pattern as used by react-router (can contain :params and *) */
+  path: string;
+  /** Friendly label shown in the pixel dashboard */
+  label: string;
+  /** Hide from the pixel-dashboard page picker (still routed). */
+  hideFromPixelDashboard?: boolean;
+};
+
+export const APP_ROUTE_META = [
+  { path: "/", label: "Home" },
+  { path: "/product/:handle", label: "Produto (Shopify)" },
+  { path: "/policies/:slug", label: "Políticas" },
+  { path: "/nike-mind-001", label: "Nike Mind 001 — Landing" },
+  { path: "/nike-mind-001/shop", label: "Nike Mind 001 — Shop" },
+  { path: "/nike-mind-001/all", label: "Nike Mind 001 — All" },
+  { path: "/nike-mind-001/product/:handle", label: "Nike Mind 001 — Produto" },
+  { path: "/nike-mind-001/tracking", label: "Nike Mind 001 — Tracking" },
+  { path: "/nike-mind-001-jp", label: "Nike Mind 001 JP" },
+  { path: "/product/external/:handle", label: "Produto Externo" },
+  { path: "/tracking", label: "Tracking" },
+  { path: "/unsubscribe", label: "Unsubscribe", hideFromPixelDashboard: true },
+  { path: "/collection/:slug", label: "Coleção" },
+  { path: "/quilted-luxe-ring", label: "Quilted Luxe Ring" },
+  { path: "/bodylift-pro", label: "BodyLift Pro" },
+  { path: "/qimgo-whitening-jp", label: "QimGo Whitening JP" },
+  { path: "/kirari-whitening", label: "Kirari Whitening" },
+  { path: "/chunta", label: "Chunta" },
+  { path: "/cloud-max", label: "Cloud Max" },
+  { path: "/nike-mind-002", label: "Nike Mind 002" },
+  { path: "/cellulift", label: "CelluLift" },
+  { path: "/cellulift-jp", label: "CelluLift JP" },
+  { path: "/chanel-25-mini", label: "Chanel 25 Mini" },
+  { path: "/chanel-sneakers", label: "Chanel Sneakers" },
+  { path: "/vomero", label: "Vomero" },
+  { path: "/vomero-co", label: "Vomero CO" },
+  { path: "/proyector-co", label: "Proyector CO" },
+  { path: "/revyve", label: "Revyve" },
+  { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
+  { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },
+] as const satisfies readonly AppRouteMeta[];
