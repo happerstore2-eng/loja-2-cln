@@ -8,7 +8,7 @@ import { HeaderCO } from "@/components/HeaderCO";
 import { FooterCO } from "@/components/FooterCO";
 
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
-import whiteGold from "@/assets/vomero-co/white-gold.jpg.asset.json";
+import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
@@ -26,10 +26,8 @@ const formatCOP = (n: number) =>
 
 const COLORS = [
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
-  { id: "blanco-dorado", name: "Blanco Dorado", swatch: "#e8d8a8", img: whiteGold.url },
-  { id: "todo-negro", name: "Todo Negro", swatch: "#111111", img: allBlack.url },
+  { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVolt.url },
   { id: "negro-rayas-blanca", name: "Negro Rayas Blanca", swatch: "#f5f5f5", img: blackCream.url },
-  { id: "negro-suela-blanca", name: "Negro Suela Blanca", swatch: "#f3ead3", img: blackWhite.url },
 ];
 
 const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
@@ -39,21 +37,13 @@ const VARIANT_IDS: Record<string, Record<string, string>> = {
     "36": "596790", "37": "596791", "38": "596792", "39": "596793",
     "40": "596794", "41": "596795", "42": "596796", "43": "596797",
   },
-  "Blanco Dorado": {
+  "Blanco Verde": {
     "36": "596798", "37": "596799", "38": "596800", "39": "596801",
     "40": "596802", "41": "596803", "42": "596804", "43": "596805",
-  },
-  "Todo Negro": {
-    "36": "596806", "37": "596807", "38": "596808", "39": "596809",
-    "40": "596810", "41": "596811", "42": "596812", "43": "596813",
   },
   "Negro Rayas Blanca": {
     "36": "596822", "37": "596823", "38": "596824", "39": "596825",
     "40": "596826", "41": "596827", "42": "596828", "43": "596829",
-  },
-  "Negro Suela Blanca": {
-    "36": "596814", "37": "596815", "38": "596816", "39": "596817",
-    "40": "596818", "41": "596819", "42": "596820", "43": "596821",
   },
 };
 
@@ -89,7 +79,7 @@ const REVIEWS = [
   { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando las tuve en mis manos —", highlight: "proceso súper confiable.", photo: whiteTiffany.url },
   { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde las compré —", highlight: "se ven mucho más caras.", photo: blackWhite.url },
   { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan. La suela ZoomX hace la diferencia —", highlight: "cambiaron mi rutina.", photo: tiffSocks.url },
-  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con dorado es elegantísimo —", highlight: "10 de 10.", photo: whiteGold.url },
+  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía. El color blanco con verde es espectacular —", highlight: "10 de 10.", photo: whiteVolt.url },
   { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "Estaba dudosa por comprar online, pero el pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana.", photo: tiffPair.url },
   { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "La construcción es sólida, no son tenis baratos. Se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio.", photo: blackCream.url },
   { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodas desde el primer día, no necesitan ablandar. Y el diseño es un golazo —", highlight: "todos me preguntan.", photo: tiffSide.url },
