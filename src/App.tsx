@@ -5,34 +5,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useCartSync } from "@/hooks/useCartSync";
 import { useLocaleStore } from "@/stores/localeStore";
-import Index from "./pages/Index.tsx";
-import ProductPage from "./pages/ProductPage.tsx";
-import PolicyPage from "./pages/PolicyPage.tsx";
-import NikeMindPage from "./pages/NikeMindPage.tsx";
-import MindHomePage from "./pages/MindHomePage.tsx";
-import MindProductPage from "./pages/MindProductPage.tsx";
-import NikeMindJPPage from "./pages/NikeMindJPPage.tsx";
-import ExternalProductPage from "./pages/ExternalProductPage.tsx";
-import TrackingPage from "./pages/TrackingPage.tsx";
-import UnsubscribePage from "./pages/UnsubscribePage.tsx";
-import CollectionPage from "./pages/CollectionPage.tsx";
-import RingLandingPage from "./pages/RingLandingPage.tsx";
-import BodyLiftProPage from "./pages/BodyLiftProPage.tsx";
-import QimGoJPPage from "./pages/QimGoJPPage.tsx";
-import KirariPage from "./pages/KirariPage.tsx";
-import ChuntaPage from "./pages/ChuntaPage.tsx";
-import CloudMaxPage from "./pages/CloudMaxPage.tsx";
-import NikeMind002Page from "./pages/NikeMind002Page.tsx";
-import CelluLiftPage from "./pages/CelluLiftPage.tsx";
-import CelluLiftJPPage from "./pages/CelluLiftJPPage.tsx";
-import NikeMind001AllPage from "./pages/NikeMind001AllPage.tsx";
-import Chanel25MiniPage from "./pages/Chanel25MiniPage.tsx";
-import ChanelSneakersPage from "./pages/ChanelSneakersPage.tsx";
-import VomeroPage from "./pages/VomeroPage.tsx";
-import VomeroColPage from "./pages/VomeroColPage.tsx";
-import ProyectorColPage from "./pages/ProyectorColPage.tsx";
-import RevyvePage from "./pages/RevyvePage.tsx";
-import DashboardCodPage from "./pages/DashboardCodPage.tsx";
+import { APP_ROUTES } from "@/lib/appRoutes";
+import { PixelManager } from "@/components/PixelManager";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -41,11 +15,9 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    import("@/lib/fbPixel").then(({ trackPageView }) => trackPageView());
   }, [pathname]);
   return null;
 };
-
 
 const AppContent = () => {
   useCartSync();
@@ -54,38 +26,13 @@ const AppContent = () => {
   return (
     <>
       <ScrollToTop />
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="/product/:handle" element={<ProductPage />} />
-      <Route path="/policies/:slug" element={<PolicyPage />} />
-      <Route path="/nike-mind-001" element={<MindHomePage />} />
-      <Route path="/nike-mind-001/shop" element={<NikeMindPage />} />
-      <Route path="/nike-mind-001/all" element={<NikeMind001AllPage />} />
-      <Route path="/nike-mind-001/product/:handle" element={<MindProductPage />} />
-      <Route path="/nike-mind-001/tracking" element={<TrackingPage />} />
-      <Route path="/nike-mind-001-jp" element={<NikeMindJPPage />} />
-      <Route path="/product/external/:handle" element={<ExternalProductPage />} />
-      <Route path="/tracking" element={<TrackingPage />} />
-      <Route path="/unsubscribe" element={<UnsubscribePage />} />
-      <Route path="/collection/:slug" element={<CollectionPage />} />
-       <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
-       <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
-       <Route path="/qimgo-whitening-jp" element={<QimGoJPPage />} />
-       <Route path="/kirari-whitening" element={<KirariPage />} />
-       <Route path="/chunta" element={<ChuntaPage />} />
-       <Route path="/cloud-max" element={<CloudMaxPage />} />
-       <Route path="/nike-mind-002" element={<NikeMind002Page />} />
-       <Route path="/cellulift" element={<CelluLiftPage />} />
-       <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
-       <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
-       <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
-       <Route path="/vomero" element={<VomeroPage />} />
-       <Route path="/vomero-co" element={<VomeroColPage />} />
-       <Route path="/proyector-co" element={<ProyectorColPage />} />
-       <Route path="/revyve" element={<RevyvePage />} />
-       <Route path="/dashboard-cod" element={<DashboardCodPage />} />
-      <Route path="*" element={<NotFound />} />
-     </Routes>
+      <PixelManager />
+      <Routes>
+        {APP_ROUTES.map(({ path, component: Component }) => (
+          <Route key={path} path={path} element={<Component />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </>
   );
 };
