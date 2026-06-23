@@ -20,36 +20,63 @@ import tiffHero from "@/assets/vomero-co/tiff-hero.jpg.asset.json";
 import tiffPair from "@/assets/vomero-co/tiff-pair.jpg.asset.json";
 import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
 import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
+import whiteBgAzul from "@/assets/vomero-co/white-bg-azul.png.asset.json";
+import whiteBgVerde from "@/assets/vomero-co/white-bg-verde.png.asset.json";
+import whiteBgNegro from "@/assets/vomero-co/white-bg-negro.png.asset.json";
 
 const PRICE = 199000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
-const COLORS = [
-  { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
-  { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVolt.url },
-  { id: "blanco-naranja", name: "Blanco Naranja", swatch: "#ff9f43", img: whiteOrange.url },
-  { id: "negro-rayas-blanca", name: "Negro Rayas Blanca", swatch: "#f5f5f5", img: blackCream.url },
+const COLORS: Array<{ id: string; name: string; swatch: string; img: string; gallery: string[] }> = [
+  {
+    id: "blanco-azul",
+    name: "Blanco Azul",
+    swatch: "#7de7d7",
+    img: whiteBgAzul.url,
+    gallery: [whiteBgAzul.url, whiteTiffany.url, tiffHero.url, tiffPair.url, tiffSide.url, tiffSocks.url],
+  },
+  {
+    id: "blanco-verde",
+    name: "Blanco Verde",
+    swatch: "#c6ff3d",
+    img: whiteBgVerde.url,
+    gallery: [whiteBgVerde.url, whiteVolt.url],
+  },
+  {
+    id: "blanco-naranja",
+    name: "Blanco Naranja",
+    swatch: "#ff9f43",
+    img: whiteOrange.url,
+    gallery: [whiteOrange.url],
+  },
+  {
+    id: "negro",
+    name: "Negro",
+    swatch: "#111111",
+    img: whiteBgNegro.url,
+    gallery: [whiteBgNegro.url, blackCream.url, allBlack.url, blackWhite.url],
+  },
 ];
 
-const SIZES = ["36", "37", "38", "39", "40", "41", "42", "43"];
+const SIZES = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43"];
 
 const VARIANT_IDS: Record<string, Record<string, string>> = {
   "Blanco Azul": {
-    "36": "596790", "37": "596791", "38": "596792", "39": "596793",
-    "40": "596794", "41": "596795", "42": "596796", "43": "596797",
+    "34": "521791", "35": "521792", "36": "521793", "37": "521794", "38": "521795",
+    "39": "521796", "40": "521797", "41": "521798", "42": "521799", "43": "521800",
   },
   "Blanco Verde": {
-    "36": "596798", "37": "596799", "38": "596800", "39": "596801",
-    "40": "596802", "41": "596803", "42": "596804", "43": "596805",
+    "34": "521801", "35": "521802", "36": "521803", "37": "521804", "38": "521805",
+    "39": "521806", "40": "521807", "41": "521808", "42": "521809", "43": "521810",
   },
   "Blanco Naranja": {
-    "36": "", "37": "", "38": "", "39": "",
-    "40": "", "41": "", "42": "", "43": "",
+    "34": "521811", "35": "521812", "36": "521813", "37": "521814", "38": "521815",
+    "39": "521816", "40": "521817", "41": "521818", "42": "521819", "43": "521820",
   },
-  "Negro Rayas Blanca": {
-    "36": "596822", "37": "596823", "38": "596824", "39": "596825",
-    "40": "596826", "41": "596827", "42": "596828", "43": "596829",
+  "Negro": {
+    "34": "521821", "35": "521822", "36": "521823", "37": "521824", "38": "521825",
+    "39": "521826", "40": "521827", "41": "521828", "42": "521829", "43": "521830",
   },
 };
 
@@ -185,6 +212,7 @@ const ReviewsList = () => {
 
 const VomeroColPage = () => {
   const [colorIdx, setColorIdx] = useState(0);
+  const [imgIdx, setImgIdx] = useState(0);
   const [talla, setTalla] = useState<string | null>(null);
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
@@ -460,17 +488,17 @@ const VomeroColPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
-            <img src={color.img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
+            <img src={color.gallery[Math.min(imgIdx, color.gallery.length - 1)] ?? color.img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-6 gap-2 mt-2">
-            {COLORS.map((c, i) => (
+            {color.gallery.map((src, i) => (
               <button
-                key={c.id}
-                onClick={() => setColorIdx(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 ${colorIdx === i ? "border-foreground" : "border-transparent"}`}
-                aria-label={c.name}
+                key={`${color.id}-${i}`}
+                onClick={() => setImgIdx(i)}
+                className={`aspect-square rounded-lg overflow-hidden border-2 ${(imgIdx === i || (imgIdx >= color.gallery.length && i === 0)) ? "border-foreground" : "border-transparent"}`}
+                aria-label={`Ver imagen ${i + 1}`}
               >
-                <img src={c.img} alt={c.name} className="w-full h-full object-cover" />
+                <img src={src} alt={`${color.name} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -506,7 +534,7 @@ const VomeroColPage = () => {
               {COLORS.map((c, i) => (
                 <button
                   key={c.id}
-                  onClick={() => setColorIdx(i)}
+                  onClick={() => { setColorIdx(i); setImgIdx(0); }}
                   className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${colorIdx === i ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name}
                   title={c.name}
