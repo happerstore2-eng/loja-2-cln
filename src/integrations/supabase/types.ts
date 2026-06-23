@@ -184,6 +184,42 @@ export type Database = {
         }
         Relationships: []
       }
+      pixel_configs: {
+        Row: {
+          api_token: string | null
+          created_at: string
+          enabled: boolean
+          id: string
+          label: string
+          pages: string[]
+          pixel_id: string
+          platform: string
+          updated_at: string
+        }
+        Insert: {
+          api_token?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          label?: string
+          pages?: string[]
+          pixel_id: string
+          platform: string
+          updated_at?: string
+        }
+        Update: {
+          api_token?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          label?: string
+          pages?: string[]
+          pixel_id?: string
+          platform?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           address: string | null
@@ -247,6 +283,7 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
+      delete_pixel: { Args: { _id: string }; Returns: undefined }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -258,6 +295,29 @@ export type Database = {
           estimated_delivery: string
           order_number: string
           status: string
+        }[]
+      }
+      list_active_pixels: {
+        Args: never
+        Returns: {
+          id: string
+          pages: string[]
+          pixel_id: string
+          platform: string
+        }[]
+      }
+      list_pixels: {
+        Args: never
+        Returns: {
+          created_at: string
+          enabled: boolean
+          has_token: boolean
+          id: string
+          label: string
+          pages: string[]
+          pixel_id: string
+          platform: string
+          updated_at: string
         }[]
       }
       move_to_dlq: {
@@ -276,6 +336,21 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      set_pixel_token: {
+        Args: { _id: string; _token: string }
+        Returns: undefined
+      }
+      upsert_pixel: {
+        Args: {
+          _enabled: boolean
+          _id: string
+          _label: string
+          _pages: string[]
+          _pixel_id: string
+          _platform: string
+        }
+        Returns: string
       }
     }
     Enums: {
