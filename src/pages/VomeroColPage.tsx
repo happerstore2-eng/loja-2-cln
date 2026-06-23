@@ -10,6 +10,7 @@ import { FooterCO } from "@/components/FooterCO";
 import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
 import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
 import whiteOrange from "@/assets/vomero-co/white-orange.jpg.asset.json";
+import whiteVoltNew from "@/assets/vomero-co/white-volt-new.png.asset.json";
 import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
 import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
 import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
@@ -28,35 +29,25 @@ const PRICE = 199000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
-const COLORS: Array<{ id: string; name: string; swatch: string; img: string; gallery: string[] }> = [
-  {
-    id: "blanco-azul",
-    name: "Blanco Azul",
-    swatch: "#7de7d7",
-    img: whiteBgAzul.url,
-    gallery: [whiteBgAzul.url, whiteTiffany.url, tiffHero.url, tiffPair.url, tiffSide.url, tiffSocks.url],
-  },
-  {
-    id: "blanco-verde",
-    name: "Blanco Verde",
-    swatch: "#c6ff3d",
-    img: whiteBgVerde.url,
-    gallery: [whiteBgVerde.url, whiteVolt.url],
-  },
-  {
-    id: "blanco-naranja",
-    name: "Blanco Naranja",
-    swatch: "#ff9f43",
-    img: whiteOrange.url,
-    gallery: [whiteOrange.url],
-  },
-  {
-    id: "negro",
-    name: "Negro",
-    swatch: "#111111",
-    img: whiteBgNegro.url,
-    gallery: [whiteBgNegro.url, blackCream.url, allBlack.url, blackWhite.url],
-  },
+const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> = [
+  { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteBgAzul.url },
+  { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVoltNew.url },
+  { id: "blanco-naranja", name: "Blanco Naranja", swatch: "#ff9f43", img: whiteOrange.url },
+  { id: "negro", name: "Negro", swatch: "#111111", img: whiteBgNegro.url },
+];
+
+const GALLERY: Array<{ src: string; colorId: string }> = [
+  { src: whiteBgAzul.url, colorId: "blanco-azul" },
+  { src: whiteTiffany.url, colorId: "blanco-azul" },
+  { src: tiffHero.url, colorId: "blanco-azul" },
+  { src: tiffPair.url, colorId: "blanco-azul" },
+  { src: tiffSide.url, colorId: "blanco-azul" },
+  { src: tiffSocks.url, colorId: "blanco-azul" },
+  { src: whiteVoltNew.url, colorId: "blanco-verde" },
+  { src: whiteVolt.url, colorId: "blanco-verde" },
+  { src: whiteOrange.url, colorId: "blanco-naranja" },
+  { src: whiteBgNegro.url, colorId: "negro" },
+  { src: blackCream.url, colorId: "negro" },
 ];
 
 const SIZES = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43"];
@@ -211,7 +202,6 @@ const ReviewsList = () => {
 };
 
 const VomeroColPage = () => {
-  const [colorIdx, setColorIdx] = useState(0);
   const [imgIdx, setImgIdx] = useState(0);
   const [talla, setTalla] = useState<string | null>(null);
   const [cantidad, setCantidad] = useState(1);
@@ -350,7 +340,9 @@ const VomeroColPage = () => {
       .catch((e) => console.warn("[FB ZoomX CAPI event] failed", e));
   };
 
-  const color = COLORS[colorIdx];
+  const colorId = GALLERY[imgIdx]?.colorId ?? COLORS[0].id;
+  const colorIdx = COLORS.findIndex(c => c.id === colorId);
+  const color = COLORS[colorIdx] ?? COLORS[0];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
   const openOrder = () => {
@@ -488,17 +480,17 @@ const VomeroColPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
-            <img src={color.gallery[Math.min(imgIdx, color.gallery.length - 1)] ?? color.img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
+            <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-6 gap-2 mt-2">
-            {color.gallery.map((src, i) => (
+            {GALLERY.map((item, i) => (
               <button
-                key={`${color.id}-${i}`}
+                key={`${item.colorId}-${i}`}
                 onClick={() => setImgIdx(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 ${(imgIdx === i || (imgIdx >= color.gallery.length && i === 0)) ? "border-foreground" : "border-transparent"}`}
+                className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`}
                 aria-label={`Ver imagen ${i + 1}`}
               >
-                <img src={src} alt={`${color.name} ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={item.src} alt={`${COLORS.find(c => c.id === item.colorId)?.name} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -531,11 +523,14 @@ const VomeroColPage = () => {
           <div className="mt-6">
             <p className="text-xs uppercase tracking-wider font-semibold mb-2">Color: <span className="text-muted-foreground normal-case tracking-normal">{color.name}</span></p>
             <div className="flex flex-wrap gap-2">
-              {COLORS.map((c, i) => (
+              {COLORS.map((c) => (
                 <button
                   key={c.id}
-                  onClick={() => { setColorIdx(i); setImgIdx(0); }}
-                  className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${colorIdx === i ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
+                  onClick={() => {
+                    const first = GALLERY.findIndex(g => g.colorId === c.id);
+                    setImgIdx(first >= 0 ? first : 0);
+                  }}
+                  className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${color.id === c.id ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name}
                   title={c.name}
                 >
