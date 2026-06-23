@@ -28,6 +28,7 @@ const formatCOP = (n: number) =>
 const COLORS = [
   { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteTiffany.url },
   { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVolt.url },
+  { id: "blanco-naranja", name: "Blanco Naranja", swatch: "#ff9f43", img: whiteOrange.url },
   { id: "negro-rayas-blanca", name: "Negro Rayas Blanca", swatch: "#f5f5f5", img: blackCream.url },
 ];
 
