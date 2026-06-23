@@ -27,7 +27,7 @@ type Pixel = {
   updated_at: string;
 };
 
-const PAGE_OPTIONS = [
+const getPageOptions = () => [
   { path: "*", label: "Todas as páginas" },
   ...APP_ROUTES.filter((r) => !r.hideFromPixelDashboard).map((r) => ({ path: r.path, label: r.label })),
 ];
@@ -331,7 +331,7 @@ export default function AdminPixelsPage() {
                   </span>
                 </div>
                 <div className="border rounded-md p-3 max-h-64 overflow-y-auto space-y-2">
-                  {PAGE_OPTIONS.map((opt) => {
+                  {getPageOptions().map((opt) => {
                     const checked = form.pages.includes(opt.path) || (opt.path !== "*" && form.pages.includes("*"));
                     const disabled = opt.path !== "*" && form.pages.includes("*");
                     return (
