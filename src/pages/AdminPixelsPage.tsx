@@ -27,7 +27,7 @@ type Pixel = {
   updated_at: string;
 };
 
-const PAGE_OPTIONS = [
+const getPageOptions = () => [
   { path: "*", label: "Todas as páginas" },
   ...APP_ROUTES.filter((r) => !r.hideFromPixelDashboard).map((r) => ({ path: r.path, label: r.label })),
 ];
