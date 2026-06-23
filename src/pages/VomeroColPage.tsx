@@ -29,35 +29,25 @@ const PRICE = 199000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
-const COLORS: Array<{ id: string; name: string; swatch: string; img: string; gallery: string[] }> = [
-  {
-    id: "blanco-azul",
-    name: "Blanco Azul",
-    swatch: "#7de7d7",
-    img: whiteBgAzul.url,
-    gallery: [whiteBgAzul.url, whiteTiffany.url, tiffHero.url, tiffPair.url, tiffSide.url, tiffSocks.url],
-  },
-  {
-    id: "blanco-verde",
-    name: "Blanco Verde",
-    swatch: "#c6ff3d",
-    img: whiteBgVerde.url,
-    gallery: [whiteBgVerde.url, whiteVolt.url],
-  },
-  {
-    id: "blanco-naranja",
-    name: "Blanco Naranja",
-    swatch: "#ff9f43",
-    img: whiteOrange.url,
-    gallery: [whiteOrange.url],
-  },
-  {
-    id: "negro",
-    name: "Negro",
-    swatch: "#111111",
-    img: whiteBgNegro.url,
-    gallery: [whiteBgNegro.url, blackCream.url, allBlack.url, blackWhite.url],
-  },
+const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> = [
+  { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteBgAzul.url },
+  { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVoltNew.url },
+  { id: "blanco-naranja", name: "Blanco Naranja", swatch: "#ff9f43", img: whiteOrange.url },
+  { id: "negro", name: "Negro", swatch: "#111111", img: whiteBgNegro.url },
+];
+
+const GALLERY: Array<{ src: string; colorId: string }> = [
+  { src: whiteBgAzul.url, colorId: "blanco-azul" },
+  { src: whiteTiffany.url, colorId: "blanco-azul" },
+  { src: tiffHero.url, colorId: "blanco-azul" },
+  { src: tiffPair.url, colorId: "blanco-azul" },
+  { src: tiffSide.url, colorId: "blanco-azul" },
+  { src: tiffSocks.url, colorId: "blanco-azul" },
+  { src: whiteVoltNew.url, colorId: "blanco-verde" },
+  { src: whiteVolt.url, colorId: "blanco-verde" },
+  { src: whiteOrange.url, colorId: "blanco-naranja" },
+  { src: whiteBgNegro.url, colorId: "negro" },
+  { src: blackCream.url, colorId: "negro" },
 ];
 
 const SIZES = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43"];
