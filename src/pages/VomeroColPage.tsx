@@ -7,68 +7,60 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { HeaderCO } from "@/components/HeaderCO";
 import { FooterCO } from "@/components/FooterCO";
 
-import whiteTiffany from "@/assets/vomero-co/white-tiffany.jpg.asset.json";
-import whiteVolt from "@/assets/vomero-co/white-volt.jpg.asset.json";
-import whiteOrange from "@/assets/vomero-co/white-orange.jpg.asset.json";
-import whiteVoltNew from "@/assets/vomero-co/white-volt-new.png.asset.json";
-import allBlack from "@/assets/vomero-co/all-black.jpg.asset.json";
-import blackCream from "@/assets/vomero-co/black-cream.jpg.asset.json";
-import blackWhite from "@/assets/vomero-co/black-white.jpg.asset.json";
-import beachPair from "@/assets/vomero-co/beach-pair.jpg.asset.json";
-import detailZoomx from "@/assets/vomero-co/detail-zoomx.jpg.asset.json";
-import soleDetail from "@/assets/vomero-co/sole-detail.jpg.asset.json";
-import tiffHero from "@/assets/vomero-co/tiff-hero.jpg.asset.json";
-import tiffPair from "@/assets/vomero-co/tiff-pair.jpg.asset.json";
-import tiffSide from "@/assets/vomero-co/tiff-side.jpg.asset.json";
-import tiffSocks from "@/assets/vomero-co/tiff-socks.jpg.asset.json";
-import whiteBgAzul from "@/assets/vomero-co/white-bg-azul.png.asset.json";
-import whiteBgVerde from "@/assets/vomero-co/white-bg-verde.png.asset.json";
-import whiteBgNegro from "@/assets/vomero-co/white-bg-negro.png.asset.json";
+import azulLife1 from "@/assets/vomero-co-v2/azul-life-1.jpg.asset.json";
+import azulWhite from "@/assets/vomero-co-v2/azul-white.jpg.asset.json";
+import negroLife1 from "@/assets/vomero-co-v2/negro-life-1.jpg.asset.json";
+import negroLife2 from "@/assets/vomero-co-v2/negro-life-2.jpg.asset.json";
+import negroWhite from "@/assets/vomero-co-v2/negro-white.jpg.asset.json";
+import naranjaLife1 from "@/assets/vomero-co-v2/naranja-life-1.jpg.asset.json";
+import naranjaLife2 from "@/assets/vomero-co-v2/naranja-life-2.jpg.asset.json";
+import naranjaWhite from "@/assets/vomero-co-v2/naranja-white.jpg.asset.json";
+import verdeLife1 from "@/assets/vomero-co-v2/verde-life-1.jpg.asset.json";
+import verdeWhite from "@/assets/vomero-co-v2/verde-white.jpg.asset.json";
 
 const PRICE = 179000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> = [
-  { id: "blanco-azul", name: "Blanco Azul", swatch: "#7de7d7", img: whiteBgAzul.url },
-  { id: "blanco-verde", name: "Blanco Verde", swatch: "#c6ff3d", img: whiteVoltNew.url },
-  { id: "blanco-naranja", name: "Blanco Naranja", swatch: "#ff9f43", img: whiteOrange.url },
-  { id: "negro", name: "Negro", swatch: "#111111", img: whiteBgNegro.url },
+  { id: "azul", name: "Azul", swatch: "#1a3a8a", img: azulWhite.url },
+  { id: "negro", name: "Negro", swatch: "#111111", img: negroWhite.url },
+  { id: "naranja", name: "Naranja", swatch: "#ff7a2e", img: naranjaWhite.url },
+  { id: "verde", name: "Verde", swatch: "#c6ff3d", img: verdeWhite.url },
 ];
 
-// Fotos de "lifestyle" primeiro; as imagens com fundo branco ficam por último.
+// Fotos lifestyle primeiro; as de fundo branco (variantes) por último.
 const GALLERY: Array<{ src: string; colorId: string }> = [
-  { src: whiteTiffany.url, colorId: "blanco-azul" },
-  { src: tiffHero.url, colorId: "blanco-azul" },
-  { src: tiffPair.url, colorId: "blanco-azul" },
-  { src: tiffSide.url, colorId: "blanco-azul" },
-  { src: tiffSocks.url, colorId: "blanco-azul" },
-  { src: whiteVoltNew.url, colorId: "blanco-verde" },
-  { src: whiteVolt.url, colorId: "blanco-verde" },
-  { src: whiteOrange.url, colorId: "blanco-naranja" },
-  { src: blackCream.url, colorId: "negro" },
-  { src: whiteBgAzul.url, colorId: "blanco-azul" },
-  { src: whiteBgNegro.url, colorId: "negro" },
+  { src: azulLife1.url, colorId: "azul" },
+  { src: negroLife1.url, colorId: "negro" },
+  { src: negroLife2.url, colorId: "negro" },
+  { src: naranjaLife1.url, colorId: "naranja" },
+  { src: naranjaLife2.url, colorId: "naranja" },
+  { src: verdeLife1.url, colorId: "verde" },
+  { src: azulWhite.url, colorId: "azul" },
+  { src: negroWhite.url, colorId: "negro" },
+  { src: naranjaWhite.url, colorId: "naranja" },
+  { src: verdeWhite.url, colorId: "verde" },
 ];
 
-const SIZES = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43"];
+const SIZES = ["35", "36", "37", "38", "39", "40", "41", "42", "43"];
 
 const VARIANT_IDS: Record<string, Record<string, string>> = {
-  "Blanco Azul": {
-    "34": "521791", "35": "521792", "36": "521793", "37": "521794", "38": "521795",
-    "39": "521796", "40": "521797", "41": "521798", "42": "521799", "43": "521800",
-  },
-  "Blanco Verde": {
-    "34": "521801", "35": "521802", "36": "521803", "37": "521804", "38": "521805",
-    "39": "521806", "40": "521807", "41": "521808", "42": "521809", "43": "521810",
-  },
-  "Blanco Naranja": {
-    "34": "521811", "35": "521812", "36": "521813", "37": "521814", "38": "521815",
-    "39": "521816", "40": "521817", "41": "521818", "42": "521819", "43": "521820",
+  "Azul": {
+    "35": "300208", "36": "300209", "37": "300210", "38": "300211", "39": "300212",
+    "40": "300213", "41": "300214", "42": "300215", "43": "300216",
   },
   "Negro": {
-    "34": "521821", "35": "521822", "36": "521823", "37": "521824", "38": "521825",
-    "39": "521826", "40": "521827", "41": "521828", "42": "521829", "43": "521830",
+    "35": "300217", "36": "300218", "37": "300219", "38": "300220", "39": "300221",
+    "40": "300222", "41": "300223", "42": "300224", "43": "300225",
+  },
+  "Naranja": {
+    "35": "300226", "36": "300227", "37": "300228", "38": "300229", "39": "300230",
+    "40": "300231", "41": "300232", "42": "300233", "43": "300234",
+  },
+  "Verde": {
+    "35": "300235", "36": "300236", "37": "300237", "38": "300238", "39": "300239",
+    "40": "300240", "41": "300241", "42": "300242", "43": "300243",
   },
 };
 
