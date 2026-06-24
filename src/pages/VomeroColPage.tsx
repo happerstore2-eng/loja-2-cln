@@ -359,10 +359,8 @@ const VomeroColPage = () => {
       .catch((e) => console.warn("[FB ZoomX CAPI event] failed", e));
   };
 
-  const colorId = GALLERY[imgIdx]?.colorId ?? COLORS[0].id;
-  const colorIdx = COLORS.findIndex(c => c.id === colorId);
-  const color = COLORS[colorIdx] ?? COLORS[0];
-  const total = useMemo(() => PRICE * cantidad, [cantidad]);
+  const color = selectedColorId ? (COLORS.find(c => c.id === selectedColorId) ?? null) : null;
+  const total = PRICE;
 
   const openOrder = () => {
     if (!talla) {
