@@ -322,13 +322,15 @@ const CloudSixColPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
             <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`On Cloud 6 ${color.name}`} className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-5 gap-2 mt-2">
-            {GALLERY.map((item, i) => (
-              <button key={`${item.colorId}-${i}`} onClick={() => setImgIdx(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`} aria-label={`Ver imagen ${i + 1}`}>
-                <img src={item.src} alt="" className="w-full h-full object-cover" />
-              </button>
-            ))}
-          </div>
+          {GALLERY.length > 1 && (
+            <div className="grid grid-cols-5 gap-2 mt-2">
+              {GALLERY.map((item, i) => (
+                <button key={`${item.colorId}-${i}`} onClick={() => setImgIdx(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`} aria-label={`Ver imagen ${i + 1}`}>
+                  <img src={item.src} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
