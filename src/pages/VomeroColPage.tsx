@@ -20,6 +20,7 @@ import verdeWhite from "@/assets/vomero-co-v2/verde-white.jpg.asset.json";
 import mainBanner from "@/assets/vomero-co-v2/main-banner.jpg.asset.json";
 
 const PRICE = 179000;
+const COMPARE_AT_PRICE = 379000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
