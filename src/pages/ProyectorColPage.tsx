@@ -221,13 +221,17 @@ const ProyectorColPage = () => {
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
   const openOrder = () => {
+    setModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (!modalOpen) return;
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: [VARIANT_ID] });
     fireTtEvent("InitiateCheckout", { value: total, currency: "COP",
       contents: [{ content_id: VARIANT_ID, content_name: PRODUCT_NAME, quantity: cantidad, price: PRICE }] });
     fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: [VARIANT_ID],
       content_name: PRODUCT_NAME, content_type: "product", num_items: cantidad });
-    setModalOpen(true);
-  };
+  }, [modalOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
