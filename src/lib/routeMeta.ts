@@ -35,6 +35,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/vomero", label: "Vomero" },
   { path: "/vomero-co", label: "Vomero CO" },
   { path: "/proyector-co", label: "Proyector CO" },
+  { path: "/cloud-6-co", label: "On Cloud 6 CO" },
   { path: "/revyve", label: "Revyve" },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },

@@ -32,6 +32,7 @@ import ChanelSneakersPage from "@/pages/ChanelSneakersPage.tsx";
 import VomeroPage from "@/pages/VomeroPage.tsx";
 import VomeroColPage from "@/pages/VomeroColPage.tsx";
 import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
+import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
@@ -88,6 +89,7 @@ const AppContent = () => {
         <Route path="/vomero" element={<VomeroPage />} />
         <Route path="/vomero-co" element={<VomeroColPage />} />
         <Route path="/proyector-co" element={<ProyectorColPage />} />
+        <Route path="/cloud-6-co" element={<CloudSixColPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
