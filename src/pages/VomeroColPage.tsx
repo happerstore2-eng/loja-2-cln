@@ -424,9 +424,9 @@ const VomeroColPage = () => {
           ...form,
           direccion: direccionCompleta,
           nombre: `${form.nombres} ${form.apellidos}`.trim(),
-          color: color.name,
+          color: color?.name ?? "",
           talla,
-          cantidad,
+          cantidad: 1,
           variantId,
         },
       });
@@ -438,25 +438,25 @@ const VomeroColPage = () => {
       trackPurchase({
         value: total,
         currency: "COP",
-        numItems: cantidad,
+        numItems: 1,
         contentIds: variantId ? [variantId] : undefined,
-        contentName: `Nike Vomero ZoomX ${color.name}`,
+        contentName: `Nike Vomero ZoomX ${color?.name ?? ""}`,
         orderId: orderId ? String(orderId) : undefined,
       });
       // Pixel ZoomX dedicado
       fireZoomxEvent("CompletePayment", {
         value: total,
         currency: "COP",
-        contents: variantId ? [{ content_id: variantId, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+        contents: variantId ? [{ content_id: variantId, content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`, quantity: 1, price: PRICE }] : undefined,
         order_id: orderId ? String(orderId) : undefined,
       });
       fireZoomxFbEvent("Purchase", {
         value: total,
         currency: "COP",
         content_ids: variantId ? [variantId] : undefined,
-        content_name: `Nike Vomero ZoomX ${color.name}`,
+        content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`,
         content_type: "product",
-        num_items: cantidad,
+        num_items: 1,
         order_id: orderId ? String(orderId) : undefined,
       });
       setDone(true);
@@ -590,15 +590,6 @@ const VomeroColPage = () => {
             </div>
           </div>
 
-          {/* Quantity */}
-          <div className="mt-4 flex items-center gap-4">
-            <span className="text-xs uppercase tracking-wider">Cantidad</span>
-            <div className="flex items-center border border-border rounded-full">
-              <button onClick={() => setCantidad(Math.max(1, cantidad - 1))} className="w-9 h-9">−</button>
-              <span className="w-9 text-center text-sm">{cantidad}</span>
-              <button onClick={() => setCantidad(Math.min(10, cantidad + 1))} className="w-9 h-9">+</button>
-            </div>
-          </div>
 
           <button
             onClick={openOrder}
@@ -826,7 +817,7 @@ const VomeroColPage = () => {
             <img src={color.img} alt="" className="w-14 h-14 rounded-lg object-cover" />
             <div className="flex-1">
               <p className="text-sm font-semibold">Nike Vomero ZoomX</p>
-              <p className="text-xs text-muted-foreground">{color.name} · Talla {talla ?? "—"} · x{cantidad}</p>
+              <p className="text-xs text-muted-foreground">{color?.name ?? "—"} · Talla {talla ?? "—"}</p>
             </div>
             <div className="text-right">
               <p className="text-base font-bold text-green-600">{formatCOP(total)}</p>
