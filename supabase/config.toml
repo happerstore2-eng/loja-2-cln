@@ -21,4 +21,7 @@ project_id = "qxbdvukdezmcsonsstre"
     verify_jwt = true
   [functions.pinterest-events]
     verify_jwt = true
+  [functions.setup-cloud6-tab]
+    verify_jwt = false
+
 
