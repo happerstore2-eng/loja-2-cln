@@ -12,6 +12,10 @@ import negro from "@/assets/cloud6-co/negro.jpeg.asset.json";
 import beige from "@/assets/cloud6-co/beige.jpeg.asset.json";
 import grisVerde from "@/assets/cloud6-co/gris-verde.jpeg.asset.json";
 import gris from "@/assets/cloud6-co/gris.jpeg.asset.json";
+import bannerLiquidacion from "@/assets/cloud6-co/banner-liquidacion.png.asset.json";
+import descWalking from "@/assets/cloud6-co/desc-walking.png.asset.json";
+import descDetail from "@/assets/cloud6-co/desc-detail.png.asset.json";
+import descGrisCyan from "@/assets/cloud6-co/desc-gris-cyan.png.asset.json";
 
 const PRICE = 179000;
 const formatCOP = (n: number) =>
@@ -25,7 +29,9 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
   { id: "gris", name: "Gris", swatch: "#b8bcc2", img: gris.url },
 ];
 
-const GALLERY: Array<{ src: string; colorId: string }> = COLORS.map((c) => ({ src: c.img, colorId: c.id }));
+const GALLERY: Array<{ src: string; colorId: string }> = [
+  { src: bannerLiquidacion.url, colorId: "blanco" },
+];
 
 const SIZES = ["35", "36", "37", "38", "39", "40", "41", "42", "43"];
 
