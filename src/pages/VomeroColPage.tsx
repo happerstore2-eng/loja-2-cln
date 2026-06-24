@@ -377,32 +377,32 @@ const VomeroColPage = () => {
 
   useEffect(() => {
     if (!modalOpen) return;
-    const variantIdNow = getVariantId(color.name, talla);
+    const variantIdNow = color ? getVariantId(color.name, talla) : "";
     // FB + TikTok principal (helper) + Pinterest
     trackInitiateCheckout({
       value: total,
       currency: "COP",
-      numItems: cantidad,
+      numItems: 1,
       contentIds: variantIdNow ? [variantIdNow] : undefined,
     });
     // Pixel ZoomX dedicado
     fireZoomxEvent("InitiateCheckout", {
       value: total,
       currency: "COP",
-      contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color.name}`, quantity: cantidad, price: PRICE }] : undefined,
+      contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`, quantity: 1, price: PRICE }] : undefined,
     });
     fireZoomxFbEvent("InitiateCheckout", {
       value: total,
       currency: "COP",
       content_ids: variantIdNow ? [variantIdNow] : undefined,
-      content_name: `Nike Vomero ZoomX ${color.name}`,
+      content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`,
       content_type: "product",
-      num_items: cantidad,
+      num_items: 1,
     });
   }, [modalOpen]);
 
 
-  const variantId = getVariantId(color.name, talla);
+  const variantId = color ? getVariantId(color.name, talla) : "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
