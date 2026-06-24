@@ -32,6 +32,7 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
 
 // Fotos lifestyle primeiro; as de fundo branco (variantes) por último.
 const GALLERY: Array<{ src: string; colorId: string }> = [
+  { src: mainBanner.url, colorId: "azul" },
   { src: azulLife1.url, colorId: "azul" },
   { src: negroLife1.url, colorId: "negro" },
   { src: negroLife2.url, colorId: "negro" },
