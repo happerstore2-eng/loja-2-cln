@@ -12,6 +12,10 @@ import negro from "@/assets/cloud6-co/negro.jpeg.asset.json";
 import beige from "@/assets/cloud6-co/beige.jpeg.asset.json";
 import grisVerde from "@/assets/cloud6-co/gris-verde.jpeg.asset.json";
 import gris from "@/assets/cloud6-co/gris.jpeg.asset.json";
+import bannerLiquidacion from "@/assets/cloud6-co/banner-liquidacion.png.asset.json";
+import descWalking from "@/assets/cloud6-co/desc-walking.png.asset.json";
+import descDetail from "@/assets/cloud6-co/desc-detail.png.asset.json";
+import descGrisCyan from "@/assets/cloud6-co/desc-gris-cyan.png.asset.json";
 
 const PRICE = 179000;
 const formatCOP = (n: number) =>
@@ -25,7 +29,9 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
   { id: "gris", name: "Gris", swatch: "#b8bcc2", img: gris.url },
 ];
 
-const GALLERY: Array<{ src: string; colorId: string }> = COLORS.map((c) => ({ src: c.img, colorId: c.id }));
+const GALLERY: Array<{ src: string; colorId: string }> = [
+  { src: bannerLiquidacion.url, colorId: "blanco" },
+];
 
 const SIZES = ["35", "36", "37", "38", "39", "40", "41", "42", "43"];
 
@@ -316,13 +322,15 @@ const CloudSixColPage = () => {
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
             <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`On Cloud 6 ${color.name}`} className="w-full h-full object-cover" />
           </div>
-          <div className="grid grid-cols-5 gap-2 mt-2">
-            {GALLERY.map((item, i) => (
-              <button key={`${item.colorId}-${i}`} onClick={() => setImgIdx(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`} aria-label={`Ver imagen ${i + 1}`}>
-                <img src={item.src} alt="" className="w-full h-full object-cover" />
-              </button>
-            ))}
-          </div>
+          {GALLERY.length > 1 && (
+            <div className="grid grid-cols-5 gap-2 mt-2">
+              {GALLERY.map((item, i) => (
+                <button key={`${item.colorId}-${i}`} onClick={() => setImgIdx(i)} className={`aspect-square rounded-lg overflow-hidden border-2 ${imgIdx === i ? "border-foreground" : "border-transparent"}`} aria-label={`Ver imagen ${i + 1}`}>
+                  <img src={item.src} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
@@ -448,7 +456,7 @@ const CloudSixColPage = () => {
         <div className="container mx-auto px-4 max-w-6xl space-y-16">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={negro.url} alt="On Cloud 6 negro" className="w-full h-full object-cover" loading="lazy" />
+              <img src={descWalking.url} alt="On Cloud 6 lifestyle" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Suizo</p>
@@ -483,13 +491,13 @@ const CloudSixColPage = () => {
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={blanco.url} alt="Detalle CloudTec" className="w-full h-full object-cover" loading="lazy" />
+              <img src={descDetail.url} alt="Detalle CloudTec" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={grisVerde.url} alt="On Cloud 6 en uso" className="w-full h-full object-cover" loading="lazy" />
+              <img src={descGrisCyan.url} alt="On Cloud 6 en uso" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Construcción</p>
