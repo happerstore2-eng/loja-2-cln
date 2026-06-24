@@ -153,6 +153,7 @@ const ReviewsList = () => {
 
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
+  const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
   const [talla, setTalla] = useState<string | null>(null);
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
@@ -234,8 +235,7 @@ const CloudSixColPage = () => {
     }).catch(() => {});
   };
 
-  const colorId = GALLERY[imgIdx]?.colorId ?? COLORS[0].id;
-  const color = COLORS.find(c => c.id === colorId) ?? COLORS[0];
+  const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
   const openOrder = () => {
@@ -359,8 +359,9 @@ const CloudSixColPage = () => {
               {COLORS.map((c) => (
                 <button key={c.id}
                   onClick={() => {
+                    setSelectedColorId(c.id);
                     const first = GALLERY.findIndex(g => g.colorId === c.id);
-                    setImgIdx(first >= 0 ? first : 0);
+                    if (first >= 0) setImgIdx(first);
                   }}
                   className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${color.id === c.id ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name} title={c.name}>
