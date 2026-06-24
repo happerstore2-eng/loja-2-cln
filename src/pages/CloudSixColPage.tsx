@@ -235,8 +235,7 @@ const CloudSixColPage = () => {
     }).catch(() => {});
   };
 
-  const colorId = GALLERY[imgIdx]?.colorId ?? COLORS[0].id;
-  const color = COLORS.find(c => c.id === colorId) ?? COLORS[0];
+  const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
   const openOrder = () => {
