@@ -223,7 +223,7 @@ const ReviewsList = () => {
 const VomeroColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
   const [talla, setTalla] = useState<string | null>(null);
-  const [cantidad, setCantidad] = useState(1);
+  const [selectedColorId, setSelectedColorId] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({
     nombres: "", apellidos: "", telefono: "",
