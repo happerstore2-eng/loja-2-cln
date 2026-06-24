@@ -18,6 +18,10 @@ import naranjaWhite from "@/assets/vomero-co-v2/naranja-white.jpg.asset.json";
 import verdeLife1 from "@/assets/vomero-co-v2/verde-life-1.jpg.asset.json";
 import verdeWhite from "@/assets/vomero-co-v2/verde-white.jpg.asset.json";
 import mainBanner from "@/assets/vomero-co-v2/main-banner.jpg.asset.json";
+import reviewVerde from "@/assets/vomero-co-reviews/verde.png.asset.json";
+import reviewAzul from "@/assets/vomero-co-reviews/azul.png.asset.json";
+import reviewNegro from "@/assets/vomero-co-reviews/negro.png.asset.json";
+import reviewNaranja from "@/assets/vomero-co-reviews/naranja.png.asset.json";
 
 const PRICE = 179000;
 const COMPARE_AT_PRICE = 379000;
