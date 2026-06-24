@@ -30,7 +30,12 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
 ];
 
 const GALLERY: Array<{ src: string; colorId: string }> = [
-  { src: bannerLiquidacion.url, colorId: "blanco" },
+  { src: bannerLiquidacion.url, colorId: "banner" },
+  { src: blanco.url, colorId: "blanco" },
+  { src: negro.url, colorId: "negro" },
+  { src: beige.url, colorId: "beige" },
+  { src: grisVerde.url, colorId: "gris-verde" },
+  { src: gris.url, colorId: "gris" },
 ];
 
 const SIZES = ["35", "36", "37", "38", "39", "40", "41", "42", "43"];
