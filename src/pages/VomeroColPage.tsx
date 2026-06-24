@@ -481,7 +481,7 @@ const VomeroColPage = () => {
             </div>
             <h1 className="text-2xl font-bold">¡Pedido confirmado!</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Recibimos tu pedido de <strong>Nike Vomero ZoomX · {color.name} · Talla {talla}</strong>.
+              Recibimos tu pedido de <strong>Nike Vomero ZoomX · {color?.name ?? "—"} · Talla {talla}</strong>.
               Te contactaremos por WhatsApp al <strong>{form.telefono}</strong> para confirmar la entrega.
             </p>
             <p className="mt-4 text-base font-semibold">Total a pagar al recibir: {formatCOP(total)}</p>
@@ -509,7 +509,7 @@ const VomeroColPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>
           <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
-            <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`Nike Vomero ZoomX ${color.name}`} className="w-full h-full object-cover" />
+            <img src={GALLERY[imgIdx]?.src ?? COLORS[0].img} alt={`Nike Vomero ZoomX ${color?.name ?? ""}`} className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-6 gap-2 mt-2">
             {GALLERY.map((item, i) => (
@@ -815,7 +815,7 @@ const VomeroColPage = () => {
 
           {/* Summary */}
           <div className="flex items-center gap-3 pb-3 border-b border-border">
-            <img src={color.img} alt="" className="w-14 h-14 rounded-lg object-cover" />
+            <img src={color?.img ?? mainBanner.url} alt="" className="w-14 h-14 rounded-lg object-cover" />
             <div className="flex-1">
               <p className="text-sm font-semibold">Nike Vomero ZoomX</p>
               <p className="text-xs text-muted-foreground">{color?.name ?? "—"} · Talla {talla ?? "—"}</p>
