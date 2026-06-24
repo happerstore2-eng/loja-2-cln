@@ -25,7 +25,7 @@ import whiteBgAzul from "@/assets/vomero-co/white-bg-azul.png.asset.json";
 import whiteBgVerde from "@/assets/vomero-co/white-bg-verde.png.asset.json";
 import whiteBgNegro from "@/assets/vomero-co/white-bg-negro.png.asset.json";
 
-const PRICE = 199000;
+const PRICE = 179000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
@@ -36,8 +36,8 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
   { id: "negro", name: "Negro", swatch: "#111111", img: whiteBgNegro.url },
 ];
 
+// Fotos de "lifestyle" primeiro; as imagens com fundo branco ficam por último.
 const GALLERY: Array<{ src: string; colorId: string }> = [
-  { src: whiteBgAzul.url, colorId: "blanco-azul" },
   { src: whiteTiffany.url, colorId: "blanco-azul" },
   { src: tiffHero.url, colorId: "blanco-azul" },
   { src: tiffPair.url, colorId: "blanco-azul" },
@@ -46,8 +46,9 @@ const GALLERY: Array<{ src: string; colorId: string }> = [
   { src: whiteVoltNew.url, colorId: "blanco-verde" },
   { src: whiteVolt.url, colorId: "blanco-verde" },
   { src: whiteOrange.url, colorId: "blanco-naranja" },
-  { src: whiteBgNegro.url, colorId: "negro" },
   { src: blackCream.url, colorId: "negro" },
+  { src: whiteBgAzul.url, colorId: "blanco-azul" },
+  { src: whiteBgNegro.url, colorId: "negro" },
 ];
 
 const SIZES = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43"];
@@ -208,7 +209,7 @@ const VomeroColPage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({
     nombres: "", apellidos: "", telefono: "",
-    departamento: "", ciudad: "", direccion: "",
+    departamento: "", ciudad: "", direccion: "", barrio: "",
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -381,7 +382,7 @@ const VomeroColPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
+    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion || !form.barrio) {
       toast.error("Completa todos los campos requeridos");
       return;
     }
@@ -391,9 +392,13 @@ const VomeroColPage = () => {
     }
     setSubmitting(true);
     try {
+      const direccionCompleta = form.barrio
+        ? `${form.direccion} — Barrio: ${form.barrio}`
+        : form.direccion;
       const { data, error } = await supabase.functions.invoke("submit-vomero-co-order", {
         body: {
           ...form,
+          direccion: direccionCompleta,
           nombre: `${form.nombres} ${form.apellidos}`.trim(),
           color: color.name,
           talla,
@@ -788,9 +793,6 @@ const VomeroColPage = () => {
         <DialogContent className="w-[calc(100vw-1.5rem)] sm:w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl p-4 sm:p-6">
           <DialogHeader>
             <DialogTitle className="font-display text-xl">Paga al Recibir</DialogTitle>
-            <DialogDescription>
-              Completa tus datos. Sin pagos por adelantado · Recibe en 3 días.
-            </DialogDescription>
           </DialogHeader>
 
           {/* Summary */}
@@ -827,9 +829,16 @@ const VomeroColPage = () => {
             </div>
 
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Dirección y Barrio *</label>
-              <input required placeholder="Carrera 00 # 00-00, Barrio, Apto" maxLength={300}
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Dirección *</label>
+              <input required placeholder="Carrera 00 # 00-00, Apto / Casa" maxLength={300}
                 value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })}
+                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+            </div>
+
+            <div>
+              <label className="text-[11px] font-semibold uppercase tracking-wider">Barrio *</label>
+              <input required placeholder="Nombre del barrio" maxLength={120}
+                value={form.barrio} onChange={(e) => setForm({ ...form, barrio: e.target.value })}
                 className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
             </div>
 
