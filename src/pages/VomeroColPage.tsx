@@ -37,7 +37,7 @@ const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> =
 
 // Fotos lifestyle primeiro; as de fundo branco (variantes) por último.
 const GALLERY: Array<{ src: string; colorId: string }> = [
-  { src: mainBanner.url, colorId: "azul" },
+  { src: mainBanner.url, colorId: "banner" },
   { src: azulLife1.url, colorId: "azul" },
   { src: negroLife1.url, colorId: "negro" },
   { src: negroLife2.url, colorId: "negro" },
@@ -559,7 +559,7 @@ const VomeroColPage = () => {
                   key={c.id}
                   onClick={() => {
                     setSelectedColorId(c.id);
-                    const first = GALLERY.findIndex(g => g.colorId === c.id);
+                    const first = GALLERY.findIndex(g => g.src === c.img);
                     setImgIdx(first >= 0 ? first : 0);
                   }}
                   className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${selectedColorId === c.id ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
