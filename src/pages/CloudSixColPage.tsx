@@ -491,7 +491,7 @@ const CloudSixColPage = () => {
               </div>
             </div>
             <div className="order-1 lg:order-2 rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={blanco.url} alt="Detalle CloudTec" className="w-full h-full object-cover" loading="lazy" />
+              <img src={descDetail.url} alt="Detalle CloudTec" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
 
