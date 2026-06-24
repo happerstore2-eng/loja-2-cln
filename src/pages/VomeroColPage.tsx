@@ -551,17 +551,18 @@ const VomeroColPage = () => {
 
 
           {/* Color picker */}
-          <div className="mt-6">
-            <p className="text-xs uppercase tracking-wider font-semibold mb-2">Color: <span className="text-muted-foreground normal-case tracking-normal">{color.name}</span></p>
+          <div id="color-picker" className="mt-6">
+            <p className="text-xs uppercase tracking-wider font-semibold mb-2">Color: <span className="text-muted-foreground normal-case tracking-normal">{color?.name ?? "Selecciona un color"}</span></p>
             <div className="flex flex-wrap gap-2">
               {COLORS.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => {
+                    setSelectedColorId(c.id);
                     const first = GALLERY.findIndex(g => g.colorId === c.id);
                     setImgIdx(first >= 0 ? first : 0);
                   }}
-                  className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${color.id === c.id ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
+                  className={`w-14 h-14 rounded-lg border-2 overflow-hidden transition ${selectedColorId === c.id ? "border-foreground ring-2 ring-foreground/20" : "border-border hover:border-foreground"}`}
                   aria-label={c.name}
                   title={c.name}
                 >
