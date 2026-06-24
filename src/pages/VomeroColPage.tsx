@@ -17,6 +17,7 @@ import naranjaLife2 from "@/assets/vomero-co-v2/naranja-life-2.jpg.asset.json";
 import naranjaWhite from "@/assets/vomero-co-v2/naranja-white.jpg.asset.json";
 import verdeLife1 from "@/assets/vomero-co-v2/verde-life-1.jpg.asset.json";
 import verdeWhite from "@/assets/vomero-co-v2/verde-white.jpg.asset.json";
+import mainBanner from "@/assets/vomero-co-v2/main-banner.jpg.asset.json";
 
 const PRICE = 179000;
 const formatCOP = (n: number) =>
