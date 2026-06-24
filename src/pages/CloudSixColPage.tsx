@@ -456,7 +456,7 @@ const CloudSixColPage = () => {
         <div className="container mx-auto px-4 max-w-6xl space-y-16">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="rounded-3xl overflow-hidden bg-secondary/30">
-              <img src={negro.url} alt="On Cloud 6 negro" className="w-full h-full object-cover" loading="lazy" />
+              <img src={descWalking.url} alt="On Cloud 6 lifestyle" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Diseño Suizo</p>
