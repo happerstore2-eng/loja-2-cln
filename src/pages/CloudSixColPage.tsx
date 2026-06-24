@@ -153,6 +153,7 @@ const ReviewsList = () => {
 
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
+  const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
   const [talla, setTalla] = useState<string | null>(null);
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
