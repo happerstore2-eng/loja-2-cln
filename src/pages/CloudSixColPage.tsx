@@ -249,12 +249,16 @@ const CloudSixColPage = () => {
       document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    setModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: variantIdNow ? [variantIdNow] : undefined });
     fireEvent("InitiateCheckout", { value: total, currency: "COP", contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `On Cloud 6 ${color.name}`, quantity: cantidad, price: PRICE }] : undefined });
     fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: variantIdNow ? [variantIdNow] : undefined, content_name: `On Cloud 6 ${color.name}`, content_type: "product", num_items: cantidad });
-    setModalOpen(true);
-  };
+  }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
 

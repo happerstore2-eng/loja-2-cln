@@ -346,6 +346,11 @@ const VomeroColPage = () => {
       document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    setModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
     // FB + TikTok principal (helper) + Pinterest
     trackInitiateCheckout({
@@ -368,8 +373,7 @@ const VomeroColPage = () => {
       content_type: "product",
       num_items: cantidad,
     });
-    setModalOpen(true);
-  };
+  }, [modalOpen]);
 
 
   const variantId = getVariantId(color.name, talla);
