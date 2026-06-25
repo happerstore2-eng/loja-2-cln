@@ -2,6 +2,8 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
+const DEFAULT_PRICE = 179000;
+const PRODUCT_ID = ""; // ID maestro do produto no Dropi (opcional)
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -12,30 +14,41 @@ Deno.serve(async (req) => {
     for (const k of required) {
       if (!body?.[k] || String(body[k]).trim().length === 0) {
         return new Response(JSON.stringify({ error: `Campo requerido: ${k}` }), {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
     }
 
     const cantidad = Math.max(1, Math.min(10, parseInt(body.cantidad ?? "1", 10) || 1));
-    const unitPrice = Math.max(0, parseInt(body.unitPrice ?? "179000", 10) || 179000);
-    const total = unitPrice * cantidad;
-    const fecha = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
+    const unitPrice = Math.max(0, parseInt(body.unitPrice ?? String(DEFAULT_PRICE), 10) || DEFAULT_PRICE);
 
-    const nombreCompleto = `${String(body.nombres).trim()} ${String(body.apellidos ?? "").trim()}`.trim();
+    const now = new Date();
+    const fecha = now.toLocaleString("es-CO", { timeZone: "America/Bogota" });
+    const identificador = `FS_${fecha}`;
+    const nota = `Color: ${String(body.color)} · Talla: ${String(body.talla)}`;
+
+    // A:R → IDENTIFICADOR, NOMBRES, APELLIDOS, DOCUMENTO, TELÉFONO, DIRECCIÓN,
+    // DEPARTAMENTO, CIUDAD, ID PRODUCTO, ID VARIACIÓN, CANTIDAD, PRECIO UNITARIO,
+    // OTROS CARGOS, VALOR OTROS CARGOS, CON RECAUDO, NOTA, EMAIL, ID PEDIDO
     const row = [
-      fecha,
-      nombreCompleto.slice(0, 160),
+      identificador,
+      String(body.nombres).trim().slice(0, 100),
+      String(body.apellidos ?? "").trim().slice(0, 100),
+      "",
       String(body.telefono).slice(0, 40),
+      String(body.direccion).slice(0, 300),
       String(body.departamento).slice(0, 80),
       String(body.ciudad).slice(0, 80),
-      String(body.direccion).slice(0, 300),
-      String(body.color).slice(0, 60),
-      String(body.talla).slice(0, 20),
+      PRODUCT_ID,
       String(body.variantId).slice(0, 60),
       cantidad,
-      total,
+      unitPrice,
+      "",
+      "",
+      "SI",
+      nota.slice(0, 300),
+      String(body.email ?? "").slice(0, 160),
+      "",
     ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -46,7 +59,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:K:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:R:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
     const res = await fetch(url, {
       method: "POST",
       headers: {
@@ -65,7 +78,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    return new Response(JSON.stringify({ ok: true, total }), {
+    return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
