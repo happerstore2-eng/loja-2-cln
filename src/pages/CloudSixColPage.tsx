@@ -243,7 +243,7 @@ const CloudSixColPage = () => {
     try {
       const direccionCompleta = form.barrio ? `${form.direccion} — Barrio: ${form.barrio}` : form.direccion;
       const { data, error } = await supabase.functions.invoke("submit-cloud6-co-order", {
-        body: { ...form, direccion: direccionCompleta, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad, variantId },
+        body: { ...form, direccion: direccionCompleta, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad, unitPrice: PRICE, variantId },
       });
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
