@@ -16,6 +16,10 @@ import bannerLiquidacion from "@/assets/cloud6-co/banner-liquidacion.png.asset.j
 import descWalking from "@/assets/cloud6-co/desc-walking.png.asset.json";
 import descDetail from "@/assets/cloud6-co/desc-detail.png.asset.json";
 import descGrisCyan from "@/assets/cloud6-co/desc-gris-cyan.png.asset.json";
+import reviewGrisVerde from "@/assets/cloud6-co-reviews/gris-verde.png.asset.json";
+import reviewBlanco from "@/assets/cloud6-co-reviews/blanco.png.asset.json";
+import reviewNegro from "@/assets/cloud6-co-reviews/negro.png.asset.json";
+import reviewBeige from "@/assets/cloud6-co-reviews/beige.png.asset.json";
 
 const PRICE = 179000;
 const COMPARE_AT_PRICE = 379000;
@@ -70,23 +74,27 @@ const FAQS = [
 ];
 
 const REVIEW_COUNT = 1389;
-const REVIEWS = [
-  { name: "Carlos M.", city: "Bogotá", time: "hace 2 días", text: "La amortiguación CloudTec es brutal — se siente", highlight: "como caminar sobre nubes.", photo: blanco.url },
-  { name: "Valentina R.", city: "Medellín", time: "hace 4 días", text: "Súper livianos y cómodos desde el primer uso —", highlight: "vale cada peso.", photo: gris.url },
-  { name: "Andrés P.", city: "Cali", time: "hace 1 semana", text: "Calidad premium, ajuste perfecto. Los uso para entrenar y salir —", highlight: "mis favoritos del armario.", photo: negro.url },
-  { name: "Laura G.", city: "Barranquilla", time: "hace 1 semana", text: "Transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendados.", photo: beige.url },
-  { name: "Juan David S.", city: "Bucaramanga", time: "hace 2 semanas", text: "Esperaba algo bueno, pero esto superó todo —", highlight: "ya pedí otro par.", photo: grisVerde.url },
-  { name: "Mariana L.", city: "Cartagena", time: "hace 2 semanas", text: "El diseño es espectacular, combina con todo. La suela tiene un agarre brutal —", highlight: "no resbalan en nada.", photo: blanco.url },
-  { name: "Sebastián O.", city: "Pereira", time: "hace 2 semanas", text: "Los uso para correr y para el día a día. La diferencia con otros tenis es enorme —", highlight: "no quiero usar otra cosa.", photo: negro.url },
-  { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando los tuve en mis manos —", highlight: "proceso súper confiable.", photo: gris.url },
-  { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde los compré —", highlight: "se ven mucho más caros.", photo: beige.url },
-  { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan —", highlight: "cambiaron mi rutina.", photo: grisVerde.url },
-  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía —", highlight: "10 de 10.", photo: blanco.url },
-  { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "El pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana.", photo: gris.url },
-  { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "Construcción sólida, se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio.", photo: negro.url },
-  { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodos desde el primer día, no necesitan ablandar —", highlight: "todos me preguntan.", photo: beige.url },
-  { name: "Alejandro G.", city: "Cúcuta", time: "hace 6 semanas", text: "Los uso para el gym y para salir. Versátiles y livianos —", highlight: "mejor compra del año.", photo: grisVerde.url },
-  { name: "Paula V.", city: "Pasto", time: "hace 2 meses", text: "Llegaron en 3 días a Pasto, increíble. La caja viene perfecta —", highlight: "súper recomendados.", photo: gris.url },
+
+const FEATURED_REVIEWS = [
+  { name: "Andrés P.", city: "Cali", time: "hace 1 semana", text: "Calidad premium, ajuste perfecto. Los uso para entrenar y salir —", highlight: "mis favoritos del armario.", photo: reviewGrisVerde.url },
+  { name: "Laura G.", city: "Barranquilla", time: "hace 1 semana", text: "Transpirables y con un estilo único. Llegaron en 3 días y el pago contra entrega me dio total confianza —", highlight: "100% recomendados.", photo: reviewBlanco.url },
+  { name: "Sebastián O.", city: "Pereira", time: "hace 2 semanas", text: "Los uso para correr y para el día a día. La diferencia con otros tenis es enorme —", highlight: "no quiero usar otra cosa.", photo: reviewNegro.url },
+  { name: "Sofía A.", city: "Villavicencio", time: "hace 6 semanas", text: "Súper cómodos desde el primer día, no necesitan ablandar —", highlight: "todos me preguntan.", photo: reviewBeige.url },
+];
+
+const TEXT_REVIEWS = [
+  { name: "Carlos M.", city: "Bogotá", time: "hace 2 días", text: "La amortiguación CloudTec es brutal — se siente", highlight: "como caminar sobre nubes." },
+  { name: "Valentina R.", city: "Medellín", time: "hace 4 días", text: "Súper livianos y cómodos desde el primer uso —", highlight: "vale cada peso." },
+  { name: "Juan David S.", city: "Bucaramanga", time: "hace 2 semanas", text: "Esperaba algo bueno, pero esto superó todo —", highlight: "ya pedí otro par." },
+  { name: "Mariana L.", city: "Cartagena", time: "hace 2 semanas", text: "El diseño es espectacular, combina con todo. La suela tiene un agarre brutal —", highlight: "no resbalan en nada." },
+  { name: "Camila T.", city: "Manizales", time: "hace 3 semanas", text: "Llegaron antes de lo esperado y pagué cuando los tuve en mis manos —", highlight: "proceso súper confiable." },
+  { name: "Felipe R.", city: "Bogotá", time: "hace 3 semanas", text: "El acabado es impecable. Mis amigos me preguntaron dónde los compré —", highlight: "se ven mucho más caros." },
+  { name: "Daniela M.", city: "Medellín", time: "hace 1 mes", text: "Trabajo de pie 10 horas al día y mis pies por fin descansan —", highlight: "cambiaron mi rutina." },
+  { name: "Nicolás V.", city: "Cali", time: "hace 1 mes", text: "Talla perfecta, exactamente como en la guía —", highlight: "10 de 10." },
+  { name: "Isabella C.", city: "Ibagué", time: "hace 1 mes", text: "El pago contra entrega me convenció. Excelente compra —", highlight: "ya pedí para mi hermana." },
+  { name: "Mateo H.", city: "Santa Marta", time: "hace 5 semanas", text: "Construcción sólida, se nota la calidad apenas los sacas de la caja —", highlight: "increíble por el precio." },
+  { name: "Alejandro G.", city: "Cúcuta", time: "hace 6 semanas", text: "Los uso para el gym y para salir. Versátiles y livianos —", highlight: "mejor compra del año." },
+  { name: "Paula V.", city: "Pasto", time: "hace 2 meses", text: "Llegaron en 3 días a Pasto, increíble. La caja viene perfecta —", highlight: "súper recomendados." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -102,11 +110,11 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 6;
 const ReviewsList = () => {
   const [page, setPage] = useState(0);
-  const totalPages = Math.ceil(REVIEWS.length / PAGE_SIZE);
-  const pageReviews = REVIEWS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const totalPages = Math.ceil(TEXT_REVIEWS.length / PAGE_SIZE);
+  const pageReviews = TEXT_REVIEWS.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const goPage = (p: number) => {
     setPage(p);
     if (typeof window !== "undefined") {
@@ -116,33 +124,62 @@ const ReviewsList = () => {
   };
   return (
     <>
-      <div className="space-y-4 mt-6">
-        {pageReviews.map((r, i) => (
-          <div key={`${page}-${i}`} className="bg-background rounded-2xl border border-border p-5 shadow-sm">
-            <div className="flex items-start gap-4">
-              <img src={r.photo} alt={`Foto de ${r.name}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0" loading="lazy" />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <p className="text-sm sm:text-base font-bold">{r.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{r.city}</p>
-                  </div>
-                  <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+      {/* Featured big-photo reviews */}
+      <div className="grid sm:grid-cols-2 gap-5 mt-6">
+        {FEATURED_REVIEWS.map((r, i) => (
+          <div key={i} className="bg-background rounded-2xl border border-border overflow-hidden shadow-sm flex flex-col">
+            <div className="w-full aspect-[4/5] overflow-hidden bg-secondary">
+              <img src={r.photo} alt={`Foto de ${r.name}`} className="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div className="p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <p className="text-sm font-bold">{r.name}</p>
+                  <p className="text-[11px] text-muted-foreground">{r.city}</p>
                 </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <div className="flex">
-                    {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
-                  </div>
-                  <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
-                </div>
-                <p className="text-sm text-foreground/80 leading-relaxed mt-2">
-                  "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
-                </p>
+                <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
               </div>
+              <div className="flex items-center gap-2">
+                <div className="flex">
+                  {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
+                </div>
+                <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
+              </div>
+              <p className="text-sm text-foreground/80 leading-relaxed">
+                "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+              </p>
             </div>
           </div>
         ))}
       </div>
+
+      {/* Text-only reviews */}
+      <div className="mt-10">
+        <h3 className="text-base font-extrabold tracking-tight mb-4">Más reseñas verificadas</h3>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {pageReviews.map((r, i) => (
+            <div key={`${page}-${i}`} className="bg-background rounded-2xl border border-border p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <p className="text-sm font-bold">{r.name}</p>
+                  <p className="text-[11px] text-muted-foreground">{r.city}</p>
+                </div>
+                <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+              </div>
+              <div className="flex items-center gap-2 mt-1">
+                <div className="flex">
+                  {[...Array(5)].map((_, k) => <Star key={k} className="w-4 h-4 fill-amber-500 text-amber-500" />)}
+                </div>
+                <span className="text-[10px] text-green-700 font-semibold uppercase tracking-wider">✓ Compra verificada</span>
+              </div>
+              <p className="text-sm text-foreground/80 leading-relaxed mt-2">
+                "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
         <button onClick={() => goPage(Math.max(0, page - 1))} disabled={page === 0} className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40">← Anterior</button>
         {Array.from({ length: totalPages }).map((_, p) => (
@@ -151,7 +188,7 @@ const ReviewsList = () => {
         <button onClick={() => goPage(Math.min(totalPages - 1, page + 1))} disabled={page === totalPages - 1} className="px-3 py-2 rounded-full border border-border text-xs font-semibold disabled:opacity-40">Siguiente →</button>
       </div>
       <p className="text-center text-[11px] text-muted-foreground mt-3">
-        Mostrando {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, REVIEWS.length)} de {REVIEWS.length} reseñas · {REVIEW_COUNT.toLocaleString("es-CO")} en total
+        {REVIEW_COUNT.toLocaleString("es-CO")} reseñas verificadas en total
       </p>
     </>
   );
