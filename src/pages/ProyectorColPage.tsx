@@ -141,82 +141,7 @@ const ProyectorColPage = () => {
 
   const images = [heroImg.url, productImg.url, mainImg1.url, conexionesImg.url, cineImg.url];
 
-  // Pixels TikTok + Facebook dedicado ZoomX + CAPI
-  const pixelLoaded = useRef(false);
-  useEffect(() => {
-    if (pixelLoaded.current) return;
-    pixelLoaded.current = true;
-
-    const TIKTOK_PIXEL_ID = "D8RULBBC77U2I8M6N20G";
-    try {
-      const w = window as any;
-      if (w.ttq && typeof w.ttq.load === "function") {
-        w.ttq.load(TIKTOK_PIXEL_ID);
-        const inst = typeof w.ttq.instance === "function" ? w.ttq.instance(TIKTOK_PIXEL_ID) : w.ttq;
-        if (inst && typeof inst.page === "function") inst.page();
-      }
-    } catch (e) { console.warn("[TikTok pixel] failed", e); }
-
-    const FB_PIXEL_ID = "2321354768366677";
-    const fbEventId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (!w.fbq) {
-        (function (f: any, b: any, e: any, v: any, n: any, t: any, s: any) {
-          if (f.fbq) return;
-          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-          if (!f._fbq) f._fbq = n;
-          n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-          t = b.createElement(e); t.async = true; t.src = v;
-          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js", 0, 0, 0);
-        w.fbq("init", FB_PIXEL_ID);
-      }
-      w.fbq("trackSingle", FB_PIXEL_ID, "PageView", {}, { eventID: fbEventId });
-    } catch (e) { console.warn("[FB pixel] failed", e); }
-
-    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
-    supabase.functions.invoke("tiktok-events-zoomx", {
-      body: { event_name: "Pageview", event_id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-        event_source_url: window.location.href, user_data: ttp ? { ttp } : {}, properties: {} },
-    }).catch((e) => console.warn("[TikTok CAPI] failed", e));
-
-    supabase.functions.invoke("fb-conversions-zoomx", {
-      body: { event_name: "PageView", event_id: fbEventId, event_source_url: window.location.href,
-        user_data: {}, custom_data: {} },
-    }).catch((e) => console.warn("[FB CAPI] failed", e));
-  }, []);
-
-  const fireTtEvent = (eventName: string, properties: Record<string, any> = {}, eventId?: string) => {
-    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (w.ttq && typeof w.ttq.instance === "function") {
-        const inst = w.ttq.instance("D8RULBBC77U2I8M6N20G");
-        if (inst && typeof inst.track === "function") inst.track(eventName, properties, { event_id: eid });
-      }
-    } catch (e) { console.warn("[TikTok event] failed", e); }
-    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
-    supabase.functions.invoke("tiktok-events-zoomx", {
-      body: { event_name: eventName, event_id: eid, event_source_url: window.location.href,
-        user_data: ttp ? { ttp } : {}, properties },
-    }).catch((e) => console.warn("[TikTok CAPI event] failed", e));
-  };
-
-  const FB_PIXEL_ID = "2321354768366677";
-  const fireFbEvent = (eventName: string, customData: Record<string, any> = {}, eventId?: string) => {
-    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (w.fbq && typeof w.fbq === "function") {
-        w.fbq("trackSingle", FB_PIXEL_ID, eventName, customData, { eventID: eid });
-      }
-    } catch (e) { console.warn("[FB event] failed", e); }
-    supabase.functions.invoke("fb-conversions-zoomx", {
-      body: { event_name: eventName, event_id: eid, event_source_url: window.location.href,
-        user_data: {}, custom_data: customData },
-    }).catch((e) => console.warn("[FB CAPI event] failed", e));
-  };
+  // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
 
@@ -227,10 +152,6 @@ const ProyectorColPage = () => {
   useEffect(() => {
     if (!modalOpen) return;
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: [VARIANT_ID] });
-    fireTtEvent("InitiateCheckout", { value: total, currency: "COP",
-      contents: [{ content_id: VARIANT_ID, content_name: PRODUCT_NAME, quantity: cantidad, price: PRICE }] });
-    fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: [VARIANT_ID],
-      content_name: PRODUCT_NAME, content_type: "product", num_items: cantidad });
   }, [modalOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -251,12 +172,6 @@ const ProyectorColPage = () => {
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
       trackPurchase({ value: total, currency: "COP", numItems: cantidad,
         contentIds: [VARIANT_ID], contentName: PRODUCT_NAME, orderId: orderId ? String(orderId) : undefined });
-      fireTtEvent("CompletePayment", { value: total, currency: "COP",
-        contents: [{ content_id: VARIANT_ID, content_name: PRODUCT_NAME, quantity: cantidad, price: PRICE }],
-        order_id: orderId ? String(orderId) : undefined });
-      fireFbEvent("Purchase", { value: total, currency: "COP", content_ids: [VARIANT_ID],
-        content_name: PRODUCT_NAME, content_type: "product", num_items: cantidad,
-        order_id: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });

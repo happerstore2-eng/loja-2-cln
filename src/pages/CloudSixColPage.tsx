@@ -207,76 +207,7 @@ const CloudSixColPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // TikTok + Facebook Pixel ZoomX + CAPI (mesmos da Vomero-CO)
-  const pixelLoaded = useRef(false);
-  useEffect(() => {
-    if (pixelLoaded.current) return;
-    pixelLoaded.current = true;
-
-    const TIKTOK_PIXEL_ID = "D8RULBBC77U2I8M6N20G";
-    try {
-      const w = window as any;
-      if (w.ttq && typeof w.ttq.load === "function") {
-        w.ttq.load(TIKTOK_PIXEL_ID);
-        const inst = typeof w.ttq.instance === "function" ? w.ttq.instance(TIKTOK_PIXEL_ID) : w.ttq;
-        if (inst && typeof inst.page === "function") inst.page();
-      }
-    } catch (e) { console.warn("[TikTok pixel] failed", e); }
-
-    const FB_PIXEL_ID = "2321354768366677";
-    const fbEventId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (!w.fbq) {
-        (function (f: any, b: any, e: any, v: any, n: any, t: any, s: any) {
-          if (f.fbq) return;
-          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-          if (!f._fbq) f._fbq = n;
-          n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
-          t = b.createElement(e); t.async = true; t.src = v;
-          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js", 0, 0, 0);
-        w.fbq("init", FB_PIXEL_ID);
-      }
-      w.fbq("trackSingle", FB_PIXEL_ID, "PageView", {}, { eventID: fbEventId });
-    } catch (e) { console.warn("[FB pixel] failed", e); }
-
-    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
-    supabase.functions.invoke("tiktok-events-zoomx", {
-      body: { event_name: "Pageview", event_id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`, event_source_url: window.location.href, user_data: ttp ? { ttp } : {}, properties: {} },
-    }).catch((e) => console.warn("[TikTok CAPI] failed", e));
-
-    supabase.functions.invoke("fb-conversions-zoomx", {
-      body: { event_name: "PageView", event_id: fbEventId, event_source_url: window.location.href, user_data: {}, custom_data: {} },
-    }).catch((e) => console.warn("[FB CAPI] failed", e));
-  }, []);
-
-  const fireEvent = (eventName: string, properties: Record<string, any> = {}, eventId?: string) => {
-    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (w.ttq && typeof w.ttq.instance === "function") {
-        const inst = w.ttq.instance("D8RULBBC77U2I8M6N20G");
-        if (inst && typeof inst.track === "function") inst.track(eventName, properties, { event_id: eid });
-      }
-    } catch (e) { console.warn("[TT pixel event]", e); }
-    const ttp = (document.cookie.match(/_ttp=([^;]+)/) || [])[1];
-    supabase.functions.invoke("tiktok-events-zoomx", {
-      body: { event_name: eventName, event_id: eid, event_source_url: window.location.href, user_data: ttp ? { ttp } : {}, properties },
-    }).catch(() => {});
-  };
-
-  const FB_PIXEL_ID = "2321354768366677";
-  const fireFbEvent = (eventName: string, customData: Record<string, any> = {}, eventId?: string) => {
-    const eid = eventId || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    try {
-      const w = window as any;
-      if (w.fbq) w.fbq("trackSingle", FB_PIXEL_ID, eventName, customData, { eventID: eid });
-    } catch (e) { console.warn("[FB pixel event]", e); }
-    supabase.functions.invoke("fb-conversions-zoomx", {
-      body: { event_name: eventName, event_id: eid, event_source_url: window.location.href, user_data: {}, custom_data: customData },
-    }).catch(() => {});
-  };
+  // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
   const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
   const total = useMemo(() => PRICE * cantidad, [cantidad]);
@@ -294,8 +225,6 @@ const CloudSixColPage = () => {
     if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: variantIdNow ? [variantIdNow] : undefined });
-    fireEvent("InitiateCheckout", { value: total, currency: "COP", contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `On Cloud 6 ${color.name}`, quantity: cantidad, price: PRICE }] : undefined });
-    fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: variantIdNow ? [variantIdNow] : undefined, content_name: `On Cloud 6 ${color.name}`, content_type: "product", num_items: cantidad });
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
@@ -319,8 +248,6 @@ const CloudSixColPage = () => {
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
       trackPurchase({ value: total, currency: "COP", numItems: cantidad, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
-      fireEvent("CompletePayment", { value: total, currency: "COP", contents: variantId ? [{ content_id: variantId, content_name: `On Cloud 6 ${color.name}`, quantity: cantidad, price: PRICE }] : undefined, order_id: orderId ? String(orderId) : undefined });
-      fireFbEvent("Purchase", { value: total, currency: "COP", content_ids: variantId ? [variantId] : undefined, content_name: `On Cloud 6 ${color.name}`, content_type: "product", num_items: cantidad, order_id: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
