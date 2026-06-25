@@ -12,6 +12,7 @@ import {
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
 } from "lucide-react";
 import { toast } from "sonner";
+import { lookupProduct } from "@/lib/codProductCatalog";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
