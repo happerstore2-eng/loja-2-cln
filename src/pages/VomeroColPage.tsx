@@ -260,20 +260,6 @@ const VomeroColPage = () => {
       numItems: 1,
       contentIds: variantIdNow ? [variantIdNow] : undefined,
     });
-    // Pixel ZoomX dedicado
-    fireZoomxEvent("InitiateCheckout", {
-      value: total,
-      currency: "COP",
-      contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`, quantity: 1, price: PRICE }] : undefined,
-    });
-    fireZoomxFbEvent("InitiateCheckout", {
-      value: total,
-      currency: "COP",
-      content_ids: variantIdNow ? [variantIdNow] : undefined,
-      content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`,
-      content_type: "product",
-      num_items: 1,
-    });
   }, [modalOpen]);
 
 
@@ -318,21 +304,6 @@ const VomeroColPage = () => {
         contentName: `Nike Vomero ZoomX ${color?.name ?? ""}`,
         orderId: orderId ? String(orderId) : undefined,
       });
-      // Pixel ZoomX dedicado
-      fireZoomxEvent("CompletePayment", {
-        value: total,
-        currency: "COP",
-        contents: variantId ? [{ content_id: variantId, content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`, quantity: 1, price: PRICE }] : undefined,
-        order_id: orderId ? String(orderId) : undefined,
-      });
-      fireZoomxFbEvent("Purchase", {
-        value: total,
-        currency: "COP",
-        content_ids: variantId ? [variantId] : undefined,
-        content_name: `Nike Vomero ZoomX ${color?.name ?? ""}`,
-        content_type: "product",
-        num_items: 1,
-        order_id: orderId ? String(orderId) : undefined,
       });
       setDone(true);
       setModalOpen(false);
