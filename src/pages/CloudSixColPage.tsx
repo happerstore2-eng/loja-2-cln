@@ -358,8 +358,12 @@ const CloudSixColPage = () => {
             </a>
           </div>
 
-          <div className="flex items-baseline gap-3 mt-4">
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-3xl sm:text-4xl font-bold text-green-600">{formatCOP(PRICE)}</span>
+            <span className="text-lg text-muted-foreground line-through">{formatCOP(COMPARE_AT_PRICE)}</span>
+            <span className="bg-sale text-sale-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              -{Math.round(((COMPARE_AT_PRICE - PRICE) / COMPARE_AT_PRICE) * 100)}% OFF
+            </span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
