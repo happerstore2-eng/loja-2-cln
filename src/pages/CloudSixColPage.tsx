@@ -225,8 +225,6 @@ const CloudSixColPage = () => {
     if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: variantIdNow ? [variantIdNow] : undefined });
-    fireEvent("InitiateCheckout", { value: total, currency: "COP", contents: variantIdNow ? [{ content_id: variantIdNow, content_name: `On Cloud 6 ${color.name}`, quantity: cantidad, price: PRICE }] : undefined });
-    fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: variantIdNow ? [variantIdNow] : undefined, content_name: `On Cloud 6 ${color.name}`, content_type: "product", num_items: cantidad });
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
@@ -250,8 +248,6 @@ const CloudSixColPage = () => {
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
       trackPurchase({ value: total, currency: "COP", numItems: cantidad, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
-      fireEvent("CompletePayment", { value: total, currency: "COP", contents: variantId ? [{ content_id: variantId, content_name: `On Cloud 6 ${color.name}`, quantity: cantidad, price: PRICE }] : undefined, order_id: orderId ? String(orderId) : undefined });
-      fireFbEvent("Purchase", { value: total, currency: "COP", content_ids: variantId ? [variantId] : undefined, content_name: `On Cloud 6 ${color.name}`, content_type: "product", num_items: cantidad, order_id: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
