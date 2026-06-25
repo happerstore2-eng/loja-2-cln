@@ -152,10 +152,6 @@ const ProyectorColPage = () => {
   useEffect(() => {
     if (!modalOpen) return;
     trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: [VARIANT_ID] });
-    fireTtEvent("InitiateCheckout", { value: total, currency: "COP",
-      contents: [{ content_id: VARIANT_ID, content_name: PRODUCT_NAME, quantity: cantidad, price: PRICE }] });
-    fireFbEvent("InitiateCheckout", { value: total, currency: "COP", content_ids: [VARIANT_ID],
-      content_name: PRODUCT_NAME, content_type: "product", num_items: cantidad });
   }, [modalOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -176,12 +172,6 @@ const ProyectorColPage = () => {
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
       trackPurchase({ value: total, currency: "COP", numItems: cantidad,
         contentIds: [VARIANT_ID], contentName: PRODUCT_NAME, orderId: orderId ? String(orderId) : undefined });
-      fireTtEvent("CompletePayment", { value: total, currency: "COP",
-        contents: [{ content_id: VARIANT_ID, content_name: PRODUCT_NAME, quantity: cantidad, price: PRICE }],
-        order_id: orderId ? String(orderId) : undefined });
-      fireFbEvent("Purchase", { value: total, currency: "COP", content_ids: [VARIANT_ID],
-        content_name: PRODUCT_NAME, content_type: "product", num_items: cantidad,
-        order_id: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
