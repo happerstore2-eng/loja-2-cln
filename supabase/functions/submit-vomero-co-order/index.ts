@@ -3,7 +3,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
 const DEFAULT_PRICE = 179000;
-const PRODUCT_ID = ""; // ID maestro do produto no Dropi (opcional)
+const PRODUCT_ID = "131691"; // ID maestro do produto no Dropi
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
