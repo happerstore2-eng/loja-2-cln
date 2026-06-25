@@ -288,6 +288,7 @@ const VomeroColPage = () => {
           color: color?.name ?? "",
           talla,
           cantidad: 1,
+          unitPrice: PRICE,
           variantId,
         },
       });

@@ -19,7 +19,8 @@ Deno.serve(async (req) => {
     }
 
     const cantidad = Math.max(1, Math.min(10, parseInt(body.cantidad ?? "1", 10) || 1));
-    const total = 199000 * cantidad;
+    const unitPrice = Math.max(0, parseInt(body.unitPrice ?? "179000", 10) || 179000);
+    const total = unitPrice * cantidad;
     const fecha = new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" });
 
     const nombreCompleto = `${String(body.nombres).trim()} ${String(body.apellidos ?? "").trim()}`.trim();
@@ -27,7 +28,6 @@ Deno.serve(async (req) => {
       fecha,
       nombreCompleto.slice(0, 160),
       String(body.telefono).slice(0, 40),
-      String(body.email ?? "").slice(0, 160),
       String(body.departamento).slice(0, 80),
       String(body.ciudad).slice(0, 80),
       String(body.direccion).slice(0, 300),
@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:L:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:K:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
     const res = await fetch(url, {
       method: "POST",
       headers: {

@@ -164,7 +164,7 @@ const ProyectorColPage = () => {
     try {
       const { data, error } = await supabase.functions.invoke("submit-proyector-co-order", {
         body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(),
-          producto: PRODUCT_NAME, cantidad, variantId: VARIANT_ID },
+          producto: PRODUCT_NAME, cantidad, unitPrice: PRICE, variantId: VARIANT_ID },
       });
       if (error || (data && (data as any).error)) {
         throw new Error(error?.message || (data as any).error || "Error");
