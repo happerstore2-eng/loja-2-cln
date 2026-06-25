@@ -12,6 +12,7 @@ import {
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
 } from "lucide-react";
 import { toast } from "sonner";
+import { lookupProduct } from "@/lib/codProductCatalog";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
@@ -183,12 +184,22 @@ export default function DashboardCodPage() {
         const products = { ...prev.products };
         let changed = false;
         list.forEach(o => {
-          if (o.variantId && !products[o.variantId]) {
+          if (!o.variantId) return;
+          const cat = lookupProduct(o.variantId);
+          const existing = products[o.variantId];
+          if (!existing) {
             products[o.variantId] = {
               variantId: o.variantId,
-              name: `${o.color || "Variante"}${o.talla ? ` · ${o.talla}` : ""}`,
-              image: "",
+              name: cat?.name || `${o.color || "Variante"}${o.talla ? ` · ${o.talla}` : ""}`,
+              image: cat?.image || "",
               cost: prev.productCost,
+            };
+            changed = true;
+          } else if (cat && (!existing.image || !existing.name || existing.name.startsWith("Variante"))) {
+            products[o.variantId] = {
+              ...existing,
+              name: existing.name && !existing.name.startsWith("Variante") ? existing.name : cat.name,
+              image: existing.image || cat.image,
             };
             changed = true;
           }
