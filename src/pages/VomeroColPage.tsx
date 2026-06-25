@@ -304,7 +304,6 @@ const VomeroColPage = () => {
         contentName: `Nike Vomero ZoomX ${color?.name ?? ""}`,
         orderId: orderId ? String(orderId) : undefined,
       });
-      });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
