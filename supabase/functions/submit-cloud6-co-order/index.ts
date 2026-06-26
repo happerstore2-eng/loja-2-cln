@@ -1,9 +1,9 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
-const SHEET_NAME = "Cloud6";
+const SHEET_NAME = "Pedidos";
 const DEFAULT_PRICE = 179000;
-const PRODUCT_ID = "";
+const PRODUCT_ID = "181340";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
