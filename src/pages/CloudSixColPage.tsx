@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock } from "lucide-react";
+import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock, User, Phone, MapPin, ArrowRight, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { trackInitiateCheckout, trackPurchase } from "@/lib/fbPixel";
 import { toast } from "sonner";
@@ -197,9 +197,10 @@ const ReviewsList = () => {
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
-  const [talla, setTalla] = useState<string | null>(null);
+  const [talla, setTalla] = useState<string | null>("35");
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
+  const [offer, setOffer] = useState<0 | 1>(0); // 0 = 1 par, 1 = 2 pares (ahorra)
   const [form, setForm] = useState({
     nombres: "", apellidos: "", telefono: "",
     departamento: "", ciudad: "", direccion: "", barrio: "",
@@ -210,28 +211,31 @@ const CloudSixColPage = () => {
   // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
   const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
-  const total = useMemo(() => PRICE * cantidad, [cantidad]);
+
+  const TWO_PAIRS_SAVE = 50000;
+  const offerQty = offer === 0 ? 1 : 2;
+  const offerTotal = offer === 0 ? PRICE : PRICE * 2 - TWO_PAIRS_SAVE;
+  const offerCompareAt = offer === 0 ? COMPARE_AT_PRICE : PRICE * 2;
+  const total = offerTotal;
+
+  // Keep main page cantidad in sync with selected offer when modal open
+  useEffect(() => { setCantidad(offerQty); }, [offer]);
 
   const openOrder = () => {
-    if (!talla) {
-      toast.error("Selecciona una talla primero");
-      document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
     setModalOpen(true);
   };
 
   useEffect(() => {
     if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
-    trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: variantIdNow ? [variantIdNow] : undefined });
+    trackInitiateCheckout({ value: total, currency: "COP", numItems: offerQty, contentIds: variantIdNow ? [variantIdNow] : undefined });
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion || !form.barrio) {
+    if (!form.nombres || !form.apellidos || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
       toast.error("Completa todos los campos requeridos");
       return;
     }
@@ -241,13 +245,13 @@ const CloudSixColPage = () => {
     }
     setSubmitting(true);
     try {
-      const direccionCompleta = form.barrio ? `${form.direccion} — Barrio: ${form.barrio}` : form.direccion;
+      const unitPrice = Math.round(offerTotal / offerQty);
       const { data, error } = await supabase.functions.invoke("submit-cloud6-co-order", {
-        body: { ...form, direccion: direccionCompleta, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad, unitPrice: PRICE, variantId },
+        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId },
       });
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
-      trackPurchase({ value: total, currency: "COP", numItems: cantidad, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
+      trackPurchase({ value: total, currency: "COP", numItems: offerQty, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -548,82 +552,125 @@ const CloudSixColPage = () => {
       <FooterCO />
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="w-[calc(100vw-1.5rem)] sm:w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl p-4 sm:p-6">
-          <DialogHeader>
-            <DialogTitle className="font-display text-xl">Paga al Recibir</DialogTitle>
-          </DialogHeader>
-
-          <div className="flex items-center gap-3 pb-3 border-b border-border">
-            <img src={color.img} alt="" className="w-14 h-14 rounded-lg object-cover" />
-            <div className="flex-1">
-              <p className="text-sm font-semibold">On Cloud 6</p>
-              <p className="text-xs text-muted-foreground">{color.name} · Talla {talla ?? "—"} · x{cantidad}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-base font-bold text-green-600">{formatCOP(total)}</p>
-            </div>
+        <DialogContent className="w-[calc(100vw-1rem)] sm:w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl p-0 gap-0">
+          <div className="px-5 pt-5 pb-3 border-b border-border">
+            <DialogTitle className="text-center text-sm font-bold uppercase tracking-wide pr-6">
+              Completa este formulario para realizar tu pedido
+            </DialogTitle>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <div className="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Nombres *</label>
-                <input required maxLength={80} value={form.nombres} onChange={(e) => setForm({ ...form, nombres: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+          <form onSubmit={handleSubmit} className="px-5 py-4 space-y-4">
+            <h3 className="text-base font-bold">Elige tu Color y Talla:</h3>
+
+            {/* Offer 1: 1 par */}
+            <button type="button" onClick={() => setOffer(0)}
+              className={`w-full text-left rounded-xl border-2 transition overflow-hidden ${offer === 0 ? "border-green-600 bg-green-50" : "border-border bg-background"}`}>
+              <div className="flex items-center gap-3 p-3">
+                <img src={color.img} alt="" className="w-12 h-12 rounded-md object-cover bg-secondary" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold">Compra <span className="text-green-700">1 par</span>:</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-base font-bold">{formatCOP(PRICE)}</p>
+                </div>
               </div>
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Apellidos</label>
-                <input maxLength={80} value={form.apellidos} onChange={(e) => setForm({ ...form, apellidos: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+              {offer === 0 && (
+                <div className="px-3 pb-3 grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                  <span className="text-sm font-bold pb-2">1.</span>
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                    <select value={color.name}
+                      onChange={(e) => {
+                        const c = COLORS.find(x => x.name === e.target.value);
+                        if (c) setSelectedColorId(c.id);
+                      }}
+                      className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                      {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                    <select value={talla ?? "35"} onChange={(e) => setTalla(e.target.value)}
+                      className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                      {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </div>
+                </div>
+              )}
+            </button>
+
+            {/* Offer 2: 2 pares */}
+            <button type="button" onClick={() => setOffer(1)}
+              className={`w-full text-left rounded-xl border-2 transition overflow-hidden ${offer === 1 ? "border-green-600 bg-green-50" : "border-border bg-background"}`}>
+              <div className="flex items-center gap-3 p-3">
+                <img src={color.img} alt="" className="w-12 h-12 rounded-md object-cover bg-secondary" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold">Compra <span className="text-green-700">2 pares</span>:</p>
+                  <span className="inline-block mt-1 bg-green-600 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded">
+                    Ahorra {formatCOP(TWO_PAIRS_SAVE)}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-muted-foreground line-through">{formatCOP(PRICE * 2)}</p>
+                  <p className="text-base font-bold">{formatCOP(PRICE * 2 - TWO_PAIRS_SAVE)}</p>
+                </div>
               </div>
-            </div>
+            </button>
 
-            <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Teléfono (WhatsApp) *</label>
-              <input required type="tel" inputMode="tel" placeholder="3001234567" maxLength={20}
-                value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
-            </div>
+            {/* Fields */}
+            <div className="space-y-3 pt-2">
+              {[
+                { key: "nombres", label: "Nombre", icon: User, placeholder: "Nombre", type: "text", required: true },
+                { key: "apellidos", label: "Apellido", icon: User, placeholder: "Apellido", type: "text", required: true },
+                { key: "telefono", label: "Whatsapp", icon: Phone, placeholder: "Eje: 300 951 44 77", type: "tel", required: true },
+                { key: "direccion", label: "Dirección Completa", icon: MapPin, placeholder: "Eje: Calle 17 #11-22, Barrio Santafe", type: "text", required: true },
+              ].map((f) => {
+                const Icon = f.icon;
+                return (
+                  <div key={f.key} className="grid grid-cols-[110px_1fr] items-center gap-2">
+                    <label className="text-xs font-bold">
+                      {f.label}{f.required && <span className="text-red-500"> *</span>}
+                    </label>
+                    <div className="flex items-center rounded-md border border-border bg-background overflow-hidden focus-within:ring-2 focus-within:ring-green-600">
+                      <span className="pl-2 pr-1 text-muted-foreground"><Icon className="w-4 h-4" /></span>
+                      <input
+                        type={f.type}
+                        required={f.required}
+                        placeholder={f.placeholder}
+                        value={(form as any)[f.key]}
+                        onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                        className="flex-1 py-2 pr-2 text-sm bg-transparent outline-none"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
 
-            <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Dirección *</label>
-              <input required placeholder="Carrera 00 # 00-00, Apto / Casa" maxLength={300}
-                value={form.direccion} onChange={(e) => setForm({ ...form, direccion: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
-            </div>
-
-            <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider">Barrio *</label>
-              <input required placeholder="Nombre del barrio" maxLength={120}
-                value={form.barrio} onChange={(e) => setForm({ ...form, barrio: e.target.value })}
-                className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-3">
-              <div className="sm:col-span-2">
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Departamento *</label>
+              <div className="grid grid-cols-[110px_1fr] items-center gap-2">
+                <label className="text-xs font-bold">Departamento <span className="text-red-500">*</span></label>
                 <select required value={form.departamento} onChange={(e) => setForm({ ...form, departamento: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600">
-                  <option value="">Selecciona...</option>
-                  {DEPARTAMENTOS.map((d) => <option key={d} value={d}>{d}</option>)}
+                  className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm">
+                  <option value="">Departamento</option>
+                  {DEPARTAMENTOS.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
               </div>
-              <div>
-                <label className="text-[11px] font-semibold uppercase tracking-wider">Ciudad *</label>
-                <input required maxLength={80} value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
-                  className="mt-1 w-full px-3 py-2.5 rounded-lg border border-border bg-background text-base focus:outline-none focus:ring-2 focus:ring-green-600" />
+
+              <div className="grid grid-cols-[110px_1fr] items-center gap-2">
+                <label className="text-xs font-bold">Ciudad <span className="text-red-500">*</span></label>
+                <input required maxLength={80} placeholder="Ciudad" value={form.ciudad}
+                  onChange={(e) => setForm({ ...form, ciudad: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm" />
               </div>
             </div>
 
-            <button type="submit" disabled={submitting}
-              className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2">
-              <Banknote className="w-4 h-4" />
-              {submitting ? "Enviando..." : "Confirmar Pedido"}
-            </button>
-            <p className="text-[11px] text-center text-muted-foreground">
-              <Lock className="w-3 h-3 inline mr-1" />
-              Pago 100% contra entrega · Envío gratis · Recibe en 3 días
+            <p className="text-base font-bold pt-1">
+              Pagarás al recibir: <span className="text-foreground">{formatCOP(total)}</span>
             </p>
+
+            <button type="submit" disabled={submitting}
+              className="w-full bg-green-500 hover:bg-green-600 disabled:opacity-60 text-white py-3.5 rounded-lg uppercase tracking-wide text-sm font-extrabold transition flex items-center justify-center gap-2 shadow-md border border-black/10">
+              {submitting ? "Enviando..." : (<>Confirmar Pedido <ArrowRight className="w-4 h-4" /></>)}
+            </button>
           </form>
         </DialogContent>
       </Dialog>
