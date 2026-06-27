@@ -482,7 +482,7 @@ const Chanel25MiniPage = () => {
 
       {/* FAQ */}
       <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
-        <h2 className="font-serif text-2xl sm:text-3xl text-center mb-4">Frequently Asked</h2>
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
         {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
 
