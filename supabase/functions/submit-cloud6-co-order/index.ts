@@ -5,6 +5,35 @@ const SHEET_NAME = "Pedidos";
 const DEFAULT_PRICE = 179000;
 const PRODUCT_ID = "181340";
 
+async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
+  const url = Deno.env.get("ORDERS_API_URL");
+  const token = Deno.env.get("ORDERS_API_TOKEN");
+  if (!url || !token) {
+    console.warn("forwardOrder skipped: ORDERS_API_URL or ORDERS_API_TOKEN missing");
+    return;
+  }
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      console.error("forwardOrder failed", res.status, text.slice(0, 500));
+    } else {
+      console.log("forwardOrder ok", res.status, text.slice(0, 200));
+    }
+  } catch (e) {
+    console.error("forwardOrder error", (e as Error).message);
+  }
+}
+
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
