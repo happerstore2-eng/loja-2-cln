@@ -64,7 +64,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
         {/* Logo — centered */}
         <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center">
-          <img src={variant === "light" ? logoBlack.url : logoWhite} alt="Panthari" className="h-8 lg:h-10" />
+          <img src={variant === "light" ? logoBlack : logoWhite} alt="Panthari" className="h-8 lg:h-10" />
         </div>
 
         {/* Desktop Nav */}
