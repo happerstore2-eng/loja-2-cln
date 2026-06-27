@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
+import logoBlack from "@/assets/logo-black.png";
 
 const baseNavLinks = [
   { label: "Home", href: "/", external: false },
@@ -21,9 +22,10 @@ interface HeaderProps {
   showWishlist?: boolean;
   showTrackOrder?: boolean;
   hideHomeLink?: boolean;
+  variant?: "dark" | "light";
 }
 
-export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false }: HeaderProps) => {
+export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false, variant = "dark" }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -50,9 +52,9 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-header text-header-foreground transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 transition-shadow duration-300 ${
         scrolled ? "shadow-lg" : ""
-      }`}
+      } ${variant === "light" ? "bg-background text-foreground border-b border-border" : "bg-header text-header-foreground"}`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8 relative">
         {/* Mobile menu toggle */}
@@ -62,7 +64,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
         {/* Logo — centered */}
         <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center">
-          <img src={logoWhite} alt="Panthari" className="h-8 lg:h-10" />
+          <img src={variant === "light" ? logoBlack : logoWhite} alt="Panthari" className="h-8 lg:h-10" />
         </div>
 
         {/* Desktop Nav */}
@@ -74,7 +76,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
+                className={`text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 ${variant === "light" ? "text-foreground/70 hover:text-foreground" : "text-header-foreground/80 hover:text-header-foreground"}`}
               >
                 {link.label}
               </a>
@@ -82,7 +84,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
               <Link
                 key={link.label}
                 to={link.href}
-                className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
+                className={`text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 ${variant === "light" ? "text-foreground/70 hover:text-foreground" : "text-header-foreground/80 hover:text-header-foreground"}`}
               >
                 {link.label}
               </Link>
@@ -108,7 +110,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
       {/* Mobile Nav — Policies only */}
       {mobileOpen && (
-        <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
+        <nav className={`lg:hidden border-t px-4 pb-6 ${variant === "light" ? "border-foreground/10" : "border-header-foreground/10"}`}>
           {policyLinks.map((link) =>
             link.external ? (
               <a
@@ -116,7 +118,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                className={`block py-3 text-sm uppercase tracking-[0.15em] font-medium border-b ${variant === "light" ? "text-foreground/70 hover:text-foreground border-foreground/5" : "text-header-foreground/80 hover:text-header-foreground border-header-foreground/5"}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -125,7 +127,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
               <Link
                 key={link.label}
                 to={link.href}
-                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                className={`block py-3 text-sm uppercase tracking-[0.15em] font-medium border-b ${variant === "light" ? "text-foreground/70 hover:text-foreground border-foreground/5" : "text-header-foreground/80 hover:text-header-foreground border-header-foreground/5"}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
