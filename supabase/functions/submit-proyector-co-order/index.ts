@@ -101,6 +101,32 @@ Deno.serve(async (req) => {
       });
     }
 
+    await forwardOrder({
+      source: "proyector-co",
+      identificador,
+      fecha,
+      product_id: PRODUCT_ID,
+      variant_id: String(body.variantId ?? "proyector-ultra-hd-co"),
+      producto: String(body.producto ?? "Proyector Ultra HD Panthari"),
+      cantidad,
+      unit_price: unitPrice,
+      total: unitPrice * cantidad,
+      currency: "COP",
+      customer: {
+        nombres: String(body.nombres).trim(),
+        apellidos: String(body.apellidos ?? "").trim(),
+        telefono: String(body.telefono),
+        email: String(body.email ?? ""),
+      },
+      shipping: {
+        direccion: String(body.direccion),
+        ciudad: String(body.ciudad),
+        departamento: String(body.departamento),
+        pais: "CO",
+      },
+      nota,
+    });
+
     return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
