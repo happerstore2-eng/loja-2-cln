@@ -265,15 +265,8 @@ const VomeroColPage = () => {
   const total = PRICE;
 
   const openOrder = () => {
-    if (!selectedColorId || !talla) {
-      toast.error("Selecciona un color y una talla primero");
-      if (!selectedColorId) {
-        document.getElementById("color-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      return;
-    }
+    if (!selectedColorId) setSelectedColorId(COLORS[0].id);
+    if (!talla) setTalla(SIZES[0]);
     setModalOpen(true);
   };
 
