@@ -16,6 +16,10 @@ const policyLinks = [
   { label: "Terms of Service", href: "/policies/terms", external: false },
 ];
 
+const productLinks = [
+  { label: "Chanel 25 Mini", href: "/chanel-25-mini", external: false },
+];
+
 interface HeaderProps {
   showCart?: boolean;
   showSearch?: boolean;
