@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
+import logoBlack from "@/assets/logo-black-horizontal.png.asset.json";
 
 const baseNavLinks = [
   { label: "Home", href: "/", external: false },
@@ -21,9 +22,10 @@ interface HeaderProps {
   showWishlist?: boolean;
   showTrackOrder?: boolean;
   hideHomeLink?: boolean;
+  variant?: "dark" | "light";
 }
 
-export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false }: HeaderProps) => {
+export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false, variant = "dark" }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
