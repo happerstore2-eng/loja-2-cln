@@ -5,6 +5,35 @@ const SHEET_NAME = "Pedidos";
 const DEFAULT_PRICE = 179000;
 const PRODUCT_ID = "181340";
 
+async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
+  const url = Deno.env.get("ORDERS_API_URL");
+  const token = Deno.env.get("ORDERS_API_TOKEN");
+  if (!url || !token) {
+    console.warn("forwardOrder skipped: ORDERS_API_URL or ORDERS_API_TOKEN missing");
+    return;
+  }
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      console.error("forwardOrder failed", res.status, text.slice(0, 500));
+    } else {
+      console.log("forwardOrder ok", res.status, text.slice(0, 200));
+    }
+  } catch (e) {
+    console.error("forwardOrder error", (e as Error).message);
+  }
+}
+
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -74,6 +103,34 @@ Deno.serve(async (req) => {
         status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // Forward to external orders API (fire-and-forget, never blocks the response)
+    await forwardOrder({
+      source: "cloud-6-co",
+      identificador,
+      fecha,
+      product_id: PRODUCT_ID,
+      variant_id: String(body.variantId),
+      color: String(body.color),
+      talla: String(body.talla),
+      cantidad,
+      unit_price: unitPrice,
+      total: unitPrice * cantidad,
+      currency: "COP",
+      customer: {
+        nombres: String(body.nombres).trim(),
+        apellidos: String(body.apellidos ?? "").trim(),
+        telefono: String(body.telefono),
+        email: String(body.email ?? ""),
+      },
+      shipping: {
+        direccion: String(body.direccion),
+        ciudad: String(body.ciudad),
+        departamento: String(body.departamento),
+        pais: "CO",
+      },
+      nota,
+    });
 
     return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
