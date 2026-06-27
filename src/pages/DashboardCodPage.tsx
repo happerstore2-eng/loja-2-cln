@@ -544,7 +544,7 @@ export default function DashboardCodPage() {
             <OverviewTab chartData={chartData} />
           </TabsContent>
           <TabsContent value="orders">
-            <OrdersTab filtered={filtered} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
+            <OrdersTab filtered={filtered} forwardMap={forward.map} onSend={sendOrder} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
           </TabsContent>
           <TabsContent value="ads">
             <AdsTab settings={settings} setSettings={setSettings} />
