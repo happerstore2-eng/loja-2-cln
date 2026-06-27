@@ -120,7 +120,26 @@ const LivePurchaseNotifications = () => {
 };
 
 const PRICE_USD = 250;
-const COMPARE_AT_USD = 6700;
+const COMPARE_AT_USD = 850;
+
+const LUXURY_BRANDS = [
+  "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
+];
+
+const TEXT_REVIEWS = [
+  { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the chain, the weight in your hand — it feels like the real thing. I've owned designer bags and this holds up beautifully." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The lambskin is buttery soft and the gold hardware doesn't look cheap at all." },
+  { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Three people asked where I got it. I just smiled. Worth every penny and then some." },
+  { name: "Lily F.", time: "6 days ago", text: "Customer service was amazing when I had a shipping question. The bag itself? Even better than the photos. Obsessed." },
+  { name: "Hannah O.", time: "1 week ago", text: "Honestly the best purchase I've made all year. Looks identical to the one my friend paid thousands for. Highly recommend." },
+  { name: "Zoe C.", time: "1 week ago", text: "Packaging was so luxurious — felt like a real boutique experience. The earrings were a beautiful unexpected bonus." },
+  { name: "Madison E.", time: "2 weeks ago", text: "I carry this every single day. It goes with everything and holds more than you'd expect for a mini." },
+  { name: "Aria S.", time: "2 weeks ago", text: "The quality genuinely shocked me. I keep checking it for flaws and finding none. Such a treasure." },
+  { name: "Chloe N.", time: "3 weeks ago", text: "Five stars isn't enough. Five stars and a standing ovation. The most-used bag in my closet now." },
+  { name: "Stella K.", time: "3 weeks ago", text: "Bought one for me and one for my sister. We're both completely in love. Shipping was lightning fast." },
+  { name: "Ruby V.", time: "1 month ago", text: "I get stopped on the street. Strangers want to know where it's from. Best-kept secret in fashion right now." },
+  { name: "Penelope J.", time: "1 month ago", text: "The mini size is perfect — fits my phone, lipstick, cards, keys. Looks tiny, carries the world." },
+];
 
 // Fixed regional prices — override conversion rates for these currencies
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
