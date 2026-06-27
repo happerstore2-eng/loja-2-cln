@@ -532,6 +532,24 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
+      {/* Sticky bottom CTA */}
+      {showStickyCta && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
+          <div className="container mx-auto flex items-center justify-between gap-4">
+            <div className="hidden sm:block">
+              <p className="text-xs font-semibold">CHANEL 25 Mini Bag</p>
+              <p className="text-xs text-muted-foreground">{priceLabel} <span className="line-through text-muted-foreground/60">{compareLabel}</span></p>
+            </div>
+            <button
+              onClick={handleBuy}
+              className="flex-1 sm:flex-none bg-green-800 text-white py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
+            >
+              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
+            </button>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </div>
   );
