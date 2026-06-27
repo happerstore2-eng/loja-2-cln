@@ -29,10 +29,10 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> = [
+  { id: "verde", name: "Verde", swatch: "#c6ff3d", img: verdeWhite.url },
   { id: "azul", name: "Azul", swatch: "#1a3a8a", img: azulWhite.url },
   { id: "negro", name: "Negro", swatch: "#111111", img: negroWhite.url },
   { id: "naranja", name: "Naranja", swatch: "#ff7a2e", img: naranjaWhite.url },
-  { id: "verde", name: "Verde", swatch: "#c6ff3d", img: verdeWhite.url },
 ];
 
 // Fotos lifestyle primeiro; as de fundo branco (variantes) por último.
