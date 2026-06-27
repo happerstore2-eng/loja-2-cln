@@ -87,12 +87,16 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
         {/* Icons */}
         <div className="flex items-center gap-4">
-          <button aria-label="Search" className="hover:opacity-70 transition-opacity">
-            <Search className="h-5 w-5" />
-          </button>
-          <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
-            <Heart className="h-5 w-5" />
-          </button>
+          {showSearch && (
+            <button aria-label="Search" className="hover:opacity-70 transition-opacity">
+              <Search className="h-5 w-5" />
+            </button>
+          )}
+          {showWishlist && (
+            <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
+              <Heart className="h-5 w-5" />
+            </button>
+          )}
           {showCart && <CartDrawer />}
         </div>
       </div>
