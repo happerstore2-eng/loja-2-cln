@@ -210,6 +210,36 @@ export default function DashboardCodPage() {
   const [q, setQ] = useState("");
   const [settings, setSettings] = useSettings();
   const [showSettings, setShowSettings] = useState(false);
+  const forward = useForwardStatus();
+  const [bulkSending, setBulkSending] = useState(false);
+
+  const sendOrder = useCallback(async (o: any) => {
+    const key = orderKey(o);
+    forward.set(key, { status: "sending", at: Date.now() });
+    const payload = buildForwardPayload(o, settings);
+    const r = await forwardOne(payload);
+    forward.set(key, { status: r.ok ? "sent" : "failed", at: Date.now(), message: r.message });
+    if (r.ok) toast.success(`Pedido enviado · ${o.nombre}`);
+    else toast.error(`Falha ao enviar`, { description: r.message });
+    return r.ok;
+  }, [forward, settings]);
+
+  const sendPending = useCallback(async (rows: any[]) => {
+    const pending = rows.filter(o => {
+      const s = forward.map[orderKey(o)]?.status;
+      return s !== "sent" && s !== "sending";
+    });
+    if (pending.length === 0) { toast.info("Nenhum pedido pendente"); return; }
+    setBulkSending(true);
+    let ok = 0, fail = 0;
+    for (const o of pending) {
+      const r = await sendOrder(o);
+      if (r) ok++; else fail++;
+    }
+    setBulkSending(false);
+    toast.success(`Envio em lote concluído`, { description: `${ok} enviados · ${fail} falhas` });
+  }, [forward.map, sendOrder]);
+
   const [seenIds, setSeenIds] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("cod_seen_v1") || "[]")); } catch { return new Set(); }
   });
