@@ -200,9 +200,23 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+
+  useEffect(() => {
+    const onScroll = () => {
+      const buySection = document.getElementById("buy-section");
+      if (buySection) {
+        const rect = buySection.getBoundingClientRect();
+        setShowStickyCta(rect.bottom < 0);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const compareLabel = formatLocalized(COMPARE_AT_USD, displayCurrency);
