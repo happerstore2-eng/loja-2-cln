@@ -22,7 +22,7 @@ import reviewNegro from "@/assets/cloud6-co-reviews/negro.png.asset.json";
 import reviewBeige from "@/assets/cloud6-co-reviews/beige.png.asset.json";
 
 const PRICE = 179000;
-const COMPARE_AT_PRICE = 379000;
+const COMPARE_AT_PRICE = 479000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
@@ -194,6 +194,37 @@ const ReviewsList = () => {
   );
 };
 
+const CountdownTimer = () => {
+  const getTimeLeft = () => {
+    const now = new Date();
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+    const diff = end.getTime() - now.getTime();
+    if (diff <= 0) return { h: 0, m: 0, s: 0 };
+    const h = Math.floor(diff / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    return { h, m, s };
+  };
+
+  const [time, setTime] = useState(getTimeLeft());
+
+  useEffect(() => {
+    const interval = setInterval(() => setTime(getTimeLeft()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  return (
+    <div className="flex items-center gap-1.5 bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">
+      <Clock className="w-3 h-3" />
+      <span className="text-[11px] font-bold tabular-nums tracking-tight">
+        Termina hoy: {pad(time.h)}:{pad(time.m)}:{pad(time.s)}
+      </span>
+    </div>
+  );
+};
+
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
@@ -332,6 +363,7 @@ const CloudSixColPage = () => {
             <span className="bg-sale text-sale-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
               -{Math.round(((COMPARE_AT_PRICE - PRICE) / COMPARE_AT_PRICE) * 100)}% OFF
             </span>
+            <CountdownTimer />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
