@@ -197,9 +197,10 @@ const ReviewsList = () => {
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
-  const [talla, setTalla] = useState<string | null>(null);
+  const [talla, setTalla] = useState<string | null>("35");
   const [cantidad, setCantidad] = useState(1);
   const [modalOpen, setModalOpen] = useState(false);
+  const [offer, setOffer] = useState<0 | 1>(0); // 0 = 1 par, 1 = 2 pares (ahorra)
   const [form, setForm] = useState({
     nombres: "", apellidos: "", telefono: "",
     departamento: "", ciudad: "", direccion: "", barrio: "",
@@ -210,28 +211,31 @@ const CloudSixColPage = () => {
   // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
   const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
-  const total = useMemo(() => PRICE * cantidad, [cantidad]);
+
+  const TWO_PAIRS_SAVE = 50000;
+  const offerQty = offer === 0 ? 1 : 2;
+  const offerTotal = offer === 0 ? PRICE : PRICE * 2 - TWO_PAIRS_SAVE;
+  const offerCompareAt = offer === 0 ? COMPARE_AT_PRICE : PRICE * 2;
+  const total = offerTotal;
+
+  // Keep main page cantidad in sync with selected offer when modal open
+  useEffect(() => { setCantidad(offerQty); }, [offer]);
 
   const openOrder = () => {
-    if (!talla) {
-      toast.error("Selecciona una talla primero");
-      document.getElementById("size-picker")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
     setModalOpen(true);
   };
 
   useEffect(() => {
     if (!modalOpen) return;
     const variantIdNow = getVariantId(color.name, talla);
-    trackInitiateCheckout({ value: total, currency: "COP", numItems: cantidad, contentIds: variantIdNow ? [variantIdNow] : undefined });
+    trackInitiateCheckout({ value: total, currency: "COP", numItems: offerQty, contentIds: variantIdNow ? [variantIdNow] : undefined });
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion || !form.barrio) {
+    if (!form.nombres || !form.apellidos || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
       toast.error("Completa todos los campos requeridos");
       return;
     }
@@ -241,13 +245,13 @@ const CloudSixColPage = () => {
     }
     setSubmitting(true);
     try {
-      const direccionCompleta = form.barrio ? `${form.direccion} — Barrio: ${form.barrio}` : form.direccion;
+      const unitPrice = Math.round(offerTotal / offerQty);
       const { data, error } = await supabase.functions.invoke("submit-cloud6-co-order", {
-        body: { ...form, direccion: direccionCompleta, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad, unitPrice: PRICE, variantId },
+        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId },
       });
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
-      trackPurchase({ value: total, currency: "COP", numItems: cantidad, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
+      trackPurchase({ value: total, currency: "COP", numItems: offerQty, contentIds: variantId ? [variantId] : undefined, contentName: `On Cloud 6 ${color.name}`, orderId: orderId ? String(orderId) : undefined });
       setDone(true);
       setModalOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
