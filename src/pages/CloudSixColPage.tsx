@@ -194,6 +194,37 @@ const ReviewsList = () => {
   );
 };
 
+const CountdownTimer = () => {
+  const getTimeLeft = () => {
+    const now = new Date();
+    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+    const diff = end.getTime() - now.getTime();
+    if (diff <= 0) return { h: 0, m: 0, s: 0 };
+    const h = Math.floor(diff / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    return { h, m, s };
+  };
+
+  const [time, setTime] = useState(getTimeLeft());
+
+  useEffect(() => {
+    const interval = setInterval(() => setTime(getTimeLeft()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  return (
+    <div className="flex items-center gap-1.5 bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">
+      <Clock className="w-3 h-3" />
+      <span className="text-[11px] font-bold tabular-nums tracking-tight">
+        Termina hoy: {pad(time.h)}:{pad(time.m)}:{pad(time.s)}
+      </span>
+    </div>
+  );
+};
+
 const CloudSixColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
