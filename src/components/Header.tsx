@@ -5,17 +5,20 @@ import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
-const navLinks = [
+const baseNavLinks = [
   { label: "Home", href: "/", external: false },
   { label: "Track Order", href: "/tracking", external: false },
 ];
 
 interface HeaderProps {
   showCart?: boolean;
+  showSearch?: boolean;
+  showWishlist?: boolean;
+  showTrackOrder?: boolean;
   hideHomeLink?: boolean;
 }
 
-export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) => {
+export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
