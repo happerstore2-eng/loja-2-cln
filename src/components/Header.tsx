@@ -110,7 +110,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
       {/* Mobile Nav — Policies only */}
       {mobileOpen && (
-        <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
+        <nav className={`lg:hidden border-t px-4 pb-6 ${variant === "light" ? "border-foreground/10" : "border-header-foreground/10"}`}>
           {policyLinks.map((link) =>
             link.external ? (
               <a
@@ -118,7 +118,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                className={`block py-3 text-sm uppercase tracking-[0.15em] font-medium border-b ${variant === "light" ? "text-foreground/70 hover:text-foreground border-foreground/5" : "text-header-foreground/80 hover:text-header-foreground border-header-foreground/5"}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -127,7 +127,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
               <Link
                 key={link.label}
                 to={link.href}
-                className="block py-3 text-sm uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground border-b border-header-foreground/5"
+                className={`block py-3 text-sm uppercase tracking-[0.15em] font-medium border-b ${variant === "light" ? "text-foreground/70 hover:text-foreground border-foreground/5" : "text-header-foreground/80 hover:text-header-foreground border-header-foreground/5"}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
