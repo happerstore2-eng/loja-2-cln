@@ -5,22 +5,26 @@ import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
 
-const navLinks = [
+const baseNavLinks = [
   { label: "Home", href: "/", external: false },
   { label: "Track Order", href: "/tracking", external: false },
 ];
 
 interface HeaderProps {
   showCart?: boolean;
+  showSearch?: boolean;
+  showWishlist?: boolean;
+  showTrackOrder?: boolean;
   hideHomeLink?: boolean;
 }
 
-export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) => {
+export const Header = ({ showCart = true, showSearch = true, showWishlist = true, showTrackOrder = true, hideHomeLink = false }: HeaderProps) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
+  const navLinks = showTrackOrder ? baseNavLinks : baseNavLinks.filter((l) => l.label !== "Track Order");
   const visibleLinks = hideHomeLink ? navLinks.filter((l) => l.label !== "Home") : navLinks;
 
   useEffect(() => {
@@ -83,12 +87,16 @@ export const Header = ({ showCart = true, hideHomeLink = false }: HeaderProps) =
 
         {/* Icons */}
         <div className="flex items-center gap-4">
-          <button aria-label="Search" className="hover:opacity-70 transition-opacity">
-            <Search className="h-5 w-5" />
-          </button>
-          <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
-            <Heart className="h-5 w-5" />
-          </button>
+          {showSearch && (
+            <button aria-label="Search" className="hover:opacity-70 transition-opacity">
+              <Search className="h-5 w-5" />
+            </button>
+          )}
+          {showWishlist && (
+            <button aria-label="Wishlist" className="hidden sm:block hover:opacity-70 transition-opacity">
+              <Heart className="h-5 w-5" />
+            </button>
+          )}
           {showCart && <CartDrawer />}
         </div>
       </div>
