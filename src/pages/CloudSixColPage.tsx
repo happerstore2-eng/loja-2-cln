@@ -238,6 +238,9 @@ const CloudSixColPage = () => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  // Second pair selection for 2-pairs offer
+  const [secondColorId, setSecondColorId] = useState<string>(COLORS[0].id);
+  const [secondTalla, setSecondTalla] = useState<string | null>("35");
 
   // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
