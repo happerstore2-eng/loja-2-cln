@@ -259,11 +259,11 @@ const Chanel25MiniPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-4xl sm:text-5xl font-semibold text-red-600">{priceLabel}</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-red-600 text-white px-2 py-1 rounded-full">-{Math.round(((COMPARE_AT_USD - PRICE_USD) / COMPARE_AT_USD) * 100)}%</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-foreground text-background px-2 py-1 rounded-full">-{Math.round(((COMPARE_AT_USD - PRICE_USD) / COMPARE_AT_USD) * 100)}%</span>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Tax included · Free shipping worldwide</p>
+          <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
