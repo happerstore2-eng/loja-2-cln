@@ -637,7 +637,21 @@ function OverviewTab({ chartData }: { chartData: any[] }) {
   );
 }
 
-function OrdersTab({ filtered, onHide }: { filtered: any[]; onHide: (k: string) => void }) {
+function StatusBadge({ entry }: { entry?: ForwardEntry }) {
+  if (!entry) return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Pendente</span>;
+  if (entry.status === "sending") return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300"><Loader2 className="h-3 w-3 animate-spin" />Enviando</span>;
+  if (entry.status === "sent") return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300" title={entry.message}><CheckCircle2 className="h-3 w-3" />Enviado</span>;
+  return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-300" title={entry.message}><AlertCircle className="h-3 w-3" />Falhou</span>;
+}
+
+function OrdersTab({
+  filtered, forwardMap, onSend, onHide,
+}: {
+  filtered: any[];
+  forwardMap: Record<string, ForwardEntry>;
+  onSend: (o: any) => Promise<boolean>;
+  onHide: (k: string) => void;
+}) {
   return (
     <Card className="bg-slate-900/50 border-slate-800 backdrop-blur">
       <CardHeader className="pb-3"><CardTitle className="text-slate-100 text-base font-semibold">Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></CardTitle></CardHeader>
@@ -653,37 +667,53 @@ function OrdersTab({ filtered, onHide }: { filtered: any[]; onHide: (k: string) 
                 <TableHead className="text-slate-400">Produto</TableHead>
                 <TableHead className="text-slate-400 text-right">Qtd</TableHead>
                 <TableHead className="text-slate-400 text-right">Total</TableHead>
-                <TableHead className="text-slate-400 text-right w-[40px]"></TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
+                <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.length === 0 && (
                 <TableRow className="border-slate-800/50 hover:bg-transparent">
-                  <TableCell colSpan={8} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
+                  <TableCell colSpan={9} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
                 </TableRow>
               )}
-              {filtered.slice().reverse().map((o) => (
-                <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
-                  <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
-                  <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
-                  <TableCell className="text-slate-300">{o.telefono}</TableCell>
-                  <TableCell className="text-slate-300">{o.ciudad}</TableCell>
-                  <TableCell className="text-slate-400 text-xs">
-                    <div className="flex items-center gap-2">
-                      {o.prodImage ? <img src={o.prodImage} alt="" className="w-8 h-8 rounded object-cover bg-slate-800" /> : <div className="w-8 h-8 rounded bg-slate-800 grid place-items-center text-slate-600 text-[10px]">—</div>}
-                      <span>{o.prodName}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
-                  <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
-                  <TableCell className="text-right">
-                    <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
-                      className="text-slate-500 hover:text-red-400 p-1" title="Remover">
-                      <X className="h-4 w-4" />
-                    </button>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {filtered.slice().reverse().map((o) => {
+                const entry = forwardMap[orderKey(o)];
+                const sending = entry?.status === "sending";
+                return (
+                  <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
+                    <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
+                    <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
+                    <TableCell className="text-slate-300">{o.telefono}</TableCell>
+                    <TableCell className="text-slate-300">{o.ciudad}</TableCell>
+                    <TableCell className="text-slate-400 text-xs">
+                      <div className="flex items-center gap-2">
+                        {o.prodImage ? <img src={o.prodImage} alt="" className="w-8 h-8 rounded object-cover bg-slate-800" /> : <div className="w-8 h-8 rounded bg-slate-800 grid place-items-center text-slate-600 text-[10px]">—</div>}
+                        <span>{o.prodName}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
+                    <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell><StatusBadge entry={entry} /></TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => onSend(o)}
+                          disabled={sending}
+                          className="text-slate-400 hover:text-fuchsia-300 disabled:opacity-50 p-1"
+                          title={entry?.status === "sent" ? "Reenviar pedido" : "Enviar pedido"}
+                        >
+                          {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        </button>
+                        <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
+                          className="text-slate-500 hover:text-red-400 p-1" title="Remover">
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </div>
