@@ -696,9 +696,11 @@ const VomeroColPage = () => {
           <form onSubmit={handleSubmit} className="px-5 py-4 space-y-4">
             <h3 className="text-base font-bold">Elige tu Color y Talla:</h3>
 
-            <div className="w-full rounded-xl border-2 border-green-600 bg-green-50 overflow-hidden">
+            {/* Offer 1: 1 par */}
+            <button type="button" onClick={() => setOffer(0)}
+              className={`w-full text-left rounded-xl border-2 transition overflow-hidden ${offer === 0 ? "border-green-600 bg-green-50" : "border-border bg-background"}`}>
               <div className="flex items-center gap-3 p-3">
-                <img src={color?.img ?? mainBanner.url} alt="" className="w-12 h-12 rounded-md object-cover bg-secondary" />
+                <img src={color.img} alt="" className="w-12 h-12 rounded-md object-cover bg-secondary" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold">Compra <span className="text-green-700">1 par</span>:</p>
                 </div>
@@ -706,30 +708,95 @@ const VomeroColPage = () => {
                   <p className="text-base font-bold">{formatCOP(PRICE)}</p>
                 </div>
               </div>
-              <div className="px-3 pb-3 grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
-                <span className="text-sm font-bold pb-2">1.</span>
-                <div>
-                  <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
-                  <select value={color?.name ?? ""}
-                    onChange={(e) => {
-                      const c = COLORS.find(x => x.name === e.target.value);
-                      if (c) setSelectedColorId(c.id);
-                    }}
-                    className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
-                    {!color && <option value="">--</option>}
-                    {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
-                  </select>
+              {offer === 0 && (
+                <div className="px-3 pb-3 grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                  <span className="text-sm font-bold pb-2">1.</span>
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                    <select value={color.name}
+                      onChange={(e) => {
+                        const c = COLORS.find(x => x.name === e.target.value);
+                        if (c) setSelectedColorId(c.id);
+                      }}
+                      className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                      {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                    <select value={talla ?? "35"} onChange={(e) => setTalla(e.target.value)}
+                      className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                      {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
-                  <select value={talla ?? ""} onChange={(e) => setTalla(e.target.value)}
-                    className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
-                    {!talla && <option value="">--</option>}
-                    {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
-                  </select>
+              )}
+            </button>
+
+            {/* Offer 2: 2 pares */}
+            <button type="button" onClick={() => setOffer(1)}
+              className={`w-full text-left rounded-xl border-2 transition overflow-hidden ${offer === 1 ? "border-green-600 bg-green-50" : "border-border bg-background"}`}>
+              <div className="flex items-center gap-3 p-3">
+                <img src={color.img} alt="" className="w-12 h-12 rounded-md object-cover bg-secondary" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold">Compra <span className="text-green-700">2 pares</span>:</p>
+                  <span className="inline-block mt-1 bg-green-600 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded">
+                    Ahorra {formatCOP(TWO_PAIRS_SAVE)}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <p className="text-xs text-muted-foreground line-through">{formatCOP(PRICE * 2)}</p>
+                  <p className="text-base font-bold">{formatCOP(PRICE * 2 - TWO_PAIRS_SAVE)}</p>
                 </div>
               </div>
-            </div>
+              {offer === 1 && (
+                <div className="px-3 pb-3 space-y-3">
+                  <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                    <span className="text-sm font-bold pb-2">1.</span>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                      <select value={color.name}
+                        onChange={(e) => {
+                          const c = COLORS.find(x => x.name === e.target.value);
+                          if (c) setSelectedColorId(c.id);
+                        }}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                        {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                      <select value={talla ?? "35"} onChange={(e) => setTalla(e.target.value)}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                        {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                    <span className="text-sm font-bold pb-2">2.</span>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                      <select value={secondColor.name}
+                        onChange={(e) => {
+                          const c = COLORS.find(x => x.name === e.target.value);
+                          if (c) setSecondColorId(c.id);
+                        }}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                        {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                      <select value={secondTalla ?? "35"} onChange={(e) => setSecondTalla(e.target.value)}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                        {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </button>
+
 
             <div className="space-y-3 pt-2">
               {[
