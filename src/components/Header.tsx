@@ -52,9 +52,9 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-header text-header-foreground transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 transition-shadow duration-300 ${
         scrolled ? "shadow-lg" : ""
-      }`}
+      } ${variant === "light" ? "bg-background text-foreground border-b border-border" : "bg-header text-header-foreground"}`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8 relative">
         {/* Mobile menu toggle */}
