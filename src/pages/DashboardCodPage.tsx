@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import {
   RefreshCw, TrendingUp, Package, DollarSign, Target, Settings as SettingsIcon, X,
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
+  Send, CheckCircle2, AlertCircle, Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { lookupProduct } from "@/lib/codProductCatalog";
@@ -106,6 +107,69 @@ function useSettings() {
   return [s, setS] as const;
 }
 
+type ForwardStatus = "sent" | "failed" | "sending";
+type ForwardEntry = { status: ForwardStatus; at: number; message?: string };
+
+function useForwardStatus() {
+  const [map, setMap] = useState<Record<string, ForwardEntry>>(() => {
+    try { return JSON.parse(localStorage.getItem("cod_fwd_v1") || "{}"); } catch { return {}; }
+  });
+  useEffect(() => { localStorage.setItem("cod_fwd_v1", JSON.stringify(map)); }, [map]);
+  const set = (key: string, entry: ForwardEntry) => setMap(prev => ({ ...prev, [key]: entry }));
+  const setMany = (entries: Record<string, ForwardEntry>) => setMap(prev => ({ ...prev, ...entries }));
+  return { map, set, setMany };
+}
+
+function buildForwardPayload(o: any, settings: Settings) {
+  const product = settings.products[o.variantId];
+  const nameParts = (o.nombre || "").trim().split(/\s+/);
+  const nombres = nameParts.shift() || o.nombre || "";
+  const apellidos = nameParts.join(" ");
+  return {
+    source: "cod-dashboard-manual",
+    identificador: `FS_${o.fecha}`,
+    fecha: o.fecha,
+    product_id: "",
+    variant_id: o.variantId || "",
+    color: o.color || "",
+    talla: o.talla || "",
+    cantidad: o.cantidad,
+    unit_price: settings.unitPriceCop,
+    total: Number(o.total) || 0,
+    currency: "COP",
+    producto: product?.name || `${o.color || ""}${o.talla ? ` · ${o.talla}` : ""}`.trim(),
+    customer: {
+      nombres,
+      apellidos,
+      telefono: o.telefono || "",
+      email: o.email || "",
+    },
+    shipping: {
+      direccion: o.direccion || "",
+      ciudad: o.ciudad || "",
+      departamento: o.departamento || "",
+      pais: "CO",
+    },
+    nota: `Color: ${o.color || ""} · Talla: ${o.talla || ""}`,
+  };
+}
+
+async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string }> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/forward-order-manual`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ANON}`, apikey: ANON },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) return { ok: false, message: data?.error || `HTTP ${data?.status ?? res.status}` };
+    return { ok: true, message: `HTTP ${data.status}` };
+  } catch (e: any) {
+    return { ok: false, message: e.message };
+  }
+}
+
+
 type Range = "today" | "yesterday" | "7d" | "30d" | "all" | "custom";
 
 function rangeBounds(r: Range, from?: string, to?: string): [Date | null, Date | null] {
@@ -146,6 +210,36 @@ export default function DashboardCodPage() {
   const [q, setQ] = useState("");
   const [settings, setSettings] = useSettings();
   const [showSettings, setShowSettings] = useState(false);
+  const forward = useForwardStatus();
+  const [bulkSending, setBulkSending] = useState(false);
+
+  const sendOrder = useCallback(async (o: any) => {
+    const key = orderKey(o);
+    forward.set(key, { status: "sending", at: Date.now() });
+    const payload = buildForwardPayload(o, settings);
+    const r = await forwardOne(payload);
+    forward.set(key, { status: r.ok ? "sent" : "failed", at: Date.now(), message: r.message });
+    if (r.ok) toast.success(`Pedido enviado · ${o.nombre}`);
+    else toast.error(`Falha ao enviar`, { description: r.message });
+    return r.ok;
+  }, [forward, settings]);
+
+  const sendPending = useCallback(async (rows: any[]) => {
+    const pending = rows.filter(o => {
+      const s = forward.map[orderKey(o)]?.status;
+      return s !== "sent" && s !== "sending";
+    });
+    if (pending.length === 0) { toast.info("Nenhum pedido pendente"); return; }
+    setBulkSending(true);
+    let ok = 0, fail = 0;
+    for (const o of pending) {
+      const r = await sendOrder(o);
+      if (r) ok++; else fail++;
+    }
+    setBulkSending(false);
+    toast.success(`Envio em lote concluído`, { description: `${ok} enviados · ${fail} falhas` });
+  }, [forward.map, sendOrder]);
+
   const [seenIds, setSeenIds] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("cod_seen_v1") || "[]")); } catch { return new Set(); }
   });
@@ -376,7 +470,12 @@ export default function DashboardCodPage() {
               {lastSync ? `Última sincronização: ${lastSync.toLocaleTimeString("pt-BR")}` : "Aguardando..."}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap justify-end">
+            <Button onClick={() => sendPending(filtered)} disabled={bulkSending}
+              className="bg-gradient-to-r from-fuchsia-500 to-pink-500 hover:opacity-90 text-white font-semibold border-0">
+              {bulkSending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Send className="h-4 w-4 mr-1" />}
+              Enviar pendentes
+            </Button>
             <Button onClick={() => load()} disabled={loading}
               className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-90 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 border-0">
               <RefreshCw className={`h-4 w-4 mr-1 ${loading ? "animate-spin" : ""}`} /> Atualizar
@@ -445,7 +544,7 @@ export default function DashboardCodPage() {
             <OverviewTab chartData={chartData} />
           </TabsContent>
           <TabsContent value="orders">
-            <OrdersTab filtered={filtered} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
+            <OrdersTab filtered={filtered} forwardMap={forward.map} onSend={sendOrder} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
           </TabsContent>
           <TabsContent value="ads">
             <AdsTab settings={settings} setSettings={setSettings} />
@@ -538,7 +637,21 @@ function OverviewTab({ chartData }: { chartData: any[] }) {
   );
 }
 
-function OrdersTab({ filtered, onHide }: { filtered: any[]; onHide: (k: string) => void }) {
+function StatusBadge({ entry }: { entry?: ForwardEntry }) {
+  if (!entry) return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Pendente</span>;
+  if (entry.status === "sending") return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300"><Loader2 className="h-3 w-3 animate-spin" />Enviando</span>;
+  if (entry.status === "sent") return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300" title={entry.message}><CheckCircle2 className="h-3 w-3" />Enviado</span>;
+  return <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-300" title={entry.message}><AlertCircle className="h-3 w-3" />Falhou</span>;
+}
+
+function OrdersTab({
+  filtered, forwardMap, onSend, onHide,
+}: {
+  filtered: any[];
+  forwardMap: Record<string, ForwardEntry>;
+  onSend: (o: any) => Promise<boolean>;
+  onHide: (k: string) => void;
+}) {
   return (
     <Card className="bg-slate-900/50 border-slate-800 backdrop-blur">
       <CardHeader className="pb-3"><CardTitle className="text-slate-100 text-base font-semibold">Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></CardTitle></CardHeader>
@@ -554,37 +667,53 @@ function OrdersTab({ filtered, onHide }: { filtered: any[]; onHide: (k: string) 
                 <TableHead className="text-slate-400">Produto</TableHead>
                 <TableHead className="text-slate-400 text-right">Qtd</TableHead>
                 <TableHead className="text-slate-400 text-right">Total</TableHead>
-                <TableHead className="text-slate-400 text-right w-[40px]"></TableHead>
+                <TableHead className="text-slate-400">Status</TableHead>
+                <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.length === 0 && (
                 <TableRow className="border-slate-800/50 hover:bg-transparent">
-                  <TableCell colSpan={8} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
+                  <TableCell colSpan={9} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
                 </TableRow>
               )}
-              {filtered.slice().reverse().map((o) => (
-                <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
-                  <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
-                  <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
-                  <TableCell className="text-slate-300">{o.telefono}</TableCell>
-                  <TableCell className="text-slate-300">{o.ciudad}</TableCell>
-                  <TableCell className="text-slate-400 text-xs">
-                    <div className="flex items-center gap-2">
-                      {o.prodImage ? <img src={o.prodImage} alt="" className="w-8 h-8 rounded object-cover bg-slate-800" /> : <div className="w-8 h-8 rounded bg-slate-800 grid place-items-center text-slate-600 text-[10px]">—</div>}
-                      <span>{o.prodName}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
-                  <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
-                  <TableCell className="text-right">
-                    <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
-                      className="text-slate-500 hover:text-red-400 p-1" title="Remover">
-                      <X className="h-4 w-4" />
-                    </button>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {filtered.slice().reverse().map((o) => {
+                const entry = forwardMap[orderKey(o)];
+                const sending = entry?.status === "sending";
+                return (
+                  <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
+                    <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
+                    <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
+                    <TableCell className="text-slate-300">{o.telefono}</TableCell>
+                    <TableCell className="text-slate-300">{o.ciudad}</TableCell>
+                    <TableCell className="text-slate-400 text-xs">
+                      <div className="flex items-center gap-2">
+                        {o.prodImage ? <img src={o.prodImage} alt="" className="w-8 h-8 rounded object-cover bg-slate-800" /> : <div className="w-8 h-8 rounded bg-slate-800 grid place-items-center text-slate-600 text-[10px]">—</div>}
+                        <span>{o.prodName}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
+                    <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell><StatusBadge entry={entry} /></TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => onSend(o)}
+                          disabled={sending}
+                          className="text-slate-400 hover:text-fuchsia-300 disabled:opacity-50 p-1"
+                          title={entry?.status === "sent" ? "Reenviar pedido" : "Enviar pedido"}
+                        >
+                          {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        </button>
+                        <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
+                          className="text-slate-500 hover:text-red-400 p-1" title="Remover">
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </div>
