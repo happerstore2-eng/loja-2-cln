@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CartDrawer } from "./CartDrawer";
 import { supabase } from "@/integrations/supabase/client";
 import logoWhite from "@/assets/logo-white.png";
-import logoBlack from "@/assets/logo-black-horizontal.png.asset.json";
+import logoBlack from "@/assets/logo-black.png";
 
 const baseNavLinks = [
   { label: "Home", href: "/", external: false },
