@@ -120,7 +120,26 @@ const LivePurchaseNotifications = () => {
 };
 
 const PRICE_USD = 250;
-const COMPARE_AT_USD = 6700;
+const COMPARE_AT_USD = 850;
+
+const LUXURY_BRANDS = [
+  "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
+];
+
+const TEXT_REVIEWS = [
+  { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the chain, the weight in your hand — it feels like the real thing. I've owned designer bags and this holds up beautifully." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The lambskin is buttery soft and the gold hardware doesn't look cheap at all." },
+  { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Three people asked where I got it. I just smiled. Worth every penny and then some." },
+  { name: "Lily F.", time: "6 days ago", text: "Customer service was amazing when I had a shipping question. The bag itself? Even better than the photos. Obsessed." },
+  { name: "Hannah O.", time: "1 week ago", text: "Honestly the best purchase I've made all year. Looks identical to the one my friend paid thousands for. Highly recommend." },
+  { name: "Zoe C.", time: "1 week ago", text: "Packaging was so luxurious — felt like a real boutique experience. The earrings were a beautiful unexpected bonus." },
+  { name: "Madison E.", time: "2 weeks ago", text: "I carry this every single day. It goes with everything and holds more than you'd expect for a mini." },
+  { name: "Aria S.", time: "2 weeks ago", text: "The quality genuinely shocked me. I keep checking it for flaws and finding none. Such a treasure." },
+  { name: "Chloe N.", time: "3 weeks ago", text: "Five stars isn't enough. Five stars and a standing ovation. The most-used bag in my closet now." },
+  { name: "Stella K.", time: "3 weeks ago", text: "Bought one for me and one for my sister. We're both completely in love. Shipping was lightning fast." },
+  { name: "Ruby V.", time: "1 month ago", text: "I get stopped on the street. Strangers want to know where it's from. Best-kept secret in fashion right now." },
+  { name: "Penelope J.", time: "1 month ago", text: "The mini size is perfect — fits my phone, lipstick, cards, keys. Looks tiny, carries the world." },
+];
 
 // Fixed regional prices — override conversion rates for these currencies
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
@@ -227,20 +246,24 @@ const Chanel25MiniPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">CHANEL 25 Mini Bag</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
-          <div className="flex items-center gap-2 mt-2">
+          <div className="flex items-center gap-2 mt-3">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-foreground text-foreground" />
+                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">2,847 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
           </div>
 
-          <div className="flex items-baseline gap-2 mt-4">
-            <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
+            <span className="text-4xl sm:text-5xl font-semibold text-red-600">{priceLabel}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-red-600 text-white px-2 py-1 rounded-full">-{Math.round(((COMPARE_AT_USD - PRICE_USD) / COMPARE_AT_USD) * 100)}%</span>
           </div>
+          <p className="text-xs text-muted-foreground mt-1">Tax included · Free shipping worldwide</p>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
@@ -335,35 +358,51 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
+      {/* Luxury brands marquee */}
+      <section className="border-y border-border bg-secondary/30 py-8 overflow-hidden">
+        <p className="text-center text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">
+          Among the world's most coveted houses
+        </p>
+        <div className="relative w-full overflow-hidden">
+          <div className="flex items-center gap-10 sm:gap-16 animate-scroll-brands whitespace-nowrap" style={{ width: `${LUXURY_BRANDS.length * 2 * 200}px` }}>
+            {[...LUXURY_BRANDS, ...LUXURY_BRANDS].map((b, i) => (
+              <span key={i} className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.25em] text-foreground/70">
+                {b}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Detail */}
-      <section className="py-10 lg:py-16">
+      <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Designed for women who appreciate timeless style, the CHANEL 25 Mini combines elegance, practicality, and everyday sophistication. Crafted in soft lambskin with refined white piping accents, this iconic silhouette features a spacious interior, signature chain detailing, and a versatile design that transitions effortlessly from day to night.
+          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Crafted for the Everyday Icon</h3>
+          <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            For the woman who knows quiet luxury speaks louder. The CHANEL 25 Mini fuses heritage silhouette with everyday wearability — soft lambskin, refined white piping, and that unmistakable chain. From morning coffee to evening cocktails, it moves with you.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Its luxurious finish and carefully crafted details make it the perfect statement piece for any occasion.
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Every detail, hand-finished. Every stitch, intentional. Carry the statement.
           </p>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
+          <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className="bg-secondary/40 py-10 lg:py-16">
+      {/* Photo Reviews — big image style */}
+      <section className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonials</p>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">What Our Customers Say</h2>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
             <div className="flex items-center justify-center gap-2 mt-3">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
@@ -374,32 +413,54 @@ const Chanel25MiniPage = () => {
             </div>
           </div>
 
-          <div className="space-y-3 mt-6">
+          <div className="space-y-6 mt-8">
             {REVIEWS.map((r, i) => (
-              <div
-                key={i}
-                className="bg-background rounded-2xl border border-border p-3 flex gap-3 items-start"
-              >
+              <div key={i} className="bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
                 <img
                   src={r.image}
                   alt={`${r.name} with CHANEL 25 Mini`}
                   loading="lazy"
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0"
+                  className="w-full aspect-square sm:aspect-[4/3] object-cover"
                 />
-                <div className="flex-1 min-w-0">
+                <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold truncate">{r.name}</p>
-                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                    <p className="text-base font-bold">{r.name}</p>
+                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
                   </div>
-                  <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
+                    <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">
                     "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
                   </p>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Text-only reviews */}
+          <div className="mt-12">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
+            <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
+            <div className="grid sm:grid-cols-2 gap-3 mt-6">
+              {TEXT_REVIEWS.map((r, i) => (
+                <div key={i} className="bg-background rounded-2xl border border-border p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold">{r.name}</p>
+                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
+                    <span className="text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+
       </section>
 
       {/* Shipping & guarantee */}
@@ -421,7 +482,7 @@ const Chanel25MiniPage = () => {
 
       {/* FAQ */}
       <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
-        <h2 className="font-serif text-2xl sm:text-3xl text-center mb-4">Frequently Asked</h2>
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
         {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
 
@@ -429,8 +490,9 @@ const Chanel25MiniPage = () => {
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
-          <p className="mt-2 text-sm opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
+          <p className="mt-1 text-sm opacity-60 line-through">Was {compareLabel}</p>
           <button
             onClick={handleBuy}
             className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
