@@ -294,7 +294,7 @@ const VomeroColPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion || !form.barrio) {
+    if (!form.nombres || !form.telefono || !form.departamento || !form.ciudad || !form.direccion) {
       toast.error("Completa todos los campos requeridos");
       return;
     }
