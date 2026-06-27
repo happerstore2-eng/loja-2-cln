@@ -266,6 +266,8 @@ const CloudSixColPage = () => {
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
+  const secondColor = COLORS.find(c => c.id === secondColorId) ?? COLORS[0];
+  const secondVariantId = getVariantId(secondColor.name, secondTalla);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -277,11 +279,15 @@ const CloudSixColPage = () => {
       toast.error("Variante no encontrada. Selecciona color y talla.");
       return;
     }
+    if (offer === 1 && !secondVariantId) {
+      toast.error("Selecciona color y talla del segundo par.");
+      return;
+    }
     setSubmitting(true);
     try {
       const unitPrice = Math.round(offerTotal / offerQty);
       const { data, error } = await supabase.functions.invoke("submit-cloud6-co-order", {
-        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId },
+        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId, secondColor: secondColor.name, secondTalla, secondVariantId },
       });
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
