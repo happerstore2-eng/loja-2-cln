@@ -22,7 +22,7 @@ import reviewNegro from "@/assets/cloud6-co-reviews/negro.png.asset.json";
 import reviewBeige from "@/assets/cloud6-co-reviews/beige.png.asset.json";
 
 const PRICE = 179000;
-const COMPARE_AT_PRICE = 379000;
+const COMPARE_AT_PRICE = 479000;
 const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
