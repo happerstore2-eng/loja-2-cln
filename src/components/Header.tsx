@@ -112,10 +112,10 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
         </div>
       </div>
 
-      {/* Mobile Nav — Policies only */}
+      {/* Mobile Nav */}
       {mobileOpen && (
         <nav className={`lg:hidden border-t px-4 pb-6 ${variant === "light" ? "border-foreground/10" : "border-header-foreground/10"}`}>
-          {policyLinks.map((link) =>
+          {productLinks.map((link) =>
             link.external ? (
               <a
                 key={link.label}
@@ -138,6 +138,32 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
               </Link>
             )
           )}
+          <div className="mt-4 pt-4 border-t border-dashed opacity-60">
+            <span className={`block text-xs uppercase tracking-[0.15em] font-semibold mb-2 ${variant === "light" ? "text-foreground/40" : "text-header-foreground/40"}`}>Policies</span>
+            {policyLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`block py-2 text-xs uppercase tracking-[0.15em] font-medium ${variant === "light" ? "text-foreground/50 hover:text-foreground" : "text-header-foreground/50 hover:text-header-foreground"}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`block py-2 text-xs uppercase tracking-[0.15em] font-medium ${variant === "light" ? "text-foreground/50 hover:text-foreground" : "text-header-foreground/50 hover:text-header-foreground"}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
+          </div>
         </nav>
       )}
     </header>
