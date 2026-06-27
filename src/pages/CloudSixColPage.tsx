@@ -363,6 +363,7 @@ const CloudSixColPage = () => {
             <span className="bg-sale text-sale-foreground text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
               -{Math.round(((COMPARE_AT_PRICE - PRICE) / COMPARE_AT_PRICE) * 100)}% OFF
             </span>
+            <CountdownTimer />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
