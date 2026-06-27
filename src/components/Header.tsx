@@ -10,6 +10,11 @@ const baseNavLinks = [
   { label: "Track Order", href: "/tracking", external: false },
 ];
 
+const policyLinks = [
+  { label: "Privacy Policy", href: "/policies/privacy", external: false },
+  { label: "Terms of Service", href: "/policies/terms", external: false },
+];
+
 interface HeaderProps {
   showCart?: boolean;
   showSearch?: boolean;
@@ -101,10 +106,10 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav — Policies only */}
       {mobileOpen && (
         <nav className="lg:hidden border-t border-header-foreground/10 px-4 pb-6">
-          {visibleLinks.map((link) =>
+          {policyLinks.map((link) =>
             link.external ? (
               <a
                 key={link.label}
