@@ -107,6 +107,67 @@ function useSettings() {
   return [s, setS] as const;
 }
 
+type ForwardStatus = "sent" | "failed" | "sending";
+type ForwardEntry = { status: ForwardStatus; at: number; message?: string };
+
+function useForwardStatus() {
+  const [map, setMap] = useState<Record<string, ForwardEntry>>(() => {
+    try { return JSON.parse(localStorage.getItem("cod_fwd_v1") || "{}"); } catch { return {}; }
+  });
+  useEffect(() => { localStorage.setItem("cod_fwd_v1", JSON.stringify(map)); }, [map]);
+  const set = (key: string, entry: ForwardEntry) => setMap(prev => ({ ...prev, [key]: entry }));
+  const setMany = (entries: Record<string, ForwardEntry>) => setMap(prev => ({ ...prev, ...entries }));
+  return { map, set, setMany };
+}
+
+function buildForwardPayload(o: any, settings: Settings) {
+  const product = settings.products[o.variantId];
+  const nameParts = (o.nombre || "").trim().split(/\s+/);
+  const nombres = nameParts.shift() || o.nombre || "";
+  const apellidos = nameParts.join(" ");
+  return {
+    source: "cod-dashboard-manual",
+    identificador: `FS_${o.fecha}`,
+    fecha: o.fecha,
+    product_id: "",
+    variant_id: o.variantId || "",
+    color: o.color || "",
+    talla: o.talla || "",
+    cantidad: o.cantidad,
+    unit_price: settings.unitPriceCop,
+    total: Number(o.total) || 0,
+    currency: "COP",
+    producto: product?.name || `${o.color || ""}${o.talla ? ` · ${o.talla}` : ""}`.trim(),
+    customer: {
+      nombres,
+      apellidos,
+      telefono: o.telefono || "",
+      email: o.email || "",
+    },
+    shipping: {
+      direccion: o.direccion || "",
+      ciudad: o.ciudad || "",
+      departamento: o.departamento || "",
+      pais: "CO",
+    },
+    nota: `Color: ${o.color || ""} · Talla: ${o.talla || ""}`,
+  };
+}
+
+async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string }> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/forward-order-manual`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ANON}`, apikey: ANON },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) return { ok: false, message: data?.error || `HTTP ${data?.status ?? res.status}` };
+    return { ok: true, message: `HTTP ${data.status}` };
+  } catch (e: any) {
+    return { ok: false, message: e.message };
+  }
+
 type Range = "today" | "yesterday" | "7d" | "30d" | "all" | "custom";
 
 function rangeBounds(r: Range, from?: string, to?: string): [Date | null, Date | null] {
