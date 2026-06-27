@@ -216,12 +216,25 @@ const Chanel25MiniPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Top bar */}
-      <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Shipping · Free Gift Included Today
+      {/* Top marquee bar */}
+      <div className="bg-foreground text-background overflow-hidden py-2 relative">
+        <div className="flex animate-scroll-gallery whitespace-nowrap" style={{ width: 'max-content' }}>
+          {Array.from({ length: 4 }).map((_, groupIdx) => (
+            <div key={groupIdx} className="flex items-center gap-8 sm:gap-12 px-4 sm:px-6">
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Free Shipping USA</span>
+              <span className="w-1 h-1 rounded-full bg-background/40 shrink-0" />
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Free Gift Included Today</span>
+              <span className="w-1 h-1 rounded-full bg-background/40 shrink-0" />
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">1:1 Top Quality</span>
+              <span className="w-1 h-1 rounded-full bg-background/40 shrink-0" />
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">30-Day Free Returns</span>
+              <span className="w-1 h-1 rounded-full bg-background/40 shrink-0" />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <Header hideHomeLink />
+      <Header hideHomeLink showCart={false} showSearch={false} showWishlist={false} showTrackOrder={false} />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
