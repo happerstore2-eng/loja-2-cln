@@ -249,9 +249,12 @@ const CountdownTimer = () => {
 
 const VomeroColPage = () => {
   const [imgIdx, setImgIdx] = useState(0);
-  const [talla, setTalla] = useState<string | null>(null);
-  const [selectedColorId, setSelectedColorId] = useState<string | null>(null);
+  const [talla, setTalla] = useState<string | null>("35");
+  const [selectedColorId, setSelectedColorId] = useState<string>("verde");
   const [modalOpen, setModalOpen] = useState(false);
+  const [offer, setOffer] = useState<0 | 1>(0);
+  const [secondColorId, setSecondColorId] = useState<string>("verde");
+  const [secondTalla, setSecondTalla] = useState<string | null>("35");
   const [form, setForm] = useState({
     nombres: "", apellidos: "", telefono: "",
     departamento: "", ciudad: "", direccion: "", barrio: "",
@@ -259,31 +262,32 @@ const VomeroColPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
+  const color = COLORS.find(c => c.id === selectedColorId) ?? COLORS[0];
+  const secondColor = COLORS.find(c => c.id === secondColorId) ?? COLORS[0];
 
-  const color = selectedColorId ? (COLORS.find(c => c.id === selectedColorId) ?? null) : null;
-  const total = PRICE;
+  const TWO_PAIRS_SAVE = 50000;
+  const offerQty = offer === 0 ? 1 : 2;
+  const offerTotal = offer === 0 ? PRICE : PRICE * 2 - TWO_PAIRS_SAVE;
+  const total = offerTotal;
 
   const openOrder = () => {
-    if (!selectedColorId) setSelectedColorId(COLORS[0].id);
-    if (!talla) setTalla(SIZES[0]);
     setModalOpen(true);
   };
 
   useEffect(() => {
     if (!modalOpen) return;
     const variantIdNow = color ? getVariantId(color.name, talla) : "";
-    // FB + TikTok principal (helper) + Pinterest
     trackInitiateCheckout({
       value: total,
       currency: "COP",
-      numItems: 1,
+      numItems: offerQty,
       contentIds: variantIdNow ? [variantIdNow] : undefined,
     });
   }, [modalOpen]);
 
 
   const variantId = color ? getVariantId(color.name, talla) : "";
+  const secondVariantId = secondColor ? getVariantId(secondColor.name, secondTalla) : "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -291,7 +295,7 @@ const VomeroColPage = () => {
       toast.error("Completa todos los campos requeridos");
       return;
     }
-    if (!variantId) {
+    if (!variantId || (offer === 1 && !secondVariantId)) {
       toast.error("Variante no encontrada. Selecciona color y talla.");
       return;
     }
@@ -300,27 +304,34 @@ const VomeroColPage = () => {
       const direccionCompleta = form.barrio
         ? `${form.direccion} — Barrio: ${form.barrio}`
         : form.direccion;
+      const colorPayload = offer === 1
+        ? `${color.name} (Talla ${talla}) + ${secondColor.name} (Talla ${secondTalla})`
+        : color.name;
+      const tallaPayload = offer === 1 ? `${talla} + ${secondTalla}` : talla;
+      const unitPricePayload = offer === 1
+        ? Math.round((PRICE * 2 - TWO_PAIRS_SAVE) / 2)
+        : PRICE;
       const { data, error } = await supabase.functions.invoke("submit-vomero-co-order", {
         body: {
           ...form,
           direccion: direccionCompleta,
           nombre: `${form.nombres} ${form.apellidos}`.trim(),
-          color: color?.name ?? "",
-          talla,
-          cantidad: 1,
-          unitPrice: PRICE,
+          color: colorPayload,
+          talla: tallaPayload,
+          cantidad: offerQty,
+          unitPrice: unitPricePayload,
           variantId,
+          secondVariantId: offer === 1 ? secondVariantId : undefined,
         },
       });
       if (error || (data && (data as any).error)) {
         throw new Error(error?.message || (data as any).error || "Error");
       }
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
-      // FB + TikTok principal + Pinterest
       trackPurchase({
         value: total,
         currency: "COP",
-        numItems: 1,
+        numItems: offerQty,
         contentIds: variantId ? [variantId] : undefined,
         contentName: `Nike Vomero ZoomX ${color?.name ?? ""}`,
         orderId: orderId ? String(orderId) : undefined,
