@@ -24,6 +24,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
 
+  const navLinks = showTrackOrder ? baseNavLinks : baseNavLinks.filter((l) => l.label !== "Track Order");
   const visibleLinks = hideHomeLink ? navLinks.filter((l) => l.label !== "Home") : navLinks;
 
   useEffect(() => {
