@@ -246,20 +246,24 @@ const Chanel25MiniPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">CHANEL 25 Mini Bag</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
-          <div className="flex items-center gap-2 mt-2">
+          <div className="flex items-center gap-2 mt-3">
             <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-foreground text-foreground" />
+                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">2,847 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
           </div>
 
-          <div className="flex items-baseline gap-2 mt-4">
-            <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
+            <span className="text-4xl sm:text-5xl font-semibold text-red-600">{priceLabel}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-red-600 text-white px-2 py-1 rounded-full">-{Math.round(((COMPARE_AT_USD - PRICE_USD) / COMPARE_AT_USD) * 100)}%</span>
           </div>
+          <p className="text-xs text-muted-foreground mt-1">Tax included · Free shipping worldwide</p>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
