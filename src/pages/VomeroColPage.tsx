@@ -415,10 +415,11 @@ const VomeroColPage = () => {
             </a>
           </div>
 
-          <div className="flex items-baseline gap-3 mt-4">
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-3xl sm:text-4xl font-bold text-green-600">{formatCOP(PRICE)}</span>
             <span className="text-lg sm:text-xl text-muted-foreground line-through">{formatCOP(COMPARE_AT_PRICE)}</span>
             <span className="text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">-{Math.round((1 - PRICE / COMPARE_AT_PRICE) * 100)}%</span>
+            <CountdownTimer />
           </div>
           <p className="text-xs text-muted-foreground mt-1">Pago contra entrega · Envío gratis</p>
 
