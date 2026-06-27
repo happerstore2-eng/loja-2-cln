@@ -167,6 +167,8 @@ async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string
   } catch (e: any) {
     return { ok: false, message: e.message };
   }
+}
+
 
 type Range = "today" | "yesterday" | "7d" | "30d" | "all" | "custom";
 
