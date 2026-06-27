@@ -238,6 +238,9 @@ const CloudSixColPage = () => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  // Second pair selection for 2-pairs offer
+  const [secondColorId, setSecondColorId] = useState<string>(COLORS[0].id);
+  const [secondTalla, setSecondTalla] = useState<string | null>("35");
 
   // Pixels are managed dynamically via /admin-pixels (trackInitiateCheckout / trackPurchase).
 
@@ -263,6 +266,8 @@ const CloudSixColPage = () => {
   }, [modalOpen]);
 
   const variantId = getVariantId(color.name, talla);
+  const secondColor = COLORS.find(c => c.id === secondColorId) ?? COLORS[0];
+  const secondVariantId = getVariantId(secondColor.name, secondTalla);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -274,11 +279,15 @@ const CloudSixColPage = () => {
       toast.error("Variante no encontrada. Selecciona color y talla.");
       return;
     }
+    if (offer === 1 && !secondVariantId) {
+      toast.error("Selecciona color y talla del segundo par.");
+      return;
+    }
     setSubmitting(true);
     try {
       const unitPrice = Math.round(offerTotal / offerQty);
       const { data, error } = await supabase.functions.invoke("submit-cloud6-co-order", {
-        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId },
+        body: { ...form, nombre: `${form.nombres} ${form.apellidos}`.trim(), color: color.name, talla, cantidad: offerQty, unitPrice, variantId, secondColor: secondColor.name, secondTalla, secondVariantId },
       });
       if (error || (data && (data as any).error)) throw new Error(error?.message || (data as any).error || "Error");
       const orderId = (data as any)?.orderId || (data as any)?.order_id || (data as any)?.id;
@@ -647,6 +656,54 @@ const CloudSixColPage = () => {
                   <p className="text-base font-bold">{formatCOP(PRICE * 2 - TWO_PAIRS_SAVE)}</p>
                 </div>
               </div>
+              {offer === 1 && (
+                <div className="px-3 pb-3 space-y-3">
+                  {/* Par 1 */}
+                  <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                    <span className="text-sm font-bold pb-2">1.</span>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                      <select value={color.name}
+                        onChange={(e) => {
+                          const c = COLORS.find(x => x.name === e.target.value);
+                          if (c) setSelectedColorId(c.id);
+                        }}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                        {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                      <select value={talla ?? "35"} onChange={(e) => setTalla(e.target.value)}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                        {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                  {/* Par 2 */}
+                  <div className="grid grid-cols-[auto_1fr_1fr] gap-2 items-end">
+                    <span className="text-sm font-bold pb-2">2.</span>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">COLOR</p>
+                      <select value={secondColor.name}
+                        onChange={(e) => {
+                          const c = COLORS.find(x => x.name === e.target.value);
+                          if (c) setSecondColorId(c.id);
+                        }}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm uppercase font-semibold">
+                        {COLORS.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground mb-1">TALLA</p>
+                      <select value={secondTalla ?? "35"} onChange={(e) => setSecondTalla(e.target.value)}
+                        className="w-full px-2 py-2 rounded-md border border-border bg-background text-sm font-semibold">
+                        {SIZES.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
             </button>
 
             {/* Fields */}
