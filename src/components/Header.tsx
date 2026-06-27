@@ -84,7 +84,7 @@ export const Header = ({ showCart = true, showSearch = true, showWishlist = true
               <Link
                 key={link.label}
                 to={link.href}
-                className="text-xs uppercase tracking-[0.15em] font-medium text-header-foreground/80 hover:text-header-foreground transition-colors duration-200"
+                className={`text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 ${variant === "light" ? "text-foreground/70 hover:text-foreground" : "text-header-foreground/80 hover:text-header-foreground"}`}
               >
                 {link.label}
               </Link>
