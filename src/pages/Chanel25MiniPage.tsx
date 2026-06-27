@@ -358,35 +358,51 @@ const Chanel25MiniPage = () => {
         </div>
       </section>
 
+      {/* Luxury brands marquee */}
+      <section className="border-y border-border bg-secondary/30 py-8 overflow-hidden">
+        <p className="text-center text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">
+          Among the world's most coveted houses
+        </p>
+        <div className="relative w-full overflow-hidden">
+          <div className="flex items-center gap-10 sm:gap-16 animate-scroll-brands whitespace-nowrap" style={{ width: `${LUXURY_BRANDS.length * 2 * 200}px` }}>
+            {[...LUXURY_BRANDS, ...LUXURY_BRANDS].map((b, i) => (
+              <span key={i} className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.25em] text-foreground/70">
+                {b}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Detail */}
-      <section className="py-10 lg:py-16">
+      <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl mt-2">Crafted for the Everyday Icon</h3>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Designed for women who appreciate timeless style, the CHANEL 25 Mini combines elegance, practicality, and everyday sophistication. Crafted in soft lambskin with refined white piping accents, this iconic silhouette features a spacious interior, signature chain detailing, and a versatile design that transitions effortlessly from day to night.
+          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Crafted for the Everyday Icon</h3>
+          <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            For the woman who knows quiet luxury speaks louder. The CHANEL 25 Mini fuses heritage silhouette with everyday wearability — soft lambskin, refined white piping, and that unmistakable chain. From morning coffee to evening cocktails, it moves with you.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Its luxurious finish and carefully crafted details make it the perfect statement piece for any occasion.
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Every detail, hand-finished. Every stitch, intentional. Carry the statement.
           </p>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
-            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
+          <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className="bg-secondary/40 py-10 lg:py-16">
+      {/* Photo Reviews — big image style */}
+      <section className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonials</p>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">What Our Customers Say</h2>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
             <div className="flex items-center justify-center gap-2 mt-3">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
@@ -397,32 +413,54 @@ const Chanel25MiniPage = () => {
             </div>
           </div>
 
-          <div className="space-y-3 mt-6">
+          <div className="space-y-6 mt-8">
             {REVIEWS.map((r, i) => (
-              <div
-                key={i}
-                className="bg-background rounded-2xl border border-border p-3 flex gap-3 items-start"
-              >
+              <div key={i} className="bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
                 <img
                   src={r.image}
                   alt={`${r.name} with CHANEL 25 Mini`}
                   loading="lazy"
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0"
+                  className="w-full aspect-square sm:aspect-[4/3] object-cover"
                 />
-                <div className="flex-1 min-w-0">
+                <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold truncate">{r.name}</p>
-                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                    <p className="text-base font-bold">{r.name}</p>
+                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
                   </div>
-                  <p className="text-amber-500 text-xs tracking-tight mt-0.5">★★★★★</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
+                    <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
+                  </div>
+                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">
                     "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
                   </p>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Text-only reviews */}
+          <div className="mt-12">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
+            <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
+            <div className="grid sm:grid-cols-2 gap-3 mt-6">
+              {TEXT_REVIEWS.map((r, i) => (
+                <div key={i} className="bg-background rounded-2xl border border-border p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold">{r.name}</p>
+                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
+                    <span className="text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+
       </section>
 
       {/* Shipping & guarantee */}
