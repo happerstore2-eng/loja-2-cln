@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,14 +11,45 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import {
   RefreshCw, TrendingUp, Package, DollarSign, Target, Settings as SettingsIcon, X,
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
-  Send, CheckCircle2, AlertCircle, Loader2, Download, RotateCcw,
+  Send, CheckCircle2, AlertCircle, Loader2, Download,
 } from "lucide-react";
 import { toast } from "sonner";
+import * as XLSX from "xlsx";
 import { lookupProduct } from "@/lib/codProductCatalog";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
 } from "recharts";
+
+const ORDER_STATUSES = [
+  "Pendiente",
+  "Confirmado",
+  "Enviado",
+  "En camino",
+  "Entregado",
+  "Cancelado",
+  "Devuelto",
+] as const;
+type OrderStatus = typeof ORDER_STATUSES[number];
+
+const STATUS_STYLES: Record<OrderStatus, string> = {
+  "Pendiente":  "bg-slate-700/60 text-slate-200 border-slate-600",
+  "Confirmado": "bg-cyan-500/15 text-cyan-300 border-cyan-500/40",
+  "Enviado":    "bg-indigo-500/15 text-indigo-300 border-indigo-500/40",
+  "En camino":  "bg-amber-500/15 text-amber-300 border-amber-500/40",
+  "Entregado":  "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+  "Cancelado":  "bg-red-500/15 text-red-300 border-red-500/40",
+  "Devuelto":   "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40",
+};
+
+function useOrderStatuses() {
+  const [map, setMap] = useState<Record<string, OrderStatus>>(() => {
+    try { return JSON.parse(localStorage.getItem("cod_status_v1") || "{}"); } catch { return {}; }
+  });
+  useEffect(() => { localStorage.setItem("cod_status_v1", JSON.stringify(map)); }, [map]);
+  const set = (key: string, status: OrderStatus) => setMap(prev => ({ ...prev, [key]: status }));
+  return { map, set };
+}
 
 type Order = {
   idx: number;
@@ -211,49 +243,55 @@ export default function DashboardCodPage() {
   const [settings, setSettings] = useSettings();
   const [showSettings, setShowSettings] = useState(false);
   const forward = useForwardStatus();
+  const orderStatus = useOrderStatuses();
   const [bulkSending, setBulkSending] = useState(false);
-  const [exportedKeys, setExportedKeys] = useState<Set<string>>(() => {
-    try { return new Set(JSON.parse(localStorage.getItem("cod_exported_v1") || "[]")); } catch { return new Set(); }
-  });
-  const persistExported = (next: Set<string>) => {
-    setExportedKeys(next);
-    localStorage.setItem("cod_exported_v1", JSON.stringify([...next]));
-  };
+  const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const exportPending = useCallback((rows: Order[]) => {
-    const pending = rows.filter(o => !exportedKeys.has(orderKey(o)));
-    if (pending.length === 0) {
-      toast.info("Nada para exportar", { description: "Todos os pedidos já foram exportados." });
+  const toggleSelect = useCallback((key: string) => {
+    setSelected(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key); else next.add(key);
+      return next;
+    });
+  }, []);
+  const clearSelection = useCallback(() => setSelected(new Set()), []);
+
+  const exportSelected = useCallback((rows: any[]) => {
+    const chosen = rows.filter(o => selected.has(orderKey(o)));
+    if (chosen.length === 0) {
+      toast.info("Selecione pelo menos um pedido");
       return;
     }
-    const headers = ["Fecha","Nombre","Telefono","Email","Departamento","Ciudad","Direccion","Color","Talla","Variant ID","Cantidad","Total"];
-    const escape = (v: any) => {
-      const s = String(v ?? "");
-      return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const lines = [headers.join(";")];
-    pending.forEach(o => {
-      lines.push([o.fecha, o.nombre, o.telefono, o.email, o.departamento, o.ciudad, o.direccion, o.color, o.talla, o.variantId, o.cantidad, o.total].map(escape).join(";"));
-    });
-    const csv = "\uFEFF" + lines.join("\r\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-    const next = new Set(exportedKeys);
-    pending.forEach(o => next.add(orderKey(o)));
-    persistExported(next);
-    toast.success(`Exportados ${pending.length} pedidos`);
-  }, [exportedKeys]);
-
-  const resetExported = useCallback(() => {
-    if (!confirm("Limpar histórico de exportações? Os próximos exports voltarão a incluir todos os pedidos.")) return;
-    persistExported(new Set());
-    toast.success("Histórico de exportação limpo");
-  }, []);
+    const data = chosen.map(o => ({
+      Fecha: o.fecha,
+      Nombre: o.nombre,
+      Telefono: o.telefono,
+      Email: o.email,
+      Departamento: o.departamento,
+      Ciudad: o.ciudad,
+      Direccion: o.direccion,
+      Color: o.color,
+      Talla: o.talla,
+      "Variant ID": o.variantId,
+      Producto: o.prodName,
+      Cantidad: o.cantidad,
+      "Total (COP)": o.totalCop ?? o.total,
+      "Total (BRL)": Number(((o.totalBrl ?? 0)).toFixed(2)),
+      Estado: orderStatus.map[orderKey(o)] || "Pendiente",
+    }));
+    const ws = XLSX.utils.json_to_sheet(data);
+    // widen columns
+    const cols = Object.keys(data[0] || {}).map(k => ({
+      wch: Math.max(k.length, ...data.map(d => String((d as any)[k] ?? "").length)) + 2,
+    }));
+    (ws as any)["!cols"] = cols;
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Pedidos");
+    const fname = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.xlsx`;
+    XLSX.writeFile(wb, fname);
+    toast.success(`Exportados ${chosen.length} pedidos`);
+    clearSelection();
+  }, [selected, orderStatus.map, clearSelection]);
 
   const sendOrder = useCallback(async (o: any) => {
     const key = orderKey(o);
@@ -518,17 +556,18 @@ export default function DashboardCodPage() {
               {bulkSending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Send className="h-4 w-4 mr-1" />}
               Enviar pendentes
             </Button>
-            <Button onClick={() => exportPending(filtered)}
-              className="bg-gradient-to-r from-indigo-500 to-violet-500 hover:opacity-90 text-white font-semibold border-0"
-              title={`${filtered.filter(o => !exportedKeys.has(orderKey(o))).length} novos / ${exportedKeys.size} já exportados`}>
+            <Button onClick={() => exportSelected(filtered)} disabled={selected.size === 0}
+              className="bg-gradient-to-r from-indigo-500 to-violet-500 hover:opacity-90 text-white font-semibold border-0 disabled:opacity-40">
               <Download className="h-4 w-4 mr-1" />
-              Exportar novos ({filtered.filter(o => !exportedKeys.has(orderKey(o))).length})
+              Exportar selecionados ({selected.size})
             </Button>
-            <Button onClick={resetExported} variant="outline"
-              className="bg-slate-900/60 border-slate-700 text-slate-200 hover:bg-slate-800 hover:text-white"
-              title="Limpar histórico de exportação">
-              <RotateCcw className="h-4 w-4" />
-            </Button>
+            {selected.size > 0 && (
+              <Button onClick={clearSelection} variant="outline"
+                className="bg-slate-900/60 border-slate-700 text-slate-200 hover:bg-slate-800 hover:text-white"
+                title="Limpar seleção">
+                <X className="h-4 w-4" />
+              </Button>
+            )}
             <Button onClick={() => load()} disabled={loading}
               className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-90 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 border-0">
               <RefreshCw className={`h-4 w-4 mr-1 ${loading ? "animate-spin" : ""}`} /> Atualizar
@@ -597,7 +636,26 @@ export default function DashboardCodPage() {
             <OverviewTab chartData={chartData} />
           </TabsContent>
           <TabsContent value="orders">
-            <OrdersTab filtered={filtered} forwardMap={forward.map} onSend={sendOrder} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
+            <OrdersTab
+              filtered={filtered}
+              forwardMap={forward.map}
+              onSend={sendOrder}
+              onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })}
+              selected={selected}
+              onToggleSelect={toggleSelect}
+              onSelectAll={(rows) => {
+                const allKeys = rows.map(r => orderKey(r));
+                const allSelected = allKeys.every(k => selected.has(k));
+                setSelected(prev => {
+                  const next = new Set(prev);
+                  if (allSelected) allKeys.forEach(k => next.delete(k));
+                  else allKeys.forEach(k => next.add(k));
+                  return next;
+                });
+              }}
+              statusMap={orderStatus.map}
+              onStatusChange={orderStatus.set}
+            />
           </TabsContent>
           <TabsContent value="ads">
             <AdsTab settings={settings} setSettings={setSettings} />
@@ -699,20 +757,43 @@ function StatusBadge({ entry }: { entry?: ForwardEntry }) {
 
 function OrdersTab({
   filtered, forwardMap, onSend, onHide,
+  selected, onToggleSelect, onSelectAll,
+  statusMap, onStatusChange,
 }: {
   filtered: any[];
   forwardMap: Record<string, ForwardEntry>;
   onSend: (o: any) => Promise<boolean>;
   onHide: (k: string) => void;
+  selected: Set<string>;
+  onToggleSelect: (key: string) => void;
+  onSelectAll: (rows: any[]) => void;
+  statusMap: Record<string, OrderStatus>;
+  onStatusChange: (key: string, status: OrderStatus) => void;
 }) {
+  const allChecked = filtered.length > 0 && filtered.every(o => selected.has(orderKey(o)));
+  const someChecked = filtered.some(o => selected.has(orderKey(o)));
   return (
     <Card className="bg-slate-900/50 border-slate-800 backdrop-blur">
-      <CardHeader className="pb-3"><CardTitle className="text-slate-100 text-base font-semibold">Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></CardTitle></CardHeader>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-slate-100 text-base font-semibold flex items-center justify-between">
+          <span>Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></span>
+          {selected.size > 0 && (
+            <span className="text-xs font-normal text-indigo-300">{selected.size} selecionado(s)</span>
+          )}
+        </CardTitle>
+      </CardHeader>
       <CardContent className="p-0">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow className="border-slate-800 hover:bg-transparent">
+                <TableHead className="text-slate-400 w-[40px]">
+                  <Checkbox
+                    checked={allChecked ? true : someChecked ? "indeterminate" : false}
+                    onCheckedChange={() => onSelectAll(filtered)}
+                    className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
+                  />
+                </TableHead>
                 <TableHead className="text-slate-400">Data</TableHead>
                 <TableHead className="text-slate-400">Cliente</TableHead>
                 <TableHead className="text-slate-400">Telefone</TableHead>
@@ -720,21 +801,32 @@ function OrdersTab({
                 <TableHead className="text-slate-400">Produto</TableHead>
                 <TableHead className="text-slate-400 text-right">Qtd</TableHead>
                 <TableHead className="text-slate-400 text-right">Total</TableHead>
-                <TableHead className="text-slate-400">Status</TableHead>
+                <TableHead className="text-slate-400">Estado</TableHead>
+                <TableHead className="text-slate-400">Envio</TableHead>
                 <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.length === 0 && (
                 <TableRow className="border-slate-800/50 hover:bg-transparent">
-                  <TableCell colSpan={9} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
+                  <TableCell colSpan={11} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
                 </TableRow>
               )}
               {filtered.slice().reverse().map((o) => {
-                const entry = forwardMap[orderKey(o)];
+                const key = orderKey(o);
+                const entry = forwardMap[key];
                 const sending = entry?.status === "sending";
+                const isSel = selected.has(key);
+                const status = statusMap[key] || "Pendiente";
                 return (
-                  <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
+                  <TableRow key={o.idx} className={`border-slate-800/60 hover:bg-slate-800/30 ${isSel ? "bg-indigo-500/5" : ""}`}>
+                    <TableCell>
+                      <Checkbox
+                        checked={isSel}
+                        onCheckedChange={() => onToggleSelect(key)}
+                        className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
+                      />
+                    </TableCell>
                     <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
                     <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
                     <TableCell className="text-slate-300">{o.telefono}</TableCell>
@@ -747,6 +839,18 @@ function OrdersTab({
                     </TableCell>
                     <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
                     <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell>
+                      <Select value={status} onValueChange={(v) => onStatusChange(key, v as OrderStatus)}>
+                        <SelectTrigger className={`h-8 w-[130px] text-xs border ${STATUS_STYLES[status]}`}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-slate-900 border-slate-700 text-slate-100">
+                          {ORDER_STATUSES.map(s => (
+                            <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
                     <TableCell><StatusBadge entry={entry} /></TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
@@ -758,7 +862,7 @@ function OrdersTab({
                         >
                           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                         </button>
-                        <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
+                        <button onClick={() => { onHide(key); toast.success("Pedido removido"); }}
                           className="text-slate-500 hover:text-red-400 p-1" title="Remover">
                           <X className="h-4 w-4" />
                         </button>
