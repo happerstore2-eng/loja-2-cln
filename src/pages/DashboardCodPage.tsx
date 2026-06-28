@@ -212,6 +212,48 @@ export default function DashboardCodPage() {
   const [showSettings, setShowSettings] = useState(false);
   const forward = useForwardStatus();
   const [bulkSending, setBulkSending] = useState(false);
+  const [exportedKeys, setExportedKeys] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("cod_exported_v1") || "[]")); } catch { return new Set(); }
+  });
+  const persistExported = (next: Set<string>) => {
+    setExportedKeys(next);
+    localStorage.setItem("cod_exported_v1", JSON.stringify([...next]));
+  };
+
+  const exportPending = useCallback((rows: Order[]) => {
+    const pending = rows.filter(o => !exportedKeys.has(orderKey(o)));
+    if (pending.length === 0) {
+      toast.info("Nada para exportar", { description: "Todos os pedidos já foram exportados." });
+      return;
+    }
+    const headers = ["Fecha","Nombre","Telefono","Email","Departamento","Ciudad","Direccion","Color","Talla","Variant ID","Cantidad","Total"];
+    const escape = (v: any) => {
+      const s = String(v ?? "");
+      return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const lines = [headers.join(";")];
+    pending.forEach(o => {
+      lines.push([o.fecha, o.nombre, o.telefono, o.email, o.departamento, o.ciudad, o.direccion, o.color, o.talla, o.variantId, o.cantidad, o.total].map(escape).join(";"));
+    });
+    const csv = "\uFEFF" + lines.join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    const next = new Set(exportedKeys);
+    pending.forEach(o => next.add(orderKey(o)));
+    persistExported(next);
+    toast.success(`Exportados ${pending.length} pedidos`);
+  }, [exportedKeys]);
+
+  const resetExported = useCallback(() => {
+    if (!confirm("Limpar histórico de exportações? Os próximos exports voltarão a incluir todos os pedidos.")) return;
+    persistExported(new Set());
+    toast.success("Histórico de exportação limpo");
+  }, []);
 
   const sendOrder = useCallback(async (o: any) => {
     const key = orderKey(o);
