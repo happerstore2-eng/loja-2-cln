@@ -243,49 +243,55 @@ export default function DashboardCodPage() {
   const [settings, setSettings] = useSettings();
   const [showSettings, setShowSettings] = useState(false);
   const forward = useForwardStatus();
+  const orderStatus = useOrderStatuses();
   const [bulkSending, setBulkSending] = useState(false);
-  const [exportedKeys, setExportedKeys] = useState<Set<string>>(() => {
-    try { return new Set(JSON.parse(localStorage.getItem("cod_exported_v1") || "[]")); } catch { return new Set(); }
-  });
-  const persistExported = (next: Set<string>) => {
-    setExportedKeys(next);
-    localStorage.setItem("cod_exported_v1", JSON.stringify([...next]));
-  };
+  const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const exportPending = useCallback((rows: Order[]) => {
-    const pending = rows.filter(o => !exportedKeys.has(orderKey(o)));
-    if (pending.length === 0) {
-      toast.info("Nada para exportar", { description: "Todos os pedidos já foram exportados." });
+  const toggleSelect = useCallback((key: string) => {
+    setSelected(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key); else next.add(key);
+      return next;
+    });
+  }, []);
+  const clearSelection = useCallback(() => setSelected(new Set()), []);
+
+  const exportSelected = useCallback((rows: any[]) => {
+    const chosen = rows.filter(o => selected.has(orderKey(o)));
+    if (chosen.length === 0) {
+      toast.info("Selecione pelo menos um pedido");
       return;
     }
-    const headers = ["Fecha","Nombre","Telefono","Email","Departamento","Ciudad","Direccion","Color","Talla","Variant ID","Cantidad","Total"];
-    const escape = (v: any) => {
-      const s = String(v ?? "");
-      return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const lines = [headers.join(";")];
-    pending.forEach(o => {
-      lines.push([o.fecha, o.nombre, o.telefono, o.email, o.departamento, o.ciudad, o.direccion, o.color, o.talla, o.variantId, o.cantidad, o.total].map(escape).join(";"));
-    });
-    const csv = "\uFEFF" + lines.join("\r\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-    const next = new Set(exportedKeys);
-    pending.forEach(o => next.add(orderKey(o)));
-    persistExported(next);
-    toast.success(`Exportados ${pending.length} pedidos`);
-  }, [exportedKeys]);
-
-  const resetExported = useCallback(() => {
-    if (!confirm("Limpar histórico de exportações? Os próximos exports voltarão a incluir todos os pedidos.")) return;
-    persistExported(new Set());
-    toast.success("Histórico de exportação limpo");
-  }, []);
+    const data = chosen.map(o => ({
+      Fecha: o.fecha,
+      Nombre: o.nombre,
+      Telefono: o.telefono,
+      Email: o.email,
+      Departamento: o.departamento,
+      Ciudad: o.ciudad,
+      Direccion: o.direccion,
+      Color: o.color,
+      Talla: o.talla,
+      "Variant ID": o.variantId,
+      Producto: o.prodName,
+      Cantidad: o.cantidad,
+      "Total (COP)": o.totalCop ?? o.total,
+      "Total (BRL)": Number(((o.totalBrl ?? 0)).toFixed(2)),
+      Estado: orderStatus.map[orderKey(o)] || "Pendiente",
+    }));
+    const ws = XLSX.utils.json_to_sheet(data);
+    // widen columns
+    const cols = Object.keys(data[0] || {}).map(k => ({
+      wch: Math.max(k.length, ...data.map(d => String((d as any)[k] ?? "").length)) + 2,
+    }));
+    (ws as any)["!cols"] = cols;
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Pedidos");
+    const fname = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.xlsx`;
+    XLSX.writeFile(wb, fname);
+    toast.success(`Exportados ${chosen.length} pedidos`);
+    clearSelection();
+  }, [selected, orderStatus.map, clearSelection]);
 
   const sendOrder = useCallback(async (o: any) => {
     const key = orderKey(o);
