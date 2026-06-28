@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import {
   RefreshCw, TrendingUp, Package, DollarSign, Target, Settings as SettingsIcon, X,
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
-  Send, CheckCircle2, AlertCircle, Loader2,
+  Send, CheckCircle2, AlertCircle, Loader2, Download, RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 import { lookupProduct } from "@/lib/codProductCatalog";
@@ -212,6 +212,48 @@ export default function DashboardCodPage() {
   const [showSettings, setShowSettings] = useState(false);
   const forward = useForwardStatus();
   const [bulkSending, setBulkSending] = useState(false);
+  const [exportedKeys, setExportedKeys] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("cod_exported_v1") || "[]")); } catch { return new Set(); }
+  });
+  const persistExported = (next: Set<string>) => {
+    setExportedKeys(next);
+    localStorage.setItem("cod_exported_v1", JSON.stringify([...next]));
+  };
+
+  const exportPending = useCallback((rows: Order[]) => {
+    const pending = rows.filter(o => !exportedKeys.has(orderKey(o)));
+    if (pending.length === 0) {
+      toast.info("Nada para exportar", { description: "Todos os pedidos já foram exportados." });
+      return;
+    }
+    const headers = ["Fecha","Nombre","Telefono","Email","Departamento","Ciudad","Direccion","Color","Talla","Variant ID","Cantidad","Total"];
+    const escape = (v: any) => {
+      const s = String(v ?? "");
+      return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const lines = [headers.join(";")];
+    pending.forEach(o => {
+      lines.push([o.fecha, o.nombre, o.telefono, o.email, o.departamento, o.ciudad, o.direccion, o.color, o.talla, o.variantId, o.cantidad, o.total].map(escape).join(";"));
+    });
+    const csv = "\uFEFF" + lines.join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pedidos-cod-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    const next = new Set(exportedKeys);
+    pending.forEach(o => next.add(orderKey(o)));
+    persistExported(next);
+    toast.success(`Exportados ${pending.length} pedidos`);
+  }, [exportedKeys]);
+
+  const resetExported = useCallback(() => {
+    if (!confirm("Limpar histórico de exportações? Os próximos exports voltarão a incluir todos os pedidos.")) return;
+    persistExported(new Set());
+    toast.success("Histórico de exportação limpo");
+  }, []);
 
   const sendOrder = useCallback(async (o: any) => {
     const key = orderKey(o);
@@ -475,6 +517,17 @@ export default function DashboardCodPage() {
               className="bg-gradient-to-r from-fuchsia-500 to-pink-500 hover:opacity-90 text-white font-semibold border-0">
               {bulkSending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Send className="h-4 w-4 mr-1" />}
               Enviar pendentes
+            </Button>
+            <Button onClick={() => exportPending(filtered)}
+              className="bg-gradient-to-r from-indigo-500 to-violet-500 hover:opacity-90 text-white font-semibold border-0"
+              title={`${filtered.filter(o => !exportedKeys.has(orderKey(o))).length} novos / ${exportedKeys.size} já exportados`}>
+              <Download className="h-4 w-4 mr-1" />
+              Exportar novos ({filtered.filter(o => !exportedKeys.has(orderKey(o))).length})
+            </Button>
+            <Button onClick={resetExported} variant="outline"
+              className="bg-slate-900/60 border-slate-700 text-slate-200 hover:bg-slate-800 hover:text-white"
+              title="Limpar histórico de exportação">
+              <RotateCcw className="h-4 w-4" />
             </Button>
             <Button onClick={() => load()} disabled={loading}
               className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-90 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 border-0">
