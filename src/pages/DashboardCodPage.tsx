@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,14 +11,45 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import {
   RefreshCw, TrendingUp, Package, DollarSign, Target, Settings as SettingsIcon, X,
   Megaphone, Boxes, Calculator as CalcIcon, Truck, LineChart as LineChartIcon, Trash2, Pencil,
-  Send, CheckCircle2, AlertCircle, Loader2, Download, RotateCcw,
+  Send, CheckCircle2, AlertCircle, Loader2, Download,
 } from "lucide-react";
 import { toast } from "sonner";
+import * as XLSX from "xlsx";
 import { lookupProduct } from "@/lib/codProductCatalog";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
 } from "recharts";
+
+const ORDER_STATUSES = [
+  "Pendiente",
+  "Confirmado",
+  "Enviado",
+  "En camino",
+  "Entregado",
+  "Cancelado",
+  "Devuelto",
+] as const;
+type OrderStatus = typeof ORDER_STATUSES[number];
+
+const STATUS_STYLES: Record<OrderStatus, string> = {
+  "Pendiente":  "bg-slate-700/60 text-slate-200 border-slate-600",
+  "Confirmado": "bg-cyan-500/15 text-cyan-300 border-cyan-500/40",
+  "Enviado":    "bg-indigo-500/15 text-indigo-300 border-indigo-500/40",
+  "En camino":  "bg-amber-500/15 text-amber-300 border-amber-500/40",
+  "Entregado":  "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+  "Cancelado":  "bg-red-500/15 text-red-300 border-red-500/40",
+  "Devuelto":   "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40",
+};
+
+function useOrderStatuses() {
+  const [map, setMap] = useState<Record<string, OrderStatus>>(() => {
+    try { return JSON.parse(localStorage.getItem("cod_status_v1") || "{}"); } catch { return {}; }
+  });
+  useEffect(() => { localStorage.setItem("cod_status_v1", JSON.stringify(map)); }, [map]);
+  const set = (key: string, status: OrderStatus) => setMap(prev => ({ ...prev, [key]: status }));
+  return { map, set };
+}
 
 type Order = {
   idx: number;
