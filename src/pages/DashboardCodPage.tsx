@@ -556,17 +556,18 @@ export default function DashboardCodPage() {
               {bulkSending ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Send className="h-4 w-4 mr-1" />}
               Enviar pendentes
             </Button>
-            <Button onClick={() => exportPending(filtered)}
-              className="bg-gradient-to-r from-indigo-500 to-violet-500 hover:opacity-90 text-white font-semibold border-0"
-              title={`${filtered.filter(o => !exportedKeys.has(orderKey(o))).length} novos / ${exportedKeys.size} já exportados`}>
+            <Button onClick={() => exportSelected(filtered)} disabled={selected.size === 0}
+              className="bg-gradient-to-r from-indigo-500 to-violet-500 hover:opacity-90 text-white font-semibold border-0 disabled:opacity-40">
               <Download className="h-4 w-4 mr-1" />
-              Exportar novos ({filtered.filter(o => !exportedKeys.has(orderKey(o))).length})
+              Exportar selecionados ({selected.size})
             </Button>
-            <Button onClick={resetExported} variant="outline"
-              className="bg-slate-900/60 border-slate-700 text-slate-200 hover:bg-slate-800 hover:text-white"
-              title="Limpar histórico de exportação">
-              <RotateCcw className="h-4 w-4" />
-            </Button>
+            {selected.size > 0 && (
+              <Button onClick={clearSelection} variant="outline"
+                className="bg-slate-900/60 border-slate-700 text-slate-200 hover:bg-slate-800 hover:text-white"
+                title="Limpar seleção">
+                <X className="h-4 w-4" />
+              </Button>
+            )}
             <Button onClick={() => load()} disabled={loading}
               className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-90 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 border-0">
               <RefreshCw className={`h-4 w-4 mr-1 ${loading ? "animate-spin" : ""}`} /> Atualizar
