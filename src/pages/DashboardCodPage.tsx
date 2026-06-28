@@ -636,7 +636,26 @@ export default function DashboardCodPage() {
             <OverviewTab chartData={chartData} />
           </TabsContent>
           <TabsContent value="orders">
-            <OrdersTab filtered={filtered} forwardMap={forward.map} onSend={sendOrder} onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })} />
+            <OrdersTab
+              filtered={filtered}
+              forwardMap={forward.map}
+              onSend={sendOrder}
+              onHide={(k) => setSettings({ ...settings, hiddenOrders: [...settings.hiddenOrders, k] })}
+              selected={selected}
+              onToggleSelect={toggleSelect}
+              onSelectAll={(rows) => {
+                const allKeys = rows.map(r => orderKey(r));
+                const allSelected = allKeys.every(k => selected.has(k));
+                setSelected(prev => {
+                  const next = new Set(prev);
+                  if (allSelected) allKeys.forEach(k => next.delete(k));
+                  else allKeys.forEach(k => next.add(k));
+                  return next;
+                });
+              }}
+              statusMap={orderStatus.map}
+              onStatusChange={orderStatus.set}
+            />
           </TabsContent>
           <TabsContent value="ads">
             <AdsTab settings={settings} setSettings={setSettings} />
