@@ -757,20 +757,43 @@ function StatusBadge({ entry }: { entry?: ForwardEntry }) {
 
 function OrdersTab({
   filtered, forwardMap, onSend, onHide,
+  selected, onToggleSelect, onSelectAll,
+  statusMap, onStatusChange,
 }: {
   filtered: any[];
   forwardMap: Record<string, ForwardEntry>;
   onSend: (o: any) => Promise<boolean>;
   onHide: (k: string) => void;
+  selected: Set<string>;
+  onToggleSelect: (key: string) => void;
+  onSelectAll: (rows: any[]) => void;
+  statusMap: Record<string, OrderStatus>;
+  onStatusChange: (key: string, status: OrderStatus) => void;
 }) {
+  const allChecked = filtered.length > 0 && filtered.every(o => selected.has(orderKey(o)));
+  const someChecked = filtered.some(o => selected.has(orderKey(o)));
   return (
     <Card className="bg-slate-900/50 border-slate-800 backdrop-blur">
-      <CardHeader className="pb-3"><CardTitle className="text-slate-100 text-base font-semibold">Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></CardTitle></CardHeader>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-slate-100 text-base font-semibold flex items-center justify-between">
+          <span>Pedidos <span className="text-slate-500 font-normal">· {filtered.length}</span></span>
+          {selected.size > 0 && (
+            <span className="text-xs font-normal text-indigo-300">{selected.size} selecionado(s)</span>
+          )}
+        </CardTitle>
+      </CardHeader>
       <CardContent className="p-0">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow className="border-slate-800 hover:bg-transparent">
+                <TableHead className="text-slate-400 w-[40px]">
+                  <Checkbox
+                    checked={allChecked ? true : someChecked ? "indeterminate" : false}
+                    onCheckedChange={() => onSelectAll(filtered)}
+                    className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
+                  />
+                </TableHead>
                 <TableHead className="text-slate-400">Data</TableHead>
                 <TableHead className="text-slate-400">Cliente</TableHead>
                 <TableHead className="text-slate-400">Telefone</TableHead>
@@ -778,21 +801,32 @@ function OrdersTab({
                 <TableHead className="text-slate-400">Produto</TableHead>
                 <TableHead className="text-slate-400 text-right">Qtd</TableHead>
                 <TableHead className="text-slate-400 text-right">Total</TableHead>
-                <TableHead className="text-slate-400">Status</TableHead>
+                <TableHead className="text-slate-400">Estado</TableHead>
+                <TableHead className="text-slate-400">Envio</TableHead>
                 <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.length === 0 && (
                 <TableRow className="border-slate-800/50 hover:bg-transparent">
-                  <TableCell colSpan={9} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
+                  <TableCell colSpan={11} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
                 </TableRow>
               )}
               {filtered.slice().reverse().map((o) => {
-                const entry = forwardMap[orderKey(o)];
+                const key = orderKey(o);
+                const entry = forwardMap[key];
                 const sending = entry?.status === "sending";
+                const isSel = selected.has(key);
+                const status = statusMap[key] || "Pendiente";
                 return (
-                  <TableRow key={o.idx} className="border-slate-800/60 hover:bg-slate-800/30">
+                  <TableRow key={o.idx} className={`border-slate-800/60 hover:bg-slate-800/30 ${isSel ? "bg-indigo-500/5" : ""}`}>
+                    <TableCell>
+                      <Checkbox
+                        checked={isSel}
+                        onCheckedChange={() => onToggleSelect(key)}
+                        className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
+                      />
+                    </TableCell>
                     <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
                     <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
                     <TableCell className="text-slate-300">{o.telefono}</TableCell>
@@ -805,6 +839,18 @@ function OrdersTab({
                     </TableCell>
                     <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
                     <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell>
+                      <Select value={status} onValueChange={(v) => onStatusChange(key, v as OrderStatus)}>
+                        <SelectTrigger className={`h-8 w-[130px] text-xs border ${STATUS_STYLES[status]}`}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-slate-900 border-slate-700 text-slate-100">
+                          {ORDER_STATUSES.map(s => (
+                            <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
                     <TableCell><StatusBadge entry={entry} /></TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
@@ -816,7 +862,7 @@ function OrdersTab({
                         >
                           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                         </button>
-                        <button onClick={() => { onHide(orderKey(o)); toast.success("Pedido removido"); }}
+                        <button onClick={() => { onHide(key); toast.success("Pedido removido"); }}
                           className="text-slate-500 hover:text-red-400 p-1" title="Remover">
                           <X className="h-4 w-4" />
                         </button>
