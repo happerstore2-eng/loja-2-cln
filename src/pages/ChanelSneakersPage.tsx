@@ -250,7 +250,7 @@ const ChanelSneakersPage = () => {
         </div>
 
         <div className="flex flex-col">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
           <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">
             CHANEL Sneakers — Fabric & Laminated White & Silver
           </h1>
