@@ -141,7 +141,6 @@ const faqs = [
   { q: "How do they fit?", a: "True to size. If you're between sizes or have wider feet, we recommend going up half a size." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If they don't fit perfectly, send them back for a full refund." },
-  { q: "Is this 1:1 quality?", a: "Yes — every detail is replicated from the original: the laminated silver leather, the embossed CC logo, the wave midsole, the heel branding and the diamond-pattern emboss." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
