@@ -38,86 +38,6 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PURCHASE_DATA = [
-  { name: "Sarah J.", city: "New York, NY" },
-  { name: "Emily R.", city: "Los Angeles, CA" },
-  { name: "Jessica M.", city: "Chicago, IL" },
-  { name: "Amanda K.", city: "Houston, TX" },
-  { name: "Rachel T.", city: "Phoenix, AZ" },
-  { name: "Lauren B.", city: "Philadelphia, PA" },
-  { name: "Megan S.", city: "San Antonio, TX" },
-  { name: "Ashley W.", city: "San Diego, CA" },
-  { name: "Nicole C.", city: "Dallas, TX" },
-  { name: "Stephanie L.", city: "San Jose, CA" },
-  { name: "Elizabeth H.", city: "Austin, TX" },
-  { name: "Brittany G.", city: "Jacksonville, FL" },
-  { name: "Tiffany P.", city: "Fort Worth, TX" },
-  { name: "Amber D.", city: "Columbus, OH" },
-  { name: "Crystal F.", city: "Charlotte, NC" },
-  { name: "Michelle V.", city: "San Francisco, CA" },
-  { name: "Kimberly N.", city: "Indianapolis, IN" },
-  { name: "Rebecca Z.", city: "Seattle, WA" },
-  { name: "Laura Y.", city: "Denver, CO" },
-  { name: "Melissa X.", city: "Washington, DC" },
-];
-
-const LivePurchaseNotifications = () => {
-  const [visible, setVisible] = useState(false);
-  const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
-  const [stockCount, setStockCount] = useState(20);
-  const indexRef = useRef(0);
-  const stockRef = useRef(20);
-
-  useEffect(() => {
-    const showNotification = () => {
-      if (stockRef.current > 3) {
-        const data = PURCHASE_DATA[indexRef.current % PURCHASE_DATA.length];
-        setCurrent(data);
-        setVisible(true);
-        stockRef.current = Math.max(3, stockRef.current - 1);
-        setStockCount(stockRef.current);
-        indexRef.current += 1;
-
-        setTimeout(() => setVisible(false), 4000);
-      }
-    };
-
-    const firstTimer = setTimeout(showNotification, 3000);
-    const intervalTimer = setInterval(() => {
-      showNotification();
-    }, 120000);
-
-    return () => {
-      clearTimeout(firstTimer);
-      clearInterval(intervalTimer);
-    };
-  }, []);
-
-  return (
-    <>
-      {visible && current && (
-        <div className="fixed bottom-4 left-4 z-50 animate-in slide-in-from-left fade-in duration-500">
-          <div className="bg-background border border-border shadow-lg rounded-xl p-3 flex items-center gap-3 max-w-[280px]">
-            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-              <ShoppingBag className="w-5 h-5 text-green-600" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold truncate">{current.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{current.city}</p>
-              <p className="text-[10px] text-green-600 font-medium mt-0.5">just purchased this bag</p>
-            </div>
-            <button onClick={() => setVisible(false)} className="text-muted-foreground hover:text-foreground shrink-0 text-xs">✕</button>
-          </div>
-        </div>
-      )}
-      <div className="mt-3 text-center">
-        <p className="text-xs text-red-600 font-semibold">
-          Only {stockCount} pieces left in stock
-        </p>
-      </div>
-    </>
-  );
-};
 
 const PRICE_USD = 249;
 
@@ -237,8 +157,6 @@ const Chanel25MiniPage = () => {
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Free Gift Included Today</span>
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">1:1 Top Quality</span>
-              <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">30-Day Free Returns</span>
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
             </div>
@@ -270,7 +188,7 @@ const Chanel25MiniPage = () => {
 
         {/* Info */}
         <div className="flex flex-col">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
