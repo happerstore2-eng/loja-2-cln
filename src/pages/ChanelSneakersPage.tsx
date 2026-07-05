@@ -225,7 +225,7 @@ const ChanelSneakersPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Shipping · 1:1 Top Quality · Limited Stock
+        Free Shipping · Limited Stock
       </div>
 
       <Header hideHomeLink />
