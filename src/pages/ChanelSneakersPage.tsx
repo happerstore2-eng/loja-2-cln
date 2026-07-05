@@ -46,71 +46,6 @@ const REVIEWS = [
   { name: "Charlotte W.", time: "3 weeks ago", text: "Best sneaker purchase of the year. Comfortable from day one — no break-in needed.", image: review6.url },
 ];
 
-const PURCHASE_DATA = [
-  { name: "Sarah J.", city: "New York, NY" },
-  { name: "Emily R.", city: "Los Angeles, CA" },
-  { name: "Jessica M.", city: "Chicago, IL" },
-  { name: "Amanda K.", city: "Houston, TX" },
-  { name: "Rachel T.", city: "Phoenix, AZ" },
-  { name: "Lauren B.", city: "Philadelphia, PA" },
-  { name: "Megan S.", city: "Miami, FL" },
-  { name: "Ashley W.", city: "San Diego, CA" },
-  { name: "Nicole C.", city: "Dallas, TX" },
-  { name: "Stephanie L.", city: "San Jose, CA" },
-];
-
-const LivePurchaseNotifications = () => {
-  const [visible, setVisible] = useState(false);
-  const [current, setCurrent] = useState<{ name: string; city: string } | null>(null);
-  const [stockCount, setStockCount] = useState(18);
-  const indexRef = useRef(0);
-  const stockRef = useRef(18);
-
-  useEffect(() => {
-    const showNotification = () => {
-      if (stockRef.current > 3) {
-        const data = PURCHASE_DATA[indexRef.current % PURCHASE_DATA.length];
-        setCurrent(data);
-        setVisible(true);
-        stockRef.current = Math.max(3, stockRef.current - 1);
-        setStockCount(stockRef.current);
-        indexRef.current += 1;
-        setTimeout(() => setVisible(false), 4000);
-      }
-    };
-    const firstTimer = setTimeout(showNotification, 3000);
-    const intervalTimer = setInterval(showNotification, 120000);
-    return () => {
-      clearTimeout(firstTimer);
-      clearInterval(intervalTimer);
-    };
-  }, []);
-
-  return (
-    <>
-      {visible && current && (
-        <div className="fixed bottom-4 left-4 z-50 animate-in slide-in-from-left fade-in duration-500">
-          <div className="bg-background border border-border shadow-lg rounded-xl p-3 flex items-center gap-3 max-w-[280px]">
-            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-              <ShoppingBag className="w-5 h-5 text-green-600" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold truncate">{current.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{current.city}</p>
-              <p className="text-[10px] text-green-600 font-medium mt-0.5">just purchased these sneakers</p>
-            </div>
-            <button onClick={() => setVisible(false)} className="text-muted-foreground hover:text-foreground shrink-0 text-xs">✕</button>
-          </div>
-        </div>
-      )}
-      <div className="mt-3 text-center">
-        <p className="text-xs text-red-600 font-semibold">
-          Only {stockCount} pairs left in stock
-        </p>
-      </div>
-    </>
-  );
-};
 
 const PRICE_USD = 140;
 
@@ -141,7 +76,6 @@ const faqs = [
   { q: "How do they fit?", a: "True to size. If you're between sizes or have wider feet, we recommend going up half a size." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If they don't fit perfectly, send them back for a full refund." },
-  { q: "Is this 1:1 quality?", a: "Yes — every detail is replicated from the original: the laminated silver leather, the embossed CC logo, the wave midsole, the heel branding and the diamond-pattern emboss." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -225,7 +159,7 @@ const ChanelSneakersPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Shipping · 1:1 Top Quality · Limited Stock
+        Free Shipping · Limited Stock
       </div>
 
       <Header hideHomeLink />
@@ -250,7 +184,7 @@ const ChanelSneakersPage = () => {
         </div>
 
         <div className="flex flex-col">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL · 1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
           <h1 className="font-serif text-2xl sm:text-3xl lg:text-5xl mt-2 leading-tight">
             CHANEL Sneakers — Fabric & Laminated White & Silver
           </h1>
@@ -311,7 +245,7 @@ const ChanelSneakersPage = () => {
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
           </div>
 
-          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+          <div className="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">Free Shipping</p>
@@ -319,10 +253,6 @@ const ChanelSneakersPage = () => {
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
-            </div>
-            <div className="text-center">
-              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">1:1 Top Quality</p>
             </div>
           </div>
         </div>
@@ -339,9 +269,6 @@ const ChanelSneakersPage = () => {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
               Limited Stock — Selling Fast
-            </div>
-            <div className="mt-2">
-              <LivePurchaseNotifications />
             </div>
           </div>
 
@@ -418,7 +345,7 @@ const ChanelSneakersPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
           <button
