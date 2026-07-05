@@ -37,6 +37,7 @@ import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
+import VisualWellness from "@/pages/VisualWellness.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -78,6 +79,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/revyve": RevyvePage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
+  "/visual-wellness/*": VisualWellness,
 };
 
 export const APP_ROUTES: AppRoute[] = APP_ROUTE_META.map((route) => ({
