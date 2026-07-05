@@ -311,7 +311,7 @@ const ChanelSneakersPage = () => {
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
           </div>
 
-          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+          <div className="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">Free Shipping</p>
@@ -319,10 +319,6 @@ const ChanelSneakersPage = () => {
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
-            </div>
-            <div className="text-center">
-              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">1:1 Top Quality</p>
             </div>
           </div>
         </div>
