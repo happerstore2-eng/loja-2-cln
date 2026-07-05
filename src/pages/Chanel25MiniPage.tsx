@@ -119,8 +119,7 @@ const LivePurchaseNotifications = () => {
   );
 };
 
-const PRICE_USD = 250;
-const COMPARE_AT_USD = 850;
+const PRICE_USD = 249;
 
 const LUXURY_BRANDS = [
   "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
@@ -219,7 +218,6 @@ const Chanel25MiniPage = () => {
   }, []);
 
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const compareLabel = formatLocalized(COMPARE_AT_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
   const handleBuy = () => {
@@ -287,8 +285,6 @@ const Chanel25MiniPage = () => {
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-foreground text-background px-2 py-1 rounded-full">-{Math.round(((COMPARE_AT_USD - PRICE_USD) / COMPARE_AT_USD) * 100)}%</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
 
@@ -519,7 +515,6 @@ const Chanel25MiniPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
-          <p className="mt-1 text-sm opacity-60 line-through">Was {compareLabel}</p>
           <button
             onClick={handleBuy}
             className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
@@ -538,7 +533,7 @@ const Chanel25MiniPage = () => {
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div className="hidden sm:block">
               <p className="text-xs font-semibold">CHANEL 25 Mini Bag</p>
-              <p className="text-xs text-muted-foreground">{priceLabel} <span className="line-through text-muted-foreground/60">{compareLabel}</span></p>
+              <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <button
               onClick={handleBuy}
