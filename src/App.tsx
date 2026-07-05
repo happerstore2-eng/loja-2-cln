@@ -93,6 +93,7 @@ const AppContent = () => {
         <Route path="/cloud-6-co" element={<CloudSixColPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
+        <Route path="/visual-wellness/*" element={<VisualWellness />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
