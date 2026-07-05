@@ -79,6 +79,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/revyve": RevyvePage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
+  "/visual-wellness/*": VisualWellness,
 };
 
 export const APP_ROUTES: AppRoute[] = APP_ROUTE_META.map((route) => ({
