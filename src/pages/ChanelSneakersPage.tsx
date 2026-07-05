@@ -270,9 +270,6 @@ const ChanelSneakersPage = () => {
               </span>
               Limited Stock — Selling Fast
             </div>
-            <div className="mt-2">
-              <LivePurchaseNotifications />
-            </div>
           </div>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
