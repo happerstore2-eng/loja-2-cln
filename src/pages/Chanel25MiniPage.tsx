@@ -276,9 +276,6 @@ const Chanel25MiniPage = () => {
               </span>
               Limited Stock — Selling Fast
             </div>
-            <div className="mt-2">
-              <LivePurchaseNotifications />
-            </div>
           </div>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
@@ -430,7 +427,7 @@ const Chanel25MiniPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
