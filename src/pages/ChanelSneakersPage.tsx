@@ -413,7 +413,7 @@ const ChanelSneakersPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">1:1 Top Quality</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
           <button
