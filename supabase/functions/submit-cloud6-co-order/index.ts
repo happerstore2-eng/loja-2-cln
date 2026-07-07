@@ -33,6 +33,30 @@ async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
   }
 }
 
+async function forwardToMastershop(order: Record<string, unknown>): Promise<void> {
+  const supaUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supaUrl || !serviceKey) {
+    console.warn("forwardToMastershop skipped: SUPABASE_URL / SERVICE_ROLE_KEY missing");
+    return;
+  }
+  try {
+    const res = await fetch(`${supaUrl}/functions/v1/mastershop-forward-order`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${serviceKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(order),
+    });
+    const text = await res.text();
+    if (!res.ok) console.error("forwardToMastershop failed", res.status, text.slice(0, 500));
+    else console.log("forwardToMastershop ok", res.status, text.slice(0, 200));
+  } catch (e) {
+    console.error("forwardToMastershop error", (e as Error).message);
+  }
+}
+
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
