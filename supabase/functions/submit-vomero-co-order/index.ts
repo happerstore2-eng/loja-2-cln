@@ -122,12 +122,13 @@ Deno.serve(async (req) => {
       });
     }
 
-    await forwardOrder({
+    const normalized = {
       source: "vomero-co",
       identificador,
       fecha,
       product_id: PRODUCT_ID,
       variant_id: String(body.variantId),
+      product_name: "Vomero",
       color: String(body.color),
       talla: String(body.talla),
       cantidad,
@@ -147,7 +148,8 @@ Deno.serve(async (req) => {
         pais: "CO",
       },
       nota,
-    });
+    };
+    await Promise.all([forwardOrder(normalized), forwardToMastershop(normalized)]);
 
     return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
