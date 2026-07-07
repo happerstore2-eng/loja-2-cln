@@ -270,20 +270,22 @@ export default function DashboardCodPage() {
       return;
     }
     const data = chosen.map(o => ({
-      Fecha: o.fecha,
-      Nombre: o.nombre,
+      Identificador: o.identificador,
+      Nombres: o.nombres,
+      Apellidos: o.apellidos,
+      "": "",
       Telefono: o.telefono,
-      Email: o.email,
+      Direccion: o.direccion,
       Departamento: o.departamento,
       Ciudad: o.ciudad,
-      Direccion: o.direccion,
-      Color: o.color,
-      Talla: o.talla,
+      "Product ID": o.productId,
       "Variant ID": o.variantId,
-      Producto: o.prodName,
       Cantidad: o.cantidad,
-      "Total (COP)": o.totalCop ?? o.total,
-      "Total (BRL)": Number(((o.totalBrl ?? 0)).toFixed(2)),
+      "Precio Unitario": o.unitPrice,
+      Total: o.total,
+      Confirmado: o.confirmado || "SI",
+      Nota: o.nota,
+      Email: o.email,
       Estado: orderStatus.map[orderKey(o)] || "Pendiente",
     }));
     const ws = XLSX.utils.json_to_sheet(data);
