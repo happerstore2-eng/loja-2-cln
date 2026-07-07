@@ -80,6 +80,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/revyve": RevyvePage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
+  "/admin-mastershop": AdminMastershopPage,
   "/visual-wellness/*": VisualWellness,
 };
 
