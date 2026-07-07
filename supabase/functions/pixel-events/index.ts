@@ -15,6 +15,7 @@ type Body = {
   event_source_url?: string;
   user_data?: Record<string, string>;
   custom_data?: Record<string, unknown>;
+  test_event_code?: string;
 };
 
 Deno.serve(async (req) => {
@@ -30,7 +31,7 @@ Deno.serve(async (req) => {
     return json({ error: "invalid json" }, 400);
   }
 
-  const { pixel_id, platform, event_name, event_id, event_source_url, user_data, custom_data } = body || ({} as Body);
+  const { pixel_id, platform, event_name, event_id, event_source_url, user_data, custom_data, test_event_code } = body || ({} as Body);
   if (!pixel_id || !platform || !event_name) {
     return json({ error: "pixel_id, platform, event_name required" }, 400);
   }
@@ -55,7 +56,7 @@ Deno.serve(async (req) => {
   try {
     if (platform === "facebook") {
       const url = `https://graph.facebook.com/v18.0/${pixel_id}/events?access_token=${encodeURIComponent(row.api_token)}`;
-      const payload = {
+      const payload: Record<string, unknown> = {
         data: [
           {
             event_name,
@@ -68,6 +69,7 @@ Deno.serve(async (req) => {
           },
         ],
       };
+      if (test_event_code) payload.test_event_code = test_event_code;
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -79,7 +81,7 @@ Deno.serve(async (req) => {
 
     if (platform === "tiktok") {
       const url = "https://business-api.tiktok.com/open_api/v1.3/event/track/";
-      const payload = {
+      const payload: Record<string, unknown> = {
         event_source: "web",
         event_source_id: pixel_id,
         data: [
@@ -93,6 +95,7 @@ Deno.serve(async (req) => {
           },
         ],
       };
+      if (test_event_code) payload.test_event_code = test_event_code;
       const r = await fetch(url, {
         method: "POST",
         headers: {
