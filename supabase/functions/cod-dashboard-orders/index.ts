@@ -3,6 +3,12 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
 
+// Sheet layout written by submit-*-co-order fns:
+// A Identificador · B Nombres · C Apellidos · D (—) · E Telefono
+// F Direccion · G Departamento · H Ciudad · I ProductID · J VariantID
+// K Cantidad · L PrecioUnitario · M (—) · N (—) · O Confirmado
+// P Nota · Q Email · R (—)
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -15,7 +21,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:L`;
+    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:R`;
     const res = await fetch(url, {
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -33,22 +39,45 @@ Deno.serve(async (req) => {
 
     const data = await res.json();
     const rows: string[][] = data.values ?? [];
-    // Skip header row if exists (detect by checking if first row[0] is not a number-like date)
-    const orders = rows.map((r, idx) => ({
-      idx,
-      fecha: r[0] ?? "",
-      nombre: r[1] ?? "",
-      telefono: r[2] ?? "",
-      email: r[3] ?? "",
-      departamento: r[4] ?? "",
-      ciudad: r[5] ?? "",
-      direccion: r[6] ?? "",
-      color: r[7] ?? "",
-      talla: r[8] ?? "",
-      variantId: r[9] ?? "",
-      cantidad: Number(r[10] ?? 0) || 0,
-      total: Number(r[11] ?? 0) || 0,
-    })).filter(o => o.fecha && o.total > 0);
+
+    const orders = rows.map((r, idx) => {
+      const identificador = String(r[0] ?? "");
+      // Extract fecha from "FS_<fecha>" identifier when possible
+      const fecha = identificador.startsWith("FS_") ? identificador.slice(3) : identificador;
+      const nombres = String(r[1] ?? "");
+      const apellidos = String(r[2] ?? "");
+      const cantidad = Number(r[10] ?? 0) || 0;
+      const unitPrice = Number(r[11] ?? 0) || 0;
+      return {
+        idx,
+        identificador,
+        fecha,
+        nombres,
+        apellidos,
+        nombre: `${nombres} ${apellidos}`.trim(),
+        telefono: String(r[4] ?? ""),
+        direccion: String(r[5] ?? ""),
+        departamento: String(r[6] ?? ""),
+        ciudad: String(r[7] ?? ""),
+        productId: String(r[8] ?? ""),
+        variantId: String(r[9] ?? ""),
+        cantidad,
+        unitPrice,
+        total: cantidad * unitPrice,
+        confirmado: String(r[14] ?? ""),
+        nota: String(r[15] ?? ""),
+        email: String(r[16] ?? ""),
+        // legacy fields (some UI still expects color/talla — infer from nota "Color: X · Talla: Y")
+        color: (() => {
+          const m = String(r[15] ?? "").match(/Color:\s*([^·|]+)/i);
+          return m ? m[1].trim() : "";
+        })(),
+        talla: (() => {
+          const m = String(r[15] ?? "").match(/Talla:\s*([^·|]+)/i);
+          return m ? m[1].trim() : "";
+        })(),
+      };
+    }).filter(o => o.identificador && o.identificador !== "Identificador");
 
     return new Response(JSON.stringify({ orders }), {
       status: 200,

@@ -53,18 +53,25 @@ function useOrderStatuses() {
 
 type Order = {
   idx: number;
+  identificador: string;
   fecha: string;
+  nombres: string;
+  apellidos: string;
   nombre: string;
   telefono: string;
   email: string;
   departamento: string;
   ciudad: string;
   direccion: string;
+  productId: string;
+  variantId: string;
   color: string;
   talla: string;
-  variantId: string;
   cantidad: number;
+  unitPrice: number;
   total: number;
+  confirmado: string;
+  nota: string;
 };
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -263,20 +270,22 @@ export default function DashboardCodPage() {
       return;
     }
     const data = chosen.map(o => ({
-      Fecha: o.fecha,
-      Nombre: o.nombre,
+      Identificador: o.identificador,
+      Nombres: o.nombres,
+      Apellidos: o.apellidos,
+      "": "",
       Telefono: o.telefono,
-      Email: o.email,
+      Direccion: o.direccion,
       Departamento: o.departamento,
       Ciudad: o.ciudad,
-      Direccion: o.direccion,
-      Color: o.color,
-      Talla: o.talla,
+      "Product ID": o.productId,
       "Variant ID": o.variantId,
-      Producto: o.prodName,
       Cantidad: o.cantidad,
-      "Total (COP)": o.totalCop ?? o.total,
-      "Total (BRL)": Number(((o.totalBrl ?? 0)).toFixed(2)),
+      "Precio Unitario": o.unitPrice,
+      Total: o.total,
+      Confirmado: o.confirmado || "SI",
+      Nota: o.nota,
+      Email: o.email,
       Estado: orderStatus.map[orderKey(o)] || "Pendiente",
     }));
     const ws = XLSX.utils.json_to_sheet(data);
@@ -794,13 +803,22 @@ function OrdersTab({
                     className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
                   />
                 </TableHead>
-                <TableHead className="text-slate-400">Data</TableHead>
-                <TableHead className="text-slate-400">Cliente</TableHead>
-                <TableHead className="text-slate-400">Telefone</TableHead>
-                <TableHead className="text-slate-400">Cidade</TableHead>
-                <TableHead className="text-slate-400">Produto</TableHead>
-                <TableHead className="text-slate-400 text-right">Qtd</TableHead>
-                <TableHead className="text-slate-400 text-right">Total</TableHead>
+                <TableHead className="text-slate-400">Identificador</TableHead>
+                <TableHead className="text-slate-400">Nombres</TableHead>
+                <TableHead className="text-slate-400">Apellidos</TableHead>
+                <TableHead className="text-slate-400">Telefono</TableHead>
+                <TableHead className="text-slate-400">Direccion</TableHead>
+                <TableHead className="text-slate-400">Departamento</TableHead>
+                <TableHead className="text-slate-400">Ciudad</TableHead>
+                <TableHead className="text-slate-400">Product ID</TableHead>
+                <TableHead className="text-slate-400">Variant ID</TableHead>
+                <TableHead className="text-slate-400 text-right">Cantidad</TableHead>
+                <TableHead className="text-slate-400 text-right">Precio Unit.</TableHead>
+                <TableHead className="text-slate-400 text-right">Total (COP)</TableHead>
+                <TableHead className="text-slate-400 text-right">Total (BRL)</TableHead>
+                <TableHead className="text-slate-400">Confirmado</TableHead>
+                <TableHead className="text-slate-400">Nota</TableHead>
+                <TableHead className="text-slate-400">Email</TableHead>
                 <TableHead className="text-slate-400">Estado</TableHead>
                 <TableHead className="text-slate-400">Envio</TableHead>
                 <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
@@ -809,7 +827,7 @@ function OrdersTab({
             <TableBody>
               {filtered.length === 0 && (
                 <TableRow className="border-slate-800/50 hover:bg-transparent">
-                  <TableCell colSpan={11} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
+                  <TableCell colSpan={20} className="text-center text-slate-500 py-10">Nenhum pedido</TableCell>
                 </TableRow>
               )}
               {filtered.slice().reverse().map((o) => {
@@ -818,6 +836,7 @@ function OrdersTab({
                 const sending = entry?.status === "sending";
                 const isSel = selected.has(key);
                 const status = statusMap[key] || "Pendiente";
+                const totalCop = o.totalCop ?? o.total;
                 return (
                   <TableRow key={o.idx} className={`border-slate-800/60 hover:bg-slate-800/30 ${isSel ? "bg-indigo-500/5" : ""}`}>
                     <TableCell>
@@ -827,18 +846,22 @@ function OrdersTab({
                         className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
                       />
                     </TableCell>
-                    <TableCell className="text-slate-300 whitespace-nowrap text-xs">{o.fecha}</TableCell>
-                    <TableCell className="text-slate-100 font-medium">{o.nombre}</TableCell>
-                    <TableCell className="text-slate-300">{o.telefono}</TableCell>
-                    <TableCell className="text-slate-300">{o.ciudad}</TableCell>
-                    <TableCell className="text-slate-400 text-xs">
-                      <div className="flex items-center gap-2">
-                        {o.prodImage ? <img src={o.prodImage} alt="" className="w-8 h-8 rounded object-cover bg-slate-800" /> : <div className="w-8 h-8 rounded bg-slate-800 grid place-items-center text-slate-600 text-[10px]">—</div>}
-                        <span>{o.prodName}</span>
-                      </div>
-                    </TableCell>
+                    <TableCell className="text-slate-300 whitespace-nowrap text-[11px] font-mono">{o.identificador}</TableCell>
+                    <TableCell className="text-slate-100 font-medium whitespace-nowrap">{o.nombres}</TableCell>
+                    <TableCell className="text-slate-200 whitespace-nowrap">{o.apellidos}</TableCell>
+                    <TableCell className="text-slate-300 whitespace-nowrap">{o.telefono}</TableCell>
+                    <TableCell className="text-slate-300 text-xs max-w-[200px] truncate" title={o.direccion}>{o.direccion}</TableCell>
+                    <TableCell className="text-slate-300 whitespace-nowrap">{o.departamento}</TableCell>
+                    <TableCell className="text-slate-300 whitespace-nowrap">{o.ciudad}</TableCell>
+                    <TableCell className="text-slate-400 text-xs font-mono">{o.productId || "—"}</TableCell>
+                    <TableCell className="text-slate-400 text-xs font-mono">{o.variantId || "—"}</TableCell>
                     <TableCell className="text-right text-slate-200">{o.cantidad}</TableCell>
-                    <TableCell className="text-right text-emerald-300 font-semibold">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell className="text-right text-slate-300 text-xs whitespace-nowrap">{(o.unitPrice ?? 0).toLocaleString("es-CO")}</TableCell>
+                    <TableCell className="text-right text-slate-300 text-xs whitespace-nowrap">{Number(totalCop || 0).toLocaleString("es-CO")}</TableCell>
+                    <TableCell className="text-right text-emerald-300 font-semibold whitespace-nowrap">{fmtBRL(o.totalBrl)}</TableCell>
+                    <TableCell className="text-slate-300 text-xs">{o.confirmado || "—"}</TableCell>
+                    <TableCell className="text-slate-400 text-xs max-w-[180px] truncate" title={o.nota}>{o.nota || "—"}</TableCell>
+                    <TableCell className="text-slate-300 text-xs max-w-[160px] truncate" title={o.email}>{o.email || "—"}</TableCell>
                     <TableCell>
                       <Select value={status} onValueChange={(v) => onStatusChange(key, v as OrderStatus)}>
                         <SelectTrigger className={`h-8 w-[130px] text-xs border ${STATUS_STYLES[status]}`}>
