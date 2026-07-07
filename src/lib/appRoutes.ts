@@ -37,6 +37,7 @@ import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
+import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
