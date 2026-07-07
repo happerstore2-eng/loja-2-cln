@@ -27,18 +27,18 @@ const formatCOP = (n: number) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
 const COLORS: Array<{ id: string; name: string; swatch: string; img: string }> = [
+  { id: "beige", name: "Beige", swatch: "#e9d6b3", img: beige.url },
   { id: "blanco", name: "Blanco", swatch: "#f3f3f3", img: blanco.url },
   { id: "negro", name: "Negro", swatch: "#111111", img: negro.url },
-  { id: "beige", name: "Beige", swatch: "#e9d6b3", img: beige.url },
   { id: "gris-verde", name: "Gris Verde", swatch: "#c8d96a", img: grisVerde.url },
   { id: "gris", name: "Gris", swatch: "#b8bcc2", img: gris.url },
 ];
 
 const GALLERY: Array<{ src: string; colorId: string }> = [
   { src: bannerLiquidacion.url, colorId: "banner" },
+  { src: beige.url, colorId: "beige" },
   { src: blanco.url, colorId: "blanco" },
   { src: negro.url, colorId: "negro" },
-  { src: beige.url, colorId: "beige" },
   { src: grisVerde.url, colorId: "gris-verde" },
   { src: gris.url, colorId: "gris" },
 ];
@@ -225,8 +225,10 @@ const CountdownTimer = () => {
   );
 };
 
+const BEIGE_GALLERY_INDEX = 1;
+
 const CloudSixColPage = () => {
-  const [imgIdx, setImgIdx] = useState(0);
+  const [imgIdx, setImgIdx] = useState(BEIGE_GALLERY_INDEX);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
   const [talla, setTalla] = useState<string | null>("35");
   const [cantidad, setCantidad] = useState(1);
