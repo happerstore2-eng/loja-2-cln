@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
 
     if (platform === "tiktok") {
       const url = "https://business-api.tiktok.com/open_api/v1.3/event/track/";
-      const payload = {
+      const payload: Record<string, unknown> = {
         event_source: "web",
         event_source_id: pixel_id,
         data: [
@@ -95,6 +95,7 @@ Deno.serve(async (req) => {
           },
         ],
       };
+      if (test_event_code) payload.test_event_code = test_event_code;
       const r = await fetch(url, {
         method: "POST",
         headers: {
