@@ -39,6 +39,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/revyve", label: "Revyve" },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },
+  { path: "/admin-mastershop", label: "Admin Mastershop", hideFromPixelDashboard: true },
   { path: "/visual-wellness/*", label: "Visual Wellness Journal" },
 ];
 
