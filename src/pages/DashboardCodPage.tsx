@@ -803,13 +803,22 @@ function OrdersTab({
                     className="border-slate-600 data-[state=checked]:bg-indigo-500 data-[state=checked]:border-indigo-500"
                   />
                 </TableHead>
-                <TableHead className="text-slate-400">Data</TableHead>
-                <TableHead className="text-slate-400">Cliente</TableHead>
-                <TableHead className="text-slate-400">Telefone</TableHead>
-                <TableHead className="text-slate-400">Cidade</TableHead>
-                <TableHead className="text-slate-400">Produto</TableHead>
-                <TableHead className="text-slate-400 text-right">Qtd</TableHead>
-                <TableHead className="text-slate-400 text-right">Total</TableHead>
+                <TableHead className="text-slate-400">Identificador</TableHead>
+                <TableHead className="text-slate-400">Nombres</TableHead>
+                <TableHead className="text-slate-400">Apellidos</TableHead>
+                <TableHead className="text-slate-400">Telefono</TableHead>
+                <TableHead className="text-slate-400">Direccion</TableHead>
+                <TableHead className="text-slate-400">Departamento</TableHead>
+                <TableHead className="text-slate-400">Ciudad</TableHead>
+                <TableHead className="text-slate-400">Product ID</TableHead>
+                <TableHead className="text-slate-400">Variant ID</TableHead>
+                <TableHead className="text-slate-400 text-right">Cantidad</TableHead>
+                <TableHead className="text-slate-400 text-right">Precio Unit.</TableHead>
+                <TableHead className="text-slate-400 text-right">Total (COP)</TableHead>
+                <TableHead className="text-slate-400 text-right">Total (BRL)</TableHead>
+                <TableHead className="text-slate-400">Confirmado</TableHead>
+                <TableHead className="text-slate-400">Nota</TableHead>
+                <TableHead className="text-slate-400">Email</TableHead>
                 <TableHead className="text-slate-400">Estado</TableHead>
                 <TableHead className="text-slate-400">Envio</TableHead>
                 <TableHead className="text-slate-400 text-right w-[90px]"></TableHead>
