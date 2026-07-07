@@ -89,7 +89,6 @@ Deno.serve(async (req) => {
       "SI",
       nota.slice(0, 300),
       String(body.email ?? "").slice(0, 160),
-      "",
     ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
