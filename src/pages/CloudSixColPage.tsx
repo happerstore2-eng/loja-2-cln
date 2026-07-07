@@ -225,8 +225,10 @@ const CountdownTimer = () => {
   );
 };
 
+const BEIGE_GALLERY_INDEX = 1;
+
 const CloudSixColPage = () => {
-  const [imgIdx, setImgIdx] = useState(0);
+  const [imgIdx, setImgIdx] = useState(BEIGE_GALLERY_INDEX);
   const [selectedColorId, setSelectedColorId] = useState<string>(COLORS[0].id);
   const [talla, setTalla] = useState<string | null>("35");
   const [cantidad, setCantidad] = useState(1);
