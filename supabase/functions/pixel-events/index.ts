@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
   try {
     if (platform === "facebook") {
       const url = `https://graph.facebook.com/v18.0/${pixel_id}/events?access_token=${encodeURIComponent(row.api_token)}`;
-      const payload = {
+      const payload: Record<string, unknown> = {
         data: [
           {
             event_name,
@@ -69,6 +69,7 @@ Deno.serve(async (req) => {
           },
         ],
       };
+      if (test_event_code) payload.test_event_code = test_event_code;
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
