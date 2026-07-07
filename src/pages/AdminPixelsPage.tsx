@@ -299,6 +299,16 @@ export default function AdminPixelsPage() {
                       <TableCell className="text-right space-x-1">
                         <Button
                           size="sm"
+                          variant="outline"
+                          onClick={() => sendTestEvents(p)}
+                          disabled={testingId === p.id}
+                          title="Enviar 40 eventos de teste (10 PageView, 10 ViewContent, 10 InitiateCheckout, 10 Purchase)"
+                        >
+                          <Zap className="h-4 w-4 mr-1" />
+                          {testingId === p.id ? "Enviando…" : "Testar"}
+                        </Button>
+                        <Button
+                          size="sm"
                           variant="ghost"
                           onClick={() => {
                             setTokenDialog({ open: true, id: p.id, pixelLabel: p.label || p.pixel_id });
