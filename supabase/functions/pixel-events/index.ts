@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     return json({ error: "invalid json" }, 400);
   }
 
-  const { pixel_id, platform, event_name, event_id, event_source_url, user_data, custom_data } = body || ({} as Body);
+  const { pixel_id, platform, event_name, event_id, event_source_url, user_data, custom_data, test_event_code } = body || ({} as Body);
   if (!pixel_id || !platform || !event_name) {
     return json({ error: "pixel_id, platform, event_name required" }, 400);
   }
