@@ -15,6 +15,7 @@ type Body = {
   event_source_url?: string;
   user_data?: Record<string, string>;
   custom_data?: Record<string, unknown>;
+  test_event_code?: string;
 };
 
 Deno.serve(async (req) => {
