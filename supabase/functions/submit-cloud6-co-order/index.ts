@@ -128,13 +128,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Forward to external orders API (fire-and-forget, never blocks the response)
-    await forwardOrder({
+    // Forward to external orders API + Mastershop (fire-and-forget, never blocks the response)
+    const normalized = {
       source: "cloud-6-co",
       identificador,
       fecha,
       product_id: PRODUCT_ID,
       variant_id: String(body.variantId),
+      product_name: "Cloud 6",
       color: String(body.color),
       talla: String(body.talla),
       cantidad,
@@ -154,7 +155,8 @@ Deno.serve(async (req) => {
         pais: "CO",
       },
       nota,
-    });
+    };
+    await Promise.all([forwardOrder(normalized), forwardToMastershop(normalized)]);
 
     return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
