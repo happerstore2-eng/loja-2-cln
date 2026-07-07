@@ -53,18 +53,25 @@ function useOrderStatuses() {
 
 type Order = {
   idx: number;
+  identificador: string;
   fecha: string;
+  nombres: string;
+  apellidos: string;
   nombre: string;
   telefono: string;
   email: string;
   departamento: string;
   ciudad: string;
   direccion: string;
+  productId: string;
+  variantId: string;
   color: string;
   talla: string;
-  variantId: string;
   cantidad: number;
+  unitPrice: number;
   total: number;
+  confirmado: string;
+  nota: string;
 };
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
