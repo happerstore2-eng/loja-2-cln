@@ -173,6 +173,61 @@ export default function AdminPixelsPage() {
     }
   };
 
+  const [testingId, setTestingId] = useState<string | null>(null);
+  const sendTestEvents = async (p: Pixel) => {
+    if (!p.has_token) {
+      toast.error("Configure o API token do pixel antes de enviar eventos de teste");
+      return;
+    }
+    setTestingId(p.id);
+    const fbEvents = ["PageView", "ViewContent", "InitiateCheckout", "Purchase"];
+    const ttEvents = ["Pageview", "ViewContent", "InitiateCheckout", "Purchase"];
+    const events = p.platform === "facebook" ? fbEvents : ttEvents;
+    const sourceUrl = window.location.origin + "/admin-pixels";
+    let ok = 0;
+    let fail = 0;
+    const results: unknown[] = [];
+    for (const eventName of events) {
+      for (let i = 0; i < 10; i++) {
+        const event_id = `test_${p.id}_${eventName}_${Date.now()}_${i}`;
+        const custom_data =
+          eventName === "Purchase"
+            ? { currency: "USD", value: 49.9, content_ids: ["TEST_SKU"], content_name: "Test Product" }
+            : eventName === "ViewContent" || eventName === "InitiateCheckout"
+            ? { currency: "USD", value: 49.9, content_ids: ["TEST_SKU"], content_name: "Test Product" }
+            : {};
+        try {
+          const { data, error } = await supabase.functions.invoke("pixel-events", {
+            body: {
+              pixel_id: p.pixel_id,
+              platform: p.platform,
+              event_name: eventName,
+              event_id,
+              event_source_url: sourceUrl,
+              user_data: {},
+              custom_data,
+              test_event_code: "TEST12345",
+            },
+          });
+          if (error) {
+            fail++;
+            results.push({ eventName, i, error: error.message });
+          } else {
+            ok++;
+            results.push({ eventName, i, data });
+          }
+        } catch (e: any) {
+          fail++;
+          results.push({ eventName, i, error: e?.message });
+        }
+      }
+    }
+    console.log("[pixel test events]", { pixel: p.pixel_id, ok, fail, results });
+    setTestingId(null);
+    if (fail === 0) toast.success(`40 eventos de teste enviados (${ok} OK)`);
+    else toast.warning(`${ok} OK, ${fail} falharam. Veja o console.`);
+  };
+
   return (
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-6xl mx-auto space-y-6">
