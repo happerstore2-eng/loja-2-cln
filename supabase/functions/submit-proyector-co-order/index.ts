@@ -119,13 +119,15 @@ Deno.serve(async (req) => {
       });
     }
 
-    await forwardOrder({
+    const normalized = {
       source: "proyector-co",
       identificador,
       fecha,
       product_id: PRODUCT_ID,
       variant_id: String(body.variantId ?? "proyector-ultra-hd-co"),
-      producto: String(body.producto ?? "Proyector Ultra HD Panthari"),
+      product_name: String(body.producto ?? "Proyector Ultra HD Panthari"),
+      color: "",
+      talla: "",
       cantidad,
       unit_price: unitPrice,
       total: unitPrice * cantidad,
@@ -143,7 +145,8 @@ Deno.serve(async (req) => {
         pais: "CO",
       },
       nota,
-    });
+    };
+    await Promise.all([forwardOrder(normalized), forwardToMastershop(normalized)]);
 
     return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
