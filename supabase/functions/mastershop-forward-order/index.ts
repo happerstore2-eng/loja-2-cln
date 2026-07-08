@@ -2,32 +2,13 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 /**
  * Forwards a normalized COD order to Mastershop.
- * Called fire-and-forget from submit-*-co-order edge functions.
- *
- * Expected input body (normalized order):
- * {
- *   source: string,
- *   identificador: string,
- *   product_id: string,
- *   variant_id: string,
- *   product_name?: string,
- *   color: string,
- *   talla?: string,
- *   cantidad: number,
- *   unit_price: number,
- *   total: number,
- *   currency: "COP",
- *   customer: { nombres, apellidos, telefono, email },
- *   shipping: { direccion, ciudad, departamento, pais },
- *   nota?: string
- * }
- *
- * NOTE: The Mastershop request body below uses a common REST shape. Once we
- * see the first real response, adjust field names to match the docs exactly.
+ * API docs: https://documenter.getpostman.com/view/33212980/2sB3WnxNAk
+ * Endpoint: POST https://prod.api.mastershop.com/api/orders
+ * Auth header: ms-api-key: <MASTERSHOP_API_KEY>
  */
 
 const BASE_URL = "https://prod.api.mastershop.com";
-const ORDERS_PATH = "/orders";
+const ORDERS_PATH = "/api/orders";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -45,44 +26,68 @@ Deno.serve(async (req) => {
     return json({ error: "invalid json" }, 400);
   }
 
-  const fullName = [o?.customer?.nombres, o?.customer?.apellidos].filter(Boolean).join(" ").trim();
+  const firstName = String(o?.customer?.nombres || "").trim();
+  const lastName = String(o?.customer?.apellidos || "").trim();
+  const fullName = [firstName, lastName].filter(Boolean).join(" ") || firstName || "Cliente";
+  const phone = String(o?.customer?.telefono || "").replace(/\D/g, "");
+  const email = String(o?.customer?.email || "").trim() || `${phone || "sincorreo"}@sin-correo.co`;
 
-  // Best-guess Mastershop order payload. Fields likely present based on
-  // Colombian COD platform conventions and the app schema (departamento/ciudad).
-  const payload = {
-    external_id: o.identificador,
-    source: o.source,
-    payment_method: "cash_on_delivery",
-    currency: o.currency || "COP",
-    total: o.total,
-    notes: o.nota || "",
+  const address = {
+    country: "CO",
+    state: String(o?.shipping?.departamento || ""),
+    city: String(o?.shipping?.ciudad || ""),
+    address1: String(o?.shipping?.direccion || ""),
+    address2: null,
+    company: null,
+    zip: null,
+    full_name: fullName,
+    first_name: firstName || fullName,
+    last_name: lastName || ".",
+    phone,
+  };
+
+  const quantity = Number(o.cantidad) || 1;
+  const unitPrice = Number(o.unit_price) || 0;
+  const total = Number(o.total) || unitPrice * quantity;
+
+  const productIdNum = parseInt(String(o.product_id || "").replace(/\D/g, ""), 10);
+  const variantIdNum = parseInt(String(o.variant_id || "").replace(/\D/g, ""), 10);
+
+  const payload: Record<string, unknown> = {
+    id_order: String(o.identificador),
+    notes: o.nota ? [String(o.nota)] : [],
+    tags: [String(o.source || "cod")],
+    shipping_address: address,
+    billing_address: address,
+    order_transaction: {
+      total,
+      currency: o.currency || "COP",
+      payment_method: "cod",
+    },
     customer: {
-      name: fullName || String(o?.customer?.nombres || ""),
-      first_name: o?.customer?.nombres || "",
-      last_name: o?.customer?.apellidos || "",
-      phone: o?.customer?.telefono || "",
-      email: o?.customer?.email || "",
+      full_name: fullName,
+      first_name: firstName || fullName,
+      last_name: lastName || ".",
+      email,
+      phone,
+      tags: [],
+      documentType: null,
+      documentNumber: null,
     },
-    shipping_address: {
-      address: o?.shipping?.direccion || "",
-      city: o?.shipping?.ciudad || "",
-      state: o?.shipping?.departamento || "",
-      country: o?.shipping?.pais || "CO",
-    },
-    items: [
+    order_items: [
       {
-        product_id: o.product_id,
-        variant_id: o.variant_id,
-        name: o.product_name || `${o.product_id} ${o.color || ""}`.trim(),
-        variant: [o.color, o.talla].filter(Boolean).join(" / "),
-        quantity: o.cantidad || 1,
-        unit_price: o.unit_price,
-        total: o.total,
+        id_product: Number.isFinite(productIdNum) ? productIdNum : null,
+        id_variant: Number.isFinite(variantIdNum) ? variantIdNum : null,
+        quantity,
+        sku: String(o.variant_id || o.product_id || ""),
+        name: [o.product_name, o.color, o.talla].filter(Boolean).join(" ") || String(o.product_id || "Producto"),
+        weight: 1,
+        price: unitPrice,
       },
     ],
   };
 
-  console.log("[ms-forward-order] →", o.identificador, JSON.stringify(payload).slice(0, 600));
+  console.log("[ms-forward-order] →", o.identificador, JSON.stringify(payload).slice(0, 800));
 
   try {
     const r = await fetch(`${BASE_URL}${ORDERS_PATH}`, {
