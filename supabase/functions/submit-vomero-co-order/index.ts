@@ -12,6 +12,10 @@ async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
     console.warn("forwardOrder skipped: ORDERS_API_URL or ORDERS_API_TOKEN missing");
     return;
   }
+  try { new URL(url); } catch {
+    console.warn("forwardOrder skipped: ORDERS_API_URL is not a valid URL");
+    return;
+  }
   try {
     const res = await fetch(url, {
       method: "POST",
