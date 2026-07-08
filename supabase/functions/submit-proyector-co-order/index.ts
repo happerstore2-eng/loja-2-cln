@@ -27,6 +27,7 @@ async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
     else console.log("forwardOrder ok", res.status, text.slice(0, 200));
   } catch (e) {
     console.error("forwardOrder error", (e as Error).message);
+  }
 }
 
 async function forwardToMastershop(order: Record<string, unknown>): Promise<void> {
@@ -46,8 +47,6 @@ async function forwardToMastershop(order: Record<string, unknown>): Promise<void
     console.error("forwardToMastershop error", (e as Error).message);
   }
 }
-}
-
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });

@@ -3,7 +3,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
 const DEFAULT_PRICE = 179000;
-const PRODUCT_ID = "131691"; // ID maestro do produto no Dropi
+const PRODUCT_ID = "131691";
 
 async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
   const url = Deno.env.get("ORDERS_API_URL");
@@ -27,6 +27,7 @@ async function forwardOrder(payload: Record<string, unknown>): Promise<void> {
     else console.log("forwardOrder ok", res.status, text.slice(0, 200));
   } catch (e) {
     console.error("forwardOrder error", (e as Error).message);
+  }
 }
 
 async function forwardToMastershop(order: Record<string, unknown>): Promise<void> {
@@ -46,8 +47,6 @@ async function forwardToMastershop(order: Record<string, unknown>): Promise<void
     console.error("forwardToMastershop error", (e as Error).message);
   }
 }
-}
-
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -71,9 +70,6 @@ Deno.serve(async (req) => {
     const identificador = `FS_${fecha}`;
     const nota = `Color: ${String(body.color)} · Talla: ${String(body.talla)}`;
 
-    // A:R → IDENTIFICADOR, NOMBRES, APELLIDOS, DOCUMENTO, TELÉFONO, DIRECCIÓN,
-    // DEPARTAMENTO, CIUDAD, ID PRODUCTO, ID VARIACIÓN, CANTIDAD, PRECIO UNITARIO,
-    // OTROS CARGOS, VALOR OTROS CARGOS, CON RECAUDO, NOTA, EMAIL, ID PEDIDO
     const row = [
       identificador,
       String(body.nombres).trim().slice(0, 100),
