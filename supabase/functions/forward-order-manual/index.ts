@@ -4,10 +4,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    const url = Deno.env.get("ORDERS_API_URL");
-    const token = Deno.env.get("ORDERS_API_TOKEN");
-    if (!url || !token) {
-      return new Response(JSON.stringify({ ok: false, error: "ORDERS_API_URL / ORDERS_API_TOKEN não configurados" }), {
+    const supaUrl = Deno.env.get("SUPABASE_URL");
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!supaUrl || !serviceKey) {
+      return new Response(JSON.stringify({ ok: false, error: "Backend não configurado para envio manual" }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -19,10 +19,10 @@ Deno.serve(async (req) => {
       });
     }
 
-    const res = await fetch(url, {
+    const res = await fetch(`${supaUrl}/functions/v1/mastershop-forward-order`, {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${token}`,
+        "Authorization": `Bearer ${serviceKey}`,
         "Content-Type": "application/json",
         "Accept": "application/json",
       },
