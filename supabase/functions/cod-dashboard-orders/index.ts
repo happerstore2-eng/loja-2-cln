@@ -9,6 +9,44 @@ const SHEET_NAME = "Pedidos";
 // K Cantidad · L PrecioUnitario · M (—) · N (—) · O Confirmado
 // P Nota · Q Email · R (—)
 
+// Simple in-memory cache to soften Google Sheets rate limits (1500 read req/min/project).
+let CACHE: { at: number; rows: string[][] } | null = null;
+const CACHE_TTL_MS = 30_000;
+
+async function fetchSheetRows(LOVABLE_API_KEY: string, GS_KEY: string): Promise<string[][]> {
+  if (CACHE && Date.now() - CACHE.at < CACHE_TTL_MS) return CACHE.rows;
+
+  const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:Q`;
+  const headers = {
+    Authorization: `Bearer ${LOVABLE_API_KEY}`,
+    "X-Connection-Api-Key": GS_KEY,
+  };
+
+  let lastText = "";
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(url, { headers });
+    if (res.ok) {
+      const data = await res.json();
+      const rows: string[][] = data.values ?? [];
+      CACHE = { at: Date.now(), rows };
+      return rows;
+    }
+    lastStatus = res.status;
+    lastText = await res.text();
+    if (res.status !== 429 && res.status !== 503) break;
+    await new Promise((r) => setTimeout(r, 500 * (attempt + 1) + Math.random() * 300));
+  }
+  // Fall back to stale cache if we have any
+  if (CACHE) {
+    console.warn("Sheets read failed, serving stale cache", lastStatus);
+    return CACHE.rows;
+  }
+  const err = new Error(`sheets_${lastStatus}`);
+  (err as any).detail = lastText;
+  throw err;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -21,24 +59,20 @@ Deno.serve(async (req) => {
       });
     }
 
-    const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:Q`;
-    const res = await fetch(url, {
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "X-Connection-Api-Key": GS_KEY,
-      },
-    });
-
-    if (!res.ok) {
-      const text = await res.text();
-      console.error("Sheets read failed", res.status, text);
-      return new Response(JSON.stringify({ error: "Falha ao ler planilha", detail: text }), {
+    let rows: string[][];
+    try {
+      rows = await fetchSheetRows(LOVABLE_API_KEY, GS_KEY);
+    } catch (e) {
+      const detail = (e as any)?.detail ?? String(e);
+      const msg = (e as Error).message === "sheets_429"
+        ? "Google Sheets atingiu o limite de leituras por minuto. Tente novamente em alguns segundos."
+        : "Falha ao ler planilha";
+      console.error("Sheets read failed", (e as Error).message, String(detail).slice(0, 500));
+      return new Response(JSON.stringify({ error: msg, detail }), {
         status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const data = await res.json();
-    const rows: string[][] = data.values ?? [];
 
     const orders = rows.map((r, idx) => {
       const identificador = String(r[0] ?? "");
