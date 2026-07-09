@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Open Sans", "system-ui", "sans-serif"],
+        serif: ["Open Sans", "system-ui", "sans-serif"],
         display: ["Bebas Neue", "Impact", "sans-serif"],
       },
       colors: {
