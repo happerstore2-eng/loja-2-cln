@@ -269,25 +269,30 @@ export default function DashboardCodPage() {
       toast.info("Selecione pelo menos um pedido");
       return;
     }
-    const data = chosen.map(o => ({
-      "IDENTIFICADOR": o.identificador,
-      "NOMBRES*": o.nombres,
-      "APELLIDOS": o.apellidos,
-      "CEDULA (OPCIONAL)": "",
-      "TELÉFONO": o.telefono,
-      "DIRECCIÓN Y BARRIO*": o.direccion,
-      "DEPARTAMENTO*": o.departamento,
-      "CIUDAD*": o.ciudad,
-      "ID DE PRODUCTO*": o.productId,
-      "ID DE VARIACION*": o.variantId,
-      "CANTIDAD*": o.cantidad,
-      "PRECIO UNITARIO (SIN PUNTOS NI COMAS)*": o.unitPrice,
-      "OTROS CARGOS": "",
-      "VALOR OTROS CARGOS": "",
-      "CON RECAUDO (SI/NO)*": o.confirmado || "SI",
-      "NOTA": o.nota,
-      "EMAIL (OPCIONAL)": o.email,
-    }));
+    const data = chosen.flatMap(o => {
+      const qty = Math.max(1, Number(o.cantidad) || 1);
+      const row = {
+        "IDENTIFICADOR": o.identificador,
+        "NOMBRES*": o.nombres,
+        "APELLIDOS": o.apellidos,
+        "CEDULA (OPCIONAL)": "",
+        "TELÉFONO": o.telefono,
+        "DIRECCIÓN Y BARRIO*": o.direccion,
+        "DEPARTAMENTO*": o.departamento,
+        "CIUDAD*": o.ciudad,
+        "ID DE PRODUCTO*": o.productId,
+        "ID DE VARIACION*": o.variantId,
+        "CANTIDAD*": 1,
+        "PRECIO UNITARIO (SIN PUNTOS NI COMAS)*": o.unitPrice,
+        "OTROS CARGOS": "",
+        "VALOR OTROS CARGOS": "",
+        "CON RECAUDO (SI/NO)*": o.confirmado || "SI",
+        "NOTA": o.nota,
+        "EMAIL (OPCIONAL)": o.email,
+      };
+      // Repeat one row per unit, keeping the same IDENTIFICADOR (order ID)
+      return Array.from({ length: qty }, () => ({ ...row }));
+    });
     const ws = XLSX.utils.json_to_sheet(data);
     // widen columns
     const cols = Object.keys(data[0] || {}).map(k => ({
