@@ -25,21 +25,48 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
-const CATEGORIES = [
-  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm" },
-  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne" },
-  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
+const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey }[] = [
+  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini" },
+  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
+  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
+  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini" },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
-const BAGS = [
-  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm" },
-  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir" },
-  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne" },
-  { name: "Coach Tabby Shoulder 20", tag: "−48% Off", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20" },
+const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey }[] = [
+  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini" },
+  { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
+  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir" },
+  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
+  { name: "Coach Tabby Shoulder 20", tag: "−48% Off", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20", key: "coach-tabby-20" },
 ];
+
+/* ============================ ADD TO CART BUTTON ============================ */
+const AddToCartButton = ({ productKey, className = "", label = "Add to Cart" }: { productKey: LuxuryProductKey; className?: string; label?: string }) => {
+  const [loading, setLoading] = useState(false);
+  const handleClick = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setLoading(true);
+    try {
+      const url = await buildLuxuryCheckoutUrl(productKey, 1);
+      window.location.href = url;
+    } catch {
+      setLoading(false);
+    }
+  };
+  return (
+    <button
+      onClick={handleClick}
+      disabled={loading}
+      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition disabled:opacity-60 ${className}`}
+    >
+      {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+      {label}
+    </button>
+  );
+};
+
 
 
 /* ============================ UGC TESTIMONIAL CAROUSEL ============================ */
