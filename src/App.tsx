@@ -35,6 +35,8 @@ import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
 import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
+import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
+import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
