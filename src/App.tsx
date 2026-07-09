@@ -33,6 +33,8 @@ import VomeroPage from "@/pages/VomeroPage.tsx";
 import VomeroColPage from "@/pages/VomeroColPage.tsx";
 import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
 import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
+import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
+import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
@@ -91,6 +93,8 @@ const AppContent = () => {
         <Route path="/vomero-co" element={<VomeroColPage />} />
         <Route path="/proyector-co" element={<ProyectorColPage />} />
         <Route path="/cloud-6-co" element={<CloudSixColPage />} />
+        <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
+        <Route path="/luxe-bag" element={<LuxeBagPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
