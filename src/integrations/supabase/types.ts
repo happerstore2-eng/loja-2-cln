@@ -250,6 +250,102 @@ export type Database = {
         }
         Relationships: []
       }
+      refund_requests: {
+        Row: {
+          additional_comments: string | null
+          already_shipped: string | null
+          color: string | null
+          comfort: string | null
+          confirm_accurate: boolean | null
+          confirm_reviewed_policy: boolean | null
+          confirm_understand: boolean | null
+          created_at: string
+          disliked: string | null
+          email: string
+          full_name: string
+          id: string
+          liked: string | null
+          matched_description: string | null
+          met_expectations: string | null
+          order_number: string
+          photo_types: string[] | null
+          product_name: string | null
+          purchase_again: string | null
+          purchase_date: string | null
+          quality_rating: string | null
+          quantity: number | null
+          reason: string | null
+          reason_details: string | null
+          recommend: string | null
+          resolution_preference: string | null
+          satisfaction: string | null
+          size: string | null
+          tracking_number: string | null
+        }
+        Insert: {
+          additional_comments?: string | null
+          already_shipped?: string | null
+          color?: string | null
+          comfort?: string | null
+          confirm_accurate?: boolean | null
+          confirm_reviewed_policy?: boolean | null
+          confirm_understand?: boolean | null
+          created_at?: string
+          disliked?: string | null
+          email: string
+          full_name: string
+          id?: string
+          liked?: string | null
+          matched_description?: string | null
+          met_expectations?: string | null
+          order_number: string
+          photo_types?: string[] | null
+          product_name?: string | null
+          purchase_again?: string | null
+          purchase_date?: string | null
+          quality_rating?: string | null
+          quantity?: number | null
+          reason?: string | null
+          reason_details?: string | null
+          recommend?: string | null
+          resolution_preference?: string | null
+          satisfaction?: string | null
+          size?: string | null
+          tracking_number?: string | null
+        }
+        Update: {
+          additional_comments?: string | null
+          already_shipped?: string | null
+          color?: string | null
+          comfort?: string | null
+          confirm_accurate?: boolean | null
+          confirm_reviewed_policy?: boolean | null
+          confirm_understand?: boolean | null
+          created_at?: string
+          disliked?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          liked?: string | null
+          matched_description?: string | null
+          met_expectations?: string | null
+          order_number?: string
+          photo_types?: string[] | null
+          product_name?: string | null
+          purchase_again?: string | null
+          purchase_date?: string | null
+          quality_rating?: string | null
+          quantity?: number | null
+          reason?: string | null
+          reason_details?: string | null
+          recommend?: string | null
+          resolution_preference?: string | null
+          satisfaction?: string | null
+          size?: string | null
+          tracking_number?: string | null
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string

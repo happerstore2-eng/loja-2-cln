@@ -36,6 +36,7 @@ import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
+import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
@@ -96,6 +97,7 @@ const AppContent = () => {
         <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
         <Route path="/luxe-bag" element={<LuxeBagPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
+        <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
