@@ -44,26 +44,33 @@ const BAGS: { name: string; tag: string; price: number; compare: number; image: 
 ];
 
 /* ============================ ADD TO CART BUTTON ============================ */
-const AddToCartButton = ({ productKey, className = "", label = "Add to Cart" }: { productKey: LuxuryProductKey; className?: string; label?: string }) => {
-  const [loading, setLoading] = useState(false);
-  const handleClick = async (e: React.MouseEvent) => {
+const AddToCartButton = ({
+  productKey,
+  name,
+  image,
+  price,
+  className = "",
+  label = "Add to Cart",
+}: {
+  productKey: LuxuryProductKey;
+  name: string;
+  image: string;
+  price: number;
+  className?: string;
+  label?: string;
+}) => {
+  const addItem = useLuxuryCart((s) => s.addItem);
+  const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setLoading(true);
-    try {
-      const url = await buildLuxuryCheckoutUrl(productKey, 1);
-      window.location.href = url;
-    } catch {
-      setLoading(false);
-    }
+    addItem({ key: productKey, name, image, price });
   };
   return (
     <button
       onClick={handleClick}
-      disabled={loading}
-      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition ${className}`}
     >
-      {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+      <ShoppingBag className="w-3.5 h-3.5" />
       {label}
     </button>
   );
