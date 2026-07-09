@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, User, Heart, Menu, X, Star, ChevronLeft, ChevronRight, Instagram, Facebook, Youtube, Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
+import logoBlack from "@/assets/logo-black.png";
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
 import bagBlack from "@/assets/luxe-bag/bag-black.jpg";
@@ -60,9 +61,8 @@ const MaisonHeader = () => {
           <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
         </div>
 
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
-          <span className="font-serif text-2xl lg:text-[28px] tracking-[0.35em] leading-none">MAISON</span>
-          <span className="text-[8px] tracking-[0.5em] mt-1 opacity-70">— PARIS —</span>
+        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
+          <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
         </Link>
 
         <div className="flex items-center gap-5">
