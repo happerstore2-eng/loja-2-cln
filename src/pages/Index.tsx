@@ -191,20 +191,19 @@ const Index = () => {
           </div>
         </section>
 
-        {/* PROMO — BENEFITS + GIFT */}
+        {/* PROMO — GIFT */}
         <section className="bg-black text-white">
-          <div className="container mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
-            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Truck className="w-3.5 h-3.5" strokeWidth={1.5} /> Free Shipping
-            </span>
-            <span className="hidden md:inline text-white/30">·</span>
-            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} /> 30-Day Returns
-            </span>
-            <span className="hidden md:inline text-white/30">·</span>
+          <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
             <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
               <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> On Your Second Bag — Receive an Exclusive Gift
             </span>
+          </div>
+        </section>
+
+        {/* TRUSTPILOT RATING */}
+        <section className="bg-white border-b border-black/5">
+          <div className="container mx-auto px-6 lg:px-10 py-5 flex items-center justify-center">
+            <img src={trustpilotBanner.url} alt="Panthari is rated Excellent on Trustpilot based on 14,598 reviews" className="max-h-14 md:max-h-16 w-auto object-contain" loading="lazy" />
           </div>
         </section>
 
