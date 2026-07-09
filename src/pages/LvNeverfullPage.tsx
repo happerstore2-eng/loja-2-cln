@@ -34,7 +34,7 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE_USD = 289;
+const PRICE_USD = 210;
 
 const LUXURY_BRANDS = [
   "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
@@ -166,7 +166,7 @@ const LvNeverfullPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">LOUIS VUITTON</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Neverfull GM Monogram · Beige Lining</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Louis Vuitton Neverfull GM Monogram · Beige Lining</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             The iconic tote in coated Monogram canvas with natural cowhide trim and a warm beige interior lining. Effortless, spacious, and eternally elegant.
           </p>
@@ -179,7 +179,7 @@ const LvNeverfullPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$2,190</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$1,100</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
