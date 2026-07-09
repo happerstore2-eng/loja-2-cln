@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Search, User, Heart, Menu, X, Star, ChevronLeft, ChevronRight, Instagram, Facebook, Youtube, Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import logoBlack from "@/assets/logo-black.png";
+import logoWhite from "@/assets/logo-white.png";
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
 import bagBlack from "@/assets/luxe-bag/bag-black.jpg";
@@ -113,8 +114,7 @@ const MaisonFooter = () => (
     {/* Columns */}
     <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
       <div className="col-span-2 md:col-span-1">
-        <p className="font-serif text-xl tracking-[0.35em] text-white">MAISON</p>
-        <p className="text-[9px] tracking-[0.5em] mt-1 text-neutral-500">— PARIS —</p>
+        <img src={logoWhite} alt="Panthari" className="h-10 w-auto object-contain" />
         <p className="text-xs text-neutral-400 mt-5 leading-relaxed">
           Timeless leather goods designed in Paris and crafted with intention. A quiet approach to luxury.
         </p>
