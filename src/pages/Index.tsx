@@ -27,11 +27,11 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
-const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey }[] = [
-  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini" },
-  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
-  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
-  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini" },
+const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey; price: number }[] = [
+  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
+  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210 },
+  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190 },
+  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
