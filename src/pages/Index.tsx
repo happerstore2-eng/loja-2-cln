@@ -383,6 +383,7 @@ const Index = () => {
       </main>
 
       <MaisonFooter />
+      <LuxuryCartDrawer />
     </div>
   );
 };
