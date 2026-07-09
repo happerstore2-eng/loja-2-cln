@@ -8,31 +8,20 @@ import bagSide from "@/assets/lv-neverfull/bag-side.png.asset.json";
 import bagBottom from "@/assets/lv-neverfull/bag-bottom.png.asset.json";
 import bagInterior from "@/assets/lv-neverfull/bag-interior.png.asset.json";
 import bagModel from "@/assets/lv-neverfull/bag-model.png.asset.json";
-import review1 from "@/assets/chanel25black/review-1.png";
-import review2 from "@/assets/chanel25black/review-2.png";
-import review3 from "@/assets/chanel25black/review-3.png";
-import review4 from "@/assets/chanel25black/review-4.png";
-import review5 from "@/assets/chanel25black/review-5.png";
-import review6 from "@/assets/chanel25black/review-6.png";
-import review7 from "@/assets/chanel25black/review-7.png";
-import review8 from "@/assets/chanel25black/review-8.png";
-import review9 from "@/assets/chanel25black/review-9.png";
-import review10 from "@/assets/chanel25black/review-10.png";
 
 const IMAGES = [bagMain.url, bagModel.url, bagSide.url, bagInterior.url, bagBottom.url];
 
 const REVIEWS = [
-  { name: "Sophia M.", time: "2 days ago", image: review1, text: "Absolutely stunning! The Monogram canvas is exactly as pictured and the beige lining is so elegant. Everything arrived faster than expected." },
-  { name: "Emma R.", time: "5 days ago", image: review2, text: "This tote is a dream. Fits my laptop, gym clothes, everything. The natural leather trim is beautiful." },
-  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The GM size is perfect for travel — I flew with it and used it as my personal item. So spacious and chic." },
-  { name: "Isabella T.", time: "1 week ago", image: review4, text: "The interior beige lining makes it so easy to find things inside. Craftsmanship is incredible for the price." },
-  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "I've been eyeing this tote for years. Finally pulled the trigger and I could not be happier." },
-  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "The canvas feels premium, the leather handles are gorgeous. I get compliments every single day." },
-  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "Roomy, iconic, timeless. The Neverfull lives up to its name — I've been carrying it everywhere." },
-  { name: "Harper L.", time: "1 month ago", image: review9, text: "Beautiful packaging, beautiful bag. Feels like a real boutique experience. Will order again." },
+  { name: "Sophia M.", time: "2 days ago", text: "Absolutely stunning! The Monogram canvas is exactly as pictured and the beige lining is so elegant. Everything arrived faster than expected." },
+  { name: "Emma R.", time: "5 days ago", text: "This tote is a dream. Fits my laptop, gym clothes, everything. The natural leather trim is beautiful." },
+  { name: "Olivia K.", time: "1 week ago", text: "The GM size is perfect for travel — I flew with it and used it as my personal item. So spacious and chic." },
+  { name: "Isabella T.", time: "1 week ago", text: "The interior beige lining makes it so easy to find things inside. Craftsmanship is incredible for the price." },
+  { name: "Charlotte W.", time: "2 weeks ago", text: "I've been eyeing this tote for years. Finally pulled the trigger and I could not be happier." },
+  { name: "Ava P.", time: "2 weeks ago", text: "The canvas feels premium, the leather handles are gorgeous. I get compliments every single day." },
+  { name: "Mia D.", time: "3 weeks ago", text: "Roomy, iconic, timeless. The Neverfull lives up to its name — I've been carrying it everywhere." },
+  { name: "Harper L.", time: "1 month ago", text: "Beautiful packaging, beautiful bag. Feels like a real boutique experience. Will order again." },
 ];
 
-const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 const PRICE_USD = 210;
 

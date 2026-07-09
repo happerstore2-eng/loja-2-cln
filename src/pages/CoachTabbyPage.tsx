@@ -7,31 +7,20 @@ import bagMain from "@/assets/coach-tabby/bag-main.png.asset.json";
 import bagSide from "@/assets/coach-tabby/bag-side.png.asset.json";
 import bagInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import bagDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
-import review1 from "@/assets/chanel25black/review-1.png";
-import review2 from "@/assets/chanel25black/review-2.png";
-import review3 from "@/assets/chanel25black/review-3.png";
-import review4 from "@/assets/chanel25black/review-4.png";
-import review5 from "@/assets/chanel25black/review-5.png";
-import review6 from "@/assets/chanel25black/review-6.png";
-import review7 from "@/assets/chanel25black/review-7.png";
-import review8 from "@/assets/chanel25black/review-8.png";
-import review9 from "@/assets/chanel25black/review-9.png";
-import review10 from "@/assets/chanel25black/review-10.png";
 
 const IMAGES = [bagMain.url, bagSide.url, bagInterior.url, bagDetail.url];
 
 const REVIEWS = [
-  { name: "Sophia M.", time: "2 days ago", image: review1, text: "The Tabby is even more beautiful in person. The pebbled leather feels so soft and the C hardware is stunning." },
-  { name: "Emma R.", time: "5 days ago", image: review2, text: "I wear this shoulder bag every single day. The taupe color goes with everything I own." },
-  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The size is perfect — fits my phone, wallet, keys, lip gloss. Chic without being oversized." },
-  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was so fast and the packaging felt luxe. The bag hangtag is such a nice touch." },
-  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "The brass C closure is gorgeous. Feels weighty and expensive. Genuinely impressed." },
-  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "I bought it in brown and I'm already eyeing a second color. Love the shoulder strap length." },
-  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "The craftsmanship is beautiful. Clean stitching, structured shape, holds itself up nicely." },
-  { name: "Harper L.", time: "1 month ago", image: review9, text: "Feels like a luxury investment for a fraction of what I expected to pay. Zero regrets." },
+  { name: "Sophia M.", time: "2 days ago", text: "The Tabby is even more beautiful in person. The pebbled leather feels so soft and the C hardware is stunning." },
+  { name: "Emma R.", time: "5 days ago", text: "I wear this shoulder bag every single day. The taupe color goes with everything I own." },
+  { name: "Olivia K.", time: "1 week ago", text: "The size is perfect — fits my phone, wallet, keys, lip gloss. Chic without being oversized." },
+  { name: "Isabella T.", time: "1 week ago", text: "Shipping was so fast and the packaging felt luxe. The bag hangtag is such a nice touch." },
+  { name: "Charlotte W.", time: "2 weeks ago", text: "The brass C closure is gorgeous. Feels weighty and expensive. Genuinely impressed." },
+  { name: "Ava P.", time: "2 weeks ago", text: "I bought it in brown and I'm already eyeing a second color. Love the shoulder strap length." },
+  { name: "Mia D.", time: "3 weeks ago", text: "The craftsmanship is beautiful. Clean stitching, structured shape, holds itself up nicely." },
+  { name: "Harper L.", time: "1 month ago", text: "Feels like a luxury investment for a fraction of what I expected to pay. Zero regrets." },
 ];
 
-const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 const PRICE_USD = 129;
 
