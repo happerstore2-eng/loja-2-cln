@@ -342,7 +342,7 @@ const LvNeverfullPage = () => {
               onClick={handleBuy}
               className="flex-1 sm:flex-none bg-green-800 text-white py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
+              <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
             </button>
           </div>
         </div>
