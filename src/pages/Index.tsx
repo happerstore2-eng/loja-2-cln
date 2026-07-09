@@ -16,12 +16,14 @@ import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
 import chanelBag from "@/assets/chanel25black/bag-main.png";
+import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
+import lvModel from "@/assets/lv-neverfull/bag-model.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES = [
   { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Totes", image: bagTan, href: "/chanel-25-mini" },
+  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm" },
   { name: "Crossbody", image: bagIvory, href: "/chanel-25-mini" },
   { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
 ];
@@ -29,8 +31,8 @@ const CATEGORIES = [
 /* ============================ FEATURED BAGS ============================ */
 const BAGS = [
   { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack, href: "/chanel-25-mini" },
-  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
+  { name: "LV Neverfull GM · Beige", tag: "New In", price: 289, compare: 2190, image: lvBag.url, href: "/lv-neverfull-gm" },
+  { name: "L'Atelier Tote", tag: "Signature", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
   { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory, href: "/chanel-25-mini" },
 ];
 
