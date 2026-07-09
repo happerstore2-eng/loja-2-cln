@@ -34,7 +34,7 @@ const REVIEWS = [
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
-const PRICE_USD = 289;
+const PRICE_USD = 210;
 
 const LUXURY_BRANDS = [
   "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
