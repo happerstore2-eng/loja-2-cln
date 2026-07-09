@@ -5,7 +5,6 @@ import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
-import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
