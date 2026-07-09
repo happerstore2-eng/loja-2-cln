@@ -331,8 +331,6 @@ const Index = () => {
           </div>
         </section>
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
         {/* LIFESTYLE BANNER */}
         <section className="relative h-[480px] md:h-[600px] overflow-hidden">
