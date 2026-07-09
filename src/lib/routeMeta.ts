@@ -31,6 +31,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/cellulift", label: "CelluLift" },
   { path: "/cellulift-jp", label: "CelluLift JP" },
   { path: "/chanel-25-mini", label: "Chanel 25 Mini" },
+  { path: "/lv-neverfull-gm", label: "LV Neverfull GM" },
   { path: "/chanel-sneakers", label: "Chanel Sneakers" },
   { path: "/vomero", label: "Vomero" },
   { path: "/vomero-co", label: "Vomero CO" },

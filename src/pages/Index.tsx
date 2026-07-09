@@ -16,12 +16,14 @@ import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
 import chanelBag from "@/assets/chanel25black/bag-main.png";
+import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
+import lvModel from "@/assets/lv-neverfull/bag-model.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES = [
   { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Totes", image: bagTan, href: "/chanel-25-mini" },
+  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm" },
   { name: "Crossbody", image: bagIvory, href: "/chanel-25-mini" },
   { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
 ];
@@ -29,8 +31,8 @@ const CATEGORIES = [
 /* ============================ FEATURED BAGS ============================ */
 const BAGS = [
   { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
-  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack, href: "/chanel-25-mini" },
-  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
+  { name: "LV Neverfull GM · Beige", tag: "New In", price: 289, compare: 2190, image: lvBag.url, href: "/lv-neverfull-gm" },
+  { name: "L'Atelier Tote", tag: "Signature", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
   { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory, href: "/chanel-25-mini" },
 ];
 
@@ -154,7 +156,7 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {CATEGORIES.map((c) => (
-              <Link to="/chanel-25-mini" key={c.name} className="group block">
+              <Link to={c.href} key={c.name} className="group block">
                 <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
                 </div>
@@ -194,7 +196,7 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {BAGS.map((b) => (
-              <Link to="/chanel-25-mini" key={b.name} className="group block">
+              <Link to={b.href} key={b.name} className="group block">
                 <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
                   <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
