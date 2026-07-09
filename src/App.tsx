@@ -96,6 +96,8 @@ const AppContent = () => {
         <Route path="/cloud-6-co" element={<CloudSixColPage />} />
         <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
         <Route path="/luxe-bag" element={<LuxeBagPage />} />
+        <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
+        <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
