@@ -79,9 +79,9 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
 };
 
 const faqs = [
-  { q: "What materials is the bag made of?", a: "Iconic coated Monogram canvas exterior with natural cowhide-leather trim, handles, and side laces. Interior features a soft beige textile lining and gold-tone hardware." },
+  { q: "What materials is the bag made of?", a: "Iconic Iconic Monogram coated canvas exterior with natural cowhide leather trim, chain-link top handle, and adjustable leather shoulder strap. Interior features brown twill lining, a single interior pocket, and brass hardware." },
   { q: "What are the dimensions?", a: "GM size: approximately 39 × 32 × 19 cm (15.4\" × 12.6\" × 7.5\"). Fits a laptop, tablet, wallet and everyday essentials with room to spare." },
-  { q: "Does it come with the removable pouch?", a: "Yes — every Boulogne ships with the matching removable zip pouch that clips inside the tote via the interior D-ring." },
+  { q: "Does it come with the removable pouch?", a: "Yes — every order ships with the original Louis Vuitton box and dust bag included." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If it's not perfect, send it back for a full refund." },
 ];
@@ -134,7 +134,7 @@ const LvBoulognePage = () => {
             <div key={groupIdx} className="flex items-center gap-8 sm:gap-12 px-4 sm:px-6">
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Free Shipping USA</span>
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Removable Pouch Included</span>
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Box Removable Pouch Included Dust Bag Included</span>
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">30-Day Free Returns</span>
               <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
@@ -168,14 +168,14 @@ const LvBoulognePage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">LOUIS VUITTON</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Louis Vuitton Monogram Boulogne</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            The iconic tote in coated Monogram canvas with natural cowhide trim and a warm beige interior lining. Effortless, spacious, and eternally elegant.
+            The iconic shoulder bag in Monogram coated canvas with natural cowhide leather trim, a chain-link top handle, and an adjustable leather strap. Compact, refined, endlessly wearable.
           </p>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}
             </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 3,214 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · 1,842 reviews</span>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
@@ -202,7 +202,7 @@ const LvBoulognePage = () => {
                 <Gift className="w-3.5 h-3.5" />
                 <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Included Free</p>
               </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">Matching Removable Pouch</p>
+              <p className="font-serif text-base mt-0.5 leading-tight">Original Box Matching Removable Pouch Dust Bag</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
                 Signature Neverfull zip pouch — attaches inside via the interior D-ring.
               </p>
@@ -243,7 +243,7 @@ const LvBoulognePage = () => {
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for our upcoming collection, the final units of the Monogram Boulogne with beige lining are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
+            To make room for our upcoming collection, the final units of the Monogram Boulogne are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
           </p>
         </div>
       </section>
@@ -284,12 +284,12 @@ const LvBoulognePage = () => {
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
           <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Iconic coated Monogram canvas exterior</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Natural cowhide leather handles and trim</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Warm beige textile interior lining</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Adjustable side laces cinch the silhouette</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Matching removable zip pouch included</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Fits a 15" laptop with room to spare</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Iconic Monogram coated canvas exterior</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Natural cowhide leather trim and adjustable strap</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Brown twill interior lining with single pocket</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Chain-link top handle · adjustable leather shoulder strap</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Includes original box and dust bag</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Compact everyday size — phone, wallet, essentials</li>
           </ul>
         </div>
       </section>
@@ -301,14 +301,14 @@ const LvBoulognePage = () => {
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
             <div className="flex items-center justify-center gap-2 mt-3">
               <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />)}</div>
-              <span className="text-xs text-muted-foreground">4.9/5 · 3,214 reviews</span>
+              <span className="text-xs text-muted-foreground">4.9/5 · 1,842 reviews</span>
             </div>
           </div>
 
           <div className="space-y-6 mt-8">
             {REVIEWS.map((r, i) => (
               <div key={i} className="bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <img src={r.image} alt={`${r.name} with Boulogne`} loading="lazy" className="w-full aspect-square sm:aspect-[4/3] object-cover" />
+                <img src={r.image} alt={`${r.name} with the Boulogne`} loading="lazy" className="w-full aspect-square sm:aspect-[4/3] object-cover" />
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-base font-bold">{r.name}</p>
@@ -371,7 +371,7 @@ const LvBoulognePage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Matching removable pouch included with every order.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Ships with the original Louis Vuitton box and dust bag.</p>
           <button
             onClick={handleBuy}
             className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
