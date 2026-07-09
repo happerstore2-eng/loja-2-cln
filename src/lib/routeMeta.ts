@@ -37,6 +37,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/proyector-co", label: "Proyector CO" },
   { path: "/cloud-6-co", label: "On Cloud 6 CO" },
   { path: "/tenis-blanco-co", label: "Tenis Blanco CO" },
+  { path: "/luxe-bag", label: "Luxe Bag (EN)" },
   { path: "/revyve", label: "Revyve" },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },

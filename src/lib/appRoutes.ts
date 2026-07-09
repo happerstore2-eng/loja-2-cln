@@ -35,6 +35,7 @@ import VomeroColPage from "@/pages/VomeroColPage.tsx";
 import ProyectorColPage from "@/pages/ProyectorColPage.tsx";
 import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
+import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
@@ -79,6 +80,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/proyector-co": ProyectorColPage,
   "/cloud-6-co": CloudSixColPage,
   "/tenis-blanco-co": TenisBlancoColPage,
+  "/luxe-bag": LuxeBagPage,
   "/revyve": RevyvePage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
