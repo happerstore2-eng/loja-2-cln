@@ -20,19 +20,20 @@ import chanelBag from "@/assets/chanel25black/bag-main.png";
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES = [
-  { name: "Handbags", image: bagBlack },
-  { name: "Totes", image: bagTan },
-  { name: "Crossbody", image: bagIvory },
-  { name: "Clutches", image: bagBlack },
+  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
+  { name: "Totes", image: bagTan, href: "/chanel-25-mini" },
+  { name: "Crossbody", image: bagIvory, href: "/chanel-25-mini" },
+  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS = [
-  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack },
-  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan },
-  { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory },
-  { name: "Soirée Clutch", tag: "Limited", price: 219, compare: 590, image: bagBlack },
+  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
+  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack, href: "/chanel-25-mini" },
+  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
+  { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory, href: "/chanel-25-mini" },
 ];
+
 
 /* ============================ UGC TESTIMONIAL CAROUSEL ============================ */
 const UGC = [
