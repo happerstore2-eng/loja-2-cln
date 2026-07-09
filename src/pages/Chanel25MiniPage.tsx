@@ -163,7 +163,8 @@ const Chanel25MiniPage = () => {
         </div>
       </div>
 
-      <Header hideHomeLink showCart={false} showSearch={false} showWishlist={false} showTrackOrder={false} variant="light" />
+      <TopBar />
+      <MaisonHeader />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -460,7 +461,7 @@ const Chanel25MiniPage = () => {
         </div>
       )}
 
-      <Footer />
+      <MaisonFooter />
     </div>
   );
 };
