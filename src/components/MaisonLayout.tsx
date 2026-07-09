@@ -31,7 +31,7 @@ const NAV = [
   { l: "New In", h: "/#featured" },
   { l: "Handbags", h: "/chanel-25-mini" },
   { l: "Icons", h: "/chanel-25-mini" },
-  { l: "The Maison", h: "/#house" },
+  { l: "Panthari", h: "/#house" },
   { l: "Journal", h: "/#press" },
   { l: "Contact", h: "/#footer" },
 ];
@@ -130,7 +130,7 @@ export const MaisonFooter = () => (
       <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
         <div>
           <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Newsletter</p>
-          <h3 className="font-serif text-2xl lg:text-3xl text-white leading-tight">Stay close to the Maison.</h3>
+          <h3 className="font-serif text-2xl lg:text-3xl text-white leading-tight">Stay close to Panthari.</h3>
           <p className="text-sm text-neutral-400 mt-3 max-w-md">Receive first access to new arrivals, private events and campaigns.</p>
         </div>
         <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
@@ -165,7 +165,7 @@ export const MaisonFooter = () => (
       </div>
 
       <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">The Maison</h4>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Panthari</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
           <li><a href="/#house" className="hover:text-white">Our Story</a></li>
           <li><a href="/#craft" className="hover:text-white">Craftsmanship</a></li>
