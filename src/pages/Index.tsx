@@ -180,6 +180,16 @@ const Index = () => {
           </div>
         </section>
 
+        {/* PROMO — GIFT ON SECOND BAG */}
+        <section className="bg-black text-white">
+          <div className="container mx-auto px-6 lg:px-10 py-5 flex items-center justify-center gap-3 text-center">
+            <Gift className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+            <p className="text-[11px] md:text-xs uppercase tracking-[0.25em] leading-tight">
+              On your second bag — receive an exclusive gift.
+            </p>
+          </div>
+        </section>
+
         {/* CATEGORIES */}
         <section id="categories" className="container mx-auto px-6 lg:px-10 py-20">
           <div className="text-center mb-12">
@@ -188,15 +198,18 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {CATEGORIES.map((c) => (
-              <Link to={c.href} key={c.name} className="group block">
-                <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
-                  <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-lg tracking-tight">{c.name}</h3>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-                </div>
-              </Link>
+              <div key={c.name} className="group block">
+                <Link to={c.href} className="block">
+                  <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
+                    <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
+                  </div>
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-serif text-lg tracking-tight">{c.name}</h3>
+                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                  </div>
+                </Link>
+                <AddToCartButton productKey={c.key} className="w-full" />
+              </div>
             ))}
           </div>
         </section>
@@ -217,7 +230,7 @@ const Index = () => {
 
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="flex items-end justify-between mb-10">
+          <div className="flex items-end justify-between mb-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight">Featured Bags</h2>
@@ -226,23 +239,31 @@ const Index = () => {
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
+          <div className="flex items-center gap-2 mb-8 text-[11px] text-neutral-600">
+            <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Add a second bag to your order and receive an exclusive gift.</span>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {BAGS.map((b) => (
-              <Link to={b.href} key={b.name} className="group block">
-                <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
-                  <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
-                  <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
-                </div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
-                <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1">{b.name}</h3>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="font-medium">${b.price}</span>
-                  <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
-                </div>
-              </Link>
+              <div key={b.name} className="group block">
+                <Link to={b.href} className="block">
+                  <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
+                    <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
+                    <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
+                  </div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
+                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1">{b.name}</h3>
+                  <div className="flex items-center gap-2 text-sm mb-3">
+                    <span className="font-medium">${b.price}</span>
+                    <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
+                  </div>
+                </Link>
+                <AddToCartButton productKey={b.key} className="w-full" />
+              </div>
             ))}
           </div>
         </section>
+
 
         {/* SPLIT — craft */}
         <section id="craft" className="bg-neutral-100">
