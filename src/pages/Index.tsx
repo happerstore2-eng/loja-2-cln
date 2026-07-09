@@ -323,21 +323,8 @@ const Index = () => {
           </div>
         </section>
 
-        {/* UGC / TESTIMONIALS CAROUSEL */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Community</p>
-              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight">
-                Worn by our clients.
-              </h2>
-            </div>
-            <div className="hidden sm:flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] text-neutral-500">
-              #Panthari
-            </div>
-          </div>
-          <UgcCarousel />
-        </section>
+        {/* LUXURY BRANDS MARQUEE */}
+        <LuxuryBrandsMarquee />
 
         {/* LIFESTYLE BANNER */}
         <section className="relative h-[480px] md:h-[600px] overflow-hidden">
