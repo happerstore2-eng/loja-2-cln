@@ -113,21 +113,6 @@ const CoachTabbyPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="bg-muted text-foreground overflow-hidden py-2 relative">
-        <div className="flex animate-scroll-gallery whitespace-nowrap" style={{ width: 'max-content' }}>
-          {Array.from({ length: 4 }).map((_, groupIdx) => (
-            <div key={groupIdx} className="flex items-center gap-8 sm:gap-12 px-4 sm:px-6">
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Free Shipping USA</span>
-              <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">Crossbody Strap Included</span>
-              <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] font-medium">30-Day Free Returns</span>
-              <span className="w-1 h-1 rounded-full bg-foreground/30 shrink-0" />
-            </div>
-          ))}
-        </div>
-      </div>
-
       <TopBar />
       <MaisonHeader />
 
