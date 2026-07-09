@@ -169,7 +169,7 @@ const LvBoulognePage = () => {
             onClick={handleBuy}
             className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> SECURE CHECKOUT — {totalLabel}
+            <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
