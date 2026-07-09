@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { buildLuxuryCheckoutUrl, type LuxuryProductKey } from "@/lib/luxuryCheckout";
+import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
@@ -25,11 +27,11 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
-const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey }[] = [
-  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini" },
-  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
-  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
-  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini" },
+const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey; price: number }[] = [
+  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
+  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210 },
+  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190 },
+  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
@@ -42,26 +44,33 @@ const BAGS: { name: string; tag: string; price: number; compare: number; image: 
 ];
 
 /* ============================ ADD TO CART BUTTON ============================ */
-const AddToCartButton = ({ productKey, className = "", label = "Add to Cart" }: { productKey: LuxuryProductKey; className?: string; label?: string }) => {
-  const [loading, setLoading] = useState(false);
-  const handleClick = async (e: React.MouseEvent) => {
+const AddToCartButton = ({
+  productKey,
+  name,
+  image,
+  price,
+  className = "",
+  label = "Add to Cart",
+}: {
+  productKey: LuxuryProductKey;
+  name: string;
+  image: string;
+  price: number;
+  className?: string;
+  label?: string;
+}) => {
+  const addItem = useLuxuryCart((s) => s.addItem);
+  const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setLoading(true);
-    try {
-      const url = await buildLuxuryCheckoutUrl(productKey, 1);
-      window.location.href = url;
-    } catch {
-      setLoading(false);
-    }
+    addItem({ key: productKey, name, image, price });
   };
   return (
     <button
       onClick={handleClick}
-      disabled={loading}
-      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition ${className}`}
     >
-      {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+      <ShoppingBag className="w-3.5 h-3.5" />
       {label}
     </button>
   );
@@ -208,7 +217,7 @@ const Index = () => {
                     <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                   </div>
                 </Link>
-                <AddToCartButton productKey={c.key} className="w-full" />
+                <AddToCartButton productKey={c.key} name={c.name} image={c.image} price={c.price} className="w-full" />
               </div>
             ))}
           </div>
@@ -258,7 +267,7 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
                   </div>
                 </Link>
-                <AddToCartButton productKey={b.key} className="w-full" />
+                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} className="w-full" />
               </div>
             ))}
           </div>
@@ -374,6 +383,7 @@ const Index = () => {
       </main>
 
       <MaisonFooter />
+      <LuxuryCartDrawer />
     </div>
   );
 };
