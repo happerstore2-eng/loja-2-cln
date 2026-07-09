@@ -31,6 +31,7 @@ import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
+import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
 import ChanelSneakersPage from "@/pages/ChanelSneakersPage.tsx";
 import VomeroPage from "@/pages/VomeroPage.tsx";
