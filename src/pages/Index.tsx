@@ -156,7 +156,7 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {CATEGORIES.map((c) => (
-              <Link to="/chanel-25-mini" key={c.name} className="group block">
+              <Link to={c.href} key={c.name} className="group block">
                 <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
                 </div>
