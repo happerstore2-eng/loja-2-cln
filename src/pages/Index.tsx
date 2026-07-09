@@ -217,7 +217,7 @@ const Index = () => {
                     <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                   </div>
                 </Link>
-                <AddToCartButton productKey={c.key} className="w-full" />
+                <AddToCartButton productKey={c.key} name={c.name} image={c.image} price={c.price} className="w-full" />
               </div>
             ))}
           </div>
