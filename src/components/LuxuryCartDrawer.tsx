@@ -230,13 +230,6 @@ export const LuxuryCartDrawer = () => {
                   <span className="text-lg font-semibold">${subtotal.toFixed(2)}</span>
                 </div>
               </div>
-              {savings > 0 && (
-                <div className="flex justify-between text-[10px] uppercase tracking-[0.2em] text-green-700 font-semibold">
-                  <span>You save</span>
-                  <span>−${savings.toFixed(2)}</span>
-                </div>
-              )}
-              <p className="text-[10px] text-neutral-500">Taxes & shipping calculated at checkout.</p>
             </div>
 
             <button
@@ -250,21 +243,6 @@ export const LuxuryCartDrawer = () => {
 
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
               <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 pt-3 border-t border-black/10">
-              <div className="text-center">
-                <Truck className="w-4 h-4 mx-auto mb-1" strokeWidth={1.3} />
-                <p className="text-[9px] uppercase tracking-[0.15em]">Free Shipping</p>
-              </div>
-              <div className="text-center">
-                <RotateCcw className="w-4 h-4 mx-auto mb-1" strokeWidth={1.3} />
-                <p className="text-[9px] uppercase tracking-[0.15em]">30-Day Returns</p>
-              </div>
-              <div className="text-center">
-                <ShieldCheck className="w-4 h-4 mx-auto mb-1" strokeWidth={1.3} />
-                <p className="text-[9px] uppercase tracking-[0.15em]">Secure Checkout</p>
-              </div>
             </div>
           </footer>
         )}
