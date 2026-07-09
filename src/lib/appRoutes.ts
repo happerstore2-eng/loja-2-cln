@@ -83,6 +83,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/tenis-blanco-co": TenisBlancoColPage,
   "/luxe-bag": LuxeBagPage,
   "/revyve": RevyvePage,
+  "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
   "/admin-mastershop": AdminMastershopPage,
