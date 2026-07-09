@@ -79,7 +79,7 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
 };
 
 const faqs = [
-  { q: "What materials is the bag made of?", a: "Iconic coated Monogram canvas exterior with natural cowhide-leather trim, handles, and side laces. Interior features a soft beige textile lining and gold-tone hardware." },
+  { q: "What materials is the bag made of?", a: "Iconic Embossed Monogram Empreinte grained calfskin leather throughout, with matching leather handles and side laces. Interior features a soft navy microfiber lining and gold-tone hardware." },
   { q: "What are the dimensions?", a: "GM size: approximately 39 × 32 × 19 cm (15.4\" × 12.6\" × 7.5\"). Fits a laptop, tablet, wallet and everyday essentials with room to spare." },
   { q: "Does it come with the removable pouch?", a: "Yes — every Neverfull GM ships with the matching removable zip pouch that clips inside the tote via the interior D-ring." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
@@ -168,7 +168,7 @@ const LvNeverfullNoirPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">LOUIS VUITTON</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Louis Vuitton Neverfull MM Monogram Empreinte · Noir</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            The iconic tote in coated Monogram canvas with natural cowhide trim and a warm beige interior lining. Effortless, spacious, and eternally elegant.
+            The iconic tote reimagined in supple embossed Monogram Empreinte leather with a rich navy interior. Effortless, elevated, and eternally elegant.
           </p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -243,7 +243,7 @@ const LvNeverfullNoirPage = () => {
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for our upcoming collection, the final units of the Neverfull MM Empreinte Noir with beige lining are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
+            To make room for our upcoming collection, the final units of the Neverfull MM Empreinte in Noir are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
           </p>
         </div>
       </section>
@@ -284,9 +284,9 @@ const LvNeverfullNoirPage = () => {
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
           <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Iconic coated Monogram canvas exterior</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Natural cowhide leather handles and trim</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Warm beige textile interior lining</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Full-grain embossed Monogram Empreinte calfskin</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Matching leather handles and side laces</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Rich navy microfiber interior lining</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Adjustable side laces cinch the silhouette</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Matching removable zip pouch included</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Fits a 15" laptop with room to spare</li>
