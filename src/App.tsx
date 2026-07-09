@@ -37,6 +37,7 @@ import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
+import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
@@ -101,6 +102,7 @@ const AppContent = () => {
         <Route path="/luxe-bag" element={<LuxeBagPage />} />
         <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
+        <Route path="/lv-boulogne" element={<LvBoulognePage />} />
         <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
