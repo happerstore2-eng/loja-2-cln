@@ -102,6 +102,7 @@ const AppContent = () => {
         <Route path="/luxe-bag" element={<LuxeBagPage />} />
         <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
+        <Route path="/lv-boulogne" element={<LvBoulognePage />} />
         <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
