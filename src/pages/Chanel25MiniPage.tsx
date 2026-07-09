@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
@@ -164,7 +163,8 @@ const Chanel25MiniPage = () => {
         </div>
       </div>
 
-      <Header hideHomeLink showCart={false} showSearch={false} showWishlist={false} showTrackOrder={false} variant="light" />
+      <TopBar />
+      <MaisonHeader />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -461,7 +461,7 @@ const Chanel25MiniPage = () => {
         </div>
       )}
 
-      <Footer />
+      <MaisonFooter />
     </div>
   );
 };

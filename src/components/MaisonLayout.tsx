@@ -1,0 +1,226 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Search, User, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star } from "lucide-react";
+import { CartDrawer } from "@/components/CartDrawer";
+import logoBlack from "@/assets/logo-black.png";
+import logoWhite from "@/assets/logo-white.png";
+
+/* ========== TOP BAR ========== */
+export const TopBar = () => {
+  const msgs = [
+    "Complimentary shipping on every order",
+    "Free 30-day returns worldwide",
+    "New arrivals — Summer Collection",
+  ];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % msgs.length), 4000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase">
+      <div className="container mx-auto flex items-center justify-center h-9 px-4">
+        <span className="opacity-90">{msgs[i]}</span>
+      </div>
+    </div>
+  );
+};
+
+/* ========== HEADER (Chanel-style) ========== */
+const NAV = [
+  { l: "New In", h: "/#featured" },
+  { l: "Handbags", h: "/chanel-25-mini" },
+  { l: "Icons", h: "/chanel-25-mini" },
+  { l: "The Maison", h: "/#house" },
+  { l: "Journal", h: "/#press" },
+  { l: "Contact", h: "/#footer" },
+];
+
+export const MaisonHeader = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
+      <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
+        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+
+        <div className="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.2em]">
+          <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
+        </div>
+
+        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
+          <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+        </Link>
+
+        <div className="flex items-center gap-5">
+          <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
+          <button aria-label="Account" className="hover:opacity-60"><User className="w-5 h-5" /></button>
+          <CartDrawer />
+        </div>
+      </div>
+
+      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11 text-[11px] uppercase tracking-[0.22em]">
+        {NAV.map((n) => (
+          <a key={n.l} href={n.h} className="hover:opacity-60 transition-opacity">{n.l}</a>
+        ))}
+      </nav>
+
+      {open && (
+        <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
+          {NAV.map((n) => (
+            <a key={n.l} href={n.h} onClick={() => setOpen(false)} className="block text-sm uppercase tracking-[0.2em]">{n.l}</a>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+};
+
+/* ========== PAYMENT FLAGS (real brand marks, no external assets) ========== */
+const PaymentFlag = ({ label, bg, fg = "#fff", italic = false }: { label: string; bg: string; fg?: string; italic?: boolean }) => (
+  <div
+    className="h-7 min-w-[44px] px-2 rounded-md flex items-center justify-center text-[10px] font-bold tracking-wider select-none"
+    style={{ background: bg, color: fg, fontStyle: italic ? "italic" : "normal" }}
+  >
+    {label}
+  </div>
+);
+
+const PaymentFlags = () => (
+  <div className="flex flex-wrap gap-1.5">
+    <PaymentFlag label="VISA" bg="#1a1f71" italic />
+    <PaymentFlag label="MC" bg="#ffffff" fg="#000" />
+    <PaymentFlag label="AMEX" bg="#006fcf" />
+    <PaymentFlag label="PayPal" bg="#003087" />
+    <PaymentFlag label=" Pay" bg="#000000" />
+    <PaymentFlag label="G Pay" bg="#ffffff" fg="#5f6368" />
+    <PaymentFlag label="DINERS" bg="#0079be" />
+    <PaymentFlag label="DISC" bg="#ff6000" />
+  </div>
+);
+
+/* ========== FOOTER ========== */
+const TRUST = [
+  { icon: Truck, title: "Free Worldwide Shipping", text: "On every order, no minimums." },
+  { icon: RotateCcw, title: "30-Day Free Returns", text: "Simple exchanges or refund." },
+  { icon: ShieldCheck, title: "2-Year Warranty", text: "Craftsmanship guaranteed." },
+  { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
+];
+
+export const MaisonFooter = () => (
+  <footer id="footer" className="bg-neutral-950 text-neutral-300">
+    {/* Trust strip */}
+    <div className="border-b border-white/10">
+      <div className="container mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+        {TRUST.map((t, i) => (
+          <div key={i} className="flex items-start gap-3 py-6 px-3 md:px-6">
+            <t.icon className="w-5 h-5 shrink-0 text-white mt-0.5" strokeWidth={1.3} />
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.15em] font-medium text-white">{t.title}</p>
+              <p className="text-[10px] text-neutral-400 mt-0.5">{t.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Newsletter */}
+    <div className="border-b border-white/10">
+      <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Newsletter</p>
+          <h3 className="font-serif text-2xl lg:text-3xl text-white leading-tight">Stay close to the Maison.</h3>
+          <p className="text-sm text-neutral-400 mt-3 max-w-md">Receive first access to new arrivals, private events and campaigns.</p>
+        </div>
+        <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
+          <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 outline-none py-2" />
+          <button className="text-[11px] uppercase tracking-[0.25em] text-white hover:opacity-70">Subscribe →</button>
+        </form>
+      </div>
+    </div>
+
+    {/* Columns */}
+    <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
+      <div className="col-span-2 md:col-span-1">
+        <img src={logoWhite} alt="Panthari" className="h-10 w-auto object-contain" />
+        <p className="text-xs text-neutral-400 mt-5 leading-relaxed">
+          Timeless leather goods designed with intention. A quiet approach to luxury.
+        </p>
+        <div className="flex items-center gap-2 mt-5">
+          <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-white text-white" />)}</div>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">4.9 · 12,431 reviews</span>
+        </div>
+      </div>
+
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Client Care</h4>
+        <ul className="space-y-2.5 text-xs text-neutral-400">
+          <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
+          <li><Link to="/policies/shipping" className="hover:text-white">Shipping</Link></li>
+          <li><Link to="/policies/returns" className="hover:text-white">Returns & Exchanges</Link></li>
+          <li><Link to="/refund-request" className="hover:text-white">Refund Request</Link></li>
+          <li><a href="mailto:support@panthari-oficial.com" className="hover:text-white">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">The Maison</h4>
+        <ul className="space-y-2.5 text-xs text-neutral-400">
+          <li><a href="/#house" className="hover:text-white">Our Story</a></li>
+          <li><a href="/#craft" className="hover:text-white">Craftsmanship</a></li>
+          <li><a href="/#press" className="hover:text-white">Journal</a></li>
+          <li><a href="#" className="hover:text-white">Boutiques</a></li>
+          <li><a href="#" className="hover:text-white">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
+        <ul className="space-y-2.5 text-xs text-neutral-400">
+          <li><Link to="/chanel-25-mini" className="hover:text-white">Chanel 25 Mini</Link></li>
+          <li><a href="/#featured" className="hover:text-white">Featured Bags</a></li>
+          <li><a href="/#categories" className="hover:text-white">Categories</a></li>
+          <li><Link to="/chanel-25-mini" className="hover:text-white">New In</Link></li>
+          <li><Link to="/chanel-25-mini" className="hover:text-white">Icons</Link></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
+        <ul className="space-y-2.5 text-xs text-neutral-400">
+          <li><Link to="/policies/privacy" className="hover:text-white">Privacy Policy</Link></li>
+          <li><Link to="/policies/terms" className="hover:text-white">Terms of Service</Link></li>
+          <li><Link to="/policies/shipping" className="hover:text-white">Shipping Policy</Link></li>
+          <li><Link to="/policies/returns" className="hover:text-white">Return Policy</Link></li>
+          <li><a href="#" className="hover:text-white">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Payment + trust seals row */}
+    <div className="border-t border-white/10">
+      <div className="container mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div className="flex items-center gap-3 flex-wrap">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-500">We accept</span>
+          <PaymentFlags />
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-neutral-400 border border-white/15 rounded-full px-3 py-1.5">
+            <Lock className="w-3 h-3" /> SSL Secured
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-neutral-400 border border-white/15 rounded-full px-3 py-1.5">
+            <Award className="w-3 h-3" /> Verified Store
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Copyright */}
+    <div className="border-t border-white/10">
+      <div className="container mx-auto px-6 lg:px-10 py-5 text-center">
+        <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© 2026 Panthari. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+);

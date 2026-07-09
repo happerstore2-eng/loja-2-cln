@@ -1,9 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Search, User, Heart, Menu, X, Star, ChevronLeft, ChevronRight, Instagram, Facebook, Youtube, Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
-import { CartDrawer } from "@/components/CartDrawer";
-import logoBlack from "@/assets/logo-black.png";
-import logoWhite from "@/assets/logo-white.png";
+import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
+import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
 import bagBlack from "@/assets/luxe-bag/bag-black.jpg";
@@ -17,195 +15,25 @@ import ugc3 from "@/assets/luxe-bag/ugc-3.jpg";
 import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
+import chanelBag from "@/assets/chanel25black/bag-main.png";
 
-/* ============================ TOP BAR ============================ */
-const TopBar = () => {
-  const msgs = [
-    "Complimentary shipping on every order",
-    "Free 30-day returns worldwide",
-    "New arrivals — Summer Collection",
-  ];
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % msgs.length), 4000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase">
-      <div className="container mx-auto flex items-center justify-center h-9 px-4">
-        <span className="opacity-90">{msgs[i]}</span>
-      </div>
-    </div>
-  );
-};
-
-/* ============================ HEADER (Chanel-style) ============================ */
-const MaisonHeader = () => {
-  const [open, setOpen] = useState(false);
-  const NAV = [
-    { l: "New In", h: "/luxe-bag" },
-    { l: "Handbags", h: "/luxe-bag" },
-    { l: "Icons", h: "/luxe-bag" },
-    { l: "The Maison", h: "#house" },
-    { l: "Journal", h: "#press" },
-    { l: "Contact", h: "#footer" },
-  ];
-  return (
-    <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-      {/* Row 1: icons + wordmark centered */}
-      <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
-        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-
-        <div className="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.2em]">
-          <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
-        </div>
-
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
-        </Link>
-
-        <div className="flex items-center gap-5">
-          <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
-          <button aria-label="Account" className="hover:opacity-60"><User className="w-5 h-5" /></button>
-          <CartDrawer />
-        </div>
-      </div>
-
-      {/* Row 2: category nav */}
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11 text-[11px] uppercase tracking-[0.22em]">
-        {NAV.map((n) => (
-          <a key={n.l} href={n.h} className="hover:opacity-60 transition-opacity">{n.l}</a>
-        ))}
-      </nav>
-
-      {open && (
-        <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
-          {NAV.map((n) => (
-            <a key={n.l} href={n.h} onClick={() => setOpen(false)} className="block text-sm uppercase tracking-[0.2em]">{n.l}</a>
-          ))}
-        </div>
-      )}
-    </header>
-  );
-};
-
-/* ============================ FOOTER ============================ */
-const MaisonFooter = () => (
-  <footer id="footer" className="bg-neutral-950 text-neutral-300">
-    {/* Newsletter */}
-    <div className="border-b border-white/10">
-      <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Newsletter</p>
-          <h3 className="font-serif text-2xl lg:text-3xl text-white leading-tight">
-            Stay close to the Maison.
-          </h3>
-          <p className="text-sm text-neutral-400 mt-3 max-w-md">Receive first access to new arrivals, private events and campaigns.</p>
-        </div>
-        <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
-          <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 outline-none py-2" />
-          <button className="text-[11px] uppercase tracking-[0.25em] text-white hover:opacity-70">Subscribe →</button>
-        </form>
-      </div>
-    </div>
-
-    {/* Columns */}
-    <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
-      <div className="col-span-2 md:col-span-1">
-        <img src={logoWhite} alt="Panthari" className="h-10 w-auto object-contain" />
-        <p className="text-xs text-neutral-400 mt-5 leading-relaxed">
-          Timeless leather goods designed in Paris and crafted with intention. A quiet approach to luxury.
-        </p>
-        <div className="flex gap-3 mt-5">
-          {[Instagram, Facebook, Youtube].map((I, i) => (
-            <a key={i} href="#" className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition">
-              <I className="w-3.5 h-3.5" />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Client Care</h4>
-        <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
-          <li><Link to="/policies/shipping" className="hover:text-white">Shipping</Link></li>
-          <li><Link to="/policies/returns" className="hover:text-white">Returns & Exchanges</Link></li>
-          <li><Link to="/refund-request" className="hover:text-white">Refund Request</Link></li>
-          <li><a href="#faq" className="hover:text-white">FAQ</a></li>
-          <li><a href="mailto:support@maison-paris.com" className="hover:text-white">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">The Maison</h4>
-        <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><a href="#house" className="hover:text-white">Our Story</a></li>
-          <li><a href="#craft" className="hover:text-white">Craftsmanship</a></li>
-          <li><a href="#press" className="hover:text-white">Journal</a></li>
-          <li><a href="#" className="hover:text-white">Boutiques</a></li>
-          <li><a href="#" className="hover:text-white">Careers</a></li>
-          <li><a href="#" className="hover:text-white">Sustainability</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
-        <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/luxe-bag" className="hover:text-white">New In</Link></li>
-          <li><Link to="/luxe-bag" className="hover:text-white">Handbags</Link></li>
-          <li><Link to="/luxe-bag" className="hover:text-white">Icons</Link></li>
-          <li><Link to="/luxe-bag" className="hover:text-white">Small Leather Goods</Link></li>
-          <li><Link to="/luxe-bag" className="hover:text-white">Gifts</Link></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
-        <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/policies/privacy" className="hover:text-white">Privacy Policy</Link></li>
-          <li><Link to="/policies/terms" className="hover:text-white">Terms of Service</Link></li>
-          <li><Link to="/policies/shipping" className="hover:text-white">Shipping Policy</Link></li>
-          <li><Link to="/policies/returns" className="hover:text-white">Return Policy</Link></li>
-          <li><a href="#" className="hover:text-white">Cookies</a></li>
-        </ul>
-      </div>
-    </div>
-
-    {/* Bottom bar */}
-    <div className="border-t border-white/10">
-      <div className="container mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] tracking-[0.2em] uppercase text-neutral-500">
-        <p>© 2026 Maison Paris. All rights reserved.</p>
-        <div className="flex items-center gap-3">
-          <span>We accept:</span>
-          <span className="px-2 py-1 bg-white/10 rounded text-[9px] text-white">VISA</span>
-          <span className="px-2 py-1 bg-white/10 rounded text-[9px] text-white">MC</span>
-          <span className="px-2 py-1 bg-white/10 rounded text-[9px] text-white">AMEX</span>
-          <span className="px-2 py-1 bg-white/10 rounded text-[9px] text-white">PAYPAL</span>
-          <span className="px-2 py-1 bg-white/10 rounded text-[9px] text-white">APPLE PAY</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-);
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES = [
-  { name: "Handbags", image: bagBlack },
-  { name: "Totes", image: bagTan },
-  { name: "Crossbody", image: bagIvory },
-  { name: "Clutches", image: bagBlack },
+  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
+  { name: "Totes", image: bagTan, href: "/chanel-25-mini" },
+  { name: "Crossbody", image: bagIvory, href: "/chanel-25-mini" },
+  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS = [
-  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack },
-  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan },
-  { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory },
-  { name: "Soirée Clutch", tag: "Limited", price: 219, compare: 590, image: bagBlack },
+  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
+  { name: "Le Quilted Mini", tag: "Signature", price: 249, compare: 690, image: bagBlack, href: "/chanel-25-mini" },
+  { name: "L'Atelier Tote", tag: "New In", price: 289, compare: 720, image: bagTan, href: "/chanel-25-mini" },
+  { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory, href: "/chanel-25-mini" },
 ];
+
 
 /* ============================ UGC TESTIMONIAL CAROUSEL ============================ */
 const UGC = [
@@ -291,7 +119,7 @@ const Index = () => {
                   A quiet edit of leather goods — timeless silhouettes, crafted with intention in our European atelier.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <Link to="/luxe-bag" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
+                  <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
                     Discover <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <a href="#featured" className="inline-flex items-center gap-2 border border-white text-white text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:bg-white hover:text-black transition">
@@ -319,14 +147,14 @@ const Index = () => {
         </section>
 
         {/* CATEGORIES */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
+        <section id="categories" className="container mx-auto px-6 lg:px-10 py-20">
           <div className="text-center mb-12">
             <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Explore</p>
             <h2 className="font-serif text-3xl lg:text-5xl tracking-tight">Shop by Category</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {CATEGORIES.map((c) => (
-              <Link to="/luxe-bag" key={c.name} className="group block">
+              <Link to="/chanel-25-mini" key={c.name} className="group block">
                 <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
                   <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
                 </div>
@@ -360,13 +188,13 @@ const Index = () => {
               <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight">Featured Bags</h2>
             </div>
-            <Link to="/luxe-bag" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
+            <Link to="/chanel-25-mini" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {BAGS.map((b) => (
-              <Link to="/luxe-bag" key={b.name} className="group block">
+              <Link to="/chanel-25-mini" key={b.name} className="group block">
                 <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
                   <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
@@ -396,7 +224,7 @@ const Index = () => {
               <p className="text-sm text-neutral-600 mb-8 leading-relaxed">
                 Every bag begins with a single hide, chosen and cut by our master leather artisans. From the first stitch to the final polish, our pieces pass through more than forty hands before reaching yours.
               </p>
-              <Link to="/luxe-bag" className="inline-flex items-center gap-2 border border-black text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:bg-black hover:text-white transition">
+              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 border border-black text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:bg-black hover:text-white transition">
                 Explore Craftsmanship <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -424,7 +252,7 @@ const Index = () => {
             <div className="text-white max-w-xl">
               <p className="text-[10px] uppercase tracking-[0.5em] opacity-80 mb-4">Campaign · Summer</p>
               <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-6 leading-tight">A signature you carry with you.</h2>
-              <Link to="/luxe-bag" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
+              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
                 Shop the Story <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -455,7 +283,7 @@ const Index = () => {
             <div className="max-w-lg text-white">
               <p className="text-[10px] uppercase tracking-[0.5em] mb-4 opacity-80">The Street</p>
               <h2 className="font-serif text-4xl lg:text-5xl tracking-tight mb-6 leading-tight">Style, quietly.</h2>
-              <Link to="/luxe-bag" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:opacity-90 transition">
+              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:opacity-90 transition">
                 Shop the Look <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -483,7 +311,7 @@ const Index = () => {
             <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
             <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
-            <Link to="/luxe-bag" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
+            <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
               Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
