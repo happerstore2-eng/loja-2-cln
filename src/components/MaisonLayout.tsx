@@ -8,9 +8,7 @@ import logoWhite from "@/assets/logo-white.png";
 /* ========== TOP BAR ========== */
 export const TopBar = () => {
   const msgs = [
-    "Complimentary shipping on every order",
-    "Free 30-day returns worldwide",
-    "New arrivals — Summer Collection",
+    "Add a second bag to your order and receive an exclusive gift",
   ];
   const [i, setI] = useState(0);
   useEffect(() => {
