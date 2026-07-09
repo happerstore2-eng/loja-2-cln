@@ -145,7 +145,6 @@ const Chanel25MiniPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <TopBar />
       <MaisonHeader />
 
       {/* Hero / Product */}

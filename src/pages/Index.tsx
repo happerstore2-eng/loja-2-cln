@@ -146,7 +146,6 @@ const EDIT = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-white text-black">
-      <TopBar />
       <MaisonHeader />
 
       <main>
