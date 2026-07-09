@@ -151,7 +151,7 @@ const CoachTabbyPage = () => {
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">$249</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-red-100 text-red-700 px-2 py-1 rounded">−48% Off</span>
+            
           </div>
           <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
 
