@@ -5,7 +5,6 @@ import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
-import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
@@ -190,13 +189,20 @@ const Index = () => {
           </div>
         </section>
 
-        {/* PROMO — GIFT ON SECOND BAG */}
+        {/* PROMO — BENEFITS + GIFT */}
         <section className="bg-black text-white">
-          <div className="container mx-auto px-6 lg:px-10 py-5 flex items-center justify-center gap-3 text-center">
-            <Gift className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-            <p className="text-[11px] md:text-xs uppercase tracking-[0.25em] leading-tight">
-              On your second bag — receive an exclusive gift.
-            </p>
+          <div className="container mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
+            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
+              <Truck className="w-3.5 h-3.5" strokeWidth={1.5} /> Free Shipping
+            </span>
+            <span className="hidden md:inline text-white/30">·</span>
+            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} /> 30-Day Returns
+            </span>
+            <span className="hidden md:inline text-white/30">·</span>
+            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> On Your Second Bag — Receive an Exclusive Gift
+            </span>
           </div>
         </section>
 
@@ -324,8 +330,6 @@ const Index = () => {
           </div>
         </section>
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
         {/* LIFESTYLE BANNER */}
         <section className="relative h-[480px] md:h-[600px] overflow-hidden">
