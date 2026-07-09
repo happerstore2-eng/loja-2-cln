@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { buildLuxuryCheckoutUrl, type LuxuryProductKey } from "@/lib/luxuryCheckout";
+import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
