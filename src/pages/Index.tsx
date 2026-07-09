@@ -200,50 +200,6 @@ const Index = () => {
           </div>
         </section>
 
-        {/* TRUSTPILOT RATING */}
-        <section className="bg-white border-b border-black/5">
-          <div className="container mx-auto px-6 lg:px-10 py-5 flex items-center justify-center">
-            <img src={trustpilotBanner.url} alt="Panthari is rated Excellent on Trustpilot based on 14,598 reviews" className="max-h-14 md:max-h-16 w-auto object-contain" loading="lazy" />
-          </div>
-        </section>
-
-        {/* CATEGORIES */}
-        <section id="categories" className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="text-center mb-12">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Explore</p>
-            <h2 className="font-serif text-3xl lg:text-5xl tracking-tight">Shop by Category</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {CATEGORIES.map((c) => (
-              <div key={c.name} className="group block">
-                <Link to={c.href} className="block">
-                  <div className="aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">
-                    <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[900ms]" loading="lazy" />
-                  </div>
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-serif text-lg tracking-tight">{c.name}</h3>
-                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-                  </div>
-                </Link>
-                <AddToCartButton productKey={c.key} name={c.productName} image={c.image} price={c.price} compare={c.compare} className="w-full" />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* EDITORIAL STATEMENT */}
-        <section id="house" className="bg-neutral-50 border-y border-black/5">
-          <div className="container mx-auto px-6 lg:px-10 py-24 text-center max-w-3xl">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-5">Panthari</p>
-            <h2 className="font-serif text-3xl lg:text-5xl leading-tight tracking-tight mb-6">
-              A wardrobe of icons —<br />quiet, refined, enduring.
-            </h2>
-            <p className="text-sm text-neutral-600 leading-relaxed mb-3">
-              We design bags the way jewelry is made: slowly, with precision, and with the certainty that they will still feel modern in ten years.
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-neutral-500 mt-6">— Established in Paris</p>
-          </div>
-        </section>
 
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 py-20">
