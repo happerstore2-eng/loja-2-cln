@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift } from 'lucide-react';
+import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
+import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 
 export const LuxuryCartDrawer = () => {
-  const { items, isOpen, setIsOpen, updateQty, removeItem } = useLuxuryCart();
+  const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const compareTotal = items.reduce((s, i) => s + i.compare * i.qty, 0);
   const savings = Math.max(0, compareTotal - subtotal);
+
+  const inCartKeys = new Set(items.map((i) => i.key));
+  const upsells = LUXURY_BAGS.filter((b) => !inCartKeys.has(b.key));
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
@@ -55,7 +59,7 @@ export const LuxuryCartDrawer = () => {
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
             <h2 className="text-[11px] uppercase tracking-[0.3em]">
-              Your Bag {itemCount > 0 && <span className="text-neutral-500">({itemCount})</span>}
+              Your Cart {itemCount > 0 && <span className="text-neutral-500">({itemCount})</span>}
             </h2>
           </div>
           <button onClick={() => setIsOpen(false)} aria-label="Close" className="p-1 -mr-1 hover:opacity-60">
@@ -63,22 +67,12 @@ export const LuxuryCartDrawer = () => {
           </button>
         </header>
 
-        {/* FREE SHIPPING STRIP */}
-        {items.length > 0 && (
-          <div className="bg-neutral-50 border-b border-black/5 px-5 py-2.5 flex items-center justify-center gap-2">
-            <Truck className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-700">
-              Complimentary Shipping Unlocked
-            </p>
-          </div>
-        )}
-
         {/* ITEMS */}
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-center px-8 gap-4">
+            <div className="flex flex-col items-center justify-center py-16 text-center px-8 gap-4">
               <ShoppingBag className="w-12 h-12 text-neutral-300" strokeWidth={1} />
-              <p className="text-sm text-neutral-500">Your bag is empty.</p>
+              <p className="text-sm text-neutral-500">Your cart is empty.</p>
               <button
                 onClick={() => setIsOpen(false)}
                 className="mt-1 text-[10px] uppercase tracking-[0.3em] border border-black px-6 py-3 hover:bg-black hover:text-white transition"
@@ -147,6 +141,49 @@ export const LuxuryCartDrawer = () => {
               })}
             </ul>
           )}
+
+          {/* UPSELLS */}
+          {items.length > 0 && upsells.length > 0 && (
+            <div className="border-t border-black/10 px-5 py-5 bg-neutral-50">
+              <div className="flex items-center gap-2 mb-4">
+                <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <p className="text-[10px] uppercase tracking-[0.25em] font-semibold">You May Also Love</p>
+              </div>
+              <ul className="space-y-3">
+                {upsells.map((b) => {
+                  const savedPct = Math.round(((b.compare - b.price) / b.compare) * 100);
+                  return (
+                    <li key={b.key} className="flex gap-3 bg-white p-3 rounded-sm border border-black/5">
+                      <div className="w-16 h-16 bg-neutral-100 shrink-0 overflow-hidden rounded-sm">
+                        <img src={b.image} alt={b.name} className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                          <p className="font-serif text-xs leading-tight line-clamp-2">{b.name}</p>
+                          <div className="flex items-baseline gap-1.5 mt-1">
+                            <span className="text-xs font-semibold">${b.price}</span>
+                            <span className="text-[10px] text-neutral-400 line-through">${b.compare}</span>
+                            {savedPct > 0 && (
+                              <span className="text-[8px] uppercase tracking-[0.1em] font-bold text-green-700">−{savedPct}%</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() =>
+                          addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
+                        }
+                        aria-label={`Add ${b.name} to cart`}
+                        className="self-center shrink-0 inline-flex items-center gap-1 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-3 py-2 hover:bg-neutral-800 transition"
+                      >
+                        <PlusIcon className="w-3 h-3" /> Add
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* FOOTER */}
@@ -181,7 +218,6 @@ export const LuxuryCartDrawer = () => {
               <p className="text-[10px] text-neutral-500">Taxes & shipping calculated at checkout.</p>
             </div>
 
-            {/* Chanel-style CTA */}
             <button
               onClick={handleCheckout}
               disabled={loading}
@@ -195,7 +231,6 @@ export const LuxuryCartDrawer = () => {
               <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
             </div>
 
-            {/* Trust row */}
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-black/10">
               <div className="text-center">
                 <Truck className="w-4 h-4 mx-auto mb-1" strokeWidth={1.3} />
