@@ -6,6 +6,7 @@ export interface LuxuryCartItem {
   name: string;
   image: string;
   price: number;
+  compare: number;
   qty: number;
 }
 
