@@ -25,9 +25,6 @@ const REVIEWS = [
 
 const PRICE_USD = 280;
 
-const LUXURY_BRANDS = [
-  "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
-];
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "The monogram canvas is coated to perfection and the vachetta leather trim will patina beautifully over time. Genuinely impressed." },
@@ -219,20 +216,6 @@ const LvNeverfullNoirPage = () => {
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
             To make room for our upcoming collection, the final units of the Neverfull MM Empreinte in Noir are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
           </p>
-        </div>
-      </section>
-
-
-      <section className="border-y border-border bg-secondary/30 py-8 overflow-hidden">
-        <p className="text-center text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">
-          Among the world's most coveted houses
-        </p>
-        <div className="relative w-full overflow-hidden">
-          <div className="flex items-center gap-10 sm:gap-16 animate-scroll-brands whitespace-nowrap" style={{ width: `${LUXURY_BRANDS.length * 2 * 200}px` }}>
-            {[...LUXURY_BRANDS, ...LUXURY_BRANDS].map((b, i) => (
-              <span key={i} className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.25em] text-foreground/70">{b}</span>
-            ))}
-          </div>
         </div>
       </section>
 

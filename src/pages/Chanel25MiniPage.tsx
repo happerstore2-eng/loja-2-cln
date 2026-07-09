@@ -40,9 +40,6 @@ const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 const PRICE_USD = 249;
 
-const LUXURY_BRANDS = [
-  "CHANEL", "GUCCI", "LOUIS VUITTON", "PRADA", "DIOR", "HERMÈS", "FENDI", "CELINE", "SAINT LAURENT", "BOTTEGA VENETA", "VALENTINO", "BALENCIAGA",
-];
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the chain, the weight in your hand — it feels like the real thing. I've owned designer bags and this holds up beautifully." },
@@ -283,20 +280,6 @@ const Chanel25MiniPage = () => {
       </section>
 
       {/* Luxury brands marquee */}
-      <section className="border-y border-border bg-secondary/30 py-8 overflow-hidden">
-        <p className="text-center text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">
-          Among the world's most coveted houses
-        </p>
-        <div className="relative w-full overflow-hidden">
-          <div className="flex items-center gap-10 sm:gap-16 animate-scroll-brands whitespace-nowrap" style={{ width: `${LUXURY_BRANDS.length * 2 * 200}px` }}>
-            {[...LUXURY_BRANDS, ...LUXURY_BRANDS].map((b, i) => (
-              <span key={i} className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-[0.25em] text-foreground/70">
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Detail */}
       <section className="py-12 lg:py-20">
