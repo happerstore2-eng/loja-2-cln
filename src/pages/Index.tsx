@@ -147,7 +147,7 @@ const Index = () => {
         </section>
 
         {/* CATEGORIES */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
+        <section id="categories" className="container mx-auto px-6 lg:px-10 py-20">
           <div className="text-center mb-12">
             <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Explore</p>
             <h2 className="font-serif text-3xl lg:text-5xl tracking-tight">Shop by Category</h2>
