@@ -1,0 +1,86 @@
+import { supabase } from '@/integrations/supabase/client';
+
+export type LuxuryProductKey =
+  | 'lv-neverfull-gm'
+  | 'lv-neverfull-noir'
+  | 'lv-boulogne'
+  | 'chanel-25-mini'
+  | 'coach-tabby-20';
+
+export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
+  { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
+  { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
+  { key: 'lv-boulogne', label: 'LV Monogram Boulogne' },
+  { key: 'chanel-25-mini', label: 'Chanel 25 Mini' },
+  { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
+];
+
+type ActiveConfig = {
+  id: string;
+  name: string;
+  domain: string;
+  variants: Record<string, string>;
+};
+
+// Fallback = current hardcoded checkout so pages keep working if no config saved yet.
+const FALLBACK: ActiveConfig = {
+  id: 'fallback',
+  name: 'Fallback',
+  domain: 'pantharioficialus.com',
+  variants: {
+    'lv-neverfull-gm': '59638507339857',
+    'lv-neverfull-noir': '59638507339857',
+    'lv-boulogne': '59638507339857',
+    'chanel-25-mini': '59638507339857',
+    'coach-tabby-20': '59638507339857',
+  },
+};
+
+let cache: { config: ActiveConfig; at: number } | null = null;
+let inflight: Promise<ActiveConfig> | null = null;
+const TTL_MS = 60_000;
+
+export async function getActiveLuxuryConfig(): Promise<ActiveConfig> {
+  if (cache && Date.now() - cache.at < TTL_MS) return cache.config;
+  if (inflight) return inflight;
+  inflight = (async () => {
+    try {
+      const { data, error } = await supabase.rpc('get_active_checkout_config');
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      const cfg: ActiveConfig = row
+        ? {
+            id: row.id,
+            name: row.name,
+            domain: row.domain,
+            variants: (row.variants as Record<string, string>) || {},
+          }
+        : FALLBACK;
+      cache = { config: cfg, at: Date.now() };
+      return cfg;
+    } catch (e) {
+      console.warn('[luxuryCheckout] falling back:', e);
+      cache = { config: FALLBACK, at: Date.now() };
+      return FALLBACK;
+    } finally {
+      inflight = null;
+    }
+  })();
+  return inflight;
+}
+
+export function invalidateLuxuryCheckoutCache() {
+  cache = null;
+}
+
+export async function buildLuxuryCheckoutUrl(
+  productKey: LuxuryProductKey,
+  qty: number,
+  currency?: string,
+): Promise<string> {
+  const cfg = await getActiveLuxuryConfig();
+  const variantId = cfg.variants[productKey] || FALLBACK.variants[productKey];
+  const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const base = `https://${domain}/cart/${variantId}:${qty}?checkout`;
+  return currency ? `${base}&currency=${currency}` : base;
+}

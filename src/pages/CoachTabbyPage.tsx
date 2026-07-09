@@ -119,9 +119,9 @@ const CoachTabbyPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = () => {
-    const base = `https://pantharioficialus.com/cart/59638507339857:${qty}?checkout`;
-    const url = useLocalized ? `${base}&currency=${displayCurrency}` : base;
+  const handleBuy = async () => {
+    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
+    const url = await buildLuxuryCheckoutUrl('coach-tabby-20', qty, useLocalized ? displayCurrency : undefined);
     window.location.href = url;
   };
 
