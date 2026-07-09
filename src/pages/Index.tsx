@@ -31,7 +31,7 @@ const CATEGORIES = [
 /* ============================ FEATURED BAGS ============================ */
 const BAGS = [
   { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
-  { name: "LV Neverfull GM · Beige", tag: "New In", price: 289, compare: 2190, image: lvBag.url, href: "/lv-neverfull-gm" },
+  { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm" },
   { name: "Coach Tabby Shoulder 20", tag: "−48% Off", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20" },
   { name: "Cloud Pouch Ivory", tag: "Icon", price: 259, compare: 680, image: bagIvory, href: "/chanel-25-mini" },
 ];
