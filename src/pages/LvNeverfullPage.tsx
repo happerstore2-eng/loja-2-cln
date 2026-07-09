@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Gift } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -182,21 +182,6 @@ const LvNeverfullPage = () => {
             </div>
           </div>
 
-          <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
-            <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border flex items-center justify-center">
-              <Gift className="w-7 h-7" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <Gift className="w-3.5 h-3.5" />
-                <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Included Free</p>
-              </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">Matching Removable Pouch</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                Signature Neverfull zip pouch — attaches inside via the interior D-ring.
-              </p>
-            </div>
-          </div>
 
           <button
             onClick={handleBuy}
@@ -237,15 +222,6 @@ const LvNeverfullPage = () => {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {PRESS_PHOTOS.map((src, i) => (
-            <div key={i} className="aspect-square bg-secondary/30 rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="border-y border-border bg-secondary/30 py-8 overflow-hidden">
         <p className="text-center text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">
@@ -286,7 +262,7 @@ const LvNeverfullPage = () => {
       <section className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customer Reviews</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
             <div className="flex items-center justify-center gap-2 mt-3">
               <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />)}</div>
@@ -297,7 +273,6 @@ const LvNeverfullPage = () => {
           <div className="space-y-6 mt-8">
             {REVIEWS.map((r, i) => (
               <div key={i} className="bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <img src={r.image} alt={`${r.name} with Neverfull GM`} loading="lazy" className="w-full aspect-square sm:aspect-[4/3] object-cover" />
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-base font-bold">{r.name}</p>
