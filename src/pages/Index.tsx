@@ -107,7 +107,7 @@ const Index = () => {
         {/* HERO */}
         <section className="relative">
           <div className="relative w-full h-[75vh] md:h-[88vh] max-h-[900px] overflow-hidden">
-            <img src={hero} alt="Maison editorial" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={hero} alt="Panthari editorial" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent md:bg-gradient-to-r md:from-black/40 md:via-transparent" />
             <div className="relative container mx-auto px-6 lg:px-10 h-full flex items-end pb-16 md:items-center md:pb-0">
               <div className="max-w-xl text-white">
@@ -170,7 +170,7 @@ const Index = () => {
         {/* EDITORIAL STATEMENT */}
         <section id="house" className="bg-neutral-50 border-y border-black/5">
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center max-w-3xl">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-5">The Maison</p>
+            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-5">Panthari</p>
             <h2 className="font-serif text-3xl lg:text-5xl leading-tight tracking-tight mb-6">
               A wardrobe of icons —<br />quiet, refined, enduring.
             </h2>
@@ -199,7 +199,7 @@ const Index = () => {
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
                   <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Maison Paris</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
                 <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1">{b.name}</h3>
                 <div className="flex items-center gap-2 text-sm">
                   <span className="font-medium">${b.price}</span>
@@ -269,7 +269,7 @@ const Index = () => {
               </h2>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] text-neutral-500">
-              #MaisonParis
+              #Panthari
             </div>
           </div>
           <UgcCarousel />
