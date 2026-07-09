@@ -19,13 +19,14 @@ import chanelBag from "@/assets/chanel25black/bag-main.png";
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
 import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
 import coachBag from "@/assets/coach-tabby/bag-main.png.asset.json";
+import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES = [
   { name: "Handbags", image: chanelBag, href: "/chanel-25-mini" },
   { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm" },
-  { name: "Shoulder", image: coachBag.url, href: "/coach-tabby-20" },
+  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne" },
   { name: "Clutches", image: bagBlack, href: "/chanel-25-mini" },
 ];
 
@@ -34,6 +35,7 @@ const BAGS = [
   { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini" },
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm" },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir" },
+  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne" },
   { name: "Coach Tabby Shoulder 20", tag: "−48% Off", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20" },
 ];
 
