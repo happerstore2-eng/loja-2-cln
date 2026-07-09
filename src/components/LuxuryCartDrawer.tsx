@@ -49,7 +49,7 @@ export const LuxuryCartDrawer = () => {
         />
       )}
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-white z-[100] shadow-2xl transform transition-transform duration-300 flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[88%] max-w-md bg-white z-[100] shadow-2xl transform transition-transform duration-300 flex flex-col ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-hidden={!isOpen}
