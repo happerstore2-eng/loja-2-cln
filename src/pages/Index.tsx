@@ -196,7 +196,8 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {BAGS.map((b) => (
-              <Link to="/chanel-25-mini" key={b.name} className="group block">
+              <Link to={b.href} key={b.name} className="group block">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1 sr-only">{b.name}</p>
                 <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
                   <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
