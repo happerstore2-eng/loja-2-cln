@@ -27,11 +27,11 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
-const CATEGORIES: { name: string; image: string; href: string; key: LuxuryProductKey; price: number }[] = [
-  { name: "Handbags", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
-  { name: "Totes", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210 },
-  { name: "Shoulder", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190 },
-  { name: "Clutches", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249 },
+const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
+  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
+  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249, compare: 6900 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
@@ -49,6 +49,7 @@ const AddToCartButton = ({
   name,
   image,
   price,
+  compare,
   className = "",
   label = "Add to Cart",
 }: {
@@ -56,6 +57,7 @@ const AddToCartButton = ({
   name: string;
   image: string;
   price: number;
+  compare: number;
   className?: string;
   label?: string;
 }) => {
@@ -63,7 +65,7 @@ const AddToCartButton = ({
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem({ key: productKey, name, image, price });
+    addItem({ key: productKey, name, image, price, compare });
   };
   return (
     <button
