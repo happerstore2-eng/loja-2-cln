@@ -82,27 +82,22 @@ Deno.serve(async (req) => {
     const now = new Date();
     const fecha = now.toLocaleString("es-CO", { timeZone: "America/Bogota" });
     const identificador = `FS_${fecha}`;
-    const nota = `Color: ${String(body.color)} · Talla: ${String(body.talla)}`;
 
-    const row = [
-      identificador,
-      String(body.nombres).trim().slice(0, 100),
-      String(body.apellidos ?? "").trim().slice(0, 100),
-      "",
-      String(body.telefono).slice(0, 40),
-      String(body.direccion).slice(0, 300),
-      String(body.departamento).slice(0, 80),
-      String(body.ciudad).slice(0, 80),
-      PRODUCT_ID,
-      String(body.variantId).slice(0, 60),
-      cantidad,
-      unitPrice,
-      "",
-      "",
-      "SI",
-      nota.slice(0, 300),
-      String(body.email ?? "").slice(0, 160),
-    ];
+    // Detect "2-pair" bundle: client sends a second variant with its own color/talla.
+    const hasSecond =
+      cantidad >= 2 &&
+      body?.secondVariantId &&
+      String(body.secondVariantId).trim().length > 0;
+
+    type Pair = { color: string; talla: string; variantId: string; qty: number; label: string };
+    const pairs: Pair[] = hasSecond
+      ? [
+          { color: String(body.color), talla: String(body.talla), variantId: String(body.variantId), qty: 1, label: "Par 1/2" },
+          { color: String(body.secondColor ?? body.color), talla: String(body.secondTalla ?? body.talla), variantId: String(body.secondVariantId), qty: 1, label: "Par 2/2" },
+        ]
+      : [
+          { color: String(body.color), talla: String(body.talla), variantId: String(body.variantId), qty: cantidad, label: "" },
+        ];
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     const GS_KEY = Deno.env.get("GOOGLE_SHEETS_API_KEY");
@@ -112,6 +107,35 @@ Deno.serve(async (req) => {
       });
     }
 
+    const rows = pairs.map((p, i) => {
+      const rowId = pairs.length > 1 ? `${identificador}_${i + 1}` : identificador;
+      const nota = (p.label ? `${p.label} · ` : "") + `Color: ${p.color} · Talla: ${p.talla}`;
+      return {
+        rowId,
+        nota,
+        pair: p,
+        values: [
+          rowId,
+          String(body.nombres).trim().slice(0, 100),
+          String(body.apellidos ?? "").trim().slice(0, 100),
+          "",
+          String(body.telefono).slice(0, 40),
+          String(body.direccion).slice(0, 300),
+          String(body.departamento).slice(0, 80),
+          String(body.ciudad).slice(0, 80),
+          PRODUCT_ID,
+          p.variantId.slice(0, 60),
+          p.qty,
+          unitPrice,
+          "",
+          "",
+          "SI",
+          nota.slice(0, 300),
+          String(body.email ?? "").slice(0, 160),
+        ],
+      };
+    });
+
     const url = `https://connector-gateway.lovable.dev/google_sheets/v4/spreadsheets/${SPREADSHEET_ID}/values/${SHEET_NAME}!A:Q:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
     const res = await fetch(url, {
       method: "POST",
@@ -120,7 +144,7 @@ Deno.serve(async (req) => {
         "X-Connection-Api-Key": GS_KEY,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ values: [row] }),
+      body: JSON.stringify({ values: rows.map(r => r.values) }),
     });
 
     if (!res.ok) {
@@ -131,37 +155,42 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Forward to external orders API + Mastershop (fire-and-forget, never blocks the response)
-    const normalized = {
-      source: "cloud-6-co",
-      identificador,
-      fecha,
-      product_id: PRODUCT_ID,
-      variant_id: String(body.variantId),
-      product_name: "Cloud 6",
-      color: String(body.color),
-      talla: String(body.talla),
-      cantidad,
-      unit_price: unitPrice,
-      total: unitPrice * cantidad,
-      currency: "COP",
-      customer: {
-        nombres: String(body.nombres).trim(),
-        apellidos: String(body.apellidos ?? "").trim(),
-        telefono: String(body.telefono),
-        email: String(body.email ?? ""),
-      },
-      shipping: {
-        direccion: String(body.direccion),
-        ciudad: String(body.ciudad),
-        departamento: String(body.departamento),
-        pais: "CO",
-      },
-      nota,
-    };
-    await Promise.all([forwardOrder(normalized), forwardToMastershop(normalized)]);
+    // Forward one normalized order per pair (Mastershop requires unique id_order).
+    const forwards: Promise<unknown>[] = [];
+    for (const r of rows) {
+      const normalized = {
+        source: "cloud-6-co",
+        identificador: r.rowId,
+        fecha,
+        product_id: PRODUCT_ID,
+        variant_id: r.pair.variantId,
+        product_name: "Cloud 6",
+        color: r.pair.color,
+        talla: r.pair.talla,
+        cantidad: r.pair.qty,
+        unit_price: unitPrice,
+        total: unitPrice * r.pair.qty,
+        currency: "COP",
+        customer: {
+          nombres: String(body.nombres).trim(),
+          apellidos: String(body.apellidos ?? "").trim(),
+          telefono: String(body.telefono),
+          email: String(body.email ?? ""),
+        },
+        shipping: {
+          direccion: String(body.direccion),
+          ciudad: String(body.ciudad),
+          departamento: String(body.departamento),
+          pais: "CO",
+        },
+        nota: r.nota,
+      };
+      forwards.push(forwardOrder(normalized), forwardToMastershop(normalized));
+    }
+    await Promise.all(forwards);
 
-    return new Response(JSON.stringify({ ok: true, total: unitPrice * cantidad }), {
+    const totalUnits = pairs.reduce((s, p) => s + p.qty, 0);
+    return new Response(JSON.stringify({ ok: true, total: unitPrice * totalUnits, split: pairs.length }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
