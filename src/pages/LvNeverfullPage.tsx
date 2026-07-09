@@ -166,7 +166,7 @@ const LvNeverfullPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">LOUIS VUITTON</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Neverfull GM Monogram · Beige Lining</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Louis Vuitton Neverfull GM Monogram · Beige Lining</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             The iconic tote in coated Monogram canvas with natural cowhide trim and a warm beige interior lining. Effortless, spacious, and eternally elegant.
           </p>
