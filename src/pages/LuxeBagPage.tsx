@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { Link } from "react-router-dom";
 import { Check, ShieldCheck, Truck, CreditCard, Star, Lock, ChevronDown, Clock, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -235,7 +236,7 @@ const LuxeBagPage = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
-            <div className="text-center"><Truck className="w-4 h-4 mx-auto mb-1" /><p className="text-[10px] uppercase tracking-wider">Free Shipping</p></div>
+            <div className="text-center"><Truck className="w-4 h-4 mx-auto mb-1" /><p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p></div>
             <div className="text-center"><RefreshCw className="w-4 h-4 mx-auto mb-1" /><p className="text-[10px] uppercase tracking-wider">30-Day Returns</p></div>
             <div className="text-center"><ShieldCheck className="w-4 h-4 mx-auto mb-1" /><p className="text-[10px] uppercase tracking-wider">Secure Payment</p></div>
           </div>
