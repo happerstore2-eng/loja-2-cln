@@ -48,15 +48,8 @@ const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = { CAD: 289, EUR: 
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const fixedPrice = REGIONAL_PRICES[code];
-  let converted: number;
-  if (fixedPrice !== undefined) {
-    converted = amountUsd * (fixedPrice / PRICE_USD);
-    converted = converted > 1000 ? Math.round(converted / 100) * 100 : Math.round(converted);
-  } else {
-    converted = amountUsd * info.rate;
-  }
-  if (code !== 'USD') converted = converted * 1.10;
+  const markup = code === 'USD' ? 1 : 1.10;
+  const converted = amountUsd * info.rate * markup;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 
