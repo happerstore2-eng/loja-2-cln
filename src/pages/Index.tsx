@@ -150,6 +150,8 @@ const EDIT = [
 
 /* ============================ INDEX ============================ */
 const Index = () => {
+  const currency = useLocaleStore((s) => s.currency);
+  const fmt = (usd: number) => formatPrice(usd, currency);
   return (
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
@@ -193,8 +195,8 @@ const Index = () => {
                   Order the iconic Chanel 25 Mini and receive a pair of signature earrings — complimentary with your kit.
                 </p>
                 <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
-                  <span className="font-medium text-2xl">$249</span>
-                  <span className="text-neutral-400 line-through">$6,900</span>
+                  <span className="font-medium text-2xl">{fmt(249)}</span>
+                  <span className="text-neutral-400 line-through">{fmt(6900)}</span>
                 </div>
                 <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
                   Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
@@ -230,8 +232,8 @@ const Index = () => {
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
-                    <span className="font-medium">${b.price}</span>
-                    <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
+                    <span className="font-medium">{fmt(b.price)}</span>
+                    <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
                 <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full mt-auto" />
