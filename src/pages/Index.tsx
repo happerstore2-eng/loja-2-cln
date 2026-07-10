@@ -184,22 +184,22 @@ const Index = () => {
             <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
             <span>Add a second bag to your order and receive an exclusive gift.</span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
             {BAGS.map((b) => (
-              <div key={b.name} className="group block">
-                <Link to={b.href} className="block">
+              <div key={b.name} className="group flex flex-col h-full">
+                <Link to={b.href} className="flex flex-col flex-1">
                   <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
                     <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]" loading="lazy" />
                     <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
-                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1">{b.name}</h3>
+                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
                     <span className="font-medium">${b.price}</span>
                     <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
                   </div>
                 </Link>
-                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full" />
+                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full mt-auto" />
               </div>
             ))}
           </div>
