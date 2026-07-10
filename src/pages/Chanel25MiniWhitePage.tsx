@@ -100,10 +100,13 @@ const Chanel25MiniWhitePage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = async () => {
-    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini-white', qty, displayCurrency !== 'USD' ? displayCurrency : undefined);
-    window.location.href = url;
+  const addToLuxuryCart = useLuxuryCart((st) => st.addItem);
+  const handleBuy = () => {
+    const bag = LUXURY_BAGS.find((b) => b.key === 'chanel-25-mini-white');
+    if (!bag) return;
+    for (let i = 0; i < qty; i++) {
+      addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+    }
   };
 
   return (
