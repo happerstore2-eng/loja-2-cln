@@ -276,7 +276,7 @@ const CloudMaxPage = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={loading}
-                  className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
+                  className="bg-[#16a34a] text-white hover:bg-[#15803d] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>

@@ -234,7 +234,7 @@ const BodyLiftProPage = () => {
             {/* CTA */}
             <button
               onClick={handleAddToCart}
-              className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              className="bg-[#16a34a] text-white hover:bg-[#15803d] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
               ADD TO CART — {fp.price}
             </button>

@@ -247,7 +247,7 @@ const CelluLiftPage = () => {
             <button
               onClick={handleAddToCart}
               style={{ backgroundColor: ACCENT, boxShadow: `0 10px 30px -10px ${ACCENT}80` }}
-              className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              className="bg-[#16a34a] text-white hover:bg-[#15803d] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
               ADD TO CART — {fp.price}
             </button>

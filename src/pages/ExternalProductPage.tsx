@@ -165,7 +165,7 @@ const ExternalProductPage = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant}
-                  className="bg-[#16a34a] text-black hover:bg-[#15803d] btn-primary w-full flex items-center justify-center gap-2"
+                  className="bg-[#16a34a] text-white hover:bg-[#15803d] btn-primary w-full flex items-center justify-center gap-2"
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
                 </button>

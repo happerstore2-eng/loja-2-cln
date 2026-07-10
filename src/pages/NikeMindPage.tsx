@@ -191,7 +191,7 @@ const NikeMindPage = () => {
                   <button
                     onClick={() => handleAddToCart(idx)}
                     disabled={loadingIdx === idx}
-                    className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl font-bold text-[12px] sm:text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.12)] sm:shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
+                    className="bg-[#16a34a] text-white hover:bg-[#15803d] w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl font-bold text-[12px] sm:text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.12)] sm:shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -228,7 +228,7 @@ const NikeMindPage = () => {
               Shop the Collection
             </a>
 
-            <a href="#reviews" className="bg-[#16a34a] text-black hover:bg-[#15803d] inline-flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-full mb-10 transition-colors cursor-pointer">
+            <a href="#reviews" className="bg-[#16a34a] text-white hover:bg-[#15803d] inline-flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-full mb-10 transition-colors cursor-pointer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <span>4.9 · 8,392 reviews</span>
             </a>
