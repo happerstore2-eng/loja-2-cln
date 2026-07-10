@@ -17,6 +17,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'chanel-25-mini', label: 'Chanel 25 Mini' },
   { key: 'chanel-25-mini-white', label: 'Chanel 25 Mini · White' },
   { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
+  { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
 ];
 
