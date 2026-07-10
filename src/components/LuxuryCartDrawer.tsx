@@ -3,14 +3,21 @@ import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldChe
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
+import { useLocaleStore } from '@/stores/localeStore';
+import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
+  const currency = useLocaleStore((s) => s.currency);
+  const info = currencies[currency];
+  const fmt = (usd: number) => formatPrice(usd, currency);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const compareTotal = items.reduce((s, i) => s + i.compare * i.qty, 0);
   const savings = Math.max(0, compareTotal - subtotal);
+  const subtotalLocal = convertPrice(subtotal, currency);
+  const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
   const upsells = LUXURY_BAGS.filter((b) => !inCartKeys.has(b.key));
@@ -105,9 +112,9 @@ export const LuxuryCartDrawer = () => {
                       </div>
 
                       <div className="flex items-baseline gap-2 mb-3 mt-1.5">
-                        <span className="text-sm font-semibold">${i.price}</span>
+                        <span className="text-sm font-semibold">{fmt(i.price)}</span>
                         {i.compare > i.price && (
-                          <span className="text-xs text-neutral-400 line-through">${i.compare}</span>
+                          <span className="text-xs text-neutral-400 line-through">{fmt(i.compare)}</span>
                         )}
                       </div>
 
@@ -177,8 +184,8 @@ export const LuxuryCartDrawer = () => {
                       </div>
                       <p className="font-serif text-xs leading-tight line-clamp-2 min-h-[2rem]">{b.name}</p>
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
-                        <span className="text-xs font-semibold">${b.price}</span>
-                        <span className="text-[10px] text-neutral-400 line-through">${b.compare}</span>
+                        <span className="text-xs font-semibold">{fmt(b.price)}</span>
+                        <span className="text-[10px] text-neutral-400 line-through">{fmt(b.compare)}</span>
                       </div>
 
                       <button
@@ -216,9 +223,9 @@ export const LuxuryCartDrawer = () => {
                 <span className="uppercase tracking-[0.2em] text-[11px] text-neutral-600">Subtotal</span>
                 <div className="flex items-baseline gap-2">
                   {compareTotal > subtotal && (
-                    <span className="text-xs text-neutral-400 line-through">${compareTotal.toFixed(2)}</span>
+                    <span className="text-xs text-neutral-400 line-through">{info.symbol}{compareTotalLocal.toFixed(info.decimals)}</span>
                   )}
-                  <span className="text-lg font-semibold">${subtotal.toFixed(2)}</span>
+                  <span className="text-lg font-semibold">{info.symbol}{subtotalLocal.toFixed(info.decimals)}</span>
                 </div>
               </div>
             </div>
@@ -229,7 +236,7 @@ export const LuxuryCartDrawer = () => {
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Secure Checkout — ${subtotal.toFixed(2)}
+              Secure Checkout — {info.symbol}{subtotalLocal.toFixed(info.decimals)}
             </button>
 
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">

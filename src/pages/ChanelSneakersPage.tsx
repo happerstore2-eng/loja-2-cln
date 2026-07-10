@@ -68,6 +68,7 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   } else {
     converted = amountUsd * info.rate;
   }
+  if (code !== 'USD') converted = converted * 1.10;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 
