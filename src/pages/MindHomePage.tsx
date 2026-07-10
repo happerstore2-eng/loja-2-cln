@@ -64,7 +64,7 @@ const MindHomePage = () => {
                 </div>
                 <Link
                   to="/nike-mind-001/shop"
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] text-xs font-bold px-4 py-2 rounded-full"
+                  className="bg-[#16a34a] text-black hover:bg-[#15803d] text-xs font-bold px-4 py-2 rounded-full"
                 >
                   Shop
                 </Link>
