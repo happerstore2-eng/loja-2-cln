@@ -13,7 +13,7 @@ import bagSide from "@/assets/coach-tabby/bag-2-uploaded.png";
 import bagInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import bagDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
 
-const IMAGES = [bagMain.url, bagSide, bagInterior.url, bagDetail.url];
+const IMAGES = [bagMain, bagSide, bagInterior.url, bagDetail.url];
 
 
 const REVIEWS = [
