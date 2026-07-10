@@ -223,9 +223,9 @@ export const LuxuryCartDrawer = () => {
                 <span className="uppercase tracking-[0.2em] text-[11px] text-neutral-600">Subtotal</span>
                 <div className="flex items-baseline gap-2">
                   {compareTotal > subtotal && (
-                    <span className="text-xs text-neutral-400 line-through">${compareTotal.toFixed(2)}</span>
+                    <span className="text-xs text-neutral-400 line-through">{info.symbol}{compareTotalLocal.toFixed(info.decimals)}</span>
                   )}
-                  <span className="text-lg font-semibold">${subtotal.toFixed(2)}</span>
+                  <span className="text-lg font-semibold">{info.symbol}{subtotalLocal.toFixed(info.decimals)}</span>
                 </div>
               </div>
             </div>
