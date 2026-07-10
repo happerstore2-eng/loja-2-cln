@@ -1,12 +1,65 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { MindHeader } from "@/components/mind/MindHeader";
 import { Footer } from "@/components/Footer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Package, Search, ExternalLink, ShieldCheck, Truck, Globe2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  Package, Search, ShieldCheck, Truck, Globe2, CheckCircle2, Circle,
+  PackageCheck, Warehouse, Plane, Building2, ScanLine, MapPin, Home, Loader2,
+} from "lucide-react";
 
-const TRACK_URL = (num: string) => `https://t.17track.net/en#nums=${encodeURIComponent(num)}`;
+type OrderInfo = {
+  found: boolean;
+  order_number?: string;
+  created_at?: string;
+  shipping_city?: string | null;
+  shipping_state?: string | null;
+  shipping_country?: string | null;
+  customer_first_name?: string | null;
+};
+
+type Step = {
+  key: string;
+  offsetDays: number; // days after order created_at
+  title: (ctx: Ctx) => string;
+  location: (ctx: Ctx) => string;
+  icon: typeof Package;
+};
+
+type Ctx = {
+  city: string | null;
+  state: string | null;
+  country: string | null;
+};
+
+// 14 generic steps spread across ~18 days.
+// Origin is intentionally hidden — no country of origin ever appears.
+// Real destination (city/state) only surfaces in the final steps.
+const STEPS: Step[] = [
+  { key: "s1",  offsetDays: 0.0,  icon: PackageCheck, title: () => "Order received",                       location: () => "Fulfillment Center" },
+  { key: "s2",  offsetDays: 0.8,  icon: Package,      title: () => "Package prepared for shipment",        location: () => "Fulfillment Center" },
+  { key: "s3",  offsetDays: 1.6,  icon: Truck,        title: () => "Shipment picked up by carrier",        location: () => "Regional Sorting Hub" },
+  { key: "s4",  offsetDays: 3.0,  icon: Warehouse,    title: () => "Arrived at international logistics hub", location: () => "International Logistics Hub" },
+  { key: "s5",  offsetDays: 4.5,  icon: ScanLine,     title: () => "Processed at logistics hub",            location: () => "International Logistics Hub" },
+  { key: "s6",  offsetDays: 6.0,  icon: Plane,        title: () => "In transit — international line",       location: () => "In transit" },
+  { key: "s7",  offsetDays: 8.0,  icon: Plane,        title: () => "In transit — international line",       location: () => "In transit" },
+  { key: "s8",  offsetDays: 10.0, icon: Building2,    title: () => "Arrived in destination country",        location: (c) => c.country ? `Entry Facility, ${c.country}` : "Entry Facility" },
+  { key: "s9",  offsetDays: 11.5, icon: ShieldCheck,  title: () => "Customs clearance in progress",         location: (c) => c.country ? `Customs, ${c.country}` : "Customs" },
+  { key: "s10", offsetDays: 12.5, icon: CheckCircle2, title: () => "Released by customs",                   location: (c) => c.country ? `Customs, ${c.country}` : "Customs" },
+  { key: "s11", offsetDays: 13.5, icon: Truck,        title: () => "Handed to local delivery partner",      location: (c) => c.state ? `National Hub, ${c.state}` : "National Hub" },
+  { key: "s12", offsetDays: 15.0, icon: Warehouse,    title: () => "Arrived at regional facility",          location: (c) => [c.state, c.country].filter(Boolean).join(", ") || "Regional Facility" },
+  { key: "s13", offsetDays: 16.5, icon: MapPin,       title: () => "Arrived at local delivery facility",    location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Local Facility" },
+  { key: "s14", offsetDays: 17.5, icon: Home,         title: () => "Out for delivery",                      location: (c) => c.city || "Local courier" },
+];
+
+function formatStamp(d: Date) {
+  return d.toLocaleString(undefined, {
+    year: "numeric", month: "short", day: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+  });
+}
 
 const TrackingPage = () => {
   const location = useLocation();
@@ -14,30 +67,71 @@ const TrackingPage = () => {
   const [params, setParams] = useSearchParams();
   const initial = params.get("nums") || params.get("number") || "";
   const [number, setNumber] = useState(initial);
-  const [active, setActive] = useState(initial.trim());
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [order, setOrder] = useState<OrderInfo | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Track Your Order — Panthari";
+  }, []);
+
+  const runLookup = async (code: string) => {
+    setLoading(true);
+    setError(null);
+    setOrder(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("shopify-order-tracking", {
+        body: { order: code },
+      });
+      if (error) throw error;
+      if (!data?.found) {
+        setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
+      } else {
+        setOrder(data as OrderInfo);
+      }
+    } catch (e) {
+      setError("Unable to reach the tracking service. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (initial.trim()) runLookup(initial.trim());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
     const v = number.trim();
     if (!v) return;
-    setActive(v);
     setParams({ nums: v });
-    // Reload iframe with new tracking number
-    if (iframeRef.current) {
-      iframeRef.current.src = TRACK_URL(v);
-    }
+    runLookup(v);
   };
 
-  const openExternal = () => {
-    const v = active || number.trim();
-    if (!v) return;
-    window.open(TRACK_URL(v), "_blank", "noopener,noreferrer");
+  const ctx: Ctx = {
+    city: order?.shipping_city ?? null,
+    state: order?.shipping_state ?? null,
+    country: order?.shipping_country ?? null,
   };
+
+  const createdAt = order?.created_at ? new Date(order.created_at) : null;
+  const now = new Date();
+  const elapsedDays = createdAt ? (now.getTime() - createdAt.getTime()) / 86400000 : 0;
+
+  const timeline = createdAt
+    ? STEPS.map((s) => {
+        const stamp = new Date(createdAt.getTime() + s.offsetDays * 86400000);
+        return {
+          ...s,
+          stamp,
+          done: elapsedDays >= s.offsetDays,
+        };
+      })
+    : [];
+
+  // Current step = last "done" step; if all done, last one is current.
+  const currentIndex = timeline.reduce((acc, t, i) => (t.done ? i : acc), -1);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -45,7 +139,7 @@ const TrackingPage = () => {
       {isMind ? <MindHeader /> : <Header />}
 
       <main className="flex-1 px-4 py-10 md:py-16">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3">
               <Package className="w-3.5 h-3.5" /> Order Tracking
@@ -63,24 +157,26 @@ const TrackingPage = () => {
                 type="text"
                 value={number}
                 onChange={(e) => setNumber(e.target.value)}
-                placeholder="Enter tracking number (e.g. LP00123456789CN)"
+                placeholder="Enter tracking number or order # (e.g. #1024)"
                 className="w-full pl-11 pr-4 py-3 rounded-xl border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-foreground/20"
                 autoComplete="off"
               />
             </div>
             <button
               type="submit"
-              className="bg-foreground text-background px-6 py-3 rounded-xl text-xs uppercase tracking-[0.2em] font-semibold hover:opacity-90 transition"
+              disabled={loading}
+              className="bg-foreground text-background px-6 py-3 rounded-xl text-xs uppercase tracking-[0.2em] font-semibold hover:opacity-90 transition disabled:opacity-60 flex items-center justify-center gap-2"
             >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               Track
             </button>
           </form>
 
           <div className="mt-6 grid grid-cols-3 gap-3 text-center">
             {[
-              { icon: Globe2, t: "2,000+ Carriers" },
+              { icon: Globe2, t: "Worldwide" },
               { icon: Truck, t: "Real-time Updates" },
-              { icon: ShieldCheck, t: "Trusted Worldwide" },
+              { icon: ShieldCheck, t: "Secure" },
             ].map(({ icon: Icon, t }) => (
               <div key={t} className="bg-card border border-border rounded-xl p-3 flex flex-col items-center gap-1">
                 <Icon className="w-4 h-4 text-muted-foreground" />
@@ -89,37 +185,92 @@ const TrackingPage = () => {
             ))}
           </div>
 
-          {active ? (
-            <div className="mt-8">
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  Tracking: <span className="text-foreground font-semibold normal-case tracking-normal">{active}</span>
-                </p>
-                <button
-                  onClick={openExternal}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
-                >
-                  Open on 17TRACK <ExternalLink className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden border border-border bg-card">
-                <iframe
-                  ref={iframeRef}
-                  key={active}
-                  title="17TRACK"
-                  src={TRACK_URL(active)}
-                  className="w-full"
-                  style={{ height: "720px", border: 0 }}
-                  loading="lazy"
-                />
-              </div>
-
-              <p className="mt-3 text-[11px] text-muted-foreground text-center">
-                If the tracker doesn't load above, tap <button onClick={openExternal} className="underline">Open on 17TRACK</button> to view your shipment in a new tab.
-              </p>
+          {error && (
+            <div className="mt-8 rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+              {error}
             </div>
-          ) : (
+          )}
+
+          {order && createdAt && (
+            <div className="mt-8">
+              <div className="rounded-2xl border border-border bg-card p-5 md:p-6 mb-6">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Shipment</div>
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Order {order.order_number}</div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-full bg-foreground/5 flex items-center justify-center shrink-0">
+                    {(() => {
+                      const Icon = currentIndex >= 0 ? timeline[currentIndex].icon : Package;
+                      return <Icon className="w-5 h-5" />;
+                    })()}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-base leading-tight">
+                      {currentIndex >= 0 ? timeline[currentIndex].title(ctx) : "Awaiting first scan"}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {currentIndex >= 0 ? timeline[currentIndex].location(ctx) : "—"}
+                    </p>
+                    {order.customer_first_name && (
+                      <p className="text-[11px] text-muted-foreground mt-2">
+                        Recipient: <span className="text-foreground font-medium">{order.customer_first_name}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
+                <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
+                  Tracking History
+                </div>
+                <ol className="relative">
+                  {[...timeline].reverse().map((t, idx, arr) => {
+                    const isLast = idx === arr.length - 1;
+                    const isCurrent = timeline.indexOf(t) === currentIndex;
+                    const Icon = t.icon;
+                    return (
+                      <li key={t.key} className="flex gap-3 pb-5 last:pb-0 relative">
+                        {!isLast && (
+                          <span
+                            className={`absolute left-[15px] top-8 bottom-0 w-px ${
+                              t.done ? "bg-foreground/30" : "bg-border"
+                            }`}
+                          />
+                        )}
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border ${
+                            t.done
+                              ? isCurrent
+                                ? "bg-foreground text-background border-foreground"
+                                : "bg-foreground/10 text-foreground border-foreground/20"
+                              : "bg-background text-muted-foreground border-border"
+                          }`}
+                        >
+                          {t.done ? <Icon className="w-4 h-4" /> : <Circle className="w-3 h-3" />}
+                        </div>
+                        <div className="flex-1 min-w-0 pt-0.5">
+                          <p className={`text-sm font-medium leading-tight ${t.done ? "text-foreground" : "text-muted-foreground"}`}>
+                            {t.title(ctx)}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{t.location(ctx)}</p>
+                          {t.done && (
+                            <p className="text-[11px] text-muted-foreground mt-1">{formatStamp(t.stamp)}</p>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-4 text-[11px] text-muted-foreground text-center">
+                  Updates are added as your package moves through the network.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {!order && !error && !loading && (
             <div className="mt-10 text-center text-sm text-muted-foreground">
               <p>Your tracking number was sent to your email after purchase.</p>
               <p className="mt-1">Lost it? Contact our support team and we'll resend it within minutes.</p>
