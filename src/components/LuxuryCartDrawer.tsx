@@ -9,10 +9,15 @@ import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
+  const currency = useLocaleStore((s) => s.currency);
+  const info = currencies[currency];
+  const fmt = (usd: number) => formatPrice(usd, currency);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const compareTotal = items.reduce((s, i) => s + i.compare * i.qty, 0);
   const savings = Math.max(0, compareTotal - subtotal);
+  const subtotalLocal = convertPrice(subtotal, currency);
+  const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
   const upsells = LUXURY_BAGS.filter((b) => !inCartKeys.has(b.key));
