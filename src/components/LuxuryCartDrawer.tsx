@@ -112,9 +112,9 @@ export const LuxuryCartDrawer = () => {
                       </div>
 
                       <div className="flex items-baseline gap-2 mb-3 mt-1.5">
-                        <span className="text-sm font-semibold">${i.price}</span>
+                        <span className="text-sm font-semibold">{fmt(i.price)}</span>
                         {i.compare > i.price && (
-                          <span className="text-xs text-neutral-400 line-through">${i.compare}</span>
+                          <span className="text-xs text-neutral-400 line-through">{fmt(i.compare)}</span>
                         )}
                       </div>
 
