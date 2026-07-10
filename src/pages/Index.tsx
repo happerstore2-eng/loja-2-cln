@@ -174,6 +174,35 @@ const Index = () => {
         {/* LUXURY BRANDS MARQUEE */}
         <LuxuryBrandsMarquee />
 
+        {/* CHANEL KIT + GIFT PROMO */}
+        <section className="bg-neutral-50">
+          <Link to="/chanel-25-mini-cart" className="block">
+            <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="relative aspect-square bg-white overflow-hidden">
+                <img src={chanelKitBag} alt="Chanel 25 Mini" className="w-full h-full object-contain p-6" loading="lazy" />
+                <img src={chanelEarrings} alt="Free earrings gift" className="absolute bottom-4 right-4 w-24 sm:w-32 md:w-40 h-auto object-contain drop-shadow-xl" loading="lazy" />
+                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
+                  <Gift className="w-3 h-3" /> Free Gift Included
+                </span>
+              </div>
+              <div className="text-center md:text-left">
+                <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Exclusive Kit</p>
+                <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-4">Chanel 25 Mini + Gift</h2>
+                <p className="text-sm text-neutral-600 leading-relaxed mb-6 max-w-md md:max-w-none mx-auto">
+                  Order the iconic Chanel 25 Mini and receive a pair of signature earrings — complimentary with your kit.
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
+                  <span className="font-medium text-2xl">$249</span>
+                  <span className="text-neutral-400 line-through">$6,900</span>
+                </div>
+                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
+                  Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </section>
+
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
