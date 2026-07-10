@@ -3,8 +3,6 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Gift, Lo
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
@@ -89,7 +87,7 @@ const Chanel25MiniCartPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const displayCurrency: CurrencyCode = localeCurrency;
-  const addItem = useLuxuryCart((s) => s.addItem);
+  const useLocalized = (['CAD', 'EUR', 'AUD', 'NZD'] as CurrencyCode[]).includes(localeCurrency);
 
   useEffect(() => {
     const onScroll = () => {
@@ -107,11 +105,12 @@ const Chanel25MiniCartPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleAdd = () => {
-    for (let i = 0; i < qty; i++) {
-      addItem({ key: 'chanel-25-mini', name: 'Chanel 25 Mini', image: bagMain, price: PRICE_USD, compare: COMPARE_USD });
-    }
+  const handleAdd = async () => {
+    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, useLocalized ? displayCurrency : undefined);
+    window.location.href = url;
   };
+
 
   return (
     <div className="min-h-screen bg-background text-foreground">
