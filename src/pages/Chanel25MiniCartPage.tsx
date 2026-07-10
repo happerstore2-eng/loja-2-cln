@@ -4,7 +4,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import bagMainV2 from "@/assets/chanel25black/bag-hero-new.png.asset.json";
+import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
