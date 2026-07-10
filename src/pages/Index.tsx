@@ -38,11 +38,11 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 ];
 
 /* ============================ FEATURED BAGS ============================ */
-const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey }[] = [
+const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean }[] = [
   { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini" },
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir" },
-  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
+  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true },
   { name: "Coach Tabby Shoulder 20", tag: "Bestseller", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20", key: "coach-tabby-20" },
 ];
 
