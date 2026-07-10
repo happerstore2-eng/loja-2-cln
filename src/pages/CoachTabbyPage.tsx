@@ -152,7 +152,6 @@ const CoachTabbyPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
             
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
 
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
