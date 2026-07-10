@@ -79,6 +79,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/nike-mind-002": NikeMind002Page,
   "/cellulift": CelluLiftPage,
   "/cellulift-jp": CelluLiftJPPage,
+  "/bags": BagsCollectionPage,
   "/chanel-25-mini": Chanel25MiniPage,
   "/lv-neverfull-gm": LvNeverfullPage,
   "/lv-neverfull-noir": LvNeverfullNoirPage,
