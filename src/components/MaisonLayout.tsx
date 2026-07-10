@@ -7,18 +7,17 @@ import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
 export const TopBar = () => {
-  const msgs = [
-    "Add a second bag to your order and receive an exclusive gift",
-  ];
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % msgs.length), 4000);
-    return () => clearInterval(t);
-  }, []);
+  const message = "On Your Second Bag — Receive an Exclusive Gift";
+  const items = Array.from({ length: 12 });
   return (
-    <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase">
-      <div className="container mx-auto flex items-center justify-center h-9 px-4">
-        <span className="opacity-90">{msgs[i]}</span>
+    <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase overflow-hidden">
+      <style>{`@keyframes panthari-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}`}</style>
+      <div className="flex whitespace-nowrap h-9 items-center" style={{ animation: "panthari-marquee 40s linear infinite", width: "max-content" }}>
+        {items.map((_, i) => (
+          <span key={i} className="px-8 opacity-90 flex items-center gap-2">
+            <span aria-hidden>✦</span> {message}
+          </span>
+        ))}
       </div>
     </div>
   );
