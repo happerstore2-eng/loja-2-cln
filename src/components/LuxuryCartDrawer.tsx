@@ -3,6 +3,8 @@ import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldChe
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
+import { useLocaleStore } from '@/stores/localeStore';
+import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
