@@ -172,7 +172,7 @@ const CoachTabbyPage = () => {
 
           <button
             onClick={handleBuy}
-            className="bg-[#16a34a] text-white hover:bg-[#15803d] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-[#338850] text-white hover:bg-[#2a6d40] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
           </button>
@@ -311,7 +311,7 @@ const CoachTabbyPage = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Adjustable crossbody strap included with every order.</p>
           <button
             onClick={handleBuy}
-            className="bg-[#16a34a] text-white hover:bg-[#15803d] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className="bg-[#338850] text-white hover:bg-[#2a6d40] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> SECURE CHECKOUT
           </button>
@@ -330,7 +330,7 @@ const CoachTabbyPage = () => {
             </div>
             <button
               onClick={handleBuy}
-              className="bg-[#16a34a] text-white hover:bg-[#15803d] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className="bg-[#338850] text-white hover:bg-[#2a6d40] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
             </button>
