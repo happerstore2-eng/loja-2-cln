@@ -32,15 +32,15 @@ import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
   { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
   { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey }[] = [
-  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini", key: "chanel-25-mini" },
+  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini" },
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm" },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir" },
   { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne" },
@@ -154,7 +154,7 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative">
-          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
+          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
             <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
           </Link>
         </section>
@@ -212,7 +212,7 @@ const Index = () => {
 
         {/* SPLIT — craft */}
         <section id="craft">
-          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
+          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
             <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
           </Link>
         </section>
