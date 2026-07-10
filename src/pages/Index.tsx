@@ -23,6 +23,7 @@ import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
 import chanelBag from "@/assets/chanel25black/bag-2.png";
 import chanelWhiteBag from "@/assets/chanel25white/bag-main.png.asset.json";
+import chanelSilverBag from "@/assets/chanel25silver/bag-main.png.asset.json";
 import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
