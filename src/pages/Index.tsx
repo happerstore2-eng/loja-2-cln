@@ -154,7 +154,7 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative">
-          <Link to="/chanel-25-mini" className="block w-full">
+          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
             <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
           </Link>
         </section>
@@ -209,7 +209,7 @@ const Index = () => {
 
         {/* SPLIT — craft */}
         <section id="craft">
-          <Link to="/chanel-25-mini" className="block w-full">
+          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
             <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
           </Link>
         </section>
