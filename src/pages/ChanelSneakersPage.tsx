@@ -98,7 +98,7 @@ const ChanelSneakersPage = () => {
   const [loading, setLoading] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
-  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+  const displayCurrency: CurrencyCode = localeCurrency;
   const addItem = useCartStore((s) => s.addItem);
 
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
