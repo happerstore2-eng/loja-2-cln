@@ -58,12 +58,12 @@ export const YouMayAlsoLikeCarousel = ({
             to={b.href}
             className="snap-start shrink-0 w-[180px] sm:w-[220px] group"
           >
-            <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden">
+            <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
               <img
                 src={b.image}
                 alt={b.name}
                 loading="lazy"
-                className={`w-full h-full ${b.contain ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-105`}
+                className={`${b.key === "chanel-25-mini-burgundy" ? "w-[112%] h-[112%] object-contain" : b.key === "chanel-25-mini-white" ? "w-[106%] h-[106%] object-contain" : "w-full h-full"} ${b.contain ? "object-contain p-3" : "object-cover"} transition-transform duration-500 group-hover:scale-105`}
               />
             </div>
             <p className="font-serif text-sm sm:text-base leading-tight mt-3 line-clamp-2 min-h-[2.5rem]">
