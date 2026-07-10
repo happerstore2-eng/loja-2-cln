@@ -25,6 +25,8 @@ import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
 import coachBag from "@/assets/coach-tabby/bag-main.png.asset.json";
 import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
+import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
+import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
