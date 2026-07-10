@@ -46,7 +46,7 @@ const BagsCollectionPage = () => {
                     e.preventDefault();
                     addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare });
                   }}
-                  className="w-full mt-auto inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition"
+                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   Add to Cart
