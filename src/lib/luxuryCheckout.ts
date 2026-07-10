@@ -37,6 +37,7 @@ const FALLBACK: ActiveConfig = {
     'lv-boulogne': '59638507339857',
     'chanel-25-mini': '59638507339857',
     'chanel-25-mini-white': '59638507339857',
+    'chanel-25-mini-silver': '59638507339857',
     'coach-tabby-20': '59638507339857',
   },
 };
