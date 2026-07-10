@@ -20,7 +20,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagMain, bag2, bag1, bag4];
+const IMAGES = [bag2, bag1, bag4];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected here in New York." },
@@ -163,19 +163,8 @@ const Chanel25MiniCartPage = () => {
             </div>
           </div>
 
-          <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
-            <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
-              <img src={earrings} alt="Free CHANEL CC Earrings" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <Gift className="w-3.5 h-3.5" />
-                <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
-              </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">CHANEL CC Crystal Earrings</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">Complimentary with every bag — today only.</p>
-            </div>
-          </div>
+
+
 
           <button
             onClick={handleAdd}
