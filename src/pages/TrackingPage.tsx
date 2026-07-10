@@ -51,9 +51,6 @@ const TrackingPage = () => {
               <Package className="w-3.5 h-3.5" /> Order Tracking
             </div>
             <h1 className="font-display text-3xl md:text-5xl tracking-tight mb-3">TRACK YOUR ORDER</h1>
-            <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-              Enter your tracking number to see live updates powered by 17TRACK — the global standard for parcel tracking across 2,000+ carriers worldwide.
-            </p>
           </div>
 
           <form
