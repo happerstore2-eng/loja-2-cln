@@ -227,8 +227,6 @@ const Index = () => {
           </div>
         </section>
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
 
         {/* FINAL CTA */}
