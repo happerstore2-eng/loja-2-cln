@@ -170,6 +170,9 @@ const Index = () => {
         </section>
 
 
+        {/* LUXURY BRANDS MARQUEE */}
+        <LuxuryBrandsMarquee />
+
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 py-20">
           <div className="flex items-end justify-between mb-6">
