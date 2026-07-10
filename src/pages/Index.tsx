@@ -22,6 +22,7 @@ import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
 import chanelBag from "@/assets/chanel25black/bag-2.png";
+import chanelWhiteBag from "@/assets/chanel25white/bag-main.png.asset.json";
 import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
@@ -43,7 +44,7 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean }[] = [
-  
+  { name: "Chanel 25 Mini · White", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true },
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true },
