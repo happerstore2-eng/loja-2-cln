@@ -30,7 +30,7 @@ const BagsCollectionPage = () => {
                       src={b.image}
                       alt={b.name}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]"
+                      className={`w-full h-full ${b.contain ? "object-contain p-4" : "object-cover"} group-hover:scale-[1.03] transition-transform duration-[900ms]`}
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
