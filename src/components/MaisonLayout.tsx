@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, User, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star } from "lucide-react";
-import { CartDrawer } from "@/components/CartDrawer";
+import { Search, User, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 
@@ -24,17 +24,48 @@ export const TopBar = () => {
 };
 
 /* ========== HEADER (Chanel-style) ========== */
-const NAV = [
+const NAV: { l: string; h: string; to?: string }[] = [
+  { l: "Home", h: "/", to: "/" },
+  { l: "All Bags", h: "/bags", to: "/bags" },
   { l: "New In", h: "/#featured" },
-  { l: "Handbags", h: "/chanel-25-mini" },
-  { l: "Icons", h: "/chanel-25-mini" },
-  { l: "Panthari", h: "/#house" },
+  { l: "Handbags", h: "/bags", to: "/bags" },
+  { l: "Icons", h: "/chanel-25-mini-cart", to: "/chanel-25-mini-cart" },
   { l: "Journal", h: "/#press" },
   { l: "Contact", h: "/#footer" },
 ];
 
+const LuxuryCartButton = () => {
+  const { items, setIsOpen } = useLuxuryCart();
+  const count = items.reduce((s, i) => s + i.qty, 0);
+  return (
+    <button
+      onClick={() => setIsOpen(true)}
+      className="relative hover:opacity-70 transition-opacity"
+      aria-label="Cart"
+    >
+      <ShoppingBag className="w-5 h-5" />
+      {count > 0 && (
+        <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-black text-white text-[10px] flex items-center justify-center font-bold">
+          {count}
+        </span>
+      )}
+    </button>
+  );
+};
+
 export const MaisonHeader = () => {
   const [open, setOpen] = useState(false);
+  const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
+    n.to ? (
+      <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
+        {n.l}
+      </Link>
+    ) : (
+      <a key={n.l} href={n.h} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em]">
+        {n.l}
+      </a>
+    );
+
   return (
     <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
       <TopBar />
@@ -54,26 +85,23 @@ export const MaisonHeader = () => {
         <div className="flex items-center gap-5">
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
           <button aria-label="Account" className="hover:opacity-60"><User className="w-5 h-5" /></button>
-          <CartDrawer />
+          <LuxuryCartButton />
         </div>
       </div>
 
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11 text-[11px] uppercase tracking-[0.22em]">
-        {NAV.map((n) => (
-          <a key={n.l} href={n.h} className="hover:opacity-60 transition-opacity">{n.l}</a>
-        ))}
+      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
+        {NAV.map((n) => renderNavItem(n))}
       </nav>
 
       {open && (
         <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
-          {NAV.map((n) => (
-            <a key={n.l} href={n.h} onClick={() => setOpen(false)} className="block text-sm uppercase tracking-[0.2em]">{n.l}</a>
-          ))}
+          {NAV.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
     </header>
   );
 };
+
 
 /* ========== PAYMENT FLAGS (real brand marks, no external assets) ========== */
 const PaymentFlag = ({ label, bg, fg = "#fff", italic = false }: { label: string; bg: string; fg?: string; italic?: boolean }) => (
