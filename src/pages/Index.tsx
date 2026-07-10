@@ -25,6 +25,8 @@ import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
 import coachBag from "@/assets/coach-tabby/bag-main.png.asset.json";
 import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
+import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
+import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
@@ -151,29 +153,9 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative">
-          <div className="relative w-full h-[75vh] md:h-[88vh] max-h-[900px] overflow-hidden">
-            <img src={hero} alt="Panthari editorial" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent md:bg-gradient-to-r md:from-black/40 md:via-transparent" />
-            <div className="relative container mx-auto px-6 lg:px-10 h-full flex items-end pb-16 md:items-center md:pb-0">
-              <div className="max-w-xl text-white">
-                <p className="text-[10px] uppercase tracking-[0.5em] mb-5 opacity-90">Summer Collection · 2026</p>
-                <h1 className="font-serif text-5xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tight mb-6">
-                  The Art<br />of the Bag.
-                </h1>
-                <p className="text-sm lg:text-base opacity-90 max-w-md mb-8 leading-relaxed">
-                  A quiet edit of leather goods — timeless silhouettes, crafted with intention in our European atelier.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
-                    Discover <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <a href="#featured" className="inline-flex items-center gap-2 border border-white text-white text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:bg-white hover:text-black transition">
-                    The Collection
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Link to="/chanel-25-mini" className="block w-full">
+            <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" />
+          </Link>
         </section>
 
         {/* SERVICE STRIP */}
@@ -239,24 +221,10 @@ const Index = () => {
 
 
         {/* SPLIT — craft */}
-        <section id="craft" className="bg-neutral-100">
-          <div className="container mx-auto px-6 lg:px-10 py-20 grid md:grid-cols-2 gap-12 items-center">
-            <div className="aspect-[4/5] overflow-hidden bg-white order-2 md:order-1">
-              <img src={bagIvory} alt="Craft" className="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div className="order-1 md:order-2">
-              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-4">Savoir-Faire</p>
-              <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-6 leading-tight">
-                Made by hand.<br />Made to last.
-              </h2>
-              <p className="text-sm text-neutral-600 mb-8 leading-relaxed">
-                Every bag begins with a single hide, chosen and cut by our master leather artisans. From the first stitch to the final polish, our pieces pass through more than forty hands before reaching yours.
-              </p>
-              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 border border-black text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:bg-black hover:text-white transition">
-                Explore Craftsmanship <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
+        <section id="craft">
+          <Link to="/chanel-25-mini" className="block w-full">
+            <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" loading="lazy" />
+          </Link>
         </section>
 
         {/* THREE PILLARS */}
