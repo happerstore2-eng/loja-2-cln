@@ -149,7 +149,7 @@ const LvBoulognePage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$1,875</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(1875, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
 

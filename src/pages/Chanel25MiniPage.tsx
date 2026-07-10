@@ -183,7 +183,7 @@ const Chanel25MiniPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$6,900</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(6900, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
 

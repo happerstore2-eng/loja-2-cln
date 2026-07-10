@@ -149,7 +149,7 @@ const LvNeverfullNoirPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$3,800</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(3800, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
 
