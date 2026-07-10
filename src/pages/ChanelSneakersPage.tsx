@@ -196,6 +196,9 @@ const ChanelSneakersPage = () => {
           <div className="flex items-baseline gap-2 mt-4">
             <span className="text-3xl sm:text-4xl font-semibold">{priceLabel}</span>
           </div>
+          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+          </p>
 
           {/* Size selector */}
           <div id="size-selector" className="mt-6">
