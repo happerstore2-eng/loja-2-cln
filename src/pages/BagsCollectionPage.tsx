@@ -31,19 +31,19 @@ const BagsCollectionPage = () => {
             {LUXURY_BAGS.map((b) => (
               <div key={b.key} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
+                  <div className="aspect-[4/5] overflow-hidden bg-white mb-4 relative">
                     <img
                       src={b.image}
                       alt={b.name}
                       loading="lazy"
-                      className={`w-full h-full ${b.contain ? "object-contain p-4" : "object-cover"} group-hover:scale-[1.03] transition-transform duration-[900ms]`}
+                      className="w-full h-full object-contain p-4 group-hover:scale-[1.03] transition-transform duration-[900ms]"
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
-                    <span className="font-medium">${b.price}</span>
-                    <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
+                    <span className="font-medium">{fmt(b.price)}</span>
+                    <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
                 <button
