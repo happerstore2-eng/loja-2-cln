@@ -8,7 +8,7 @@ import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import bagMain from "@/assets/coach-tabby/bag-main-v3.png.asset.json";
+import bagMain from "@/assets/coach-tabby/bag-main-grey.jpg";
 import bagSide from "@/assets/coach-tabby/bag-2-uploaded.png";
 import bagInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import bagDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
