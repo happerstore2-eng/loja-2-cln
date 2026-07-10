@@ -26,7 +26,7 @@ import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
 import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
-import coachBag from "@/assets/coach-tabby/bag-main.png.asset.json";
+import coachBag from "@/assets/coach-tabby/bag-main-v3.png.asset.json";
 import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
@@ -225,9 +225,9 @@ const Index = () => {
             {BAGS.map((b) => (
               <div key={b.name} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
+                  <div className="aspect-[4/5] overflow-hidden bg-white mb-4 relative">
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.contain ? "object-contain p-4" : "object-cover"} group-hover:scale-[1.03] transition-transform duration-[900ms]`} loading="lazy" />
-                    <span className="absolute top-3 left-3 bg-white text-black text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
+                    <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
