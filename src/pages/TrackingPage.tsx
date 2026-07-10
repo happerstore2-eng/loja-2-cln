@@ -34,24 +34,24 @@ type Ctx = {
   country: string | null;
 };
 
-// 14 generic steps spread across ~18 days.
-// Origin is intentionally hidden — no country of origin ever appears.
-// Real destination (city/state) only surfaces in the final steps.
+// 14 domestic-looking steps spread across ~18 days.
+// The shipment is presented as national within the customer's own country:
+// no international hub, no customs, no country-of-origin, no "arrived in destination country".
 const STEPS: Step[] = [
-  { key: "s1",  offsetDays: 0.0,  icon: PackageCheck, title: () => "Order received",                       location: () => "Fulfillment Center" },
-  { key: "s2",  offsetDays: 0.8,  icon: Package,      title: () => "Package prepared for shipment",        location: () => "Fulfillment Center" },
-  { key: "s3",  offsetDays: 1.6,  icon: Truck,        title: () => "Shipment picked up by carrier",        location: () => "Regional Sorting Hub" },
-  { key: "s4",  offsetDays: 3.0,  icon: Warehouse,    title: () => "Arrived at international logistics hub", location: () => "International Logistics Hub" },
-  { key: "s5",  offsetDays: 4.5,  icon: ScanLine,     title: () => "Processed at logistics hub",            location: () => "International Logistics Hub" },
-  { key: "s6",  offsetDays: 6.0,  icon: Plane,        title: () => "In transit — international line",       location: () => "In transit" },
-  { key: "s7",  offsetDays: 8.0,  icon: Plane,        title: () => "In transit — international line",       location: () => "In transit" },
-  { key: "s8",  offsetDays: 10.0, icon: Building2,    title: () => "Arrived in destination country",        location: (c) => c.country ? `Entry Facility, ${c.country}` : "Entry Facility" },
-  { key: "s9",  offsetDays: 11.5, icon: ShieldCheck,  title: () => "Customs clearance in progress",         location: (c) => c.country ? `Customs, ${c.country}` : "Customs" },
-  { key: "s10", offsetDays: 12.5, icon: CheckCircle2, title: () => "Released by customs",                   location: (c) => c.country ? `Customs, ${c.country}` : "Customs" },
-  { key: "s11", offsetDays: 13.5, icon: Truck,        title: () => "Handed to local delivery partner",      location: (c) => c.state ? `National Hub, ${c.state}` : "National Hub" },
-  { key: "s12", offsetDays: 15.0, icon: Warehouse,    title: () => "Arrived at regional facility",          location: (c) => [c.state, c.country].filter(Boolean).join(", ") || "Regional Facility" },
-  { key: "s13", offsetDays: 16.5, icon: MapPin,       title: () => "Arrived at local delivery facility",    location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Local Facility" },
-  { key: "s14", offsetDays: 17.5, icon: Home,         title: () => "Out for delivery",                      location: (c) => c.city || "Local courier" },
+  { key: "s1",  offsetDays: 0.0,  icon: PackageCheck, title: () => "Order received",                          location: (c) => c.country ? `Fulfillment Center, ${c.country}` : "Fulfillment Center" },
+  { key: "s2",  offsetDays: 0.8,  icon: Package,      title: () => "Package prepared for shipment",           location: (c) => c.country ? `Fulfillment Center, ${c.country}` : "Fulfillment Center" },
+  { key: "s3",  offsetDays: 1.8,  icon: Truck,        title: () => "Shipment picked up by carrier",           location: (c) => c.country ? `Origin Facility, ${c.country}` : "Origin Facility" },
+  { key: "s4",  offsetDays: 3.2,  icon: Warehouse,    title: () => "Arrived at national sorting center",      location: (c) => c.country ? `National Sorting Center, ${c.country}` : "National Sorting Center" },
+  { key: "s5",  offsetDays: 4.6,  icon: ScanLine,     title: () => "Processed at national sorting center",    location: (c) => c.country ? `National Sorting Center, ${c.country}` : "National Sorting Center" },
+  { key: "s6",  offsetDays: 6.0,  icon: Truck,        title: () => "Departed national sorting center",        location: (c) => c.country ? `National Sorting Center, ${c.country}` : "National Sorting Center" },
+  { key: "s7",  offsetDays: 8.0,  icon: Truck,        title: () => "In transit — domestic line",              location: () => "In transit" },
+  { key: "s8",  offsetDays: 10.0, icon: Building2,    title: () => "Arrived at interstate hub",               location: () => "Interstate Hub" },
+  { key: "s9",  offsetDays: 11.5, icon: ScanLine,     title: () => "Inspection completed",                    location: () => "Interstate Hub" },
+  { key: "s10", offsetDays: 12.5, icon: CheckCircle2, title: () => "Released for onward transport",           location: () => "Interstate Hub" },
+  { key: "s11", offsetDays: 13.8, icon: Truck,        title: () => "Handed to local delivery partner",        location: (c) => c.state ? `State Hub, ${c.state}` : "State Hub" },
+  { key: "s12", offsetDays: 15.2, icon: Warehouse,    title: () => "Arrived at regional facility",            location: (c) => [c.state, c.country].filter(Boolean).join(", ") || "Regional Facility" },
+  { key: "s13", offsetDays: 16.6, icon: MapPin,       title: () => "Arrived at local delivery facility",      location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Local Facility" },
+  { key: "s14", offsetDays: 17.6, icon: Home,         title: () => "Out for delivery",                        location: (c) => c.city || "Local courier" },
 ];
 
 function formatStamp(d: Date) {
