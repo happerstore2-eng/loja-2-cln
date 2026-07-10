@@ -237,7 +237,7 @@ export const LuxuryCartDrawer = () => {
               disabled={loading}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
-              {loading ? <Loader2 className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               Secure Checkout — ${subtotal.toFixed(2)}
             </button>
 

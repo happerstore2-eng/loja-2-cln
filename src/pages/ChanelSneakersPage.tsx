@@ -238,7 +238,7 @@ const ChanelSneakersPage = () => {
             disabled={loading}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
