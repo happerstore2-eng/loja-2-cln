@@ -552,7 +552,7 @@ const ChuntaPage = () => {
                   <button
                     onClick={handleBuyNow}
                     disabled={loading}
-                    className="bg-[#338850] text-white hover:bg-[#2a6d40] w-full h-[56px] rounded-2xl (51,136,80)] font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
+                    className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl (51,136,80)] font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
                   >
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                       <>
