@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
+import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagMain from "@/assets/coach-tabby/bag-main.png.asset.json";
 import bagSide from "@/assets/coach-tabby/bag-side.png.asset.json";
@@ -106,10 +109,13 @@ const CoachTabbyPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = async () => {
-    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
-    const url = await buildLuxuryCheckoutUrl('coach-tabby-20', qty, useLocalized ? displayCurrency : undefined);
-    window.location.href = url;
+  const addToLuxuryCart = useLuxuryCart((s) => s.addItem);
+  const handleBuy = () => {
+    const bag = LUXURY_BAGS.find((b) => b.key === 'coach-tabby-20');
+    if (!bag) return;
+    for (let i = 0; i < qty; i++) {
+      addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+    }
   };
 
   return (
@@ -331,6 +337,8 @@ const CoachTabbyPage = () => {
           </div>
         </div>
       )}
+
+      <LuxuryCartDrawer />
 
       <MaisonFooter />
     </div>
