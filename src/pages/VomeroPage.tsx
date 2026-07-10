@@ -240,7 +240,7 @@ const VomeroPage = () => {
 
           <button
             onClick={handleBuy}
-            className="mt-5 w-full bg-green-600 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart — ${PRICE * qty}
           </button>
@@ -419,7 +419,7 @@ const VomeroPage = () => {
           <p className="mt-2 text-sm opacity-80">Free worldwide shipping, ships in 24 hours.</p>
           <button
             onClick={handleBuy}
-            className="mt-6 w-full sm:w-auto bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-700 transition inline-flex items-center justify-center gap-2"
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart
           </button>

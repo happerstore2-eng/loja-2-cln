@@ -236,7 +236,7 @@ const ChanelSneakersPage = () => {
           <button
             onClick={handleAddToCart}
             disabled={loading}
-            className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2 disabled:opacity-60"
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
           </button>
@@ -351,7 +351,7 @@ const ChanelSneakersPage = () => {
           <button
             onClick={handleAddToCart}
             disabled={loading}
-            className="mt-6 w-full sm:w-auto bg-background text-foreground px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : "Add to Cart"}
           </button>

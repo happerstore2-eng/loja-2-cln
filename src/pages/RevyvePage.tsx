@@ -253,7 +253,7 @@ const RevyvePage = () => {
             </div>
           </div>
 
-          <button onClick={handleAddToCart} disabled={loading} className="mt-5 w-full bg-green-800 text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:bg-green-900 transition flex items-center justify-center gap-2 disabled:opacity-60">
+          <button onClick={handleAddToCart} disabled={loading} className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60">
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — $${total}`}
           </button>
 

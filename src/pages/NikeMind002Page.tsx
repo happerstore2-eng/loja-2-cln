@@ -187,7 +187,7 @@ const NikeMind002Page = () => {
                     <button
                       onClick={() => handleAddToCart(idx)}
                       disabled={!selectedVariants[idx] || loadingIdx === idx}
-                      className="w-full h-11 bg-foreground text-background font-bold text-[13px] uppercase tracking-[0.12em] transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-11 font-bold text-[13px] uppercase tracking-[0.12em] transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {loadingIdx === idx ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}
                     </button>
