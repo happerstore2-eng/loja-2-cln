@@ -144,7 +144,7 @@ const LuxeBagPage = () => {
       {/* Minimal white-label header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 lg:px-8 h-14 flex items-center justify-between">
-          <Link to="#" className="bg-[#16a34a] text-white hover:bg-[#15803d] font-display font-bold tracking-tight text-lg">LUXE&nbsp;BAG</Link>
+          <Link to="#" className="bg-[#338850] text-white hover:bg-[#2a6d40] font-display font-bold tracking-tight text-lg">LUXE&nbsp;BAG</Link>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout
           </div>
@@ -217,7 +217,7 @@ const LuxeBagPage = () => {
           </div>
 
           <button onClick={openOrder}
-            className="bg-[#16a34a] text-white hover:bg-[#15803d] mt-6 w-full py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg">
+            className="bg-[#338850] text-white hover:bg-[#2a6d40] mt-6 w-full py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg">
             <CreditCard className="w-4 h-4" /> Buy Now — {formatUSD(total)}
           </button>
 

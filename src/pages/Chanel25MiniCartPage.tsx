@@ -4,7 +4,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import bagMain from "@/assets/chanel25black/bag-main.png";
+import bagMainV2 from "@/assets/chanel25black/bag-main-v2.png.asset.json";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
@@ -20,7 +20,8 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bag2, bag1, bag4];
+const bagMain = bagMainV2.url;
+const IMAGES = [bagMain, bag2, bag1, bag4];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected here in New York." },
@@ -168,7 +169,7 @@ const Chanel25MiniCartPage = () => {
 
           <button
             onClick={handleAdd}
-            className="bg-[#16a34a] text-white hover:bg-[#15803d] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+            className="bg-[#338850] text-white hover:bg-[#2a6d40] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
           </button>
@@ -270,7 +271,7 @@ const Chanel25MiniCartPage = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleAdd}
-            className="bg-[#16a34a] text-white hover:bg-[#15803d] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className="bg-[#338850] text-white hover:bg-[#2a6d40] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart
           </button>
@@ -286,7 +287,7 @@ const Chanel25MiniCartPage = () => {
             </div>
             <button
               onClick={handleAdd}
-              className="bg-[#16a34a] text-white hover:bg-[#15803d] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+              className="bg-[#338850] text-white hover:bg-[#2a6d40] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
             >
               <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
             </button>

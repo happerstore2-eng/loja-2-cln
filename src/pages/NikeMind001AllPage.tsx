@@ -287,7 +287,7 @@ const NikeMind001AllPage = () => {
                 </div>
               </div>
               <button onClick={handleAddToCart} disabled={loading}
-                className="bg-[#16a34a] text-white hover:bg-[#15803d] w-full h-[58px] rounded-full font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
+                className="bg-[#338850] text-white hover:bg-[#2a6d40] w-full h-[58px] rounded-full font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Add to Cart</>)}
               </button>
 
