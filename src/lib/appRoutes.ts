@@ -31,6 +31,7 @@ import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import Chanel25MiniWhitePage from "@/pages/Chanel25MiniWhitePage.tsx";
 import Chanel25MiniSilverPage from "@/pages/Chanel25MiniSilverPage.tsx";
+import Chanel25MiniBurgundyPage from "@/pages/Chanel25MiniBurgundyPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import BagsCollectionPage from "@/pages/BagsCollectionPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
@@ -86,6 +87,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/chanel-25-mini": Chanel25MiniPage,
   "/chanel-25-mini-white": Chanel25MiniWhitePage,
   "/chanel-25-mini-silver": Chanel25MiniSilverPage,
+  "/chanel-25-mini-burgundy": Chanel25MiniBurgundyPage,
   "/chanel-25-mini-cart": Chanel25MiniCartPage,
   "/lv-neverfull-gm": LvNeverfullPage,
   "/lv-neverfull-noir": LvNeverfullNoirPage,

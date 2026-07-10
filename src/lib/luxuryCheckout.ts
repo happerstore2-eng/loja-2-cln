@@ -7,6 +7,7 @@ export type LuxuryProductKey =
   | 'chanel-25-mini'
   | 'chanel-25-mini-white'
   | 'chanel-25-mini-silver'
+  | 'chanel-25-mini-burgundy'
   | 'coach-tabby-20';
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
@@ -16,6 +17,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'chanel-25-mini', label: 'Chanel 25 Mini' },
   { key: 'chanel-25-mini-white', label: 'Chanel 25 Mini · White' },
   { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
+  { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
 ];
 
@@ -38,6 +40,7 @@ const FALLBACK: ActiveConfig = {
     'chanel-25-mini': '59638507339857',
     'chanel-25-mini-white': '59638507339857',
     'chanel-25-mini-silver': '59638507339857',
+    'chanel-25-mini-burgundy': '59638507339857',
     'coach-tabby-20': '59638507339857',
   },
 };
