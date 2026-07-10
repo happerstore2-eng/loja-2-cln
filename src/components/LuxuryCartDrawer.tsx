@@ -236,7 +236,7 @@ export const LuxuryCartDrawer = () => {
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Secure Checkout — ${subtotal.toFixed(2)}
+              Secure Checkout — {info.symbol}{subtotalLocal.toFixed(info.decimals)}
             </button>
 
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
