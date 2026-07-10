@@ -3,6 +3,9 @@ import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+import { useLocaleStore } from "@/stores/localeStore";
+import { formatPrice } from "@/lib/currency";
+
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
