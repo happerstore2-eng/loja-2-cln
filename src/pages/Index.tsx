@@ -154,7 +154,7 @@ const Index = () => {
         {/* HERO */}
         <section className="relative">
           <Link to="/chanel-25-mini" className="block w-full">
-            <img src={bannerGift.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" />
+            <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
           </Link>
         </section>
 
