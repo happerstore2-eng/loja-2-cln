@@ -31,14 +31,19 @@ export const currencies: Record<CurrencyCode, CurrencyInfo> = {
   MYR: { code: 'MYR', symbol: 'RM', rate: 4.47, decimals: 2 },
 };
 
+// Markup applied on top of FX conversion for non-USD currencies
+export const NON_USD_MARKUP = 0.10;
+
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
   const info = currencies[currency];
-  return amountUsd * info.rate;
+  const markup = currency === 'USD' ? 1 : 1 + NON_USD_MARKUP;
+  return amountUsd * info.rate * markup;
 }
 
 export function formatPrice(amountUsd: number | string, currency: CurrencyCode): string {
   const num = typeof amountUsd === 'string' ? parseFloat(amountUsd) : amountUsd;
   const info = currencies[currency];
-  const converted = num * info.rate;
+  const markup = currency === 'USD' ? 1 : 1 + NON_USD_MARKUP;
+  const converted = num * info.rate * markup;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 }
