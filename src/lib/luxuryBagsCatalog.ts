@@ -5,7 +5,7 @@ import chanelSilverBag from '@/assets/chanel25silver/bag-main.png.asset.json';
 import chanelBurgundyBag from '@/assets/chanel25burgundy/bag-main.png.asset.json';
 import lvBag from '@/assets/lv-neverfull/bag-main.png.asset.json';
 import lvNoirBag from '@/assets/lv-neverfull-noir/bag-main.png.asset.json';
-import coachBag from '@/assets/coach-tabby/bag-main.png.asset.json';
+import coachBag from '@/assets/coach-tabby/bag-main-grey.jpg';
 import lvBoulogneBag from '@/assets/lv-boulogne/bag-main.png.asset.json';
 
 export interface LuxuryBag {
@@ -26,6 +26,6 @@ export const LUXURY_BAGS: LuxuryBag[] = [
   { key: 'lv-neverfull-gm', name: 'Louis Vuitton Neverfull GM · Beige', image: lvBag.url, price: 210, compare: 1100, href: '/lv-neverfull-gm', contain: true },
   { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-neverfull-noir', contain: true },
   { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-boulogne', contain: true },
-  { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', image: coachBag.url, price: 129, compare: 249, href: '/coach-tabby-20', contain: true },
+  { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', image: coachBag, price: 129, compare: 249, href: '/coach-tabby-20', contain: true },
 ];
 

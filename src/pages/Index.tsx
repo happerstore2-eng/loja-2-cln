@@ -30,7 +30,7 @@ import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
 import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
-import coachBag from "@/assets/coach-tabby/bag-main-v3.png.asset.json";
+import coachBag from "@/assets/coach-tabby/bag-main-grey.jpg";
 import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
@@ -53,7 +53,7 @@ const BAGS: { name: string; tag: string; price: number; compare: number; image: 
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true },
-  { name: "Coach Tabby Shoulder 20", tag: "Bestseller", price: 129, compare: 249, image: coachBag.url, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true },
+  { name: "Coach Tabby Shoulder 20", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true },
 ];
 
 /* ============================ ADD TO CART BUTTON ============================ */
