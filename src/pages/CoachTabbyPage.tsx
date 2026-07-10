@@ -6,11 +6,12 @@ import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagMain from "@/assets/coach-tabby/bag-main.png.asset.json";
-import bagSide from "@/assets/coach-tabby/bag-side.png.asset.json";
+import bagSide from "@/assets/coach-tabby/bag-2-uploaded.png";
 import bagInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import bagDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
 
-const IMAGES = [bagMain.url, bagSide.url, bagInterior.url, bagDetail.url];
+const IMAGES = [bagMain.url, bagSide, bagInterior.url, bagDetail.url];
+
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", text: "The Tabby is even more beautiful in person. The pebbled leather feels so soft and the C hardware is stunning." },
