@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
+import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -328,7 +330,9 @@ const LvBoulognePage = () => {
           </div>
         </div>
       )}
-<MaisonFooter />
+      <YouMayAlsoLikeCarousel excludeKey="lv-boulogne" />
+      <LuxuryInstagramSection />
+      <MaisonFooter />
     </div>
   );
 };

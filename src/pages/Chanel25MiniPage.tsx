@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
+import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -415,7 +417,8 @@ const Chanel25MiniPage = () => {
           </div>
         </div>
       )}
-
+      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini" />
+      <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
   );
