@@ -91,7 +91,7 @@ const LvNeverfullNoirPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
-  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+  const displayCurrency: CurrencyCode = localeCurrency;
 
   useEffect(() => {
     const onScroll = () => {
