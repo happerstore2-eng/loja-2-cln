@@ -158,20 +158,6 @@ const Index = () => {
           </Link>
         </section>
 
-        {/* SERVICE STRIP */}
-        <section className="border-b border-black/5">
-          <div className="container mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-black/5">
-            {PROMISES.map((p, i) => (
-              <div key={i} className="flex items-center gap-3 py-5 px-3 md:px-6">
-                <p.icon className="w-5 h-5 shrink-0" strokeWidth={1.3} />
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.15em] font-medium">{p.title}</p>
-                  <p className="text-[10px] text-neutral-500 hidden md:block">{p.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* PROMO — GIFT */}
         <section className="bg-black text-white">
