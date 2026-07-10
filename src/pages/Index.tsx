@@ -5,6 +5,7 @@ import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
+import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
@@ -153,7 +154,7 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative">
-          <Link to="/chanel-25-mini" className="block w-full">
+          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
             <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
           </Link>
         </section>
@@ -208,7 +209,7 @@ const Index = () => {
 
         {/* SPLIT — craft */}
         <section id="craft">
-          <Link to="/chanel-25-mini" className="block w-full">
+          <Link to="/chanel-25-mini" className="block w-full cursor-pointer">
             <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
           </Link>
         </section>
@@ -226,51 +227,9 @@ const Index = () => {
           </div>
         </section>
 
-        {/* COLLECTION BANNER */}
-        <section className="relative h-[420px] md:h-[560px] overflow-hidden">
-          <img src={bannerCollection} alt="Boutique collection" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-black/30" />
-          <div className="relative h-full flex items-center justify-center text-center px-6">
-            <div className="text-white max-w-xl">
-              <p className="text-[10px] uppercase tracking-[0.5em] opacity-80 mb-4">Campaign · Summer</p>
-              <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-6 leading-tight">A signature you carry with you.</h2>
-              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-8 py-4 hover:opacity-90 transition">
-                Shop the Story <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* LUXURY BRANDS MARQUEE */}
+        <LuxuryBrandsMarquee />
 
-
-        {/* LIFESTYLE BANNER */}
-        <section className="relative h-[480px] md:h-[600px] overflow-hidden">
-          <img src={lifestyle} alt="Lifestyle" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-          <div className="relative container mx-auto px-6 lg:px-10 h-full flex items-end pb-14">
-            <div className="max-w-lg text-white">
-              <p className="text-[10px] uppercase tracking-[0.5em] mb-4 opacity-80">The Street</p>
-              <h2 className="font-serif text-4xl lg:text-5xl tracking-tight mb-6 leading-tight">Style, quietly.</h2>
-              <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-7 py-3.5 hover:opacity-90 transition">
-                Shop the Look <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* PRESS QUOTE */}
-        <section id="press" className="container mx-auto px-6 lg:px-10 py-24 text-center max-w-3xl">
-          <div className="flex justify-center mb-5">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-black text-black" />)}</div>
-          <p className="font-serif text-2xl lg:text-4xl italic leading-relaxed mb-6">
-            "Understated luxury done right — the kind of bag you reach for every single day."
-          </p>
-          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500">— The Editorial</p>
-
-          <div className="grid grid-cols-3 md:grid-cols-5 gap-6 md:gap-10 items-center mt-16 opacity-60">
-            {["VOGUE", "ELLE", "HARPER'S", "L'OFFICIEL", "MARIE C."].map((n) => (
-              <p key={n} className="font-serif text-sm tracking-[0.25em]">{n}</p>
-            ))}
-          </div>
-        </section>
 
         {/* FINAL CTA */}
         <section className="bg-black text-white">
