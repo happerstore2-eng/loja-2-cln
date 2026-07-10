@@ -174,7 +174,7 @@ const Index = () => {
         <LuxuryBrandsMarquee />
 
         {/* FEATURED BAGS */}
-        <section id="featured" className="container mx-auto px-6 lg:px-10 py-20">
+        <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
