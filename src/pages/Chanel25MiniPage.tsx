@@ -3,6 +3,7 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, G
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
@@ -20,7 +21,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagMain, bag2, bag1, bag4];
+const IMAGES = [bagHero.url, bagMain, bag2, bag1, bag4];
 
 
 
