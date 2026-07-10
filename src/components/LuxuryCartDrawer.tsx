@@ -184,8 +184,8 @@ export const LuxuryCartDrawer = () => {
                       </div>
                       <p className="font-serif text-xs leading-tight line-clamp-2 min-h-[2rem]">{b.name}</p>
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
-                        <span className="text-xs font-semibold">${b.price}</span>
-                        <span className="text-[10px] text-neutral-400 line-through">${b.compare}</span>
+                        <span className="text-xs font-semibold">{fmt(b.price)}</span>
+                        <span className="text-[10px] text-neutral-400 line-through">{fmt(b.compare)}</span>
                       </div>
 
                       <button
