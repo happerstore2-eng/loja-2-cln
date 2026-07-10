@@ -158,7 +158,7 @@ const LuxeBagPage = () => {
 
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>
-          <div className="aspect-square bg-secondary/30 rounded-2xl overflow-hidden">
+          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden">
             <img src={GALLERY[imgIdx]} alt="Luxe Shoulder Bag" className="w-full h-full object-cover" />
           </div>
           <div className="grid grid-cols-3 gap-2 mt-2">
@@ -245,7 +245,7 @@ const LuxeBagPage = () => {
         </div>
       </section>
 
-      <section className="py-12 lg:py-20 bg-secondary/30">
+      <section className="py-12 lg:py-20 bg-neutral-100">
         <div className="container mx-auto px-4 max-w-5xl grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="rounded-3xl overflow-hidden bg-background">
             <img src={lifestyleImg} alt="Bag on the go" className="w-full h-full object-cover" loading="lazy" />
@@ -291,7 +291,7 @@ const LuxeBagPage = () => {
         </div>
       </section>
 
-      <section id="reviews" className="py-10 lg:py-14 bg-secondary/30">
+      <section id="reviews" className="py-10 lg:py-14 bg-neutral-100">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Testimonials</p>
