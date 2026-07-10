@@ -1,0 +1,66 @@
+import { Link } from "react-router-dom";
+import { ShoppingBag } from "lucide-react";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+
+const BagsCollectionPage = () => {
+  const addItem = useLuxuryCart((s) => s.addItem);
+
+  return (
+    <div className="min-h-screen bg-white text-black">
+      <MaisonHeader />
+
+      <main>
+        <section className="container mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
+          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Collection</p>
+          <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-4">All Bags</h1>
+          <p className="text-sm text-neutral-600 max-w-xl mx-auto">
+            The complete Panthari edit — timeless silhouettes, crafted with intention.
+          </p>
+        </section>
+
+        <section className="container mx-auto px-6 lg:px-10 pb-24">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
+            {LUXURY_BAGS.map((b) => (
+              <div key={b.key} className="group flex flex-col h-full">
+                <Link to={b.href} className="flex flex-col flex-1">
+                  <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
+                    <img
+                      src={b.image}
+                      alt={b.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[900ms]"
+                    />
+                  </div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
+                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
+                  <div className="flex items-center gap-2 text-sm mb-3">
+                    <span className="font-medium">${b.price}</span>
+                    <span className="text-neutral-400 line-through text-xs">${b.compare}</span>
+                  </div>
+                </Link>
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare });
+                  }}
+                  className="w-full mt-auto inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  Add to Cart
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <MaisonFooter />
+      <LuxuryCartDrawer />
+    </div>
+  );
+};
+
+export default BagsCollectionPage;

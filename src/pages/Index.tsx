@@ -180,7 +180,7 @@ const Index = () => {
               <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight">Featured Bags</h2>
             </div>
-            <Link to="/chanel-25-mini" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
+            <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -238,7 +238,7 @@ const Index = () => {
             <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
             <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
-            <Link to="/chanel-25-mini" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
+            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
               Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
