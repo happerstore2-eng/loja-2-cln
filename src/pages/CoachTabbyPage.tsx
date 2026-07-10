@@ -90,7 +90,7 @@ const CoachTabbyPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
-  const displayCurrency: CurrencyCode = useLocalized ? localeCurrency : 'USD';
+  const displayCurrency: CurrencyCode = localeCurrency;
 
   useEffect(() => {
     const onScroll = () => {
@@ -148,11 +148,10 @@ const CoachTabbyPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">$249</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(249, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
             
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Free Local Shipping USA</p>
 
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
