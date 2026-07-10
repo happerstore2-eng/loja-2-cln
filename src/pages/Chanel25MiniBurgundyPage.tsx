@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -11,7 +11,6 @@ import bagMainAsset from "@/assets/chanel25burgundy/bag-main.png.asset.json";
 import bag2Asset from "@/assets/chanel25burgundy/bag-2.png.asset.json";
 import bag3Asset from "@/assets/chanel25burgundy/bag-3.png.asset.json";
 import bag4Asset from "@/assets/chanel25burgundy/bag-4.png.asset.json";
-import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
 import review3 from "@/assets/chanel25black/review-3.png";
@@ -26,14 +25,14 @@ import review10 from "@/assets/chanel25black/review-10.png";
 const IMAGES = [bagMainAsset.url, bag2Asset.url, bag3Asset.url, bag4Asset.url];
 
 const REVIEWS = [
-  { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected here in New York." },
-  { name: "Emma R.", time: "5 days ago", image: review2, text: "The burgundy is even richer in person. The quality surprised me, and the free gift was such a nice bonus. I'm obsessed!" },
-  { name: "Olivia K.", time: "1 week ago", image: review3, text: "I wasn't expecting the earrings to be this beautiful. The whole package felt premium from start to finish. Definitely worth it." },
-  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast to New York. The bag arrived perfectly packaged and the complimentary earrings were stunning." },
-  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Such a beautiful bag for the price. The earrings were a lovely surprise and I've already received so many compliments." },
-  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Everything arrived in less than a week. The bag looks amazing and the free earrings made the purchase feel even more special." },
-  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "I honestly didn't expect it to look this good. The craftsmanship is beautiful and the free earrings were the perfect finishing touch." },
-  { name: "Harper L.", time: "1 month ago", image: review9, text: "The presentation was amazing. Beautiful bag, beautiful earrings, and super fast delivery. I'll definitely order again." },
+  { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! Everything arrived so much faster than I expected here in New York." },
+  { name: "Emma R.", time: "5 days ago", image: review2, text: "The burgundy is even richer in person. The quality surprised me. I'm obsessed!" },
+  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The whole package felt premium from start to finish. Definitely worth it." },
+  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast to New York. The bag arrived perfectly packaged." },
+  { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Such a beautiful bag for the price. I've already received so many compliments." },
+  { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Everything arrived in less than a week. The bag looks amazing." },
+  { name: "Mia D.", time: "3 weeks ago", image: review7, text: "I honestly didn't expect it to look this good. The craftsmanship is beautiful." },
+  { name: "Harper L.", time: "1 month ago", image: review9, text: "The presentation was amazing. Beautiful bag and super fast delivery. I'll definitely order again." },
 ];
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
@@ -61,7 +60,6 @@ const faqs = [
   { q: "What are the dimensions?", a: "Mini size: approximately 18 × 18 × 9 cm (7\" × 7\" × 3.5\")." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days." },
   { q: "What is your return policy?", a: "Free 30-day returns. Full refund if you're not in love." },
-  { q: "Is the free gift really included?", a: "Yes — every order today ships with a complimentary pair of CC Crystal Earrings." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -261,7 +259,7 @@ const Chanel25MiniBurgundyPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Limited edition — secure yours today.</p>
           <button
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
