@@ -231,7 +231,7 @@ const Index = () => {
             {BAGS.map((b) => (
               <div key={b.name} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-[4/5] overflow-hidden bg-white mb-4 relative">
+                  <div className="aspect-[4/5] overflow-hidden bg-neutral-100 mb-4 relative">
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.contain ? "object-contain p-4" : "object-cover"} ${b.key === "chanel-25-mini-burgundy" ? "scale-[1.12]" : b.key === "chanel-25-mini-white" ? "scale-[1.06]" : ""} group-hover:scale-[1.03] transition-transform duration-[900ms]`} loading="lazy" />
                     <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
