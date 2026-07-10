@@ -20,7 +20,7 @@ import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
 import chanelBag from "@/assets/chanel25black/bag-2.png";
-import chanelKitBag from "@/assets/chanel25black/bag-main.png";
+import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 import chanelEarrings from "@/assets/chanel25black/earrings.png";
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
 import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
@@ -41,7 +41,7 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean }[] = [
-  { name: "Chanel 25 Mini", tag: "Bestseller", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true },
+  
   { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true },
@@ -176,11 +176,10 @@ const Index = () => {
 
         {/* CHANEL KIT + GIFT PROMO */}
         <section className="bg-neutral-50">
-          <Link to="/chanel-25-mini-cart" className="block">
+          <Link to="/chanel-25-mini" className="block">
             <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="relative aspect-square bg-white overflow-hidden">
-                <img src={chanelKitBag} alt="Chanel 25 Mini" className="w-full h-full object-contain p-6" loading="lazy" />
-                <img src={chanelEarrings} alt="Free earrings gift" className="absolute bottom-4 right-4 w-24 sm:w-32 md:w-40 h-auto object-contain drop-shadow-xl" loading="lazy" />
+                <img src={chanelKitBag.url} alt="Chanel 25 Mini + Free Earrings" className="w-full h-full object-contain" loading="lazy" />
                 <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
                   <Gift className="w-3 h-3" /> Free Gift Included
                 </span>
