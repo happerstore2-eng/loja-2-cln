@@ -83,6 +83,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/cellulift-jp": CelluLiftJPPage,
   "/bags": BagsCollectionPage,
   "/chanel-25-mini": Chanel25MiniPage,
+  "/chanel-25-mini-white": Chanel25MiniWhitePage,
   "/chanel-25-mini-cart": Chanel25MiniCartPage,
   "/lv-neverfull-gm": LvNeverfullPage,
   "/lv-neverfull-noir": LvNeverfullNoirPage,
