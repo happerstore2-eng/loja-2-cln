@@ -2,6 +2,7 @@ import type { LuxuryProductKey } from '@/lib/luxuryCheckout';
 import chanelBag from '@/assets/chanel25black/bag-main.png';
 import chanelWhiteBag from '@/assets/chanel25white/bag-main.png.asset.json';
 import chanelSilverBag from '@/assets/chanel25silver/bag-main.png.asset.json';
+import chanelBurgundyBag from '@/assets/chanel25burgundy/bag-main.png.asset.json';
 import lvBag from '@/assets/lv-neverfull/bag-main.png.asset.json';
 import lvNoirBag from '@/assets/lv-neverfull-noir/bag-main.png.asset.json';
 import coachBag from '@/assets/coach-tabby/bag-main.png.asset.json';
