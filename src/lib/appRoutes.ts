@@ -29,6 +29,7 @@ import CelluLiftPage from "@/pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
+import BagsCollectionPage from "@/pages/BagsCollectionPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
