@@ -9,6 +9,9 @@ import { formatPrice } from "@/lib/currency";
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
+  const currency = useLocaleStore((s) => s.currency);
+  const fmt = (usd: number) => formatPrice(usd, currency);
+
 
   return (
     <div className="min-h-screen bg-white text-black">
