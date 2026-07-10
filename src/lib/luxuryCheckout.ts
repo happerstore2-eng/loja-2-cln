@@ -6,6 +6,7 @@ export type LuxuryProductKey =
   | 'lv-boulogne'
   | 'chanel-25-mini'
   | 'chanel-25-mini-white'
+  | 'chanel-25-mini-silver'
   | 'coach-tabby-20';
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
@@ -14,6 +15,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-boulogne', label: 'LV Monogram Boulogne' },
   { key: 'chanel-25-mini', label: 'Chanel 25 Mini' },
   { key: 'chanel-25-mini-white', label: 'Chanel 25 Mini · White' },
+  { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
 ];
 
