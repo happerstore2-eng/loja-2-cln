@@ -4,7 +4,6 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import bagMain from "@/assets/chanel25black/bag-main.png";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
@@ -307,8 +306,7 @@ const Chanel25MiniCartPage = () => {
       )}
 
       <MaisonFooter />
-      <LuxuryCartDrawer />
-    </div>
+</div>
   );
 };
 

@@ -4,7 +4,6 @@ import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, Rotate
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 
 
@@ -246,8 +245,7 @@ const Index = () => {
       </main>
 
       <MaisonFooter />
-      <LuxuryCartDrawer />
-    </div>
+</div>
   );
 };
 

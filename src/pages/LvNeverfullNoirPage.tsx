@@ -3,7 +3,6 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-r
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagMain from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
@@ -337,10 +336,7 @@ const LvNeverfullNoirPage = () => {
           </div>
         </div>
       )}
-
-      <LuxuryCartDrawer />
-
-      <MaisonFooter />
+<MaisonFooter />
     </div>
   );
 };
