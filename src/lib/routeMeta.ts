@@ -33,6 +33,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/bags", label: "All Bags Collection" },
   { path: "/chanel-25-mini", label: "Chanel 25 Mini" },
   { path: "/chanel-25-mini-white", label: "Chanel 25 Mini · White" },
+  { path: "/chanel-25-mini-silver", label: "Chanel 25 Mini · Silver" },
   { path: "/chanel-25-mini-cart", label: "Chanel 25 Mini (Cart)" },
   { path: "/lv-neverfull-gm", label: "LV Neverfull GM" },
   { path: "/lv-neverfull-noir", label: "LV Neverfull MM Noir" },
