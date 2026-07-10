@@ -5,6 +5,8 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lu
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import bagMainAsset from "@/assets/chanel25burgundy/bag-main.png.asset.json";
 import bag2Asset from "@/assets/chanel25burgundy/bag-2.png.asset.json";
 import bag3Asset from "@/assets/chanel25burgundy/bag-3.png.asset.json";
@@ -174,7 +176,7 @@ const Chanel25MiniBurgundyPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> SECURE CHECKOUT — {totalLabel}
+            <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -292,7 +294,7 @@ const Chanel25MiniBurgundyPage = () => {
               onClick={handleBuy}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
+              <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
             </button>
           </div>
         </div>
