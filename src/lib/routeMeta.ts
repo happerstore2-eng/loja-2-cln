@@ -30,6 +30,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/nike-mind-002", label: "Nike Mind 002" },
   { path: "/cellulift", label: "CelluLift" },
   { path: "/cellulift-jp", label: "CelluLift JP" },
+  { path: "/bags", label: "All Bags Collection" },
   { path: "/chanel-25-mini", label: "Chanel 25 Mini" },
   { path: "/lv-neverfull-gm", label: "LV Neverfull GM" },
   { path: "/lv-neverfull-noir", label: "LV Neverfull MM Noir" },
