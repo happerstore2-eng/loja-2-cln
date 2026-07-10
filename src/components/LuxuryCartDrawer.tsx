@@ -83,8 +83,8 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const savedPct = i.compare > i.price ? Math.round(((i.compare - i.price) / i.compare) * 100) : 0;
                 return (
+
                   <li key={i.key} className="flex gap-4 px-5 py-5">
                     <div className="w-24 h-28 bg-neutral-100 shrink-0 overflow-hidden rounded-sm">
                       <img src={i.image} alt={i.name} className="w-full h-full object-cover" />
