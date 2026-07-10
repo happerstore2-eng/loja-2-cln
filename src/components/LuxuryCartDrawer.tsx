@@ -83,8 +83,8 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const savedPct = i.compare > i.price ? Math.round(((i.compare - i.price) / i.compare) * 100) : 0;
                 return (
+
                   <li key={i.key} className="flex gap-4 px-5 py-5">
                     <div className="w-24 h-28 bg-neutral-100 shrink-0 overflow-hidden rounded-sm">
                       <img src={i.image} alt={i.name} className="w-full h-full object-cover" />
@@ -107,16 +107,10 @@ export const LuxuryCartDrawer = () => {
                       <div className="flex items-baseline gap-2 mb-3 mt-1.5">
                         <span className="text-sm font-semibold">${i.price}</span>
                         {i.compare > i.price && (
-                          <>
-                            <span className="text-xs text-neutral-400 line-through">${i.compare}</span>
-                            {savedPct > 0 && (
-                              <span className="text-[9px] uppercase tracking-[0.15em] font-bold text-green-700">
-                                −{savedPct}%
-                              </span>
-                            )}
-                          </>
+                          <span className="text-xs text-neutral-400 line-through">${i.compare}</span>
                         )}
                       </div>
+
 
                       <div className="inline-flex items-center border border-black/15 rounded-full">
                         <button
@@ -173,7 +167,6 @@ export const LuxuryCartDrawer = () => {
                 style={{ scrollbarWidth: 'none' }}
               >
                 {upsells.map((b) => {
-                  const savedPct = Math.round(((b.compare - b.price) / b.compare) * 100);
                   return (
                     <div
                       key={b.key}
@@ -186,10 +179,8 @@ export const LuxuryCartDrawer = () => {
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
                         <span className="text-xs font-semibold">${b.price}</span>
                         <span className="text-[10px] text-neutral-400 line-through">${b.compare}</span>
-                        {savedPct > 0 && (
-                          <span className="text-[8px] uppercase tracking-[0.1em] font-bold text-green-700">−{savedPct}%</span>
-                        )}
                       </div>
+
                       <button
                         onClick={() =>
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })

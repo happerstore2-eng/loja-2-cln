@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 
@@ -58,8 +57,7 @@ const BagsCollectionPage = () => {
       </main>
 
       <MaisonFooter />
-      <LuxuryCartDrawer />
-    </div>
+</div>
   );
 };
 

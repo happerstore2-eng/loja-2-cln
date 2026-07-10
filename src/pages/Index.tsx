@@ -4,7 +4,6 @@ import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, Rotate
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 
 
@@ -174,7 +173,7 @@ const Index = () => {
         <LuxuryBrandsMarquee />
 
         {/* FEATURED BAGS */}
-        <section id="featured" className="container mx-auto px-6 lg:px-10 py-20">
+        <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
             <div>
               <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
@@ -246,8 +245,7 @@ const Index = () => {
       </main>
 
       <MaisonFooter />
-      <LuxuryCartDrawer />
-    </div>
+</div>
   );
 };
 
