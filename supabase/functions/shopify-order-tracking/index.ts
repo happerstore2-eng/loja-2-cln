@@ -250,6 +250,8 @@ Deno.serve(async (req) => {
           .join(", ")
       : null;
 
+    const firstName = (addr?.name ?? "").trim().split(/\s+/)[0] || null;
+
     return new Response(
       JSON.stringify({
         found: true,
@@ -259,6 +261,7 @@ Deno.serve(async (req) => {
         shipping_city: addr?.city ?? null,
         shipping_state: addr?.province_code ?? addr?.province ?? null,
         shipping_country: addr?.country_code ?? addr?.country ?? null,
+        customer_first_name: firstName,
         financial_status: order.financial_status ?? null,
         fulfillment_status: order.fulfillment_status ?? null,
       }),
