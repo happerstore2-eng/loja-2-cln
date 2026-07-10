@@ -99,9 +99,11 @@ export const MaisonHeader = () => {
           {NAV.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
+      <LuxuryCartDrawer />
     </header>
   );
 };
+
 
 
 /* ========== PAYMENT FLAGS (real brand marks, no external assets) ========== */
