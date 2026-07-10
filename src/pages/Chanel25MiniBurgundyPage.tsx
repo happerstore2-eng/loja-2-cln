@@ -230,10 +230,10 @@ const Chanel25MiniBurgundyPage = () => {
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
           </div>
-          <div className="space-y-6 mt-8">
+          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
             {REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <img src={r.image} alt={r.name} loading="lazy" className="w-full aspect-square sm:aspect-[4/3] object-cover" />
+              <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
+                <img src={r.image} alt={r.name} loading="lazy" className="w-full aspect-[4/5] object-cover" />
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-base font-bold">{r.name}</p>
@@ -247,7 +247,7 @@ const Chanel25MiniBurgundyPage = () => {
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-10">
             {TEXT_REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-2xl border border-border p-4">
+              <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-bold">{r.name}</p>
                   <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
