@@ -167,7 +167,6 @@ export const LuxuryCartDrawer = () => {
                 style={{ scrollbarWidth: 'none' }}
               >
                 {upsells.map((b) => {
-                  const savedPct = Math.round(((b.compare - b.price) / b.compare) * 100);
                   return (
                     <div
                       key={b.key}
@@ -180,10 +179,8 @@ export const LuxuryCartDrawer = () => {
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
                         <span className="text-xs font-semibold">${b.price}</span>
                         <span className="text-[10px] text-neutral-400 line-through">${b.compare}</span>
-                        {savedPct > 0 && (
-                          <span className="text-[8px] uppercase tracking-[0.1em] font-bold text-green-700">−{savedPct}%</span>
-                        )}
                       </div>
+
                       <button
                         onClick={() =>
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
