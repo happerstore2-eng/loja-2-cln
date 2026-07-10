@@ -153,6 +153,9 @@ const LvNeverfullNoirPage = () => {
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(3800, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
+          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+          </p>
 
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
