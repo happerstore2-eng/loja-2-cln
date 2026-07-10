@@ -31,12 +31,12 @@ const BagsCollectionPage = () => {
             {LUXURY_BAGS.map((b) => (
               <div key={b.key} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-[4/5] overflow-hidden bg-white mb-4 relative">
+                  <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
                     <img
                       src={b.image}
                       alt={b.name}
                       loading="lazy"
-                      className="w-full h-full object-contain p-4 group-hover:scale-[1.03] transition-transform duration-[900ms]"
+                      className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
