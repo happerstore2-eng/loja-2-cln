@@ -186,7 +186,7 @@ const MindProductPage = () => {
             <button
               onClick={handleAddToCart}
               disabled={loading}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_22px_45px_rgba(56,148,88,0.35)] disabled:opacity-65 flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(56,148,88,0.28)]"
+              className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_22px_45px_rgba(56,148,88,0.35)] disabled:opacity-65 flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(56,148,88,0.28)]"
               style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}

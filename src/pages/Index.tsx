@@ -75,7 +75,7 @@ const AddToCartButton = ({
   return (
     <button
       onClick={handleClick}
-      className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-[#16a34a] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#15803d] transition ${className}`}
     >
       <ShoppingBag className="w-3.5 h-3.5" />
       {label}
@@ -181,7 +181,7 @@ const Index = () => {
               <div className="relative aspect-square bg-white overflow-hidden">
                 <img src={chanelKitBag} alt="Chanel 25 Mini" className="w-full h-full object-contain p-6" loading="lazy" />
                 <img src={chanelEarrings} alt="Free earrings gift" className="absolute bottom-4 right-4 w-24 sm:w-32 md:w-40 h-auto object-contain drop-shadow-xl" loading="lazy" />
-                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
+                <span className="absolute top-4 left-4 bg-[#16a34a] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
                   <Gift className="w-3 h-3" /> Free Gift Included
                 </span>
               </div>
@@ -195,7 +195,7 @@ const Index = () => {
                   <span className="font-medium text-2xl">$249</span>
                   <span className="text-neutral-400 line-through">$6,900</span>
                 </div>
-                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
+                <span className="inline-flex items-center justify-center gap-2 bg-[#16a34a] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#15803d] transition">
                   Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

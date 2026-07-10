@@ -1777,7 +1777,7 @@ export const CartDrawer = () => {
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
+                  className="bg-[#16a34a] text-black hover:bg-[#15803d] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
                   style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
                   disabled={isLoading}
                 >
