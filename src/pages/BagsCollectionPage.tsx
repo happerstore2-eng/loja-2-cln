@@ -31,7 +31,7 @@ const BagsCollectionPage = () => {
             {LUXURY_BAGS.map((b) => (
               <div key={b.key} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-[4/5] overflow-hidden bg-white mb-4 relative">
+                  <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
                     <img
                       src={b.image}
                       alt={b.name}
