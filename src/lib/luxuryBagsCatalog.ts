@@ -1,5 +1,5 @@
 import type { LuxuryProductKey } from '@/lib/luxuryCheckout';
-import chanelBag from '@/assets/chanel25black/bag-main.png.asset.json';
+import chanelBag from '@/assets/chanel25black/image-223.png.asset.json';
 import chanelWhiteBag from '@/assets/chanel25white/bag-main.png.asset.json';
 import chanelSilverBag from '@/assets/chanel25silver/bag-main.png.asset.json';
 import chanelBurgundyBag from '@/assets/chanel25burgundy/bag-main.png.asset.json';
