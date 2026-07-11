@@ -1,13 +1,30 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
-const SHOPIFY_DOMAIN = (Deno.env.get("SHOPIFY_STORE_DOMAIN") || "")
-  .trim()
-  .replace(/^https?:?\/\//i, "")
-  .replace(/\/+$/, "");
-// Prefer custom-app token with read_orders/read_all_orders scope; fall back to native integration token.
-const SHOPIFY_TOKEN =
-  Deno.env.get("SHOPIFY_ORDERS_TOKEN") || Deno.env.get("SHOPIFY_ADMIN_ACCESS_TOKEN");
 const API_VERSION = "2024-10";
+
+function cleanDomain(v: string | undefined | null): string {
+  return (v || "").trim().replace(/^https?:?\/\//i, "").replace(/\/+$/, "");
+}
+
+type Store = { id: string; domain: string; token: string };
+
+function listStores(): Store[] {
+  const stores: Store[] = [];
+  const push = (id: string, domainEnv: string, ...tokenEnvs: string[]) => {
+    const domain = cleanDomain(Deno.env.get(domainEnv));
+    let token: string | undefined;
+    for (const t of tokenEnvs) {
+      const v = Deno.env.get(t);
+      if (v) { token = v; break; }
+    }
+    if (domain && token) stores.push({ id, domain, token });
+  };
+  push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "SHOPIFY_ADMIN_ACCESS_TOKEN");
+  for (let i = 2; i <= 10; i++) {
+    push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`);
+  }
+  return stores;
+}
 
 interface ShopifyAddress {
   city?: string | null;
@@ -29,47 +46,29 @@ interface OrderResult {
   shipping_address?: ShopifyAddress | null;
 }
 
-// REST search by order name (e.g. "#1024")
-async function fetchOrderByName(query: string): Promise<OrderResult | null> {
-  const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/orders.json?status=any&limit=1&name=${encodeURIComponent(query)}&fields=id,name,order_number,created_at,financial_status,fulfillment_status,shipping_address`;
+async function fetchOrderByName(store: Store, query: string): Promise<OrderResult | null> {
+  const url = `https://${store.domain}/admin/api/${API_VERSION}/orders.json?status=any&limit=1&name=${encodeURIComponent(query)}&fields=id,name,order_number,created_at,financial_status,fulfillment_status,shipping_address`;
   const res = await fetch(url, {
-    headers: {
-      "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
-      "Content-Type": "application/json",
-    },
+    headers: { "X-Shopify-Access-Token": store.token, "Content-Type": "application/json" },
   });
   if (!res.ok) {
-    console.warn(`REST name lookup "${query}" -> ${res.status}`);
+    console.warn(`[${store.id}] REST name lookup "${query}" -> ${res.status}`);
     return null;
   }
   const data = await res.json();
   return data.orders?.[0] ?? null;
 }
 
-async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | null> {
-  const url = `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/graphql.json`;
+async function runGraphqlOrderQuery(store: Store, queryStr: string): Promise<OrderResult | null> {
+  const url = `https://${store.domain}/admin/api/${API_VERSION}/graphql.json`;
   const gql = {
     query: `
       query($q: String!) {
         orders(first: 1, query: $q) {
-          edges {
-            node {
-              name
-              createdAt
-              displayFinancialStatus
-              displayFulfillmentStatus
-              shippingAddress {
-                address1
-                city
-                province
-                provinceCode
-                zip
-                country
-                countryCode
-                name
-              }
-            }
-          }
+          edges { node {
+            name createdAt displayFinancialStatus displayFulfillmentStatus
+            shippingAddress { address1 city province provinceCode zip country countryCode name }
+          } }
         }
       }
     `,
@@ -77,51 +76,30 @@ async function runGraphqlOrderQuery(queryStr: string): Promise<OrderResult | nul
   };
   const res = await fetch(url, {
     method: "POST",
-    headers: {
-      "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
-      "Content-Type": "application/json",
-    },
+    headers: { "X-Shopify-Access-Token": store.token, "Content-Type": "application/json" },
     body: JSON.stringify(gql),
   });
-  if (!res.ok) {
-    console.warn(`GraphQL "${queryStr}" -> ${res.status}`);
-    return null;
-  }
+  if (!res.ok) { console.warn(`[${store.id}] GraphQL "${queryStr}" -> ${res.status}`); return null; }
   const data = await res.json();
-  if (data?.errors) {
-    console.warn(`GraphQL errors for "${queryStr}":`, JSON.stringify(data.errors));
-  }
   const node = data?.data?.orders?.edges?.[0]?.node;
-  if (!node) {
-    console.log(`No match for "${queryStr}"`);
-    return null;
-  }
-  console.log(`Matched ${node.name} via "${queryStr}"`);
+  if (!node) return null;
+  console.log(`[${store.id}] Matched ${node.name} via "${queryStr}"`);
   return {
     name: node.name,
     created_at: node.createdAt,
     financial_status: node.displayFinancialStatus ?? null,
     fulfillment_status: node.displayFulfillmentStatus ?? null,
-    shipping_address: node.shippingAddress
-      ? {
-          address1: node.shippingAddress.address1,
-          city: node.shippingAddress.city,
-          province: node.shippingAddress.province,
-          province_code: node.shippingAddress.provinceCode,
-          zip: node.shippingAddress.zip,
-          country: node.shippingAddress.country,
-          country_code: node.shippingAddress.countryCode,
-          name: node.shippingAddress.name,
-        }
-      : null,
+    shipping_address: node.shippingAddress ? {
+      address1: node.shippingAddress.address1,
+      city: node.shippingAddress.city,
+      province: node.shippingAddress.province,
+      province_code: node.shippingAddress.provinceCode,
+      zip: node.shippingAddress.zip,
+      country: node.shippingAddress.country,
+      country_code: node.shippingAddress.countryCode,
+      name: node.shippingAddress.name,
+    } : null,
   };
-}
-
-async function fetchOrderByTracking(tracking: string): Promise<OrderResult | null> {
-  // Shopify Admin's GraphQL search does fuzzy/partial matching on tracking
-  // numbers and returns false positives. Only trust an exact match against
-  // fulfillments[].tracking_number / tracking_numbers via REST.
-  return await scanOrdersForTracking(tracking);
 }
 
 interface RestOrder {
@@ -130,30 +108,21 @@ interface RestOrder {
   financial_status?: string | null;
   fulfillment_status?: string | null;
   shipping_address?: ShopifyAddress | null;
-  fulfillments?: Array<{
-    tracking_number?: string | null;
-    tracking_numbers?: string[] | null;
-  }> | null;
+  fulfillments?: Array<{ tracking_number?: string | null; tracking_numbers?: string[] | null }> | null;
 }
 
-async function scanOrdersForTracking(tracking: string): Promise<OrderResult | null> {
+async function scanOrdersForTracking(store: Store, tracking: string): Promise<OrderResult | null> {
   const target = tracking.trim().toUpperCase();
   const fields = "name,created_at,financial_status,fulfillment_status,shipping_address,fulfillments";
   let url: string | null =
-    `https://${SHOPIFY_DOMAIN}/admin/api/${API_VERSION}/orders.json?status=any&limit=250&fields=${fields}`;
+    `https://${store.domain}/admin/api/${API_VERSION}/orders.json?status=any&limit=250&fields=${fields}`;
   let pages = 0;
   while (url && pages < 6) {
     pages++;
     const res: Response = await fetch(url, {
-      headers: {
-        "X-Shopify-Access-Token": SHOPIFY_TOKEN!,
-        "Content-Type": "application/json",
-      },
+      headers: { "X-Shopify-Access-Token": store.token, "Content-Type": "application/json" },
     });
-    if (!res.ok) {
-      console.warn(`scanOrdersForTracking page ${pages} -> ${res.status}`);
-      return null;
-    }
+    if (!res.ok) { console.warn(`[${store.id}] scan page ${pages} -> ${res.status}`); return null; }
     const data = await res.json();
     const orders: RestOrder[] = data.orders ?? [];
     for (const o of orders) {
@@ -163,7 +132,7 @@ async function scanOrdersForTracking(tracking: string): Promise<OrderResult | nu
         if (Array.isArray(f.tracking_numbers)) nums.push(...f.tracking_numbers);
       }
       if (nums.some((n) => (n || "").trim().toUpperCase() === target)) {
-        console.log(`scan matched order ${o.name} for tracking ${tracking}`);
+        console.log(`[${store.id}] scan matched ${o.name} for tracking ${tracking}`);
         return {
           name: o.name,
           created_at: o.created_at,
@@ -173,24 +142,19 @@ async function scanOrdersForTracking(tracking: string): Promise<OrderResult | nu
         };
       }
     }
-    // Parse Link header for next page (cursor pagination)
     const link = res.headers.get("link") || res.headers.get("Link");
     const nextMatch = link?.match(/<([^>]+)>;\s*rel="next"/);
     url = nextMatch ? nextMatch[1] : null;
   }
-  console.log(`scan did not match tracking ${tracking} after ${pages} page(s)`);
   return null;
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      throw new Error("Shopify credentials are not configured");
-    }
+    const stores = listStores();
+    if (stores.length === 0) throw new Error("Shopify credentials are not configured");
 
     let raw = "";
     if (req.method === "GET") {
@@ -213,28 +177,30 @@ Deno.serve(async (req) => {
 
     let order: OrderResult | null = null;
 
-    // 1) Order name (#1024 / 1024)
-    if (isLikelyOrderName) {
-      const candidates = Array.from(new Set([
-        raw.startsWith("#") ? raw : `#${raw}`,
-        raw,
-        numeric ? `#${numeric}` : "",
-        numeric,
-      ].filter(Boolean)));
-      for (const q of candidates) {
-        order = await fetchOrderByName(q);
-        if (order) break;
+    // Search each store until found
+    for (const store of stores) {
+      // 1) Order name
+      if (isLikelyOrderName) {
+        const candidates = Array.from(new Set([
+          raw.startsWith("#") ? raw : `#${raw}`,
+          raw,
+          numeric ? `#${numeric}` : "",
+          numeric,
+        ].filter(Boolean)));
+        for (const q of candidates) {
+          order = await fetchOrderByName(store, q);
+          if (order) break;
+        }
       }
-    }
-
-    // 2) Carrier tracking number
-    if (!order && isLikelyTracking) {
-      order = await fetchOrderByTracking(raw);
-    }
-
-    // 3) Last resort: free-text search regardless
-    if (!order) {
-      order = await runGraphqlOrderQuery(raw);
+      // 2) Tracking number
+      if (!order && isLikelyTracking) {
+        order = await scanOrdersForTracking(store, raw);
+      }
+      // 3) Free-text fallback
+      if (!order) {
+        order = await runGraphqlOrderQuery(store, raw);
+      }
+      if (order) break;
     }
 
     if (!order) {
@@ -245,14 +211,10 @@ Deno.serve(async (req) => {
     }
 
     const addr = order.shipping_address ?? null;
-    // Privacy: only return city/state/country — never street-level address or zip —
-    // since this endpoint is unauthenticated and Shopify order numbers can be enumerated.
     const shipping_address = addr
       ? [addr.city, addr.province_code ?? addr.province, addr.country_code ?? addr.country]
-          .filter(Boolean)
-          .join(", ")
+          .filter(Boolean).join(", ")
       : null;
-
     const firstName = (addr?.name ?? "").trim().split(/\s+/)[0] || null;
 
     return new Response(
