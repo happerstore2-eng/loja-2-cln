@@ -51,7 +51,7 @@ async function shopifyFetch(store: Store, path: string, init?: RequestInit) {
 
 // Dias após o envio pra assumir que o pedido foi entregue (Shopify raramente
 // recebe shipment_status=delivered da transportadora — precisa de heurística)
-const DELIVERY_ASSUMED_DAYS = Number(Deno.env.get("DELIVERY_ASSUMED_DAYS") || "15");
+const DELIVERY_ASSUMED_DAYS = Number(Deno.env.get("DELIVERY_ASSUMED_DAYS") || "20");
 
 function daysSince(dateStr: string | null | undefined): number {
   if (!dateStr) return 0;

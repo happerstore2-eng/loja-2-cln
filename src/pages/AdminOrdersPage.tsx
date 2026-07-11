@@ -205,7 +205,7 @@ export default function AdminOrdersPage() {
           <div>
             <h1 className="text-2xl font-bold">Pedidos</h1>
             <p className="text-sm text-muted-foreground">
-              Ordenados por horário. Auto-sync verifica entrega e atualiza status na Shopify a cada 5 min.
+              Ordenados por horário. Auto-sync verifica entrega e atualiza status na Shopify a cada 5 min. Pedidos enviados há 20+ dias são considerados entregues.
             </p>
           </div>
           <div className="flex gap-2">
