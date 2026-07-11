@@ -23,7 +23,7 @@ export interface LuxuryBag {
 /** Default image class for bag cards. Individual entries can override via `imageClass`. */
 export const DEFAULT_BAG_IMAGE_CLASS = "object-contain object-bottom";
 /** Chanel 25 Mini fotos são um pouco menores — zoom sutil com base alinhada. */
-const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
+export const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 
 export const LUXURY_BAGS: LuxuryBag[] = [
   { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true },
