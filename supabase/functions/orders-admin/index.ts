@@ -179,17 +179,16 @@ async function markOrderDelivered(store: Store, orderId: number) {
 }
 
 async function autoSync() {
-  // Para cada loja, pega pedidos com shipment_status=delivered mas sem evento delivered ainda
-  // e posta o evento para refletir na dashboard/emails de Shopify.
+  // Para cada loja, marca como delivered no Shopify todos os pedidos que
+  // estão como entregues (shipment_status ou heurística de tempo).
   const stores = listStores();
   const summary: any[] = [];
   for (const store of stores) {
     try {
-      const orders = await listOrders(store, 100);
+      const orders = await listOrders(store, 250);
       let updated = 0;
       for (const o of orders) {
         if (!o.delivered) continue;
-        // Verifica se já existe evento delivered (via events endpoint)
         for (const f of o.fulfillments) {
           if (f.status !== "success") continue;
           try {
@@ -206,7 +205,7 @@ async function autoSync() {
               updated++;
             }
           } catch (e) {
-            console.warn(`[auto-sync] ${store.id} order ${o.name} fulfillment ${f.id}: ${(e as Error).message}`);
+            console.warn(`[auto-sync] ${store.id} order ${o.name} f ${f.id}: ${(e as Error).message}`);
           }
         }
       }
@@ -217,6 +216,7 @@ async function autoSync() {
   }
   return summary;
 }
+
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
