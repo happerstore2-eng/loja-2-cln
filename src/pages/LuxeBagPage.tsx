@@ -72,7 +72,6 @@ const CountdownTimer = () => {
       <span className="text-[11px] font-bold tabular-nums tracking-tight">
         Sale ends in: {pad(t.h)}:{pad(t.m)}:{pad(t.s)}
       </span>
-    <PhotoReviewsSection productKey="luxe-bag" />
     </div>
   );
 };
