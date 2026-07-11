@@ -29,8 +29,16 @@ async function call(pwd: string, body: Record<string, unknown>) {
   return data as any;
 }
 
-function fmtBRL(n: number, currency = "USD") {
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency, maximumFractionDigits: 2 }).format(n || 0);
+// Display currency state (module-level, synced by component each render)
+const FX_KEY = "acc-fx-brl-per-usd";
+const CUR_KEY = "acc-display-currency";
+let __displayCurrency: "USD" | "BRL" = (typeof window !== "undefined" && (localStorage.getItem(CUR_KEY) as any)) || "USD";
+let __fxRate: number = (typeof window !== "undefined" && Number(localStorage.getItem(FX_KEY))) || 5.4;
+
+function fmtBRL(n: number) {
+  const val = __displayCurrency === "BRL" ? (n || 0) * __fxRate : (n || 0);
+  const locale = __displayCurrency === "BRL" ? "pt-BR" : "en-US";
+  return new Intl.NumberFormat(locale, { style: "currency", currency: __displayCurrency, maximumFractionDigits: 2 }).format(val);
 }
 function ymd(d: Date) { return d.toISOString().slice(0, 10); }
 function pctDelta(cur: number, prev: number): number | null {
@@ -67,6 +75,15 @@ export default function AdminAccountingPage() {
 
   const [costForm, setCostForm] = useState({ sku: "", name: "", cost: "" });
   const [adForm, setAdForm] = useState({ date: today, store_id: "", platform: "facebook", amount: "" });
+
+  // Currency display toggle (USD source → optional BRL conversion)
+  const [displayCurrency, setDisplayCurrency] = useState<"USD" | "BRL">(__displayCurrency);
+  const [fxRate, setFxRate] = useState<number>(__fxRate);
+  // Sync module-level so fmtBRL() reflects current UI
+  __displayCurrency = displayCurrency;
+  __fxRate = fxRate;
+  useEffect(() => { localStorage.setItem(CUR_KEY, displayCurrency); }, [displayCurrency]);
+  useEffect(() => { if (fxRate > 0) localStorage.setItem(FX_KEY, String(fxRate)); }, [fxRate]);
 
   const login = useCallback(async (p: string) => {
     setLoading(true);
@@ -177,10 +194,32 @@ export default function AdminAccountingPage() {
               <p className="text-xs text-zinc-500">Horário Brasil (UTC-3) · Atualiza a cada refresh</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-zinc-500 hidden md:inline">
               {new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}
             </span>
+            {/* Currency toggle */}
+            <div className="flex items-center rounded-lg border border-zinc-800 bg-black overflow-hidden">
+              <button
+                onClick={() => setDisplayCurrency("USD")}
+                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "USD" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+              >USD</button>
+              <button
+                onClick={() => setDisplayCurrency("BRL")}
+                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "BRL" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+              >BRL</button>
+            </div>
+            {displayCurrency === "BRL" && (
+              <div className="flex items-center gap-1 bg-black border border-zinc-800 rounded-lg px-2 h-9">
+                <span className="text-[10px] text-zinc-500 uppercase">1 USD =</span>
+                <Input
+                  type="number" step="0.01" value={fxRate}
+                  onChange={(e) => setFxRate(Number(e.target.value) || 0)}
+                  className="bg-transparent border-0 text-white h-7 w-16 text-xs p-0 focus-visible:ring-0"
+                />
+                <span className="text-[10px] text-zinc-500">BRL</span>
+              </div>
+            )}
             <Button onClick={refresh} disabled={loading} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold">
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} /> Atualizar
             </Button>
