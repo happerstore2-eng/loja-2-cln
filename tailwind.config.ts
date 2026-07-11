@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Open Sans", "system-ui", "sans-serif"],
-        serif: ["Open Sans", "system-ui", "sans-serif"],
-        display: ["Bebas Neue", "Impact", "sans-serif"],
+        sans: ["Segoe UI", "system-ui", "sans-serif"],
+        serif: ["Segoe UI", "system-ui", "sans-serif"],
+        display: ["Segoe UI", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
