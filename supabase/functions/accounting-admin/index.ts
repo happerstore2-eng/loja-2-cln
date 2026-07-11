@@ -77,20 +77,29 @@ async function fetchAllOrders(store: Store, sinceIso: string) {
   return all;
 }
 
+// Brazil timezone (UTC-3, no DST)
+const TZ_OFFSET_MIN = -180;
+
+function shiftToTz(d: Date): Date {
+  return new Date(d.getTime() + TZ_OFFSET_MIN * 60_000);
+}
+
 function ymd(d: Date): string {
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
+  const s = shiftToTz(d);
+  const y = s.getUTCFullYear();
+  const m = String(s.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(s.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
 
 function bucketKey(dateStr: string, granularity: "day" | "week" | "month"): string {
-  const d = new Date(dateStr);
-  if (granularity === "day") return ymd(d);
+  const d = shiftToTz(new Date(dateStr));
+  if (granularity === "day") {
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  }
   if (granularity === "month") {
     return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
   }
-  // week: ISO-ish (Monday start), key = YYYY-Www
   const tmp = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   const day = tmp.getUTCDay() || 7;
   tmp.setUTCDate(tmp.getUTCDate() + 4 - day);
@@ -182,7 +191,21 @@ Deno.serve(async (req) => {
 
       const fromDate = new Date(from + "T00:00:00Z");
       const toDate = new Date(to + "T23:59:59Z");
-      const sinceIso = fromDate.toISOString();
+
+      // BR (UTC-3) day windows for today/yesterday, independent of range
+      const nowShifted = shiftToTz(new Date());
+      const brYear = nowShifted.getUTCFullYear();
+      const brMonth = nowShifted.getUTCMonth();
+      const brDay = nowShifted.getUTCDate();
+      // Start of BR-today in UTC = BR midnight = 03:00Z of that date
+      const todayStartUtc = new Date(Date.UTC(brYear, brMonth, brDay, 3, 0, 0));
+      const todayEndUtc = new Date(todayStartUtc.getTime() + 86_400_000);
+      const yesterdayStartUtc = new Date(todayStartUtc.getTime() - 86_400_000);
+      const yesterdayEndUtc = todayStartUtc;
+
+      // Fetch from earliest boundary (range start or yesterday), whichever earlier
+      const earliest = fromDate < yesterdayStartUtc ? fromDate : yesterdayStartUtc;
+      const sinceIso = earliest.toISOString();
 
       const stores = listStores();
       const storeSummaries: any[] = [];
@@ -193,15 +216,14 @@ Deno.serve(async (req) => {
       const costMap = new Map<string, number>();
       for (const c of costRows || []) costMap.set(String(c.sku), Number(c.cost));
 
-      // Load ad spend in range
+      // Load ad spend in range + yesterday/today
+      const yKey = ymd(yesterdayStartUtc);
+      const tKey = ymd(todayStartUtc);
       const { data: adRows } = await sb
         .from("ad_spend")
         .select("*")
-        .gte("date", from)
-        .lte("date", to);
+        .or(`and(date.gte.${from},date.lte.${to}),date.in.(${yKey},${tKey})`);
 
-      // Aggregation containers
-      // key = bucketKey, value = { revenue, orders, cogs, byStore: { [storeId]: { rev, ord } } }
       const buckets = new Map<string, {
         revenue: number; orders: number; cogs: number;
         byStore: Record<string, { rev: number; ord: number }>;
@@ -209,22 +231,22 @@ Deno.serve(async (req) => {
       const productTotals = new Map<string, { title: string; qty: number; revenue: number; cost: number }>();
       const storeTotals = new Map<string, {
         store_id: string; label: string; revenue: number; orders: number;
-        cogs: number; today_revenue: number; today_orders: number;
+        cogs: number;
+        today_revenue: number; today_orders: number; today_cogs: number;
+        yesterday_revenue: number; yesterday_orders: number; yesterday_cogs: number;
       }>();
-
-      const todayKey = ymd(new Date());
 
       for (const store of stores) {
         storeTotals.set(store.id, {
-          store_id: store.id, label: store.label, revenue: 0, orders: 0,
-          cogs: 0, today_revenue: 0, today_orders: 0,
+          store_id: store.id, label: store.label, revenue: 0, orders: 0, cogs: 0,
+          today_revenue: 0, today_orders: 0, today_cogs: 0,
+          yesterday_revenue: 0, yesterday_orders: 0, yesterday_cogs: 0,
         });
         try {
           const orders = await fetchAllOrders(store, sinceIso);
           for (const o of orders) {
             if (o.cancelled_at) continue;
             const created = new Date(o.created_at);
-            if (created < fromDate || created > toDate) continue;
             const revenue = Number(o.total_price || 0);
             let orderCogs = 0;
             for (const li of o.line_items || []) {
@@ -232,6 +254,22 @@ Deno.serve(async (req) => {
               const qty = Number(li.quantity || 0);
               const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
               orderCogs += unitCost * qty;
+            }
+
+            const st = storeTotals.get(store.id)!;
+            const inToday = created >= todayStartUtc && created < todayEndUtc;
+            const inYesterday = created >= yesterdayStartUtc && created < yesterdayEndUtc;
+            if (inToday) { st.today_revenue += revenue; st.today_orders += 1; st.today_cogs += orderCogs; }
+            if (inYesterday) { st.yesterday_revenue += revenue; st.yesterday_orders += 1; st.yesterday_cogs += orderCogs; }
+
+            const inRange = created >= fromDate && created <= toDate;
+            if (!inRange) continue;
+
+            // Range-scoped aggregation
+            for (const li of o.line_items || []) {
+              const sku = String(li.sku || "");
+              const qty = Number(li.quantity || 0);
+              const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
               const price = Number(li.price || 0) * qty;
               const key = sku || String(li.title || "sem-título");
               const p = productTotals.get(key) || { title: li.title || sku, qty: 0, revenue: 0, cost: 0 };
@@ -239,10 +277,7 @@ Deno.serve(async (req) => {
               productTotals.set(key, p);
             }
 
-            const st = storeTotals.get(store.id)!;
             st.revenue += revenue; st.orders += 1; st.cogs += orderCogs;
-            const dayK = ymd(created);
-            if (dayK === todayKey) { st.today_revenue += revenue; st.today_orders += 1; }
 
             const bk = bucketKey(o.created_at, granularity);
             const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
@@ -258,17 +293,33 @@ Deno.serve(async (req) => {
         storeSummaries.push(storeTotals.get(store.id));
       }
 
-      // Merge ad spend into buckets & store totals
+      // Merge ad spend into buckets & store totals (only range) + track today/yesterday
       const adByStore = new Map<string, number>();
+      const adTodayByStore = new Map<string, number>();
+      const adYesterdayByStore = new Map<string, number>();
       let totalAds = 0;
+      let todayAdsTotal = 0;
+      let yesterdayAdsTotal = 0;
       for (const a of adRows || []) {
         const amt = Number(a.amount || 0);
-        totalAds += amt;
-        adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
-        const bk = bucketKey(a.date + "T12:00:00Z", granularity);
-        const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
-        (b as any).ads = ((b as any).ads || 0) + amt;
-        buckets.set(bk, b);
+        const dateStr = String(a.date);
+        const inRange = dateStr >= from && dateStr <= to;
+        if (inRange) {
+          totalAds += amt;
+          adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
+          const bk = bucketKey(a.date + "T12:00:00Z", granularity);
+          const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
+          (b as any).ads = ((b as any).ads || 0) + amt;
+          buckets.set(bk, b);
+        }
+        if (dateStr === tKey) {
+          todayAdsTotal += amt;
+          adTodayByStore.set(a.store_id, (adTodayByStore.get(a.store_id) || 0) + amt);
+        }
+        if (dateStr === yKey) {
+          yesterdayAdsTotal += amt;
+          adYesterdayByStore.set(a.store_id, (adYesterdayByStore.get(a.store_id) || 0) + amt);
+        }
       }
 
       const series = Array.from(buckets.entries())
@@ -288,7 +339,20 @@ Deno.serve(async (req) => {
       const totalCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.cogs, 0);
       const profit = totalRevenue - totalCogs - totalAds;
 
-      // Enrich stores with ads
+      const todayRevenue = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_revenue, 0);
+      const todayOrders = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_orders, 0);
+      const todayCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_cogs, 0);
+      const yesterdayRevenue = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_revenue, 0);
+      const yesterdayOrders = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_orders, 0);
+      const yesterdayCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_cogs, 0);
+
+      const dayBlock = (rev: number, ord: number, cogs: number, ads: number) => ({
+        revenue: +rev.toFixed(2), orders: ord, cogs: +cogs.toFixed(2), ads: +ads.toFixed(2),
+        profit: +(rev - cogs - ads).toFixed(2),
+        margin: rev > 0 ? +(((rev - cogs - ads) / rev) * 100).toFixed(2) : 0,
+        roas: ads > 0 ? +(rev / ads).toFixed(2) : null,
+      });
+
       for (const s of storeSummaries) {
         s.ads = +(adByStore.get(s.store_id) || 0).toFixed(2);
         s.profit = +(s.revenue - s.cogs - s.ads).toFixed(2);
@@ -296,38 +360,37 @@ Deno.serve(async (req) => {
         s.cpa = s.orders > 0 && s.ads > 0 ? +(s.ads / s.orders).toFixed(2) : null;
         s.revenue = +s.revenue.toFixed(2);
         s.cogs = +s.cogs.toFixed(2);
+        const tAds = adTodayByStore.get(s.store_id) || 0;
+        const yAds = adYesterdayByStore.get(s.store_id) || 0;
+        s.today = dayBlock(s.today_revenue, s.today_orders, s.today_cogs, tAds);
+        s.yesterday = dayBlock(s.yesterday_revenue, s.yesterday_orders, s.yesterday_cogs, yAds);
         s.today_revenue = +s.today_revenue.toFixed(2);
+        s.yesterday_revenue = +s.yesterday_revenue.toFixed(2);
       }
 
       const topProducts = Array.from(productTotals.entries())
         .map(([sku, p]) => ({
-          sku,
-          title: p.title,
-          qty: p.qty,
-          revenue: +p.revenue.toFixed(2),
-          cost: +p.cost.toFixed(2),
+          sku, title: p.title, qty: p.qty,
+          revenue: +p.revenue.toFixed(2), cost: +p.cost.toFixed(2),
           profit: +(p.revenue - p.cost).toFixed(2),
         }))
-        .sort((a, b) => b.revenue - a.revenue)
-        .slice(0, 15);
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 15);
 
       return json({
         ok: true,
         totals: {
-          revenue: +totalRevenue.toFixed(2),
-          orders: totalOrders,
-          cogs: +totalCogs.toFixed(2),
-          ads: +totalAds.toFixed(2),
+          revenue: +totalRevenue.toFixed(2), orders: totalOrders,
+          cogs: +totalCogs.toFixed(2), ads: +totalAds.toFixed(2),
           profit: +profit.toFixed(2),
           margin: totalRevenue > 0 ? +((profit / totalRevenue) * 100).toFixed(2) : 0,
           roas: totalAds > 0 ? +(totalRevenue / totalAds).toFixed(2) : null,
           cpa: totalOrders > 0 && totalAds > 0 ? +(totalAds / totalOrders).toFixed(2) : null,
           aov: totalOrders > 0 ? +(totalRevenue / totalOrders).toFixed(2) : 0,
         },
-        series,
-        stores: storeSummaries,
-        top_products: topProducts,
-        errors,
+        today: dayBlock(todayRevenue, todayOrders, todayCogs, todayAdsTotal),
+        yesterday: dayBlock(yesterdayRevenue, yesterdayOrders, yesterdayCogs, yesterdayAdsTotal),
+        series, stores: storeSummaries, top_products: topProducts, errors,
+        tz: "America/Sao_Paulo (UTC-3)",
       });
     }
 
