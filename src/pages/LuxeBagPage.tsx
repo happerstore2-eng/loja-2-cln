@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { Link } from "react-router-dom";
 import { Check, ShieldCheck, Truck, CreditCard, Star, Lock, ChevronDown, Clock, RefreshCw } from "lucide-react";
@@ -398,6 +399,7 @@ const LuxeBagPage = () => {
           </div>
         </div>
       )}
+      <PhotoReviewsSection productKey="luxe-bag" />
     </div>
   );
 };

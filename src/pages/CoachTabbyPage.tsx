@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
@@ -336,6 +337,7 @@ const CoachTabbyPage = () => {
       )}
       <YouMayAlsoLikeCarousel excludeKey="coach-tabby-20" />
       <LuxuryInstagramSection />
+      <PhotoReviewsSection productKey="coach-tabby-20" />
       <MaisonFooter />
     </div>
   );

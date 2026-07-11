@@ -54,6 +54,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/admin-checkouts", label: "Admin Checkouts", hideFromPixelDashboard: true },
   { path: "/admin-orders", label: "Admin Pedidos", hideFromPixelDashboard: true },
   { path: "/admin-accounting", label: "Admin Contabilidade", hideFromPixelDashboard: true },
+  { path: "/admin-reviews", label: "Admin Reviews", hideFromPixelDashboard: true },
   { path: "/admin-mastershop", label: "Admin Mastershop", hideFromPixelDashboard: true },
   { path: "/visual-wellness/*", label: "Visual Wellness Journal" },
 ];
