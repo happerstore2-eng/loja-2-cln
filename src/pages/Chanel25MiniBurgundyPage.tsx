@@ -81,6 +81,7 @@ const Chanel25MiniBurgundyPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
   const displayCurrency: CurrencyCode = localeCurrency;
 
@@ -228,7 +229,7 @@ const Chanel25MiniBurgundyPage = () => {
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
             {REVIEWS.map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <img src={r.image} alt={r.name} loading="lazy" className="w-full aspect-[4/5] object-cover" />
+                <img src={reviewPhotos[i] || r.image} alt={r.name} loading="lazy" className="w-full aspect-[4/5] object-cover" />
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-base font-bold">{r.name}</p>

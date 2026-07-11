@@ -319,7 +319,7 @@ const Chanel25MiniPage = () => {
             {REVIEWS.map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
                 <img
-                  src={r.image}
+                  src={reviewPhotos[i] || r.image}
                   alt={`${r.name} with CHANEL 25 Mini`}
                   loading="lazy"
                   className="w-full aspect-[4/5] object-cover"
