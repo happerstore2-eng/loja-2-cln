@@ -107,6 +107,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
   "/admin-orders": AdminOrdersPage,
+  "/admin-accounting": AdminAccountingPage,
   "/admin-mastershop": AdminMastershopPage,
   "/visual-wellness/*": VisualWellness,
 };
