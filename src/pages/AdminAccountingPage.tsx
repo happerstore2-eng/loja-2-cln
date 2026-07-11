@@ -392,7 +392,7 @@ export default function AdminAccountingPage() {
           </TabsContent>
 
           <TabsContent value="top">
-            <DataTable rows={topProducts} empty="Sem dados no período"
+            <DataTable<any> rows={topProducts} empty="Sem dados no período"
               cols={[
                 { h: "Produto", cell: (p) => p.title },
                 { h: "SKU", cell: (p) => <span className="font-mono text-xs text-zinc-500">{p.sku}</span> },
