@@ -79,7 +79,7 @@ export const FooterJP = () => {
               <Instagram className="h-5 w-5" />
             </a>
             <p className="text-xs text-footer-foreground/40">
-              © 2026 Panthari Sneakers. All rights reserved.
+              © 2026 Panthari. All rights reserved.
             </p>
           </div>
         </div>

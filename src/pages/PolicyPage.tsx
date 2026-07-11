@@ -7,7 +7,7 @@ const policies: Record<string, { title: string; content: string[] }> = {
   privacy: {
     title: "Privacy Policy",
     content: [
-      "At Panthari Sneakers, we take your privacy seriously. This policy explains how we collect, use, and protect your personal information when you visit our website or make a purchase.",
+      "At Panthari, we take your privacy seriously. This policy explains how we collect, use, and protect your personal information when you visit our website or make a purchase.",
       "**Information We Collect:** We collect information you provide directly, such as your name, email address, shipping address, and payment information when you place an order. We also automatically collect certain data like your IP address, browser type, and browsing behavior through cookies.",
       "**How We Use Your Information:** Your information is used to process and fulfill orders, communicate with you about your purchases, send promotional emails (with your consent), improve our website and services, and prevent fraud.",
       "**Data Sharing:** We do not sell your personal data. We may share information with trusted third-party service providers who help us operate our business (payment processors, shipping carriers, email marketing platforms). These partners are bound by strict confidentiality agreements.",
@@ -20,21 +20,21 @@ const policies: Record<string, { title: string; content: string[] }> = {
   terms: {
     title: "Terms of Service",
     content: [
-      "Welcome to Panthari Sneakers. By accessing and using our website, you agree to be bound by these Terms of Service. Please read them carefully before making any purchases.",
+      "Welcome to Panthari. By accessing and using our website, you agree to be bound by these Terms of Service. Please read them carefully before making any purchases.",
       "**Eligibility:** You must be at least 18 years old or have parental consent to use our services and make purchases. By placing an order, you confirm that you meet these requirements.",
       "**Products & Pricing:** All products displayed on our website are subject to availability. We reserve the right to modify prices, discontinue products, or limit quantities without prior notice. Prices are displayed in US dollars and do not include applicable taxes or shipping fees unless otherwise stated.",
       "**Orders & Payment:** By placing an order, you are making an offer to purchase. We reserve the right to accept or decline any order. Payment is processed securely through our third-party payment providers. All transactions are encrypted and secure.",
       "**Authenticity Guarantee:** All sneakers sold through Panthari are 100% authentic. Every pair is verified and quality-checked before dispatch. We stand behind the authenticity of every product we sell.",
-      "**Intellectual Property:** All content on this website, including logos, images, text, and design, is the property of Panthari Sneakers and is protected by intellectual property laws. Unauthorized use is prohibited.",
-      "**Limitation of Liability:** Panthari Sneakers shall not be liable for any indirect, incidental, or consequential damages arising from the use of our website or products, to the fullest extent permitted by law.",
-      "**Governing Law:** These terms are governed by the laws of the jurisdiction in which Panthari Sneakers operates. Any disputes shall be resolved through binding arbitration.",
+      "**Intellectual Property:** All content on this website, including logos, images, text, and design, is the property of Panthari and is protected by intellectual property laws. Unauthorized use is prohibited.",
+      "**Limitation of Liability:** Panthari shall not be liable for any indirect, incidental, or consequential damages arising from the use of our website or products, to the fullest extent permitted by law.",
+      "**Governing Law:** These terms are governed by the laws of the jurisdiction in which Panthari operates. Any disputes shall be resolved through binding arbitration.",
       "For questions about these terms, contact us at legal@panthari.com.",
     ],
   },
   shipping: {
     title: "Shipping Policy",
     content: [
-      "At Panthari Sneakers, we're committed to delivering your sneakers quickly and safely. Here's everything you need to know about our shipping process.",
+      "At Panthari, we're committed to delivering your sneakers quickly and safely. Here's everything you need to know about our shipping process.",
       "**Free Express Shipping:** All orders ship free via express delivery. No minimum order value required. We believe premium service should come standard.",
       "**Processing Time:** Orders are processed within 24 hours of payment confirmation (excluding weekends and holidays). You'll receive a confirmation email with tracking information once your order ships.",
       "**Delivery Times:** Standard delivery takes 3-5 business days within the continental US. Express shipping (2-3 business days) is available at no extra cost. International shipping takes 7-14 business days depending on destination.",

@@ -44,7 +44,7 @@ export const FooterCO = () => {
         <div className="container mx-auto px-4 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <img src={logoWhite} alt="Panthari" className="h-6 opacity-40" />
           <p className="text-xs text-footer-foreground/40">
-            © 2026 Panthari Sneakers. Todos los derechos reservados.
+            © 2026 Panthari. Todos los derechos reservados.
           </p>
         </div>
       </div>
