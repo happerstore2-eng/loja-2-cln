@@ -1,6 +1,9 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
-const SHOPIFY_DOMAIN = Deno.env.get("SHOPIFY_STORE_DOMAIN");
+const SHOPIFY_DOMAIN = (Deno.env.get("SHOPIFY_STORE_DOMAIN") || "")
+  .trim()
+  .replace(/^https?:?\/\//i, "")
+  .replace(/\/+$/, "");
 // Prefer custom-app token with read_orders/read_all_orders scope; fall back to native integration token.
 const SHOPIFY_TOKEN =
   Deno.env.get("SHOPIFY_ORDERS_TOKEN") || Deno.env.get("SHOPIFY_ADMIN_ACCESS_TOKEN");
