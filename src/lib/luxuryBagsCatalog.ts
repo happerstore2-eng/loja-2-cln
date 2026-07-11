@@ -11,6 +11,7 @@ import lvBoulogneBag from '@/assets/lv-boulogne/bag-main.png.asset.json';
 export interface LuxuryBag {
   key: LuxuryProductKey;
   name: string;
+  brand: string;
   image: string;
   price: number;
   compare: number;
@@ -24,16 +25,20 @@ export interface LuxuryBag {
 export const DEFAULT_BAG_IMAGE_CLASS = "object-contain object-bottom";
 /** Chanel 25 Mini fotos são um pouco menores — zoom sutil com base alinhada. */
 export const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
+/** Louis Vuitton Boulogne — foto vem levemente menor; leve zoom pra padronizar a base. */
+export const LV_BOULOGNE_ZOOM = "object-contain scale-105 origin-bottom object-bottom";
+/** Coach Tabby — imagem menor que as demais; zoom leve com base alinhada. */
+export const COACH_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 
 export const LUXURY_BAGS: LuxuryBag[] = [
-  { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true },
-  { key: 'chanel-25-mini-white', name: 'Chanel 25 Mini · White', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-white', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-silver', name: 'Chanel 25 Mini · Silver', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-silver', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-burgundy', name: 'Chanel 25 Mini · Burgundy', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-burgundy', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'lv-neverfull-gm', name: 'Louis Vuitton Neverfull GM · Beige', image: lvBag.url, price: 210, compare: 1100, href: '/lv-neverfull-gm', contain: true },
-  { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-neverfull-noir', contain: true },
-  { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-boulogne', contain: true },
-  { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', image: coachBag, price: 129, compare: 249, href: '/coach-tabby-20', contain: true },
+  { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', brand: 'Chanel', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-white', name: 'Chanel 25 Mini · White', brand: 'Chanel', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-white', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-silver', name: 'Chanel 25 Mini · Silver', brand: 'Chanel', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-silver', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-burgundy', name: 'Chanel 25 Mini · Burgundy', brand: 'Chanel', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-burgundy', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'lv-neverfull-gm', name: 'Louis Vuitton Neverfull GM · Beige', brand: 'Louis Vuitton', image: lvBag.url, price: 210, compare: 1100, href: '/lv-neverfull-gm', contain: true },
+  { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', brand: 'Louis Vuitton', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-neverfull-noir', contain: true },
+  { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', brand: 'Louis Vuitton', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-boulogne', contain: true, imageClass: LV_BOULOGNE_ZOOM },
+  { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', brand: 'Coach', image: coachBag, price: 129, compare: 249, href: '/coach-tabby-20', contain: true, imageClass: COACH_ZOOM },
 ];
 
 
