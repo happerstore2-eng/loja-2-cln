@@ -49,6 +49,7 @@ import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
+import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
@@ -104,6 +105,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,
   "/admin-pixels": AdminPixelsPage,
+  "/admin-orders": AdminOrdersPage,
   "/admin-mastershop": AdminMastershopPage,
   "/visual-wellness/*": VisualWellness,
 };

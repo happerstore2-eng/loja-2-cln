@@ -50,6 +50,7 @@ import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
 import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
+import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -121,6 +122,7 @@ const AppContent = () => {
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
+        <Route path="/admin-orders" element={<AdminOrdersPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
