@@ -102,7 +102,7 @@ async function listOrders(store: Store, limit = 100) {
   }
   const data = await res.json();
   const orders = (data.orders || []).map((o: any) => {
-    const { status, delivered } = computeStatus(o);
+    const { status, delivered, assumed_delivered } = computeStatus(o);
     return {
       store_id: store.id,
       store_label: store.label,
@@ -130,10 +130,12 @@ async function listOrders(store: Store, limit = 100) {
         tracking_number: f.tracking_number,
         tracking_url: f.tracking_url,
         tracking_company: f.tracking_company,
+        created_at: f.created_at,
         updated_at: f.updated_at,
       })),
       status,
       delivered,
+      assumed_delivered,
     };
   });
   return orders;
