@@ -399,6 +399,7 @@ const LuxeBagPage = () => {
           </div>
         </div>
       )}
+      <PhotoReviewsSection productKey="luxe-bag" />
     </div>
   );
 };
