@@ -114,7 +114,7 @@ const Chanel25MiniCartPage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-1 sm:p-3" />
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain" />
           </div>
           <div className="grid grid-cols-4 gap-2 mt-2">
             {IMAGES.map((src, i) => (
