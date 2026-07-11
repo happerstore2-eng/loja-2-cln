@@ -109,6 +109,7 @@ const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = localeCurrency;
