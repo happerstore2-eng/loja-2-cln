@@ -76,6 +76,15 @@ export default function AdminAccountingPage() {
   const [costForm, setCostForm] = useState({ sku: "", name: "", cost: "" });
   const [adForm, setAdForm] = useState({ date: today, store_id: "", platform: "facebook", amount: "" });
 
+  // Currency display toggle (USD source → optional BRL conversion)
+  const [displayCurrency, setDisplayCurrency] = useState<"USD" | "BRL">(__displayCurrency);
+  const [fxRate, setFxRate] = useState<number>(__fxRate);
+  // Sync module-level so fmtBRL() reflects current UI
+  __displayCurrency = displayCurrency;
+  __fxRate = fxRate;
+  useEffect(() => { localStorage.setItem(CUR_KEY, displayCurrency); }, [displayCurrency]);
+  useEffect(() => { if (fxRate > 0) localStorage.setItem(FX_KEY, String(fxRate)); }, [fxRate]);
+
   const login = useCallback(async (p: string) => {
     setLoading(true);
     try {
