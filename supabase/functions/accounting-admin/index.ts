@@ -293,17 +293,33 @@ Deno.serve(async (req) => {
         storeSummaries.push(storeTotals.get(store.id));
       }
 
-      // Merge ad spend into buckets & store totals
+      // Merge ad spend into buckets & store totals (only range) + track today/yesterday
       const adByStore = new Map<string, number>();
+      const adTodayByStore = new Map<string, number>();
+      const adYesterdayByStore = new Map<string, number>();
       let totalAds = 0;
+      let todayAdsTotal = 0;
+      let yesterdayAdsTotal = 0;
       for (const a of adRows || []) {
         const amt = Number(a.amount || 0);
-        totalAds += amt;
-        adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
-        const bk = bucketKey(a.date + "T12:00:00Z", granularity);
-        const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
-        (b as any).ads = ((b as any).ads || 0) + amt;
-        buckets.set(bk, b);
+        const dateStr = String(a.date);
+        const inRange = dateStr >= from && dateStr <= to;
+        if (inRange) {
+          totalAds += amt;
+          adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
+          const bk = bucketKey(a.date + "T12:00:00Z", granularity);
+          const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
+          (b as any).ads = ((b as any).ads || 0) + amt;
+          buckets.set(bk, b);
+        }
+        if (dateStr === tKey) {
+          todayAdsTotal += amt;
+          adTodayByStore.set(a.store_id, (adTodayByStore.get(a.store_id) || 0) + amt);
+        }
+        if (dateStr === yKey) {
+          yesterdayAdsTotal += amt;
+          adYesterdayByStore.set(a.store_id, (adYesterdayByStore.get(a.store_id) || 0) + amt);
+        }
       }
 
       const series = Array.from(buckets.entries())
@@ -323,7 +339,20 @@ Deno.serve(async (req) => {
       const totalCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.cogs, 0);
       const profit = totalRevenue - totalCogs - totalAds;
 
-      // Enrich stores with ads
+      const todayRevenue = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_revenue, 0);
+      const todayOrders = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_orders, 0);
+      const todayCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.today_cogs, 0);
+      const yesterdayRevenue = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_revenue, 0);
+      const yesterdayOrders = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_orders, 0);
+      const yesterdayCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.yesterday_cogs, 0);
+
+      const dayBlock = (rev: number, ord: number, cogs: number, ads: number) => ({
+        revenue: +rev.toFixed(2), orders: ord, cogs: +cogs.toFixed(2), ads: +ads.toFixed(2),
+        profit: +(rev - cogs - ads).toFixed(2),
+        margin: rev > 0 ? +(((rev - cogs - ads) / rev) * 100).toFixed(2) : 0,
+        roas: ads > 0 ? +(rev / ads).toFixed(2) : null,
+      });
+
       for (const s of storeSummaries) {
         s.ads = +(adByStore.get(s.store_id) || 0).toFixed(2);
         s.profit = +(s.revenue - s.cogs - s.ads).toFixed(2);
@@ -331,38 +360,37 @@ Deno.serve(async (req) => {
         s.cpa = s.orders > 0 && s.ads > 0 ? +(s.ads / s.orders).toFixed(2) : null;
         s.revenue = +s.revenue.toFixed(2);
         s.cogs = +s.cogs.toFixed(2);
+        const tAds = adTodayByStore.get(s.store_id) || 0;
+        const yAds = adYesterdayByStore.get(s.store_id) || 0;
+        s.today = dayBlock(s.today_revenue, s.today_orders, s.today_cogs, tAds);
+        s.yesterday = dayBlock(s.yesterday_revenue, s.yesterday_orders, s.yesterday_cogs, yAds);
         s.today_revenue = +s.today_revenue.toFixed(2);
+        s.yesterday_revenue = +s.yesterday_revenue.toFixed(2);
       }
 
       const topProducts = Array.from(productTotals.entries())
         .map(([sku, p]) => ({
-          sku,
-          title: p.title,
-          qty: p.qty,
-          revenue: +p.revenue.toFixed(2),
-          cost: +p.cost.toFixed(2),
+          sku, title: p.title, qty: p.qty,
+          revenue: +p.revenue.toFixed(2), cost: +p.cost.toFixed(2),
           profit: +(p.revenue - p.cost).toFixed(2),
         }))
-        .sort((a, b) => b.revenue - a.revenue)
-        .slice(0, 15);
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 15);
 
       return json({
         ok: true,
         totals: {
-          revenue: +totalRevenue.toFixed(2),
-          orders: totalOrders,
-          cogs: +totalCogs.toFixed(2),
-          ads: +totalAds.toFixed(2),
+          revenue: +totalRevenue.toFixed(2), orders: totalOrders,
+          cogs: +totalCogs.toFixed(2), ads: +totalAds.toFixed(2),
           profit: +profit.toFixed(2),
           margin: totalRevenue > 0 ? +((profit / totalRevenue) * 100).toFixed(2) : 0,
           roas: totalAds > 0 ? +(totalRevenue / totalAds).toFixed(2) : null,
           cpa: totalOrders > 0 && totalAds > 0 ? +(totalAds / totalOrders).toFixed(2) : null,
           aov: totalOrders > 0 ? +(totalRevenue / totalOrders).toFixed(2) : 0,
         },
-        series,
-        stores: storeSummaries,
-        top_products: topProducts,
-        errors,
+        today: dayBlock(todayRevenue, todayOrders, todayCogs, todayAdsTotal),
+        yesterday: dayBlock(yesterdayRevenue, yesterdayOrders, yesterdayCogs, yesterdayAdsTotal),
+        series, stores: storeSummaries, top_products: topProducts, errors,
+        tz: "America/Sao_Paulo (UTC-3)",
       });
     }
 
