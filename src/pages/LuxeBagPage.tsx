@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { Link } from "react-router-dom";
 import { Check, ShieldCheck, Truck, CreditCard, Star, Lock, ChevronDown, Clock, RefreshCw } from "lucide-react";
@@ -71,6 +72,7 @@ const CountdownTimer = () => {
       <span className="text-[11px] font-bold tabular-nums tracking-tight">
         Sale ends in: {pad(t.h)}:{pad(t.m)}:{pad(t.s)}
       </span>
+    <PhotoReviewsSection productKey="luxe-bag" />
     </div>
   );
 };
