@@ -237,7 +237,7 @@ const Index = () => {
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
                     <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
                     <span className="font-medium">{fmt(b.price)}</span>
