@@ -51,6 +51,7 @@ import VisualWellness from "@/pages/VisualWellness.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
 import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
+import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
