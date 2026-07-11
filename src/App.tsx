@@ -124,6 +124,7 @@ const AppContent = () => {
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
         <Route path="/admin-orders" element={<AdminOrdersPage />} />
+        <Route path="/admin-accounting" element={<AdminAccountingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
