@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      ad_spend: {
+        Row: {
+          amount: number
+          created_at: string
+          date: string
+          id: string
+          notes: string | null
+          platform: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          date: string
+          id?: string
+          notes?: string | null
+          platform: string
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          date?: string
+          id?: string
+          notes?: string | null
+          platform?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       checkout_configs: {
         Row: {
           created_at: string
@@ -246,6 +279,30 @@ export type Database = {
           pages?: string[]
           pixel_id?: string
           platform?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_costs: {
+        Row: {
+          cost: number
+          created_at: string
+          name: string | null
+          sku: string
+          updated_at: string
+        }
+        Insert: {
+          cost?: number
+          created_at?: string
+          name?: string | null
+          sku: string
+          updated_at?: string
+        }
+        Update: {
+          cost?: number
+          created_at?: string
+          name?: string | null
+          sku?: string
           updated_at?: string
         }
         Relationships: []

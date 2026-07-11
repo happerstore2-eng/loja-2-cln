@@ -1,0 +1,339 @@
+// Dashboard de Contabilidade: agrega pedidos das lojas Shopify + custos (COGS)
+// + gasto de anúncios manual, agrupa por dia/semana/mês, calcula lucro/ROAS/CPA.
+import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const corsHeaders = {
+  ...baseCors,
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-admin-password",
+};
+
+const API_VERSION = "2024-10";
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+function cleanDomain(v: string | undefined): string {
+  return (v || "").trim().replace(/^https?:?\/\//i, "").replace(/\/+$/, "");
+}
+
+type Store = { id: string; label: string; domain: string; token: string };
+
+function listStores(): Store[] {
+  const stores: Store[] = [];
+  const push = (id: string, dEnv: string, tEnv: string, label: string) => {
+    const domain = cleanDomain(Deno.env.get(dEnv));
+    const token = Deno.env.get(tEnv);
+    if (domain && token) stores.push({ id, label, domain, token });
+  };
+  push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "Loja 1");
+  for (let i = 2; i <= 10; i++) {
+    push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`, `Loja ${i}`);
+  }
+  return stores;
+}
+
+async function shopifyFetchOrdersPage(store: Store, sinceIso: string, cursor?: string) {
+  const params = new URLSearchParams({
+    status: "any",
+    limit: "250",
+    fields:
+      "id,name,created_at,cancelled_at,financial_status,total_price,subtotal_price,total_discounts,currency,line_items",
+  });
+  if (cursor) {
+    params.set("page_info", cursor);
+  } else {
+    params.set("created_at_min", sinceIso);
+  }
+  const url = `https://${store.domain}/admin/api/${API_VERSION}/orders.json?${params.toString()}`;
+  const res = await fetch(url, {
+    headers: { "X-Shopify-Access-Token": store.token, "Content-Type": "application/json" },
+  });
+  if (!res.ok) {
+    const t = await res.text();
+    throw new Error(`shopify ${store.id} ${res.status}: ${t.slice(0, 200)}`);
+  }
+  const data = await res.json();
+  // Extract next page_info from Link header
+  const link = res.headers.get("link") || res.headers.get("Link") || "";
+  const m = link.match(/<[^>]*[?&]page_info=([^&>]+)[^>]*>;\s*rel="next"/);
+  return { orders: data.orders || [], next: m ? m[1] : null };
+}
+
+async function fetchAllOrders(store: Store, sinceIso: string) {
+  const all: any[] = [];
+  let cursor: string | undefined = undefined;
+  for (let i = 0; i < 10; i++) {
+    const { orders, next }: { orders: any[]; next: string | null } =
+      await shopifyFetchOrdersPage(store, sinceIso, cursor);
+    all.push(...orders);
+    if (!next) break;
+    cursor = next;
+  }
+  return all;
+}
+
+function ymd(d: Date): string {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function bucketKey(dateStr: string, granularity: "day" | "week" | "month"): string {
+  const d = new Date(dateStr);
+  if (granularity === "day") return ymd(d);
+  if (granularity === "month") {
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  }
+  // week: ISO-ish (Monday start), key = YYYY-Www
+  const tmp = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const day = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((tmp.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${tmp.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  try {
+    const body = await req.json().catch(() => ({}));
+    const action = String(body.action || "");
+    const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+    const providedPwd = req.headers.get("x-admin-password") || "";
+    if (!adminPwd || providedPwd !== adminPwd) return json({ error: "unauthorized" }, 401);
+
+    const sbUrl = Deno.env.get("SUPABASE_URL")!;
+    const sbKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const sb = createClient(sbUrl, sbKey);
+
+    if (action === "verify") return json({ ok: true });
+
+    if (action === "list_stores") {
+      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label })) });
+    }
+
+    // ==== Costs CRUD ====
+    if (action === "list_costs") {
+      const { data, error } = await sb.from("product_costs").select("*").order("sku");
+      if (error) throw error;
+      return json({ costs: data || [] });
+    }
+    if (action === "upsert_cost") {
+      const sku = String(body.sku || "").trim();
+      if (!sku) return json({ error: "sku obrigatório" }, 400);
+      const cost = Number(body.cost || 0);
+      const name = body.name ? String(body.name) : null;
+      const { error } = await sb.from("product_costs").upsert({ sku, cost, name });
+      if (error) throw error;
+      return json({ ok: true });
+    }
+    if (action === "delete_cost") {
+      const sku = String(body.sku || "");
+      const { error } = await sb.from("product_costs").delete().eq("sku", sku);
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
+    // ==== Ad spend CRUD ====
+    if (action === "list_ad_spend") {
+      const from = String(body.from || "");
+      const to = String(body.to || "");
+      let q = sb.from("ad_spend").select("*").order("date", { ascending: false });
+      if (from) q = q.gte("date", from);
+      if (to) q = q.lte("date", to);
+      const { data, error } = await q;
+      if (error) throw error;
+      return json({ ad_spend: data || [] });
+    }
+    if (action === "upsert_ad_spend") {
+      const date = String(body.date || "");
+      const store_id = String(body.store_id || "");
+      const platform = String(body.platform || "").toLowerCase();
+      const amount = Number(body.amount || 0);
+      const notes = body.notes ? String(body.notes) : null;
+      if (!date || !store_id || !platform)
+        return json({ error: "date, store_id, platform obrigatórios" }, 400);
+      const { error } = await sb
+        .from("ad_spend")
+        .upsert({ date, store_id, platform, amount, notes }, { onConflict: "date,store_id,platform" });
+      if (error) throw error;
+      return json({ ok: true });
+    }
+    if (action === "delete_ad_spend") {
+      const id = String(body.id || "");
+      const { error } = await sb.from("ad_spend").delete().eq("id", id);
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
+    // ==== Summary ====
+    if (action === "summary") {
+      const from = String(body.from || "");
+      const to = String(body.to || "");
+      const granularity = (body.granularity as "day" | "week" | "month") || "day";
+      if (!from || !to) return json({ error: "from e to obrigatórios" }, 400);
+
+      const fromDate = new Date(from + "T00:00:00Z");
+      const toDate = new Date(to + "T23:59:59Z");
+      const sinceIso = fromDate.toISOString();
+
+      const stores = listStores();
+      const storeSummaries: any[] = [];
+      const errors: any[] = [];
+
+      // Load costs map
+      const { data: costRows } = await sb.from("product_costs").select("sku,cost,name");
+      const costMap = new Map<string, number>();
+      for (const c of costRows || []) costMap.set(String(c.sku), Number(c.cost));
+
+      // Load ad spend in range
+      const { data: adRows } = await sb
+        .from("ad_spend")
+        .select("*")
+        .gte("date", from)
+        .lte("date", to);
+
+      // Aggregation containers
+      // key = bucketKey, value = { revenue, orders, cogs, byStore: { [storeId]: { rev, ord } } }
+      const buckets = new Map<string, {
+        revenue: number; orders: number; cogs: number;
+        byStore: Record<string, { rev: number; ord: number }>;
+      }>();
+      const productTotals = new Map<string, { title: string; qty: number; revenue: number; cost: number }>();
+      const storeTotals = new Map<string, {
+        store_id: string; label: string; revenue: number; orders: number;
+        cogs: number; today_revenue: number; today_orders: number;
+      }>();
+
+      const todayKey = ymd(new Date());
+
+      for (const store of stores) {
+        storeTotals.set(store.id, {
+          store_id: store.id, label: store.label, revenue: 0, orders: 0,
+          cogs: 0, today_revenue: 0, today_orders: 0,
+        });
+        try {
+          const orders = await fetchAllOrders(store, sinceIso);
+          for (const o of orders) {
+            if (o.cancelled_at) continue;
+            const created = new Date(o.created_at);
+            if (created < fromDate || created > toDate) continue;
+            const revenue = Number(o.total_price || 0);
+            let orderCogs = 0;
+            for (const li of o.line_items || []) {
+              const sku = String(li.sku || "");
+              const qty = Number(li.quantity || 0);
+              const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
+              orderCogs += unitCost * qty;
+              const price = Number(li.price || 0) * qty;
+              const key = sku || String(li.title || "sem-título");
+              const p = productTotals.get(key) || { title: li.title || sku, qty: 0, revenue: 0, cost: 0 };
+              p.qty += qty; p.revenue += price; p.cost += unitCost * qty;
+              productTotals.set(key, p);
+            }
+
+            const st = storeTotals.get(store.id)!;
+            st.revenue += revenue; st.orders += 1; st.cogs += orderCogs;
+            const dayK = ymd(created);
+            if (dayK === todayKey) { st.today_revenue += revenue; st.today_orders += 1; }
+
+            const bk = bucketKey(o.created_at, granularity);
+            const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
+            b.revenue += revenue; b.orders += 1; b.cogs += orderCogs;
+            b.byStore[store.id] = b.byStore[store.id] || { rev: 0, ord: 0 };
+            b.byStore[store.id].rev += revenue;
+            b.byStore[store.id].ord += 1;
+            buckets.set(bk, b);
+          }
+        } catch (e) {
+          errors.push({ store: store.id, error: String((e as Error).message) });
+        }
+        storeSummaries.push(storeTotals.get(store.id));
+      }
+
+      // Merge ad spend into buckets & store totals
+      const adByStore = new Map<string, number>();
+      let totalAds = 0;
+      for (const a of adRows || []) {
+        const amt = Number(a.amount || 0);
+        totalAds += amt;
+        adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
+        const bk = bucketKey(a.date + "T12:00:00Z", granularity);
+        const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
+        (b as any).ads = ((b as any).ads || 0) + amt;
+        buckets.set(bk, b);
+      }
+
+      const series = Array.from(buckets.entries())
+        .map(([bucket, v]) => ({
+          bucket,
+          revenue: +v.revenue.toFixed(2),
+          orders: v.orders,
+          cogs: +v.cogs.toFixed(2),
+          ads: +(((v as any).ads || 0) as number).toFixed(2),
+          profit: +(v.revenue - v.cogs - ((v as any).ads || 0)).toFixed(2),
+          by_store: v.byStore,
+        }))
+        .sort((a, b) => a.bucket.localeCompare(b.bucket));
+
+      const totalRevenue = Array.from(storeTotals.values()).reduce((n, s) => n + s.revenue, 0);
+      const totalOrders = Array.from(storeTotals.values()).reduce((n, s) => n + s.orders, 0);
+      const totalCogs = Array.from(storeTotals.values()).reduce((n, s) => n + s.cogs, 0);
+      const profit = totalRevenue - totalCogs - totalAds;
+
+      // Enrich stores with ads
+      for (const s of storeSummaries) {
+        s.ads = +(adByStore.get(s.store_id) || 0).toFixed(2);
+        s.profit = +(s.revenue - s.cogs - s.ads).toFixed(2);
+        s.roas = s.ads > 0 ? +(s.revenue / s.ads).toFixed(2) : null;
+        s.cpa = s.orders > 0 && s.ads > 0 ? +(s.ads / s.orders).toFixed(2) : null;
+        s.revenue = +s.revenue.toFixed(2);
+        s.cogs = +s.cogs.toFixed(2);
+        s.today_revenue = +s.today_revenue.toFixed(2);
+      }
+
+      const topProducts = Array.from(productTotals.entries())
+        .map(([sku, p]) => ({
+          sku,
+          title: p.title,
+          qty: p.qty,
+          revenue: +p.revenue.toFixed(2),
+          cost: +p.cost.toFixed(2),
+          profit: +(p.revenue - p.cost).toFixed(2),
+        }))
+        .sort((a, b) => b.revenue - a.revenue)
+        .slice(0, 15);
+
+      return json({
+        ok: true,
+        totals: {
+          revenue: +totalRevenue.toFixed(2),
+          orders: totalOrders,
+          cogs: +totalCogs.toFixed(2),
+          ads: +totalAds.toFixed(2),
+          profit: +profit.toFixed(2),
+          margin: totalRevenue > 0 ? +((profit / totalRevenue) * 100).toFixed(2) : 0,
+          roas: totalAds > 0 ? +(totalRevenue / totalAds).toFixed(2) : null,
+          cpa: totalOrders > 0 && totalAds > 0 ? +(totalAds / totalOrders).toFixed(2) : null,
+          aov: totalOrders > 0 ? +(totalRevenue / totalOrders).toFixed(2) : 0,
+        },
+        series,
+        stores: storeSummaries,
+        top_products: topProducts,
+        errors,
+      });
+    }
+
+    return json({ error: "unknown action" }, 400);
+  } catch (e) {
+    console.error("[accounting-admin] error", e);
+    return json({ error: String((e as Error).message || e) }, 500);
+  }
+});
