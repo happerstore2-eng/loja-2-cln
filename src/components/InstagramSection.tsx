@@ -42,7 +42,7 @@ export const InstagramSection = () => {
             >
               <img
                 src={src}
-                alt={`Panthari Sneakers Instagram post ${i + 1}`}
+                alt={`Panthari Instagram post ${i + 1}`}
                 className="w-full h-full object-cover"
                 loading="lazy"
                 width={512}

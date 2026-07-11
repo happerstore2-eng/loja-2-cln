@@ -12,7 +12,7 @@ export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => 
     <Preview>Your Panthari verification code</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
+        <Img src={LOGO_URL} alt="Panthari" width="160" height="auto" style={logo} />
         <Heading style={h1}>Verification Code</Heading>
         <Text style={text}>Use the code below to verify your identity:</Text>
         <Text style={codeStyle}>{token}</Text>

@@ -3,7 +3,7 @@ import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Html, Img, Preview, Text, Section } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Panthari Sneakers'
+const SITE_NAME = 'Panthari'
 const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/public/email-assets/logo-black.png'
 
 interface Props { orderNumber?: string; customerName?: string; trackingCode?: string; trackingUrl?: string }
@@ -14,7 +14,7 @@ const OrderShippedEmail = ({ orderNumber = 'PTH-00000', customerName, trackingCo
     <Preview>Order {orderNumber} has been shipped! 🚀</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
+        <Img src={LOGO_URL} alt="Panthari" width="160" height="auto" style={logo} />
         <Heading style={h1}>Order Shipped! 🚀</Heading>
         <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
         <Text style={text}>Your order <strong>{orderNumber}</strong> has been dispatched and handed to the international carrier.</Text>

@@ -3,7 +3,7 @@ import * as React from 'npm:react@18.3.1'
 import { Body, Button, Container, Head, Heading, Html, Img, Preview, Text, Section } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'Panthari Sneakers'
+const SITE_NAME = 'Panthari'
 const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/public/email-assets/logo-black.png'
 
 interface Props { orderNumber?: string; customerName?: string; currentLocation?: string; trackingUrl?: string }
@@ -14,7 +14,7 @@ const OrderInTransitEmail = ({ orderNumber = 'PTH-00000', customerName, currentL
     <Preview>Order {orderNumber} is on its way! ✈️</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
+        <Img src={LOGO_URL} alt="Panthari" width="160" height="auto" style={logo} />
         <Heading style={h1}>In Transit ✈️</Heading>
         <Text style={text}>{customerName ? `Hey ${customerName},` : 'Hey there,'}</Text>
         <Text style={text}>Your order <strong>{orderNumber}</strong> is on its way! It has cleared customs and is heading to your local delivery hub.</Text>

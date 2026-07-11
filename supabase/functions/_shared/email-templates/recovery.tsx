@@ -12,7 +12,7 @@ export const RecoveryEmail = ({ siteName, confirmationUrl }: RecoveryEmailProps)
     <Preview>Reset your password at Panthari</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Img src={LOGO_URL} alt="Panthari Sneakers" width="160" height="auto" style={logo} />
+        <Img src={LOGO_URL} alt="Panthari" width="160" height="auto" style={logo} />
         <Heading style={h1}>Reset Password</Heading>
         <Text style={text}>We received a request to reset your password. Click the button below to choose a new one.</Text>
         <Button style={button} href={confirmationUrl}>Reset Password</Button>
