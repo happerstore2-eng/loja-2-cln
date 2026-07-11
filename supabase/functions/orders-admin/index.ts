@@ -49,23 +49,44 @@ async function shopifyFetch(store: Store, path: string, init?: RequestInit) {
   return res;
 }
 
-// Retorna o status "amigável" combinando fulfillment + shipment
-function computeStatus(order: any): { status: string; delivered: boolean } {
+// Dias após o envio pra assumir que o pedido foi entregue (Shopify raramente
+// recebe shipment_status=delivered da transportadora — precisa de heurística)
+const DELIVERY_ASSUMED_DAYS = Number(Deno.env.get("DELIVERY_ASSUMED_DAYS") || "15");
+
+function daysSince(dateStr: string | null | undefined): number {
+  if (!dateStr) return 0;
+  const t = new Date(dateStr).getTime();
+  if (!t) return 0;
+  return (Date.now() - t) / 86400000;
+}
+
+// Retorna o status "amigável" combinando fulfillment + shipment + tempo
+function computeStatus(order: any): { status: string; delivered: boolean; assumed_delivered: boolean } {
   const fulfillments = order.fulfillments || [];
   if (fulfillments.length === 0) {
-    if (order.cancelled_at) return { status: "cancelled", delivered: false };
-    return { status: order.financial_status === "paid" ? "paid" : "pending", delivered: false };
+    if (order.cancelled_at) return { status: "cancelled", delivered: false, assumed_delivered: false };
+    return { status: order.financial_status === "paid" ? "paid" : "pending", delivered: false, assumed_delivered: false };
   }
-  // Se qualquer fulfillment tem shipment_status delivered => entregue
   const anyDelivered = fulfillments.some((f: any) => f.shipment_status === "delivered");
-  if (anyDelivered) return { status: "delivered", delivered: true };
+  if (anyDelivered) return { status: "delivered", delivered: true, assumed_delivered: false };
+
+  // Heurística: fulfillment antigo => assume entregue
+  const oldest = Math.max(
+    ...fulfillments
+      .filter((f: any) => f.status === "success")
+      .map((f: any) => daysSince(f.created_at || f.updated_at)),
+  );
+  if (oldest >= DELIVERY_ASSUMED_DAYS) {
+    return { status: "delivered", delivered: true, assumed_delivered: true };
+  }
+
   const shipStatuses = fulfillments.map((f: any) => f.shipment_status).filter(Boolean);
-  if (shipStatuses.includes("out_for_delivery")) return { status: "out_for_delivery", delivered: false };
-  if (shipStatuses.includes("in_transit")) return { status: "in_transit", delivered: false };
-  if (shipStatuses.includes("attempted_delivery")) return { status: "attempted_delivery", delivered: false };
-  if (shipStatuses.includes("ready_for_pickup")) return { status: "ready_for_pickup", delivered: false };
-  if (shipStatuses.includes("failure")) return { status: "failure", delivered: false };
-  return { status: "shipped", delivered: false };
+  if (shipStatuses.includes("out_for_delivery")) return { status: "out_for_delivery", delivered: false, assumed_delivered: false };
+  if (shipStatuses.includes("in_transit")) return { status: "in_transit", delivered: false, assumed_delivered: false };
+  if (shipStatuses.includes("attempted_delivery")) return { status: "attempted_delivery", delivered: false, assumed_delivered: false };
+  if (shipStatuses.includes("ready_for_pickup")) return { status: "ready_for_pickup", delivered: false, assumed_delivered: false };
+  if (shipStatuses.includes("failure")) return { status: "failure", delivered: false, assumed_delivered: false };
+  return { status: "shipped", delivered: false, assumed_delivered: false };
 }
 
 async function listOrders(store: Store, limit = 100) {
