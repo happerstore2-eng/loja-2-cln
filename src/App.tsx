@@ -52,6 +52,7 @@ import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
 import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
+import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -125,6 +126,7 @@ const AppContent = () => {
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
         <Route path="/admin-orders" element={<AdminOrdersPage />} />
         <Route path="/admin-accounting" element={<AdminAccountingPage />} />
+        <Route path="/admin-reviews" element={<AdminReviewsPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
