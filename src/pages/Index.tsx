@@ -49,7 +49,7 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 const CHANEL_ZOOM_CLASS = "object-contain scale-125";
 const BOULOGNE_CENTER_CLASS = "object-contain p-3 object-[center_62%]";
 const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", tag: "New In", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true, imageClass: CHANEL_ZOOM_CLASS },
+  { name: "Chanel 25 Mini - Black", tag: "New In", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true },
   { name: "Chanel 25 Mini · White", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true, imageClass: CHANEL_ZOOM_CLASS },
   { name: "Chanel 25 Mini · Silver", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver", contain: true, imageClass: CHANEL_ZOOM_CLASS },
   { name: "Chanel 25 Mini · Burgundy", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy", contain: true, imageClass: CHANEL_ZOOM_CLASS },

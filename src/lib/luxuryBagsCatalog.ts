@@ -28,7 +28,7 @@ const CHANEL_ZOOM = "object-contain scale-125";
 const BOULOGNE_CENTER = "object-contain p-3 object-[center_62%]";
 
 export const LUXURY_BAGS: LuxuryBag[] = [
-  { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true },
   { key: 'chanel-25-mini-white', name: 'Chanel 25 Mini · White', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-white', contain: true, imageClass: CHANEL_ZOOM },
   { key: 'chanel-25-mini-silver', name: 'Chanel 25 Mini · Silver', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-silver', contain: true, imageClass: CHANEL_ZOOM },
   { key: 'chanel-25-mini-burgundy', name: 'Chanel 25 Mini · Burgundy', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-burgundy', contain: true, imageClass: CHANEL_ZOOM },
