@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
 
@@ -36,7 +36,7 @@ const BagsCollectionPage = () => {
                       src={b.image}
                       alt={b.name}
                       loading="lazy"
-                      className={`w-full h-full ${b.imageClass ?? "object-contain p-3"} group-hover:scale-105 transition-transform duration-500`}
+                      className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} group-hover:scale-105 transition-transform duration-500`}
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>

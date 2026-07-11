@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { formatPrice } from "@/lib/currency";
 import type { LuxuryProductKey } from "@/lib/luxuryCheckout";
@@ -63,7 +63,7 @@ export const YouMayAlsoLikeCarousel = ({
                 src={b.image}
                 alt={b.name}
                 loading="lazy"
-                className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} transition-transform duration-500 group-hover:scale-105`}
               />
             </div>
             <p className="font-serif text-sm sm:text-base leading-tight mt-3 line-clamp-2 min-h-[2.5rem]">
