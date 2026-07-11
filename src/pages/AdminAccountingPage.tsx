@@ -316,9 +316,11 @@ export default function AdminAccountingPage() {
                     <Select value={adForm.store_id} onValueChange={(v) => setAdForm({ ...adForm, store_id: v })}>
                       <SelectTrigger className="bg-black border-zinc-800 text-white h-9 text-xs"><SelectValue placeholder="Loja" /></SelectTrigger>
                       <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                        <SelectItem value="all">🌐 Geral (todas as lojas)</SelectItem>
                         {stores.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
+                    <p className="text-[10px] text-zinc-500 mt-1">Use "Geral" para aplicar o gasto no total da dashboard sem vincular a uma loja específica.</p>
                   </div>
                   <div>
                     <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Plataforma</Label>
@@ -348,7 +350,7 @@ export default function AdminAccountingPage() {
             <DataTable rows={adSpend} empty="Nenhum gasto registrado no período"
               cols={[
                 { h: "Data", cell: (a) => a.date },
-                { h: "Loja", cell: (a) => stores.find((s) => s.id === a.store_id)?.label || a.store_id },
+                { h: "Loja", cell: (a) => a.store_id === "all" ? <span className="text-emerald-400">🌐 Geral</span> : (stores.find((s) => s.id === a.store_id)?.label || a.store_id) },
                 { h: "Plataforma", cell: (a) => <span className="capitalize">{a.platform}</span> },
                 { h: "Valor", align: "right", cell: (a) => <span className="text-rose-300 font-mono">{fmtBRL(Number(a.amount))}</span> },
                 { h: "", align: "right", cell: (a) => <button onClick={() => delAd(a.id)} className="text-zinc-500 hover:text-rose-400"><Trash2 className="w-4 h-4" /></button> },
