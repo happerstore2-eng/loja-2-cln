@@ -77,20 +77,29 @@ async function fetchAllOrders(store: Store, sinceIso: string) {
   return all;
 }
 
+// Brazil timezone (UTC-3, no DST)
+const TZ_OFFSET_MIN = -180;
+
+function shiftToTz(d: Date): Date {
+  return new Date(d.getTime() + TZ_OFFSET_MIN * 60_000);
+}
+
 function ymd(d: Date): string {
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
+  const s = shiftToTz(d);
+  const y = s.getUTCFullYear();
+  const m = String(s.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(s.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
 
 function bucketKey(dateStr: string, granularity: "day" | "week" | "month"): string {
-  const d = new Date(dateStr);
-  if (granularity === "day") return ymd(d);
+  const d = shiftToTz(new Date(dateStr));
+  if (granularity === "day") {
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  }
   if (granularity === "month") {
     return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
   }
-  // week: ISO-ish (Monday start), key = YYYY-Www
   const tmp = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   const day = tmp.getUTCDay() || 7;
   tmp.setUTCDate(tmp.getUTCDate() + 4 - day);
