@@ -194,10 +194,32 @@ export default function AdminAccountingPage() {
               <p className="text-xs text-zinc-500">Horário Brasil (UTC-3) · Atualiza a cada refresh</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-zinc-500 hidden md:inline">
               {new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}
             </span>
+            {/* Currency toggle */}
+            <div className="flex items-center rounded-lg border border-zinc-800 bg-black overflow-hidden">
+              <button
+                onClick={() => setDisplayCurrency("USD")}
+                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "USD" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+              >USD</button>
+              <button
+                onClick={() => setDisplayCurrency("BRL")}
+                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "BRL" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+              >BRL</button>
+            </div>
+            {displayCurrency === "BRL" && (
+              <div className="flex items-center gap-1 bg-black border border-zinc-800 rounded-lg px-2 h-9">
+                <span className="text-[10px] text-zinc-500 uppercase">1 USD =</span>
+                <Input
+                  type="number" step="0.01" value={fxRate}
+                  onChange={(e) => setFxRate(Number(e.target.value) || 0)}
+                  className="bg-transparent border-0 text-white h-7 w-16 text-xs p-0 focus-visible:ring-0"
+                />
+                <span className="text-[10px] text-zinc-500">BRL</span>
+              </div>
+            )}
             <Button onClick={refresh} disabled={loading} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold">
               <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} /> Atualizar
             </Button>
