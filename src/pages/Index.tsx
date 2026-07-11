@@ -23,7 +23,7 @@ import ugc3 from "@/assets/luxe-bag/ugc-3.jpg";
 import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
 import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
 import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
-import chanelBag from "@/assets/chanel25black/bag-2.png";
+import chanelBag from "@/assets/chanel25black/image-223.png.asset.json";
 import chanelWhiteBag from "@/assets/chanel25white/bag-main.png.asset.json";
 import chanelSilverBag from "@/assets/chanel25silver/bag-main.png.asset.json";
 import chanelBurgundyBag from "@/assets/chanel25burgundy/bag-main.png.asset.json";
@@ -40,7 +40,7 @@ import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
   { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
   { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
   { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
@@ -48,7 +48,7 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", tag: "New In", price: 249, compare: 6900, image: chanelBag, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true },
+  { name: "Chanel 25 Mini - Black", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true },
   { name: "Chanel 25 Mini · White", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Chanel 25 Mini · Silver", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Chanel 25 Mini · Burgundy", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy", contain: true, imageClass: CHANEL_ZOOM },
