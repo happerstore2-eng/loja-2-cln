@@ -433,6 +433,36 @@ export type Database = {
         }
         Relationships: []
       }
+      review_image_overrides: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string
+          product_key: string
+          slot_index: number
+          storage_path: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url: string
+          product_key: string
+          slot_index: number
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string
+          product_key?: string
+          slot_index?: number
+          storage_path?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
