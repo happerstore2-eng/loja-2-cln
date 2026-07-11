@@ -191,7 +191,21 @@ Deno.serve(async (req) => {
 
       const fromDate = new Date(from + "T00:00:00Z");
       const toDate = new Date(to + "T23:59:59Z");
-      const sinceIso = fromDate.toISOString();
+
+      // BR (UTC-3) day windows for today/yesterday, independent of range
+      const nowShifted = shiftToTz(new Date());
+      const brYear = nowShifted.getUTCFullYear();
+      const brMonth = nowShifted.getUTCMonth();
+      const brDay = nowShifted.getUTCDate();
+      // Start of BR-today in UTC = BR midnight = 03:00Z of that date
+      const todayStartUtc = new Date(Date.UTC(brYear, brMonth, brDay, 3, 0, 0));
+      const todayEndUtc = new Date(todayStartUtc.getTime() + 86_400_000);
+      const yesterdayStartUtc = new Date(todayStartUtc.getTime() - 86_400_000);
+      const yesterdayEndUtc = todayStartUtc;
+
+      // Fetch from earliest boundary (range start or yesterday), whichever earlier
+      const earliest = fromDate < yesterdayStartUtc ? fromDate : yesterdayStartUtc;
+      const sinceIso = earliest.toISOString();
 
       const stores = listStores();
       const storeSummaries: any[] = [];
@@ -202,15 +216,14 @@ Deno.serve(async (req) => {
       const costMap = new Map<string, number>();
       for (const c of costRows || []) costMap.set(String(c.sku), Number(c.cost));
 
-      // Load ad spend in range
+      // Load ad spend in range + yesterday/today
+      const yKey = ymd(yesterdayStartUtc);
+      const tKey = ymd(todayStartUtc);
       const { data: adRows } = await sb
         .from("ad_spend")
         .select("*")
-        .gte("date", from)
-        .lte("date", to);
+        .or(`and(date.gte.${from},date.lte.${to}),date.in.(${yKey},${tKey})`);
 
-      // Aggregation containers
-      // key = bucketKey, value = { revenue, orders, cogs, byStore: { [storeId]: { rev, ord } } }
       const buckets = new Map<string, {
         revenue: number; orders: number; cogs: number;
         byStore: Record<string, { rev: number; ord: number }>;
@@ -218,22 +231,22 @@ Deno.serve(async (req) => {
       const productTotals = new Map<string, { title: string; qty: number; revenue: number; cost: number }>();
       const storeTotals = new Map<string, {
         store_id: string; label: string; revenue: number; orders: number;
-        cogs: number; today_revenue: number; today_orders: number;
+        cogs: number;
+        today_revenue: number; today_orders: number; today_cogs: number;
+        yesterday_revenue: number; yesterday_orders: number; yesterday_cogs: number;
       }>();
-
-      const todayKey = ymd(new Date());
 
       for (const store of stores) {
         storeTotals.set(store.id, {
-          store_id: store.id, label: store.label, revenue: 0, orders: 0,
-          cogs: 0, today_revenue: 0, today_orders: 0,
+          store_id: store.id, label: store.label, revenue: 0, orders: 0, cogs: 0,
+          today_revenue: 0, today_orders: 0, today_cogs: 0,
+          yesterday_revenue: 0, yesterday_orders: 0, yesterday_cogs: 0,
         });
         try {
           const orders = await fetchAllOrders(store, sinceIso);
           for (const o of orders) {
             if (o.cancelled_at) continue;
             const created = new Date(o.created_at);
-            if (created < fromDate || created > toDate) continue;
             const revenue = Number(o.total_price || 0);
             let orderCogs = 0;
             for (const li of o.line_items || []) {
@@ -241,6 +254,22 @@ Deno.serve(async (req) => {
               const qty = Number(li.quantity || 0);
               const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
               orderCogs += unitCost * qty;
+            }
+
+            const st = storeTotals.get(store.id)!;
+            const inToday = created >= todayStartUtc && created < todayEndUtc;
+            const inYesterday = created >= yesterdayStartUtc && created < yesterdayEndUtc;
+            if (inToday) { st.today_revenue += revenue; st.today_orders += 1; st.today_cogs += orderCogs; }
+            if (inYesterday) { st.yesterday_revenue += revenue; st.yesterday_orders += 1; st.yesterday_cogs += orderCogs; }
+
+            const inRange = created >= fromDate && created <= toDate;
+            if (!inRange) continue;
+
+            // Range-scoped aggregation
+            for (const li of o.line_items || []) {
+              const sku = String(li.sku || "");
+              const qty = Number(li.quantity || 0);
+              const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
               const price = Number(li.price || 0) * qty;
               const key = sku || String(li.title || "sem-título");
               const p = productTotals.get(key) || { title: li.title || sku, qty: 0, revenue: 0, cost: 0 };
@@ -248,10 +277,7 @@ Deno.serve(async (req) => {
               productTotals.set(key, p);
             }
 
-            const st = storeTotals.get(store.id)!;
             st.revenue += revenue; st.orders += 1; st.cogs += orderCogs;
-            const dayK = ymd(created);
-            if (dayK === todayKey) { st.today_revenue += revenue; st.today_orders += 1; }
 
             const bk = bucketKey(o.created_at, granularity);
             const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
