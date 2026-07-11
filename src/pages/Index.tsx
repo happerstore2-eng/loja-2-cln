@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
-import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM } from "@/lib/luxuryBagsCatalog";
+import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM } from "@/lib/luxuryBagsCatalog";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
