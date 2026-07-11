@@ -29,6 +29,8 @@ project_id = "qxbdvukdezmcsonsstre"
     verify_jwt = false
   [functions.mastershop-webhook]
     verify_jwt = false
+  [functions.orders-admin]
+    verify_jwt = false
 
 
 
