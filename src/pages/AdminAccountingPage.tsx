@@ -29,8 +29,16 @@ async function call(pwd: string, body: Record<string, unknown>) {
   return data as any;
 }
 
-function fmtBRL(n: number, currency = "USD") {
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency, maximumFractionDigits: 2 }).format(n || 0);
+// Display currency state (module-level, synced by component each render)
+const FX_KEY = "acc-fx-brl-per-usd";
+const CUR_KEY = "acc-display-currency";
+let __displayCurrency: "USD" | "BRL" = (typeof window !== "undefined" && (localStorage.getItem(CUR_KEY) as any)) || "USD";
+let __fxRate: number = (typeof window !== "undefined" && Number(localStorage.getItem(FX_KEY))) || 5.4;
+
+function fmtBRL(n: number) {
+  const val = __displayCurrency === "BRL" ? (n || 0) * __fxRate : (n || 0);
+  const locale = __displayCurrency === "BRL" ? "pt-BR" : "en-US";
+  return new Intl.NumberFormat(locale, { style: "currency", currency: __displayCurrency, maximumFractionDigits: 2 }).format(val);
 }
 function ymd(d: Date) { return d.toISOString().slice(0, 10); }
 function pctDelta(cur: number, prev: number): number | null {
