@@ -350,7 +350,7 @@ export default function AdminAccountingPage() {
             <DataTable rows={adSpend} empty="Nenhum gasto registrado no período"
               cols={[
                 { h: "Data", cell: (a) => a.date },
-                { h: "Loja", cell: (a) => stores.find((s) => s.id === a.store_id)?.label || a.store_id },
+                { h: "Loja", cell: (a) => a.store_id === "all" ? <span className="text-emerald-400">🌐 Geral</span> : (stores.find((s) => s.id === a.store_id)?.label || a.store_id) },
                 { h: "Plataforma", cell: (a) => <span className="capitalize">{a.platform}</span> },
                 { h: "Valor", align: "right", cell: (a) => <span className="text-rose-300 font-mono">{fmtBRL(Number(a.amount))}</span> },
                 { h: "", align: "right", cell: (a) => <button onClick={() => delAd(a.id)} className="text-zinc-500 hover:text-rose-400"><Trash2 className="w-4 h-4" /></button> },
