@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
-import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM } from "@/lib/luxuryBagsCatalog";
+import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM } from "@/lib/luxuryBagsCatalog";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -47,15 +47,15 @@ const CATEGORIES: { name: string; productName: string; image: string; href: stri
 ];
 
 /* ============================ FEATURED BAGS ============================ */
-const BAGS: { name: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true },
-  { name: "Chanel 25 Mini · White", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Silver", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Burgundy", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Louis Vuitton Neverfull GM · Beige", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
-  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
-  { name: "Louis Vuitton Monogram Boulogne", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true },
-  { name: "Coach Tabby Shoulder 20", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true },
+const BAGS: { name: string; brand: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
+  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
+  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
+  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
+  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
 ];
 
 /* ============================ ADD TO CART BUTTON ============================ */
@@ -237,7 +237,7 @@ const Index = () => {
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
                     <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">Panthari</p>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
                     <span className="font-medium">{fmt(b.price)}</span>
