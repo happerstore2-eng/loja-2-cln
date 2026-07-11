@@ -316,9 +316,11 @@ export default function AdminAccountingPage() {
                     <Select value={adForm.store_id} onValueChange={(v) => setAdForm({ ...adForm, store_id: v })}>
                       <SelectTrigger className="bg-black border-zinc-800 text-white h-9 text-xs"><SelectValue placeholder="Loja" /></SelectTrigger>
                       <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                        <SelectItem value="all">🌐 Geral (todas as lojas)</SelectItem>
                         {stores.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
+                    <p className="text-[10px] text-zinc-500 mt-1">Use "Geral" para aplicar o gasto no total da dashboard sem vincular a uma loja específica.</p>
                   </div>
                   <div>
                     <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Plataforma</Label>
