@@ -117,11 +117,13 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
     if (!res) return;
     const code = res.currency as CurrencyCode;
     if (!currencies[code]) return;
+    const changed = currencies[code].rate !== res.rate;
     currencies[code].rate = res.rate;
     liveRates[code] = res.rate;
     const cached = loadCache();
     const merged = { ...(cached?.rates ?? {}), [code]: res.rate };
     saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
+    if (changed) notifyRatesChanged();
   } catch {
     // silent fail — open.er-api rate remains in effect
   }
