@@ -185,27 +185,8 @@ export default function AdminAccountingPage() {
     finally { setOrdersLoading(false); }
   }, [pwd, from, to]);
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505] p-6">
-        <Card className="w-full max-w-sm bg-[#0d0d0d] border-emerald-900/40">
-          <CardHeader><CardTitle className="text-emerald-400">Contabilidade</CardTitle></CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label className="text-zinc-300">Senha</Label>
-              <Input type="password" value={pwdInput} className="bg-black border-zinc-800 text-white mt-1"
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && login(pwdInput)} autoFocus />
-            </div>
-            <Button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold"
-              onClick={() => login(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Entrar"}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   const totals = summary?.totals || { revenue: 0, orders: 0, cogs: 0, ads: 0, profit: 0, margin: 0, roas: null, cpa: null, aov: 0 };
   const dayToday = summary?.today || { revenue: 0, orders: 0, cogs: 0, ads: 0, profit: 0, margin: 0, roas: null };
