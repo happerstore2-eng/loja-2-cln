@@ -12,6 +12,21 @@ const countryCurrency: Record<string, CurrencyCode> = {
   SG: 'SGD', HK: 'HKD', IL: 'ILS', AE: 'AED', MY: 'MYR',
 };
 
+// Country -> default language when the browser doesn't already carry a
+// supported non-English language. Multilingual countries fall back to their
+// most spoken supported language (e.g. Switzerland -> German).
+const countryLanguage: Record<string, LangCode> = {
+  US: 'en', GB: 'en', IE: 'en', CA: 'en', AU: 'en', NZ: 'en',
+  BR: 'pt', PT: 'pt',
+  ES: 'es', MX: 'es',
+  FR: 'fr', BE: 'fr',
+  DE: 'de', AT: 'de', CH: 'de', // Switzerland: German is the largest of DE/FR/IT
+  IT: 'it',
+  NL: 'nl',
+  JP: 'ja',
+  KR: 'ko',
+};
+
 // Browser language -> LangCode
 function detectLanguage(): LangCode {
   const browserLang = navigator.language?.split('-')[0]?.toLowerCase() || 'en';
@@ -56,8 +71,8 @@ export const useLocaleStore = create<LocaleStore>()(
           return;
         }
 
-        // Detect language from browser
-        const lang = detectLanguage();
+        // Detect language from browser (preferred when it's already non-English).
+        let lang = detectLanguage();
 
         // Try to detect country via free IP API
         let currency: CurrencyCode = langCurrencyFallback[lang] || 'USD';
@@ -76,7 +91,14 @@ export const useLocaleStore = create<LocaleStore>()(
           // Fallback to language-based detection
         }
 
+        // If the browser is in English but the buyer is in a non-English country,
+        // switch to that country's default language (e.g. CH -> de, JP -> ja, BR -> pt).
+        if (lang === 'en' && country && countryLanguage[country]) {
+          lang = countryLanguage[country];
+        }
+
         set({ language: lang, currency, country, detected: true });
+
 
         // Pull Shopify's presentment rate for this country so site prices match checkout.
         if (country) ensureLiveRates(country);
