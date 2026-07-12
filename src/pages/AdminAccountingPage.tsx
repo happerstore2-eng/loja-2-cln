@@ -69,9 +69,13 @@ export default function AdminAccountingPage() {
   const [to, setTo] = useState<string>(today);
 
   const [summary, setSummary] = useState<any>(null);
-  const [stores, setStores] = useState<{ id: string; label: string }[]>([]);
+  const [stores, setStores] = useState<{ id: string; label: string; domain?: string }[]>([]);
   const [costs, setCosts] = useState<any[]>([]);
   const [adSpend, setAdSpend] = useState<any[]>([]);
+  const [ordersList, setOrdersList] = useState<any[]>([]);
+  const [ordersStats, setOrdersStats] = useState<any[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersStoreFilter, setOrdersStoreFilter] = useState<string>("all");
 
   const [costForm, setCostForm] = useState({ product_id: "", product_title: "", cost: "" });
   const [adForm, setAdForm] = useState({ start_date: today, end_date: today, store_id: "", platform: "facebook", amount: "" });
