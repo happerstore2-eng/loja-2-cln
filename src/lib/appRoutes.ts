@@ -107,6 +107,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,
+  "/admin": AdminHubPage,
   "/admin-pixels": AdminPixelsPage,
   "/admin-orders": AdminOrdersPage,
   "/admin-accounting": AdminAccountingPage,
