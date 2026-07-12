@@ -16,7 +16,7 @@ export const YouMayAlsoLikeCarousel = ({
   title = "You may also like",
   eyebrow = "Discover more",
 }: Props) => {
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const bags = LUXURY_BAGS.filter((b) => b.key !== excludeKey);
   const scrollId = "you-may-also-like-scroll";
 

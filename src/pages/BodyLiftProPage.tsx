@@ -85,7 +85,7 @@ const BodyLiftProPage = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
 
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);
 

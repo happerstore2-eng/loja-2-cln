@@ -158,7 +158,7 @@ const EDIT = [
 
 /* ============================ INDEX ============================ */
 const Index = () => {
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
   return (
     <div className="min-h-screen bg-white text-black">

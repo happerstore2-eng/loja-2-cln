@@ -263,7 +263,7 @@ const ChuntaPage = () => {
 
   const countdown = useCountdown();
 
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const setCurrency = useLocaleStore((s) => s.setCurrency);
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);

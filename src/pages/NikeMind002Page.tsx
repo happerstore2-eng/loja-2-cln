@@ -66,7 +66,7 @@ const NikeMind002Page = () => {
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
   const addItem = useCartStore((s) => s.addItem);
   const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const isEuro = currency === 'EUR';
   const fmt = (usd: number) => formatPrice(usd, currency);
   const discount = Math.round(((mnd002Products[0].compareAt - mnd002Products[0].price) / mnd002Products[0].compareAt) * 100);
