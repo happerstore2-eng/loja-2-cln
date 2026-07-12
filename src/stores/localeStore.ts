@@ -44,8 +44,12 @@ interface LocaleStore {
   currency: CurrencyCode;
   country: string | null;
   detected: boolean;
+  /** Bumped whenever FX rates (esp. the Shopify presentment rate) update, so
+   *  price-displaying components re-render even when currency itself didn't change. */
+  ratesVersion: number;
   setLanguage: (lang: LangCode) => void;
   setCurrency: (currency: CurrencyCode) => void;
+  bumpRatesVersion: () => void;
   detectLocale: () => Promise<void>;
 }
 
@@ -56,9 +60,12 @@ export const useLocaleStore = create<LocaleStore>()(
       currency: 'USD',
       country: null,
       detected: false,
+      ratesVersion: 0,
 
       setLanguage: (language) => set({ language }),
       setCurrency: (currency) => set({ currency }),
+      bumpRatesVersion: () => set((s) => ({ ratesVersion: s.ratesVersion + 1 })),
+
 
       detectLocale: async () => {
         const state = get();
