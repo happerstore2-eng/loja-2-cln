@@ -149,14 +149,13 @@ if (typeof window !== 'undefined') {
 
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
   const info = currencies[currency];
-  const markup = currency === 'USD' ? 1 : 1 + NON_USD_MARKUP;
-  return amountUsd * info.rate * markup;
+  return amountUsd * info.rate;
 }
 
 export function formatPrice(amountUsd: number | string, currency: CurrencyCode): string {
   const num = typeof amountUsd === 'string' ? parseFloat(amountUsd) : amountUsd;
   const info = currencies[currency];
-  const markup = currency === 'USD' ? 1 : 1 + NON_USD_MARKUP;
-  const converted = num * info.rate * markup;
+  const converted = num * info.rate;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 }
+
