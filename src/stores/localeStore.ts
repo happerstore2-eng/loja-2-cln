@@ -73,7 +73,13 @@ export const useLocaleStore = create<LocaleStore>()(
       ratesVersion: 0,
 
       setLanguage: (language) => set({ language }),
-      setCurrency: (currency) => set({ currency }),
+      setCurrency: (currency) => {
+        set({ currency });
+        // Pull the Shopify presentment rate for whichever currency the buyer
+        // just picked, so manual overrides also match checkout exactly.
+        const country = currencyCountry[currency];
+        if (country) ensureLiveRates(country);
+      },
       bumpRatesVersion: () => set((s) => ({ ratesVersion: s.ratesVersion + 1 })),
 
 
