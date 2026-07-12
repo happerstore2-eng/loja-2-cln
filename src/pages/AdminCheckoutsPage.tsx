@@ -8,7 +8,8 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
-import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical } from 'lucide-react';
+import { useCloakerStore } from '@/stores/cloakerStore';
+import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical, ShieldOff } from 'lucide-react';
 
 
 type Config = {
@@ -40,6 +41,7 @@ export default function AdminCheckoutsPage() {
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
+  const cloaker = useCloakerStore();
 
   // Expose the currently active config id so the header ticker can pick the next one.
   useEffect(() => {
@@ -246,9 +248,32 @@ export default function AdminCheckoutsPage() {
         </CardContent>
       </Card>
 
-
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base flex items-center gap-2">
+            <ShieldOff className="w-4 h-4" /> Desktop cloaker
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium">Bloquear acessos desktop</p>
+              <p className="text-xs text-muted-foreground">
+                {cloaker.enabled
+                  ? 'Ativo: usuários no computador veem apenas "Access not allowed."'
+                  : 'Desativado: desktop pode navegar normalmente.'}
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-1">
+                As rotas /admin sempre são liberadas para você poder desativar.
+              </p>
+            </div>
+            <Switch checked={cloaker.enabled} onCheckedChange={cloaker.setEnabled} />
+          </div>
+        </CardContent>
+      </Card>
 
         {editing && (
+
           <Card>
             <CardHeader><CardTitle>{editing.id ? 'Editar' : 'Novo'} checkout</CardTitle></CardHeader>
             <CardContent className="space-y-4">

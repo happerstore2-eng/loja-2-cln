@@ -56,8 +56,11 @@ import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
+import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
+import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
 
 import NotFound from "./pages/NotFound.tsx";
+
 
 const queryClient = new QueryClient();
 
@@ -77,13 +80,16 @@ const AppContent = () => {
     <>
       <ScrollToTop />
       <PixelManager />
+      <DesktopCloaker>
       {/*
         IMPORTANT: Routes are listed explicitly below so Lovable's page-picker
         can discover them. The pixel dashboard still reads the same list from
         src/lib/routeMeta.ts (APP_ROUTE_META) — keep both in sync when adding pages.
       */}
       <Routes>
+        <Route path="/access-denied" element={<AccessDeniedPage />} />
         <Route path="/" element={<Index />} />
+
         <Route path="/product/:handle" element={<ProductPage />} />
         <Route path="/policies/:slug" element={<PolicyPage />} />
         <Route path="/nike-mind-001" element={<MindHomePage />} />
@@ -146,9 +152,11 @@ const AppContent = () => {
         <Route path="*" element={<NotFound />} />
 
       </Routes>
+      </DesktopCloaker>
     </>
   );
 };
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
