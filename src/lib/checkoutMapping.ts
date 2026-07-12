@@ -3,6 +3,23 @@
  * Maps display-store handles + sizes to checkout-store (ptgbrg-4e) numeric variant IDs.
  * No API calls needed — checkout uses direct permalink URLs.
  */
+import { useLocaleStore } from '@/stores/localeStore';
+
+// Reads the buyer's detected country/currency/language so we can pre-select
+// them on Shopify's checkout page (e.g. BR buyer → BRL + Brazil region).
+function getBuyerLocaleParams(): { country?: string; currency?: string; locale?: string } {
+  try {
+    const { country, currency, language } = useLocaleStore.getState();
+    return {
+      country: country || undefined,
+      currency: currency || undefined,
+      locale: country && language ? `${language}-${country}` : language || undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
 
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
@@ -497,6 +514,8 @@ export function buildCheckoutPermalink(
 
   // Build checkout query params. No discount codes are added here.
   const queryParts: string[] = [];
+  const hasKey = (k: string) => queryParts.some((p) => p.startsWith(k + '='));
+
   if ((hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) || hasCelluLiftJpProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
@@ -504,6 +523,17 @@ export function buildCheckoutPermalink(
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
+
+  // Always pre-select the buyer's detected country/currency/locale on the
+  // Shopify checkout page (unless a product-specific override above already
+  // pinned it). BR buyer → BRL + Brazil region, GB buyer → GBP + UK, etc.
+  {
+    const buyer = getBuyerLocaleParams();
+    if (buyer.country && !hasKey('country')) queryParts.push(`country=${buyer.country}`);
+    if (buyer.currency && !hasKey('currency')) queryParts.push(`currency=${buyer.currency}`);
+    if (buyer.locale && !hasKey('locale')) queryParts.push(`locale=${buyer.locale}`);
+  }
+
 
   if (hasCloudMaxProduct) {
     // Cada item do Cloud Max (main ou upsell) vira uma linha distinta no checkout,
