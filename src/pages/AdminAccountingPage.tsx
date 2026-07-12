@@ -14,7 +14,7 @@ import {
 import {
   Loader2, RefreshCw, TrendingUp, TrendingDown, DollarSign, ShoppingBag, Target,
   Percent, Trash2, Plus, Store as StoreIcon, ArrowUpRight, ArrowDownRight,
-  Wallet, Receipt, Megaphone, Activity, Calendar,
+  Wallet, Receipt, Megaphone, Activity, Calendar, ListOrdered,
 } from "lucide-react";
 
 const PWD_KEY = "orders-admin-pwd";
