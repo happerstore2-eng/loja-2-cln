@@ -426,13 +426,18 @@ Deno.serve(async (req) => {
         s.yesterday_revenue = +s.yesterday_revenue.toFixed(2);
       }
 
-      const topProducts = Array.from(productTotals.entries())
-        .map(([sku, p]) => ({
-          sku, title: p.title, qty: p.qty,
-          revenue: +p.revenue.toFixed(2), cost: +p.cost.toFixed(2),
+      const topProducts = Array.from(productTotals.values())
+        .map((p) => ({
+          product_id: p.product_id,
+          sku: p.sku,
+          title: p.title || (p.sku ? `SKU ${p.sku}` : "Sem título"),
+          qty: p.qty,
+          revenue: +p.revenue.toFixed(2),
+          cost: +p.cost.toFixed(2),
           profit: +(p.revenue - p.cost).toFixed(2),
+          has_cost: p.product_id ? costByProductId.has(p.product_id) : (p.sku ? costBySku.has(p.sku) : false),
         }))
-        .sort((a, b) => b.revenue - a.revenue).slice(0, 15);
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 30);
 
       return json({
         ok: true,
