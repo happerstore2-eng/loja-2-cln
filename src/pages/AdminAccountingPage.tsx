@@ -182,6 +182,17 @@ export default function AdminAccountingPage() {
     try { await call(pwd, { action: "delete_ad_spend", id }); refresh(); } catch (e: any) { toast.error(e.message); }
   };
 
+  const loadOrders = useCallback(async () => {
+    if (!pwd) return;
+    setOrdersLoading(true);
+    try {
+      const r = await call(pwd, { action: "list_orders", from, to });
+      setOrdersList(r.orders || []);
+      setOrdersStats(r.stats || []);
+    } catch (e: any) { toast.error(e.message); }
+    finally { setOrdersLoading(false); }
+  }, [pwd, from, to]);
+
   if (!authed) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#050505] p-6">
