@@ -39,6 +39,14 @@ export default function AdminCheckoutsPage() {
   const [loading, setLoading] = useState(false);
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
+  const rotation = useCheckoutRotation();
+
+  // Expose the currently active config id so the header ticker can pick the next one.
+  useEffect(() => {
+    const active = configs.find((c) => c.is_active);
+    (window as any).__panthariActiveCheckoutId = active?.id ?? null;
+  }, [configs]);
+
 
   useEffect(() => {
     if (password) verifyAndLoad(password);
