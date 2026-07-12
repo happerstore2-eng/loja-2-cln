@@ -86,10 +86,22 @@ export async function buildLuxuryCheckoutUrl(
   productKey: LuxuryProductKey,
   qty: number,
   currency?: string,
+  country?: string,
 ): Promise<string> {
   const cfg = await getActiveLuxuryConfig();
   const variantId = cfg.variants[productKey] || FALLBACK.variants[productKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const base = `https://${domain}/cart/${variantId}:${qty}?checkout`;
-  return currency ? `${base}&currency=${currency}` : base;
+  const params = new URLSearchParams();
+  params.set('checkout', '');
+  if (currency) params.set('currency', currency);
+  if (country) {
+    // Shopify Markets: routes buyer to the correct market (country + currency + shipping)
+    params.set('country', country.toUpperCase());
+    // Also prefill the shipping address country on the checkout form
+    params.set('checkout[shipping_address][country_code]', country.toUpperCase());
+  }
+  // URLSearchParams encodes '=' after 'checkout'; strip the empty value to keep "?checkout&..."
+  const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
+  return `https://${domain}/cart/${variantId}:${qty}?${qs}`;
 }
+
