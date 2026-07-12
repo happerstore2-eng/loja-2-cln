@@ -126,13 +126,25 @@ const AppContent = () => {
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
-        <Route path="/admin" element={<AdminHubPage />} />
+        {/* Unified admin shell — sidebar + shared header + rotation ticker */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminHubPage />} />
+          <Route path="accounting" element={<AdminAccountingPage />} />
+          <Route path="orders" element={<AdminOrdersPage />} />
+          <Route path="cod" element={<DashboardCodPage />} />
+          <Route path="checkouts" element={<AdminCheckoutsPage />} />
+          <Route path="reviews" element={<AdminReviewsPage />} />
+          <Route path="pixels" element={<AdminPixelsPage />} />
+          <Route path="mastershop" element={<AdminMastershopPage />} />
+        </Route>
+        {/* Legacy standalone routes — kept for existing bookmarks */}
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
         <Route path="/admin-orders" element={<AdminOrdersPage />} />
         <Route path="/admin-accounting" element={<AdminAccountingPage />} />
         <Route path="/admin-reviews" element={<AdminReviewsPage />} />
         <Route path="*" element={<NotFound />} />
+
       </Routes>
     </>
   );
