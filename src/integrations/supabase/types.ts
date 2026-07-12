@@ -19,6 +19,7 @@ export type Database = {
           amount: number
           created_at: string
           date: string
+          end_date: string
           id: string
           notes: string | null
           platform: string
@@ -29,6 +30,7 @@ export type Database = {
           amount?: number
           created_at?: string
           date: string
+          end_date: string
           id?: string
           notes?: string | null
           platform: string
@@ -39,6 +41,7 @@ export type Database = {
           amount?: number
           created_at?: string
           date?: string
+          end_date?: string
           id?: string
           notes?: string | null
           platform?: string
@@ -288,6 +291,8 @@ export type Database = {
           cost: number
           created_at: string
           name: string | null
+          product_id: string | null
+          product_title: string | null
           sku: string
           updated_at: string
         }
@@ -295,6 +300,8 @@ export type Database = {
           cost?: number
           created_at?: string
           name?: string | null
+          product_id?: string | null
+          product_title?: string | null
           sku: string
           updated_at?: string
         }
@@ -302,6 +309,8 @@ export type Database = {
           cost?: number
           created_at?: string
           name?: string | null
+          product_id?: string | null
+          product_title?: string | null
           sku?: string
           updated_at?: string
         }
