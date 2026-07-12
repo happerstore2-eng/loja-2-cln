@@ -163,15 +163,90 @@ export default function AdminCheckoutsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold">Checkouts (Bolsas de Luxo)</h1>
-            <p className="text-sm text-muted-foreground">Gerencie domínio e IDs de variante. Ative um para aplicar em todas as páginas.</p>
-          </div>
-          <Button onClick={startNew}><Plus className="w-4 h-4 mr-2" />Novo checkout</Button>
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-xl font-bold">Checkouts (Bolsas de Luxo)</h1>
+          <p className="text-xs text-muted-foreground">Gerencie domínio, variantes e rotação automática.</p>
         </div>
+        <Button size="sm" onClick={startNew}><Plus className="w-4 h-4 mr-2" />Novo checkout</Button>
+      </div>
+
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base flex items-center gap-2">
+            <Clock className="w-4 h-4" /> Rotação de checkout
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium">Modo automático</p>
+              <p className="text-xs text-muted-foreground">
+                {rotation.mode === 'auto'
+                  ? `Troca o checkout ativo a cada ${rotation.intervalMinutes} min seguindo a ordem definida.`
+                  : 'Você controla manualmente qual checkout está ativo.'}
+              </p>
+            </div>
+            <Switch
+              checked={rotation.mode === 'auto'}
+              onCheckedChange={(v) => rotation.setMode(v ? 'auto' : 'manual')}
+            />
+          </div>
+
+          {rotation.mode === 'auto' && (
+            <>
+              <div className="grid grid-cols-[1fr_auto] gap-3 items-end">
+                <div>
+                  <Label className="text-xs">Intervalo (minutos)</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    value={rotation.intervalMinutes}
+                    onChange={(e) => rotation.setInterval(Math.max(1, Number(e.target.value) || 1))}
+                  />
+                </div>
+                <div className="text-xs text-muted-foreground pb-2">
+                  próximos: {rotation.order.length || configs.length} slots
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-xs">Ordem da rotação</Label>
+                <p className="text-[11px] text-muted-foreground mb-2">Use os botões para reordenar. A rotação segue este ciclo.</p>
+                <div className="space-y-1.5">
+                  {(rotation.order.length ? rotation.order : configs.map((c) => c.id))
+                    .map((id) => configs.find((c) => c.id === id))
+                    .filter(Boolean)
+                    .map((c, idx, arr) => (
+                      <div key={c!.id} className="flex items-center gap-2 bg-muted/40 rounded px-2 py-1.5">
+                        <GripVertical className="w-3.5 h-3.5 text-muted-foreground" />
+                        <span className="text-xs flex-1 truncate">{idx + 1}. {c!.name}</span>
+                        {c!.is_active && <span className="text-[10px] px-1.5 py-0.5 rounded bg-primary text-primary-foreground">ATIVO</span>}
+                        <Button size="sm" variant="ghost" className="h-6 px-1 text-[10px]"
+                          disabled={idx === 0}
+                          onClick={() => {
+                            const order = arr.map((x) => x!.id);
+                            [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
+                            rotation.setOrder(order);
+                          }}>↑</Button>
+                        <Button size="sm" variant="ghost" className="h-6 px-1 text-[10px]"
+                          disabled={idx === arr.length - 1}
+                          onClick={() => {
+                            const order = arr.map((x) => x!.id);
+                            [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]];
+                            rotation.setOrder(order);
+                          }}>↓</Button>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+
+
 
         {editing && (
           <Card>
