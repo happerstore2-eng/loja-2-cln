@@ -362,7 +362,9 @@ Deno.serve(async (req) => {
             if (inToday) { st.today_revenue += revenue; st.today_orders += 1; st.today_cogs += orderCogs; }
             if (inYesterday) { st.yesterday_revenue += revenue; st.yesterday_orders += 1; st.yesterday_cogs += orderCogs; }
 
-            const inRange = created >= fromDate && created <= toDate;
+            // Filtra período usando dia BR (mesmo critério da aba Pedidos)
+            const brDayKey = ymd(created);
+            const inRange = brDayKey >= from && brDayKey <= to;
             if (!inRange) continue;
 
             // Range-scoped aggregation — agrupa por product_id (fallback: sku/título)
