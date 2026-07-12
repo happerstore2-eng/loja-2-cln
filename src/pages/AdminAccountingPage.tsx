@@ -526,7 +526,90 @@ export default function AdminAccountingPage() {
                 { h: "Lucro", align: "right", cell: (p) => <span className={`font-mono ${p.profit >= 0 ? "text-emerald-400" : "text-rose-500"}`}>{fmtBRL(p.profit)}</span> },
               ]} />
           </TabsContent>
+
+          <TabsContent value="orders" className="space-y-3">
+            <Card className="bg-[#0d0d0d] border-zinc-800/60">
+              <CardContent className="p-4 flex flex-wrap items-center gap-3">
+                <ListOrdered className="w-4 h-4 text-emerald-400" />
+                <span className="text-sm text-zinc-300">
+                  Pedidos entre <b className="text-white font-mono">{from}</b> e <b className="text-white font-mono">{to}</b>
+                </span>
+                <span className="text-[11px] text-zinc-500">Cancelados excluídos · Fuso BR (UTC-3)</span>
+                <div className="ml-auto flex items-center gap-2">
+                  <Select value={ordersStoreFilter} onValueChange={setOrdersStoreFilter}>
+                    <SelectTrigger className="bg-black border-zinc-800 text-white h-9 w-44 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                      <SelectItem value="all">Todas as lojas</SelectItem>
+                      {stores.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <Button onClick={loadOrders} disabled={ordersLoading} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold h-9">
+                    <RefreshCw className={`w-4 h-4 mr-1 ${ordersLoading ? "animate-spin" : ""}`} /> Recarregar
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Contagem por loja — auditoria de atribuição */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {ordersStats.map((s: any) => (
+                <div key={s.store_id} className="rounded-xl border border-zinc-800/70 bg-black/40 p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-semibold text-white">{s.label}</div>
+                      <div className="text-[10px] text-zinc-600 uppercase tracking-wider font-mono">{s.store_id}</div>
+                      <div className="text-[10px] text-emerald-500/70 font-mono truncate max-w-[220px]" title={s.domain}>{s.domain}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Pedidos</div>
+                      <div className="text-3xl font-bold text-emerald-400 font-mono">{s.orders}</div>
+                      <div className="text-[10px] text-zinc-400 font-mono">{fmtBRL(s.revenue)}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {ordersStats.length === 0 && !ordersLoading && (
+                <div className="text-sm text-zinc-500 col-span-full">Clique em "Recarregar" para carregar os pedidos.</div>
+              )}
+            </div>
+
+            <DataTable<any>
+              rows={ordersList.filter((o) => ordersStoreFilter === "all" || o.store_id === ordersStoreFilter)}
+              empty={ordersLoading ? "Carregando…" : "Nenhum pedido no período"}
+              cols={[
+                { h: "Loja", cell: (o) => (
+                  <div className="flex flex-col">
+                    <span className="text-emerald-300 font-semibold">{o.store_label}</span>
+                    <span className="text-[10px] text-zinc-600 font-mono">{o.store_domain}</span>
+                  </div>
+                ) },
+                { h: "#Pedido", cell: (o) => <span className="font-mono text-white">{o.name}</span> },
+                { h: "Data BR", cell: (o) => (
+                  <div className="flex flex-col">
+                    <span className="font-mono text-xs text-white">{o.br_date}</span>
+                    <span className="font-mono text-[10px] text-zinc-500">
+                      {new Date(o.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
+                    </span>
+                  </div>
+                ) },
+                { h: "Itens", cell: (o) => (
+                  <span className="text-xs text-zinc-300 line-clamp-1">
+                    {(o.items || []).map((i: any) => `${i.qty}× ${i.title}`).join(" · ")}
+                  </span>
+                ) },
+                { h: "Status", cell: (o) => <span className="text-xs capitalize text-zinc-400">{o.financial_status || "—"}</span> },
+                { h: "Total", align: "right", cell: (o) => (
+                  <span className="font-mono text-emerald-400">
+                    {o.currency} {Number(o.total_price).toFixed(2)}
+                  </span>
+                ) },
+              ]}
+            />
+          </TabsContent>
         </Tabs>
+
 
         {/* POR LOJA — moved to bottom */}
         <Card className="bg-[#0d0d0d] border-zinc-800/60">
