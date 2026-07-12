@@ -51,8 +51,7 @@ const TEXT_REVIEWS = [
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const markup = code === 'USD' ? 1 : 1.10;
-  const converted = amountUsd * info.rate * markup;
+  const converted = amountUsd * info.rate;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 
