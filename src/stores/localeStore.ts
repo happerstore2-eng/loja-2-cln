@@ -69,7 +69,11 @@ export const useLocaleStore = create<LocaleStore>()(
         }
 
         set({ language: lang, currency, country, detected: true });
+
+        // Pull Shopify's presentment rate for this country so site prices match checkout.
+        if (country) ensureLiveRates(country);
       },
+
     }),
     {
       name: 'panthari-locale',
