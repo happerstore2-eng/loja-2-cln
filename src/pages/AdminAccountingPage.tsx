@@ -73,8 +73,9 @@ export default function AdminAccountingPage() {
   const [costs, setCosts] = useState<any[]>([]);
   const [adSpend, setAdSpend] = useState<any[]>([]);
 
-  const [costForm, setCostForm] = useState({ sku: "", name: "", cost: "" });
-  const [adForm, setAdForm] = useState({ date: today, store_id: "", platform: "facebook", amount: "" });
+  const [costForm, setCostForm] = useState({ product_id: "", product_title: "", cost: "" });
+  const [adForm, setAdForm] = useState({ start_date: today, end_date: today, store_id: "", platform: "facebook", amount: "" });
+  const [inlineCostEdits, setInlineCostEdits] = useState<Record<string, string>>({});
 
   // Currency display toggle (USD source → optional BRL conversion)
   const [displayCurrency, setDisplayCurrency] = useState<"USD" | "BRL">(__displayCurrency);
