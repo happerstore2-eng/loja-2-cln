@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Loader2, ChevronLeft, ChevronRight, Star, Check, ArrowRight, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { toast } from "sonner";
 import { mnd002Products, mnd002ToShopifyFormat } from "@/data/externalProductsMnd002";
@@ -66,7 +67,7 @@ const NikeMind002Page = () => {
   const [loadingIdx, setLoadingIdx] = useState<number | null>(null);
   const addItem = useCartStore((s) => s.addItem);
   const getCheckoutUrl = useCartStore((s) => s.getCheckoutUrl);
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const isEuro = currency === 'EUR';
   const fmt = (usd: number) => formatPrice(usd, currency);
   const discount = Math.round(((mnd002Products[0].compareAt - mnd002Products[0].price) / mnd002Products[0].compareAt) * 100);

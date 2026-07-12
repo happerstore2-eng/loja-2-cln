@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
@@ -46,7 +47,7 @@ const MIND_ITEMS: Item[] = [
 ];
 
 const Card = ({ item }: { item: Item }) => {
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const off = Math.round(((item.compareAt - item.price) / item.compareAt) * 100);
   return (
     <Link to={item.href} className="group block">

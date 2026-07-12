@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { toast } from "sonner";
 import { externalProducts } from "@/data/externalProducts";
@@ -14,7 +15,7 @@ interface Props {
 export const ProductCard = ({ product }: Props) => {
   const addItem = useCartStore((s) => s.addItem);
   const isLoading = useCartStore((s) => s.isLoading);
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const { node } = product;
   const firstVariant = node.variants.edges[0]?.node;
   const image = node.images.edges[0]?.node;

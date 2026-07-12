@@ -11,6 +11,7 @@ import logoWhite from "@/assets/logo-white.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 const CELLULITE_GIF = "https://cdn.shopify.com/s/files/1/0948/9783/2302/files/togifcelulite-ezgif.com-video-to-webp-converter.webp?v=1766414476";
@@ -85,7 +86,7 @@ const BodyLiftProPage = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
 
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);
 

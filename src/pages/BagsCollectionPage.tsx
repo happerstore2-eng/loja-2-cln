@@ -4,12 +4,13 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
 
 

@@ -65,13 +65,25 @@ function saveCache(cache: RatesCache) {
 
 function applyRates(rates: Partial<Record<CurrencyCode, number>>) {
   liveRates = rates;
+  let changed = false;
   for (const code of Object.keys(rates) as CurrencyCode[]) {
     const r = rates[code];
-    if (typeof r === 'number' && r > 0 && currencies[code]) {
+    if (typeof r === 'number' && r > 0 && currencies[code] && currencies[code].rate !== r) {
       currencies[code].rate = r;
+      changed = true;
     }
   }
+  if (changed) notifyRatesChanged();
 }
+
+// Lazy dynamic import to avoid a circular dep with localeStore (which imports
+// this module). Bumps `ratesVersion` so components re-render with new prices.
+function notifyRatesChanged() {
+  import('@/stores/localeStore').then((m) => {
+    try { m.useLocaleStore.getState().bumpRatesVersion(); } catch {}
+  }).catch(() => {});
+}
+
 
 async function fetchLiveRates(): Promise<void> {
   try {
@@ -105,11 +117,13 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
     if (!res) return;
     const code = res.currency as CurrencyCode;
     if (!currencies[code]) return;
+    const changed = currencies[code].rate !== res.rate;
     currencies[code].rate = res.rate;
     liveRates[code] = res.rate;
     const cached = loadCache();
     const merged = { ...(cached?.rates ?? {}), [code]: res.rate };
     saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
+    if (changed) notifyRatesChanged();
   } catch {
     // silent fail — open.er-api rate remains in effect
   }

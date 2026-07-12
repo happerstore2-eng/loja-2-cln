@@ -4,12 +4,13 @@ import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const country = useLocaleStore((s) => s.country);
   const info = currencies[currency];
   const fmt = (usd: number) => formatPrice(usd, currency);

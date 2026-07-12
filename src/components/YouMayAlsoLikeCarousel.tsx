@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import type { LuxuryProductKey } from "@/lib/luxuryCheckout";
 
@@ -16,7 +17,7 @@ export const YouMayAlsoLikeCarousel = ({
   title = "You may also like",
   eyebrow = "Discover more",
 }: Props) => {
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const bags = LUXURY_BAGS.filter((b) => b.key !== excludeKey);
   const scrollId = "you-may-also-like-scroll";
 

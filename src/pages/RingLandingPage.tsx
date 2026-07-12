@@ -10,6 +10,7 @@ import chanelLogo from "@/assets/chanel-logo.png";
 import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 const colorVariants = [
@@ -142,7 +143,7 @@ const RingLandingPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const currency = useLocaleStore((s) => s.currency);
+  const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((s) => s.detectLocale);
 
   useEffect(() => {
