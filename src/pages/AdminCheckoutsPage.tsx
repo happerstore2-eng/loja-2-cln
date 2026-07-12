@@ -8,7 +8,8 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
-import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical } from 'lucide-react';
+import { useCloakerStore } from '@/stores/cloakerStore';
+import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical, ShieldOff } from 'lucide-react';
 
 
 type Config = {
@@ -40,6 +41,7 @@ export default function AdminCheckoutsPage() {
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
+  const cloaker = useCloakerStore();
 
   // Expose the currently active config id so the header ticker can pick the next one.
   useEffect(() => {
