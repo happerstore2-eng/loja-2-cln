@@ -73,8 +73,9 @@ export default function AdminAccountingPage() {
   const [costs, setCosts] = useState<any[]>([]);
   const [adSpend, setAdSpend] = useState<any[]>([]);
 
-  const [costForm, setCostForm] = useState({ sku: "", name: "", cost: "" });
-  const [adForm, setAdForm] = useState({ date: today, store_id: "", platform: "facebook", amount: "" });
+  const [costForm, setCostForm] = useState({ product_id: "", product_title: "", cost: "" });
+  const [adForm, setAdForm] = useState({ start_date: today, end_date: today, store_id: "", platform: "facebook", amount: "" });
+  const [inlineCostEdits, setInlineCostEdits] = useState<Record<string, string>>({});
 
   // Currency display toggle (USD source → optional BRL conversion)
   const [displayCurrency, setDisplayCurrency] = useState<"USD" | "BRL">(__displayCurrency);
@@ -130,20 +131,46 @@ export default function AdminAccountingPage() {
   useEffect(() => { if (authed) refresh(); }, [authed, from, to, granularity, refresh]);
 
   const saveCost = async () => {
-    if (!costForm.sku) return toast.error("SKU obrigatório");
+    if (!costForm.product_id && !costForm.product_title) return toast.error("Informe o produto");
     try {
-      await call(pwd, { action: "upsert_cost", sku: costForm.sku, name: costForm.name, cost: Number(costForm.cost) });
-      toast.success("Custo salvo"); setCostForm({ sku: "", name: "", cost: "" }); refresh();
+      await call(pwd, {
+        action: "upsert_cost",
+        product_id: costForm.product_id || undefined,
+        product_title: costForm.product_title,
+        cost: Number(costForm.cost),
+      });
+      toast.success("Custo salvo"); setCostForm({ product_id: "", product_title: "", cost: "" }); refresh();
     } catch (e: any) { toast.error(e.message); }
   };
-  const delCost = async (sku: string) => {
-    if (!confirm(`Remover custo do SKU ${sku}?`)) return;
-    try { await call(pwd, { action: "delete_cost", sku }); refresh(); } catch (e: any) { toast.error(e.message); }
+  const delCost = async (row: any) => {
+    if (!confirm(`Remover custo de ${row.product_title || row.name || row.sku}?`)) return;
+    try {
+      await call(pwd, { action: "delete_cost", product_id: row.product_id || undefined, sku: row.product_id ? undefined : row.sku });
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
+  };
+  const saveInlineCost = async (product_id: string, product_title: string) => {
+    const val = inlineCostEdits[product_id];
+    if (val == null || val === "") return;
+    try {
+      await call(pwd, { action: "upsert_cost", product_id, product_title, cost: Number(val) });
+      toast.success("Custo salvo");
+      setInlineCostEdits((s) => { const n = { ...s }; delete n[product_id]; return n; });
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
   };
   const saveAd = async () => {
-    if (!adForm.date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
+    if (!adForm.start_date || !adForm.end_date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
+    if (adForm.end_date < adForm.start_date) return toast.error("Data final deve ser >= inicial");
     try {
-      await call(pwd, { action: "upsert_ad_spend", date: adForm.date, store_id: adForm.store_id, platform: adForm.platform, amount: Number(adForm.amount) });
+      await call(pwd, {
+        action: "upsert_ad_spend",
+        start_date: adForm.start_date,
+        end_date: adForm.end_date,
+        store_id: adForm.store_id,
+        platform: adForm.platform,
+        amount: Number(adForm.amount),
+      });
       toast.success("Gasto salvo"); setAdForm({ ...adForm, amount: "" }); refresh();
     } catch (e: any) { toast.error(e.message); }
   };
@@ -344,10 +371,17 @@ export default function AdminAccountingPage() {
           <TabsContent value="ads" className="space-y-3">
             <Card className="bg-[#0d0d0d] border-zinc-800/60">
               <CardContent className="p-4">
-                <div className="grid grid-cols-2 md:grid-cols-6 gap-2 items-end">
+                <div className="grid grid-cols-2 md:grid-cols-7 gap-2 items-end">
                   <div>
-                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Data</Label>
-                    <Input type="date" value={adForm.date} onChange={(e) => setAdForm({ ...adForm, date: e.target.value })}
+                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Data inicial</Label>
+                    <Input type="date" value={adForm.start_date}
+                      onChange={(e) => setAdForm({ ...adForm, start_date: e.target.value, end_date: adForm.end_date < e.target.value ? e.target.value : adForm.end_date })}
+                      className="bg-black border-zinc-800 text-white h-9 text-xs" />
+                  </div>
+                  <div>
+                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Data final</Label>
+                    <Input type="date" value={adForm.end_date}
+                      onChange={(e) => setAdForm({ ...adForm, end_date: e.target.value })}
                       className="bg-black border-zinc-800 text-white h-9 text-xs" />
                   </div>
                   <div>
@@ -359,7 +393,6 @@ export default function AdminAccountingPage() {
                         {stores.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
-                    <p className="text-[10px] text-zinc-500 mt-1">Use "Geral" para aplicar o gasto no total da dashboard sem vincular a uma loja específica.</p>
                   </div>
                   <div>
                     <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Plataforma</Label>
@@ -375,23 +408,35 @@ export default function AdminAccountingPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Valor</Label>
+                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Valor total</Label>
                     <Input type="number" step="0.01" value={adForm.amount}
                       onChange={(e) => setAdForm({ ...adForm, amount: e.target.value })}
                       placeholder="0.00" className="bg-black border-zinc-800 text-white h-9 text-xs" />
                   </div>
-                  <Button onClick={saveAd} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold h-9 md:col-span-2">
+                  <Button onClick={saveAd} className="bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-semibold h-9 md:col-span-2 shadow-lg shadow-emerald-500/20">
                     <Plus className="w-4 h-4 mr-1" /> Salvar gasto
                   </Button>
                 </div>
+                <p className="text-[11px] text-zinc-500 mt-3">
+                  💡 O valor é distribuído igualmente entre os dias do período. Ex: R$700 de 01/01 a 07/01 = R$100/dia.
+                </p>
               </CardContent>
             </Card>
             <DataTable rows={adSpend} empty="Nenhum gasto registrado no período"
               cols={[
-                { h: "Data", cell: (a) => a.date },
+                { h: "Período", cell: (a) => {
+                  const start = a.date, end = a.end_date || a.date;
+                  if (start === end) return <span className="font-mono text-xs">{start}</span>;
+                  const days = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86_400_000) + 1;
+                  return <span className="font-mono text-xs">{start} → {end} <span className="text-zinc-500">({days}d)</span></span>;
+                } },
                 { h: "Loja", cell: (a) => a.store_id === "all" ? <span className="text-emerald-400">🌐 Geral</span> : (stores.find((s) => s.id === a.store_id)?.label || a.store_id) },
                 { h: "Plataforma", cell: (a) => <span className="capitalize">{a.platform}</span> },
-                { h: "Valor", align: "right", cell: (a) => <span className="text-rose-300 font-mono">{fmtBRL(Number(a.amount))}</span> },
+                { h: "Total", align: "right", cell: (a) => <span className="text-rose-300 font-mono">{fmtBRL(Number(a.amount))}</span> },
+                { h: "Por dia", align: "right", cell: (a) => {
+                  const days = Math.round((new Date(a.end_date || a.date).getTime() - new Date(a.date).getTime()) / 86_400_000) + 1;
+                  return <span className="text-zinc-400 font-mono text-xs">{fmtBRL(Number(a.amount) / Math.max(1, days))}</span>;
+                } },
                 { h: "", align: "right", cell: (a) => <button onClick={() => delAd(a.id)} className="text-zinc-500 hover:text-rose-400"><Trash2 className="w-4 h-4" /></button> },
               ]} />
           </TabsContent>
@@ -401,13 +446,13 @@ export default function AdminAccountingPage() {
               <CardContent className="p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
                   <div>
-                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">SKU</Label>
-                    <Input value={costForm.sku} onChange={(e) => setCostForm({ ...costForm, sku: e.target.value })}
-                      placeholder="NIKE-MIND-001-42" className="bg-black border-zinc-800 text-white h-9 text-xs" />
+                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Product ID Shopify</Label>
+                    <Input value={costForm.product_id} onChange={(e) => setCostForm({ ...costForm, product_id: e.target.value })}
+                      placeholder="7891234567890" className="bg-black border-zinc-800 text-white h-9 text-xs font-mono" />
                   </div>
                   <div>
-                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Nome</Label>
-                    <Input value={costForm.name} onChange={(e) => setCostForm({ ...costForm, name: e.target.value })}
+                    <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Nome do produto</Label>
+                    <Input value={costForm.product_title} onChange={(e) => setCostForm({ ...costForm, product_title: e.target.value })}
                       className="bg-black border-zinc-800 text-white h-9 text-xs" />
                   </div>
                   <div>
@@ -416,30 +461,52 @@ export default function AdminAccountingPage() {
                       onChange={(e) => setCostForm({ ...costForm, cost: e.target.value })}
                       placeholder="0.00" className="bg-black border-zinc-800 text-white h-9 text-xs" />
                   </div>
-                  <Button onClick={saveCost} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold h-9">
+                  <Button onClick={saveCost} className="bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-semibold h-9 shadow-lg shadow-emerald-500/20">
                     <Plus className="w-4 h-4 mr-1" /> Salvar
                   </Button>
                 </div>
-                <p className="text-[11px] text-zinc-500 mt-3">Aplicado pelo SKU do line item da Shopify. Sem SKU cadastrado = custo 0.</p>
+                <p className="text-[11px] text-zinc-500 mt-3">
+                  💡 Cadastre por <b>produto</b> (não por variação). O custo se aplica a todas as SKUs desse produto, todos os dias. Use também a aba <b>Top produtos</b> pra editar direto na tabela.
+                </p>
               </CardContent>
             </Card>
             <DataTable rows={costs} empty="Nenhum custo cadastrado"
               cols={[
-                { h: "SKU", cell: (c) => <span className="font-mono text-emerald-300">{c.sku}</span> },
-                { h: "Nome", cell: (c) => c.name || "—" },
+                { h: "Produto", cell: (c) => <span className="text-white">{c.product_title || c.name || "—"}</span> },
+                { h: "Product ID / SKU", cell: (c) => <span className="font-mono text-xs text-zinc-500">{c.product_id || c.sku}</span> },
                 { h: "Custo", align: "right", cell: (c) => <span className="font-mono text-amber-300">{fmtBRL(Number(c.cost))}</span> },
-                { h: "", align: "right", cell: (c) => <button onClick={() => delCost(c.sku)} className="text-zinc-500 hover:text-rose-400"><Trash2 className="w-4 h-4" /></button> },
+                { h: "", align: "right", cell: (c) => <button onClick={() => delCost(c)} className="text-zinc-500 hover:text-rose-400"><Trash2 className="w-4 h-4" /></button> },
               ]} />
           </TabsContent>
 
           <TabsContent value="top">
             <DataTable<any> rows={topProducts} empty="Sem dados no período"
               cols={[
-                { h: "Produto", cell: (p) => p.title },
-                { h: "SKU", cell: (p) => <span className="font-mono text-xs text-zinc-500">{p.sku}</span> },
-                { h: "Qtd", align: "right", cell: (p) => p.qty },
+                { h: "Produto", cell: (p) => (
+                  <div className="flex flex-col">
+                    <span className="text-white">{p.title}</span>
+                    <span className="font-mono text-[10px] text-zinc-600">{p.product_id ? `pid ${p.product_id}` : `sku ${p.sku || "—"}`}</span>
+                  </div>
+                ) },
+                { h: "Qtd", align: "right", cell: (p) => <span className="font-mono">{p.qty}</span> },
                 { h: "Faturamento", align: "right", cell: (p) => <span className="text-emerald-400 font-mono">{fmtBRL(p.revenue)}</span> },
-                { h: "Custo", align: "right", cell: (p) => <span className="text-amber-400 font-mono">{fmtBRL(p.cost)}</span> },
+                { h: "Custo unit.", align: "right", cell: (p) => {
+                  if (!p.product_id) return <span className="text-zinc-600 text-xs">sem product_id</span>;
+                  const current = inlineCostEdits[p.product_id];
+                  const cur = current != null ? current : (p.qty > 0 ? (p.cost / p.qty).toFixed(2) : "");
+                  return (
+                    <div className="flex items-center gap-1 justify-end">
+                      <Input type="number" step="0.01" value={cur}
+                        onChange={(e) => setInlineCostEdits((s) => ({ ...s, [p.product_id]: e.target.value }))}
+                        placeholder="0.00" className="bg-black border-zinc-800 text-amber-300 h-7 w-20 text-xs font-mono text-right" />
+                      {current != null && current !== "" && (
+                        <button onClick={() => saveInlineCost(p.product_id, p.title)}
+                          className="text-emerald-400 hover:text-emerald-300 text-xs font-semibold px-1.5">✓</button>
+                      )}
+                    </div>
+                  );
+                } },
+                { h: "Custo total", align: "right", cell: (p) => <span className="text-amber-400 font-mono">{fmtBRL(p.cost)}</span> },
                 { h: "Lucro", align: "right", cell: (p) => <span className={`font-mono ${p.profit >= 0 ? "text-emerald-400" : "text-rose-500"}`}>{fmtBRL(p.profit)}</span> },
               ]} />
           </TabsContent>

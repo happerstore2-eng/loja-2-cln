@@ -128,50 +128,72 @@ Deno.serve(async (req) => {
       return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label })) });
     }
 
-    // ==== Costs CRUD ====
+    // ==== Costs CRUD (by product_id, com fallback SKU legado) ====
     if (action === "list_costs") {
-      const { data, error } = await sb.from("product_costs").select("*").order("sku");
+      const { data, error } = await sb.from("product_costs").select("*").order("product_title", { ascending: true, nullsFirst: false });
       if (error) throw error;
       return json({ costs: data || [] });
     }
     if (action === "upsert_cost") {
+      const productId = body.product_id ? String(body.product_id).trim() : "";
+      const productTitle = body.product_title ? String(body.product_title).trim() : (body.name ? String(body.name) : null);
       const sku = String(body.sku || "").trim();
-      if (!sku) return json({ error: "sku obrigatório" }, 400);
       const cost = Number(body.cost || 0);
-      const name = body.name ? String(body.name) : null;
-      const { error } = await sb.from("product_costs").upsert({ sku, cost, name });
-      if (error) throw error;
+      if (!productId && !sku) return json({ error: "product_id ou sku obrigatório" }, 400);
+      if (productId) {
+        // Upsert por product_id. SKU vira sintético (product-<id>) para satisfazer PK legado.
+        const syntheticSku = sku || `product-${productId}`;
+        const { error } = await sb.from("product_costs").upsert(
+          { sku: syntheticSku, product_id: productId, product_title: productTitle, name: productTitle, cost },
+          { onConflict: "product_id" },
+        );
+        if (error) throw error;
+      } else {
+        const { error } = await sb.from("product_costs").upsert({ sku, name: productTitle, cost });
+        if (error) throw error;
+      }
       return json({ ok: true });
     }
     if (action === "delete_cost") {
-      const sku = String(body.sku || "");
-      const { error } = await sb.from("product_costs").delete().eq("sku", sku);
-      if (error) throw error;
+      const productId = body.product_id ? String(body.product_id) : "";
+      const sku = body.sku ? String(body.sku) : "";
+      if (productId) {
+        const { error } = await sb.from("product_costs").delete().eq("product_id", productId);
+        if (error) throw error;
+      } else if (sku) {
+        const { error } = await sb.from("product_costs").delete().eq("sku", sku);
+        if (error) throw error;
+      } else {
+        return json({ error: "product_id ou sku obrigatório" }, 400);
+      }
       return json({ ok: true });
     }
 
-    // ==== Ad spend CRUD ====
+    // ==== Ad spend CRUD (com date range) ====
     if (action === "list_ad_spend") {
       const from = String(body.from || "");
       const to = String(body.to || "");
+      // Um registro é relevante se se sobrepõe ao período: start_date <= to AND end_date >= from
       let q = sb.from("ad_spend").select("*").order("date", { ascending: false });
-      if (from) q = q.gte("date", from);
       if (to) q = q.lte("date", to);
+      if (from) q = q.gte("end_date", from);
       const { data, error } = await q;
       if (error) throw error;
       return json({ ad_spend: data || [] });
     }
     if (action === "upsert_ad_spend") {
-      const date = String(body.date || "");
+      const startDate = String(body.date || body.start_date || "");
+      const endDate = String(body.end_date || startDate);
       const store_id = String(body.store_id || "");
       const platform = String(body.platform || "").toLowerCase();
       const amount = Number(body.amount || 0);
       const notes = body.notes ? String(body.notes) : null;
-      if (!date || !store_id || !platform)
-        return json({ error: "date, store_id, platform obrigatórios" }, 400);
+      if (!startDate || !endDate || !store_id || !platform)
+        return json({ error: "start_date, end_date, store_id, platform obrigatórios" }, 400);
+      if (endDate < startDate) return json({ error: "end_date deve ser >= start_date" }, 400);
       const { error } = await sb
         .from("ad_spend")
-        .upsert({ date, store_id, platform, amount, notes }, { onConflict: "date,store_id,platform" });
+        .upsert({ date: startDate, end_date: endDate, store_id, platform, amount, notes }, { onConflict: "date,end_date,store_id,platform" });
       if (error) throw error;
       return json({ ok: true });
     }
@@ -211,24 +233,39 @@ Deno.serve(async (req) => {
       const storeSummaries: any[] = [];
       const errors: any[] = [];
 
-      // Load costs map
-      const { data: costRows } = await sb.from("product_costs").select("sku,cost,name");
-      const costMap = new Map<string, number>();
-      for (const c of costRows || []) costMap.set(String(c.sku), Number(c.cost));
+      // Load costs — indexado por product_id (preferido) e sku (fallback legado)
+      const { data: costRows } = await sb.from("product_costs").select("sku,cost,name,product_id,product_title");
+      const costByProductId = new Map<string, { cost: number; title: string | null }>();
+      const costBySku = new Map<string, { cost: number; title: string | null }>();
+      for (const c of costRows || []) {
+        const cost = Number(c.cost || 0);
+        const title = (c.product_title as string) || (c.name as string) || null;
+        if (c.product_id) costByProductId.set(String(c.product_id), { cost, title });
+        if (c.sku && !String(c.sku).startsWith("product-")) costBySku.set(String(c.sku), { cost, title });
+      }
+      const lookupUnitCost = (productId: string | null, sku: string | null): number => {
+        if (productId && costByProductId.has(productId)) return costByProductId.get(productId)!.cost;
+        if (sku && costBySku.has(sku)) return costBySku.get(sku)!.cost;
+        return 0;
+      };
 
-      // Load ad spend in range + yesterday/today
+      // Load ad spend que se sobrepõe ao range OU aos dias hoje/ontem
       const yKey = ymd(yesterdayStartUtc);
       const tKey = ymd(todayStartUtc);
+      const minKey = from < yKey ? from : yKey;
+      const maxKey = to > tKey ? to : tKey;
       const { data: adRows } = await sb
         .from("ad_spend")
         .select("*")
-        .or(`and(date.gte.${from},date.lte.${to}),date.in.(${yKey},${tKey})`);
+        .lte("date", maxKey)
+        .gte("end_date", minKey);
 
       const buckets = new Map<string, {
         revenue: number; orders: number; cogs: number;
         byStore: Record<string, { rev: number; ord: number }>;
       }>();
-      const productTotals = new Map<string, { title: string; qty: number; revenue: number; cost: number }>();
+      // Aggregate por produto (product_id preferencial; senão fallback pra sku/título)
+      const productTotals = new Map<string, { title: string; product_id: string | null; sku: string | null; qty: number; revenue: number; cost: number }>();
       const storeTotals = new Map<string, {
         store_id: string; label: string; revenue: number; orders: number;
         cogs: number;
@@ -250,10 +287,10 @@ Deno.serve(async (req) => {
             const revenue = Number(o.total_price || 0);
             let orderCogs = 0;
             for (const li of o.line_items || []) {
-              const sku = String(li.sku || "");
+              const sku = li.sku ? String(li.sku) : null;
+              const productId = li.product_id != null ? String(li.product_id) : null;
               const qty = Number(li.quantity || 0);
-              const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
-              orderCogs += unitCost * qty;
+              orderCogs += lookupUnitCost(productId, sku) * qty;
             }
 
             const st = storeTotals.get(store.id)!;
@@ -265,14 +302,17 @@ Deno.serve(async (req) => {
             const inRange = created >= fromDate && created <= toDate;
             if (!inRange) continue;
 
-            // Range-scoped aggregation
+            // Range-scoped aggregation — agrupa por product_id (fallback: sku/título)
             for (const li of o.line_items || []) {
-              const sku = String(li.sku || "");
+              const sku = li.sku ? String(li.sku) : null;
+              const productId = li.product_id != null ? String(li.product_id) : null;
               const qty = Number(li.quantity || 0);
-              const unitCost = sku && costMap.has(sku) ? Number(costMap.get(sku)) : 0;
+              const unitCost = lookupUnitCost(productId, sku);
               const price = Number(li.price || 0) * qty;
-              const key = sku || String(li.title || "sem-título");
-              const p = productTotals.get(key) || { title: li.title || sku, qty: 0, revenue: 0, cost: 0 };
+              const key = productId ? `pid:${productId}` : (sku ? `sku:${sku}` : `title:${li.title || "sem-título"}`);
+              const p = productTotals.get(key) || { title: li.title || "", product_id: productId, sku, qty: 0, revenue: 0, cost: 0 };
+              // preserva melhor título disponível
+              if (!p.title && li.title) p.title = li.title;
               p.qty += qty; p.revenue += price; p.cost += unitCost * qty;
               productTotals.set(key, p);
             }
@@ -293,32 +333,50 @@ Deno.serve(async (req) => {
         storeSummaries.push(storeTotals.get(store.id));
       }
 
-      // Merge ad spend into buckets & store totals (only range) + track today/yesterday
+      // Distribui ad spend pelos dias do range [start_date, end_date]
       const adByStore = new Map<string, number>();
       const adTodayByStore = new Map<string, number>();
       const adYesterdayByStore = new Map<string, number>();
       let totalAds = 0;
       let todayAdsTotal = 0;
       let yesterdayAdsTotal = 0;
+      const dayDiff = (a: string, b: string) => {
+        const da = new Date(a + "T00:00:00Z").getTime();
+        const db = new Date(b + "T00:00:00Z").getTime();
+        return Math.round((db - da) / 86_400_000);
+      };
+      const eachDay = (start: string, end: string): string[] => {
+        const days: string[] = [];
+        const total = dayDiff(start, end);
+        for (let i = 0; i <= total; i++) {
+          const d = new Date(start + "T00:00:00Z");
+          d.setUTCDate(d.getUTCDate() + i);
+          days.push(d.toISOString().slice(0, 10));
+        }
+        return days;
+      };
       for (const a of adRows || []) {
-        const amt = Number(a.amount || 0);
-        const dateStr = String(a.date);
-        const inRange = dateStr >= from && dateStr <= to;
-        if (inRange) {
-          totalAds += amt;
-          adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + amt);
-          const bk = bucketKey(a.date + "T12:00:00Z", granularity);
-          const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
-          (b as any).ads = ((b as any).ads || 0) + amt;
-          buckets.set(bk, b);
-        }
-        if (dateStr === tKey) {
-          todayAdsTotal += amt;
-          adTodayByStore.set(a.store_id, (adTodayByStore.get(a.store_id) || 0) + amt);
-        }
-        if (dateStr === yKey) {
-          yesterdayAdsTotal += amt;
-          adYesterdayByStore.set(a.store_id, (adYesterdayByStore.get(a.store_id) || 0) + amt);
+        const startD = String(a.date);
+        const endD = String(a.end_date || a.date);
+        const days = eachDay(startD, endD);
+        const perDay = days.length > 0 ? Number(a.amount || 0) / days.length : 0;
+        for (const d of days) {
+          if (d >= from && d <= to) {
+            totalAds += perDay;
+            adByStore.set(a.store_id, (adByStore.get(a.store_id) || 0) + perDay);
+            const bk = bucketKey(d + "T12:00:00Z", granularity);
+            const b = buckets.get(bk) || { revenue: 0, orders: 0, cogs: 0, byStore: {} };
+            (b as any).ads = ((b as any).ads || 0) + perDay;
+            buckets.set(bk, b);
+          }
+          if (d === tKey) {
+            todayAdsTotal += perDay;
+            adTodayByStore.set(a.store_id, (adTodayByStore.get(a.store_id) || 0) + perDay);
+          }
+          if (d === yKey) {
+            yesterdayAdsTotal += perDay;
+            adYesterdayByStore.set(a.store_id, (adYesterdayByStore.get(a.store_id) || 0) + perDay);
+          }
         }
       }
 
@@ -368,13 +426,18 @@ Deno.serve(async (req) => {
         s.yesterday_revenue = +s.yesterday_revenue.toFixed(2);
       }
 
-      const topProducts = Array.from(productTotals.entries())
-        .map(([sku, p]) => ({
-          sku, title: p.title, qty: p.qty,
-          revenue: +p.revenue.toFixed(2), cost: +p.cost.toFixed(2),
+      const topProducts = Array.from(productTotals.values())
+        .map((p) => ({
+          product_id: p.product_id,
+          sku: p.sku,
+          title: p.title || (p.sku ? `SKU ${p.sku}` : "Sem título"),
+          qty: p.qty,
+          revenue: +p.revenue.toFixed(2),
+          cost: +p.cost.toFixed(2),
           profit: +(p.revenue - p.cost).toFixed(2),
+          has_cost: p.product_id ? costByProductId.has(p.product_id) : (p.sku ? costBySku.has(p.sku) : false),
         }))
-        .sort((a, b) => b.revenue - a.revenue).slice(0, 15);
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 30);
 
       return json({
         ok: true,
