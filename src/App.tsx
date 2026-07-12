@@ -54,6 +54,9 @@ import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
+import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
+import AdminLayout from "@/components/admin/AdminLayout.tsx";
+
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
