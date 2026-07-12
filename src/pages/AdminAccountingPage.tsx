@@ -55,10 +55,10 @@ const PRESETS = [
 ];
 
 export default function AdminAccountingPage() {
-  const [pwd, setPwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
-  const [pwdInput, setPwdInput] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [loading, setLoading] = useState(false);
+
 
   const [preset, setPreset] = useState("30d");
   const [granularity, setGranularity] = useState<Granularity>("day");
@@ -90,16 +90,8 @@ export default function AdminAccountingPage() {
   useEffect(() => { localStorage.setItem(CUR_KEY, displayCurrency); }, [displayCurrency]);
   useEffect(() => { if (fxRate > 0) localStorage.setItem(FX_KEY, String(fxRate)); }, [fxRate]);
 
-  const login = useCallback(async (p: string) => {
-    setLoading(true);
-    try {
-      await call(p, { action: "verify" });
-      sessionStorage.setItem(PWD_KEY, p);
-      setPwd(p); setAuthed(true);
-    } catch { toast.error("Senha incorreta"); sessionStorage.removeItem(PWD_KEY); }
-    finally { setLoading(false); }
-  }, []);
-  useEffect(() => { if (pwd) login(pwd); }, [pwd, login]);
+
+
 
   const applyPreset = useCallback((k: string) => {
     setPreset(k);
