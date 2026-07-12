@@ -4,9 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
-import { Loader2, Trash2, Check, Pencil, Plus } from 'lucide-react';
+import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
+import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical } from 'lucide-react';
+
 
 type Config = {
   id: string;
