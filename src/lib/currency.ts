@@ -95,6 +95,28 @@ async function fetchLiveRates(): Promise<void> {
 }
 
 /**
+ * Overrides the EUR rate with the exact USD→EUR conversion Shopify uses for
+ * presentment prices, so our on-site EUR display matches the Shopify checkout.
+ * Falls back silently to the open.er-api rate on failure.
+ */
+async function fetchShopifyEurRate(): Promise<void> {
+  try {
+    const { fetchShopifyUsdToEurRate } = await import('./shopify');
+    const rate = await fetchShopifyUsdToEurRate();
+    if (typeof rate === 'number' && rate > 0) {
+      currencies.EUR.rate = rate;
+      liveRates.EUR = rate;
+      // Persist alongside the FX cache so subsequent loads use it too.
+      const cached = loadCache();
+      const merged = { ...(cached?.rates ?? {}), EUR: rate };
+      saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
+    }
+  } catch {
+    // Silent fail — the open.er-api rate remains in effect.
+  }
+}
+
+/**
  * Ensures FX rates are loaded. Uses cached rates if <24h old, otherwise fetches.
  * Safe to call many times; deduped.
  */
@@ -104,10 +126,16 @@ export function ensureLiveRates(): Promise<void> {
   if (cached?.rates) applyRates(cached.rates);
 
   const fresh = cached && Date.now() - cached.fetchedAt < RATES_TTL_MS;
-  if (fresh) return Promise.resolve();
+  if (fresh) {
+    // Still refresh EUR from Shopify in background so it tracks presentment.
+    fetchShopifyEurRate();
+    return Promise.resolve();
+  }
 
   if (!fetchPromise) {
-    fetchPromise = fetchLiveRates().finally(() => { fetchPromise = null; });
+    fetchPromise = fetchLiveRates()
+      .then(() => fetchShopifyEurRate())
+      .finally(() => { fetchPromise = null; });
   }
   return fetchPromise;
 }
