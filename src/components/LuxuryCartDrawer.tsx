@@ -10,8 +10,10 @@ export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
   const currency = useLocaleStore((s) => s.currency);
+  const country = useLocaleStore((s) => s.country);
   const info = currencies[currency];
   const fmt = (usd: number) => formatPrice(usd, currency);
+
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const compareTotal = items.reduce((s, i) => s + i.compare * i.qty, 0);
@@ -38,7 +40,16 @@ export const LuxuryCartDrawer = () => {
         setLoading(false);
         return;
       }
-      window.location.href = `https://${domain}/cart/${parts.join(',')}?checkout`;
+      const qs = new URLSearchParams();
+      qs.set('checkout', '');
+      if (currency && currency !== 'USD') qs.set('currency', currency);
+      if (country) {
+        qs.set('country', country.toUpperCase());
+        qs.set('checkout[shipping_address][country_code]', country.toUpperCase());
+      }
+      const query = qs.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
+      window.location.href = `https://${domain}/cart/${parts.join(',')}?${query}`;
+
     } catch {
       setLoading(false);
     }

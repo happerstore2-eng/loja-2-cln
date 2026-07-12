@@ -101,7 +101,9 @@ const Chanel25MiniCartPage = () => {
 
   const handleAdd = async () => {
     const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency !== 'USD' ? displayCurrency : undefined);
+    const country = useLocaleStore.getState().country || undefined;
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency !== 'USD' ? displayCurrency : undefined, country);
+
     window.location.href = url;
   };
 
