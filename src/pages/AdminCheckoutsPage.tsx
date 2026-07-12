@@ -119,30 +119,8 @@ export default function AdminCheckoutsPage() {
     });
   }
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-sm">
-          <CardHeader><CardTitle>Admin Checkouts</CardTitle></CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Senha</Label>
-              <Input
-                type="password"
-                value={pwdInput}
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && verifyAndLoad(pwdInput)}
-                autoFocus
-              />
-            </div>
-            <Button className="w-full" onClick={() => verifyAndLoad(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Entrar'}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
