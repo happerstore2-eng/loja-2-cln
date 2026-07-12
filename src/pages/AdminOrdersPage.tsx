@@ -65,9 +65,8 @@ const FILTERS = ["all", "delivered", "in_transit", "out_for_delivery", "shipped"
 type Filter = (typeof FILTERS)[number];
 
 export default function AdminOrdersPage() {
-  const [pwd, setPwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
-  const [pwdInput, setPwdInput] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [orders, setOrders] = useState<OrderRow[]>([]);
@@ -76,20 +75,6 @@ export default function AdminOrdersPage() {
   const [query, setQuery] = useState("");
   const [markingId, setMarkingId] = useState<number | null>(null);
 
-  const login = useCallback(async (p: string) => {
-    setLoading(true);
-    try {
-      await call(p, { action: "verify" });
-      sessionStorage.setItem(PWD_KEY, p);
-      setPwd(p);
-      setAuthed(true);
-    } catch {
-      toast.error("Senha incorreta");
-      sessionStorage.removeItem(PWD_KEY);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
 
   const refresh = useCallback(async (p = pwd) => {
     setLoading(true);
