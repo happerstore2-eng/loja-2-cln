@@ -145,12 +145,8 @@ const AppContent = () => {
           <Route path="pixels" element={<AdminPixelsPage />} />
           <Route path="mastershop" element={<AdminMastershopPage />} />
         </Route>
-        {/* Legacy standalone routes — kept for existing bookmarks */}
-        <Route path="/admin-pixels" element={<AdminPixelsPage />} />
-        <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
-        <Route path="/admin-orders" element={<AdminOrdersPage />} />
-        <Route path="/admin-accounting" element={<AdminAccountingPage />} />
-        <Route path="/admin-reviews" element={<AdminReviewsPage />} />
+        {/* Legacy /admin-* routes removed: access admin only via /admin */}
+
         <Route path="*" element={<NotFound />} />
 
       </Routes>

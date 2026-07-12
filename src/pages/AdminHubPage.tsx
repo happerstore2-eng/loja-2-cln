@@ -9,8 +9,16 @@ import {
   Store,
   Package,
   ArrowRight,
+  ShieldOff,
+  RefreshCw,
+  LogOut,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
+import { useCloakerStore } from "@/stores/cloakerStore";
+import { clearAdminPwd } from "@/lib/adminAuth";
+
 
 type AdminLink = {
   to: string;
@@ -43,9 +51,63 @@ const HUE: Record<string, string> = {
 };
 
 export default function AdminHubPage() {
+  const cloaker = useCloakerStore();
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto space-y-4">
+      <Card className="p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="flex items-start gap-3 flex-1">
+            <div className="w-10 h-10 rounded-lg grid place-items-center bg-rose-500/10 text-rose-600 dark:text-rose-400">
+              <ShieldOff className="w-5 h-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold text-sm">Desktop Cloaker</h3>
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded uppercase font-semibold ${
+                    cloaker.enabled
+                      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {cloaker.enabled ? "Ativo" : "Desativado"}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {cloaker.enabled
+                  ? "Visitantes desktop veem a página de acesso negado."
+                  : "Todo mundo consegue navegar (mobile e desktop)."}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Switch
+              checked={cloaker.enabled}
+              onCheckedChange={cloaker.setEnabled}
+            />
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => window.location.reload()}
+            >
+              <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Atualizar status
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                clearAdminPwd();
+                window.location.href = "/admin";
+              }}
+            >
+              <LogOut className="w-3.5 h-3.5 mr-1.5" /> Sair
+            </Button>
+          </div>
+        </div>
+      </Card>
+
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
         {LINKS.map((link) => (
           <Link key={link.to} to={link.to} className="block group">
             <Card className="p-4 h-full hover:border-primary/40 transition-colors">

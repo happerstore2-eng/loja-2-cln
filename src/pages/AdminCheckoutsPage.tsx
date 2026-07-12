@@ -34,47 +34,27 @@ async function callAdmin(password: string, body: Record<string, unknown>) {
 }
 
 export default function AdminCheckoutsPage() {
-  const [password, setPassword] = useState<string>(() => sessionStorage.getItem(PASSWORD_KEY) || '');
-  const [authed, setAuthed] = useState(false);
-  const [pwdInput, setPwdInput] = useState('');
+  const [password] = useState<string>(() => sessionStorage.getItem(PASSWORD_KEY) || '');
   const [loading, setLoading] = useState(false);
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
 
-  // Expose the currently active config id so the header ticker can pick the next one.
   useEffect(() => {
     const active = configs.find((c) => c.is_active);
     (window as any).__panthariActiveCheckoutId = active?.id ?? null;
   }, [configs]);
 
-
   useEffect(() => {
-    if (password) verifyAndLoad(password);
+    if (password) refresh(password).catch(() => {});
   }, []); // eslint-disable-line
-
-  async function verifyAndLoad(pwd: string) {
-    setLoading(true);
-    try {
-      await callAdmin(pwd, { action: 'verify' });
-      sessionStorage.setItem(PASSWORD_KEY, pwd);
-      setPassword(pwd);
-      setAuthed(true);
-      await refresh(pwd);
-    } catch (e: any) {
-      toast.error('Senha incorreta');
-      sessionStorage.removeItem(PASSWORD_KEY);
-      setAuthed(false);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function refresh(pwd = password) {
     const res = await callAdmin(pwd, { action: 'list' });
     setConfigs(res.configs || []);
   }
+
 
   async function handleActivate(id: string) {
     setLoading(true);
@@ -139,30 +119,8 @@ export default function AdminCheckoutsPage() {
     });
   }
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-sm">
-          <CardHeader><CardTitle>Admin Checkouts</CardTitle></CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Senha</Label>
-              <Input
-                type="password"
-                value={pwdInput}
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && verifyAndLoad(pwdInput)}
-                autoFocus
-              />
-            </div>
-            <Button className="w-full" onClick={() => verifyAndLoad(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Entrar'}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">

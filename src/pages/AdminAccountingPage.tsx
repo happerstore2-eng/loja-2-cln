@@ -55,10 +55,10 @@ const PRESETS = [
 ];
 
 export default function AdminAccountingPage() {
-  const [pwd, setPwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
-  const [pwdInput, setPwdInput] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [loading, setLoading] = useState(false);
+
 
   const [preset, setPreset] = useState("30d");
   const [granularity, setGranularity] = useState<Granularity>("day");
@@ -90,16 +90,8 @@ export default function AdminAccountingPage() {
   useEffect(() => { localStorage.setItem(CUR_KEY, displayCurrency); }, [displayCurrency]);
   useEffect(() => { if (fxRate > 0) localStorage.setItem(FX_KEY, String(fxRate)); }, [fxRate]);
 
-  const login = useCallback(async (p: string) => {
-    setLoading(true);
-    try {
-      await call(p, { action: "verify" });
-      sessionStorage.setItem(PWD_KEY, p);
-      setPwd(p); setAuthed(true);
-    } catch { toast.error("Senha incorreta"); sessionStorage.removeItem(PWD_KEY); }
-    finally { setLoading(false); }
-  }, []);
-  useEffect(() => { if (pwd) login(pwd); }, [pwd, login]);
+
+
 
   const applyPreset = useCallback((k: string) => {
     setPreset(k);
@@ -193,27 +185,8 @@ export default function AdminAccountingPage() {
     finally { setOrdersLoading(false); }
   }, [pwd, from, to]);
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505] p-6">
-        <Card className="w-full max-w-sm bg-[#0d0d0d] border-emerald-900/40">
-          <CardHeader><CardTitle className="text-emerald-400">Contabilidade</CardTitle></CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label className="text-zinc-300">Senha</Label>
-              <Input type="password" value={pwdInput} className="bg-black border-zinc-800 text-white mt-1"
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && login(pwdInput)} autoFocus />
-            </div>
-            <Button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold"
-              onClick={() => login(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Entrar"}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   const totals = summary?.totals || { revenue: 0, orders: 0, cogs: 0, ads: 0, profit: 0, margin: 0, roas: null, cpa: null, aov: 0 };
   const dayToday = summary?.today || { revenue: 0, orders: 0, cogs: 0, ads: 0, profit: 0, margin: 0, roas: null };

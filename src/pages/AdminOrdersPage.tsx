@@ -65,9 +65,8 @@ const FILTERS = ["all", "delivered", "in_transit", "out_for_delivery", "shipped"
 type Filter = (typeof FILTERS)[number];
 
 export default function AdminOrdersPage() {
-  const [pwd, setPwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
-  const [pwdInput, setPwdInput] = useState("");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [orders, setOrders] = useState<OrderRow[]>([]);
@@ -76,20 +75,6 @@ export default function AdminOrdersPage() {
   const [query, setQuery] = useState("");
   const [markingId, setMarkingId] = useState<number | null>(null);
 
-  const login = useCallback(async (p: string) => {
-    setLoading(true);
-    try {
-      await call(p, { action: "verify" });
-      sessionStorage.setItem(PWD_KEY, p);
-      setPwd(p);
-      setAuthed(true);
-    } catch {
-      toast.error("Senha incorreta");
-      sessionStorage.removeItem(PWD_KEY);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
 
   const refresh = useCallback(async (p = pwd) => {
     setLoading(true);
@@ -136,8 +121,9 @@ export default function AdminOrdersPage() {
   );
 
   useEffect(() => {
-    if (pwd) login(pwd);
-  }, [pwd, login]);
+    if (pwd) refresh(pwd);
+  }, [pwd, refresh]);
+
 
   // Auto refresh + auto sync a cada 5 min quando autenticado
   useEffect(() => {
@@ -171,32 +157,8 @@ export default function AdminOrdersPage() {
     return c;
   }, [orders]);
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-sm">
-          <CardHeader>
-            <CardTitle>Dashboard de Pedidos</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Senha</Label>
-              <Input
-                type="password"
-                value={pwdInput}
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && login(pwdInput)}
-                autoFocus
-              />
-            </div>
-            <Button className="w-full" onClick={() => login(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Entrar"}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">

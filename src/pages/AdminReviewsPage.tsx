@@ -31,8 +31,8 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 export default function AdminReviewsPage() {
-  const [pwd, setPwd] = useState<string>(() => localStorage.getItem(PWD_KEY) || "");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => localStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [overrides, setOverrides] = useState<Override[]>([]);
@@ -41,19 +41,10 @@ export default function AdminReviewsPage() {
 
   useEffect(() => {
     if (!pwd) return;
-    (async () => {
-      try {
-        await call("verify", pwd);
-        setAuthed(true);
-        localStorage.setItem(PWD_KEY, pwd);
-        await refresh(pwd);
-      } catch (e: any) {
-        setAuthed(false);
-        setError(e.message);
-      }
-    })();
+    refresh(pwd).catch((e: any) => setError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
 
   async function refresh(p = pwd) {
     setLoading(true);
@@ -67,18 +58,8 @@ export default function AdminReviewsPage() {
     }
   }
 
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    try {
-      await call("verify", pwd);
-      localStorage.setItem(PWD_KEY, pwd);
-      setAuthed(true);
-      await refresh();
-    } catch (e: any) {
-      setError(e.message);
-    }
-  }
+
+
 
   async function handleUpload(productKey: string, slotIndex: number, file: File) {
     setUploadingSlot(`${productKey}:${slotIndex}`);
@@ -117,30 +98,8 @@ export default function AdminReviewsPage() {
     return map;
   }, [overrides]);
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-4">
-        <form onSubmit={handleLogin} className="w-full max-w-sm space-y-4">
-          <h1 className="text-2xl font-semibold text-emerald-400">Admin · Reviews</h1>
-          <p className="text-sm text-white/60">Senha do admin</p>
-          <input
-            type="password"
-            value={pwd}
-            onChange={(e) => setPwd(e.target.value)}
-            className="w-full bg-black border border-white/20 rounded-lg px-3 py-2 text-white focus:border-emerald-500 outline-none"
-            autoFocus
-          />
-          {error && <p className="text-sm text-red-400">{error}</p>}
-          <button
-            type="submit"
-            className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2 rounded-lg"
-          >
-            Entrar
-          </button>
-        </form>
-      </div>
-    );
-  }
+
+
 
   const product = REVIEW_PRODUCTS.find((p) => p.key === activeProduct)!;
   const productOverrides = byProduct.get(product.key) ?? new Map<number, Override>();
@@ -161,14 +120,14 @@ export default function AdminReviewsPage() {
           </button>
           <button
             onClick={() => {
-              localStorage.removeItem(PWD_KEY);
-              setPwd("");
-              setAuthed(false);
+              import("@/lib/adminAuth").then((m) => m.clearAdminPwd());
+              window.location.href = "/admin";
             }}
             className="text-xs px-3 py-1.5 rounded border border-white/20 hover:border-red-500/60"
           >
             Sair
           </button>
+
         </div>
       </header>
 
