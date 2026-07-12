@@ -58,6 +58,7 @@ import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
+import { AutoTranslator } from "@/components/AutoTranslator.tsx";
 
 import NotFound from "./pages/NotFound.tsx";
 
@@ -80,6 +81,7 @@ const AppContent = () => {
     <>
       <ScrollToTop />
       <PixelManager />
+      <AutoTranslator />
       <DesktopCloaker>
       {/*
         IMPORTANT: Routes are listed explicitly below so Lovable's page-picker

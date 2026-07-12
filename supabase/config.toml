@@ -31,6 +31,8 @@ project_id = "qxbdvukdezmcsonsstre"
     verify_jwt = false
   [functions.orders-admin]
     verify_jwt = false
+  [functions.translate-batch]
+    verify_jwt = false
 
 
 
