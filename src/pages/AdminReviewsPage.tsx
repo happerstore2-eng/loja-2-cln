@@ -31,8 +31,8 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 export default function AdminReviewsPage() {
-  const [pwd, setPwd] = useState<string>(() => localStorage.getItem(PWD_KEY) || "");
-  const [authed, setAuthed] = useState(false);
+  const [pwd] = useState<string>(() => localStorage.getItem(PWD_KEY) || "");
+  const [authed] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [overrides, setOverrides] = useState<Override[]>([]);
@@ -41,19 +41,10 @@ export default function AdminReviewsPage() {
 
   useEffect(() => {
     if (!pwd) return;
-    (async () => {
-      try {
-        await call("verify", pwd);
-        setAuthed(true);
-        localStorage.setItem(PWD_KEY, pwd);
-        await refresh(pwd);
-      } catch (e: any) {
-        setAuthed(false);
-        setError(e.message);
-      }
-    })();
+    refresh(pwd).catch((e: any) => setError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
 
   async function refresh(p = pwd) {
     setLoading(true);
