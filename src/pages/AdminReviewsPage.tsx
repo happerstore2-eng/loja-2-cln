@@ -120,14 +120,14 @@ export default function AdminReviewsPage() {
           </button>
           <button
             onClick={() => {
-              localStorage.removeItem(PWD_KEY);
-              setPwd("");
-              setAuthed(false);
+              import("@/lib/adminAuth").then((m) => m.clearAdminPwd());
+              window.location.href = "/admin";
             }}
             className="text-xs px-3 py-1.5 rounded border border-white/20 hover:border-red-500/60"
           >
             Sair
           </button>
+
         </div>
       </header>
 
