@@ -71,8 +71,8 @@ export const useLocaleStore = create<LocaleStore>()(
           return;
         }
 
-        // Detect language from browser
-        const lang = detectLanguage();
+        // Detect language from browser (preferred when it's already non-English).
+        let lang = detectLanguage();
 
         // Try to detect country via free IP API
         let currency: CurrencyCode = langCurrencyFallback[lang] || 'USD';
@@ -91,7 +91,14 @@ export const useLocaleStore = create<LocaleStore>()(
           // Fallback to language-based detection
         }
 
+        // If the browser is in English but the buyer is in a non-English country,
+        // switch to that country's default language (e.g. CH -> de, JP -> ja, BR -> pt).
+        if (lang === 'en' && country && countryLanguage[country]) {
+          lang = countryLanguage[country];
+        }
+
         set({ language: lang, currency, country, detected: true });
+
 
         // Pull Shopify's presentment rate for this country so site prices match checkout.
         if (country) ensureLiveRates(country);
