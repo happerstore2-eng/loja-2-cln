@@ -8,130 +8,62 @@ import {
   CreditCard,
   Store,
   Package,
+  ArrowRight,
 } from "lucide-react";
+import { Card } from "@/components/ui/card";
 
 type AdminLink = {
   to: string;
   title: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
-  accent: string;
+  hue: string;
 };
 
 const LINKS: AdminLink[] = [
-  {
-    to: "/dashboard-cod",
-    title: "Dashboard COD",
-    description: "Pagamentos, pedidos COD e métricas de conversão da loja.",
-    icon: CreditCard,
-    accent: "from-emerald-500/20 to-emerald-500/5 text-emerald-400",
-  },
-  {
-    to: "/admin-accounting",
-    title: "Contabilidade",
-    description: "Faturamento, COGS, ads, lucro, ROAS e top produtos por loja.",
-    icon: Calculator,
-    accent: "from-sky-500/20 to-sky-500/5 text-sky-400",
-  },
-  {
-    to: "/admin-orders",
-    title: "Pedidos",
-    description: "Visualize e gerencie pedidos recebidos via Shopify.",
-    icon: ShoppingBag,
-    accent: "from-amber-500/20 to-amber-500/5 text-amber-400",
-  },
-  {
-    to: "/admin-checkouts",
-    title: "Checkouts",
-    description: "Configuração dos slots de checkout e rotação.",
-    icon: Package,
-    accent: "from-violet-500/20 to-violet-500/5 text-violet-400",
-  },
-  {
-    to: "/admin-reviews",
-    title: "Reviews",
-    description: "Editar avaliações e fotos dos produtos.",
-    icon: Star,
-    accent: "from-yellow-500/20 to-yellow-500/5 text-yellow-400",
-  },
-  {
-    to: "/admin-pixels",
-    title: "Pixels & Tracking",
-    description: "Meta / TikTok / Pinterest — pixels por página.",
-    icon: Radar,
-    accent: "from-pink-500/20 to-pink-500/5 text-pink-400",
-  },
-  {
-    to: "/admin-mastershop",
-    title: "Mastershop",
-    description: "Integração e envio de pedidos ao Mastershop.",
-    icon: Store,
-    accent: "from-indigo-500/20 to-indigo-500/5 text-indigo-400",
-  },
-  {
-    to: "/admin-analytics" as string,
-    title: "Analytics",
-    description: "Em breve — visão geral consolidada.",
-    icon: BarChart3,
-    accent: "from-slate-500/20 to-slate-500/5 text-slate-400",
-  },
+  { to: "/admin/accounting", title: "Contabilidade", description: "Faturamento, COGS, ads, lucro, ROAS.", icon: Calculator, hue: "sky" },
+  { to: "/admin/orders", title: "Pedidos", description: "Pedidos recebidos via Shopify.", icon: ShoppingBag, hue: "amber" },
+  { to: "/admin/cod", title: "Dashboard COD", description: "Pagamentos COD e conversão.", icon: CreditCard, hue: "emerald" },
+  { to: "/admin/checkouts", title: "Checkouts", description: "Slots + rotação automática.", icon: Package, hue: "violet" },
+  { to: "/admin/reviews", title: "Reviews", description: "Avaliações e fotos.", icon: Star, hue: "yellow" },
+  { to: "/admin/pixels", title: "Pixels & Tracking", description: "Meta / TikTok / Pinterest.", icon: Radar, hue: "pink" },
+  { to: "/admin/mastershop", title: "Mastershop", description: "Envio de pedidos.", icon: Store, hue: "indigo" },
+  { to: "/admin/analytics", title: "Analytics", description: "Em breve.", icon: BarChart3, hue: "slate" },
 ];
+
+const HUE: Record<string, string> = {
+  sky: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  violet: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+  yellow: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
+  pink: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
+  indigo: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  slate: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+};
 
 export default function AdminHubPage() {
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-slate-100">
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        <header className="mb-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-            Painel interno
-          </p>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight">
-            Central de Administração
-          </h1>
-          <p className="mt-2 text-slate-400">
-            Todas as ferramentas de gestão da loja em um só lugar.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LINKS.map(({ to, title, description, icon: Icon, accent }) => {
-            const isSoon = to === "/admin-analytics";
-            const Card = (
-              <div
-                className={`group relative h-full rounded-2xl border border-white/5 bg-gradient-to-br ${accent} p-[1px] transition hover:border-white/20`}
-              >
-                <div className="h-full rounded-2xl bg-[#111826] p-5">
-                  <div className="mb-4 flex items-center justify-between">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white/5`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    {isSoon && (
-                      <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-400">
-                        em breve
-                      </span>
-                    )}
+    <div className="max-w-6xl mx-auto">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {LINKS.map((link) => (
+          <Link key={link.to} to={link.to} className="block group">
+            <Card className="p-4 h-full hover:border-primary/40 transition-colors">
+              <div className="flex items-start gap-3">
+                <div className={`w-10 h-10 rounded-lg grid place-items-center ${HUE[link.hue]}`}>
+                  <link.icon className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold text-sm">{link.title}</h3>
+                    <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                  <h2 className="text-lg font-semibold text-white">{title}</h2>
-                  <p className="mt-1 text-sm text-slate-400">{description}</p>
-                  <div className="mt-4 text-xs text-slate-500 group-hover:text-slate-300">
-                    {to} →
-                  </div>
+                  <p className="text-xs text-muted-foreground mt-0.5">{link.description}</p>
                 </div>
               </div>
-            );
-            return isSoon ? (
-              <div key={to} className="opacity-60">
-                {Card}
-              </div>
-            ) : (
-              <Link key={to} to={to} className="block">
-                {Card}
-              </Link>
-            );
-          })}
-        </div>
+            </Card>
+          </Link>
+        ))}
       </div>
     </div>
   );
