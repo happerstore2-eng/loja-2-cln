@@ -3,6 +3,23 @@
  * Maps display-store handles + sizes to checkout-store (ptgbrg-4e) numeric variant IDs.
  * No API calls needed — checkout uses direct permalink URLs.
  */
+import { useLocaleStore } from '@/stores/localeStore';
+
+// Reads the buyer's detected country/currency/language so we can pre-select
+// them on Shopify's checkout page (e.g. BR buyer → BRL + Brazil region).
+function getBuyerLocaleParams(): { country?: string; currency?: string; locale?: string } {
+  try {
+    const { country, currency, language } = useLocaleStore.getState();
+    return {
+      country: country || undefined,
+      currency: currency || undefined,
+      locale: country && language ? `${language}-${country}` : language || undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
 
 const CHECKOUT_STORE_DOMAIN = 'ptgbrg-4e.myshopify.com';
 const MND_SLOT_DOMAINS: string[] = [
