@@ -50,8 +50,7 @@ const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = { CAD: 289, EUR: 
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const markup = code === 'USD' ? 1 : 1.10;
-  const converted = amountUsd * info.rate * markup;
+  const converted = amountUsd * info.rate;
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 
