@@ -128,50 +128,72 @@ Deno.serve(async (req) => {
       return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label })) });
     }
 
-    // ==== Costs CRUD ====
+    // ==== Costs CRUD (by product_id, com fallback SKU legado) ====
     if (action === "list_costs") {
-      const { data, error } = await sb.from("product_costs").select("*").order("sku");
+      const { data, error } = await sb.from("product_costs").select("*").order("product_title", { ascending: true, nullsFirst: false });
       if (error) throw error;
       return json({ costs: data || [] });
     }
     if (action === "upsert_cost") {
+      const productId = body.product_id ? String(body.product_id).trim() : "";
+      const productTitle = body.product_title ? String(body.product_title).trim() : (body.name ? String(body.name) : null);
       const sku = String(body.sku || "").trim();
-      if (!sku) return json({ error: "sku obrigatório" }, 400);
       const cost = Number(body.cost || 0);
-      const name = body.name ? String(body.name) : null;
-      const { error } = await sb.from("product_costs").upsert({ sku, cost, name });
-      if (error) throw error;
+      if (!productId && !sku) return json({ error: "product_id ou sku obrigatório" }, 400);
+      if (productId) {
+        // Upsert por product_id. SKU vira sintético (product-<id>) para satisfazer PK legado.
+        const syntheticSku = sku || `product-${productId}`;
+        const { error } = await sb.from("product_costs").upsert(
+          { sku: syntheticSku, product_id: productId, product_title: productTitle, name: productTitle, cost },
+          { onConflict: "product_id" },
+        );
+        if (error) throw error;
+      } else {
+        const { error } = await sb.from("product_costs").upsert({ sku, name: productTitle, cost });
+        if (error) throw error;
+      }
       return json({ ok: true });
     }
     if (action === "delete_cost") {
-      const sku = String(body.sku || "");
-      const { error } = await sb.from("product_costs").delete().eq("sku", sku);
-      if (error) throw error;
+      const productId = body.product_id ? String(body.product_id) : "";
+      const sku = body.sku ? String(body.sku) : "";
+      if (productId) {
+        const { error } = await sb.from("product_costs").delete().eq("product_id", productId);
+        if (error) throw error;
+      } else if (sku) {
+        const { error } = await sb.from("product_costs").delete().eq("sku", sku);
+        if (error) throw error;
+      } else {
+        return json({ error: "product_id ou sku obrigatório" }, 400);
+      }
       return json({ ok: true });
     }
 
-    // ==== Ad spend CRUD ====
+    // ==== Ad spend CRUD (com date range) ====
     if (action === "list_ad_spend") {
       const from = String(body.from || "");
       const to = String(body.to || "");
+      // Um registro é relevante se se sobrepõe ao período: start_date <= to AND end_date >= from
       let q = sb.from("ad_spend").select("*").order("date", { ascending: false });
-      if (from) q = q.gte("date", from);
       if (to) q = q.lte("date", to);
+      if (from) q = q.gte("end_date", from);
       const { data, error } = await q;
       if (error) throw error;
       return json({ ad_spend: data || [] });
     }
     if (action === "upsert_ad_spend") {
-      const date = String(body.date || "");
+      const startDate = String(body.date || body.start_date || "");
+      const endDate = String(body.end_date || startDate);
       const store_id = String(body.store_id || "");
       const platform = String(body.platform || "").toLowerCase();
       const amount = Number(body.amount || 0);
       const notes = body.notes ? String(body.notes) : null;
-      if (!date || !store_id || !platform)
-        return json({ error: "date, store_id, platform obrigatórios" }, 400);
+      if (!startDate || !endDate || !store_id || !platform)
+        return json({ error: "start_date, end_date, store_id, platform obrigatórios" }, 400);
+      if (endDate < startDate) return json({ error: "end_date deve ser >= start_date" }, 400);
       const { error } = await sb
         .from("ad_spend")
-        .upsert({ date, store_id, platform, amount, notes }, { onConflict: "date,store_id,platform" });
+        .upsert({ date: startDate, end_date: endDate, store_id, platform, amount, notes }, { onConflict: "date,end_date,store_id,platform" });
       if (error) throw error;
       return json({ ok: true });
     }
