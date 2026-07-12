@@ -514,6 +514,8 @@ export function buildCheckoutPermalink(
 
   // Build checkout query params. No discount codes are added here.
   const queryParts: string[] = [];
+  const hasKey = (k: string) => queryParts.some((p) => p.startsWith(k + '='));
+
   if ((hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) || hasCelluLiftJpProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
@@ -521,6 +523,17 @@ export function buildCheckoutPermalink(
   } else if (options?.currency === 'EUR') {
     queryParts.push('currency=EUR');
   }
+
+  // Always pre-select the buyer's detected country/currency/locale on the
+  // Shopify checkout page (unless a product-specific override above already
+  // pinned it). BR buyer → BRL + Brazil region, GB buyer → GBP + UK, etc.
+  {
+    const buyer = getBuyerLocaleParams();
+    if (buyer.country && !hasKey('country')) queryParts.push(`country=${buyer.country}`);
+    if (buyer.currency && !hasKey('currency')) queryParts.push(`currency=${buyer.currency}`);
+    if (buyer.locale && !hasKey('locale')) queryParts.push(`locale=${buyer.locale}`);
+  }
+
 
   if (hasCloudMaxProduct) {
     // Cada item do Cloud Max (main ou upsell) vira uma linha distinta no checkout,
