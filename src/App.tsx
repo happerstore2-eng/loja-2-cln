@@ -123,6 +123,7 @@ const AppContent = () => {
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
+        <Route path="/admin" element={<AdminHubPage />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
         <Route path="/admin-orders" element={<AdminOrdersPage />} />
