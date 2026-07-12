@@ -131,20 +131,46 @@ export default function AdminAccountingPage() {
   useEffect(() => { if (authed) refresh(); }, [authed, from, to, granularity, refresh]);
 
   const saveCost = async () => {
-    if (!costForm.sku) return toast.error("SKU obrigatório");
+    if (!costForm.product_id && !costForm.product_title) return toast.error("Informe o produto");
     try {
-      await call(pwd, { action: "upsert_cost", sku: costForm.sku, name: costForm.name, cost: Number(costForm.cost) });
-      toast.success("Custo salvo"); setCostForm({ sku: "", name: "", cost: "" }); refresh();
+      await call(pwd, {
+        action: "upsert_cost",
+        product_id: costForm.product_id || undefined,
+        product_title: costForm.product_title,
+        cost: Number(costForm.cost),
+      });
+      toast.success("Custo salvo"); setCostForm({ product_id: "", product_title: "", cost: "" }); refresh();
     } catch (e: any) { toast.error(e.message); }
   };
-  const delCost = async (sku: string) => {
-    if (!confirm(`Remover custo do SKU ${sku}?`)) return;
-    try { await call(pwd, { action: "delete_cost", sku }); refresh(); } catch (e: any) { toast.error(e.message); }
+  const delCost = async (row: any) => {
+    if (!confirm(`Remover custo de ${row.product_title || row.name || row.sku}?`)) return;
+    try {
+      await call(pwd, { action: "delete_cost", product_id: row.product_id || undefined, sku: row.product_id ? undefined : row.sku });
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
+  };
+  const saveInlineCost = async (product_id: string, product_title: string) => {
+    const val = inlineCostEdits[product_id];
+    if (val == null || val === "") return;
+    try {
+      await call(pwd, { action: "upsert_cost", product_id, product_title, cost: Number(val) });
+      toast.success("Custo salvo");
+      setInlineCostEdits((s) => { const n = { ...s }; delete n[product_id]; return n; });
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
   };
   const saveAd = async () => {
-    if (!adForm.date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
+    if (!adForm.start_date || !adForm.end_date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
+    if (adForm.end_date < adForm.start_date) return toast.error("Data final deve ser >= inicial");
     try {
-      await call(pwd, { action: "upsert_ad_spend", date: adForm.date, store_id: adForm.store_id, platform: adForm.platform, amount: Number(adForm.amount) });
+      await call(pwd, {
+        action: "upsert_ad_spend",
+        start_date: adForm.start_date,
+        end_date: adForm.end_date,
+        store_id: adForm.store_id,
+        platform: adForm.platform,
+        amount: Number(adForm.amount),
+      });
       toast.success("Gasto salvo"); setAdForm({ ...adForm, amount: "" }); refresh();
     } catch (e: any) { toast.error(e.message); }
   };
