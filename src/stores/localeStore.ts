@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { type LangCode, languages } from '@/lib/i18n';
-import { type CurrencyCode } from '@/lib/currency';
+import { type CurrencyCode, ensureLiveRates } from '@/lib/currency';
 
 // Country -> currency mapping
 const countryCurrency: Record<string, CurrencyCode> = {
