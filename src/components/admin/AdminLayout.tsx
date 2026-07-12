@@ -1,0 +1,44 @@
+import { Outlet, useLocation } from "react-router-dom";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AdminSidebar } from "./AdminSidebar";
+import { CheckoutRotationTicker } from "./CheckoutRotationTicker";
+
+const TITLES: Record<string, { title: string; sub?: string }> = {
+  "/admin": { title: "Overview", sub: "Atalhos rápidos para todas as áreas." },
+  "/admin/accounting": { title: "Contabilidade", sub: "Faturamento, COGS, ads, lucro por loja." },
+  "/admin/orders": { title: "Pedidos", sub: "Pedidos recebidos via Shopify." },
+  "/admin/cod": { title: "Dashboard COD", sub: "Pagamentos e conversão COD." },
+  "/admin/checkouts": { title: "Checkouts", sub: "Slots de checkout e rotação automática." },
+  "/admin/reviews": { title: "Reviews", sub: "Avaliações e fotos dos produtos." },
+  "/admin/pixels": { title: "Pixels & Tracking", sub: "Meta / TikTok / Pinterest por página." },
+  "/admin/mastershop": { title: "Mastershop", sub: "Integração e envio de pedidos." },
+  "/admin/analytics": { title: "Analytics", sub: "Em breve." },
+};
+
+export default function AdminLayout() {
+  const { pathname } = useLocation();
+  const meta = TITLES[pathname] ?? { title: "Admin" };
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen flex w-full bg-muted/20">
+        <AdminSidebar />
+        <div className="flex-1 flex flex-col min-w-0">
+          <header className="h-14 border-b bg-background flex items-center gap-3 px-4 sticky top-0 z-30">
+            <SidebarTrigger />
+            <div className="flex-1 min-w-0">
+              <h1 className="text-sm font-semibold truncate">{meta.title}</h1>
+              {meta.sub && (
+                <p className="text-[11px] text-muted-foreground truncate">{meta.sub}</p>
+              )}
+            </div>
+            <CheckoutRotationTicker />
+          </header>
+          <main className="flex-1 p-4 lg:p-6 overflow-auto">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
