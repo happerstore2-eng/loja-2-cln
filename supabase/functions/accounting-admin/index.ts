@@ -125,7 +125,63 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label })) });
+      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+    }
+
+    // ==== Lista pedidos por loja num range (auditoria de atribuição) ====
+    if (action === "list_orders") {
+      const from = String(body.from || "");
+      const to = String(body.to || "");
+      if (!from || !to) return json({ error: "from e to obrigatórios" }, 400);
+      const fromDate = new Date(from + "T00:00:00Z");
+      const toDate = new Date(to + "T23:59:59Z");
+      // Busca com folga de 1 dia pra cobrir fuso BR (UTC-3) nos limites
+      const sinceIso = new Date(fromDate.getTime() - 86_400_000).toISOString();
+
+      const stores = listStores();
+      const rows: any[] = [];
+      const perStore: Record<string, { store_id: string; label: string; domain: string; orders: number; revenue: number }> = {};
+      const errors: any[] = [];
+
+      for (const store of stores) {
+        perStore[store.id] = { store_id: store.id, label: store.label, domain: store.domain, orders: 0, revenue: 0 };
+        try {
+          const orders = await fetchAllOrders(store, sinceIso);
+          for (const o of orders) {
+            const created = new Date(o.created_at);
+            // Filtra pela janela BR (mesmo critério de shiftToTz)
+            const brDayKey = ymd(created);
+            if (brDayKey < from || brDayKey > to) continue;
+            if (o.cancelled_at) continue;
+            const revenue = Number(o.total_price || 0);
+            perStore[store.id].orders += 1;
+            perStore[store.id].revenue += revenue;
+            rows.push({
+              store_id: store.id,
+              store_label: store.label,
+              store_domain: store.domain,
+              id: o.id,
+              name: o.name,
+              created_at: o.created_at,
+              br_date: brDayKey,
+              total_price: revenue,
+              currency: o.currency,
+              financial_status: o.financial_status,
+              items: (o.line_items || []).map((li: any) => ({
+                title: li.title, qty: li.quantity, product_id: li.product_id ? String(li.product_id) : null,
+              })),
+            });
+          }
+        } catch (e) {
+          errors.push({ store: store.id, error: String((e as Error).message) });
+        }
+      }
+
+      rows.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+      const stats = Object.values(perStore).map((s) => ({
+        ...s, revenue: +s.revenue.toFixed(2),
+      }));
+      return json({ orders: rows, stats, errors, tz: "America/Sao_Paulo (UTC-3)" });
     }
 
     // ==== Costs CRUD (by product_id, com fallback SKU legado) ====
