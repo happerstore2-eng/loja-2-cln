@@ -375,12 +375,13 @@ export default function AdminAccountingPage() {
           </ChartCard>
         </div>
 
-        {/* Tabs: costs / ads / top products */}
-        <Tabs defaultValue="ads">
+        {/* Tabs: costs / ads / top products / orders */}
+        <Tabs defaultValue="ads" onValueChange={(v) => { if (v === "orders" && ordersList.length === 0) loadOrders(); }}>
           <TabsList className="bg-[#0d0d0d] border border-zinc-800/60">
             <TabsTrigger value="ads" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Gasto em Ads</TabsTrigger>
             <TabsTrigger value="costs" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Custos de Produtos</TabsTrigger>
             <TabsTrigger value="top" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Top produtos</TabsTrigger>
+            <TabsTrigger value="orders" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Pedidos por loja</TabsTrigger>
           </TabsList>
 
           <TabsContent value="ads" className="space-y-3">
