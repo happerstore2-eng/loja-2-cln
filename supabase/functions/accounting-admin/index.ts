@@ -197,13 +197,20 @@ Deno.serve(async (req) => {
       const cost = Number(body.cost || 0);
       if (!productId && !sku) return json({ error: "product_id ou sku obrigatório" }, 400);
       if (productId) {
-        // Upsert por product_id. SKU vira sintético (product-<id>) para satisfazer PK legado.
-        const syntheticSku = sku || `product-${productId}`;
-        const { error } = await sb.from("product_costs").upsert(
-          { sku: syntheticSku, product_id: productId, product_title: productTitle, name: productTitle, cost },
-          { onConflict: "product_id" },
-        );
-        if (error) throw error;
+        // Índice único em product_id é PARCIAL (WHERE product_id IS NOT NULL) — PostgREST não aceita
+        // onConflict nesse caso. Fazemos update-or-insert manual.
+        const { data: existing } = await sb.from("product_costs").select("sku").eq("product_id", productId).maybeSingle();
+        if (existing?.sku) {
+          const { error } = await sb.from("product_costs")
+            .update({ product_title: productTitle, name: productTitle, cost })
+            .eq("product_id", productId);
+          if (error) throw error;
+        } else {
+          const syntheticSku = sku || `product-${productId}`;
+          const { error } = await sb.from("product_costs")
+            .insert({ sku: syntheticSku, product_id: productId, product_title: productTitle, name: productTitle, cost });
+          if (error) throw error;
+        }
       } else {
         const { error } = await sb.from("product_costs").upsert({ sku, name: productTitle, cost });
         if (error) throw error;
