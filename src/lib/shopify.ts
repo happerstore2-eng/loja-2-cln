@@ -84,46 +84,55 @@ export async function checkoutApiRequest(query: string, variables: Record<string
 }
 
 /**
- * Fetches the current USD→EUR conversion rate that Shopify itself uses for
- * presentment prices in the EU. We ask the Storefront API for the first
- * product's price twice — once in the shop's base currency (USD) and once
- * @inContext(country: DE) which forces EUR presentment — and derive the ratio.
- * This keeps our on-site EUR display in sync with what Shopify will actually
- * charge at checkout.
+ * Fetches the USD→<currency> conversion rate that Shopify actually uses for
+ * presentment prices in the buyer's country. Query asks the Storefront API
+ * for the first product's price twice — once in the shop base currency (USD)
+ * and once @inContext(country: $country) which forces the local presentment
+ * currency — and derives the ratio. This keeps site prices in sync with
+ * what Shopify will charge at checkout.
  */
-const SHOPIFY_EUR_RATE_QUERY = `
-  query ShopifyEurRate {
-    usd: products(first: 1) {
+const SHOPIFY_USD_QUERY = `
+  query ShopifyBaseRate {
+    products(first: 1) {
       edges { node { priceRange { minVariantPrice { amount currencyCode } } } }
     }
   }
 `;
 
-const SHOPIFY_EUR_RATE_QUERY_EUR = `
-  query ShopifyEurRateEur @inContext(country: DE) {
-    eur: products(first: 1) {
+const SHOPIFY_CTX_QUERY = `
+  query ShopifyCtxRate($country: CountryCode!) @inContext(country: $country) {
+    products(first: 1) {
       edges { node { priceRange { minVariantPrice { amount currencyCode } } } }
     }
   }
 `;
 
-export async function fetchShopifyUsdToEurRate(): Promise<number | null> {
+export async function fetchShopifyUsdRate(
+  country: string,
+): Promise<{ rate: number; currency: string } | null> {
   try {
-    const [usdRes, eurRes] = await Promise.all([
-      storefrontApiRequest(SHOPIFY_EUR_RATE_QUERY),
-      storefrontApiRequest(SHOPIFY_EUR_RATE_QUERY_EUR),
+    const [usdRes, ctxRes] = await Promise.all([
+      storefrontApiRequest(SHOPIFY_USD_QUERY),
+      storefrontApiRequest(SHOPIFY_CTX_QUERY, { country: country.toUpperCase() }),
     ]);
-    const usdEdge = usdRes?.data?.usd?.edges?.[0]?.node?.priceRange?.minVariantPrice;
-    const eurEdge = eurRes?.data?.eur?.edges?.[0]?.node?.priceRange?.minVariantPrice;
-    if (!usdEdge || !eurEdge) return null;
+    const usdEdge = usdRes?.data?.products?.edges?.[0]?.node?.priceRange?.minVariantPrice;
+    const ctxEdge = ctxRes?.data?.products?.edges?.[0]?.node?.priceRange?.minVariantPrice;
+    if (!usdEdge || !ctxEdge) return null;
     const usd = parseFloat(usdEdge.amount);
-    const eur = parseFloat(eurEdge.amount);
-    if (!usd || !eur || usdEdge.currencyCode !== 'USD' || eurEdge.currencyCode !== 'EUR') return null;
-    return eur / usd;
+    const local = parseFloat(ctxEdge.amount);
+    if (!usd || !local || usdEdge.currencyCode !== 'USD') return null;
+    return { rate: local / usd, currency: ctxEdge.currencyCode };
   } catch {
     return null;
   }
 }
+
+/** @deprecated Use fetchShopifyUsdRate('DE') instead. */
+export async function fetchShopifyUsdToEurRate(): Promise<number | null> {
+  const r = await fetchShopifyUsdRate('DE');
+  return r?.currency === 'EUR' ? r.rate : null;
+}
+
 
 export const PRODUCTS_QUERY = `
   query GetProducts($first: Int!, $query: String) {

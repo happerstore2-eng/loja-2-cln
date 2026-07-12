@@ -95,50 +95,51 @@ async function fetchLiveRates(): Promise<void> {
 }
 
 /**
- * Overrides the EUR rate with the exact USD→EUR conversion Shopify uses for
- * presentment prices, so our on-site EUR display matches the Shopify checkout.
- * Falls back silently to the open.er-api rate on failure.
+ * Overrides the buyer's currency rate with Shopify's actual presentment rate
+ * for their country, so the site price matches the Shopify checkout exactly.
  */
-async function fetchShopifyEurRate(): Promise<void> {
+async function fetchShopifyRateForCountry(country: string): Promise<void> {
   try {
-    const { fetchShopifyUsdToEurRate } = await import('./shopify');
-    const rate = await fetchShopifyUsdToEurRate();
-    if (typeof rate === 'number' && rate > 0) {
-      currencies.EUR.rate = rate;
-      liveRates.EUR = rate;
-      // Persist alongside the FX cache so subsequent loads use it too.
-      const cached = loadCache();
-      const merged = { ...(cached?.rates ?? {}), EUR: rate };
-      saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
-    }
+    const { fetchShopifyUsdRate } = await import('./shopify');
+    const res = await fetchShopifyUsdRate(country);
+    if (!res) return;
+    const code = res.currency as CurrencyCode;
+    if (!currencies[code]) return;
+    currencies[code].rate = res.rate;
+    liveRates[code] = res.rate;
+    const cached = loadCache();
+    const merged = { ...(cached?.rates ?? {}), [code]: res.rate };
+    saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
   } catch {
-    // Silent fail — the open.er-api rate remains in effect.
+    // silent fail — open.er-api rate remains in effect
   }
 }
 
 /**
  * Ensures FX rates are loaded. Uses cached rates if <24h old, otherwise fetches.
- * Safe to call many times; deduped.
+ * Safe to call many times; deduped. Pass the buyer's country to also pull the
+ * exact Shopify presentment rate for that market.
  */
-export function ensureLiveRates(): Promise<void> {
+export function ensureLiveRates(country?: string): Promise<void> {
   // Hydrate synchronously from cache first so first paint uses fresh-ish rates.
   const cached = loadCache();
   if (cached?.rates) applyRates(cached.rates);
 
   const fresh = cached && Date.now() - cached.fetchedAt < RATES_TTL_MS;
   if (fresh) {
-    // Still refresh EUR from Shopify in background so it tracks presentment.
-    fetchShopifyEurRate();
+    // Still refresh the buyer's Shopify rate in background so it tracks presentment.
+    if (country) fetchShopifyRateForCountry(country);
     return Promise.resolve();
   }
 
   if (!fetchPromise) {
     fetchPromise = fetchLiveRates()
-      .then(() => fetchShopifyEurRate())
+      .then(() => (country ? fetchShopifyRateForCountry(country) : undefined))
       .finally(() => { fetchPromise = null; });
   }
   return fetchPromise;
 }
+
 
 // Kick off on module load in the browser (non-blocking).
 if (typeof window !== 'undefined') {

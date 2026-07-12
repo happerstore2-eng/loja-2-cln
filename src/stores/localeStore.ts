@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { type LangCode, languages } from '@/lib/i18n';
-import { type CurrencyCode } from '@/lib/currency';
+import { type CurrencyCode, ensureLiveRates } from '@/lib/currency';
 
 // Country -> currency mapping
 const countryCurrency: Record<string, CurrencyCode> = {
@@ -69,7 +69,11 @@ export const useLocaleStore = create<LocaleStore>()(
         }
 
         set({ language: lang, currency, country, detected: true });
+
+        // Pull Shopify's presentment rate for this country so site prices match checkout.
+        if (country) ensureLiveRates(country);
       },
+
     }),
     {
       name: 'panthari-locale',
