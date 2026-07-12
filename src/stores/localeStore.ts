@@ -46,7 +46,15 @@ export const useLocaleStore = create<LocaleStore>()(
       setCurrency: (currency) => set({ currency }),
 
       detectLocale: async () => {
-        if (get().detected) return;
+        const state = get();
+
+        // Always try to (re)fetch the Shopify presentment rate for the known
+        // country on every load — otherwise stale/persisted state keeps prices
+        // pinned to USD or to an old rate.
+        if (state.detected && state.country) {
+          ensureLiveRates(state.country);
+          return;
+        }
 
         // Detect language from browser
         const lang = detectLanguage();
@@ -77,7 +85,17 @@ export const useLocaleStore = create<LocaleStore>()(
     }),
     {
       name: 'panthari-locale',
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      migrate: (persisted: any, version) => {
+        // Bump: previous versions could persist `detected: true` with a wrong
+        // currency (e.g. USD in Brazil) and never re-run detection. Force a
+        // fresh detection for anyone coming from v<2.
+        if (version < 2 && persisted) {
+          return { ...persisted, detected: false, country: null };
+        }
+        return persisted;
+      },
       partialize: (state) => ({
         language: state.language,
         currency: state.currency,
@@ -87,3 +105,4 @@ export const useLocaleStore = create<LocaleStore>()(
     }
   )
 );
+
