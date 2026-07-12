@@ -12,6 +12,21 @@ const countryCurrency: Record<string, CurrencyCode> = {
   SG: 'SGD', HK: 'HKD', IL: 'ILS', AE: 'AED', MY: 'MYR',
 };
 
+// Country -> default language when the browser doesn't already carry a
+// supported non-English language. Multilingual countries fall back to their
+// most spoken supported language (e.g. Switzerland -> German).
+const countryLanguage: Record<string, LangCode> = {
+  US: 'en', GB: 'en', IE: 'en', CA: 'en', AU: 'en', NZ: 'en',
+  BR: 'pt', PT: 'pt',
+  ES: 'es', MX: 'es',
+  FR: 'fr', BE: 'fr',
+  DE: 'de', AT: 'de', CH: 'de', // Switzerland: German is the largest of DE/FR/IT
+  IT: 'it',
+  NL: 'nl',
+  JP: 'ja',
+  KR: 'ko',
+};
+
 // Browser language -> LangCode
 function detectLanguage(): LangCode {
   const browserLang = navigator.language?.split('-')[0]?.toLowerCase() || 'en';
