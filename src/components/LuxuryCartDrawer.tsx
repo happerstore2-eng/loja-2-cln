@@ -4,6 +4,7 @@ import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 
 export const LuxuryCartDrawer = () => {

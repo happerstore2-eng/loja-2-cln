@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 

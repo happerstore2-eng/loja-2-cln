@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Loader2, ChevronLeft, ChevronRight, Star, Check, ArrowRight, Truck, RotateCcw, ShieldCheck } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { toast } from "sonner";
 import { mnd002Products, mnd002ToShopifyFormat } from "@/data/externalProductsMnd002";

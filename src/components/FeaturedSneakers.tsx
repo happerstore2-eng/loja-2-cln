@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 import chuntaWhiteBlue from "@/assets/chunta-white-blue.png";
