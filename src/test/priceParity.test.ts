@@ -92,13 +92,15 @@ describe('price parity: site display === Shopify checkout', () => {
       // Every catalog product's site-displayed price must equal Shopify checkout.
       for (const product of CATALOG_USD) {
         const expected = expectedCheckoutAmount(product.usd, country);
-        const displayed = convertPrice(product.usd, market.currency as never);
+        const currencyCode = market.currency as keyof typeof currencies;
+        const displayed = convertPrice(product.usd, currencyCode);
         const displayedRounded = parseFloat(
-          displayed.toFixed(currencies[market.currency as never].decimals),
+          displayed.toFixed(currencies[currencyCode].decimals),
         );
 
         expect(displayedRounded).toBeCloseTo(expected.amount, 2);
       }
+
 
       expect(mockFetchShopifyUsdRate).toHaveBeenCalledWith(country);
     });
