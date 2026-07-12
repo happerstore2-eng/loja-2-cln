@@ -53,6 +53,7 @@ import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
+import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
