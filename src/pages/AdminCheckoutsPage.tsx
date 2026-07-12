@@ -333,7 +333,7 @@ export default function AdminCheckoutsPage() {
             </Card>
           ))}
         </div>
-      </div>
     </div>
   );
 }
+
