@@ -53,6 +53,7 @@ import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
+import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
