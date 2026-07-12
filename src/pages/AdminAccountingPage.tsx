@@ -617,7 +617,7 @@ export default function AdminAccountingPage() {
             <CardTitle className="text-emerald-400 text-base flex items-center gap-2">
               <StoreIcon className="w-4 h-4" /> Por loja
               <span className="text-xs text-zinc-500 font-normal ml-2">
-                (Hoje / Ontem sempre em BR, restante segue período)
+                (dados do período selecionado)
               </span>
             </CardTitle>
           </CardHeader>
@@ -636,10 +636,6 @@ export default function AdminAccountingPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <MiniDay label="Hoje" d={s.today} orders={s.today?.orders ?? s.today_orders ?? 0} />
-                    <MiniDay label="Ontem" d={s.yesterday} orders={s.yesterday?.orders ?? 0} muted />
-                  </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-zinc-800/60 text-xs">
                     <Metric label="Pedidos" value={String(s.orders)} color="text-white" />
