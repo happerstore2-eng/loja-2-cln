@@ -121,8 +121,9 @@ export default function AdminOrdersPage() {
   );
 
   useEffect(() => {
-    if (pwd) login(pwd);
-  }, [pwd, login]);
+    if (pwd) refresh(pwd);
+  }, [pwd, refresh]);
+
 
   // Auto refresh + auto sync a cada 5 min quando autenticado
   useEffect(() => {
@@ -156,32 +157,8 @@ export default function AdminOrdersPage() {
     return c;
   }, [orders]);
 
-  if (!authed) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-6">
-        <Card className="w-full max-w-sm">
-          <CardHeader>
-            <CardTitle>Dashboard de Pedidos</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Senha</Label>
-              <Input
-                type="password"
-                value={pwdInput}
-                onChange={(e) => setPwdInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && login(pwdInput)}
-                autoFocus
-              />
-            </div>
-            <Button className="w-full" onClick={() => login(pwdInput)} disabled={loading || !pwdInput}>
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Entrar"}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+
+
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-6">
