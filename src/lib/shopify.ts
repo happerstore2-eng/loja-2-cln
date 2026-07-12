@@ -83,6 +83,48 @@ export async function checkoutApiRequest(query: string, variables: Record<string
   return null;
 }
 
+/**
+ * Fetches the current USD→EUR conversion rate that Shopify itself uses for
+ * presentment prices in the EU. We ask the Storefront API for the first
+ * product's price twice — once in the shop's base currency (USD) and once
+ * @inContext(country: DE) which forces EUR presentment — and derive the ratio.
+ * This keeps our on-site EUR display in sync with what Shopify will actually
+ * charge at checkout.
+ */
+const SHOPIFY_EUR_RATE_QUERY = `
+  query ShopifyEurRate {
+    usd: products(first: 1) {
+      edges { node { priceRange { minVariantPrice { amount currencyCode } } } }
+    }
+  }
+`;
+
+const SHOPIFY_EUR_RATE_QUERY_EUR = `
+  query ShopifyEurRateEur @inContext(country: DE) {
+    eur: products(first: 1) {
+      edges { node { priceRange { minVariantPrice { amount currencyCode } } } }
+    }
+  }
+`;
+
+export async function fetchShopifyUsdToEurRate(): Promise<number | null> {
+  try {
+    const [usdRes, eurRes] = await Promise.all([
+      storefrontApiRequest(SHOPIFY_EUR_RATE_QUERY),
+      storefrontApiRequest(SHOPIFY_EUR_RATE_QUERY_EUR),
+    ]);
+    const usdEdge = usdRes?.data?.usd?.edges?.[0]?.node?.priceRange?.minVariantPrice;
+    const eurEdge = eurRes?.data?.eur?.edges?.[0]?.node?.priceRange?.minVariantPrice;
+    if (!usdEdge || !eurEdge) return null;
+    const usd = parseFloat(usdEdge.amount);
+    const eur = parseFloat(eurEdge.amount);
+    if (!usd || !eur || usdEdge.currencyCode !== 'USD' || eurEdge.currencyCode !== 'EUR') return null;
+    return eur / usd;
+  } catch {
+    return null;
+  }
+}
+
 export const PRODUCTS_QUERY = `
   query GetProducts($first: Int!, $query: String) {
     products(first: $first, query: $query) {
