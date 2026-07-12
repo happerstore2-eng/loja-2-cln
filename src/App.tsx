@@ -53,6 +53,7 @@ import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
+import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -122,6 +123,7 @@ const AppContent = () => {
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
+        <Route path="/admin" element={<AdminHubPage />} />
         <Route path="/admin-pixels" element={<AdminPixelsPage />} />
         <Route path="/admin-checkouts" element={<AdminCheckoutsPage />} />
         <Route path="/admin-orders" element={<AdminOrdersPage />} />
