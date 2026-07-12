@@ -12,6 +12,16 @@ const countryCurrency: Record<string, CurrencyCode> = {
   SG: 'SGD', HK: 'HKD', IL: 'ILS', AE: 'AED', MY: 'MYR',
 };
 
+// Currency -> representative country used to fetch the Shopify presentment
+// rate when the buyer manually switches currency (e.g. picks JPY from the
+// selector while browsing from Germany).
+const currencyCountry: Record<CurrencyCode, string> = {
+  USD: 'US', EUR: 'DE', GBP: 'GB', BRL: 'BR', CAD: 'CA', AUD: 'AU',
+  JPY: 'JP', KRW: 'KR', CHF: 'CH', SEK: 'SE', NOK: 'NO', DKK: 'DK',
+  PLN: 'PL', CZK: 'CZ', MXN: 'MX', SGD: 'SG', HKD: 'HK', NZD: 'NZ',
+  ILS: 'IL', AED: 'AE', MYR: 'MY',
+};
+
 // Country -> default language when the browser doesn't already carry a
 // supported non-English language. Multilingual countries fall back to their
 // most spoken supported language (e.g. Switzerland -> German).
