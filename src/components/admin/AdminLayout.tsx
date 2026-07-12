@@ -2,6 +2,8 @@ import { Outlet, useLocation } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "./AdminSidebar";
 import { CheckoutRotationTicker } from "./CheckoutRotationTicker";
+import { AdminAuthGate } from "./AdminAuthGate";
+
 
 const TITLES: Record<string, { title: string; sub?: string }> = {
   "/admin": { title: "Overview", sub: "Atalhos rápidos para todas as áreas." },
@@ -20,25 +22,27 @@ export default function AdminLayout() {
   const meta = TITLES[pathname] ?? { title: "Admin" };
 
   return (
-    <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-muted/20">
-        <AdminSidebar />
-        <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 border-b bg-background flex items-center gap-3 px-4 sticky top-0 z-30">
-            <SidebarTrigger />
-            <div className="flex-1 min-w-0">
-              <h1 className="text-sm font-semibold truncate">{meta.title}</h1>
-              {meta.sub && (
-                <p className="text-[11px] text-muted-foreground truncate">{meta.sub}</p>
-              )}
-            </div>
-            <CheckoutRotationTicker />
-          </header>
-          <main className="flex-1 p-4 lg:p-6 overflow-auto">
-            <Outlet />
-          </main>
+    <AdminAuthGate>
+      <SidebarProvider>
+        <div className="min-h-screen flex w-full bg-muted/20">
+          <AdminSidebar />
+          <div className="flex-1 flex flex-col min-w-0">
+            <header className="h-14 border-b bg-background flex items-center gap-3 px-4 sticky top-0 z-30">
+              <SidebarTrigger />
+              <div className="flex-1 min-w-0">
+                <h1 className="text-sm font-semibold truncate">{meta.title}</h1>
+                {meta.sub && (
+                  <p className="text-[11px] text-muted-foreground truncate">{meta.sub}</p>
+                )}
+              </div>
+              <CheckoutRotationTicker />
+            </header>
+            <main className="flex-1 p-4 lg:p-6 overflow-auto">
+              <Outlet />
+            </main>
+          </div>
         </div>
-      </div>
-    </SidebarProvider>
+      </SidebarProvider>
+    </AdminAuthGate>
   );
 }
