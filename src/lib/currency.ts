@@ -65,13 +65,25 @@ function saveCache(cache: RatesCache) {
 
 function applyRates(rates: Partial<Record<CurrencyCode, number>>) {
   liveRates = rates;
+  let changed = false;
   for (const code of Object.keys(rates) as CurrencyCode[]) {
     const r = rates[code];
-    if (typeof r === 'number' && r > 0 && currencies[code]) {
+    if (typeof r === 'number' && r > 0 && currencies[code] && currencies[code].rate !== r) {
       currencies[code].rate = r;
+      changed = true;
     }
   }
+  if (changed) notifyRatesChanged();
 }
+
+// Lazy dynamic import to avoid a circular dep with localeStore (which imports
+// this module). Bumps `ratesVersion` so components re-render with new prices.
+function notifyRatesChanged() {
+  import('@/stores/localeStore').then((m) => {
+    try { m.useLocaleStore.getState().bumpRatesVersion(); } catch {}
+  }).catch(() => {});
+}
+
 
 async function fetchLiveRates(): Promise<void> {
   try {
