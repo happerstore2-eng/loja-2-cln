@@ -40,7 +40,16 @@ export const LuxuryCartDrawer = () => {
         setLoading(false);
         return;
       }
-      window.location.href = `https://${domain}/cart/${parts.join(',')}?checkout`;
+      const qs = new URLSearchParams();
+      qs.set('checkout', '');
+      if (currency && currency !== 'USD') qs.set('currency', currency);
+      if (country) {
+        qs.set('country', country.toUpperCase());
+        qs.set('checkout[shipping_address][country_code]', country.toUpperCase());
+      }
+      const query = qs.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
+      window.location.href = `https://${domain}/cart/${parts.join(',')}?${query}`;
+
     } catch {
       setLoading(false);
     }
