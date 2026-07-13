@@ -483,19 +483,19 @@ const CloudMaxPage = () => {
                 {
                   img: testimonial1,
                   name: "Linda M.",
-                  location: "Verified Buyer · Austin, TX",
+                  location: "Verified Buyer",
                   text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds.",
                 },
                 {
                   img: testimonial2,
                   name: "Marcus T.",
-                  location: "Verified Buyer · Brooklyn, NY",
+                  location: "Verified Buyer",
                   text: "Travelled through 4 cities last month wearing only these. Zero blisters, zero foot pain. The build quality is way better than I expected for the price.",
                 },
                 {
                   img: testimonial3,
                   name: "Sofia R.",
-                  location: "Verified Buyer · Miami, FL",
+                  location: "Verified Buyer",
                   text: "Got the Lake Mint pair for my morning walks and yoga sessions. Insanely comfortable, super lightweight, and they look gorgeous on. Already ordered a second pair in black!",
                 },
               ].map((t, i) => (

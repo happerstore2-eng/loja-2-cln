@@ -98,12 +98,12 @@ const AddToCartButton = ({
 
 /* ============================ UGC TESTIMONIAL CAROUSEL ============================ */
 const UGC = [
-  { img: ugc1, name: "Emily R.", city: "New York", text: "The finish is impeccable. Better than bags I've paid ten times more for." },
-  { img: ugc2, name: "Sophia M.", city: "London", text: "I take mine everywhere. It has aged so gracefully." },
-  { img: ugc3, name: "Isabella G.", city: "Toronto", text: "Elegant, understated, and beautifully made. Obsessed." },
-  { img: ugc4, name: "Chloe D.", city: "Sydney", text: "Perfect proportions, gorgeous leather. Feels like a real investment piece." },
-  { img: ugc5, name: "Ava L.", city: "Los Angeles", text: "Wore my clutch to a wedding — I got compliments all night." },
-  { img: ugc6, name: "Mia P.", city: "Dublin", text: "The tote fits everything and still looks refined at the office." },
+  { img: ugc1, name: "Emily R.", city: "Verified Buyer", text: "The finish is impeccable. Better than bags I've paid ten times more for." },
+  { img: ugc2, name: "Sophia M.", city: "Verified Buyer", text: "I take mine everywhere. It has aged so gracefully." },
+  { img: ugc3, name: "Isabella G.", city: "Verified Buyer", text: "Elegant, understated, and beautifully made. Obsessed." },
+  { img: ugc4, name: "Chloe D.", city: "Verified Buyer", text: "Perfect proportions, gorgeous leather. Feels like a real investment piece." },
+  { img: ugc5, name: "Ava L.", city: "Verified Buyer", text: "Wore my clutch to a wedding — I got compliments all night." },
+  { img: ugc6, name: "Mia P.", city: "Verified Buyer", text: "The tote fits everything and still looks refined at the office." },
 ];
 
 const UgcCarousel = () => {
