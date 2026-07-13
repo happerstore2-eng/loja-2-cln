@@ -69,7 +69,7 @@ const ProductPage = () => {
           contentIds: state.items.map(i => i.checkoutVariantId || i.variantId),
         });
       } catch {}
-      window.open(checkoutUrl, '_blank');
+      window.location.href = checkoutUrl;
     }
   };
 
