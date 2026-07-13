@@ -6,8 +6,7 @@ import { languages } from "@/lib/i18n";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 
 export const AnnouncementBar = () => {
-  const { language, currency, setLanguage, setCurrency } = useLocaleStore();
-  useEffect(() => { if (currency !== 'USD') setCurrency('USD' as CurrencyCode); }, [currency, setCurrency]);
+  const { language } = useLocaleStore();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [animating, setAnimating] = useState(false);
@@ -16,9 +15,9 @@ export const AnnouncementBar = () => {
   const localeRef = useRef<HTMLDivElement>(null);
 
   const slides = [
-    { icon: Truck, text: t('announcement.freeShipping', 'en') },
-    { icon: Mail, text: t('announcement.question', 'en') },
-    { icon: ShieldCheck, text: t('announcement.authentic', 'en') },
+    { icon: Truck, text: t('announcement.freeShipping', language) },
+    { icon: Mail, text: t('announcement.question', language) },
+    { icon: ShieldCheck, text: t('announcement.authentic', language) },
   ];
 
   const goTo = useCallback(
