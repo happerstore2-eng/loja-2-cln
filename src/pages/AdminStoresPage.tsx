@@ -66,6 +66,8 @@ export default function AdminStoresPage() {
 
   const openNew = () => {
     resetForm();
+    const nextIdx = dbStores.length + envStores.length + 1;
+    setForm({ label: `Loja ${nextIdx}`, domain: "", access_token: "", enabled: true });
     setShowForm(true);
   };
 
