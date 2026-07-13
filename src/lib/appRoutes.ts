@@ -103,7 +103,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/proyector-co": ProyectorColPage,
   "/cloud-6-co": CloudSixColPage,
   "/tenis-blanco-co": TenisBlancoColPage,
-  "/luxe-bag": LuxeBagPage,
+  "/luxe-bag2": LuxeBagPage,
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,

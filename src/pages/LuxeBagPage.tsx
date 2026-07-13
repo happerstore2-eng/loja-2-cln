@@ -11,7 +11,7 @@ import mainImg from "@/assets/luxe-bag/main.jpg";
 import detailImg from "@/assets/luxe-bag/detail.jpg";
 import lifestyleImg from "@/assets/luxe-bag/lifestyle.jpg";
 
-const PRICE = 49.9;
+const PRICE = 249;
 const COMPARE_AT_PRICE = 129.0;
 const formatUSD = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
