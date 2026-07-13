@@ -129,12 +129,15 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = async () => {
-    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
-    const country = useLocaleStore.getState().country || undefined;
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency !== 'USD' ? displayCurrency : undefined, country);
-
-    window.location.href = url;
+  const addLuxuryItem = useLuxuryCart((s) => s.addItem);
+  const handleBuy = () => {
+    addLuxuryItem({
+      key: 'chanel-25-mini',
+      name: 'CHANEL 25 Mini Bag · Black',
+      image: bagMain.url,
+      price: PRICE_USD,
+      compare: 6900,
+    });
   };
 
   return (
