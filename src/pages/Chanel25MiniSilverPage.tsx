@@ -27,7 +27,8 @@ const IMAGES = [bagMainAsset.url, bag2Asset.url, bag3Asset.url];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! Everything arrived so much faster than I expected." },
-  ...
+  { name: "Emma R.", time: "5 days ago", image: review2, text: "The bag is even more beautiful in person. The quality surprised me. I'm obsessed!" },
+  { name: "Olivia K.", time: "1 week ago", image: review3, text: "The whole package felt premium from start to finish. Definitely worth it." },
   { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast. The bag arrived perfectly packaged." },
   { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Such a beautiful bag for the price. I've already received so many compliments." },
   { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Everything arrived in less than a week. The bag looks amazing." },
