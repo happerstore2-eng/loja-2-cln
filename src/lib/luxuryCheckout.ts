@@ -5,6 +5,7 @@ export type LuxuryProductKey =
   | 'lv-neverfull-noir'
   | 'lv-boulogne'
   | 'chanel-25-mini'
+  | 'chanel-25-mini-kit'
   | 'chanel-25-mini-white'
   | 'chanel-25-mini-silver'
   | 'chanel-25-mini-burgundy'
@@ -14,7 +15,8 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
   { key: 'lv-boulogne', label: 'LV Monogram Boulogne' },
-  { key: 'chanel-25-mini', label: 'Chanel 25 Mini' },
+  { key: 'chanel-25-mini', label: 'Chanel 25 Mini · Black' },
+  { key: 'chanel-25-mini-kit', label: 'Chanel 25 Mini · Black + Earrings (Kit)' },
   { key: 'chanel-25-mini-white', label: 'Chanel 25 Mini · White' },
   { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
   { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
@@ -38,6 +40,7 @@ const FALLBACK: ActiveConfig = {
     'lv-neverfull-noir': '59638507339857',
     'lv-boulogne': '59638507339857',
     'chanel-25-mini': '59638507339857',
+    'chanel-25-mini-kit': '59638507339857',
     'chanel-25-mini-white': '59638507339857',
     'chanel-25-mini-silver': '59638507339857',
     'chanel-25-mini-burgundy': '59638507339857',
