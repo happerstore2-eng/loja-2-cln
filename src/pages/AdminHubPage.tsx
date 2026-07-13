@@ -9,6 +9,7 @@ import {
   CreditCard,
   Store,
   Package,
+  Building2,
   ArrowRight,
   ShieldOff,
   RefreshCw,
