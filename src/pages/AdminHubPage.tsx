@@ -35,6 +35,7 @@ const LINKS: AdminLink[] = [
   { to: "/admin/orders", title: "Pedidos", description: "Pedidos recebidos via Shopify.", icon: ShoppingBag, hue: "amber" },
   { to: "/admin/cod", title: "Dashboard COD", description: "Pagamentos COD e conversão.", icon: CreditCard, hue: "emerald" },
   { to: "/admin/checkouts", title: "Checkouts", description: "Slots + rotação automática.", icon: Package, hue: "violet" },
+  { to: "/admin/stores", title: "Lojas Shopify", description: "Adicionar loja + API key.", icon: Building2, hue: "emerald" },
   { to: "/admin/reviews", title: "Reviews", description: "Avaliações e fotos.", icon: Star, hue: "yellow" },
   { to: "/admin/pixels", title: "Pixels & Tracking", description: "Meta / TikTok / Pinterest.", icon: Radar, hue: "pink" },
   { to: "/admin/mastershop", title: "Mastershop", description: "Envio de pedidos.", icon: Store, hue: "indigo" },
