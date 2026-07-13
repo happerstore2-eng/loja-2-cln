@@ -1,6 +1,7 @@
 // Dashboard de pedidos multi-loja: lista pedidos, checa entrega e marca como delivered na Shopify.
 // Múltiplas lojas: pareia SHOPIFY_ORDERS_TOKEN + SHOPIFY_STORE_DOMAIN (padrão) e sufixos _2, _3...
 import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   ...baseCors,
