@@ -96,6 +96,21 @@ Deno.serve(async (req) => {
           .select("id")
           .single();
         if (error) return json({ error: error.message }, 500);
+
+        // Auto-create a matching checkout_configs entry so the store appears
+        // in the Checkouts admin tab. Uses the myshopify domain as default;
+        // user can edit variant IDs / custom domain later.
+        const { data: existing } = await supabase
+          .from("checkout_configs")
+          .select("id")
+          .eq("domain", domain)
+          .maybeSingle();
+        if (!existing) {
+          await supabase
+            .from("checkout_configs")
+            .insert({ name: label, domain, variants: {}, is_active: false });
+        }
+
         return json({ ok: true, id: data.id });
       }
     }
