@@ -40,6 +40,7 @@ const FALLBACK: ActiveConfig = {
     'lv-neverfull-noir': '59638507339857',
     'lv-boulogne': '59638507339857',
     'chanel-25-mini': '59638507339857',
+    'chanel-25-mini-kit': '59638507339857',
     'chanel-25-mini-white': '59638507339857',
     'chanel-25-mini-silver': '59638507339857',
     'chanel-25-mini-burgundy': '59638507339857',
