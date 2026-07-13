@@ -181,7 +181,7 @@ async function markOrderDelivered(store: Store, orderId: number) {
 async function autoSync() {
   // Para cada loja, marca como delivered no Shopify todos os pedidos que
   // estão como entregues (shipment_status ou heurística de tempo).
-  const stores = listStores();
+  const stores = await listStores();
   const summary: any[] = [];
   for (const store of stores) {
     try {
@@ -243,11 +243,11 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
     }
 
     if (action === "list") {
-      const stores = listStores();
+      const stores = await listStores();
       if (stores.length === 0) return json({ orders: [], warning: "Nenhuma loja configurada" });
       const all: any[] = [];
       const errors: any[] = [];
@@ -267,7 +267,7 @@ Deno.serve(async (req) => {
       const storeId = String(body.store_id || "");
       const orderId = Number(body.order_id);
       if (!storeId || !orderId) return json({ error: "store_id e order_id obrigatórios" }, 400);
-      const store = listStores().find((s) => s.id === storeId);
+      const store = await listStores().find((s) => s.id === storeId);
       if (!store) return json({ error: "loja não encontrada" }, 404);
       const results = await markOrderDelivered(store, orderId);
       return json({ ok: true, results });

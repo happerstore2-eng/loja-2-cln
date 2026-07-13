@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
     }
 
     // ==== Lista pedidos por loja num range (auditoria de atribuição) ====
@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
       // Busca com folga de 1 dia pra cobrir fuso BR (UTC-3) nos limites
       const sinceIso = new Date(fromDate.getTime() - 86_400_000).toISOString();
 
-      const stores = listStores();
+      const stores = await listStores();
       const rows: any[] = [];
       const perStore: Record<string, { store_id: string; label: string; domain: string; orders: number; revenue: number }> = {};
       const errors: any[] = [];
@@ -309,7 +309,7 @@ Deno.serve(async (req) => {
       const earliest = fromDate < yesterdayStartUtc ? fromDate : yesterdayStartUtc;
       const sinceIso = earliest.toISOString();
 
-      const stores = listStores();
+      const stores = await listStores();
       const storeSummaries: any[] = [];
       const errors: any[] = [];
 
