@@ -3,9 +3,9 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
-import { useLocaleStore } from "@/stores/localeStore";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
+import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
@@ -111,6 +111,7 @@ const Chanel25MiniPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
+  const localeCountry = useLocaleStore((s) => s.country);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = localeCurrency;
 
@@ -130,15 +131,10 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addLuxuryItem = useLuxuryCart((s) => s.addItem);
-  const handleBuy = () => {
-    addLuxuryItem({
-      key: 'chanel-25-mini',
-      name: 'CHANEL 25 Mini Bag · Black',
-      image: bagMain.url,
-      price: PRICE_USD,
-      compare: 6900,
-    });
+  const handleBuy = async () => {
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode);
+    window.open(url, '_blank');
   };
 
   return (
@@ -221,11 +217,11 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
+            <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
-            <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
+            <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
           </div>
 
           {/* Trust */}
@@ -403,7 +399,7 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Add to Cart
+            <Lock className="w-4 h-4" /> Secure Checkout
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -423,7 +419,7 @@ const Chanel25MiniPage = () => {
               onClick={handleBuy}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
+              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
             </button>
           </div>
         </div>
