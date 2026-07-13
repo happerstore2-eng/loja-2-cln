@@ -423,7 +423,7 @@ const Chanel25MiniPage = () => {
               onClick={handleBuy}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
+              <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
             </button>
           </div>
         </div>
