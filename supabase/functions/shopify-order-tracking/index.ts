@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    const stores = listStores();
+    const stores = await listStores();
     if (stores.length === 0) throw new Error("Shopify credentials are not configured");
 
     let raw = "";
