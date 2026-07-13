@@ -472,6 +472,36 @@ export type Database = {
         }
         Relationships: []
       }
+      shopify_stores: {
+        Row: {
+          access_token: string
+          created_at: string
+          domain: string
+          enabled: boolean
+          id: string
+          label: string
+          updated_at: string
+        }
+        Insert: {
+          access_token: string
+          created_at?: string
+          domain: string
+          enabled?: boolean
+          id?: string
+          label: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          created_at?: string
+          domain?: string
+          enabled?: boolean
+          id?: string
+          label?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           key: string
