@@ -11,6 +11,7 @@ const TITLES: Record<string, { title: string; sub?: string }> = {
   "/admin/orders": { title: "Pedidos", sub: "Pedidos recebidos via Shopify." },
   "/admin/cod": { title: "Dashboard COD", sub: "Pagamentos e conversão COD." },
   "/admin/checkouts": { title: "Checkouts", sub: "Slots de checkout e rotação automática." },
+  "/admin/stores": { title: "Lojas Shopify", sub: "Credenciais das lojas usadas em pedidos e contabilidade." },
   "/admin/reviews": { title: "Reviews", sub: "Avaliações e fotos dos produtos." },
   "/admin/pixels": { title: "Pixels & Tracking", sub: "Meta / TikTok / Pinterest por página." },
   "/admin/mastershop": { title: "Mastershop", sub: "Integração e envio de pedidos." },

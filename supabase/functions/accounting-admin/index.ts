@@ -23,7 +23,7 @@ function cleanDomain(v: string | undefined): string {
 
 type Store = { id: string; label: string; domain: string; token: string };
 
-function listStores(): Store[] {
+async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
   const push = (id: string, dEnv: string, tEnv: string, label: string) => {
     const domain = cleanDomain(Deno.env.get(dEnv));
@@ -33,6 +33,23 @@ function listStores(): Store[] {
   push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "Loja 1");
   for (let i = 2; i <= 10; i++) {
     push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`, `Loja ${i}`);
+  }
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (url && key) {
+      const sb = createClient(url, key);
+      const { data } = await sb
+        .from("shopify_stores")
+        .select("id,label,domain,access_token,enabled")
+        .eq("enabled", true);
+      for (const r of data || []) {
+        const d = cleanDomain(r.domain);
+        if (d && r.access_token) stores.push({ id: `db_${r.id}`, label: r.label, domain: d, token: r.access_token });
+      }
+    }
+  } catch (e) {
+    console.warn("[listStores] db fetch failed:", (e as Error).message);
   }
   return stores;
 }
@@ -125,7 +142,7 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
     }
 
     // ==== Lista pedidos por loja num range (auditoria de atribuição) ====
@@ -138,7 +155,7 @@ Deno.serve(async (req) => {
       // Busca com folga de 1 dia pra cobrir fuso BR (UTC-3) nos limites
       const sinceIso = new Date(fromDate.getTime() - 86_400_000).toISOString();
 
-      const stores = listStores();
+      const stores = await listStores();
       const rows: any[] = [];
       const perStore: Record<string, { store_id: string; label: string; domain: string; orders: number; revenue: number }> = {};
       const errors: any[] = [];
@@ -292,7 +309,7 @@ Deno.serve(async (req) => {
       const earliest = fromDate < yesterdayStartUtc ? fromDate : yesterdayStartUtc;
       const sinceIso = earliest.toISOString();
 
-      const stores = listStores();
+      const stores = await listStores();
       const storeSummaries: any[] = [];
       const errors: any[] = [];
 

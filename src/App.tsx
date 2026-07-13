@@ -55,6 +55,7 @@ import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
+import AdminStoresPage from "@/pages/AdminStoresPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
@@ -141,6 +142,7 @@ const AppContent = () => {
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="cod" element={<DashboardCodPage />} />
           <Route path="checkouts" element={<AdminCheckoutsPage />} />
+          <Route path="stores" element={<AdminStoresPage />} />
           <Route path="reviews" element={<AdminReviewsPage />} />
           <Route path="pixels" element={<AdminPixelsPage />} />
           <Route path="mastershop" element={<AdminMastershopPage />} />

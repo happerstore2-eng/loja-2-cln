@@ -9,6 +9,7 @@ import {
   Store,
   BarChart3,
   Package,
+  Building2,
 } from "lucide-react";
 import {
   Sidebar,
@@ -29,6 +30,7 @@ const NAV = [
   { title: "Pedidos", url: "/admin/orders", icon: ShoppingBag },
   { title: "COD", url: "/admin/cod", icon: CreditCard },
   { title: "Checkouts", url: "/admin/checkouts", icon: Package },
+  { title: "Lojas Shopify", url: "/admin/stores", icon: Building2 },
   { title: "Reviews", url: "/admin/reviews", icon: Star },
   { title: "Pixels", url: "/admin/pixels", icon: Radar },
   { title: "Mastershop", url: "/admin/mastershop", icon: Store },

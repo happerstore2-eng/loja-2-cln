@@ -1,6 +1,7 @@
 // Dashboard de pedidos multi-loja: lista pedidos, checa entrega e marca como delivered na Shopify.
 // Múltiplas lojas: pareia SHOPIFY_ORDERS_TOKEN + SHOPIFY_STORE_DOMAIN (padrão) e sufixos _2, _3...
 import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   ...baseCors,
@@ -22,7 +23,7 @@ function cleanDomain(v: string | undefined): string {
 
 type Store = { id: string; label: string; domain: string; token: string };
 
-function listStores(): Store[] {
+async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
   const push = (id: string, domainEnv: string, tokenEnv: string, label: string) => {
     const domain = cleanDomain(Deno.env.get(domainEnv));
@@ -32,6 +33,23 @@ function listStores(): Store[] {
   push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "Loja 1");
   for (let i = 2; i <= 10; i++) {
     push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`, `Loja ${i}`);
+  }
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (url && key) {
+      const sb = createClient(url, key);
+      const { data } = await sb
+        .from("shopify_stores")
+        .select("id,label,domain,access_token,enabled")
+        .eq("enabled", true);
+      for (const r of data || []) {
+        const d = cleanDomain(r.domain);
+        if (d && r.access_token) stores.push({ id: `db_${r.id}`, label: r.label, domain: d, token: r.access_token });
+      }
+    }
+  } catch (e) {
+    console.warn("[listStores] db fetch failed:", (e as Error).message);
   }
   return stores;
 }
@@ -181,7 +199,7 @@ async function markOrderDelivered(store: Store, orderId: number) {
 async function autoSync() {
   // Para cada loja, marca como delivered no Shopify todos os pedidos que
   // estão como entregues (shipment_status ou heurística de tempo).
-  const stores = listStores();
+  const stores = await listStores();
   const summary: any[] = [];
   for (const store of stores) {
     try {
@@ -243,11 +261,11 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: listStores().map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
     }
 
     if (action === "list") {
-      const stores = listStores();
+      const stores = await listStores();
       if (stores.length === 0) return json({ orders: [], warning: "Nenhuma loja configurada" });
       const all: any[] = [];
       const errors: any[] = [];
@@ -267,7 +285,7 @@ Deno.serve(async (req) => {
       const storeId = String(body.store_id || "");
       const orderId = Number(body.order_id);
       if (!storeId || !orderId) return json({ error: "store_id e order_id obrigatórios" }, 400);
-      const store = listStores().find((s) => s.id === storeId);
+      const store = (await listStores()).find((s) => s.id === storeId);
       if (!store) return json({ error: "loja não encontrada" }, 404);
       const results = await markOrderDelivered(store, orderId);
       return json({ ok: true, results });
