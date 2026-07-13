@@ -86,7 +86,6 @@ export const MaisonHeader = () => {
 
         <div className="flex items-center gap-5">
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
-          <button aria-label="Account" className="hover:opacity-60"><User className="w-5 h-5" /></button>
           <LuxuryCartButton />
         </div>
       </div>
