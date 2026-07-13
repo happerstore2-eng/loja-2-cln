@@ -59,10 +59,7 @@ export const AnnouncementBar = () => {
   }, []);
 
   const Icon = slides[current].icon;
-  const currencyInfo = currencies[currency];
-  const currentLang = languages.find(l => l.code === language);
 
-  const currencyList = Object.values(currencies);
 
   return (
     <div className="bg-primary text-primary-foreground relative z-20">
