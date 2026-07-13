@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   BarChart3,
@@ -52,6 +53,8 @@ const HUE: Record<string, string> = {
 
 export default function AdminHubPage() {
   const cloaker = useCloakerStore();
+  useEffect(() => { cloaker.refresh(); }, []);
+
   return (
     <div className="max-w-6xl mx-auto space-y-4">
       <Card className="p-4">
@@ -88,7 +91,7 @@ export default function AdminHubPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => window.location.reload()}
+              onClick={() => cloaker.refresh()}
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Atualizar status
             </Button>

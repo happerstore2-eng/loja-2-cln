@@ -472,6 +472,24 @@ export type Database = {
         }
         Relationships: []
       }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
@@ -529,6 +547,7 @@ export type Database = {
           status: string
         }[]
       }
+      get_setting: { Args: { _key: string }; Returns: Json }
       list_active_pixels: {
         Args: never
         Returns: {
@@ -573,6 +592,7 @@ export type Database = {
         Args: { _id: string; _token: string }
         Returns: undefined
       }
+      set_setting: { Args: { _key: string; _value: Json }; Returns: undefined }
       upsert_pixel: {
         Args: {
           _enabled: boolean
