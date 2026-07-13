@@ -23,26 +23,28 @@ export default function AdminLayout() {
 
   return (
     <AdminAuthGate>
-      <SidebarProvider>
-        <div className="min-h-screen flex w-full bg-muted/20">
-          <AdminSidebar />
-          <div className="flex-1 flex flex-col min-w-0">
-            <header className="h-14 border-b bg-background flex items-center gap-3 px-4 sticky top-0 z-30">
-              <SidebarTrigger />
-              <div className="flex-1 min-w-0">
-                <h1 className="text-sm font-semibold truncate">{meta.title}</h1>
-                {meta.sub && (
-                  <p className="text-[11px] text-muted-foreground truncate">{meta.sub}</p>
-                )}
-              </div>
-              <CheckoutRotationTicker />
-            </header>
-            <main className="flex-1 p-4 lg:p-6 overflow-auto">
-              <Outlet />
-            </main>
+      <div className="admin-dark bg-background text-foreground min-h-screen">
+        <SidebarProvider>
+          <div className="min-h-screen flex w-full bg-background">
+            <AdminSidebar />
+            <div className="flex-1 flex flex-col min-w-0">
+              <header className="h-14 border-b border-border bg-background flex items-center gap-3 px-4 sticky top-0 z-30">
+                <SidebarTrigger />
+                <div className="flex-1 min-w-0">
+                  <h1 className="text-sm font-semibold truncate text-foreground">{meta.title}</h1>
+                  {meta.sub && (
+                    <p className="text-[11px] text-muted-foreground truncate">{meta.sub}</p>
+                  )}
+                </div>
+                <CheckoutRotationTicker />
+              </header>
+              <main className="flex-1 p-4 lg:p-6 overflow-auto">
+                <Outlet />
+              </main>
+            </div>
           </div>
-        </div>
-      </SidebarProvider>
+        </SidebarProvider>
+      </div>
     </AdminAuthGate>
   );
 }
