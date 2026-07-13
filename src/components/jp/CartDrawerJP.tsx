@@ -215,7 +215,7 @@ export const CartDrawerJP = () => {
           contentIds: items.map(i => i.checkoutVariantId || i.variantId),
         });
       } catch {}
-      window.open(checkoutUrl, '_blank');
+      window.location.href = checkoutUrl;
     }
     setIsOpen(false);
   };
