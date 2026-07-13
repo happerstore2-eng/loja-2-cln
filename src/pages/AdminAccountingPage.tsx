@@ -40,7 +40,17 @@ function fmtBRL(n: number) {
   const locale = __displayCurrency === "BRL" ? "pt-BR" : "en-US";
   return new Intl.NumberFormat(locale, { style: "currency", currency: __displayCurrency, maximumFractionDigits: 2 }).format(val);
 }
-function ymd(d: Date) { return d.toISOString().slice(0, 10); }
+function ymd(d: Date) {
+  // Format as YYYY-MM-DD in São Paulo timezone (avoids UTC rollover bug)
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(d);
+  const y = parts.find((p) => p.type === "year")?.value ?? "1970";
+  const m = parts.find((p) => p.type === "month")?.value ?? "01";
+  const day = parts.find((p) => p.type === "day")?.value ?? "01";
+  return `${y}-${m}-${day}`;
+}
 function pctDelta(cur: number, prev: number): number | null {
   if (!prev) return cur > 0 ? 100 : null;
   return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(1);
