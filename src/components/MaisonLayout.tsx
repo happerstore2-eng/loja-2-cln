@@ -27,6 +27,7 @@ export const TopBar = () => {
 /* ========== HEADER (Chanel-style) ========== */
 const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/", to: "/" },
+  { l: "Tracking", h: "/tracking", to: "/tracking" },
   { l: "All Bags", h: "/bags", to: "/bags" },
   { l: "New In", h: "/#featured" },
   { l: "Handbags", h: "/bags", to: "/bags" },
