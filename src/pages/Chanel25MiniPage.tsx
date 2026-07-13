@@ -134,7 +134,7 @@ const Chanel25MiniPage = () => {
   const handleBuy = async () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
     const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode);
-    window.open(url, '_blank');
+    window.location.href = url;
   };
 
   return (
