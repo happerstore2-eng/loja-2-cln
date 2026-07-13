@@ -91,7 +91,7 @@ export default function AdminHubPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => window.location.reload()}
+              onClick={() => cloaker.refresh()}
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Atualizar status
             </Button>
