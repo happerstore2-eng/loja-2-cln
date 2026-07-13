@@ -111,6 +111,7 @@ const Chanel25MiniPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
+  const localeCountry = useLocaleStore((s) => s.country);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = localeCurrency;
 
@@ -130,15 +131,10 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addLuxuryItem = useLuxuryCart((s) => s.addItem);
-  const handleBuy = () => {
-    addLuxuryItem({
-      key: 'chanel-25-mini',
-      name: 'CHANEL 25 Mini Bag · Black',
-      image: bagMain.url,
-      price: PRICE_USD,
-      compare: 6900,
-    });
+  const handleBuy = async () => {
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode);
+    window.open(url, '_blank');
   };
 
   return (
