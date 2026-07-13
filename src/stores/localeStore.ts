@@ -15,7 +15,7 @@ const countryCurrency: Record<string, CurrencyCode> = {
 // Currency -> representative country used to fetch the Shopify presentment
 // rate when the buyer manually switches currency (e.g. picks JPY from the
 // selector while browsing from Germany).
-const currencyCountry: Record<CurrencyCode, string> = {
+export const currencyCountry: Record<CurrencyCode, string> = {
   USD: 'US', EUR: 'DE', GBP: 'GB', BRL: 'BR', CAD: 'CA', AUD: 'AU',
   JPY: 'JP', KRW: 'KR', CHF: 'CH', SEK: 'SE', NOK: 'NO', DKK: 'DK',
   PLN: 'PL', CZK: 'CZ', MXN: 'MX', SGD: 'SG', HKD: 'HK', NZD: 'NZ',
