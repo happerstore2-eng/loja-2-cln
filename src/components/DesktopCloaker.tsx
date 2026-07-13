@@ -15,18 +15,29 @@ function isDesktop(): boolean {
 
 export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   const enabled = useCloakerStore((s) => s.enabled);
+  const loaded = useCloakerStore((s) => s.loaded);
+  const refresh = useCloakerStore((s) => s.refresh);
   const { pathname } = useLocation();
   const [desktop, setDesktop] = useState<boolean>(() => isDesktop());
 
   useEffect(() => {
+    refresh();
     const mq = window.matchMedia("(min-width: 1024px)");
     const handler = () => setDesktop(isDesktop());
     mq.addEventListener?.("change", handler);
-    return () => mq.removeEventListener?.("change", handler);
-  }, []);
+    // Re-check the global toggle whenever the user comes back to the tab.
+    const onVis = () => { if (document.visibilityState === "visible") refresh(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      mq.removeEventListener?.("change", handler);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [refresh]);
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p));
-  if (enabled && desktop && !bypass) {
+  // Until the global setting is loaded, don't block — otherwise a slow network
+  // flashes "Access denied" for legitimate mobile visitors on cold loads.
+  if (loaded && enabled && desktop && !bypass) {
     return <AccessDeniedPage />;
   }
   return <>{children}</>;
