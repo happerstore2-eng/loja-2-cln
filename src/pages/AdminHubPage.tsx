@@ -52,6 +52,8 @@ const HUE: Record<string, string> = {
 
 export default function AdminHubPage() {
   const cloaker = useCloakerStore();
+  useEffect(() => { cloaker.refresh(); }, []);
+
   return (
     <div className="max-w-6xl mx-auto space-y-4">
       <Card className="p-4">
