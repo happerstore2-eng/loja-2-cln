@@ -1,4 +1,5 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const API_VERSION = "2024-10";
 
@@ -8,7 +9,7 @@ function cleanDomain(v: string | undefined | null): string {
 
 type Store = { id: string; domain: string; token: string };
 
-function listStores(): Store[] {
+async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
   const push = (id: string, domainEnv: string, ...tokenEnvs: string[]) => {
     const domain = cleanDomain(Deno.env.get(domainEnv));
@@ -22,6 +23,23 @@ function listStores(): Store[] {
   push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "SHOPIFY_ADMIN_ACCESS_TOKEN");
   for (let i = 2; i <= 10; i++) {
     push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`);
+  }
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (url && key) {
+      const sb = createClient(url, key);
+      const { data } = await sb
+        .from("shopify_stores")
+        .select("id,domain,access_token,enabled")
+        .eq("enabled", true);
+      for (const r of data || []) {
+        const d = cleanDomain(r.domain);
+        if (d && r.access_token) stores.push({ id: `db_${r.id}`, domain: d, token: r.access_token });
+      }
+    }
+  } catch (e) {
+    console.warn("[listStores] db fetch failed:", (e as Error).message);
   }
   return stores;
 }
