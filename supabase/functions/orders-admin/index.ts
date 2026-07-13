@@ -23,7 +23,7 @@ function cleanDomain(v: string | undefined): string {
 
 type Store = { id: string; label: string; domain: string; token: string };
 
-function listStores(): Store[] {
+async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
   const push = (id: string, domainEnv: string, tokenEnv: string, label: string) => {
     const domain = cleanDomain(Deno.env.get(domainEnv));
@@ -33,6 +33,23 @@ function listStores(): Store[] {
   push("store_1", "SHOPIFY_STORE_DOMAIN", "SHOPIFY_ORDERS_TOKEN", "Loja 1");
   for (let i = 2; i <= 10; i++) {
     push(`store_${i}`, `SHOPIFY_STORE_DOMAIN_${i}`, `SHOPIFY_ORDERS_TOKEN_${i}`, `Loja ${i}`);
+  }
+  try {
+    const url = Deno.env.get("SUPABASE_URL");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (url && key) {
+      const sb = createClient(url, key);
+      const { data } = await sb
+        .from("shopify_stores")
+        .select("id,label,domain,access_token,enabled")
+        .eq("enabled", true);
+      for (const r of data || []) {
+        const d = cleanDomain(r.domain);
+        if (d && r.access_token) stores.push({ id: `db_${r.id}`, label: r.label, domain: d, token: r.access_token });
+      }
+    }
+  } catch (e) {
+    console.warn("[listStores] db fetch failed:", (e as Error).message);
   }
   return stores;
 }
