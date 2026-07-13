@@ -267,7 +267,7 @@ Deno.serve(async (req) => {
       const storeId = String(body.store_id || "");
       const orderId = Number(body.order_id);
       if (!storeId || !orderId) return json({ error: "store_id e order_id obrigatórios" }, 400);
-      const store = await listStores().find((s) => s.id === storeId);
+      const store = (await listStores()).find((s) => s.id === storeId);
       if (!store) return json({ error: "loja não encontrada" }, 404);
       const results = await markOrderDelivered(store, orderId);
       return json({ ok: true, results });
