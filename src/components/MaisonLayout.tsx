@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, User, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
+import { Search, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import logoBlack from "@/assets/logo-black.png";
@@ -27,6 +27,7 @@ export const TopBar = () => {
 /* ========== HEADER (Chanel-style) ========== */
 const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/", to: "/" },
+  { l: "Tracking", h: "/tracking", to: "/tracking" },
   { l: "All Bags", h: "/bags", to: "/bags" },
   { l: "New In", h: "/#featured" },
   { l: "Handbags", h: "/bags", to: "/bags" },
@@ -85,7 +86,6 @@ export const MaisonHeader = () => {
 
         <div className="flex items-center gap-5">
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
-          <button aria-label="Account" className="hover:opacity-60"><User className="w-5 h-5" /></button>
           <LuxuryCartButton />
         </div>
       </div>
