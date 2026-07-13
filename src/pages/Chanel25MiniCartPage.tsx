@@ -23,10 +23,9 @@ import review10 from "@/assets/chanel25black/review-10.png";
 const IMAGES = [bagMain.url, bag2, bag1, bag4];
 
 const REVIEWS = [
-  { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected here in New York." },
-  { name: "Emma R.", time: "5 days ago", image: review2, text: "The bag is even more beautiful in person. The quality surprised me, and the free gift was such a nice bonus. I'm obsessed!" },
-  { name: "Olivia K.", time: "1 week ago", image: review3, text: "I wasn't expecting the earrings to be this beautiful. The whole package felt premium from start to finish. Definitely worth it." },
-  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast to New York. The bag arrived perfectly packaged and the complimentary earrings were stunning." },
+  { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected." },
+  ...
+  { name: "Isabella T.", time: "1 week ago", image: review4, text: "Shipping was incredibly fast. The bag arrived perfectly packaged and the complimentary earrings were stunning." },
   { name: "Charlotte W.", time: "2 weeks ago", image: review5, text: "Such a beautiful bag for the price. The earrings were a lovely surprise and I've already received so many compliments." },
   { name: "Ava P.", time: "2 weeks ago", image: review6, text: "Everything arrived in less than a week. The bag looks amazing and the free earrings made the purchase feel even more special." },
   { name: "Mia D.", time: "3 weeks ago", image: review7, text: "I honestly didn't expect it to look this good. The craftsmanship is beautiful and the free earrings were the perfect finishing touch." },

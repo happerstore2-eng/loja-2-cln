@@ -32,12 +32,12 @@ const FAQS = [
 ];
 
 const REVIEWS = [
-  { name: "Emily R.", city: "New York, NY", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
-  { name: "Sophia M.", city: "London, UK", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
-  { name: "Isabella G.", city: "Toronto, CA", text: "Arrived in a week, perfectly packaged. Exactly like the pictures — clean and minimalist." },
-  { name: "Chloe D.", city: "Sydney, AU", text: "I love the neutral color. Goes with every outfit, and the inside pockets are super practical." },
-  { name: "Ava L.", city: "Los Angeles, CA", text: "Great quality for the money. Feels sturdy but light. Would buy again in another color." },
-  { name: "Mia P.", city: "Dublin, IE", text: "Really elegant. The gold hardware is a nice touch. 100% recommend it." },
+  { name: "Emily R.", city: "Verified Buyer", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
+  { name: "Sophia M.", city: "Verified Buyer", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
+  { name: "Isabella G.", city: "Verified Buyer", text: "Arrived in a week, perfectly packaged. Exactly like the pictures — clean and minimalist." },
+  { name: "Chloe D.", city: "Verified Buyer", text: "I love the neutral color. Goes with every outfit, and the inside pockets are super practical." },
+  { name: "Ava L.", city: "Verified Buyer", text: "Great quality for the money. Feels sturdy but light. Would buy again in another color." },
+  { name: "Mia P.", city: "Verified Buyer", text: "Really elegant. The gold hardware is a nice touch. 100% recommend it." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
