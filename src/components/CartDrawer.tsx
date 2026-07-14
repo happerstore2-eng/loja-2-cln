@@ -1693,9 +1693,37 @@ export const CartDrawer = () => {
   const discountPct = compareTotal > 0 ? Math.round((totalSavings / compareTotal) * 100) : 0;
   const showCompare = totalSavings > 0;
 
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  // Preconnect to checkout domains as soon as the cart drawer opens so the DNS,
+  // TLS handshake and Shop Pay origin are warm by the time the user clicks
+  // "SECURE CHECKOUT". Cuts hundreds of ms off the redirect chain.
+  useEffect(() => {
+    if (!isOpen) return;
+    const hosts = [
+      'https://pantharisportus.com',
+      'https://pantharioficialus.com',
+      'https://panthariusstore.com',
+      'https://ptgbrg-4e.myshopify.com',
+      'https://shop.app',
+    ];
+    const links: HTMLLinkElement[] = [];
+    hosts.forEach((href) => {
+      const l = document.createElement('link');
+      l.rel = 'preconnect';
+      l.href = href;
+      l.crossOrigin = '';
+      document.head.appendChild(l);
+      links.push(l);
+    });
+    return () => { links.forEach((l) => l.remove()); };
+  }, [isOpen]);
+
   const handleCheckout = () => {
+    if (isCheckingOut) return;
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
+      setIsCheckingOut(true);
       try {
         trackInitiateCheckout({
           value: finalPrice,
