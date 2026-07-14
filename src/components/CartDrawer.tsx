@@ -1693,9 +1693,37 @@ export const CartDrawer = () => {
   const discountPct = compareTotal > 0 ? Math.round((totalSavings / compareTotal) * 100) : 0;
   const showCompare = totalSavings > 0;
 
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  // Preconnect to checkout domains as soon as the cart drawer opens so the DNS,
+  // TLS handshake and Shop Pay origin are warm by the time the user clicks
+  // "SECURE CHECKOUT". Cuts hundreds of ms off the redirect chain.
+  useEffect(() => {
+    if (!isOpen) return;
+    const hosts = [
+      'https://pantharisportus.com',
+      'https://pantharioficialus.com',
+      'https://panthariusstore.com',
+      'https://ptgbrg-4e.myshopify.com',
+      'https://shop.app',
+    ];
+    const links: HTMLLinkElement[] = [];
+    hosts.forEach((href) => {
+      const l = document.createElement('link');
+      l.rel = 'preconnect';
+      l.href = href;
+      l.crossOrigin = '';
+      document.head.appendChild(l);
+      links.push(l);
+    });
+    return () => { links.forEach((l) => l.remove()); };
+  }, [isOpen]);
+
   const handleCheckout = () => {
+    if (isCheckingOut) return;
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
+      setIsCheckingOut(true);
       try {
         trackInitiateCheckout({
           value: finalPrice,
@@ -1777,13 +1805,20 @@ export const CartDrawer = () => {
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
+                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-70"
                   style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
-                  disabled={isLoading}
+                  disabled={isLoading || isCheckingOut}
                 >
-                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
-                    <Lock className="w-4 h-4" /> SECURE CHECKOUT
-                  </>}
+                  {(isLoading || isCheckingOut) ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {isCheckingOut && <span>Redirecting…</span>}
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-4 h-4" /> SECURE CHECKOUT
+                    </>
+                  )}
                 </button>
                 <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
                   <ShieldCheck className="w-3 h-3" />
