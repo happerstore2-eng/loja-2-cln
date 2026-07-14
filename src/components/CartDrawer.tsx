@@ -1805,13 +1805,20 @@ export const CartDrawer = () => {
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-50"
+                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full flex items-center justify-center gap-2 font-bold text-sm uppercase tracking-wider py-3.5 rounded-full transition-all hover:brightness-110 disabled:opacity-70"
                   style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
-                  disabled={isLoading}
+                  disabled={isLoading || isCheckingOut}
                 >
-                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>
-                    <Lock className="w-4 h-4" /> SECURE CHECKOUT
-                  </>}
+                  {(isLoading || isCheckingOut) ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {isCheckingOut && <span>Redirecting…</span>}
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-4 h-4" /> SECURE CHECKOUT
+                    </>
+                  )}
                 </button>
                 <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
                   <ShieldCheck className="w-3 h-3" />
