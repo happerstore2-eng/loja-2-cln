@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import { lookupProduct } from "@/lib/codProductCatalog";
+import { getAdminPwd } from "@/lib/adminAuth";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
