@@ -198,7 +198,12 @@ async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string
   try {
     const res = await fetch(`${SUPABASE_URL}/functions/v1/forward-order-manual`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ANON}`, apikey: ANON },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${ANON}`,
+        apikey: ANON,
+        "x-admin-password": getAdminPwd(),
+      },
       body: JSON.stringify(payload),
     });
     const data = await res.json();
