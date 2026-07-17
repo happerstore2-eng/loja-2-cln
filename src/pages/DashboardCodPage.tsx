@@ -348,7 +348,7 @@ export default function DashboardCodPage() {
     if (!silent) setLoading(true);
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/cod-dashboard-orders`, {
-        headers: { Authorization: `Bearer ${ANON}`, apikey: ANON },
+        headers: { Authorization: `Bearer ${ANON}`, apikey: ANON, "x-admin-password": getAdminPwd() },
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Falha");
