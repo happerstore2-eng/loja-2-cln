@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import { lookupProduct } from "@/lib/codProductCatalog";
+import { getAdminPwd } from "@/lib/adminAuth";
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   BarChart, Bar,
@@ -197,7 +198,12 @@ async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string
   try {
     const res = await fetch(`${SUPABASE_URL}/functions/v1/forward-order-manual`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ANON}`, apikey: ANON },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${ANON}`,
+        apikey: ANON,
+        "x-admin-password": getAdminPwd(),
+      },
       body: JSON.stringify(payload),
     });
     const data = await res.json();
@@ -342,7 +348,7 @@ export default function DashboardCodPage() {
     if (!silent) setLoading(true);
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/cod-dashboard-orders`, {
-        headers: { Authorization: `Bearer ${ANON}`, apikey: ANON },
+        headers: { Authorization: `Bearer ${ANON}`, apikey: ANON, "x-admin-password": getAdminPwd() },
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Falha");

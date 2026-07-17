@@ -1,4 +1,5 @@
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsHeaders as baseCors } from 'npm:@supabase/supabase-js@2/cors';
+const corsHeaders = { ...baseCors, "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-admin-password" };
 
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
@@ -51,6 +52,14 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
+    const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+    const providedPwd = req.headers.get("x-admin-password") || "";
+    if (!adminPwd || providedPwd !== adminPwd) {
+      return new Response(JSON.stringify({ error: "unauthorized" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     const GS_KEY = Deno.env.get("GOOGLE_SHEETS_API_KEY");
     if (!LOVABLE_API_KEY || !GS_KEY) {

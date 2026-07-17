@@ -4,6 +4,16 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
   const GS_KEY = Deno.env.get("GOOGLE_SHEETS_API_KEY");
+
+  // Require Authorization: Bearer <LOVABLE_API_KEY> — this is an admin one-off utility.
+  const authHeader = req.headers.get("Authorization") || "";
+  const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+  if (!LOVABLE_API_KEY || !token || token !== LOVABLE_API_KEY) {
+    return new Response(JSON.stringify({ error: "unauthorized" }), {
+      status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
   const SHEET_NAME = "Cloud6";
 
