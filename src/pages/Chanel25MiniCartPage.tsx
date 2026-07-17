@@ -100,11 +100,17 @@ const Chanel25MiniCartPage = () => {
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
   const handleAdd = async () => {
-    const { buildLuxuryCheckoutUrl } = await import('@/lib/luxuryCheckout');
-    const country = useLocaleStore.getState().country || undefined;
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini-kit', qty, displayCurrency !== 'USD' ? displayCurrency : undefined, country);
-
-    window.location.href = url;
+    const { useLuxuryCart } = await import('@/stores/luxuryCartStore');
+    const add = useLuxuryCart.getState().addItem;
+    for (let i = 0; i < qty; i++) {
+      add({
+        key: 'chanel-25-mini-kit',
+        name: 'CHANEL 25 Mini Bag + CC Crystal Earrings',
+        image: bagMain.url,
+        price: PRICE_USD,
+        compare: COMPARE_USD,
+      });
+    }
   };
 
 
