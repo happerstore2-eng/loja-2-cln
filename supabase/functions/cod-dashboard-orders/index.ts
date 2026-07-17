@@ -1,4 +1,5 @@
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { corsHeaders as baseCors } from 'npm:@supabase/supabase-js@2/cors';
+const corsHeaders = { ...baseCors, "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-admin-password" };
 
 const SPREADSHEET_ID = "14obDtqIzVRMebd3leIyxKZ67KR1oMpeAnbwnUVVpOsg";
 const SHEET_NAME = "Pedidos";
