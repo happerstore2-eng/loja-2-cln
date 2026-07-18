@@ -162,7 +162,25 @@ const EDIT = [
 const Index = () => {
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
-  return (
+  const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
+  useEffect(() => {
+    fetchAdminProductsPublic().then(setAdminBags);
+  }, []);
+  const mergedBags = [
+    ...adminBags.map((p) => ({
+      name: p.title,
+      brand: p.vendor || "Panthari",
+      tag: "New In",
+      price: p.price,
+      compare: p.compare_at ?? p.price,
+      image: p.images[0] || "",
+      href: `/shop/${p.handle}`,
+      key: p.handle as LuxuryProductKey,
+      contain: true,
+      imageClass: undefined as string | undefined,
+    })),
+    ...BAGS,
+  ];
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
 
