@@ -24,6 +24,41 @@ function slugify(s: string) {
     .slice(0, 80);
 }
 
+async function syncProductCost(
+  sb: ReturnType<typeof createClient>,
+  handle: string,
+  title: string,
+  cost: number | null,
+) {
+  const productId = `admin:${handle}`;
+  if (cost == null || !Number.isFinite(cost)) {
+    await sb.from("product_costs").delete().eq("product_id", productId);
+    return;
+  }
+
+  const syntheticSku = `product-${productId}`;
+  const { data: existing, error: lookupError } = await sb
+    .from("product_costs")
+    .select("sku")
+    .eq("product_id", productId)
+    .maybeSingle();
+  if (lookupError) throw lookupError;
+
+  if (existing?.sku) {
+    const { error } = await sb
+      .from("product_costs")
+      .update({ product_title: title, name: title, cost, updated_at: new Date().toISOString() })
+      .eq("product_id", productId);
+    if (error) throw error;
+    return;
+  }
+
+  const { error } = await sb
+    .from("product_costs")
+    .insert({ sku: syntheticSku, product_id: productId, product_title: title, name: title, cost });
+  if (error) throw error;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
@@ -84,6 +119,7 @@ Deno.serve(async (req) => {
           .select()
           .single();
         if (error) throw error;
+        await syncProductCost(sb, handle, title, cost);
         return json({ product: data });
       }
 
@@ -93,6 +129,7 @@ Deno.serve(async (req) => {
         .select()
         .single();
       if (error) throw error;
+      await syncProductCost(sb, handle, title, cost);
       return json({ product: data });
     }
 
