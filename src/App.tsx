@@ -56,6 +56,8 @@ import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminStoresPage from "@/pages/AdminStoresPage.tsx";
+import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
+import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
@@ -135,6 +137,7 @@ const AppContent = () => {
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
+        <Route path="/shop/:handle" element={<ShopProductPage />} />
         {/* Unified admin shell — sidebar + shared header + rotation ticker */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminHubPage />} />
@@ -143,6 +146,7 @@ const AppContent = () => {
           <Route path="cod" element={<DashboardCodPage />} />
           <Route path="checkouts" element={<AdminCheckoutsPage />} />
           <Route path="stores" element={<AdminStoresPage />} />
+          <Route path="products" element={<AdminProductsPage />} />
           <Route path="reviews" element={<AdminReviewsPage />} />
           <Route path="pixels" element={<AdminPixelsPage />} />
           <Route path="mastershop" element={<AdminMastershopPage />} />
