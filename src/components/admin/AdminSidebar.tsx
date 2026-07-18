@@ -10,6 +10,7 @@ import {
   BarChart3,
   Package,
   Building2,
+  Boxes,
 } from "lucide-react";
 import {
   Sidebar,
