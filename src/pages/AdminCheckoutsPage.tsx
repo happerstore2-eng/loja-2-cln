@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
+import { fetchAdminProductsPublic } from '@/lib/adminProducts';
 import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical, ShieldOff } from 'lucide-react';
 
 
@@ -40,6 +41,14 @@ export default function AdminCheckoutsPage() {
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
+  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
+  const productKeys = [...LUXURY_PRODUCT_KEYS, ...adminKeys];
+
+  useEffect(() => {
+    fetchAdminProductsPublic().then((ps) =>
+      setAdminKeys(ps.map((p) => ({ key: p.handle, label: `${p.title} (admin)` })))
+    );
+  }, []);
 
   useEffect(() => {
     const active = configs.find((c) => c.is_active);
@@ -108,14 +117,14 @@ export default function AdminCheckoutsPage() {
     setEditing({
       name: '',
       domain: '',
-      variants: Object.fromEntries(LUXURY_PRODUCT_KEYS.map(p => [p.key, ''])),
+      variants: Object.fromEntries(productKeys.map(p => [p.key, ''])),
     });
   }
 
   function startEdit(c: Config) {
     setEditing({
       ...c,
-      variants: { ...Object.fromEntries(LUXURY_PRODUCT_KEYS.map(p => [p.key, ''])), ...c.variants },
+      variants: { ...Object.fromEntries(productKeys.map(p => [p.key, ''])), ...c.variants },
     });
   }
 
@@ -255,7 +264,7 @@ export default function AdminCheckoutsPage() {
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-semibold">Variant IDs por produto</Label>
-                {LUXURY_PRODUCT_KEYS.map((p) => (
+                {productKeys.map((p) => (
                   <div key={p.key} className="grid grid-cols-[200px_1fr] gap-3 items-center">
                     <span className="text-sm">{p.label}</span>
                     <Input
@@ -291,7 +300,7 @@ export default function AdminCheckoutsPage() {
                   </div>
                   <p className="text-sm text-muted-foreground">{c.domain}</p>
                   <div className="text-xs mt-2 space-y-0.5">
-                    {LUXURY_PRODUCT_KEYS.map(p => (
+                    {productKeys.map(p => (
                       <div key={p.key}>
                         <span className="text-muted-foreground">{p.label}:</span>{' '}
                         <span className="font-mono">{c.variants?.[p.key] || '—'}</span>
