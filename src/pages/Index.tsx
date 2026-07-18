@@ -181,6 +181,7 @@ const Index = () => {
     })),
     ...BAGS,
   ];
+  return (
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
 
