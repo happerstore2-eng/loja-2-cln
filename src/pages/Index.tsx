@@ -251,7 +251,7 @@ const Index = () => {
             <span>Add a second bag to your order and receive an exclusive gift.</span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
-            {BAGS.map((b) => (
+            {mergedBags.map((b) => (
               <div key={b.name} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
@@ -306,7 +306,7 @@ const Index = () => {
           </div>
         </section>
       </main>
-      <AdminProductsHomeGrid />
+      
       <LuxuryInstagramSection />
       <MaisonFooter />
 </div>
