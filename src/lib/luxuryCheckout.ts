@@ -86,7 +86,8 @@ export async function buildLuxuryCheckoutUrl(
   country?: string,
 ): Promise<string> {
   const cfg = await getActiveLuxuryConfig();
-  const variantId = cfg.variants[productKey] || FALLBACK.variants[productKey];
+  const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
+  const variantId = cfg.variants[productKey] || cfg.variants[legacyKey] || FALLBACK.variants[productKey] || FALLBACK.variants[legacyKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const params = new URLSearchParams();
   params.set('checkout', '');

@@ -33,7 +33,8 @@ export const LuxuryCartDrawer = () => {
       const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
       const parts = items
         .map((i) => {
-          const vid = cfg.variants[i.key];
+          const legacyKey = i.key.startsWith('admin:') ? i.key.slice('admin:'.length) : i.key;
+          const vid = cfg.variants[i.key] || cfg.variants[legacyKey];
           return vid ? `${vid}:${i.qty}` : null;
         })
         .filter(Boolean);
