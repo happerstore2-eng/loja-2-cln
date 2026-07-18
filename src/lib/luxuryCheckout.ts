@@ -1,15 +1,9 @@
 import { supabase } from '@/integrations/supabase/client';
 
-export type LuxuryProductKey =
-  | 'lv-neverfull-gm'
-  | 'lv-neverfull-noir'
-  | 'lv-boulogne'
-  | 'chanel-25-mini'
-  | 'chanel-25-mini-kit'
-  | 'chanel-25-mini-white'
-  | 'chanel-25-mini-silver'
-  | 'chanel-25-mini-burgundy'
-  | 'coach-tabby-20';
+// Known luxury product keys — arbitrary strings (e.g. handles from admin_products)
+// are also accepted at runtime; buildLuxuryCheckoutUrl falls back to FALLBACK.
+export type LuxuryProductKey = string;
+
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
