@@ -25,7 +25,7 @@ function slugify(s: string) {
 }
 
 async function syncProductCost(
-  sb: ReturnType<typeof createClient>,
+  sb: any,
   handle: string,
   title: string,
   cost: number | null,
@@ -112,6 +112,13 @@ Deno.serve(async (req) => {
       };
 
       if (p.id) {
+        const { data: before, error: beforeError } = await sb
+          .from("admin_products")
+          .select("handle")
+          .eq("id", p.id)
+          .maybeSingle();
+        if (beforeError) throw beforeError;
+
         const { data, error } = await sb
           .from("admin_products")
           .update(row)
@@ -119,6 +126,9 @@ Deno.serve(async (req) => {
           .select()
           .single();
         if (error) throw error;
+        if (before?.handle && before.handle !== handle) {
+          await sb.from("product_costs").delete().eq("product_id", `admin:${before.handle}`);
+        }
         await syncProductCost(sb, handle, title, cost);
         return json({ product: data });
       }
@@ -136,8 +146,17 @@ Deno.serve(async (req) => {
     if (action === "delete") {
       const id = String(body.id || "");
       if (!id) return json({ error: "id required" }, 400);
+      const { data: existing, error: lookupError } = await sb
+        .from("admin_products")
+        .select("handle")
+        .eq("id", id)
+        .maybeSingle();
+      if (lookupError) throw lookupError;
       const { error } = await sb.from("admin_products").delete().eq("id", id);
       if (error) throw error;
+      if (existing?.handle) {
+        await sb.from("product_costs").delete().eq("product_id", `admin:${existing.handle}`);
+      }
       return json({ ok: true });
     }
 
