@@ -175,7 +175,7 @@ const Index = () => {
       compare: p.compare_at ?? p.price,
       image: p.images[0] || "",
       href: `/shop/${p.handle}`,
-      key: p.handle as LuxuryProductKey,
+      key: `admin:${p.handle}` as LuxuryProductKey,
       contain: true,
       imageClass: undefined as string | undefined,
     })),

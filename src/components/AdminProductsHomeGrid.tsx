@@ -73,7 +73,7 @@ export function AdminProductsHomeGrid() {
             <button
               onClick={() =>
                 addItem({
-                  key: p.handle,
+                  key: `admin:${p.handle}`,
                   name: p.title,
                   image: p.images[0] || "",
                   price: p.price,

@@ -20,7 +20,7 @@ const BagsCollectionPage = () => {
   }, []);
   const merged = [
     ...adminBags.map((p) => ({
-      key: p.handle as any,
+      key: `admin:${p.handle}` as any,
       name: p.title,
       brand: p.vendor || "Panthari",
       price: p.price,

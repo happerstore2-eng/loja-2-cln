@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
-import { fetchAdminProductsPublic } from '@/lib/adminProducts';
+import { supabase } from '@/integrations/supabase/client';
 import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical, ShieldOff } from 'lucide-react';
 
 
@@ -45,10 +45,14 @@ export default function AdminCheckoutsPage() {
   const productKeys = [...LUXURY_PRODUCT_KEYS, ...adminKeys];
 
   useEffect(() => {
-    fetchAdminProductsPublic().then((ps) =>
-      setAdminKeys(ps.map((p) => ({ key: p.handle, label: `${p.title} (admin)` })))
-    );
-  }, []);
+    supabase.functions.invoke('admin-products', {
+      body: { action: 'list' },
+      headers: { 'x-admin-password': password },
+    }).then(({ data }) => {
+      const products = ((data as any)?.products || []) as { handle: string; title: string }[];
+      setAdminKeys(products.map((p) => ({ key: `admin:${p.handle}`, label: `${p.title} (admin)` })));
+    }).catch(() => {});
+  }, [password]);
 
   useEffect(() => {
     const active = configs.find((c) => c.is_active);
