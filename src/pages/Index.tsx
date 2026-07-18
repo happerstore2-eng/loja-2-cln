@@ -287,6 +287,7 @@ const Index = () => {
           </div>
         </section>
       </main>
+      <AdminProductsHomeGrid />
       <LuxuryInstagramSection />
       <MaisonFooter />
 </div>
