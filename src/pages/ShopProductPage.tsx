@@ -139,7 +139,7 @@ export default function ShopProductPage() {
             <button
               onClick={() =>
                 addItem({
-                  key: product.handle,
+                  key: `admin:${product.handle}`,
                   name: product.title,
                   image: images[0] || "",
                   price: product.price,
