@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -6,12 +7,30 @@ import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
+import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
 
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
+  const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
+  useEffect(() => {
+    fetchAdminProductsPublic().then(setAdminBags);
+  }, []);
+  const merged = [
+    ...adminBags.map((p) => ({
+      key: p.handle as any,
+      name: p.title,
+      brand: p.vendor || "Panthari",
+      price: p.price,
+      compare: p.compare_at ?? p.price,
+      image: p.images[0] || "",
+      href: `/shop/${p.handle}`,
+      imageClass: undefined as string | undefined,
+    })),
+    ...LUXURY_BAGS,
+  ];
 
 
   return (
@@ -29,7 +48,7 @@ const BagsCollectionPage = () => {
 
         <section className="container mx-auto px-6 lg:px-10 pb-24">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
-            {LUXURY_BAGS.map((b) => (
+            {merged.map((b) => (
               <div key={b.key} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">

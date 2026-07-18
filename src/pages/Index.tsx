@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import { AdminProductsHomeGrid } from "@/components/AdminProductsHomeGrid";
+import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -162,6 +162,25 @@ const EDIT = [
 const Index = () => {
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
+  const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
+  useEffect(() => {
+    fetchAdminProductsPublic().then(setAdminBags);
+  }, []);
+  const mergedBags = [
+    ...adminBags.map((p) => ({
+      name: p.title,
+      brand: p.vendor || "Panthari",
+      tag: "New In",
+      price: p.price,
+      compare: p.compare_at ?? p.price,
+      image: p.images[0] || "",
+      href: `/shop/${p.handle}`,
+      key: p.handle as LuxuryProductKey,
+      contain: true,
+      imageClass: undefined as string | undefined,
+    })),
+    ...BAGS,
+  ];
   return (
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
@@ -232,7 +251,7 @@ const Index = () => {
             <span>Add a second bag to your order and receive an exclusive gift.</span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
-            {BAGS.map((b) => (
+            {mergedBags.map((b) => (
               <div key={b.name} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
@@ -287,7 +306,7 @@ const Index = () => {
           </div>
         </section>
       </main>
-      <AdminProductsHomeGrid />
+      
       <LuxuryInstagramSection />
       <MaisonFooter />
 </div>
