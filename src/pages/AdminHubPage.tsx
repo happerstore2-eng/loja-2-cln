@@ -10,6 +10,7 @@ import {
   Store,
   Package,
   Building2,
+  Boxes,
   ArrowRight,
   ShieldOff,
   RefreshCw,
