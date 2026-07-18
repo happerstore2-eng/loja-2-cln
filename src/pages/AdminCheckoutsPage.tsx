@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
+import { fetchAdminProductsPublic } from '@/lib/adminProducts';
 import { Loader2, Trash2, Check, Pencil, Plus, Clock, GripVertical, ShieldOff } from 'lucide-react';
 
 
@@ -40,6 +41,14 @@ export default function AdminCheckoutsPage() {
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
+  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
+  const productKeys = [...LUXURY_PRODUCT_KEYS, ...adminKeys];
+
+  useEffect(() => {
+    fetchAdminProductsPublic().then((ps) =>
+      setAdminKeys(ps.map((p) => ({ key: p.handle, label: `${p.title} (admin)` })))
+    );
+  }, []);
 
   useEffect(() => {
     const active = configs.find((c) => c.is_active);
