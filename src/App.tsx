@@ -56,6 +56,8 @@ import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminStoresPage from "@/pages/AdminStoresPage.tsx";
+import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
+import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
