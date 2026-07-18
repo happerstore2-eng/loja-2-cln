@@ -94,6 +94,39 @@ async function fetchAllOrders(store: Store, sinceIso: string) {
   return all;
 }
 
+async function loadAdminVariantMap(sb: any) {
+  const map = new Map<string, { product_id: string; title: string | null }>();
+  const { data: products } = await sb.from("admin_products").select("handle,title");
+  const titleByHandle = new Map<string, string>();
+  for (const p of products || []) {
+    if (p.handle) titleByHandle.set(String(p.handle), String(p.title || p.handle));
+  }
+
+  const { data: configs } = await sb.from("checkout_configs").select("variants");
+  for (const cfg of configs || []) {
+    const variants = (cfg.variants || {}) as Record<string, unknown>;
+    for (const [key, value] of Object.entries(variants)) {
+      if (!key.startsWith("admin:")) continue;
+      const variantId = String(value || "").trim();
+      if (!variantId) continue;
+      const handle = key.slice("admin:".length);
+      map.set(variantId, { product_id: key, title: titleByHandle.get(handle) || handle });
+    }
+  }
+  return map;
+}
+
+function accountingProductId(li: any, adminVariantMap: Map<string, { product_id: string; title: string | null }>) {
+  const variantId = li.variant_id != null ? String(li.variant_id) : "";
+  const adminProduct = variantId ? adminVariantMap.get(variantId) : undefined;
+  return adminProduct?.product_id || (li.product_id != null ? String(li.product_id) : null);
+}
+
+function accountingProductTitle(li: any, adminVariantMap: Map<string, { product_id: string; title: string | null }>) {
+  const variantId = li.variant_id != null ? String(li.variant_id) : "";
+  return (variantId ? adminVariantMap.get(variantId)?.title : null) || li.title || "";
+}
+
 // Brazil timezone (UTC-3, no DST)
 const TZ_OFFSET_MIN = -180;
 
@@ -156,6 +189,7 @@ Deno.serve(async (req) => {
       const sinceIso = new Date(fromDate.getTime() - 86_400_000).toISOString();
 
       const stores = await listStores();
+      const adminVariantMap = await loadAdminVariantMap(sb);
       const rows: any[] = [];
       const perStore: Record<string, { store_id: string; label: string; domain: string; orders: number; revenue: number }> = {};
       const errors: any[] = [];
@@ -185,7 +219,10 @@ Deno.serve(async (req) => {
               currency: o.currency,
               financial_status: o.financial_status,
               items: (o.line_items || []).map((li: any) => ({
-                title: li.title, qty: li.quantity, product_id: li.product_id ? String(li.product_id) : null,
+                title: accountingProductTitle(li, adminVariantMap),
+                qty: li.quantity,
+                product_id: accountingProductId(li, adminVariantMap),
+                variant_id: li.variant_id != null ? String(li.variant_id) : null,
               })),
             });
           }
@@ -310,6 +347,7 @@ Deno.serve(async (req) => {
       const sinceIso = earliest.toISOString();
 
       const stores = await listStores();
+      const adminVariantMap = await loadAdminVariantMap(sb);
       const storeSummaries: any[] = [];
       const errors: any[] = [];
 
@@ -368,7 +406,7 @@ Deno.serve(async (req) => {
             let orderCogs = 0;
             for (const li of o.line_items || []) {
               const sku = li.sku ? String(li.sku) : null;
-              const productId = li.product_id != null ? String(li.product_id) : null;
+              const productId = accountingProductId(li, adminVariantMap);
               const qty = Number(li.quantity || 0);
               orderCogs += lookupUnitCost(productId, sku) * qty;
             }
@@ -387,14 +425,15 @@ Deno.serve(async (req) => {
             // Range-scoped aggregation — agrupa por product_id (fallback: sku/título)
             for (const li of o.line_items || []) {
               const sku = li.sku ? String(li.sku) : null;
-              const productId = li.product_id != null ? String(li.product_id) : null;
+              const productId = accountingProductId(li, adminVariantMap);
               const qty = Number(li.quantity || 0);
               const unitCost = lookupUnitCost(productId, sku);
               const price = Number(li.price || 0) * qty;
-              const key = productId ? `pid:${productId}` : (sku ? `sku:${sku}` : `title:${li.title || "sem-título"}`);
-              const p = productTotals.get(key) || { title: li.title || "", product_id: productId, sku, qty: 0, revenue: 0, cost: 0 };
+              const title = accountingProductTitle(li, adminVariantMap);
+              const key = productId ? `pid:${productId}` : (sku ? `sku:${sku}` : `title:${title || "sem-título"}`);
+              const p = productTotals.get(key) || { title, product_id: productId, sku, qty: 0, revenue: 0, cost: 0 };
               // preserva melhor título disponível
-              if (!p.title && li.title) p.title = li.title;
+              if (!p.title && title) p.title = title;
               p.qty += qty; p.revenue += price; p.cost += unitCost * qty;
               productTotals.set(key, p);
             }
