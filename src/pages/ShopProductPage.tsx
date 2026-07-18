@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ShoppingBag, Star, Loader2, ArrowLeft, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Loader2, ArrowLeft } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
+import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { fetchAdminProductByHandle, type AdminProduct } from "@/lib/adminProducts";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
@@ -17,19 +20,52 @@ const REVIEW_TEXTS = [
   "Absolutely obsessed. Compliments everywhere I go.",
 ];
 const REVIEW_NAMES = ["Emily R.", "Sophia M.", "Isabella G.", "Chloe D.", "Ava L.", "Mia P."];
+const REVIEW_TIMES = ["2 days ago", "5 days ago", "1 week ago", "1 week ago", "2 weeks ago", "3 weeks ago"];
+
+const TEXT_REVIEWS = [
+  { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. It feels like the real thing." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned by the quality." },
+  { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Worth every penny." },
+  { name: "Lily F.", time: "6 days ago", text: "Even better than the photos. Obsessed." },
+  { name: "Hannah O.", time: "1 week ago", text: "Honestly the best purchase I've made all year." },
+  { name: "Zoe C.", time: "1 week ago", text: "Packaging was so luxurious — felt like a real boutique experience." },
+];
+
+const faqs = [
+  { q: "What materials is it made of?", a: "Premium materials with refined hardware — crafted for daily elegance." },
+  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days." },
+  { q: "What is your return policy?", a: "Free 30-day returns. Full refund if you're not in love." },
+  { q: "Is the checkout secure?", a: "Yes — encrypted payment and buyer protection on every order." },
+];
+
+const FAQItem = ({ q, a }: { q: string; a: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+      <div className="flex justify-between items-center gap-4">
+        <span className="text-sm font-medium">{q}</span>
+        <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </div>
+      {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
+    </button>
+  );
+};
 
 export default function ShopProductPage() {
   const { handle } = useParams<{ handle: string }>();
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeImg, setActiveImg] = useState(0);
+  const [active, setActive] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [showStickyCta, setShowStickyCta] = useState(false);
+
   const addItem = useLuxuryCart((s) => s.addItem);
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
 
   const reviewSlotKey = product?.review_slot_key || product?.handle || "__none";
   const reviewImages = useReviewOverrides(reviewSlotKey, []);
-  const hasReviews = reviewSlotKey !== "__none" && reviewImages.some((x) => x);
+  const hasReviewPhotos = reviewSlotKey !== "__none" && reviewImages.some((x) => x);
 
   useEffect(() => {
     let cancelled = false;
@@ -46,17 +82,30 @@ export default function ShopProductPage() {
     };
   }, [handle]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const buySection = document.getElementById("buy-section");
+      if (buySection) {
+        const rect = buySection.getBoundingClientRect();
+        setShowStickyCta(rect.bottom < 0);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-neutral-400" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-white text-black">
+      <div className="min-h-screen bg-background text-foreground">
         <MaisonHeader />
         <div className="container mx-auto px-6 py-32 text-center">
           <h1 className="font-serif text-2xl mb-3">Product not found</h1>
@@ -70,146 +119,246 @@ export default function ShopProductPage() {
   }
 
   const images = product.images.length ? product.images : [""];
+  const priceLabel = fmt(product.price);
+  const totalLabel = fmt(product.price * qty);
+  const compareLabel =
+    product.compare_at && product.compare_at > product.price ? fmt(product.compare_at) : null;
+
+  const handleBuy = () => {
+    for (let i = 0; i < qty; i++) {
+      addItem({
+        key: `admin:${product.handle}`,
+        name: product.title,
+        image: images[0] || "",
+        price: product.price,
+        compare: product.compare_at ?? product.price,
+      });
+    }
+  };
+
+  const photoReviews = reviewImages.filter((x): x is string => Boolean(x));
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-background text-foreground">
       <MaisonHeader />
-      <main className="container mx-auto px-6 lg:px-10 py-8 lg:py-12">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-14">
-          {/* GALLERY */}
-          <div>
-            <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden mb-3">
-              {images[activeImg] ? (
-                <img src={images[activeImg]} alt={product.title} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full grid place-items-center text-neutral-400 text-xs">
-                  No image
-                </div>
-              )}
-            </div>
-            {images.length > 1 && (
-              <div className="grid grid-cols-5 gap-2">
-                {images.map((img, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveImg(i)}
-                    className={`aspect-square rounded-lg overflow-hidden border-2 ${
-                      i === activeImg ? "border-black" : "border-transparent"
-                    }`}
-                  >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
+
+      <section
+        id="buy-section"
+        className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16"
+      >
+        <div>
+          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
+            {images[active] ? (
+              <img
+                src={images[active]}
+                alt={product.title}
+                className="w-full h-full object-contain p-1 sm:p-3"
+              />
+            ) : (
+              <div className="w-full h-full grid place-items-center text-neutral-400 text-xs">No image</div>
             )}
           </div>
-
-          {/* INFO */}
-          <div>
-            {product.vendor && (
-              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">
-                {product.vendor}
-              </p>
-            )}
-            <h1 className="font-serif text-3xl lg:text-4xl tracking-tight mb-4">
-              {product.title}
-            </h1>
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-2xl font-medium">{fmt(product.price)}</span>
-              {product.compare_at && product.compare_at > product.price && (
-                <span className="text-neutral-400 line-through">
-                  {fmt(product.compare_at)}
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1 mb-6">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-black text-black" />
+          {images.length > 1 && (
+            <div className="grid grid-cols-4 gap-2 mt-2">
+              {images.map((src, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActive(i)}
+                  className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${
+                    active === i ? "border-foreground" : "border-transparent"
+                  }`}
+                >
+                  <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
+                </button>
               ))}
-              <span className="text-xs text-neutral-500 ml-2">Verified Buyer reviews</span>
             </div>
+          )}
+        </div>
 
-            {product.description && (
-              <p className="text-sm text-neutral-600 leading-relaxed whitespace-pre-line mb-8">
-                {product.description}
-              </p>
+        <div className="flex flex-col">
+          {product.vendor && (
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{product.vendor}</p>
+          )}
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{product.title}</h1>
+          {product.description && (
+            <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed whitespace-pre-line">
+              {product.description}
+            </p>
+          )}
+
+          <div className="flex items-center gap-2 mt-3">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
+          </div>
+
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
+            {compareLabel && (
+              <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
             )}
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+          </p>
 
-            <button
-              onClick={() =>
-                addItem({
-                  key: `admin:${product.handle}`,
-                  name: product.title,
-                  image: images[0] || "",
-                  price: product.price,
-                  compare: product.compare_at ?? product.price,
-                })
-              }
-              className="w-full inline-flex items-center justify-center gap-2 bg-black text-white text-[11px] uppercase tracking-[0.3em] py-4 hover:bg-neutral-800 transition"
-            >
-              <ShoppingBag className="w-4 h-4" /> Add to Cart
-            </button>
+          <div className="mt-6 flex items-center gap-4">
+            <span className="text-xs uppercase tracking-wider">Quantity</span>
+            <div className="flex items-center border border-border rounded-full">
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
+              <span className="w-9 text-center text-sm">{qty}</span>
+              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
+            </div>
+          </div>
 
-            <div className="grid grid-cols-3 gap-3 mt-8 pt-8 border-t border-neutral-200">
-              <div className="text-center">
-                <Truck className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-                  Free Shipping
-                </p>
-              </div>
-              <div className="text-center">
-                <RotateCcw className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-                  30-Day Returns
-                </p>
-              </div>
-              <div className="text-center">
-                <ShieldCheck className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-                  Secure Payment
-                </p>
-              </div>
+          <button
+            onClick={handleBuy}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
+            <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+            <div className="text-center">
+              <Truck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
+            </div>
+            <div className="text-center">
+              <RotateCcw className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
+            </div>
+            <div className="text-center">
+              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">Authentic Look</p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* REVIEWS */}
-        {hasReviews && (
-          <section className="mt-16 lg:mt-24">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">
-              Real Customers
-            </p>
-            <h2 className="font-serif text-2xl lg:text-3xl tracking-tight mb-8">
-              What people say
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-              {reviewImages
-                .filter((x) => x)
-                .map((img, i) => (
-                  <figure key={i} className="bg-neutral-100">
-                    <div className="aspect-[4/5] overflow-hidden">
-                      <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <figcaption className="p-3">
-                      <div className="flex mb-1.5">
-                        {[...Array(5)].map((_, k) => (
-                          <Star key={k} className="w-2.5 h-2.5 fill-black text-black" />
-                        ))}
-                      </div>
-                      <p className="text-[11px] leading-relaxed">
-                        "{REVIEW_TEXTS[i % REVIEW_TEXTS.length]}"
-                      </p>
-                      <p className="text-[9px] uppercase tracking-[0.2em] text-neutral-500 mt-2">
-                        {REVIEW_NAMES[i % REVIEW_NAMES.length]} · Verified Buyer
-                      </p>
-                    </figcaption>
-                  </figure>
-                ))}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            Collection Change Sale · Stock Clearance Price
+          </p>
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              Limited Stock — Selling Fast
             </div>
-          </section>
-        )}
-      </main>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            To make room for our upcoming collection, the final units of this model are being offered at a special
+            promotional price.
+          </p>
+        </div>
+      </section>
+
+      {hasReviewPhotos && (
+        <section className="bg-secondary/40 py-12 lg:py-20">
+          <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                Real Customers · Real Photos
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
+            </div>
+            <div
+              className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {photoReviews.map((img, i) => (
+                <div
+                  key={i}
+                  className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm"
+                >
+                  <img src={img} alt="" loading="lazy" className="w-full aspect-[4/5] object-cover" />
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-base font-bold">{REVIEW_NAMES[i % REVIEW_NAMES.length]}</p>
+                      <span className="text-[11px] text-muted-foreground shrink-0">
+                        {REVIEW_TIMES[i % REVIEW_TIMES.length]}
+                      </span>
+                    </div>
+                    <p className="text-amber-500 text-sm tracking-tight mt-1">★★★★★</p>
+                    <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">
+                      "{REVIEW_TEXTS[i % REVIEW_TEXTS.length]}"
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div
+              className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-10"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {TEXT_REVIEWS.map((r, i) => (
+                <div
+                  key={i}
+                  className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-bold">{r.name}</p>
+                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  </div>
+                  <p className="text-amber-500 text-xs tracking-tight mt-1">★★★★★</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl pt-12">
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
+        {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
+      </section>
+
+      <section className="bg-foreground text-background py-12">
+        <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">
+            Yours Today<br />— {priceLabel}
+          </h2>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Limited edition — secure yours today.</p>
+          <button
+            onClick={handleBuy}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+          >
+            <Lock className="w-4 h-4" /> SECURE CHECKOUT
+          </button>
+        </div>
+      </section>
+
+      {showStickyCta && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
+          <div className="container mx-auto flex items-center justify-between gap-4">
+            <div className="hidden sm:block">
+              <p className="text-xs font-semibold">{product.title}</p>
+              <p className="text-xs text-muted-foreground">{priceLabel}</p>
+            </div>
+            <button
+              onClick={handleBuy}
+              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+            >
+              <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <YouMayAlsoLikeCarousel excludeKey={`admin:${product.handle}`} />
+      <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
   );
