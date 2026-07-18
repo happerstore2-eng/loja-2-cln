@@ -60,6 +60,8 @@ Deno.serve(async (req) => {
       const cost = p.cost === "" || p.cost == null ? null : Number(p.cost);
       const images = Array.isArray(p.images) ? p.images.filter((x: unknown) => typeof x === "string" && x.length > 0) : [];
 
+      const reviewSlotKey = p.review_slot_key ? String(p.review_slot_key) : handle;
+
       const row = {
         handle,
         title,
@@ -69,7 +71,7 @@ Deno.serve(async (req) => {
         compare_at: compareAt,
         images,
         cost,
-        review_slot_key: p.review_slot_key ? String(p.review_slot_key) : null,
+        review_slot_key: reviewSlotKey,
         show_on_home: p.show_on_home !== false,
         sort_order: Number.isFinite(Number(p.sort_order)) ? Number(p.sort_order) : 0,
       };
