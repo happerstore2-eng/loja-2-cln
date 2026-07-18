@@ -50,6 +50,57 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_products: {
+        Row: {
+          compare_at: number | null
+          cost: number | null
+          created_at: string
+          description: string | null
+          handle: string
+          id: string
+          images: Json
+          price: number
+          review_slot_key: string | null
+          show_on_home: boolean
+          sort_order: number
+          title: string
+          updated_at: string
+          vendor: string | null
+        }
+        Insert: {
+          compare_at?: number | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          handle: string
+          id?: string
+          images?: Json
+          price?: number
+          review_slot_key?: string | null
+          show_on_home?: boolean
+          sort_order?: number
+          title: string
+          updated_at?: string
+          vendor?: string | null
+        }
+        Update: {
+          compare_at?: number | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          handle?: string
+          id?: string
+          images?: Json
+          price?: number
+          review_slot_key?: string | null
+          show_on_home?: boolean
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          vendor?: string | null
+        }
+        Relationships: []
+      }
       checkout_configs: {
         Row: {
           created_at: string
