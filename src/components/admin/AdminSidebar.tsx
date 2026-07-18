@@ -30,6 +30,7 @@ const NAV = [
   { title: "Contabilidade", url: "/admin/accounting", icon: Calculator },
   { title: "Pedidos", url: "/admin/orders", icon: ShoppingBag },
   { title: "COD", url: "/admin/cod", icon: CreditCard },
+  { title: "Produtos", url: "/admin/products", icon: Boxes },
   { title: "Checkouts", url: "/admin/checkouts", icon: Package },
   { title: "Lojas Shopify", url: "/admin/stores", icon: Building2 },
   { title: "Reviews", url: "/admin/reviews", icon: Star },
