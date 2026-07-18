@@ -27,8 +27,9 @@ export default function ShopProductPage() {
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
 
-  const reviewImages = useReviewOverrides(product?.review_slot_key || "__none", []);
-  const hasReviews = !!product?.review_slot_key && reviewImages.some((x) => x);
+  const reviewSlotKey = product?.review_slot_key || product?.handle || "__none";
+  const reviewImages = useReviewOverrides(reviewSlotKey, []);
+  const hasReviews = reviewSlotKey !== "__none" && reviewImages.some((x) => x);
 
   useEffect(() => {
     let cancelled = false;
@@ -138,7 +139,7 @@ export default function ShopProductPage() {
             <button
               onClick={() =>
                 addItem({
-                  key: product.handle,
+                  key: `admin:${product.handle}`,
                   name: product.title,
                   image: images[0] || "",
                   price: product.price,

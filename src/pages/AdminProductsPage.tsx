@@ -35,6 +35,20 @@ const emptyDraft = (): Draft => ({
   sort_order: 0,
 });
 
+function slugifyProductHandle(value: string) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "")
+    .slice(0, 80);
+}
+
+function getDraftReviewKey(draft: Draft) {
+  return draft.review_slot_key || draft.handle || slugifyProductHandle(draft.title || "") || "handle-do-produto";
+}
+
 async function call(action: string, extra: Record<string, unknown> = {}) {
   const pwd = getAdminPwd();
   const { data, error } = await supabase.functions.invoke("admin-products", {
@@ -282,18 +296,18 @@ export default function AdminProductsPage() {
               />
             </div>
             <div>
-              <Label className="text-xs">Slot de reviews (opcional)</Label>
+              <Label className="text-xs">Slot de reviews</Label>
               <Select
-                value={draft.review_slot_key || "__none"}
+                value={draft.review_slot_key || "__own"}
                 onValueChange={(v) =>
-                  setDraft({ ...draft, review_slot_key: v === "__none" ? null : v })
+                  setDraft({ ...draft, review_slot_key: v === "__own" ? null : v })
                 }
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Nenhum" />
+                  <SelectValue placeholder="Próprio do produto" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none">Nenhum</SelectItem>
+                  <SelectItem value="__own">Próprio do produto</SelectItem>
                   {REVIEW_PRODUCTS.map((r) => (
                     <SelectItem key={r.key} value={r.key}>
                       {r.label}
@@ -379,7 +393,8 @@ export default function AdminProductsPage() {
             configurada em <code>/admin/checkouts</code>. Para que este produto
             tenha um variant_id próprio, adicione a chave{" "}
             <code>{draft.handle || "handle-do-produto"}</code> no JSON de variants
-            do checkout ativo.
+            do checkout ativo. As reviews aparecem em <code>/admin/reviews</code>{" "}
+            com a chave <code>{getDraftReviewKey(draft)}</code>.
           </p>
         </Card>
       )}

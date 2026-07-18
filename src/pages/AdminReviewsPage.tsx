@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { REVIEW_PRODUCTS } from "@/lib/reviewProducts";
+import { REVIEW_PRODUCTS, type ReviewProduct } from "@/lib/reviewProducts";
 import { supabase } from "@/integrations/supabase/client";
+import { getAdminPwd } from "@/lib/adminAuth";
 
 const PWD_KEY = "review_admin_pwd";
 const FN_URL = `https://qxbdvukdezmcsonsstre.supabase.co/functions/v1/reviews-admin`;
 
 type Override = { product_key: string; slot_index: number; image_url: string };
+type AdminProductReviewSource = {
+  handle: string;
+  title: string;
+  review_slot_key?: string | null;
+};
 
 async function call(action: string, pwd: string, body: any = {}) {
   const res = await fetch(FN_URL, {
@@ -21,6 +27,38 @@ async function call(action: string, pwd: string, body: any = {}) {
   return json;
 }
 
+async function listAdminProducts(pwd: string): Promise<AdminProductReviewSource[]> {
+  const { data, error } = await supabase.functions.invoke("admin-products", {
+    body: { action: "list" },
+    headers: { "x-admin-password": pwd },
+  });
+  if (error) throw error;
+  if ((data as any)?.error) throw new Error((data as any).error);
+  return ((data as any)?.products || []) as AdminProductReviewSource[];
+}
+
+function mergeReviewProducts(adminProducts: AdminProductReviewSource[]): ReviewProduct[] {
+  const seen = new Set(REVIEW_PRODUCTS.map((p) => p.key));
+  const dynamic = adminProducts
+    .map((p) => {
+      const key = (p.review_slot_key || p.handle || "").trim();
+      if (!key || seen.has(key)) return null;
+      seen.add(key);
+      return {
+        key,
+        label: p.title,
+        route: `/shop/${p.handle}`,
+        slots: 6,
+        note:
+          p.review_slot_key && p.review_slot_key !== p.handle
+            ? `Compartilha o slot de reviews: ${p.review_slot_key}`
+            : `Slot próprio: ${p.handle}`,
+      } satisfies ReviewProduct;
+    })
+    .filter(Boolean) as ReviewProduct[];
+  return [...REVIEW_PRODUCTS, ...dynamic];
+}
+
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -31,11 +69,12 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 export default function AdminReviewsPage() {
-  const [pwd] = useState<string>(() => localStorage.getItem(PWD_KEY) || "");
+  const [pwd] = useState<string>(() => getAdminPwd() || localStorage.getItem(PWD_KEY) || "");
   const [authed] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [overrides, setOverrides] = useState<Override[]>([]);
+  const [reviewProducts, setReviewProducts] = useState<ReviewProduct[]>(REVIEW_PRODUCTS);
   const [activeProduct, setActiveProduct] = useState<string>(REVIEW_PRODUCTS[0].key);
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
 
@@ -49,8 +88,18 @@ export default function AdminReviewsPage() {
   async function refresh(p = pwd) {
     setLoading(true);
     try {
-      const { overrides } = await call("list", p);
+      const [{ overrides }, adminProducts] = await Promise.all([
+        call("list", p),
+        listAdminProducts(p),
+      ]);
+      const nextReviewProducts = mergeReviewProducts(adminProducts);
+      setReviewProducts(nextReviewProducts);
       setOverrides(overrides);
+      setActiveProduct((current) =>
+        nextReviewProducts.some((product) => product.key === current)
+          ? current
+          : nextReviewProducts[0]?.key || REVIEW_PRODUCTS[0].key,
+      );
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -101,7 +150,7 @@ export default function AdminReviewsPage() {
 
 
 
-  const product = REVIEW_PRODUCTS.find((p) => p.key === activeProduct)!;
+  const product = reviewProducts.find((p) => p.key === activeProduct) || reviewProducts[0];
   const productOverrides = byProduct.get(product.key) ?? new Map<number, Override>();
 
   return (
@@ -140,7 +189,7 @@ export default function AdminReviewsPage() {
       <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6 p-6">
         {/* Product list */}
         <aside className="space-y-1">
-          {REVIEW_PRODUCTS.map((p) => {
+          {reviewProducts.map((p) => {
             const count = byProduct.get(p.key)?.size ?? 0;
             return (
               <button
