@@ -57,7 +57,12 @@ function detectLanguage(): LangCode {
 
 // Language -> default currency
 const langCurrencyFallback: Partial<Record<LangCode, CurrencyCode>> = {
-  pt: 'BRL', es: 'EUR', fr: 'EUR', de: 'EUR', it: 'EUR', nl: 'EUR', ja: 'JPY', ko: 'KRW',
+  pt: 'BRL', es: 'EUR', fr: 'EUR', de: 'EUR', it: 'EUR', nl: 'EUR',
+  el: 'EUR', ga: 'EUR', mt: 'EUR', et: 'EUR', lv: 'EUR', lt: 'EUR',
+  sl: 'EUR', hr: 'EUR', sk: 'EUR', fi: 'EUR',
+  sv: 'SEK', da: 'DKK', nb: 'NOK', is: 'ISK',
+  pl: 'PLN', cs: 'CZK', hu: 'HUF', ro: 'RON', bg: 'BGN',
+  ja: 'JPY', ko: 'KRW',
 };
 
 interface LocaleStore {
