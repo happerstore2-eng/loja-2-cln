@@ -38,7 +38,16 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && desktop && !bypass) {
-    return <AccessDeniedPage />;
+    // Render children hidden so if someone removes the overlay via devtools,
+    // the underlying site remains completely invisible (desktop only).
+    return (
+      <>
+        <div aria-hidden="true" style={{ display: "none", visibility: "hidden" }}>
+          {children}
+        </div>
+        <AccessDeniedPage />
+      </>
+    );
   }
   return <>{children}</>;
 }
