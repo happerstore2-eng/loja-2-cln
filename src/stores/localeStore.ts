@@ -5,11 +5,19 @@ import { type CurrencyCode, ensureLiveRates } from '@/lib/currency';
 
 // Country -> currency mapping
 const countryCurrency: Record<string, CurrencyCode> = {
-  US: 'USD', BR: 'BRL', GB: 'GBP', DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR',
-  PT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', FI: 'EUR', IE: 'EUR',
-  CA: 'CAD', AU: 'AUD', NZ: 'NZD', JP: 'JPY', KR: 'KRW', CH: 'CHF',
-  SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', MX: 'MXN',
-  SG: 'SGD', HK: 'HKD', IL: 'ILS', AE: 'AED', MY: 'MYR',
+  US: 'USD', BR: 'BRL', GB: 'GBP',
+  // Eurozone (EU + micro-states + territories that use EUR)
+  DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', PT: 'EUR', NL: 'EUR', BE: 'EUR',
+  AT: 'EUR', FI: 'EUR', IE: 'EUR', GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR',
+  EE: 'EUR', LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR',
+  AD: 'EUR', MC: 'EUR', SM: 'EUR', VA: 'EUR',
+  // Non-euro Europe
+  CH: 'CHF', LI: 'CHF',
+  SE: 'SEK', NO: 'NOK', DK: 'DKK', IS: 'ISK',
+  PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON', BG: 'BGN',
+  // Americas / APAC / other
+  CA: 'CAD', AU: 'AUD', NZ: 'NZD', JP: 'JPY', KR: 'KRW',
+  MX: 'MXN', SG: 'SGD', HK: 'HKD', IL: 'ILS', AE: 'AED', MY: 'MYR',
 };
 
 // Currency -> representative country used to fetch the Shopify presentment
@@ -20,21 +28,24 @@ export const currencyCountry: Record<CurrencyCode, string> = {
   JPY: 'JP', KRW: 'KR', CHF: 'CH', SEK: 'SE', NOK: 'NO', DKK: 'DK',
   PLN: 'PL', CZK: 'CZ', MXN: 'MX', SGD: 'SG', HKD: 'HK', NZD: 'NZ',
   ILS: 'IL', AED: 'AE', MYR: 'MY',
+  HUF: 'HU', RON: 'RO', BGN: 'BG', ISK: 'IS',
 };
 
-// Country -> default language when the browser doesn't already carry a
-// supported non-English language. Multilingual countries fall back to their
-// most spoken supported language (e.g. Switzerland -> German).
+// Country -> default language. Multilingual countries fall back to their
+// most spoken supported language (e.g. Switzerland -> German, Belgium -> French).
 const countryLanguage: Record<string, LangCode> = {
-  US: 'en', GB: 'en', IE: 'en', CA: 'en', AU: 'en', NZ: 'en',
+  US: 'en', GB: 'en', IE: 'en', CA: 'en', AU: 'en', NZ: 'en', MT: 'en',
   BR: 'pt', PT: 'pt',
-  ES: 'es', MX: 'es',
-  FR: 'fr', BE: 'fr',
-  DE: 'de', AT: 'de', CH: 'de', // Switzerland: German is the largest of DE/FR/IT
-  IT: 'it',
+  ES: 'es', MX: 'es', AD: 'es',
+  FR: 'fr', BE: 'fr', LU: 'fr', MC: 'fr',
+  DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+  IT: 'it', SM: 'it', VA: 'it',
   NL: 'nl',
-  JP: 'ja',
-  KR: 'ko',
+  SE: 'sv', DK: 'da', NO: 'nb', FI: 'fi', IS: 'is',
+  PL: 'pl', CZ: 'cs', SK: 'sk', HU: 'hu', RO: 'ro',
+  BG: 'bg', GR: 'el', CY: 'el',
+  HR: 'hr', SI: 'sl', EE: 'et', LV: 'lv', LT: 'lt',
+  JP: 'ja', KR: 'ko',
 };
 
 // Browser language -> LangCode
@@ -46,7 +57,12 @@ function detectLanguage(): LangCode {
 
 // Language -> default currency
 const langCurrencyFallback: Partial<Record<LangCode, CurrencyCode>> = {
-  pt: 'BRL', es: 'EUR', fr: 'EUR', de: 'EUR', it: 'EUR', nl: 'EUR', ja: 'JPY', ko: 'KRW',
+  pt: 'BRL', es: 'EUR', fr: 'EUR', de: 'EUR', it: 'EUR', nl: 'EUR',
+  el: 'EUR', ga: 'EUR', mt: 'EUR', et: 'EUR', lv: 'EUR', lt: 'EUR',
+  sl: 'EUR', hr: 'EUR', sk: 'EUR', fi: 'EUR',
+  sv: 'SEK', da: 'DKK', nb: 'NOK', is: 'ISK',
+  pl: 'PLN', cs: 'CZK', hu: 'HUF', ro: 'RON', bg: 'BGN',
+  ja: 'JPY', ko: 'KRW',
 };
 
 interface LocaleStore {
