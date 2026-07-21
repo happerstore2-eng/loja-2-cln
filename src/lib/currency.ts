@@ -1,4 +1,4 @@
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'BRL' | 'CAD' | 'AUD' | 'JPY' | 'KRW' | 'CHF' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'CZK' | 'MXN' | 'SGD' | 'HKD' | 'NZD' | 'ILS' | 'AED' | 'MYR';
+export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'BRL' | 'CAD' | 'AUD' | 'JPY' | 'KRW' | 'CHF' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'CZK' | 'MXN' | 'SGD' | 'HKD' | 'NZD' | 'ILS' | 'AED' | 'MYR' | 'HUF' | 'RON' | 'BGN' | 'ISK';
 
 export interface CurrencyInfo {
   code: CurrencyCode;
@@ -30,6 +30,10 @@ export const currencies: Record<CurrencyCode, CurrencyInfo> = {
   ILS: { code: 'ILS', symbol: '₪', rate: 3.65, decimals: 2 },
   AED: { code: 'AED', symbol: 'د.إ', rate: 3.67, decimals: 2 },
   MYR: { code: 'MYR', symbol: 'RM', rate: 4.47, decimals: 2 },
+  HUF: { code: 'HUF', symbol: 'Ft', rate: 355, decimals: 0 },
+  RON: { code: 'RON', symbol: 'lei', rate: 4.55, decimals: 2 },
+  BGN: { code: 'BGN', symbol: 'лв', rate: 1.80, decimals: 2 },
+  ISK: { code: 'ISK', symbol: 'kr', rate: 138, decimals: 0 },
 };
 
 // Markup applied on top of FX conversion for non-USD currencies
