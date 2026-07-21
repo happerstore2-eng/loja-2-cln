@@ -15,6 +15,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
   { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
+  { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
 ];
 
 type ActiveConfig = {
@@ -39,6 +40,7 @@ const FALLBACK: ActiveConfig = {
     'chanel-25-mini-silver': '59638507339857',
     'chanel-25-mini-burgundy': '59638507339857',
     'coach-tabby-20': '59638507339857',
+    'ysl-heels-bag': '59638507339857',
   },
 };
 
