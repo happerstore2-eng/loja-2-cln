@@ -1,4 +1,8 @@
-export type LangCode = 'en' | 'pt' | 'es' | 'fr' | 'de' | 'it' | 'nl' | 'ja' | 'ko';
+export type LangCode =
+  | 'en' | 'pt' | 'es' | 'fr' | 'de' | 'it' | 'nl' | 'ja' | 'ko'
+  // Extended European languages — dynamic translation via AutoTranslator (Gemini).
+  | 'sv' | 'da' | 'nb' | 'fi' | 'pl' | 'cs' | 'sk' | 'hu' | 'ro'
+  | 'bg' | 'el' | 'hr' | 'sl' | 'et' | 'lv' | 'lt' | 'is' | 'mt' | 'ga';
 
 export interface LangInfo {
   code: LangCode;
@@ -14,6 +18,25 @@ export const languages: LangInfo[] = [
   { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹' },
   { code: 'nl', label: 'Nederlands', flag: '🇳🇱' },
+  { code: 'sv', label: 'Svenska', flag: '🇸🇪' },
+  { code: 'da', label: 'Dansk', flag: '🇩🇰' },
+  { code: 'nb', label: 'Norsk', flag: '🇳🇴' },
+  { code: 'fi', label: 'Suomi', flag: '🇫🇮' },
+  { code: 'is', label: 'Íslenska', flag: '🇮🇸' },
+  { code: 'pl', label: 'Polski', flag: '🇵🇱' },
+  { code: 'cs', label: 'Čeština', flag: '🇨🇿' },
+  { code: 'sk', label: 'Slovenčina', flag: '🇸🇰' },
+  { code: 'hu', label: 'Magyar', flag: '🇭🇺' },
+  { code: 'ro', label: 'Română', flag: '🇷🇴' },
+  { code: 'bg', label: 'Български', flag: '🇧🇬' },
+  { code: 'el', label: 'Ελληνικά', flag: '🇬🇷' },
+  { code: 'hr', label: 'Hrvatski', flag: '🇭🇷' },
+  { code: 'sl', label: 'Slovenščina', flag: '🇸🇮' },
+  { code: 'et', label: 'Eesti', flag: '🇪🇪' },
+  { code: 'lv', label: 'Latviešu', flag: '🇱🇻' },
+  { code: 'lt', label: 'Lietuvių', flag: '🇱🇹' },
+  { code: 'mt', label: 'Malti', flag: '🇲🇹' },
+  { code: 'ga', label: 'Gaeilge', flag: '🇮🇪' },
   { code: 'ja', label: '日本語', flag: '🇯🇵' },
   { code: 'ko', label: '한국어', flag: '🇰🇷' },
 ];
