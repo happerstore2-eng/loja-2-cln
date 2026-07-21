@@ -55,7 +55,7 @@ type TranslationKeys =
   | 'trust.freeShipping' | 'trust.returns' | 'trust.secure' | 'trust.authentic'
   | 'locale.currency' | 'locale.language';
 
-const translations: Record<LangCode, Record<TranslationKeys, string>> = {
+const translations: Partial<Record<LangCode, Record<TranslationKeys, string>>> = {
   en: {
     'nav.home': 'Home',
     'nav.newArrivals': 'New Arrivals',
