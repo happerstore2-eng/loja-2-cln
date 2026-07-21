@@ -473,5 +473,5 @@ const translations: Partial<Record<LangCode, Record<TranslationKeys, string>>> =
 };
 
 export function t(key: TranslationKeys, lang: LangCode): string {
-  return translations[lang]?.[key] || translations.en[key] || key;
+  return translations[lang]?.[key] || translations.en![key] || key;
 }
