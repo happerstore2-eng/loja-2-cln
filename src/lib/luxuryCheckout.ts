@@ -86,21 +86,27 @@ export async function buildLuxuryCheckoutUrl(
   qty: number,
   currency?: string,
   country?: string,
+  variantKey?: string, // e.g. size suffix "EU37" — resolves cfg.variants[`${productKey}:${variantKey}`]
 ): Promise<string> {
   const cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
-  const variantId = cfg.variants[productKey] || cfg.variants[legacyKey] || FALLBACK.variants[productKey] || FALLBACK.variants[legacyKey];
+  const suffixed = variantKey ? `${productKey}:${variantKey}` : null;
+  const suffixedLegacy = variantKey ? `${legacyKey}:${variantKey}` : null;
+  const variantId =
+    (suffixed && cfg.variants[suffixed]) ||
+    (suffixedLegacy && cfg.variants[suffixedLegacy]) ||
+    cfg.variants[productKey] ||
+    cfg.variants[legacyKey] ||
+    FALLBACK.variants[productKey] ||
+    FALLBACK.variants[legacyKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const params = new URLSearchParams();
   params.set('checkout', '');
   if (currency) params.set('currency', currency);
   if (country) {
-    // Shopify Markets: routes buyer to the correct market (country + currency + shipping)
     params.set('country', country.toUpperCase());
-    // Also prefill the shipping address country on the checkout form
     params.set('checkout[shipping_address][country_code]', country.toUpperCase());
   }
-  // URLSearchParams encodes '=' after 'checkout'; strip the empty value to keep "?checkout&..."
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
   return `https://${domain}/cart/${variantId}:${qty}?${qs}`;
 }

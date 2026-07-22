@@ -101,7 +101,8 @@ const YslHeelsBagPage = () => {
 
   const handleBuy = async () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const url = await buildLuxuryCheckoutUrl("ysl-heels-bag", qty, displayCurrency, countryCode);
+    const sizeKey = size.replace(/\s+/g, ""); // "EU 37" -> "EU37"
+    const url = await buildLuxuryCheckoutUrl("ysl-heels-bag", qty, displayCurrency, countryCode, sizeKey);
     window.location.href = url;
   };
 
