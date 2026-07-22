@@ -175,7 +175,7 @@ const YslHeelsBagPage = () => {
                 <Gift className="w-3.5 h-3.5" />
                 <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
               </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">Luxury Monogram Handbag</p>
+              <p className="font-serif text-base mt-0.5 leading-tight">YSL Handbag 5 à 7 Black</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
                 Complimentary with every pair — today only.
               </p>
