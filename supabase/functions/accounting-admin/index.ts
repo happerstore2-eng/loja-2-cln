@@ -286,6 +286,65 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    // ==== Sincroniza produtos dos pedidos → cria placeholders em product_costs ====
+    if (action === "sync_costs_from_orders") {
+      const days = Math.max(1, Math.min(365, Number(body.days || 90)));
+      const sinceIso = new Date(Date.now() - days * 86_400_000).toISOString();
+      const stores = await listStores();
+      const adminVariantMap = await loadAdminVariantMap(sb);
+
+      // product_id -> { title, qty }
+      const found = new Map<string, { title: string; qty: number }>();
+      const errors: any[] = [];
+      for (const store of stores) {
+        try {
+          const orders = await fetchAllOrders(store, sinceIso);
+          for (const o of orders) {
+            if (o.cancelled_at) continue;
+            for (const li of o.line_items || []) {
+              const pid = accountingProductId(li, adminVariantMap);
+              if (!pid) continue;
+              const title = accountingProductTitle(li, adminVariantMap) || `Product ${pid}`;
+              const cur = found.get(pid);
+              if (cur) { cur.qty += Number(li.quantity || 0); if (!cur.title && title) cur.title = title; }
+              else found.set(pid, { title, qty: Number(li.quantity || 0) });
+            }
+          }
+        } catch (e) {
+          errors.push({ store: store.id, error: String((e as Error).message) });
+        }
+      }
+
+      // Load existing costs to avoid overwriting cost values
+      const { data: existingRows } = await sb.from("product_costs").select("product_id,sku,product_title,name");
+      const existingByPid = new Map<string, any>();
+      for (const r of existingRows || []) {
+        if (r.product_id) existingByPid.set(String(r.product_id), r);
+      }
+
+      let created = 0;
+      let updated = 0;
+      for (const [pid, info] of found.entries()) {
+        const ex = existingByPid.get(pid);
+        if (ex) {
+          // Update title only if missing/blank; NEVER touch cost
+          if (!ex.product_title && !ex.name) {
+            const { error } = await sb.from("product_costs")
+              .update({ product_title: info.title, name: info.title })
+              .eq("product_id", pid);
+            if (!error) updated++;
+          }
+          continue;
+        }
+        const syntheticSku = `product-${pid}`;
+        const { error } = await sb.from("product_costs")
+          .insert({ sku: syntheticSku, product_id: pid, product_title: info.title, name: info.title, cost: 0 });
+        if (!error) created++;
+      }
+
+      return json({ ok: true, scanned_products: found.size, created, updated, errors });
+    }
+
     // ==== Ad spend CRUD (com date range) ====
     if (action === "list_ad_spend") {
       const from = String(body.from || "");
