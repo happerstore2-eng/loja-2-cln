@@ -52,7 +52,7 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
 
 const faqs = [
   { q: "What comes in the bundle?", a: "You receive the signature monogram heels PLUS a complimentary YSL Handbag 5 à 7 Black — both delivered in premium gift packaging." },
-  { q: "What sizes are available?", a: "Heels are available in EU 35–41. The handbag is a one-size shoulder silhouette that fits daily essentials." },
+  { q: "What sizes are available?", a: "Heels are available in US 5–11. The handbag is a one-size shoulder silhouette that fits daily essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What's your return policy?", a: "Free 30-day returns on the full bundle. If you're not in love, send it back for a full refund." },
   { q: "Is the handbag really free?", a: "Yes — the YSL Handbag 5 à 7 Black is included at no extra cost with every heel order today, while supplies last." },
@@ -71,11 +71,11 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const SIZES = ["EU 35", "EU 36", "EU 37", "EU 38", "EU 39", "EU 40", "EU 41"];
+const SIZES = ["US 5", "US 6", "US 7", "US 8", "US 9", "US 10", "US 11"];
 
 const YslHeelsBagPage = () => {
   const [active, setActive] = useState(0);
-  const [size, setSize] = useState("EU 37");
+  const [size, setSize] = useState("US 7");
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
