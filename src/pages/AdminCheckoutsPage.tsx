@@ -41,7 +41,11 @@ export default function AdminCheckoutsPage() {
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
   const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
-  const productKeys = [...LUXURY_PRODUCT_KEYS, ...adminKeys];
+  const YSL_SIZE_KEYS = ['EU35', 'EU36', 'EU37', 'EU38', 'EU39', 'EU40', 'EU41'].map((s) => ({
+    key: `ysl-heels-bag:${s}`,
+    label: `YSL Heels + Bag · ${s}`,
+  }));
+  const productKeys = [...LUXURY_PRODUCT_KEYS, ...YSL_SIZE_KEYS, ...adminKeys];
 
   useEffect(() => {
     supabase.functions.invoke('admin-products', {
