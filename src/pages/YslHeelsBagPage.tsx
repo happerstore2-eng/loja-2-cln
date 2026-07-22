@@ -134,9 +134,6 @@ const YslHeelsBagPage = () => {
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
-            <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-              -{Math.round(((COMPARE_USD - PRICE_USD) / COMPARE_USD) * 100)}% OFF
-            </span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
