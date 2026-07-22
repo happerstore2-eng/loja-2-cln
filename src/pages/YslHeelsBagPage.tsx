@@ -71,11 +71,11 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const SIZES = ["EU 35", "EU 36", "EU 37", "EU 38", "EU 39", "EU 40", "EU 41"];
+const SIZES = ["US 5", "US 6", "US 7", "US 8", "US 9", "US 10", "US 11"];
 
 const YslHeelsBagPage = () => {
   const [active, setActive] = useState(0);
-  const [size, setSize] = useState("EU 37");
+  const [size, setSize] = useState("US 7");
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
