@@ -34,7 +34,7 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
 };
 
 const faqs = [
-  { q: "What comes in the bundle?", a: "You receive the signature monogram heels PLUS a complimentary luxury monogram handbag — both delivered in premium gift packaging." },
+  { q: "What comes in the bundle?", a: "You receive the signature monogram heels PLUS a complimentary YSL Handbag 5 à 7 Black — both delivered in premium gift packaging." },
   { q: "What sizes are available?", a: "Heels are available in EU 35–41. The handbag is a one-size shoulder silhouette that fits daily essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What's your return policy?", a: "Free 30-day returns on the full bundle. If you're not in love, send it back for a full refund." },
@@ -229,7 +229,7 @@ const YslHeelsBagPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Elegant design. Timeless impact.</h3>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            A sculpted heel finished in polished patent, paired with a signature monogram handbag. Two icons — one unforgettable set. Wear it to dinner, wear it to work, wear it to be seen.
+            A sculpted heel finished in polished patent, paired with the YSL Handbag 5 à 7 Black. Two icons — one unforgettable set. Wear it to dinner, wear it to work, wear it to be seen.
           </p>
 
           <ul className="mt-6 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
