@@ -237,6 +237,36 @@ const Index = () => {
           </Link>
         </section>
 
+        {/* YSL HEELS + HANDBAG KIT PROMO */}
+        <section className="bg-black text-white">
+          <Link to="/ysl-heels-bag" className="block">
+            <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="relative aspect-square bg-neutral-900 overflow-hidden order-1 md:order-2">
+                <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className="w-full h-full object-contain" loading="lazy" />
+                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
+                  <Gift className="w-3 h-3" /> Free Handbag Included
+                </span>
+              </div>
+              <div className="text-center md:text-left order-2 md:order-1">
+                <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-3">Exclusive Kit</p>
+                <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-4">YSL Heels + Handbag</h2>
+                <p className="text-sm text-neutral-300 leading-relaxed mb-6 max-w-md md:max-w-none mx-auto">
+                  Step up in style with the signature monogram heels and receive the YSL Handbag 5 à 7 Black — complimentary with your kit.
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
+                  <span className="font-medium text-2xl">{fmt(349)}</span>
+                  <span className="text-neutral-500 line-through">{fmt(4900)}</span>
+                </div>
+                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
+                  Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </section>
+
+
+
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
