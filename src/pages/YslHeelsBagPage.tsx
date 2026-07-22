@@ -9,8 +9,8 @@ import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
-const PRICE_USD = 189;
-const COMPARE_USD = 349;
+const PRICE_USD = 349;
+const COMPARE_USD = 4900;
 
 const IMAGES = [heroAsset.url];
 
