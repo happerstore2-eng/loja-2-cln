@@ -274,7 +274,37 @@ const YslHeelsBagPage = () => {
             </div>
           </div>
 
+          {/* Featured photo reviews */}
+          <div className="grid sm:grid-cols-2 gap-4 mt-8">
+            {FEATURED_REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border overflow-hidden flex flex-col">
+                <div className="aspect-square overflow-hidden bg-neutral-100">
+                  <img src={r.image} alt={`${r.name} verified review`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-foreground text-background flex items-center justify-center text-xs font-bold">
+                        {r.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold leading-tight">{r.name}</p>
+                        <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  </div>
+                  <span className="inline-block text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
+
             {REVIEWS.map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
