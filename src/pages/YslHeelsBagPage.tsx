@@ -13,7 +13,7 @@ import review2 from "@/assets/ysl-heels-bag/reviews/review-2.png.asset.json";
 import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
 import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
 
-const PRICE_USD = 349;
+const PRICE_USD = 289;
 const COMPARE_USD = 4900;
 
 const IMAGES = [heroAsset.url];
