@@ -9,8 +9,8 @@ import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
-const PRICE_USD = 189;
-const COMPARE_USD = 349;
+const PRICE_USD = 349;
+const COMPARE_USD = 4900;
 
 const IMAGES = [heroAsset.url];
 
@@ -34,11 +34,11 @@ const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
 };
 
 const faqs = [
-  { q: "What comes in the bundle?", a: "You receive the signature monogram heels PLUS a complimentary luxury monogram handbag — both delivered in premium gift packaging." },
+  { q: "What comes in the bundle?", a: "You receive the signature monogram heels PLUS a complimentary YSL Handbag 5 à 7 Black — both delivered in premium gift packaging." },
   { q: "What sizes are available?", a: "Heels are available in EU 35–41. The handbag is a one-size shoulder silhouette that fits daily essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What's your return policy?", a: "Free 30-day returns on the full bundle. If you're not in love, send it back for a full refund." },
-  { q: "Is the handbag really free?", a: "Yes — the luxury handbag is included at no extra cost with every heel order today, while supplies last." },
+  { q: "Is the handbag really free?", a: "Yes — the YSL Handbag 5 à 7 Black is included at no extra cost with every heel order today, while supplies last." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -134,9 +134,6 @@ const YslHeelsBagPage = () => {
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
-            <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-              -{Math.round(((COMPARE_USD - PRICE_USD) / COMPARE_USD) * 100)}% OFF
-            </span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
@@ -178,7 +175,7 @@ const YslHeelsBagPage = () => {
                 <Gift className="w-3.5 h-3.5" />
                 <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
               </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">Luxury Monogram Handbag</p>
+              <p className="font-serif text-base mt-0.5 leading-tight">YSL Handbag 5 à 7 Black</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
                 Complimentary with every pair — today only.
               </p>
@@ -232,7 +229,7 @@ const YslHeelsBagPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Elegant design. Timeless impact.</h3>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            A sculpted heel finished in polished patent, paired with a signature monogram handbag. Two icons — one unforgettable set. Wear it to dinner, wear it to work, wear it to be seen.
+            A sculpted heel finished in polished patent, paired with the YSL Handbag 5 à 7 Black. Two icons — one unforgettable set. Wear it to dinner, wear it to work, wear it to be seen.
           </p>
 
           <ul className="mt-6 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
@@ -306,7 +303,7 @@ const YslHeelsBagPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Bundle</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Step up in style<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Free luxury handbag with every pair, while supplies last.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">YSL Handbag 5 à 7 Black included with every pair, while supplies last.</p>
           <button
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
