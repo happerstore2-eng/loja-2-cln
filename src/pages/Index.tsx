@@ -38,6 +38,7 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json";
+import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
