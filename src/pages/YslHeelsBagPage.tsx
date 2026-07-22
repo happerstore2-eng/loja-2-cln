@@ -38,7 +38,7 @@ const faqs = [
   { q: "What sizes are available?", a: "Heels are available in EU 35–41. The handbag is a one-size shoulder silhouette that fits daily essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
   { q: "What's your return policy?", a: "Free 30-day returns on the full bundle. If you're not in love, send it back for a full refund." },
-  { q: "Is the handbag really free?", a: "Yes — the luxury handbag is included at no extra cost with every heel order today, while supplies last." },
+  { q: "Is the handbag really free?", a: "Yes — the YSL Handbag 5 à 7 Black is included at no extra cost with every heel order today, while supplies last." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -303,7 +303,7 @@ const YslHeelsBagPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Bundle</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Step up in style<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Free luxury handbag with every pair, while supplies last.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">YSL Handbag 5 à 7 Black included with every pair, while supplies last.</p>
           <button
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
