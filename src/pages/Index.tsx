@@ -38,6 +38,7 @@ import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json";
+import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 
 /* ============================ CATEGORY TILES ============================ */
@@ -58,6 +59,7 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
   { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
+  { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-heels-bag", key: "ysl-heels-bag", contain: true },
 ];
 
 /* ============================ ADD TO CART BUTTON ============================ */
@@ -234,6 +236,36 @@ const Index = () => {
             </div>
           </Link>
         </section>
+
+        {/* YSL HEELS + HANDBAG KIT PROMO */}
+        <section className="bg-black text-white">
+          <Link to="/ysl-heels-bag" className="block">
+            <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="relative aspect-square bg-neutral-900 overflow-hidden order-1 md:order-2">
+                <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className="w-full h-full object-contain" loading="lazy" />
+                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
+                  <Gift className="w-3 h-3" /> Free Handbag Included
+                </span>
+              </div>
+              <div className="text-center md:text-left order-2 md:order-1">
+                <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-3">Exclusive Kit</p>
+                <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-4">YSL Heels + Handbag</h2>
+                <p className="text-sm text-neutral-300 leading-relaxed mb-6 max-w-md md:max-w-none mx-auto">
+                  Step up in style with the signature monogram heels and receive the YSL Handbag 5 à 7 Black — complimentary with your kit.
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
+                  <span className="font-medium text-2xl">{fmt(349)}</span>
+                  <span className="text-neutral-500 line-through">{fmt(4900)}</span>
+                </div>
+                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
+                  Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </section>
+
+
 
         {/* FEATURED BAGS */}
         <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
