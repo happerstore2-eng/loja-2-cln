@@ -165,6 +165,16 @@ export default function AdminAccountingPage() {
       refresh();
     } catch (e: any) { toast.error(e.message); }
   };
+  const syncCostsFromOrders = async () => {
+    if (!confirm("Buscar todos os produtos dos pedidos (últimos 90 dias) e adicionar à tabela de custos?")) return;
+    try {
+      setLoading(true);
+      const r = await call(pwd, { action: "sync_costs_from_orders", days: 90 });
+      toast.success(`Sincronizado: ${r.created} novos, ${r.updated} atualizados (${r.scanned_products} produtos)`);
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
+    finally { setLoading(false); }
+  };
   const saveAd = async () => {
     if (!adForm.start_date || !adForm.end_date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
     if (adForm.end_date < adForm.start_date) return toast.error("Data final deve ser >= inicial");
