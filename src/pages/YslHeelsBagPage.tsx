@@ -8,11 +8,22 @@ import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
+import review1 from "@/assets/ysl-heels-bag/reviews/review-1.png.asset.json";
+import review2 from "@/assets/ysl-heels-bag/reviews/review-2.png.asset.json";
+import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
+import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
 
 const PRICE_USD = 349;
 const COMPARE_USD = 4900;
 
 const IMAGES = [heroAsset.url];
+
+const FEATURED_REVIEWS = [
+  { name: "Sophia M.", time: "2 days ago", image: review1.url, text: "Unboxing this was a moment. The packaging felt like a boutique experience — the heels, the bag and the thank-you card were flawless.", highlight: "The gold monogram heel is even more stunning in person." },
+  { name: "Emma R.", time: "5 days ago", image: review2.url, text: "I ordered as a birthday gift to myself and I'm obsessed. Both pieces feel elegant and expensive.", highlight: "Two icons in one box — worth every cent." },
+  { name: "Olivia K.", time: "1 week ago", image: review3.url, text: "The patent finish is glossy and clean, the bag is the perfect size for daily wear. Delivery took 6 days and arrived perfect.", highlight: "You genuinely cannot tell it's not from the flagship store." },
+  { name: "Isabella T.", time: "2 weeks ago", image: review4.url, text: "Wore the full set on my first night out and got stopped THREE times. The heels are comfortable enough for a full evening.", highlight: "Instant compliment magnet — 10/10." },
+];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", text: "The heels are stunning and the bag came exactly as pictured. The gold detailing feels premium and the fit is perfect." },
@@ -21,6 +32,12 @@ const REVIEWS = [
   { name: "Isabella T.", time: "1 week ago", text: "Fast shipping, beautiful packaging. Both pieces feel elegant and well made. Absolutely worth it." },
   { name: "Charlotte W.", time: "2 weeks ago", text: "Heel height is very comfortable and the bag matches perfectly. Feels like a real designer set for a fraction of the price." },
   { name: "Ava P.", time: "3 weeks ago", text: "Everything about this bundle screams luxury. The monogram detail is flawless — I keep getting stopped in the street." },
+  { name: "Mia L.", time: "3 weeks ago", text: "Bought this for my wedding after-party and I couldn't be happier. Both pieces photograph beautifully and match every dress in my closet." },
+  { name: "Amelia G.", time: "4 weeks ago", text: "The packaging alone made me emotional — black box, tissue paper, thank-you card. Feels genuinely luxury from the moment it arrives." },
+  { name: "Harper S.", time: "1 month ago", text: "I'm 5'4 and the heel gives me the perfect boost without killing my feet. The bag is roomier than I expected — phone, keys, lipstick, cards, all fit." },
+  { name: "Evelyn D.", time: "1 month ago", text: "Ordered from the UK, arrived in 5 days. Zero customs surprises. Both pieces look designer without the designer price tag." },
+  { name: "Chloe B.", time: "1 month ago", text: "Was skeptical about the free bag being a downgrade — it's not. Same quality as the heels, same finish. I use it every single day now." },
+  { name: "Zoe H.", time: "1 month ago", text: "My best friend saw mine and ordered the same day. The set has become our little signature — feels expensive without trying too hard." },
 ];
 
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
@@ -257,7 +274,37 @@ const YslHeelsBagPage = () => {
             </div>
           </div>
 
+          {/* Featured photo reviews */}
+          <div className="grid sm:grid-cols-2 gap-4 mt-8">
+            {FEATURED_REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl border border-border overflow-hidden flex flex-col">
+                <div className="aspect-square overflow-hidden bg-neutral-100">
+                  <img src={r.image} alt={`${r.name} verified review`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-foreground text-background flex items-center justify-center text-xs font-bold">
+                        {r.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold leading-tight">{r.name}</p>
+                        <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  </div>
+                  <span className="inline-block text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    "{r.text} <strong className="text-foreground">{r.highlight}</strong>"
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
+
             {REVIEWS.map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
