@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
+import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
+import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
