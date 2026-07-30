@@ -13,6 +13,12 @@ import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
 
 
+const EDIT = [
+  { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
+  { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
+  { title: "Timeless By Design", text: "Neutral palettes and clean lines — pieces made to outlive a season." },
+];
+
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
   const currency = useLiveCurrency();
