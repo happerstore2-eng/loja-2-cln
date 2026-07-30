@@ -102,9 +102,36 @@ const BagsCollectionPage = () => {
             ))}
           </div>
         </section>
+
+        {/* THREE PILLARS */}
+        <section className="container mx-auto px-6 lg:px-10 py-20">
+          <div className="grid md:grid-cols-3 gap-10 md:gap-16">
+            {EDIT.map((e) => (
+              <div key={e.title}>
+                <div className="w-8 h-px bg-black mb-5" />
+                <h3 className="font-serif text-xl mb-3 tracking-tight">{e.title}</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">{e.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section className="bg-black text-white">
+          <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
+            <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
+            <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
+            <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
+            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
+              Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </section>
       </main>
 
+      <LuxuryInstagramSection />
       <MaisonFooter />
+
 </div>
   );
 };
