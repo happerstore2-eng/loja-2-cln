@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
+import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
+import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -9,6 +12,12 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
 
+
+const EDIT = [
+  { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
+  { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
+  { title: "Timeless By Design", text: "Neutral palettes and clean lines — pieces made to outlive a season." },
+];
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
@@ -38,6 +47,25 @@ const BagsCollectionPage = () => {
       <MaisonHeader />
 
       <main>
+        {/* HERO */}
+        <section className="relative">
+          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
+            <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
+          </Link>
+        </section>
+
+        {/* PROMO — GIFT */}
+        <section className="bg-black text-white">
+          <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
+            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> On Your Second Bag — Receive an Exclusive Gift
+            </span>
+          </div>
+        </section>
+
+        {/* LUXURY BRANDS MARQUEE */}
+        <LuxuryBrandsMarquee />
+
         <section className="container mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
           <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Collection</p>
           <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-4">All Bags</h1>
@@ -80,9 +108,36 @@ const BagsCollectionPage = () => {
             ))}
           </div>
         </section>
+
+        {/* THREE PILLARS */}
+        <section className="container mx-auto px-6 lg:px-10 py-20">
+          <div className="grid md:grid-cols-3 gap-10 md:gap-16">
+            {EDIT.map((e) => (
+              <div key={e.title}>
+                <div className="w-8 h-px bg-black mb-5" />
+                <h3 className="font-serif text-xl mb-3 tracking-tight">{e.title}</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">{e.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section className="bg-black text-white">
+          <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
+            <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
+            <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
+            <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
+            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
+              Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </section>
       </main>
 
+      <LuxuryInstagramSection />
       <MaisonFooter />
+
 </div>
   );
 };
