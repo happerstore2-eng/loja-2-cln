@@ -61,18 +61,16 @@ const BagsCollectionPage = () => {
       <MaisonHeader />
 
       <main>
-        {/* HERO — main collection banner */}
+        {/* HERO — main collection banner (no link) */}
         <section className="relative">
-          <Link to="/ysl-heels-bag" className="block w-full cursor-pointer">
-            <img
-              src={collectionHeroBanner.url}
-              alt="Panthari Last Pieces. Factory Pricing. Limited availability on luxury bags and heels."
-              className="w-full h-auto object-cover"
-              width={1920}
-              height={800}
-              loading="eager"
-            />
-          </Link>
+          <img
+            src={collectionHeroBanner.url}
+            alt="Panthari Last Pieces. Factory Pricing. Limited availability on luxury bags and heels."
+            className="w-full h-auto object-cover"
+            width={1920}
+            height={800}
+            loading="eager"
+          />
         </section>
 
         {/* PROMO — GIFT */}
