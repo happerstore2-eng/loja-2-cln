@@ -6,6 +6,7 @@ import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } fr
 import { useLocaleStore } from '@/stores/localeStore';
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
+import giftBox from '@/assets/gift/gift-box.png.asset.json';
 
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
@@ -109,6 +110,7 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
+                const brand = LUXURY_BAGS.find((b) => b.key === i.key)?.brand ?? 'Panthari';
                 return (
 
                   <li key={i.key} className="flex gap-4 px-5 py-5">
@@ -118,7 +120,7 @@ export const LuxuryCartDrawer = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-3 mb-1">
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">Panthari</p>
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">{brand}</p>
                           <p className="font-serif text-sm leading-tight">{i.name}</p>
                         </div>
                         <button
@@ -161,8 +163,8 @@ export const LuxuryCartDrawer = () => {
               })}
               {itemCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200">
-                    <Gift className="w-8 h-8 text-green-700" strokeWidth={1.2} />
+                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                    <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
