@@ -115,6 +115,8 @@ export async function buildLuxuryCheckoutUrl(
   currency?: string,
   country?: string,
   variantKey?: string, // e.g. size suffix "US7" — resolves cfg.variants[`${productKey}:${variantKey}`]
+  /** Extra product keys appended to the same checkout (e.g. the exclusive gift). */
+  extraKeys?: string[],
 ): Promise<string> {
   let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
@@ -150,7 +152,14 @@ export async function buildLuxuryCheckoutUrl(
     params.set('checkout[shipping_address][country_code]', country.toUpperCase());
   }
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
-  return `https://${domain}/cart/${variantId}:${qty}?${qs}`;
+
+  const lines = [`${variantId}:${qty}`];
+  for (const extra of extraKeys ?? []) {
+    const id = cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra];
+    if (id) lines.push(`${id}:1`);
+  }
+
+  return `https://${domain}/cart/${lines.join(',')}?${qs}`;
 
 }
 

@@ -5,7 +5,7 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildLuxuryCheckoutUrl, GIFT_KEY } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
@@ -133,7 +133,8 @@ const Chanel25MiniPage = () => {
 
   const handleBuy = async () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode);
+    // Always ships with the exclusive gift variant attached to the checkout.
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode, undefined, [GIFT_KEY]);
     window.location.href = url;
   };
 
