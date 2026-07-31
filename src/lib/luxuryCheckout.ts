@@ -5,6 +5,9 @@ import { supabase } from '@/integrations/supabase/client';
 export type LuxuryProductKey = string;
 
 
+/** Variant of the free gift unlocked when the customer buys 2+ bags. */
+export const GIFT_KEY = 'gift-exclusive';
+
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
@@ -16,7 +19,9 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
   { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
+  { key: GIFT_KEY, label: '🎁 Brinde exclusivo (2+ bolsas)' },
 ];
+
 
 type ActiveConfig = {
   id: string;
