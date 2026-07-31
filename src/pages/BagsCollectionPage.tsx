@@ -13,6 +13,8 @@ import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
 
 const EXCLUDED_BAG_KEYS = new Set(['chanel-25-mini-kit', 'ysl-heels-bag']);
+
+const EDIT = [
   { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
   { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
   { title: "Timeless By Design", text: "Neutral palettes and clean lines — pieces made to outlive a season." },
