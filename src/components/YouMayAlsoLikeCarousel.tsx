@@ -18,7 +18,8 @@ export const YouMayAlsoLikeCarousel = ({
   eyebrow = "Discover more",
 }: Props) => {
   const currency = useLiveCurrency();
-  const bags = LUXURY_BAGS.filter((b) => b.key !== excludeKey);
+  // Always show the full bag catalog — including the one being viewed.
+  const bags = LUXURY_BAGS;
   const scrollId = "you-may-also-like-scroll";
 
   return (
