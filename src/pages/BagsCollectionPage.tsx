@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
+import collectionHeroBanner from "@/assets/collection-hero-banner.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -61,10 +61,17 @@ const BagsCollectionPage = () => {
       <MaisonHeader />
 
       <main>
-        {/* HERO */}
+        {/* HERO — main collection banner */}
         <section className="relative">
-          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
-            <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
+          <Link to="/ysl-heels-bag" className="block w-full cursor-pointer">
+            <img
+              src={collectionHeroBanner.url}
+              alt="Panthari Last Pieces. Factory Pricing. Limited availability on luxury bags and heels."
+              className="w-full h-auto object-cover"
+              width={1920}
+              height={800}
+              loading="eager"
+            />
           </Link>
         </section>
 
