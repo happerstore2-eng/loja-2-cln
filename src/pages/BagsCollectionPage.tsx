@@ -12,6 +12,8 @@ import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
 
+const EXCLUDED_BAG_KEYS = new Set(['chanel-25-mini-kit', 'ysl-heels-bag']);
+
 const EDIT = [
   { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
   { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
@@ -44,7 +46,7 @@ const BagsCollectionPage = () => {
     if (isChanelA && !isChanelB) return -1;
     if (!isChanelA && isChanelB) return 1;
     return a.name.localeCompare(b.name);
-  });
+  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)));
 
 
   return (
