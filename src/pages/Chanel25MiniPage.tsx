@@ -131,11 +131,17 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleBuy = async () => {
-    const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
-    // Always ships with the exclusive gift variant attached to the checkout.
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode, undefined, [GIFT_KEY]);
-    window.location.href = url;
+  const handleBuy = () => {
+    const add = useLuxuryCart.getState().addItem;
+    for (let i = 0; i < qty; i++) {
+      add({
+        key: 'chanel-25-mini',
+        name: 'CHANEL 25 Mini Bag',
+        image: bagMain.url,
+        price: PRICE_USD,
+        compare: Math.round(PRICE_USD * 1.45),
+      });
+    }
   };
 
   return (
