@@ -142,12 +142,14 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
+                const isChanelKit = i.key === 'chanel-25-mini-kit';
+                const catalog = LUXURY_BAGS.find((b) => b.key === (isChanelKit ? 'chanel-25-mini' : i.key));
                 const brand = catalog?.brand ?? resolveBrand(i.name);
                 const image = catalog?.image ?? i.image;
+                const displayName = isChanelKit ? 'Chanel 25 Mini - Black' : i.name;
                 return (
-
-                  <li key={i.key} className="flex gap-4 px-5 py-5">
+                  <div key={i.key} className="contents">
+                  <li className="flex gap-4 px-5 py-5">
                     <div className={`w-16 h-20 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
                       <img src={image} alt={i.name} className={`w-full h-full ${catalog?.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND}`} />
                     </div>
