@@ -110,6 +110,7 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
+                const brand = LUXURY_BAGS.find((b) => b.key === i.key)?.brand ?? 'Panthari';
                 return (
 
                   <li key={i.key} className="flex gap-4 px-5 py-5">
@@ -119,7 +120,7 @@ export const LuxuryCartDrawer = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-3 mb-1">
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">Panthari</p>
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">{brand}</p>
                           <p className="font-serif text-sm leading-tight">{i.name}</p>
                         </div>
                         <button
