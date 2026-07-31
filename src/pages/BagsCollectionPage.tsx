@@ -39,7 +39,13 @@ const BagsCollectionPage = () => {
       imageClass: undefined as string | undefined,
     })),
     ...applyAdminOverrides(LUXURY_BAGS, adminBags),
-  ];
+  ].sort((a, b) => {
+    const isChanelA = /chanel/i.test(a.brand);
+    const isChanelB = /chanel/i.test(b.brand);
+    if (isChanelA && !isChanelB) return -1;
+    if (!isChanelA && isChanelB) return 1;
+    return a.name.localeCompare(b.name);
+  });
 
 
   return (
