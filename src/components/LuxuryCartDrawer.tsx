@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY } from '@/lib/luxuryCheckout';
+import { useAllBags } from '@/hooks/useAllBags';
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
@@ -37,6 +38,7 @@ const resolveBrand = (name: string) => {
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
+  const allBags = useAllBags();
   const currency = useLiveCurrency();
   const country = useLocaleStore((s) => s.country);
   const info = currencies[currency];
@@ -51,7 +53,7 @@ export const LuxuryCartDrawer = () => {
 
   const inCartKeys = new Set(items.map((i) => i.key));
   // Every bag stays visible in the carousel, even the ones already in the cart.
-  const upsells = LUXURY_BAGS;
+  const upsells = allBags;
 
   const handleCheckout = async () => {
     if (items.length === 0) return;

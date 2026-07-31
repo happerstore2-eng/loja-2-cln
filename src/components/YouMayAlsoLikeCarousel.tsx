@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from "@/lib/luxuryBagsCatalog";
+import { DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
+import { useAllBags } from "@/hooks/useAllBags";
 import { formatPrice } from "@/lib/currency";
 import type { LuxuryProductKey } from "@/lib/luxuryCheckout";
 
@@ -18,8 +19,8 @@ export const YouMayAlsoLikeCarousel = ({
   eyebrow = "Discover more",
 }: Props) => {
   const currency = useLiveCurrency();
-  // Always show the full bag catalog — including the one being viewed.
-  const bags = LUXURY_BAGS;
+  // Always show the full catalog (static + dashboard products).
+  const bags = useAllBags();
   const scrollId = "you-may-also-like-scroll";
 
   return (
