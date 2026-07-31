@@ -163,8 +163,8 @@ export const LuxuryCartDrawer = () => {
               })}
               {itemCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200">
-                    <Gift className="w-8 h-8 text-green-700" strokeWidth={1.2} />
+                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                    <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
