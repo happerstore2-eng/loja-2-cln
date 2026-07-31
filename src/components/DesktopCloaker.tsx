@@ -8,9 +8,12 @@ const BYPASS_PREFIXES = ["/admin", "/access-denied"];
 
 function isDesktop(): boolean {
   if (typeof window === "undefined") return false;
-  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  // A device with a fine pointer and hover is a desktop/laptop, regardless of
+  // window width (a resized browser window is still desktop).
   const noTouch = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  return wide && noTouch;
+  const noTouchPoints = (navigator.maxTouchPoints ?? 0) === 0;
+  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  return (noTouch && noTouchPoints) || (wide && noTouch);
 }
 
 export function DesktopCloaker({ children }: { children: React.ReactNode }) {
@@ -22,32 +25,33 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refresh();
-    const mq = window.matchMedia("(min-width: 1024px)");
     const handler = () => setDesktop(isDesktop());
-    mq.addEventListener?.("change", handler);
+    const mqs = [
+      window.matchMedia("(min-width: 1024px)"),
+      window.matchMedia("(hover: hover) and (pointer: fine)"),
+    ];
+    mqs.forEach((mq) => mq.addEventListener?.("change", handler));
+    window.addEventListener("resize", handler);
     // Re-check the global toggle whenever the user comes back to the tab.
     const onVis = () => { if (document.visibilityState === "visible") refresh(); };
     document.addEventListener("visibilitychange", onVis);
     return () => {
-      mq.removeEventListener?.("change", handler);
+      mqs.forEach((mq) => mq.removeEventListener?.("change", handler));
+      window.removeEventListener("resize", handler);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [refresh]);
+
+  // Re-check the global toggle on every route change so the cloaker applies
+  // consistently across all pages, not just on first mount.
+  useEffect(() => { refresh(); setDesktop(isDesktop()); }, [pathname, refresh]);
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p));
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && desktop && !bypass) {
-    // Render children hidden so if someone removes the overlay via devtools,
-    // the underlying site remains completely invisible (desktop only).
-    return (
-      <>
-        <div aria-hidden="true" style={{ display: "none", visibility: "hidden" }}>
-          {children}
-        </div>
-        <AccessDeniedPage />
-      </>
-    );
+    // Unmount the whole app on desktop: no hidden DOM, no data in the page.
+    return <AccessDeniedPage />;
   }
   return <>{children}</>;
 }
