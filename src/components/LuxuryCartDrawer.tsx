@@ -157,7 +157,7 @@ export const LuxuryCartDrawer = () => {
                       <div className="flex justify-between gap-3 mb-1">
                         <div className="min-w-0">
                           <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">{brand}</p>
-                          <p className="font-serif text-sm leading-tight">{i.name}</p>
+                          <p className="font-serif text-sm leading-tight">{displayName}</p>
                         </div>
                         <button
                           onClick={() => removeItem(i.key)}
