@@ -229,9 +229,16 @@ const Index = () => {
                   <span className="font-medium text-2xl">{fmt(249)}</span>
                   <span className="text-neutral-400 line-through">{fmt(6900)}</span>
                 </div>
-                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
-                  Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
-                </span>
+                <AddToCartButton
+                  productKey="chanel-25-mini"
+                  name="CHANEL 25 Mini Bag"
+                  image={chanelKitBag.url}
+                  price={249}
+                  compare={6900}
+                  label="Add to Cart"
+                  className="px-9 py-4 text-[11px] tracking-[0.3em]"
+                />
+                <span className="sr-only">Shop the Kit</span>
               </div>
             </div>
           </Link>
