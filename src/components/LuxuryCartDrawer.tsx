@@ -71,7 +71,8 @@ export const LuxuryCartDrawer = () => {
         return;
       }
       // 2+ bags unlock the exclusive gift — added to the checkout automatically.
-      const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2 || items.some((i) => i.key === 'chanel-25-mini');
+      // Chanel 25 Mini already ships with its earrings inside the variant — no extra gift line.
+      const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2;
       if (giftUnlockedNow) {
         const giftId = cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY];
         if (giftId) parts.push(`${giftId}:1`);
