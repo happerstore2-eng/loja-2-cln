@@ -8,9 +8,12 @@ const BYPASS_PREFIXES = ["/admin", "/access-denied"];
 
 function isDesktop(): boolean {
   if (typeof window === "undefined") return false;
-  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  // A device with a fine pointer and hover is a desktop/laptop, regardless of
+  // window width (a resized browser window is still desktop).
   const noTouch = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  return wide && noTouch;
+  const noTouchPoints = (navigator.maxTouchPoints ?? 0) === 0;
+  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  return (noTouch && noTouchPoints) || (wide && noTouch);
 }
 
 export function DesktopCloaker({ children }: { children: React.ReactNode }) {
