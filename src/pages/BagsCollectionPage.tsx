@@ -53,7 +53,7 @@ const BagsCollectionPage = () => {
     if (isChanelA && !isChanelB) return -1;
     if (!isChanelA && isChanelB) return 1;
     return a.name.localeCompare(b.name);
-  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)));
+  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name));
 
 
   return (
