@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
+import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 import { Link } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -166,7 +166,7 @@ const Index = () => {
   const fmt = (usd: number) => formatPrice(usd, currency);
   const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
   useEffect(() => {
-    fetchAdminProductsPublic().then(setAdminBags);
+    fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const mergedBags = [
     ...adminBags.map((p) => ({
@@ -286,8 +286,8 @@ const Index = () => {
             {mergedBags.map((b) => (
               <div key={b.name} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
-                    <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
+                  <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
+                    <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
                     <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>

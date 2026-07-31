@@ -152,7 +152,7 @@ export default function ShopProductPage() {
               <img
                 src={images[active]}
                 alt={product.title}
-                className="w-full h-full object-contain p-1 sm:p-3"
+                className="w-full h-full object-contain p-1 sm:p-3 mix-blend-multiply"
               />
             ) : (
               <div className="w-full h-full grid place-items-center text-neutral-400 text-xs">No image</div>
@@ -168,7 +168,7 @@ export default function ShopProductPage() {
                     active === i ? "border-foreground" : "border-transparent"
                   }`}
                 >
-                  <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
+                  <img src={src} alt="" className="w-full h-full object-contain p-0.5 mix-blend-multiply" />
                 </button>
               ))}
             </div>

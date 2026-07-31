@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
+import { BAG_SURFACE, BAG_IMAGE_BLEND, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
@@ -39,14 +40,14 @@ export function AdminProductsHomeGrid() {
           <div key={p.id} className="group">
             <Link
               to={`/shop/${p.handle}`}
-              className="block aspect-[4/5] bg-neutral-100 rounded-2xl overflow-hidden mb-3"
+              className={`block aspect-[4/5] ${BAG_SURFACE} rounded-2xl overflow-hidden mb-3 flex items-center justify-center`}
             >
               {p.images[0] ? (
                 <img
                   src={p.images[0]}
                   alt={p.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full ${DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`}
                 />
               ) : (
                 <div className="w-full h-full grid place-items-center text-neutral-400 text-xs">

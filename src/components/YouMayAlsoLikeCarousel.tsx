@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
@@ -59,12 +59,12 @@ export const YouMayAlsoLikeCarousel = ({
             to={b.href}
             className="snap-start shrink-0 w-[180px] sm:w-[220px] group"
           >
-            <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
+            <div className={`aspect-square ${BAG_SURFACE} rounded-2xl overflow-hidden flex items-center justify-center`}>
               <img
                 src={b.image}
                 alt={b.name}
                 loading="lazy"
-                className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} transition-transform duration-500 group-hover:scale-105`}
+                className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} transition-transform duration-500 group-hover:scale-105`}
               />
             </div>
             <p className="font-serif text-sm sm:text-base leading-tight mt-3 line-clamp-2 min-h-[2.5rem]">
