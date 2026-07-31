@@ -152,7 +152,14 @@ export async function buildLuxuryCheckoutUrl(
     params.set('checkout[shipping_address][country_code]', country.toUpperCase());
   }
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
-  return `https://${domain}/cart/${variantId}:${qty}?${qs}`;
+
+  const lines = [`${variantId}:${qty}`];
+  for (const extra of extraKeys ?? []) {
+    const id = cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra];
+    if (id) lines.push(`${id}:1`);
+  }
+
+  return `https://${domain}/cart/${lines.join(',')}?${qs}`;
 
 }
 
