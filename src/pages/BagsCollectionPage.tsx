@@ -28,7 +28,7 @@ const BagsCollectionPage = () => {
     fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const merged = [
-    ...adminBags.map((p) => ({
+    ...adminOnlyProducts(adminBags, LUXURY_BAGS).map((p) => ({
       key: `admin:${p.handle}` as any,
       name: p.title,
       brand: p.vendor || "Panthari",
