@@ -91,13 +91,24 @@ function collectTextNodes(root: Node): Pending[] {
   return out;
 }
 
-function applyTranslation(node: Text, lang: Lang, translated: string) {
+/** Strips bidi control chars that can flip text alignment to the right. */
+function sanitize(text: string): string {
+  return text.replace(/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g, "").trim();
+}
+
+function applyTranslation(node: Text, lang: Lang, translatedRaw: string) {
+  const translated = sanitize(translatedRaw);
   const original = originals.get(node) ?? node.nodeValue ?? "";
   // preserve leading/trailing whitespace of the original
   const leading = original.match(/^\s*/)?.[0] ?? "";
   const trailing = original.match(/\s*$/)?.[0] ?? "";
   node.nodeValue = `${leading}${translated}${trailing}`;
   processed.add(node);
+  // Keep the layout direction stable — never let the browser infer RTL.
+  const parent = node.parentElement;
+  if (parent && parent.getAttribute("dir") && parent.getAttribute("dir") !== "ltr") {
+    parent.setAttribute("dir", "ltr");
+  }
   if (!cache[lang]) cache[lang] = {};
   cache[lang][original.trim()] = translated;
 }
