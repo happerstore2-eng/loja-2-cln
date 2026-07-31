@@ -86,24 +86,61 @@ export function invalidateLuxuryCheckoutCache() {
   cache = null;
 }
 
+/**
+ * Finds a checkout store that actually has a variant id for `key`.
+ * Prefers the active store; falls back to any other configured store
+ * (used when e.g. only one store has every YSL shoe size registered).
+ */
+export async function getConfigForVariant(key: string): Promise<ActiveConfig | null> {
+  try {
+    const { data, error } = await supabase.rpc('get_checkout_config_for_variant', { _key: key });
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) return null;
+    return {
+      id: row.id,
+      name: row.name,
+      domain: row.domain,
+      variants: (row.variants as Record<string, string>) || {},
+    };
+  } catch (e) {
+    console.warn('[luxuryCheckout] variant lookup failed:', e);
+    return null;
+  }
+}
+
 export async function buildLuxuryCheckoutUrl(
   productKey: LuxuryProductKey,
   qty: number,
   currency?: string,
   country?: string,
-  variantKey?: string, // e.g. size suffix "EU37" — resolves cfg.variants[`${productKey}:${variantKey}`]
+  variantKey?: string, // e.g. size suffix "US7" — resolves cfg.variants[`${productKey}:${variantKey}`]
 ): Promise<string> {
-  const cfg = await getActiveLuxuryConfig();
+  let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
   const suffixed = variantKey ? `${productKey}:${variantKey}` : null;
   const suffixedLegacy = variantKey ? `${legacyKey}:${variantKey}` : null;
-  const variantId =
-    (suffixed && cfg.variants[suffixed]) ||
-    (suffixedLegacy && cfg.variants[suffixedLegacy]) ||
-    cfg.variants[productKey] ||
-    cfg.variants[legacyKey] ||
-    FALLBACK.variants[productKey] ||
-    FALLBACK.variants[legacyKey];
+  const pick = (c: ActiveConfig) =>
+    (suffixed && c.variants[suffixed]) ||
+    (suffixedLegacy && c.variants[suffixedLegacy]) ||
+    c.variants[productKey] ||
+    c.variants[legacyKey];
+
+  let variantId = pick(cfg);
+
+  // The active store may not carry this exact size/product — use one that does.
+  if (!variantId) {
+    for (const k of [suffixed, suffixedLegacy, productKey, legacyKey].filter(Boolean) as string[]) {
+      const alt = await getConfigForVariant(k);
+      if (alt) {
+        cfg = alt;
+        variantId = pick(alt);
+        break;
+      }
+    }
+  }
+
+  variantId = variantId || FALLBACK.variants[productKey] || FALLBACK.variants[legacyKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const params = new URLSearchParams();
   params.set('checkout', '');
@@ -114,5 +151,6 @@ export async function buildLuxuryCheckoutUrl(
   }
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
   return `https://${domain}/cart/${variantId}:${qty}?${qs}`;
+
 }
 
