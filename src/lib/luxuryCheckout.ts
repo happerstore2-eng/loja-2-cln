@@ -115,6 +115,8 @@ export async function buildLuxuryCheckoutUrl(
   currency?: string,
   country?: string,
   variantKey?: string, // e.g. size suffix "US7" — resolves cfg.variants[`${productKey}:${variantKey}`]
+  /** Extra product keys appended to the same checkout (e.g. the exclusive gift). */
+  extraKeys?: string[],
 ): Promise<string> {
   let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
