@@ -45,7 +45,20 @@ export default function AdminCheckoutsPage() {
     key: `ysl-heels-bag:${s}`,
     label: `YSL Heels + Bag · ${s}`,
   }));
-  const productKeys = [...LUXURY_PRODUCT_KEYS, ...YSL_SIZE_KEYS, ...adminKeys];
+  // Bolsas estáticas já têm chave própria (ex.: `lv-neverfull-gm`). Ao cadastrá-las
+  // em admin_products elas voltavam como `admin:lv-neverfull-gm`, duplicando o campo.
+  const existingKeys = new Set([
+    ...LUXURY_PRODUCT_KEYS.map((p) => p.key),
+    ...YSL_SIZE_KEYS.map((p) => p.key),
+  ]);
+  const productKeys = [
+    ...LUXURY_PRODUCT_KEYS,
+    ...YSL_SIZE_KEYS,
+    ...adminKeys.filter((p) => {
+      const handle = p.key.replace(/^admin:/, '');
+      return !existingKeys.has(handle) && !existingKeys.has(p.key);
+    }),
+  ];
 
   useEffect(() => {
     supabase.functions.invoke('admin-products', {
