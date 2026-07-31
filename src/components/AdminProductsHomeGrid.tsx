@@ -40,7 +40,7 @@ export function AdminProductsHomeGrid() {
           <div key={p.id} className="group">
             <Link
               to={`/shop/${p.handle}`}
-              className={`block aspect-[4/5] ${BAG_SURFACE} rounded-2xl overflow-hidden mb-3 flex items-center justify-center`}
+              className={`block aspect-square ${BAG_SURFACE} rounded-2xl overflow-hidden mb-4 flex items-center justify-center`}
             >
               {p.images[0] ? (
                 <img
