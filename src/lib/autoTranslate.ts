@@ -7,7 +7,7 @@
 
 import { supabase } from "@/integrations/supabase/client";
 
-const CACHE_KEY = "panthari-i18n-cache-v1";
+const CACHE_KEY = "panthari-i18n-cache-v2";
 const MAX_CACHE_ENTRIES = 5000;
 
 type Lang = string;
@@ -197,6 +197,9 @@ function scheduleScan() {
 
 export function startAutoTranslate(lang: Lang) {
   currentLang = lang;
+  // Layout must stay left-to-right / centered regardless of the target language.
+  document.documentElement.setAttribute("dir", "ltr");
+  document.documentElement.setAttribute("lang", lang);
 
   // Reset processed set when language changes so nodes get re-translated.
   // We do that by simply rescanning; original text is preserved in `originals`.
