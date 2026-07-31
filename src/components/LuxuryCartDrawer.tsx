@@ -45,7 +45,8 @@ export const LuxuryCartDrawer = () => {
         return;
       }
       // 2+ bags unlock the exclusive gift — added to the checkout automatically.
-      if (items.reduce((s, i) => s + i.qty, 0) >= 2) {
+      const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2 || items.some((i) => i.key === 'chanel-25-mini');
+      if (giftUnlockedNow) {
         const giftId = cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY];
         if (giftId) parts.push(`${giftId}:1`);
       }
@@ -65,6 +66,7 @@ export const LuxuryCartDrawer = () => {
   };
 
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
+  const giftUnlocked = itemCount >= 2 || items.some((i) => i.key === 'chanel-25-mini');
 
   return (
     <>
@@ -161,14 +163,14 @@ export const LuxuryCartDrawer = () => {
                   </li>
                 );
               })}
-              {itemCount >= 2 && (
+              {giftUnlocked && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
                   <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
-                    <p className="font-serif text-sm leading-tight">Exclusive Gift · 2+ bags</p>
+                    <p className="font-serif text-sm leading-tight">Exclusive Gift</p>
                     <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
                   </div>
                 </li>
@@ -247,7 +249,7 @@ export const LuxuryCartDrawer = () => {
         {/* FOOTER */}
         {items.length > 0 && (
           <footer className="border-t border-black/10 px-5 py-4 space-y-3 bg-white">
-            {itemCount >= 2 && (
+            {giftUnlocked && (
               <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2.5">
                 <Gift className="w-4 h-4 text-green-700 shrink-0" strokeWidth={1.5} />
                 <p className="text-[10px] uppercase tracking-[0.2em] text-green-800 font-semibold leading-tight">
