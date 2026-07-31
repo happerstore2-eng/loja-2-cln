@@ -619,6 +619,15 @@ export type Database = {
           variants: Json
         }[]
       }
+      get_checkout_config_for_variant: {
+        Args: { _key: string }
+        Returns: {
+          domain: string
+          id: string
+          name: string
+          variants: Json
+        }[]
+      }
       get_order_tracking: {
         Args: { order_num: string }
         Returns: {
