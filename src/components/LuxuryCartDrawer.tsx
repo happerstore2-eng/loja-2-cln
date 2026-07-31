@@ -7,6 +7,7 @@ import { useLocaleStore } from '@/stores/localeStore';
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 import giftBox from '@/assets/gift/gift-box.png.asset.json';
+import earringsGift from '@/assets/chanel25black/earrings.png';
 
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
@@ -66,7 +67,8 @@ export const LuxuryCartDrawer = () => {
   };
 
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
-  const giftUnlocked = itemCount >= 2 || items.some((i) => i.key === 'chanel-25-mini');
+  const hasChanelMini = items.some((i) => i.key === 'chanel-25-mini');
+  const giftUnlocked = itemCount >= 2 || hasChanelMini;
 
   return (
     <>
@@ -163,7 +165,19 @@ export const LuxuryCartDrawer = () => {
                   </li>
                 );
               })}
-              {giftUnlocked && (
+              {hasChanelMini && (
+                <li className="flex gap-4 px-5 py-4 bg-green-50/60">
+                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                    <img src={earringsGift} alt="CC Crystal Earrings" className="w-full h-full object-contain mix-blend-multiply" />
+                  </div>
+                  <div className="flex-1 min-w-0 flex flex-col justify-center">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
+                    <p className="font-serif text-sm leading-tight">CC Crystal Earrings</p>
+                    <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
+                  </div>
+                </li>
+              )}
+              {itemCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
                   <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
