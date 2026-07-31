@@ -95,8 +95,8 @@ export const LuxuryCartDrawer = () => {
   };
 
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
-  const hasChanelMini = items.some((i) => i.key === 'chanel-25-mini');
-  const giftUnlocked = itemCount >= 2 || hasChanelMini;
+  const hasChanelKit = items.some((i) => i.key === 'chanel-25-mini-kit');
+  const giftUnlocked = itemCount >= 2 || hasChanelKit;
 
   return (
     <>
@@ -142,12 +142,14 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
+                const isChanelKit = i.key === 'chanel-25-mini-kit';
+                const catalog = LUXURY_BAGS.find((b) => b.key === (isChanelKit ? 'chanel-25-mini' : i.key));
                 const brand = catalog?.brand ?? resolveBrand(i.name);
                 const image = catalog?.image ?? i.image;
+                const displayName = isChanelKit ? 'Chanel 25 Mini - Black' : i.name;
                 return (
-
-                  <li key={i.key} className="flex gap-4 px-5 py-5">
+                  <div key={i.key} className="contents">
+                  <li className="flex gap-4 px-5 py-5">
                     <div className={`w-16 h-20 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
                       <img src={image} alt={i.name} className={`w-full h-full ${catalog?.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND}`} />
                     </div>
@@ -155,7 +157,7 @@ export const LuxuryCartDrawer = () => {
                       <div className="flex justify-between gap-3 mb-1">
                         <div className="min-w-0">
                           <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">{brand}</p>
-                          <p className="font-serif text-sm leading-tight">{i.name}</p>
+                          <p className="font-serif text-sm leading-tight">{displayName}</p>
                         </div>
                         <button
                           onClick={() => removeItem(i.key)}
@@ -193,20 +195,21 @@ export const LuxuryCartDrawer = () => {
                       </div>
                     </div>
                   </li>
+                  {isChanelKit && (
+                    <li className="flex gap-4 px-5 py-4 bg-green-50/60">
+                      <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                        <img src={earringsGift} alt="CC Crystal Earrings" className="w-full h-full object-contain mix-blend-multiply" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col justify-center">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
+                        <p className="font-serif text-sm leading-tight">CC Crystal Earrings</p>
+                        <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
+                      </div>
+                    </li>
+                  )}
+                  </div>
                 );
               })}
-              {hasChanelMini && (
-                <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
-                    <img src={earringsGift} alt="CC Crystal Earrings" className="w-full h-full object-contain mix-blend-multiply" />
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col justify-center">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
-                    <p className="font-serif text-sm leading-tight">CC Crystal Earrings</p>
-                    <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
-                  </div>
-                </li>
-              )}
               {itemCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
                   <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
