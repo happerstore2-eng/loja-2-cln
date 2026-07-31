@@ -53,3 +53,17 @@ export async function fetchAdminProductByHandle(handle: string): Promise<AdminPr
   }
   return data ? normalize(data) : null;
 }
+
+/** All admin products, including ones hidden from the home "Just In" section. */
+export async function fetchAdminProductsAll(): Promise<AdminProduct[]> {
+  const { data, error } = await supabase
+    .from("admin_products")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error) {
+    console.warn("[adminProducts] fetch all failed", error);
+    return [];
+  }
+  return (data || []).map(normalize);
+}
