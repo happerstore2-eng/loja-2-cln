@@ -95,8 +95,8 @@ export const LuxuryCartDrawer = () => {
   };
 
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
-  const hasChanelMini = items.some((i) => i.key === 'chanel-25-mini');
-  const giftUnlocked = itemCount >= 2 || hasChanelMini;
+  const hasChanelKit = items.some((i) => i.key === 'chanel-25-mini-kit');
+  const giftUnlocked = itemCount >= 2 || hasChanelKit;
 
   return (
     <>
