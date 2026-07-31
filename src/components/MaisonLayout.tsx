@@ -189,7 +189,7 @@ export const MaisonFooter = () => (
           <li><Link to="/policies/shipping" className="hover:text-white">Shipping</Link></li>
           <li><Link to="/policies/returns" className="hover:text-white">Returns & Exchanges</Link></li>
           <li><Link to="/refund-request" className="hover:text-white">Refund Request</Link></li>
-          <li><a href="mailto:support@panthari-oficial.com" className="hover:text-white">Contact Us</a></li>
+          <li><a href="mailto:contact@storepanthari.com" className="hover:text-white">Contact Us</a></li>
         </ul>
       </div>
 
