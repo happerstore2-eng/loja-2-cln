@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
@@ -39,7 +38,13 @@ const BagsCollectionPage = () => {
       imageClass: undefined as string | undefined,
     })),
     ...applyAdminOverrides(LUXURY_BAGS, adminBags),
-  ];
+  ].sort((a, b) => {
+    const isChanelA = /chanel/i.test(a.brand);
+    const isChanelB = /chanel/i.test(b.brand);
+    if (isChanelA && !isChanelB) return -1;
+    if (!isChanelA && isChanelB) return 1;
+    return a.name.localeCompare(b.name);
+  });
 
 
   return (
@@ -63,10 +68,8 @@ const BagsCollectionPage = () => {
           </div>
         </section>
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
-        <section className="container mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
+        <section className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center">
           <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Collection</p>
           <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-4">All Bags</h1>
           <p className="text-sm text-neutral-600 max-w-xl mx-auto">
