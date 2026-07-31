@@ -145,7 +145,7 @@ export const LuxuryCartDrawer = () => {
                 return (
 
                   <li key={i.key} className="flex gap-4 px-5 py-5">
-                    <div className={`w-24 h-28 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
+                    <div className={`w-16 h-20 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
                       <img src={image} alt={i.name} className={`w-full h-full ${catalog?.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND}`} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -194,7 +194,7 @@ export const LuxuryCartDrawer = () => {
               })}
               {hasChanelMini && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                  <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
                     <img src={earringsGift} alt="CC Crystal Earrings" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
@@ -206,7 +206,7 @@ export const LuxuryCartDrawer = () => {
               )}
               {itemCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                  <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">

@@ -30,7 +30,7 @@ export const BAG_SURFACE = "bg-neutral-100";
  * `mix-blend-multiply` makes that white blend into the grey surface,
  * so every bag looks like it sits on the same grey backdrop.
  */
-export const BAG_IMAGE_BLEND = "mix-blend-multiply";
+export const BAG_IMAGE_BLEND = "mix-blend-multiply brightness-[1.07]";
 
 /** Chanel 25 Mini fotos são um pouco menores — zoom sutil com base alinhada. */
 export const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";

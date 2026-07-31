@@ -213,8 +213,8 @@ const Index = () => {
         <section className="bg-neutral-50">
           <Link to="/chanel-25-mini" className="block">
             <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="relative aspect-square bg-white overflow-hidden">
-                <img src={chanelKitBag.url} alt="Chanel 25 Mini + Free Earrings" className="w-full h-full object-contain" loading="lazy" />
+              <div className={`relative aspect-square ${BAG_SURFACE} overflow-hidden`}>
+                <img src={chanelKitBag.url} alt="Chanel 25 Mini + Free Earrings" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
                 <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
                   <Gift className="w-3 h-3" /> Free Gift Included
                 </span>
@@ -249,7 +249,7 @@ const Index = () => {
           <Link to="/ysl-heels-bag" className="block">
             <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="relative aspect-square bg-neutral-900 overflow-hidden order-1 md:order-2">
-                <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className="w-full h-full object-contain" loading="lazy" />
+                <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
                 <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
                   <Gift className="w-3 h-3" /> Free Handbag Included
                 </span>
