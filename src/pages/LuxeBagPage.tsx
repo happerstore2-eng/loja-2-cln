@@ -349,7 +349,7 @@ const LuxeBagPage = () => {
             <span>·</span>
             <Link to="/policies/returns" className="hover:text-foreground">Returns & Refunds</Link>
             <span>·</span>
-            <a href="mailto:support@luxebag.shop" className="hover:text-foreground">Contact</a>
+            <a href="mailto:contact@storepanthari.com" className="hover:text-foreground">Contact</a>
           </div>
           <p className="mt-3">© {new Date().getFullYear()} Luxe Bag. All rights reserved.</p>
         </div>

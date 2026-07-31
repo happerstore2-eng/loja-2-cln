@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
-import { getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
-import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
+import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY } from '@/lib/luxuryCheckout';
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
@@ -23,7 +23,8 @@ export const LuxuryCartDrawer = () => {
   const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
-  const upsells = LUXURY_BAGS.filter((b) => !inCartKeys.has(b.key));
+  // Every bag stays visible in the carousel, even the ones already in the cart.
+  const upsells = LUXURY_BAGS;
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
@@ -41,6 +42,11 @@ export const LuxuryCartDrawer = () => {
       if (parts.length === 0) {
         setLoading(false);
         return;
+      }
+      // 2+ bags unlock the exclusive gift — added to the checkout automatically.
+      if (items.reduce((s, i) => s + i.qty, 0) >= 2) {
+        const giftId = cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY];
+        if (giftId) parts.push(`${giftId}:1`);
       }
       const qs = new URLSearchParams();
       qs.set('checkout', '');
@@ -106,8 +112,8 @@ export const LuxuryCartDrawer = () => {
                 return (
 
                   <li key={i.key} className="flex gap-4 px-5 py-5">
-                    <div className="w-24 h-28 bg-neutral-100 shrink-0 overflow-hidden rounded-sm">
-                      <img src={i.image} alt={i.name} className="w-full h-full object-cover" />
+                    <div className={`w-24 h-28 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
+                      <img src={i.image} alt={i.name} className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-3 mb-1">
@@ -153,6 +159,18 @@ export const LuxuryCartDrawer = () => {
                   </li>
                 );
               })}
+              {itemCount >= 2 && (
+                <li className="flex gap-4 px-5 py-4 bg-green-50/60">
+                  <div className="w-24 h-28 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200">
+                    <Gift className="w-8 h-8 text-green-700" strokeWidth={1.2} />
+                  </div>
+                  <div className="flex-1 min-w-0 flex flex-col justify-center">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
+                    <p className="font-serif text-sm leading-tight">Exclusive Gift · 2+ bags</p>
+                    <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
+                  </div>
+                </li>
+              )}
             </ul>
           )}
 
@@ -162,7 +180,9 @@ export const LuxuryCartDrawer = () => {
               <div className="flex items-center justify-between px-5 mb-4">
                 <div className="flex items-center gap-2">
                   <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <p className="text-[10px] uppercase tracking-[0.25em] font-semibold">You May Also Love</p>
+                  <p className="text-[10px] uppercase tracking-[0.25em] font-semibold leading-tight">
+                    Add 1 more bag and get an exclusive gift
+                  </p>
                 </div>
                 <div className="flex gap-1.5">
                   <button
@@ -192,8 +212,12 @@ export const LuxuryCartDrawer = () => {
                       key={b.key}
                       className="snap-start shrink-0 w-[180px] bg-white p-3 rounded-sm border border-black/5 flex flex-col"
                     >
-                      <div className="aspect-square bg-neutral-100 overflow-hidden rounded-sm mb-2">
-                        <img src={b.image} alt={b.name} className="w-full h-full object-cover" />
+                      <div className={`aspect-square ${BAG_SURFACE} overflow-hidden rounded-sm mb-2 flex items-center justify-center`}>
+                        <img
+                          src={b.image}
+                          alt={b.name}
+                          className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND}`}
+                        />
                       </div>
                       <p className="font-serif text-xs leading-tight line-clamp-2 min-h-[2rem]">{b.name}</p>
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
@@ -208,7 +232,7 @@ export const LuxuryCartDrawer = () => {
                         aria-label={`Add ${b.name} to cart`}
                         className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-3 py-2 hover:bg-neutral-800 transition"
                       >
-                        <PlusIcon className="w-3 h-3" /> Add
+                        <PlusIcon className="w-3 h-3" /> {inCartKeys.has(b.key) ? 'Add another' : 'Add'}
                       </button>
                     </div>
                   );

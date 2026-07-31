@@ -23,6 +23,15 @@ export interface LuxuryBag {
 
 /** Default image class for bag cards. Individual entries can override via `imageClass`. */
 export const DEFAULT_BAG_IMAGE_CLASS = "object-contain object-bottom";
+/** Standard grey surface behind every bag image (cards, cart, carousels). */
+export const BAG_SURFACE = "bg-neutral-100";
+/**
+ * Some product photos ship with a baked-in white studio background.
+ * `mix-blend-multiply` makes that white blend into the grey surface,
+ * so every bag looks like it sits on the same grey backdrop.
+ */
+export const BAG_IMAGE_BLEND = "mix-blend-multiply";
+
 /** Chanel 25 Mini fotos são um pouco menores — zoom sutil com base alinhada. */
 export const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 /** Louis Vuitton Boulogne — foto vem levemente menor; leve zoom pra padronizar a base. */
@@ -42,3 +51,43 @@ export const LUXURY_BAGS: LuxuryBag[] = [
 ];
 
 
+
+/** Minimal shape needed to override a static bag with data edited in /admin/products. */
+export interface BagOverrideSource {
+  handle: string;
+  title: string;
+  vendor: string | null;
+  price: number;
+  compare_at: number | null;
+  images: string[];
+  show_on_home: boolean;
+}
+
+/**
+ * Static bags are also registered in `admin_products` (handle === bag key) so the
+ * whole catalog is editable from the dashboard. This merges those edits back in.
+ */
+export function applyAdminOverrides<T extends { key: string; name: string; brand?: string; price: number; compare: number; image: string }>(
+  bags: T[],
+  products: BagOverrideSource[],
+): T[] {
+  const byHandle = new Map(products.map((p) => [p.handle, p]));
+  return bags.map((b) => {
+    const p = byHandle.get(String(b.key));
+    if (!p) return b;
+    return {
+      ...b,
+      name: p.title || b.name,
+      brand: p.vendor || (b as any).brand,
+      price: p.price ?? b.price,
+      compare: p.compare_at ?? b.compare,
+      image: p.images?.[0] || b.image,
+    };
+  });
+}
+
+/** Admin products that are NOT one of the static bags (i.e. dashboard-only products). */
+export function adminOnlyProducts<T extends { handle: string }>(products: T[], bags: { key: string }[]): T[] {
+  const keys = new Set(bags.map((b) => String(b.key)));
+  return products.filter((p) => !keys.has(p.handle));
+}

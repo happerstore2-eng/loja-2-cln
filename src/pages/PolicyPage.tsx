@@ -12,7 +12,7 @@ const policies: Record<string, { title: string; content: string[] }> = {
       "**How We Use Your Information:** Your information is used to process and fulfill orders, communicate with you about your purchases, send promotional emails (with your consent), improve our website and services, and prevent fraud.",
       "**Data Sharing:** We do not sell your personal data. We may share information with trusted third-party service providers who help us operate our business (payment processors, shipping carriers, email marketing platforms). These partners are bound by strict confidentiality agreements.",
       "**Data Security:** We implement industry-standard security measures including SSL encryption, secure payment processing, and regular security audits to protect your information.",
-      "**Your Rights:** You have the right to access, correct, or delete your personal data at any time. You can also opt out of marketing communications. Contact us at privacy@panthari.com for any requests.",
+      "**Your Rights:** You have the right to access, correct, or delete your personal data at any time. You can also opt out of marketing communications. Contact us at contact@storepanthari.com for any requests.",
       "**Cookies:** We use cookies to enhance your browsing experience, remember your preferences, and analyze site traffic. You can manage cookie preferences through your browser settings.",
       "This policy was last updated on March 24, 2026. We may update this policy periodically and will notify you of significant changes.",
     ],
@@ -28,7 +28,7 @@ const policies: Record<string, { title: string; content: string[] }> = {
       "**Intellectual Property:** All content on this website, including logos, images, text, and design, is the property of Panthari and is protected by intellectual property laws. Unauthorized use is prohibited.",
       "**Limitation of Liability:** Panthari shall not be liable for any indirect, incidental, or consequential damages arising from the use of our website or products, to the fullest extent permitted by law.",
       "**Governing Law:** These terms are governed by the laws of the jurisdiction in which Panthari operates. Any disputes shall be resolved through binding arbitration.",
-      "For questions about these terms, contact us at legal@panthari.com.",
+      "For questions about these terms, contact us at contact@storepanthari.com.",
     ],
   },
   shipping: {
@@ -41,7 +41,7 @@ const policies: Record<string, { title: string; content: string[] }> = {
       "**Tracking:** Every order includes real-time tracking. You'll receive tracking updates via email at each stage of delivery. You can also track your order through your account dashboard.",
       "**Packaging:** All sneakers are shipped in their original brand boxes, carefully wrapped in protective packaging to ensure they arrive in perfect condition. We use eco-friendly packaging materials whenever possible.",
       "**International Orders:** We ship to select international destinations. Import duties and taxes may apply and are the responsibility of the buyer. Delivery times vary by country.",
-      "**Lost or Damaged Packages:** If your package is lost or arrives damaged, contact our support team immediately at shipping@panthari.com. We'll work with the carrier to resolve the issue promptly.",
+      "**Lost or Damaged Packages:** If your package is lost or arrives damaged, contact our support team immediately at contact@storepanthari.com. We'll work with the carrier to resolve the issue promptly.",
     ],
   },
   returns: {
@@ -49,12 +49,12 @@ const policies: Record<string, { title: string; content: string[] }> = {
     content: [
       "We want you to be completely satisfied with your purchase. If you're not happy with your order, we offer hassle-free returns within 30 days.",
       "**30-Day Return Window:** You have 30 days from the delivery date to initiate a return. Items must be unworn, in original condition, and in their original packaging with all tags attached.",
-      "**How to Initiate a Return:** Contact our support team at returns@panthari.com with your order number. We'll provide a prepaid return shipping label and instructions. Simply pack the item securely and drop it off at the nearest carrier location.",
+      "**How to Initiate a Return:** Contact our support team at contact@storepanthari.com with your order number. We'll provide a prepaid return shipping label and instructions. Simply pack the item securely and drop it off at the nearest carrier location.",
       "**Refund Process:** Once we receive and inspect the returned item, your refund will be processed within 5-7 business days. Refunds are issued to the original payment method. You'll receive an email confirmation when your refund is processed.",
       "**Exchanges:** Want a different size or style? Contact us and we'll arrange an exchange. Subject to availability, exchanges are processed as priority orders for faster delivery.",
       "**Non-Returnable Items:** Items that have been worn, damaged, or altered cannot be returned. Sale items marked as 'Final Sale' are not eligible for returns or exchanges.",
       "**Defective Products:** If you receive a defective product, contact us immediately. We'll arrange a free return and send a replacement or issue a full refund at your preference.",
-      "For any return-related questions, reach out to our support team at returns@panthari.com. We're here to help!",
+      "For any return-related questions, reach out to our support team at contact@storepanthari.com. We're here to help!",
     ],
   },
 };

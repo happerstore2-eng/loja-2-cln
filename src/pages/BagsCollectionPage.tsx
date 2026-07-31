@@ -6,11 +6,11 @@ import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
-import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
+import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
 
 const EDIT = [
@@ -25,10 +25,10 @@ const BagsCollectionPage = () => {
   const fmt = (usd: number) => formatPrice(usd, currency);
   const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
   useEffect(() => {
-    fetchAdminProductsPublic().then(setAdminBags);
+    fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const merged = [
-    ...adminBags.map((p) => ({
+    ...adminOnlyProducts(adminBags, LUXURY_BAGS).map((p) => ({
       key: `admin:${p.handle}` as any,
       name: p.title,
       brand: p.vendor || "Panthari",
@@ -38,7 +38,7 @@ const BagsCollectionPage = () => {
       href: `/shop/${p.handle}`,
       imageClass: undefined as string | undefined,
     })),
-    ...LUXURY_BAGS,
+    ...applyAdminOverrides(LUXURY_BAGS, adminBags),
   ];
 
 
@@ -79,12 +79,12 @@ const BagsCollectionPage = () => {
             {merged.map((b) => (
               <div key={b.key} className="group flex flex-col h-full">
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4 relative flex items-center justify-center">
+                  <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
                     <img
                       src={b.image}
                       alt={b.name}
                       loading="lazy"
-                      className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} group-hover:scale-105 transition-transform duration-500`}
+                      className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`}
                     />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
