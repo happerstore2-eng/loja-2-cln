@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Gift, Lock } from "lucide-react";
-import { useLocaleStore } from "@/stores/localeStore";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
+import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bagMain from "@/assets/chanel25black/image-223.png.asset.json";
@@ -78,8 +79,10 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniCartPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
+  const localeCountry = useLocaleStore((s) => s.country);
   const displayCurrency: CurrencyCode = localeCurrency;
   const useLocalized = (['CAD', 'EUR', 'AUD', 'NZD'] as CurrencyCode[]).includes(localeCurrency);
 
@@ -99,18 +102,11 @@ const Chanel25MiniCartPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleAdd = async () => {
-    const { useLuxuryCart } = await import('@/stores/luxuryCartStore');
-    const add = useLuxuryCart.getState().addItem;
-    for (let i = 0; i < qty; i++) {
-      add({
-        key: 'chanel-25-mini-kit',
-        name: 'CHANEL 25 Mini Bag + CC Crystal Earrings',
-        image: bagMain.url,
-        price: PRICE_USD,
-        compare: COMPARE_USD,
-      });
-    }
+  const handleBuy = async () => {
+    setRedirecting(true);
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
+    const url = await buildLuxuryCheckoutUrl("chanel-25-mini-kit", qty, displayCurrency, countryCode);
+    window.location.href = url;
   };
 
 
@@ -171,10 +167,12 @@ const Chanel25MiniCartPage = () => {
 
 
           <button
-            onClick={handleAdd}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+            onClick={handleBuy}
+            disabled={redirecting}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
+            <Lock className="w-4 h-4" />
+            {redirecting ? "Redirecting..." : `Secure Checkout — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -273,10 +271,12 @@ const Chanel25MiniCartPage = () => {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
-            onClick={handleAdd}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            onClick={handleBuy}
+            disabled={redirecting}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Add to Cart
+            <Lock className="w-4 h-4" />
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </button>
         </div>
       </section>
@@ -289,10 +289,12 @@ const Chanel25MiniCartPage = () => {
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <button
-              onClick={handleAdd}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+              onClick={handleBuy}
+              disabled={redirecting}
+              className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
             >
-              <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
+              <Lock className="w-4 h-4" />
+              {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
             </button>
           </div>
         </div>
