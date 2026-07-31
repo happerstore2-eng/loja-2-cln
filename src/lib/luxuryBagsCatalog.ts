@@ -23,6 +23,15 @@ export interface LuxuryBag {
 
 /** Default image class for bag cards. Individual entries can override via `imageClass`. */
 export const DEFAULT_BAG_IMAGE_CLASS = "object-contain object-bottom";
+/** Standard grey surface behind every bag image (cards, cart, carousels). */
+export const BAG_SURFACE = "bg-neutral-100";
+/**
+ * Some product photos ship with a baked-in white studio background.
+ * `mix-blend-multiply` makes that white blend into the grey surface,
+ * so every bag looks like it sits on the same grey backdrop.
+ */
+export const BAG_IMAGE_BLEND = "mix-blend-multiply";
+
 /** Chanel 25 Mini fotos são um pouco menores — zoom sutil com base alinhada. */
 export const CHANEL_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 /** Louis Vuitton Boulogne — foto vem levemente menor; leve zoom pra padronizar a base. */
