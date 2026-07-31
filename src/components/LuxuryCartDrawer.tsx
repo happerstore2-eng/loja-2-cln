@@ -9,6 +9,31 @@ import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 import giftBox from '@/assets/gift/gift-box.png.asset.json';
 import earringsGift from '@/assets/chanel25black/earrings.png';
 
+/** Derives the maison name from a product title when the item isn't in the static catalog. */
+const BRAND_MATCHERS: [RegExp, string][] = [
+  [/chanel/i, 'Chanel'],
+  [/louis\s*vuitton|\blv\b/i, 'Louis Vuitton'],
+  [/(yves\s*saint\s*laurent|\bysl\b|saint\s*laurent)/i, 'Yves Saint Laurent'],
+  [/coach/i, 'Coach'],
+  [/dior/i, 'Dior'],
+  [/gucci/i, 'Gucci'],
+  [/prada/i, 'Prada'],
+  [/hermes|herm\u00e8s/i, 'Herm\u00e8s'],
+  [/balenciaga/i, 'Balenciaga'],
+  [/bottega/i, 'Bottega Veneta'],
+  [/celine|c\u00e9line/i, 'Celine'],
+  [/fendi/i, 'Fendi'],
+  [/miu\s*miu/i, 'Miu Miu'],
+  [/valentino/i, 'Valentino'],
+  [/burberry/i, 'Burberry'],
+  [/goyard/i, 'Goyard'],
+];
+
+const resolveBrand = (name: string) => {
+  for (const [re, brand] of BRAND_MATCHERS) if (re.test(name)) return brand;
+  return 'Panthari';
+};
+
 export const LuxuryCartDrawer = () => {
   const { items, isOpen, setIsOpen, updateQty, removeItem, addItem } = useLuxuryCart();
   const [loading, setLoading] = useState(false);
@@ -114,12 +139,14 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const brand = LUXURY_BAGS.find((b) => b.key === i.key)?.brand ?? 'Panthari';
+                const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
+                const brand = catalog?.brand ?? resolveBrand(i.name);
+                const image = catalog?.image ?? i.image;
                 return (
 
                   <li key={i.key} className="flex gap-4 px-5 py-5">
                     <div className={`w-24 h-28 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
-                      <img src={i.image} alt={i.name} className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} />
+                      <img src={image} alt={i.name} className={`w-full h-full ${catalog?.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND}`} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-3 mb-1">
