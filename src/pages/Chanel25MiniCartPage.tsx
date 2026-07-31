@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Gift, Lock } from "lucide-react";
-import { useLocaleStore } from "@/stores/localeStore";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
+import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bagMain from "@/assets/chanel25black/image-223.png.asset.json";
