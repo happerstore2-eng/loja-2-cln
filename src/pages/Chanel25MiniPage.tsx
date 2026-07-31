@@ -220,7 +220,7 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            Add to Cart — {totalLabel}
+            {redirecting ? "Redirecting..." : `Secure Checkout — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -402,7 +402,7 @@ const Chanel25MiniPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            Add to Cart
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -422,7 +422,7 @@ const Chanel25MiniPage = () => {
               onClick={handleBuy}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              Add to Cart — {totalLabel}
+              {redirecting ? "Redirecting..." : `Secure Checkout — ${totalLabel}`}
             </button>
           </div>
         </div>
