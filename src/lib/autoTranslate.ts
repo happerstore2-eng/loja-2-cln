@@ -7,7 +7,7 @@
 
 import { supabase } from "@/integrations/supabase/client";
 
-const CACHE_KEY = "panthari-i18n-cache-v1";
+const CACHE_KEY = "panthari-i18n-cache-v2";
 const MAX_CACHE_ENTRIES = 5000;
 
 type Lang = string;
@@ -91,13 +91,24 @@ function collectTextNodes(root: Node): Pending[] {
   return out;
 }
 
-function applyTranslation(node: Text, lang: Lang, translated: string) {
+/** Strips bidi control chars that can flip text alignment to the right. */
+function sanitize(text: string): string {
+  return text.replace(/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g, "").trim();
+}
+
+function applyTranslation(node: Text, lang: Lang, translatedRaw: string) {
+  const translated = sanitize(translatedRaw);
   const original = originals.get(node) ?? node.nodeValue ?? "";
   // preserve leading/trailing whitespace of the original
   const leading = original.match(/^\s*/)?.[0] ?? "";
   const trailing = original.match(/\s*$/)?.[0] ?? "";
   node.nodeValue = `${leading}${translated}${trailing}`;
   processed.add(node);
+  // Keep the layout direction stable — never let the browser infer RTL.
+  const parent = node.parentElement;
+  if (parent && parent.getAttribute("dir") && parent.getAttribute("dir") !== "ltr") {
+    parent.setAttribute("dir", "ltr");
+  }
   if (!cache[lang]) cache[lang] = {};
   cache[lang][original.trim()] = translated;
 }
@@ -186,6 +197,9 @@ function scheduleScan() {
 
 export function startAutoTranslate(lang: Lang) {
   currentLang = lang;
+  // Layout must stay left-to-right / centered regardless of the target language.
+  document.documentElement.setAttribute("dir", "ltr");
+  document.documentElement.setAttribute("lang", lang);
 
   // Reset processed set when language changes so nodes get re-translated.
   // We do that by simply rescanning; original text is preserved in `originals`.
