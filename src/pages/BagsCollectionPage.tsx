@@ -69,10 +69,8 @@ const BagsCollectionPage = () => {
           </div>
         </section>
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
-        <section className="container mx-auto px-6 lg:px-10 pt-14 pb-6 text-center">
+        <section className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center">
           <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Collection</p>
           <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-4">All Bags</h1>
           <p className="text-sm text-neutral-600 max-w-xl mx-auto">
