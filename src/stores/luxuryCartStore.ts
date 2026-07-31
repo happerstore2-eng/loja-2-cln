@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { LuxuryProductKey } from '@/lib/luxuryCheckout';
+import { trackAddToCart } from '@/lib/fbPixel';
 
 export interface LuxuryCartItem {
   key: LuxuryProductKey;
@@ -25,6 +26,17 @@ export const useLuxuryCart = create<LuxuryCartStore>((set, get) => ({
   isOpen: false,
   setIsOpen: (open) => set({ isOpen: open }),
   addItem: (item) => {
+    try {
+      trackAddToCart({
+        value: item.price,
+        currency: 'USD',
+        contentName: item.name,
+        contentId: item.key,
+        quantity: 1,
+      });
+    } catch (e) {
+      console.warn('[AddToCart tracking] failed', e);
+    }
     const existing = get().items.find((i) => i.key === item.key);
     if (existing) {
       set({
