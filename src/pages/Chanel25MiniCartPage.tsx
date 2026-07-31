@@ -271,10 +271,12 @@ const Chanel25MiniCartPage = () => {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
-            onClick={handleAdd}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            onClick={handleBuy}
+            disabled={redirecting}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Add to Cart
+            <Lock className="w-4 h-4" />
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </button>
         </div>
       </section>
@@ -287,10 +289,12 @@ const Chanel25MiniCartPage = () => {
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <button
-              onClick={handleAdd}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
+              onClick={handleBuy}
+              disabled={redirecting}
+              className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
             >
-              <ShoppingBag className="w-4 h-4" /> Add to Cart — {totalLabel}
+              <Lock className="w-4 h-4" />
+              {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
             </button>
           </div>
         </div>
