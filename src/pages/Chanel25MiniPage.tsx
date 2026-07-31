@@ -133,7 +133,8 @@ const Chanel25MiniPage = () => {
 
   const handleBuy = async () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || 'US';
-    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode);
+    // Always ships with the exclusive gift variant attached to the checkout.
+    const url = await buildLuxuryCheckoutUrl('chanel-25-mini', qty, displayCurrency, countryCode, undefined, [GIFT_KEY]);
     window.location.href = url;
   };
 
