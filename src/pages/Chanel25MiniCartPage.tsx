@@ -79,8 +79,10 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniCartPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
+  const localeCountry = useLocaleStore((s) => s.country);
   const displayCurrency: CurrencyCode = localeCurrency;
   const useLocalized = (['CAD', 'EUR', 'AUD', 'NZD'] as CurrencyCode[]).includes(localeCurrency);
 
@@ -100,18 +102,11 @@ const Chanel25MiniCartPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const handleAdd = async () => {
-    const { useLuxuryCart } = await import('@/stores/luxuryCartStore');
-    const add = useLuxuryCart.getState().addItem;
-    for (let i = 0; i < qty; i++) {
-      add({
-        key: 'chanel-25-mini-kit',
-        name: 'CHANEL 25 Mini Bag + CC Crystal Earrings',
-        image: bagMain.url,
-        price: PRICE_USD,
-        compare: COMPARE_USD,
-      });
-    }
+  const handleBuy = async () => {
+    setRedirecting(true);
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
+    const url = await buildLuxuryCheckoutUrl("chanel-25-mini-kit", qty, displayCurrency, countryCode);
+    window.location.href = url;
   };
 
 
