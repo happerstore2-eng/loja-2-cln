@@ -12,7 +12,14 @@ import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
 
-const EXCLUDED_BAG_KEYS = new Set(['chanel-25-mini-kit', 'ysl-heels-bag']);
+const EXCLUDED_BAG_KEYS = new Set([
+  'chanel-25-mini-kit',
+  'admin:chanel-25-mini-kit',
+  'ysl-heels-bag',
+  'admin:ysl-heels-bag',
+]);
+/** Kits (bag + gift bundles) never show in the /bags collection. */
+const isKitProduct = (name: string) => /\bkit\b|earrings|heels/i.test(name);
 
 const EDIT = [
   { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
