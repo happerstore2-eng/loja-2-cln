@@ -132,12 +132,16 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const [redirecting, setRedirecting] = useState(false);
-  const handleBuy = async () => {
-    setRedirecting(true);
-    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const url = await buildLuxuryCheckoutUrl("chanel-25-mini", qty, displayCurrency, countryCode);
-    window.location.href = url;
+  const addItem = useLuxuryCart((s) => s.addItem);
+  const bag = LUXURY_BAGS.find((b) => b.key === "chanel-25-mini");
+  const handleBuy = () => {
+    addItem({
+      key: "chanel-25-mini",
+      name: bag?.name ?? "Chanel 25 Mini - Black",
+      image: bag?.image ?? "",
+      price: PRICE_USD,
+      compare: bag?.compare ?? 6900,
+    });
   };
 
   return (
