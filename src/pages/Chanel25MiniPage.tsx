@@ -423,9 +423,11 @@ const Chanel25MiniPage = () => {
             </div>
             <button
               onClick={handleBuy}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              disabled={redirecting}
+              className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              {`Add to Cart — ${totalLabel}`}
+              <Lock className="w-4 h-4" />
+              {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
             </button>
           </div>
         </div>
