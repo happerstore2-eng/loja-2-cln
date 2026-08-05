@@ -1,13 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl, GIFT_KEY } from "@/lib/luxuryCheckout";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
@@ -110,6 +108,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
@@ -133,16 +132,11 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addItem = useLuxuryCart((s) => s.addItem);
-  const bag = LUXURY_BAGS.find((b) => b.key === "chanel-25-mini");
-  const handleBuy = () => {
-    addItem({
-      key: "chanel-25-mini",
-      name: bag?.name ?? "Chanel 25 Mini - Black",
-      image: bag?.image ?? "",
-      price: PRICE_USD,
-      compare: bag?.compare ?? 6900,
-    });
+  const handleBuy = async () => {
+    setRedirecting(true);
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
+    const url = await buildLuxuryCheckoutUrl("chanel-25-mini", qty, displayCurrency, countryCode);
+    window.location.href = url;
   };
 
   return (
@@ -223,9 +217,11 @@ const Chanel25MiniPage = () => {
           {/* CTA */}
           <button
             onClick={handleBuy}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            disabled={redirecting}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            {`Add to Cart — ${totalLabel}`}
+            <Lock className="w-4 h-4" />
+            {redirecting ? "Redirecting..." : `Secure Checkout — ${totalLabel}`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -405,9 +401,11 @@ const Chanel25MiniPage = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleBuy}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            disabled={redirecting}
+            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            Add to Cart
+            <Lock className="w-4 h-4" />
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -425,9 +423,11 @@ const Chanel25MiniPage = () => {
             </div>
             <button
               onClick={handleBuy}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              disabled={redirecting}
+              className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              {`Add to Cart — ${totalLabel}`}
+              <Lock className="w-4 h-4" />
+              {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
             </button>
           </div>
         </div>
