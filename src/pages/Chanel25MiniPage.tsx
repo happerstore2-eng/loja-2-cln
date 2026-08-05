@@ -1,13 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Check, Gift, Lock, Sparkles, Package, Heart } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl, GIFT_KEY } from "@/lib/luxuryCheckout";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
