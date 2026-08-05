@@ -110,6 +110,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
@@ -133,16 +134,11 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addItem = useLuxuryCart((s) => s.addItem);
-  const bag = LUXURY_BAGS.find((b) => b.key === "chanel-25-mini");
-  const handleBuy = () => {
-    addItem({
-      key: "chanel-25-mini",
-      name: bag?.name ?? "Chanel 25 Mini - Black",
-      image: bag?.image ?? "",
-      price: PRICE_USD,
-      compare: bag?.compare ?? 6900,
-    });
+  const handleBuy = async () => {
+    setRedirecting(true);
+    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
+    const url = await buildLuxuryCheckoutUrl("chanel-25-mini", qty, displayCurrency, countryCode);
+    window.location.href = url;
   };
 
   return (
