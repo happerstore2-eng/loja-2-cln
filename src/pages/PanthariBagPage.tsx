@@ -18,9 +18,82 @@ const HIGHLIGHTS = [
   "Lightweight design for day-to-evening wear",
 ];
 
+const POLICIES: Record<string, { title: string; body: string[] }> = {
+  shipping: {
+    title: "Shipping Policy",
+    body: [
+      "Orders are processed within 1–2 business days. Once dispatched, you receive a tracking number by email so you can follow your parcel at every step.",
+      "Estimated delivery time is 7–12 business days depending on your destination. Shipping is complimentary on every order, with no minimum spend.",
+      "All parcels are shipped with tracked, insured delivery. If a package is delayed beyond the estimated window, contact us and we will investigate immediately.",
+      "Any import duties or taxes, where applicable, are covered by us — you will never be asked to pay extra on delivery.",
+    ],
+  },
+  returns: {
+    title: "Returns & Refunds",
+    body: [
+      "You may return your order within 30 days of delivery. Items must be unused, in their original condition and packaging.",
+      "To start a return, email contact@storepanthari.com with your order number. We will reply with return instructions within 24 hours.",
+      "Once the return is received and inspected, your refund is issued to the original payment method within 5–10 business days.",
+      "If your item arrives damaged or incorrect, send us a photo and we will arrange a free replacement or a full refund — whichever you prefer.",
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    body: [
+      "How long does delivery take? Typically 7–12 business days after dispatch, with tracking provided.",
+      "Is checkout secure? Yes. All payments are processed over an encrypted SSL connection and we never store card details.",
+      "Can I change or cancel my order? Yes, if it has not shipped yet. Email us as soon as possible and we will do our best to help.",
+      "What if the bag isn't right for me? Return it within 30 days for a full refund.",
+    ],
+  },
+  privacy: {
+    title: "Privacy Policy",
+    body: [
+      "We collect only the information required to process and deliver your order: name, shipping address, email address, and payment confirmation details.",
+      "Payment information is handled by our payment processor over an encrypted connection. We do not store full card numbers.",
+      "We never sell your personal data. Information is shared only with the service providers required to fulfil your order, such as payment and shipping partners.",
+      "You may request access to, correction of, or deletion of your personal data at any time by writing to contact@storepanthari.com.",
+    ],
+  },
+  terms: {
+    title: "Terms of Service",
+    body: [
+      "By placing an order you confirm that the details you provide are accurate and that you are authorised to use the chosen payment method.",
+      "Prices are listed in the currency shown at checkout and may change without notice. Promotional pricing applies only while stock lasts.",
+      "Product images are representative. Slight variations in colour or finish may occur due to screen calibration and the handcrafted nature of the materials.",
+      "These terms are governed by the laws applicable at our place of business. Questions can be sent to contact@storepanthari.com.",
+    ],
+  },
+  payment: {
+    title: "Payment & Security",
+    body: [
+      "Checkout runs over a fully encrypted SSL connection. Your payment details are transmitted directly to the payment processor.",
+      "We accept major credit and debit cards and the express wallets offered at checkout.",
+      "Your card is charged only once your order is confirmed. You will receive an email receipt immediately after purchase.",
+    ],
+  },
+  cookies: {
+    title: "Cookie Policy",
+    body: [
+      "We use essential cookies to keep your cart contents and to make checkout work correctly.",
+      "We also use analytics and advertising cookies to understand how the page is used and to measure campaign performance.",
+      "You can disable cookies in your browser settings, though some features such as the shopping cart may stop working correctly.",
+    ],
+  },
+  contact: {
+    title: "Contact Us",
+    body: [
+      "Email: contact@storepanthari.com",
+      "Support hours: Monday to Friday, 9am–6pm.",
+      "We reply to every message within 24 hours, including questions about orders, shipping, returns and product care.",
+    ],
+  },
+};
+
 const PanthariBagPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
   const [added, setAdded] = useState(false);
+  const [openPolicy, setOpenPolicy] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Panthari Bag — Luxury Quilted Tote";
