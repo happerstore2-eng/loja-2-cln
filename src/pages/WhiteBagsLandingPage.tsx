@@ -27,6 +27,10 @@ const WhiteBagsLandingPage = () => {
   const fmt = (usd: number) => formatPrice(usd, currency);
   const [addedKey, setAddedKey] = useState<string | null>(null);
 
+  useEffect(() => {
+    document.title = "Boutique — Luxury Handbags";
+  }, []);
+
   const visibleBags = bags.filter((b) => !isKitProduct(b.name));
 
   const handleAdd = (bag: (typeof visibleBags)[number]) => {
