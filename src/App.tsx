@@ -42,6 +42,7 @@ import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
 import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
+import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";

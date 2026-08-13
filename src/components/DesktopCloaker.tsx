@@ -4,7 +4,8 @@ import { useCloakerStore } from "@/stores/cloakerStore";
 import AccessDeniedPage from "@/pages/AccessDeniedPage";
 
 // Bypass on admin pages so the user can always disable the cloaker.
-const BYPASS_PREFIXES = ["/admin", "/access-denied"];
+// Standalone landing pages are also bypassed so they remain accessible on desktop.
+const BYPASS_PREFIXES = ["/admin", "/access-denied", "/white-bags", "/panthari-bag"];
 
 function isDesktop(): boolean {
   if (typeof window === "undefined") return false;
