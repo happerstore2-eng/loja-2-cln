@@ -107,6 +107,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/tenis-blanco-co": TenisBlancoColPage,
   "/luxe-bag2": LuxeBagPage,
   "/ysl-heels-bag": YslHeelsBagPage,
+  "/white-bags": WhiteBagsLandingPage,
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,
