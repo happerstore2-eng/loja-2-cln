@@ -199,12 +199,98 @@ const PanthariBagPage = () => {
         </section>
       </main>
 
-      {/* Minimal footer */}
-      <footer className="border-t border-neutral-100">
-        <div className="container mx-auto px-5 py-8 text-center text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
-          <span>© {new Date().getFullYear()} Panthari</span>
+      {/* Full footer — self-contained, no links to the main store */}
+      <footer className="border-t border-neutral-200 bg-neutral-50">
+        <div className="container mx-auto px-5 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+            <div className="col-span-2 md:col-span-1">
+              <p className="text-sm tracking-[0.35em] uppercase font-medium mb-3">Panthari</p>
+              <p className="text-xs text-neutral-500 leading-relaxed">
+                Quilted leather handbags, made to last. Shipped worldwide with
+                tracked delivery and a 30-day return window.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Shop
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li><button onClick={handleAdd} className="hover:text-neutral-900 transition">Panthari Bag</button></li>
+                <li><button onClick={() => setOpenPolicy("shipping")} className="hover:text-neutral-900 transition">Shipping</button></li>
+                <li><button onClick={() => setOpenPolicy("returns")} className="hover:text-neutral-900 transition">Returns & Refunds</button></li>
+                <li><button onClick={() => setOpenPolicy("faq")} className="hover:text-neutral-900 transition">FAQ</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Legal
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li><button onClick={() => setOpenPolicy("privacy")} className="hover:text-neutral-900 transition">Privacy Policy</button></li>
+                <li><button onClick={() => setOpenPolicy("terms")} className="hover:text-neutral-900 transition">Terms of Service</button></li>
+                <li><button onClick={() => setOpenPolicy("payment")} className="hover:text-neutral-900 transition">Payment & Security</button></li>
+                <li><button onClick={() => setOpenPolicy("cookies")} className="hover:text-neutral-900 transition">Cookie Policy</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Support
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li>
+                  <a href="mailto:contact@storepanthari.com" className="hover:text-neutral-900 transition">
+                    contact@storepanthari.com
+                  </a>
+                </li>
+                <li>Mon–Fri, 9am–6pm</li>
+                <li>Response within 24h</li>
+                <li><button onClick={() => setOpenPolicy("contact")} className="hover:text-neutral-900 transition">Contact Us</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-3">
+            <span className="text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
+              © {new Date().getFullYear()} Panthari. All rights reserved.
+            </span>
+            <span className="text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
+              Secure Payment · SSL Encrypted
+            </span>
+          </div>
         </div>
       </footer>
+
+      {/* Policy modal */}
+      {openPolicy && (
+        <div
+          className="fixed inset-0 z-[80] bg-black/50 flex items-end md:items-center justify-center p-0 md:p-6"
+          onClick={() => setOpenPolicy(null)}
+        >
+          <div
+            className="bg-white w-full md:max-w-2xl max-h-[85vh] overflow-y-auto p-6 md:p-8 rounded-t-2xl md:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <h3 className="font-serif text-xl tracking-tight">{POLICIES[openPolicy].title}</h3>
+              <button
+                onClick={() => setOpenPolicy(null)}
+                className="text-neutral-400 hover:text-neutral-900 transition"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              {POLICIES[openPolicy].body.map((p, i) => (
+                <p key={i} className="text-sm text-neutral-600 leading-relaxed">{p}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <LuxuryCartDrawer />
     </div>
