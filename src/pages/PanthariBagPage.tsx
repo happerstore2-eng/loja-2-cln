@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, ShieldCheck, Truck, Lock, Check, Star } from "lucide-react";
+import { ShoppingBag, ShieldCheck, Truck, Lock, Check, Star, X } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import panthariBagAsset from "@/assets/panthari-bag.png.asset.json";
