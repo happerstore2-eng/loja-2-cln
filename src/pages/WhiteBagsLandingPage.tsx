@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ShieldCheck, Truck, RotateCcw, Lock } from "lucide-react";
 import { useAllBags } from "@/hooks/useAllBags";
