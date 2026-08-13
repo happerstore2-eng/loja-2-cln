@@ -52,8 +52,12 @@ export const LuxuryCartDrawer = () => {
   const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
+  // Isolated landing pages must not promote the rest of the catalog.
+  const isolatedLanding =
+    typeof window !== 'undefined' &&
+    /^\/(panthari-bag|white-bags)/.test(window.location.pathname);
   // Every bag stays visible in the carousel, even the ones already in the cart.
-  const upsells = allBags;
+  const upsells = isolatedLanding ? [] : allBags;
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
