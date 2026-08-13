@@ -46,6 +46,7 @@ import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
+import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
@@ -106,6 +107,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/tenis-blanco-co": TenisBlancoColPage,
   "/luxe-bag2": LuxeBagPage,
   "/ysl-heels-bag": YslHeelsBagPage,
+  "/white-bags": WhiteBagsLandingPage,
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
   "/dashboard-cod": DashboardCodPage,
