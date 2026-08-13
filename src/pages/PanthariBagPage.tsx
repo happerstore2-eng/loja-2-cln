@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, ShieldCheck, Truck, Lock, Check, Star } from "lucide-react";
+import { ShoppingBag, ShieldCheck, Truck, Lock, Check, Star, X } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import panthariBagAsset from "@/assets/panthari-bag.png.asset.json";
@@ -18,9 +18,82 @@ const HIGHLIGHTS = [
   "Lightweight design for day-to-evening wear",
 ];
 
+const POLICIES: Record<string, { title: string; body: string[] }> = {
+  shipping: {
+    title: "Shipping Policy",
+    body: [
+      "Orders are processed within 1–2 business days. Once dispatched, you receive a tracking number by email so you can follow your parcel at every step.",
+      "Estimated delivery time is 7–12 business days depending on your destination. Shipping is complimentary on every order, with no minimum spend.",
+      "All parcels are shipped with tracked, insured delivery. If a package is delayed beyond the estimated window, contact us and we will investigate immediately.",
+      "Any import duties or taxes, where applicable, are covered by us — you will never be asked to pay extra on delivery.",
+    ],
+  },
+  returns: {
+    title: "Returns & Refunds",
+    body: [
+      "You may return your order within 30 days of delivery. Items must be unused, in their original condition and packaging.",
+      "To start a return, email contact@storepanthari.com with your order number. We will reply with return instructions within 24 hours.",
+      "Once the return is received and inspected, your refund is issued to the original payment method within 5–10 business days.",
+      "If your item arrives damaged or incorrect, send us a photo and we will arrange a free replacement or a full refund — whichever you prefer.",
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    body: [
+      "How long does delivery take? Typically 7–12 business days after dispatch, with tracking provided.",
+      "Is checkout secure? Yes. All payments are processed over an encrypted SSL connection and we never store card details.",
+      "Can I change or cancel my order? Yes, if it has not shipped yet. Email us as soon as possible and we will do our best to help.",
+      "What if the bag isn't right for me? Return it within 30 days for a full refund.",
+    ],
+  },
+  privacy: {
+    title: "Privacy Policy",
+    body: [
+      "We collect only the information required to process and deliver your order: name, shipping address, email address, and payment confirmation details.",
+      "Payment information is handled by our payment processor over an encrypted connection. We do not store full card numbers.",
+      "We never sell your personal data. Information is shared only with the service providers required to fulfil your order, such as payment and shipping partners.",
+      "You may request access to, correction of, or deletion of your personal data at any time by writing to contact@storepanthari.com.",
+    ],
+  },
+  terms: {
+    title: "Terms of Service",
+    body: [
+      "By placing an order you confirm that the details you provide are accurate and that you are authorised to use the chosen payment method.",
+      "Prices are listed in the currency shown at checkout and may change without notice. Promotional pricing applies only while stock lasts.",
+      "Product images are representative. Slight variations in colour or finish may occur due to screen calibration and the handcrafted nature of the materials.",
+      "These terms are governed by the laws applicable at our place of business. Questions can be sent to contact@storepanthari.com.",
+    ],
+  },
+  payment: {
+    title: "Payment & Security",
+    body: [
+      "Checkout runs over a fully encrypted SSL connection. Your payment details are transmitted directly to the payment processor.",
+      "We accept major credit and debit cards and the express wallets offered at checkout.",
+      "Your card is charged only once your order is confirmed. You will receive an email receipt immediately after purchase.",
+    ],
+  },
+  cookies: {
+    title: "Cookie Policy",
+    body: [
+      "We use essential cookies to keep your cart contents and to make checkout work correctly.",
+      "We also use analytics and advertising cookies to understand how the page is used and to measure campaign performance.",
+      "You can disable cookies in your browser settings, though some features such as the shopping cart may stop working correctly.",
+    ],
+  },
+  contact: {
+    title: "Contact Us",
+    body: [
+      "Email: contact@storepanthari.com",
+      "Support hours: Monday to Friday, 9am–6pm.",
+      "We reply to every message within 24 hours, including questions about orders, shipping, returns and product care.",
+    ],
+  },
+};
+
 const PanthariBagPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
   const [added, setAdded] = useState(false);
+  const [openPolicy, setOpenPolicy] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Panthari Bag — Luxury Quilted Tote";
@@ -199,12 +272,98 @@ const PanthariBagPage = () => {
         </section>
       </main>
 
-      {/* Minimal footer */}
-      <footer className="border-t border-neutral-100">
-        <div className="container mx-auto px-5 py-8 text-center text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
-          <span>© {new Date().getFullYear()} Panthari</span>
+      {/* Full footer — self-contained, no links to the main store */}
+      <footer className="border-t border-neutral-200 bg-neutral-50">
+        <div className="container mx-auto px-5 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+            <div className="col-span-2 md:col-span-1">
+              <p className="text-sm tracking-[0.35em] uppercase font-medium mb-3">Panthari</p>
+              <p className="text-xs text-neutral-500 leading-relaxed">
+                Quilted leather handbags, made to last. Shipped worldwide with
+                tracked delivery and a 30-day return window.
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Shop
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li><button onClick={handleAdd} className="hover:text-neutral-900 transition">Panthari Bag</button></li>
+                <li><button onClick={() => setOpenPolicy("shipping")} className="hover:text-neutral-900 transition">Shipping</button></li>
+                <li><button onClick={() => setOpenPolicy("returns")} className="hover:text-neutral-900 transition">Returns & Refunds</button></li>
+                <li><button onClick={() => setOpenPolicy("faq")} className="hover:text-neutral-900 transition">FAQ</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Legal
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li><button onClick={() => setOpenPolicy("privacy")} className="hover:text-neutral-900 transition">Privacy Policy</button></li>
+                <li><button onClick={() => setOpenPolicy("terms")} className="hover:text-neutral-900 transition">Terms of Service</button></li>
+                <li><button onClick={() => setOpenPolicy("payment")} className="hover:text-neutral-900 transition">Payment & Security</button></li>
+                <li><button onClick={() => setOpenPolicy("cookies")} className="hover:text-neutral-900 transition">Cookie Policy</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-900 font-semibold mb-3">
+                Support
+              </p>
+              <ul className="space-y-2 text-xs text-neutral-500">
+                <li>
+                  <a href="mailto:contact@storepanthari.com" className="hover:text-neutral-900 transition">
+                    contact@storepanthari.com
+                  </a>
+                </li>
+                <li>Mon–Fri, 9am–6pm</li>
+                <li>Response within 24h</li>
+                <li><button onClick={() => setOpenPolicy("contact")} className="hover:text-neutral-900 transition">Contact Us</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-3">
+            <span className="text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
+              © {new Date().getFullYear()} Panthari. All rights reserved.
+            </span>
+            <span className="text-[10px] text-neutral-400 uppercase tracking-[0.15em]">
+              Secure Payment · SSL Encrypted
+            </span>
+          </div>
         </div>
       </footer>
+
+      {/* Policy modal */}
+      {openPolicy && (
+        <div
+          className="fixed inset-0 z-[80] bg-black/50 flex items-end md:items-center justify-center p-0 md:p-6"
+          onClick={() => setOpenPolicy(null)}
+        >
+          <div
+            className="bg-white w-full md:max-w-2xl max-h-[85vh] overflow-y-auto p-6 md:p-8 rounded-t-2xl md:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <h3 className="font-serif text-xl tracking-tight">{POLICIES[openPolicy].title}</h3>
+              <button
+                onClick={() => setOpenPolicy(null)}
+                className="text-neutral-400 hover:text-neutral-900 transition"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              {POLICIES[openPolicy].body.map((p, i) => (
+                <p key={i} className="text-sm text-neutral-600 leading-relaxed">{p}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       <LuxuryCartDrawer />
     </div>
