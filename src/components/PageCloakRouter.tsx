@@ -1,0 +1,41 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { usePageCloakStore, resolveCloak } from "@/stores/pageCloakStore";
+import { APP_ROUTES } from "@/lib/appRoutes";
+
+/**
+ * Page-level cloaker: when a route is configured and enabled in /admin/cloaker,
+ * it renders another page's component in place of the original one — the URL
+ * stays the same, but every element on the page comes from the target page.
+ * Turning it off restores the original page.
+ */
+export function PageCloakRouter({ children }: { children: React.ReactNode }) {
+  const cloaks = usePageCloakStore((s) => s.cloaks);
+  const loaded = usePageCloakStore((s) => s.loaded);
+  const refresh = usePageCloakStore((s) => s.refresh);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    refresh();
+  }, [pathname, refresh]);
+
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [refresh]);
+
+  // Never cloak the admin console.
+  if (!loaded || pathname.startsWith("/admin")) return <>{children}</>;
+
+  const target = resolveCloak(cloaks, pathname);
+  if (!target) return <>{children}</>;
+
+  const route = APP_ROUTES.find((r) => r.path === target);
+  if (!route?.component) return <>{children}</>;
+
+  const Target = route.component;
+  return <Target />;
+}
