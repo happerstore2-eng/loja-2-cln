@@ -58,6 +58,7 @@ import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
+import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -119,6 +120,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/admin-reviews": AdminReviewsPage,
   "/admin-mastershop": AdminMastershopPage,
   "/visual-wellness/*": VisualWellness,
+  "/admin/cloaker": AdminPageCloakPage,
   "/panthari-bag": PanthariBagPage,
 };
 

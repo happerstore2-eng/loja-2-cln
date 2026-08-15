@@ -60,6 +60,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/admin-reviews", label: "Admin Reviews", hideFromPixelDashboard: true },
   { path: "/admin-mastershop", label: "Admin Mastershop", hideFromPixelDashboard: true },
   { path: "/visual-wellness/*", label: "Visual Wellness Journal" },
+  { path: "/admin/cloaker", label: "Admin — Cloaker de Páginas", hideFromPixelDashboard: true },
   { path: "/panthari-bag", label: "Panthari Bag Landing", hideFromPixelDashboard: true },
 ];
 
