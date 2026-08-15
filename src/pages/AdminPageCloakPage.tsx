@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { APP_ROUTES } from "@/lib/appRoutes";
+import { APP_ROUTE_META } from "@/lib/routeMeta";
 import { usePageCloakStore, type PageCloak } from "@/stores/pageCloakStore";
 
 const isSelectable = (path: string) =>
@@ -35,7 +35,7 @@ const AdminPageCloakPage = () => {
   }, [loaded, cloaks]);
 
   const options = useMemo(
-    () => APP_ROUTES.filter((r) => isSelectable(r.path)).sort((a, b) => a.label.localeCompare(b.label)),
+    () => APP_ROUTE_META.filter((r) => isSelectable(r.path)).sort((a, b) => a.label.localeCompare(b.label)),
     []
   );
 
