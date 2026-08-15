@@ -11,6 +11,7 @@ import {
   Package,
   Building2,
   Boxes,
+  EyeOff,
 } from "lucide-react";
 import {
   Sidebar,
@@ -36,6 +37,7 @@ const NAV = [
   { title: "Reviews", url: "/admin/reviews", icon: Star },
   { title: "Pixels", url: "/admin/pixels", icon: Radar },
   { title: "Mastershop", url: "/admin/mastershop", icon: Store },
+  { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3, soon: true },
 ];
 

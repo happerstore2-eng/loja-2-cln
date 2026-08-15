@@ -60,10 +60,12 @@ import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminStoresPage from "@/pages/AdminStoresPage.tsx";
 import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
+import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
+import { PageCloakRouter } from "@/components/PageCloakRouter.tsx";
 import { AutoTranslator } from "@/components/AutoTranslator.tsx";
 
 import NotFound from "./pages/NotFound.tsx";
@@ -89,6 +91,7 @@ const AppContent = () => {
       <PixelManager />
       <AutoTranslator />
       <DesktopCloaker>
+      <PageCloakRouter>
       {/*
         IMPORTANT: Routes are listed explicitly below so Lovable's page-picker
         can discover them. The pixel dashboard still reads the same list from
@@ -156,12 +159,14 @@ const AppContent = () => {
           <Route path="reviews" element={<AdminReviewsPage />} />
           <Route path="pixels" element={<AdminPixelsPage />} />
           <Route path="mastershop" element={<AdminMastershopPage />} />
+          <Route path="cloaker" element={<AdminPageCloakPage />} />
         </Route>
         {/* Legacy /admin-* routes removed: access admin only via /admin */}
 
         <Route path="*" element={<NotFound />} />
 
       </Routes>
+      </PageCloakRouter>
       </DesktopCloaker>
     </>
   );
