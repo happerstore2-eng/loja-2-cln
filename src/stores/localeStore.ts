@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { type LangCode, languages } from '@/lib/i18n';
 import { type CurrencyCode, ensureLiveRates } from '@/lib/currency';
+import { checkoutCurrencyForCountry } from '@/lib/checkoutMarkets';
 
 // Country -> currency mapping
 const countryCurrency: Record<string, CurrencyCode> = {
@@ -122,8 +123,10 @@ export const useLocaleStore = create<LocaleStore>()(
           if (res.ok) {
             const data = await res.json();
             country = data.country_code || null;
-            if (country && countryCurrency[country]) {
-              currency = countryCurrency[country];
+            if (country) {
+              // Always use the currency the buyer is actually charged in at
+              // the Shopify checkout (falls back to USD/EUR like Shopify does).
+              currency = checkoutCurrencyForCountry(country);
             }
           }
         } catch {
@@ -146,13 +149,13 @@ export const useLocaleStore = create<LocaleStore>()(
     }),
     {
       name: 'panthari-locale',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => localStorage),
       migrate: (persisted: any, version) => {
         // Bump: previous versions could persist `detected: true` with a wrong
         // currency (e.g. USD in Brazil) and never re-run detection. Force a
         // fresh detection for anyone coming from v<2.
-        if (version < 2 && persisted) {
+        if (version < 3 && persisted) {
           return { ...persisted, detected: false, country: null };
         }
         return persisted;
