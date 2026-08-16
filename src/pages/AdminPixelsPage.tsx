@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { APP_ROUTE_META } from "@/lib/routeMeta";
 import { clearCache } from "@/lib/pixelRegistry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
