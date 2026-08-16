@@ -26,11 +26,6 @@ type Pixel = {
   updated_at: string;
 };
 
-const getPageOptions = () => [
-  { path: "*", label: "Todas as páginas" },
-  ...APP_ROUTE_META.filter((r) => !r.hideFromPixelDashboard).map((r) => ({ path: r.path, label: r.label })),
-];
-
 const emptyForm = {
   id: null as string | null,
   platform: "facebook" as "facebook" | "tiktok",
