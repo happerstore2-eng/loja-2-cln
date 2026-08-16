@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { APP_ROUTE_META } from "@/lib/routeMeta";
 import { clearCache } from "@/lib/pixelRegistry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -26,11 +24,6 @@ type Pixel = {
   created_at: string;
   updated_at: string;
 };
-
-const getPageOptions = () => [
-  { path: "*", label: "Todas as páginas" },
-  ...APP_ROUTE_META.filter((r) => !r.hideFromPixelDashboard).map((r) => ({ path: r.path, label: r.label })),
-];
 
 const emptyForm = {
   id: null as string | null,
@@ -82,23 +75,11 @@ export default function AdminPixelsPage() {
       platform: p.platform,
       pixel_id: p.pixel_id,
       label: p.label,
-      pages: p.pages,
+      pages: ["*"],
       enabled: p.enabled,
     });
     setToken("");
     setDialogOpen(true);
-  };
-
-  const togglePage = (path: string) => {
-    setForm((f) => {
-      if (path === "*") return { ...f, pages: ["*"] };
-      const filtered = f.pages.filter((p) => p !== "*");
-      if (filtered.includes(path)) {
-        const next = filtered.filter((p) => p !== path);
-        return { ...f, pages: next.length === 0 ? ["*"] : next };
-      }
-      return { ...f, pages: [...filtered, path] };
-    });
   };
 
   const save = async () => {
@@ -111,9 +92,10 @@ export default function AdminPixelsPage() {
       _platform: form.platform,
       _pixel_id: form.pixel_id.trim(),
       _label: form.label.trim(),
-      _pages: form.pages,
+      _pages: ["*"],
       _enabled: form.enabled,
     });
+
     if (error) {
       toast.error("Erro ao salvar: " + error.message);
       return;
@@ -148,7 +130,7 @@ export default function AdminPixelsPage() {
       _platform: p.platform,
       _pixel_id: p.pixel_id,
       _label: p.label,
-      _pages: p.pages,
+      _pages: ["*"],
       _enabled: !p.enabled,
     });
     if (error) toast.error(error.message);
@@ -278,12 +260,9 @@ export default function AdminPixelsPage() {
                       <TableCell className="font-medium">{p.label || "—"}</TableCell>
                       <TableCell className="font-mono text-xs">{p.pixel_id}</TableCell>
                       <TableCell className="text-xs">
-                        {p.pages.includes("*") ? (
-                          <Badge variant="outline">Todas</Badge>
-                        ) : (
-                          <span title={p.pages.join(", ")}>{p.pages.length} página(s)</span>
-                        )}
+                        <Badge variant="outline">Todas</Badge>
                       </TableCell>
+
                       <TableCell>
                         {p.has_token ? (
                           <Badge variant="outline" className="text-green-600 border-green-600">
@@ -388,36 +367,10 @@ export default function AdminPixelsPage() {
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <Label>Páginas onde o pixel dispara</Label>
-                  <span className="text-xs text-muted-foreground">
-                    {form.pages.includes("*") ? "Todas" : `${form.pages.length} selecionada(s)`}
-                  </span>
-                </div>
-                <div className="border rounded-md p-3 max-h-64 overflow-y-auto space-y-2">
-                  {getPageOptions().map((opt) => {
-                    const checked = form.pages.includes(opt.path) || (opt.path !== "*" && form.pages.includes("*"));
-                    const disabled = opt.path !== "*" && form.pages.includes("*");
-                    return (
-                      <div key={opt.path} className="flex items-center gap-2">
-                        <Checkbox
-                          id={`page-${opt.path}`}
-                          checked={checked}
-                          disabled={disabled}
-                          onCheckedChange={() => togglePage(opt.path)}
-                        />
-                        <label htmlFor={`page-${opt.path}`} className="text-sm flex-1 cursor-pointer">
-                          <span className="font-medium">{opt.label}</span>
-                          {opt.path !== "*" && (
-                            <span className="ml-2 text-xs text-muted-foreground font-mono">{opt.path}</span>
-                          )}
-                        </label>
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="rounded-md border p-3 text-sm text-muted-foreground">
+                Este pixel dispara em <span className="font-medium text-foreground">todas as páginas</span> do site.
               </div>
+
 
               <div className="flex items-center gap-2">
                 <Switch
