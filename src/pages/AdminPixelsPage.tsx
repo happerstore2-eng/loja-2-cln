@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -137,7 +136,7 @@ export default function AdminPixelsPage() {
       _platform: p.platform,
       _pixel_id: p.pixel_id,
       _label: p.label,
-      _pages: p.pages,
+      _pages: ["*"],
       _enabled: !p.enabled,
     });
     if (error) toast.error(error.message);
