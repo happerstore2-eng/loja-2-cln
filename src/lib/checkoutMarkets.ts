@@ -39,7 +39,6 @@ export const CHECKOUT_MARKET_RATES: Partial<Record<CurrencyCode, number>> = {
  */
 const ROUNDING: Partial<Record<CurrencyCode, 'whole' | 'ends95'>> = {
   EUR: 'ends95',
-  USD: 'none' as never,
 };
 
 /** Countries that check out in their own currency (Shopify market exists). */
@@ -88,8 +87,7 @@ export function hasCheckoutRate(currency: CurrencyCode): boolean {
 export function roundToMarket(amount: number, currency: CurrencyCode): number {
   if (currency === 'USD') return amount;
   if (ROUNDING[currency] === 'ends95') {
-    const base = Math.floor(amount);
-    return amount - base > 0.95 ? base + 1.95 - 1 + 0.95 - 0.95 + 0.95 : base + 0.95;
+    return Math.max(0.95, Math.round(amount) - 0.05);
   }
   return Math.round(amount);
 }
