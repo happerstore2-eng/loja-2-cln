@@ -7,6 +7,16 @@ import AccessDeniedPage from "@/pages/AccessDeniedPage";
 // Standalone landing pages are also bypassed so they remain accessible on desktop.
 const BYPASS_PREFIXES = ["/admin", "/access-denied", "/white-bags", "/panthari-bag"];
 
+// Google ad-review / search crawlers must always reach the real destination,
+// otherwise Google reports the ad destination as broken or misleading.
+const CRAWLER_RE =
+  /adsbot|googlebot|google-adwords|mediapartners-google|google-inspectiontool|bingbot|duckduckbot|applebot|facebookexternalhit|twitterbot|lighthouse|headlesschrome/i;
+
+function isCrawler(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return CRAWLER_RE.test(navigator.userAgent);
+}
+
 function isDesktop(): boolean {
   if (typeof window === "undefined") return false;
   // A device with a fine pointer and hover is a desktop/laptop, regardless of
@@ -16,6 +26,7 @@ function isDesktop(): boolean {
   const wide = window.matchMedia("(min-width: 1024px)").matches;
   return (noTouch && noTouchPoints) || (wide && noTouch);
 }
+
 
 export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   const enabled = useCloakerStore((s) => s.enabled);
@@ -47,7 +58,7 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // consistently across all pages, not just on first mount.
   useEffect(() => { refresh(); setDesktop(isDesktop()); }, [pathname, refresh]);
 
-  const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p));
+  const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p)) || isCrawler();
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && desktop && !bypass) {
