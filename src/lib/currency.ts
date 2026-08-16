@@ -166,15 +166,24 @@ if (typeof window !== 'undefined') {
 
 // ============================================================
 
+/**
+ * Converts a USD amount using Shopify's real checkout market rate whenever it
+ * is known (so the site price is identical to the checkout total), and falls
+ * back to the live FX rate otherwise.
+ */
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
-  const info = currencies[currency];
-  return amountUsd * info.rate;
+  const marketRate = CHECKOUT_MARKET_RATES[currency];
+  if (typeof marketRate === 'number') {
+    return roundToMarket(amountUsd * marketRate, currency);
+  }
+  return amountUsd * currencies[currency].rate;
 }
 
 export function formatPrice(amountUsd: number | string, currency: CurrencyCode): string {
   const num = typeof amountUsd === 'string' ? parseFloat(amountUsd) : amountUsd;
   const info = currencies[currency];
-  const converted = num * info.rate;
+  const converted = convertPrice(num, currency);
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 }
+
 
