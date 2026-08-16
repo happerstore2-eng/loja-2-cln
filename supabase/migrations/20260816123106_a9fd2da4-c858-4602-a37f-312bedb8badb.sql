@@ -1,0 +1,1 @@
+UPDATE public.pixel_configs SET pages = ARRAY['*'] WHERE pages IS DISTINCT FROM ARRAY['*'];
