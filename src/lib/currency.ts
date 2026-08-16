@@ -1,3 +1,5 @@
+import { CHECKOUT_MARKET_RATES, roundToMarket } from './checkoutMarkets';
+
 export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'BRL' | 'CAD' | 'AUD' | 'JPY' | 'KRW' | 'CHF' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'CZK' | 'MXN' | 'SGD' | 'HKD' | 'NZD' | 'ILS' | 'AED' | 'MYR' | 'HUF' | 'RON' | 'BGN' | 'ISK';
 
 export interface CurrencyInfo {
