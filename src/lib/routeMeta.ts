@@ -62,6 +62,16 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/visual-wellness/*", label: "Visual Wellness Journal" },
   { path: "/admin/cloaker", label: "Admin — Cloaker de Páginas", hideFromPixelDashboard: true },
   { path: "/panthari-bag", label: "Panthari Bag Landing", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-1", label: "Panthari Bag Landing 1", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-2", label: "Panthari Bag Landing 2", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-3", label: "Panthari Bag Landing 3", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-4", label: "Panthari Bag Landing 4", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-5", label: "Panthari Bag Landing 5", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-6", label: "Panthari Bag Landing 6", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-7", label: "Panthari Bag Landing 7", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-8", label: "Panthari Bag Landing 8", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-9", label: "Panthari Bag Landing 9", hideFromPixelDashboard: true },
+  { path: "/panthari-bag-10", label: "Panthari Bag Landing 10", hideFromPixelDashboard: true },
 ];
 
 /** Check if a real pathname matches a route pattern (with :params or trailing *). */
