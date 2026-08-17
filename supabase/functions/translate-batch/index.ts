@@ -2,6 +2,17 @@
 // Input: { texts: string[], target: "de" | "fr" | ... , source?: "en" }
 // Output: { translations: string[] } — same order, same length as input.
 
+const ALLOWED_ORIGIN_RE = /^https:\/\/([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|panthari-oficial\.com|panthariofc\.com|pantharisneakers\.com)$/i;
+
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (origin.startsWith("http://localhost")) return true;
+  return ALLOWED_ORIGIN_RE.test(origin);
+}
+
+const MAX_TEXTS = 120;
+const MAX_CHARS = 12000;
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -23,6 +34,14 @@ const LANG_NAMES: Record<string, string> = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
+  // Origin-bound: only the storefront itself may spend AI credits here.
+  const origin = req.headers.get("origin") || req.headers.get("referer")?.replace(/^(https?:\/\/[^/]+).*$/, "$1") || null;
+  if (!isAllowedOrigin(origin)) {
+    return new Response(JSON.stringify({ error: "forbidden" }), {
+      status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   try {
     const key = Deno.env.get("LOVABLE_API_KEY");
     if (!key) {
@@ -32,6 +51,11 @@ Deno.serve(async (req) => {
     }
 
     const { texts, target, source = "en" } = await req.json();
+    if (Array.isArray(texts) && (texts.length > MAX_TEXTS || texts.join("").length > MAX_CHARS)) {
+      return new Response(JSON.stringify({ error: "payload too large" }), {
+        status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     if (!Array.isArray(texts) || !target) {
       return new Response(JSON.stringify({ error: "texts[] and target required" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
