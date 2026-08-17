@@ -28,7 +28,11 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   // Never cloak the admin console.
-  if (!loaded || pathname.startsWith("/admin")) return <>{children}</>;
+  if (pathname.startsWith("/admin")) return <>{children}</>;
+
+  // Until the cloak config is loaded, render nothing: otherwise the original
+  // page mounts for a moment and its elements flash before being swapped.
+  if (!loaded) return null;
 
   const target = resolveCloak(cloaks, pathname);
   if (!target) return <>{children}</>;
@@ -37,5 +41,7 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
   if (!route?.component) return <>{children}</>;
 
   const Target = route.component;
-  return <Target />;
+  // `key` forces a clean remount so no state/DOM from the original page leaks.
+  return <Target key={target} />;
 }
+
