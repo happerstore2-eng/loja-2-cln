@@ -138,6 +138,7 @@ const AppContent = () => {
         <Route path="/ysl-heels-bag" element={<YslHeelsBagPage />} />
         <Route path="/white-bags" element={<WhiteBagsLandingPage />} />
         <Route path="/panthari-bag" element={<PanthariBagPage />} />
+        <Route path="/panthari-bags" element={<PanthariBagPage />} />
         <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-boulogne" element={<LvBoulognePage />} />
