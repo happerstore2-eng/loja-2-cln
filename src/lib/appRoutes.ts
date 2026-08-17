@@ -120,6 +120,16 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/admin-mastershop": AdminMastershopPage,
   "/visual-wellness/*": VisualWellness,
   "/panthari-bag": PanthariBagPage,
+  "/panthari-bag-1": PanthariBagPage,
+  "/panthari-bag-2": PanthariBagPage,
+  "/panthari-bag-3": PanthariBagPage,
+  "/panthari-bag-4": PanthariBagPage,
+  "/panthari-bag-5": PanthariBagPage,
+  "/panthari-bag-6": PanthariBagPage,
+  "/panthari-bag-7": PanthariBagPage,
+  "/panthari-bag-8": PanthariBagPage,
+  "/panthari-bag-9": PanthariBagPage,
+  "/panthari-bag-10": PanthariBagPage,
 };
 
 export const APP_ROUTES: AppRoute[] = APP_ROUTE_META.map((route) => ({

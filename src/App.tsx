@@ -139,6 +139,16 @@ const AppContent = () => {
         <Route path="/white-bags" element={<WhiteBagsLandingPage />} />
         <Route path="/panthari-bag" element={<PanthariBagPage />} />
         <Route path="/panthari-bags" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-1" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-2" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-3" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-4" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-5" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-6" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-7" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-8" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-9" element={<PanthariBagPage />} />
+        <Route path="/panthari-bag-10" element={<PanthariBagPage />} />
         <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-boulogne" element={<LvBoulognePage />} />
