@@ -20,7 +20,8 @@ Deno.serve(async (req) => {
     }
 
     const quantity = Math.max(1, Math.min(10, parseInt(body.quantity ?? "1", 10) || 1));
-    const unitPrice = Math.max(0, parseFloat(body.unitPrice ?? String(DEFAULT_PRICE)) || DEFAULT_PRICE);
+    // Price is server-authoritative: never trust a client-supplied unitPrice.
+    const unitPrice = DEFAULT_PRICE;
 
     const now = new Date();
     const fecha = now.toISOString();

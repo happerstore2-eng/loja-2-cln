@@ -1,4 +1,10 @@
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
+
+const corsHeaders = {
+  ...baseCors,
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-admin-password",
+};
 
 /**
  * Generic proxy to Mastershop API.
@@ -9,8 +15,24 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 const BASE_URL = "https://prod.api.mastershop.com";
 
+const ALLOWED_METHODS = new Set(["GET", "POST"]);
+const ALLOWED_PATHS: RegExp[] = [
+  /^\/orders(\/[A-Za-z0-9_-]+)?$/,
+  /^\/api\/orders(\/[A-Za-z0-9_-]+)?$/,
+  /^\/products(\/[A-Za-z0-9_-]+)?$/,
+  /^\/customers$/,
+  /^\/wallet$/,
+  /^\/webhooks$/,
+];
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+  const provided = req.headers.get("x-admin-password") || "";
+  if (!adminPwd || provided !== adminPwd) {
+    return json({ error: "Unauthorized" }, 401);
+  }
 
   const apiKey = Deno.env.get("MASTERSHOP_API_KEY");
   if (!apiKey) {
@@ -29,6 +51,12 @@ Deno.serve(async (req) => {
     return json({ error: "path must start with /" }, 400);
   }
   const method: string = String(body.method || "GET").toUpperCase();
+  if (!ALLOWED_METHODS.has(method)) {
+    return json({ error: "method not allowed" }, 400);
+  }
+  if (!ALLOWED_PATHS.some((re) => re.test(path))) {
+    return json({ error: "path not allowed" }, 400);
+  }
   const query: Record<string, string> = body.query || {};
   const payload = body.body;
 

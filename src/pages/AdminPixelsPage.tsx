@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { clearCache } from "@/lib/pixelRegistry";
+import { getAdminPwd } from "@/lib/adminAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,6 +35,19 @@ const emptyForm = {
   enabled: true,
 };
 
+
+async function adminRpc<T = any>(body: Record<string, unknown>): Promise<{ data: T | null; error: { message: string } | null }> {
+  const pwd = getAdminPwd();
+  if (!pwd) return { data: null, error: { message: "Sessão admin expirada" } };
+  const { data, error } = await supabase.functions.invoke("site-admin", {
+    body,
+    headers: { "x-admin-password": pwd },
+  });
+  if (error) return { data: null, error: { message: error.message } };
+  if ((data as any)?.error) return { data: null, error: { message: (data as any).error } };
+  return { data: ((data as any)?.data ?? null) as T, error: null };
+}
+
 export default function AdminPixelsPage() {
   const [pixels, setPixels] = useState<Pixel[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,7 +63,7 @@ export default function AdminPixelsPage() {
 
   const load = async () => {
     setLoading(true);
-    const { data, error } = await supabase.rpc("list_pixels");
+    const { data, error } = await adminRpc<Pixel[]>({ action: "list_pixels" });
     if (error) {
       toast.error("Erro ao carregar pixels: " + error.message);
     } else {
@@ -87,13 +101,13 @@ export default function AdminPixelsPage() {
       toast.error("Pixel ID é obrigatório");
       return;
     }
-    const { data: id, error } = await supabase.rpc("upsert_pixel", {
-      _id: form.id,
-      _platform: form.platform,
-      _pixel_id: form.pixel_id.trim(),
-      _label: form.label.trim(),
-      _pages: ["*"],
-      _enabled: form.enabled,
+    const { data: id, error } = await adminRpc<string>({
+      action: "upsert_pixel",
+      id: form.id,
+      platform: form.platform,
+      pixel_id: form.pixel_id.trim(),
+      label: form.label.trim(),
+      enabled: form.enabled,
     });
 
     if (error) {
@@ -101,7 +115,7 @@ export default function AdminPixelsPage() {
       return;
     }
     if (token.trim()) {
-      const { error: tErr } = await supabase.rpc("set_pixel_token", { _id: id, _token: token.trim() });
+      const { error: tErr } = await adminRpc({ action: "set_pixel_token", id, token: token.trim() });
       if (tErr) {
         toast.error("Pixel salvo, mas o token falhou: " + tErr.message);
       }
@@ -114,7 +128,7 @@ export default function AdminPixelsPage() {
 
   const del = async (p: Pixel) => {
     if (!confirm(`Remover ${p.label || p.pixel_id}?`)) return;
-    const { error } = await supabase.rpc("delete_pixel", { _id: p.id });
+    const { error } = await adminRpc({ action: "delete_pixel", id: p.id });
     if (error) {
       toast.error(error.message);
       return;
@@ -125,13 +139,13 @@ export default function AdminPixelsPage() {
   };
 
   const toggleEnabled = async (p: Pixel) => {
-    const { error } = await supabase.rpc("upsert_pixel", {
-      _id: p.id,
-      _platform: p.platform,
-      _pixel_id: p.pixel_id,
-      _label: p.label,
-      _pages: ["*"],
-      _enabled: !p.enabled,
+    const { error } = await adminRpc({
+      action: "upsert_pixel",
+      id: p.id,
+      platform: p.platform,
+      pixel_id: p.pixel_id,
+      label: p.label,
+      enabled: !p.enabled,
     });
     if (error) toast.error(error.message);
     else {
@@ -142,9 +156,10 @@ export default function AdminPixelsPage() {
 
   const saveTokenOnly = async () => {
     if (!tokenDialog.id) return;
-    const { error } = await supabase.rpc("set_pixel_token", {
-      _id: tokenDialog.id,
-      _token: tokenValue.trim(),
+    const { error } = await adminRpc({
+      action: "set_pixel_token",
+      id: tokenDialog.id,
+      token: tokenValue.trim(),
     });
     if (error) toast.error(error.message);
     else {
