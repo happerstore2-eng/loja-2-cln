@@ -13,6 +13,13 @@ const ORDERS_PATH = "/api/orders";
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  // Internal-only: require the service-role key as bearer token.
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const auth = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!serviceKey || auth !== serviceKey) {
+    return json({ error: "Unauthorized" }, 401);
+  }
+
   const apiKey = Deno.env.get("MASTERSHOP_API_KEY");
   if (!apiKey) {
     console.warn("[ms-forward-order] MASTERSHOP_API_KEY missing — skipping");

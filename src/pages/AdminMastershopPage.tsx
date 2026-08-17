@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getAdminPwd } from "@/lib/adminAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,6 +62,7 @@ export default function AdminMastershopPage() {
     try {
       const { data, error } = await supabase.functions.invoke("mastershop-proxy", {
         body: { path, method, body: parsedBody },
+        headers: { "x-admin-password": getAdminPwd() },
       });
       if (error) {
         setResponse({ error: error.message });

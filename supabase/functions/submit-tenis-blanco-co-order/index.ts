@@ -59,7 +59,8 @@ Deno.serve(async (req) => {
     }
 
     const cantidad = Math.max(1, Math.min(10, parseInt(body.cantidad ?? "1", 10) || 1));
-    const unitPrice = Math.max(0, parseInt(body.unitPrice ?? String(DEFAULT_PRICE), 10) || DEFAULT_PRICE);
+    // Price is server-authoritative: never trust a client-supplied unitPrice.
+    const unitPrice = DEFAULT_PRICE;
 
     const now = new Date();
     const fecha = now.toLocaleString("es-CO", { timeZone: "America/Bogota" });
