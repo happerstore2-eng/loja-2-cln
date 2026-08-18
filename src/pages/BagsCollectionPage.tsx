@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import collectionHeroBanner from "@/assets/collection-hero-banner.png.asset.json";
+import collectionHeroBanner from "@/assets/collection-hero-banner-v2.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
