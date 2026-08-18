@@ -124,6 +124,7 @@ const AppContent = () => {
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
         <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
+        <Route path="/chanel-25-mini-g" element={<Chanel25MiniGPage />} />
         <Route path="/chanel-25-mini-white" element={<Chanel25MiniWhitePage />} />
         <Route path="/chanel-25-mini-silver" element={<Chanel25MiniSilverPage />} />
         <Route path="/chanel-25-mini-burgundy" element={<Chanel25MiniBurgundyPage />} />
