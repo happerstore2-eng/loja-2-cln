@@ -13,6 +13,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
   { key: 'lv-boulogne', label: 'LV Monogram Boulogne' },
   { key: 'chanel-25-mini', label: 'Chanel 25 Mini · Black' },
+  { key: 'chanel-25-mini-g', label: 'Chanel 25 Mini · G' },
   { key: 'chanel-25-mini-kit', label: 'Chanel 25 Mini · Black + Earrings (Kit)' },
   { key: 'chanel-25-mini-white', label: 'Chanel 25 Mini · White' },
   { key: 'chanel-25-mini-silver', label: 'Chanel 25 Mini · Silver' },
