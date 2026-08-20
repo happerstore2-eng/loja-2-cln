@@ -3,6 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
+import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -81,6 +82,7 @@ const Chanel25MiniSilverPage = () => {
   const IMAGES = CHANEL_25_IMAGES[color];
   const selectColor = (k: string) => { setColor(k); setActive(0); };
   const [qty, setQty] = useState(1);
+  const [extraColors, setExtraColors] = useState<string[]>([]);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
@@ -104,9 +106,10 @@ const Chanel25MiniSilverPage = () => {
 
   const addToLuxuryCart = useLuxuryCart((st) => st.addItem);
   const handleBuy = () => {
-    const bag = LUXURY_BAGS.find((b) => b.key === color);
-    if (!bag) return;
-    for (let i = 0; i < qty; i++) {
+    const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
+    for (const k of keys) {
+      const bag = LUXURY_BAGS.find((b) => b.key === k);
+      if (!bag) continue;
       addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
     }
   };
@@ -156,6 +159,7 @@ const Chanel25MiniSilverPage = () => {
           </p>
 
           <ChanelColorSelector active={color} onSelect={selectColor} />
+
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
             <div className="flex items-center border border-border rounded-full">
@@ -164,6 +168,8 @@ const Chanel25MiniSilverPage = () => {
               <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
             </div>
           </div>
+
+          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} />
 
 
           <button

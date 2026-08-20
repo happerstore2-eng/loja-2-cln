@@ -3,10 +3,11 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
+import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
@@ -105,6 +106,7 @@ const Chanel25MiniPage = () => {
   const IMAGES = CHANEL_25_IMAGES[color];
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
+  const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -132,7 +134,11 @@ const Chanel25MiniPage = () => {
   const handleBuy = async () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const url = await buildLuxuryCheckoutUrl(color, qty, displayCurrency, countryCode);
+    const items = [color, ...extraColors.slice(0, Math.max(0, qty - 1))].map((k) => ({ key: k, qty: 1 }));
+    const url =
+      qty > 1
+        ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, countryCode)
+        : await buildLuxuryCheckoutUrl(color, qty, displayCurrency, countryCode);
     window.location.href = url;
   };
 
@@ -186,6 +192,7 @@ const Chanel25MiniPage = () => {
 
           <ChanelColorSelector active={color} onSelect={selectColor} />
 
+
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
@@ -195,6 +202,8 @@ const Chanel25MiniPage = () => {
               <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
             </div>
           </div>
+
+          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} />
 
           {/* Free gift block */}
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
