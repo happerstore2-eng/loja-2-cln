@@ -169,3 +169,52 @@ export async function buildLuxuryCheckoutUrl(
 
 }
 
+
+/**
+ * Checkout with several bags that may have different colors/variants.
+ * Each item is one cart line: { key, qty }.
+ */
+export async function buildLuxuryMultiCheckoutUrl(
+  items: { key: LuxuryProductKey; qty: number }[],
+  currency?: string,
+  country?: string,
+  extraKeys?: string[],
+): Promise<string> {
+  const cfg = await getActiveLuxuryConfig();
+  const resolve = async (key: string): Promise<string | undefined> => {
+    const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
+    return (
+      cfg.variants[key] ||
+      cfg.variants[legacy] ||
+      (await getConfigForVariant(key))?.variants?.[key] ||
+      FALLBACK.variants[key] ||
+      FALLBACK.variants[legacy]
+    );
+  };
+
+  // Group identical keys into a single line.
+  const grouped = new Map<string, number>();
+  for (const it of items) grouped.set(it.key, (grouped.get(it.key) ?? 0) + it.qty);
+
+  const lines: string[] = [];
+  for (const [key, qty] of grouped) {
+    const id = await resolve(key);
+    if (id) lines.push(`${id}:${qty}`);
+  }
+  for (const extra of extraKeys ?? []) {
+    const id = await resolve(extra);
+    if (id) lines.push(`${id}:1`);
+  }
+  if (!lines.length) lines.push(`${FALLBACK.variants['chanel-25-mini']}:1`);
+
+  const params = new URLSearchParams();
+  params.set('checkout', '');
+  if (currency) params.set('currency', currency);
+  if (country) {
+    params.set('country', country.toUpperCase());
+    params.set('checkout[shipping_address][country_code]', country.toUpperCase());
+  }
+  const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
+  const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return `https://${domain}/cart/${lines.join(',')}?${qs}`;
+}
