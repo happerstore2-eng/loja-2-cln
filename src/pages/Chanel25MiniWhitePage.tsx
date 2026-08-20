@@ -107,9 +107,10 @@ const Chanel25MiniWhitePage = () => {
 
   const addToLuxuryCart = useLuxuryCart((st) => st.addItem);
   const handleBuy = () => {
-    const bag = LUXURY_BAGS.find((b) => b.key === color);
-    if (!bag) return;
-    for (let i = 0; i < qty; i++) {
+    const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
+    for (const k of keys) {
+      const bag = LUXURY_BAGS.find((b) => b.key === k);
+      if (!bag) continue;
       addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
     }
   };

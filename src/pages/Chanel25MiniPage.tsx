@@ -7,7 +7,7 @@ import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
@@ -134,7 +134,11 @@ const Chanel25MiniPage = () => {
   const handleBuy = async () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const url = await buildLuxuryCheckoutUrl(color, qty, displayCurrency, countryCode);
+    const items = [color, ...extraColors.slice(0, Math.max(0, qty - 1))].map((k) => ({ key: k, qty: 1 }));
+    const url =
+      qty > 1
+        ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, countryCode)
+        : await buildLuxuryCheckoutUrl(color, qty, displayCurrency, countryCode);
     window.location.href = url;
   };
 
