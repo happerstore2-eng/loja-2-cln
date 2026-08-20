@@ -109,7 +109,8 @@ const Chanel25MiniBurgundyPage = () => {
   const handleBuy = () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
     for (const k of keys) {
-      const bag = LUXURY_BAGS.find((b) => b.key === k);
+      const productKey = CHANEL_25_KIT_KEYS[k] ?? k;
+      const bag = LUXURY_BAGS.find((b) => b.key === productKey);
       if (!bag) continue;
       addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
     }
