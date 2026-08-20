@@ -85,7 +85,7 @@ export const ChanelColorSelector = ({
               }`}
             >
               <img
-                src={CHANEL_25_IMAGES[c.key]?.[0]}
+                src={CHANEL_25_SWATCH_IMAGES[c.key] ?? CHANEL_25_IMAGES[c.key]?.[0]}
                 alt={c.label}
                 loading="lazy"
                 className="w-full h-full object-contain p-0.5"
