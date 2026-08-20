@@ -3,7 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ChanelColorSelector } from "@/components/ChanelColorSelector";
+import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -24,7 +24,6 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagMainAsset.url, bag2Asset.url, bag3Asset.url];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! Everything arrived so much faster than I expected." },
@@ -78,6 +77,9 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 
 const Chanel25MiniSilverPage = () => {
   const [active, setActive] = useState(0);
+  const [color, setColor] = useState("chanel-25-mini-silver");
+  const IMAGES = CHANEL_25_IMAGES[color];
+  const selectColor = (k: string) => { setColor(k); setActive(0); };
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -102,7 +104,7 @@ const Chanel25MiniSilverPage = () => {
 
   const addToLuxuryCart = useLuxuryCart((st) => st.addItem);
   const handleBuy = () => {
-    const bag = LUXURY_BAGS.find((b) => b.key === 'chanel-25-mini-silver');
+    const bag = LUXURY_BAGS.find((b) => b.key === color);
     if (!bag) return;
     for (let i = 0; i < qty; i++) {
       addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
@@ -133,7 +135,7 @@ const Chanel25MiniSilverPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini · Silver</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Metallic silver caviar, silver hardware, drawstring silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -153,7 +155,7 @@ const Chanel25MiniSilverPage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          <ChanelColorSelector active="chanel-25-mini-silver" />
+          <ChanelColorSelector active={color} onSelect={selectColor} />
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
             <div className="flex items-center border border-border rounded-full">

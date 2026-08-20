@@ -1,4 +1,18 @@
-import { Link } from "react-router-dom";
+import blackHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
+import blackMain from "@/assets/chanel25black/bag-main.png.asset.json";
+import black1 from "@/assets/chanel25black/bag-1.png";
+import black4 from "@/assets/chanel25black/bag-4.png";
+import whiteMain from "@/assets/chanel25white/bag-main.png.asset.json";
+import white2 from "@/assets/chanel25white/bag-2.png.asset.json";
+import white3 from "@/assets/chanel25white/bag-3.png.asset.json";
+import white4 from "@/assets/chanel25white/bag-4.png.asset.json";
+import silverMain from "@/assets/chanel25silver/bag-main.png.asset.json";
+import silver2 from "@/assets/chanel25silver/bag-2.png.asset.json";
+import silver3 from "@/assets/chanel25silver/bag-3.png.asset.json";
+import burgundyMain from "@/assets/chanel25burgundy/bag-main.png.asset.json";
+import burgundy2 from "@/assets/chanel25burgundy/bag-2.png.asset.json";
+import burgundy3 from "@/assets/chanel25burgundy/bag-3.png.asset.json";
+import burgundy4 from "@/assets/chanel25burgundy/bag-4.png.asset.json";
 
 export const CHANEL_25_COLORS = [
   { key: "chanel-25-mini", label: "Black", path: "/chanel-25-mini", color: "#111111" },
@@ -7,7 +21,27 @@ export const CHANEL_25_COLORS = [
   { key: "chanel-25-mini-burgundy", label: "Burgundy", path: "/chanel-25-mini-burgundy", color: "#5d1224" },
 ];
 
-export const ChanelColorSelector = ({ active }: { active: string }) => {
+export const CHANEL_25_IMAGES: Record<string, string[]> = {
+  "chanel-25-mini": [blackHero.url, blackMain.url, black1, black4],
+  "chanel-25-mini-white": [whiteMain.url, white2.url, white3.url, white4.url],
+  "chanel-25-mini-silver": [silverMain.url, silver2.url, silver3.url],
+  "chanel-25-mini-burgundy": [burgundyMain.url, burgundy2.url, burgundy3.url, burgundy4.url],
+};
+
+export const CHANEL_25_NAMES: Record<string, string> = {
+  "chanel-25-mini": "CHANEL 25 Mini Bag",
+  "chanel-25-mini-white": "CHANEL 25 Mini · White",
+  "chanel-25-mini-silver": "CHANEL 25 Mini · Silver",
+  "chanel-25-mini-burgundy": "CHANEL 25 Mini · Burgundy",
+};
+
+export const ChanelColorSelector = ({
+  active,
+  onSelect,
+}: {
+  active: string;
+  onSelect?: (key: string) => void;
+}) => {
   const current = CHANEL_25_COLORS.find((c) => c.key === active);
   return (
     <div className="mt-6">
@@ -21,9 +55,10 @@ export const ChanelColorSelector = ({ active }: { active: string }) => {
         {CHANEL_25_COLORS.map((c) => {
           const isActive = c.key === active;
           return (
-            <Link
+            <button
               key={c.key}
-              to={c.path}
+              type="button"
+              onClick={() => onSelect?.(c.key)}
               aria-label={c.label}
               title={c.label}
               className={`w-10 h-10 rounded-full p-[3px] border transition-all ${
@@ -36,7 +71,7 @@ export const ChanelColorSelector = ({ active }: { active: string }) => {
                 className="block w-full h-full rounded-full ring-1 ring-border"
                 style={{ backgroundColor: c.color }}
               />
-            </Link>
+            </button>
           );
         })}
       </div>

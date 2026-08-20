@@ -3,21 +3,12 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ChanelColorSelector } from "@/components/ChanelColorSelector";
+import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import bagHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
-import bagMain from "@/assets/chanel25black/bag-main.png.asset.json";
-import bag1 from "@/assets/chanel25black/bag-1.png";
-import bag2 from "@/assets/chanel25black/bag-2.png";
-import bag3 from "@/assets/chanel25black/bag-3.png";
-import bag4 from "@/assets/chanel25black/bag-4.png";
-import whiteMain from "@/assets/chanel25white/bag-main.png.asset.json";
-import silverMain from "@/assets/chanel25silver/bag-main.png.asset.json";
-import burgundyMain from "@/assets/chanel25burgundy/bag-main.png.asset.json";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -30,7 +21,6 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagHero.url, bagMain.url, bag1, bag4, whiteMain.url, silverMain.url, burgundyMain.url];
 
 
 
@@ -111,6 +101,9 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
+  const [color, setColor] = useState("chanel-25-mini");
+  const IMAGES = CHANEL_25_IMAGES[color];
+  const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -139,7 +132,7 @@ const Chanel25MiniPage = () => {
   const handleBuy = async () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const url = await buildLuxuryCheckoutUrl("chanel-25-mini", qty, displayCurrency, countryCode);
+    const url = await buildLuxuryCheckoutUrl(color, qty, displayCurrency, countryCode);
     window.location.href = url;
   };
 
@@ -171,7 +164,7 @@ const Chanel25MiniPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -191,7 +184,7 @@ const Chanel25MiniPage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          <ChanelColorSelector active="chanel-25-mini" />
+          <ChanelColorSelector active={color} onSelect={selectColor} />
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
