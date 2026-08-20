@@ -99,7 +99,9 @@ export const LuxuryCartDrawer = () => {
   };
 
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
-  const hasChanelKit = items.some((i) => i.key === 'chanel-25-mini-kit' || i.key === 'chanel-25-mini');
+  const isChanelKitKey = (key: string) => /^chanel-25-mini(-\w+)?-kit$/.test(key);
+  const isChanelKey = (key: string) => /^chanel-25-mini/.test(key);
+  const hasChanelKit = items.some((i) => isChanelKitKey(i.key));
   const giftUnlocked = itemCount >= 2 || hasChanelKit;
 
   return (
@@ -146,11 +148,11 @@ export const LuxuryCartDrawer = () => {
           ) : (
             <ul className="divide-y divide-black/5">
               {items.map((i) => {
-                const isChanelKit = i.key === 'chanel-25-mini-kit' || i.key === 'chanel-25-mini';
-                const catalog = LUXURY_BAGS.find((b) => b.key === (isChanelKit ? 'chanel-25-mini' : i.key));
+                const isChanelKit = isChanelKitKey(i.key);
+                const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
                 const brand = catalog?.brand ?? resolveBrand(i.name);
                 const image = catalog?.image ?? i.image;
-                const displayName = isChanelKit ? 'Chanel 25 Mini - Black' : i.name;
+                const displayName = catalog?.name ?? i.name;
                 return (
                   <div key={i.key} className="contents">
                   <li className="flex gap-4 px-5 py-5">

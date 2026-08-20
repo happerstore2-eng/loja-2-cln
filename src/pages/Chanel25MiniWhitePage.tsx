@@ -4,7 +4,7 @@ import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ChanelUnitColors } from "@/components/ChanelUnitColors";
-import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
+import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -109,7 +109,8 @@ const Chanel25MiniWhitePage = () => {
   const handleBuy = () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
     for (const k of keys) {
-      const bag = LUXURY_BAGS.find((b) => b.key === k);
+      const productKey = CHANEL_25_KIT_KEYS[k] ?? k;
+      const bag = LUXURY_BAGS.find((b) => b.key === productKey);
       if (!bag) continue;
       addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
     }
@@ -300,7 +301,7 @@ const Chanel25MiniWhitePage = () => {
           </div>
         </div>
       )}
-      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-white" />
+      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-white-kit" />
       <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
