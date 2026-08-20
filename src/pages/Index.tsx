@@ -43,18 +43,18 @@ import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
   { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
   { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini", price: 249, compare: 6900 },
+  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; brand: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
