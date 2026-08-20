@@ -109,9 +109,9 @@ const Chanel25MiniSilverPage = () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
     for (const k of keys) {
       const productKey = CHANEL_25_KIT_KEYS[k] ?? k;
-      const bag = LUXURY_BAGS.find((b) => b.key === productKey);
+      const bag = LUXURY_BAGS.find((b) => b.key === productKey) ?? LUXURY_BAGS.find((b) => b.key === k);
       if (!bag) continue;
-      addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+      addToLuxuryCart({ key: productKey, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
     }
   };
 
