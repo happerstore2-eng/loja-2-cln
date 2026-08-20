@@ -35,6 +35,15 @@ export const CHANEL_25_NAMES: Record<string, string> = {
   "chanel-25-mini-burgundy": "CHANEL 25 Mini · Burgundy",
 };
 
+/** Main page gallery: black shots + one shot of every other colorway */
+export const CHANEL_25_MAIN_GALLERY: string[] = [
+  ...CHANEL_25_IMAGES["chanel-25-mini"],
+  whiteMain.url,
+  silverMain.url,
+  burgundyMain.url,
+];
+
+
 export const ChanelColorSelector = ({
   active,
   onSelect,
