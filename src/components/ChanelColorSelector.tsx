@@ -41,6 +41,9 @@ export const CHANEL_25_KIT_KEYS: Record<string, string> = {
   "chanel-25-mini-white": "chanel-25-mini-white-kit",
   "chanel-25-mini-silver": "chanel-25-mini-silver-kit",
   "chanel-25-mini-burgundy": "chanel-25-mini-burgundy-kit",
+};
+
+
 
 
 /** Main page gallery: black shots + one shot of every other colorway */
