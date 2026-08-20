@@ -30,7 +30,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagHero.url, bagMain.url, bag1, bag4];
+const IMAGES = [bagHero.url, bagMain.url, bag1, bag4, whiteMain.url, silverMain.url, burgundyMain.url];
 
 
 
