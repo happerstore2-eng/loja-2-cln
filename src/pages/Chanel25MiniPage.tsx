@@ -187,6 +187,8 @@ const Chanel25MiniPage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
+          <ChanelColorSelector active="chanel-25-mini" />
+
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
