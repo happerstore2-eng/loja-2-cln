@@ -70,15 +70,17 @@ export const ChanelColorSelector = ({
               onClick={() => onSelect?.(c.key)}
               aria-label={c.label}
               title={c.label}
-              className={`w-10 h-10 rounded-full p-[3px] border transition-all ${
+              className={`w-16 h-16 rounded-xl overflow-hidden bg-neutral-100 border-2 transition-all ${
                 isActive
                   ? "border-foreground scale-105"
                   : "border-border hover:border-foreground/50"
               }`}
             >
-              <span
-                className="block w-full h-full rounded-full ring-1 ring-border"
-                style={{ backgroundColor: c.color }}
+              <img
+                src={CHANEL_25_IMAGES[c.key]?.[0]}
+                alt={c.label}
+                loading="lazy"
+                className="w-full h-full object-contain p-0.5"
               />
             </button>
           );
@@ -87,3 +89,4 @@ export const ChanelColorSelector = ({
     </div>
   );
 };
+
