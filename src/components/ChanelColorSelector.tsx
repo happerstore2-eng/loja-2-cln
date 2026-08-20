@@ -35,10 +35,13 @@ export const CHANEL_25_NAMES: Record<string, string> = {
   "chanel-25-mini-burgundy": "CHANEL 25 Mini · Burgundy",
 };
 
-/** Only the BLACK colorway ships as the kit (bag + earrings). */
+/** Every colorway ships as the kit (bag + earrings) → use the kit variant ids. */
 export const CHANEL_25_KIT_KEYS: Record<string, string> = {
   "chanel-25-mini": "chanel-25-mini-kit",
-};
+  "chanel-25-mini-white": "chanel-25-mini-white-kit",
+  "chanel-25-mini-silver": "chanel-25-mini-silver-kit",
+  "chanel-25-mini-burgundy": "chanel-25-mini-burgundy-kit",
+
 
 /** Main page gallery: black shots + one shot of every other colorway */
 export const CHANEL_25_MAIN_GALLERY: string[] = [
