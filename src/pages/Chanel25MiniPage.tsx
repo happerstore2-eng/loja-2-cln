@@ -103,7 +103,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = CHANEL_25_IMAGES[color];
+  const IMAGES = color === "chanel-25-mini" ? CHANEL_25_MAIN_GALLERY : CHANEL_25_IMAGES[color];
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
