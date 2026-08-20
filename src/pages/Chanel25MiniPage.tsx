@@ -3,6 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
+import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
@@ -105,6 +106,7 @@ const Chanel25MiniPage = () => {
   const IMAGES = CHANEL_25_IMAGES[color];
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
+  const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -185,6 +187,7 @@ const Chanel25MiniPage = () => {
           </p>
 
           <ChanelColorSelector active={color} onSelect={selectColor} />
+
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
