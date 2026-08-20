@@ -169,7 +169,7 @@ const Chanel25MiniSilverPage = () => {
             </div>
           </div>
 
-          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} />
+          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} setMainColor={selectColor} />
 
 
           <button

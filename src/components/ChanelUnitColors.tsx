@@ -10,11 +10,13 @@ export const ChanelUnitColors = ({
   mainColor,
   extras,
   setExtras,
+  setMainColor,
 }: {
   qty: number;
   mainColor: string;
   extras: string[];
   setExtras: (v: string[]) => void;
+  setMainColor?: (key: string) => void;
 }) => {
   useEffect(() => {
     const need = Math.max(0, qty - 1);
@@ -56,22 +58,24 @@ export const ChanelUnitColors = ({
               <div className="flex flex-wrap gap-2 mt-1.5">
                 {CHANEL_25_COLORS.map((c) => {
                   const isActive = c.key === unitColor;
-                  const disabled = i === 0;
                   return (
                     <button
                       key={c.key}
                       type="button"
-                      disabled={disabled}
                       onClick={() => {
+                        if (i === 0) {
+                          setMainColor?.(c.key);
+                          return;
+                        }
                         const next = [...extras];
                         next[i - 1] = c.key;
                         setExtras(next);
                       }}
                       aria-label={c.label}
-                      title={disabled ? `${c.label} (use the selector above)` : c.label}
+                      title={c.label}
                       className={`w-7 h-7 rounded-full p-[2px] border transition-all ${
                         isActive ? "border-foreground scale-105" : "border-border hover:border-foreground/50"
-                      } ${disabled ? "opacity-70 cursor-default" : ""}`}
+                      }`}
                     >
                       <span
                         className="block w-full h-full rounded-full ring-1 ring-border"
