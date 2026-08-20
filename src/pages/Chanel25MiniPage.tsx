@@ -132,16 +132,16 @@ const Chanel25MiniPage = () => {
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
   // This page always ships with the free CC earrings → use the KIT variant ids.
-  const kitKey = (key: string) => (key.endsWith("-kit") ? key : `${key}-kit`);
+  const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
 
   const handleBuy = async () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const items = [color, ...extraColors.slice(0, Math.max(0, qty - 1))].map((k) => ({ key: kitKey(k), qty: 1 }));
+    const items = [color, ...extraColors.slice(0, Math.max(0, qty - 1))].map((k) => ({ key: productKey(k), qty: 1 }));
     const url =
       qty > 1
         ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, countryCode)
-        : await buildLuxuryCheckoutUrl(kitKey(color), qty, displayCurrency, countryCode);
+        : await buildLuxuryCheckoutUrl(productKey(color), qty, displayCurrency, countryCode);
     window.location.href = url;
   };
 
