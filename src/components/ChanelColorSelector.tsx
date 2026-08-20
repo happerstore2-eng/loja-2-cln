@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 
 export const CHANEL_25_COLORS = [
   { key: "chanel-25-mini", label: "Black", path: "/chanel-25-mini", color: "#111111" },
-  { key: "chanel-25-mini-g", label: "Gold", path: "/chanel-25-mini-g", color: "#c9a227" },
   { key: "chanel-25-mini-white", label: "White", path: "/chanel-25-mini-white", color: "#f5f5f0" },
   { key: "chanel-25-mini-silver", label: "Silver", path: "/chanel-25-mini-silver", color: "#c0c4c8" },
   { key: "chanel-25-mini-burgundy", label: "Burgundy", path: "/chanel-25-mini-burgundy", color: "#5d1224" },

@@ -28,7 +28,6 @@ import CelluLiftPage from "@/pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
-import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import Chanel25MiniWhitePage from "@/pages/Chanel25MiniWhitePage.tsx";
 import Chanel25MiniSilverPage from "@/pages/Chanel25MiniSilverPage.tsx";
@@ -124,7 +123,6 @@ const AppContent = () => {
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
         <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
-        <Route path="/chanel-25-mini-g" element={<Chanel25MiniGPage />} />
         <Route path="/chanel-25-mini-white" element={<Chanel25MiniWhitePage />} />
         <Route path="/chanel-25-mini-silver" element={<Chanel25MiniSilverPage />} />
         <Route path="/chanel-25-mini-burgundy" element={<Chanel25MiniBurgundyPage />} />
