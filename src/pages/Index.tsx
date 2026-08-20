@@ -230,7 +230,7 @@ const Index = () => {
                   <span className="text-neutral-400 line-through">{fmt(6900)}</span>
                 </div>
                 <AddToCartButton
-                  productKey="chanel-25-mini"
+                  productKey="chanel-25-mini-kit"
                   name="CHANEL 25 Mini Bag"
                   image={chanelKitBag.url}
                   price={249}
