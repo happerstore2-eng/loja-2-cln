@@ -40,10 +40,10 @@ export const LV_BOULOGNE_ZOOM = "object-contain scale-105 origin-bottom object-b
 export const COACH_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 
 export const LUXURY_BAGS: LuxuryBag[] = [
-  { key: 'chanel-25-mini', name: 'Chanel 25 Mini - Black', brand: 'Chanel', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-white', name: 'Chanel 25 Mini · White', brand: 'Chanel', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-white', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-silver', name: 'Chanel 25 Mini · Silver', brand: 'Chanel', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-silver', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-burgundy', name: 'Chanel 25 Mini · Burgundy', brand: 'Chanel', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-burgundy', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-kit', name: 'Chanel 25 Mini - Black', brand: 'Chanel', image: chanelBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-cart', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-white-kit', name: 'Chanel 25 Mini · White', brand: 'Chanel', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-white', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-silver-kit', name: 'Chanel 25 Mini · Silver', brand: 'Chanel', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-silver', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-burgundy-kit', name: 'Chanel 25 Mini · Burgundy', brand: 'Chanel', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/chanel-25-mini-burgundy', contain: true, imageClass: CHANEL_ZOOM },
   { key: 'lv-neverfull-gm', name: 'Louis Vuitton Neverfull GM · Beige', brand: 'Louis Vuitton', image: lvBag.url, price: 210, compare: 1100, href: '/lv-neverfull-gm', contain: true },
   { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', brand: 'Louis Vuitton', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-neverfull-noir', contain: true },
   { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', brand: 'Louis Vuitton', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-boulogne', contain: true, imageClass: LV_BOULOGNE_ZOOM },
