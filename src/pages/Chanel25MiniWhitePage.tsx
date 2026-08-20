@@ -3,6 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
+import { ChanelColorSelector } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -153,6 +154,7 @@ const Chanel25MiniWhitePage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
+          <ChanelColorSelector active="chanel-25-mini-white" />
           <div className="mt-6 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
             <div className="flex items-center border border-border rounded-full">
