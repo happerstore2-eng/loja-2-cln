@@ -4,7 +4,7 @@ import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ChanelUnitColors } from "@/components/ChanelUnitColors";
-import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES } from "@/components/ChanelColorSelector";
+import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
@@ -103,7 +103,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniPage = () => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = CHANEL_25_IMAGES[color];
+  const IMAGES = color === "chanel-25-mini" ? CHANEL_25_MAIN_GALLERY : CHANEL_25_IMAGES[color];
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
