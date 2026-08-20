@@ -15,6 +15,9 @@ import bag1 from "@/assets/chanel25black/bag-1.png";
 import bag2 from "@/assets/chanel25black/bag-2.png";
 import bag3 from "@/assets/chanel25black/bag-3.png";
 import bag4 from "@/assets/chanel25black/bag-4.png";
+import whiteMain from "@/assets/chanel25white/bag-main.png.asset.json";
+import silverMain from "@/assets/chanel25silver/bag-main.png.asset.json";
+import burgundyMain from "@/assets/chanel25burgundy/bag-main.png.asset.json";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -27,7 +30,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-const IMAGES = [bagHero.url, bagMain.url, bag1, bag4, bag2, bag3];
+const IMAGES = [bagHero.url, bagMain.url, bag1, bag4, whiteMain.url, silverMain.url, burgundyMain.url];
 
 
 
