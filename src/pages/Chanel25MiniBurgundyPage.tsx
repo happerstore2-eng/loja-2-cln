@@ -301,7 +301,7 @@ const Chanel25MiniBurgundyPage = () => {
           </div>
         </div>
       )}
-      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-burgundy" />
+      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-burgundy-kit" />
       <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
