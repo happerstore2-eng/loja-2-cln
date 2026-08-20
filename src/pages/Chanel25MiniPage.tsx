@@ -199,6 +199,8 @@ const Chanel25MiniPage = () => {
             </div>
           </div>
 
+          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} />
+
           {/* Free gift block */}
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
             <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
