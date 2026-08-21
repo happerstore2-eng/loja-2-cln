@@ -11,10 +11,10 @@ import ysl1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import ysl2 from "@/assets/ysl-heels/img-236.png.asset.json";
 import ysl3 from "@/assets/ysl-heels/img-234.png.asset.json";
 import ysl4 from "@/assets/ysl-heels/img-235.png.asset.json";
-import review1 from "@/assets/ysl-heels-bag/reviews/review-1.png.asset.json";
-import review2 from "@/assets/ysl-heels-bag/reviews/review-2.png.asset.json";
-import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
-import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
+import review1 from "@/assets/ysl-heels/reviews/rev-237.png.asset.json";
+import review2 from "@/assets/ysl-heels/reviews/rev-238.png.asset.json";
+import review3 from "@/assets/ysl-heels/reviews/rev-239.png.asset.json";
+import review4 from "@/assets/ysl-heels/reviews/rev-240.png.asset.json";
 
 const PRICE_USD = 190;
 const COMPARE_USD = 3900;
