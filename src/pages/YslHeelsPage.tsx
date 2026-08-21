@@ -7,7 +7,6 @@ import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
 import ysl1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import ysl2 from "@/assets/ysl-heels/img-236.png.asset.json";
 import ysl3 from "@/assets/ysl-heels/img-234.png.asset.json";
