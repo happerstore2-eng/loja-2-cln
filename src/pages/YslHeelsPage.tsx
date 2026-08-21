@@ -8,15 +8,19 @@ import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
+import ysl1 from "@/assets/ysl-heels/img-233.png.asset.json";
+import ysl2 from "@/assets/ysl-heels/img-236.png.asset.json";
+import ysl3 from "@/assets/ysl-heels/img-234.png.asset.json";
+import ysl4 from "@/assets/ysl-heels/img-235.png.asset.json";
 import review1 from "@/assets/ysl-heels-bag/reviews/review-1.png.asset.json";
 import review2 from "@/assets/ysl-heels-bag/reviews/review-2.png.asset.json";
 import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
 import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
 
-const PRICE_USD = 199;
-const COMPARE_USD = 3200;
+const PRICE_USD = 190;
+const COMPARE_USD = 3900;
 
-const IMAGES = [heroAsset.url];
+const IMAGES = [ysl1.url, ysl2.url, ysl3.url, ysl4.url];
 
 const FEATURED_REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1.url, text: "The heels arrived beautifully boxed and the finish is flawless.", highlight: "The gold monogram heel is even more stunning in person." },
