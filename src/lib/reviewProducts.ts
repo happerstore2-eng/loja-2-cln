@@ -21,4 +21,5 @@ export const REVIEW_PRODUCTS: ReviewProduct[] = [
   { key: "coach-tabby-20", label: "Coach Tabby 20", route: "/coach-tabby-20", slots: 6 },
   { key: "luxe-bag", label: "Luxe Bag", route: "/luxe-bag2", slots: 6 },
   { key: "ysl-heels-bag", label: "YSL Heels + Handbag Kit", route: "/ysl-heels-bag", slots: 6 },
+  { key: "ysl-heels", label: "YSL Heels (somente sapato)", route: "/ysl-heels", slots: 6 },
 ];

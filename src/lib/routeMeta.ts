@@ -49,6 +49,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/tenis-blanco-co", label: "Tenis Blanco CO" },
   { path: "/luxe-bag2", label: "Luxe Bag (EN)" },
   { path: "/ysl-heels-bag", label: "YSL Heels + Handbag" },
+  { path: "/ysl-heels", label: "YSL Heels (só sapato)" },
   { path: "/white-bags", label: "White Bags Landing" },
   { path: "/revyve", label: "Revyve" },
   { path: "/refund-request", label: "Refund Request" },

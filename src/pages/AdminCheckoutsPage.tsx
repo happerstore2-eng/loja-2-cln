@@ -41,10 +41,11 @@ export default function AdminCheckoutsPage() {
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
   const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
-  const YSL_SIZE_KEYS = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'].map((s) => ({
-    key: `ysl-heels-bag:${s}`,
-    label: `YSL Heels + Bag · ${s}`,
-  }));
+  const YSL_SIZES = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'];
+  const YSL_SIZE_KEYS = [
+    ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
+    ...YSL_SIZES.map((s) => ({ key: `ysl-heels:${s}`, label: `YSL Heels (só sapato) · ${s}` })),
+  ];
   // Bolsas estáticas já têm chave própria (ex.: `lv-neverfull-gm`). Ao cadastrá-las
   // em admin_products elas voltavam como `admin:lv-neverfull-gm`, duplicando o campo.
   const existingKeys = new Set([
