@@ -3,11 +3,10 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ChanelUnitColors } from "@/components/ChanelUnitColors";
-import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
+import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
@@ -100,13 +99,10 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const Chanel25MiniPage = () => {
+const Chanel25MiniGPage = () => {
   const [active, setActive] = useState(0);
-  const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = color === "chanel-25-mini" ? CHANEL_25_MAIN_GALLERY : CHANEL_25_IMAGES[color];
-  const selectColor = (key: string) => { setColor(key); setActive(0); };
+  const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
   const [qty, setQty] = useState(1);
-  const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -131,17 +127,10 @@ const Chanel25MiniPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  // This page always ships with the free CC earrings → use the KIT variant ids.
-  const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
-
   const handleBuy = async () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const items = [color, ...extraColors.slice(0, Math.max(0, qty - 1))].map((k) => ({ key: productKey(k), qty: 1 }));
-    const url =
-      qty > 1
-        ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, countryCode)
-        : await buildLuxuryCheckoutUrl(productKey(color), qty, displayCurrency, countryCode);
+    const url = await buildLuxuryCheckoutUrl("chanel-25-mini-g", qty, displayCurrency, countryCode);
     window.location.href = url;
   };
 
@@ -173,7 +162,7 @@ const Chanel25MiniPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -193,8 +182,6 @@ const Chanel25MiniPage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          <ChanelColorSelector active={color} onSelect={selectColor} />
-
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
@@ -205,8 +192,6 @@ const Chanel25MiniPage = () => {
               <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
             </div>
           </div>
-
-          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} setMainColor={selectColor} />
 
           {/* Free gift block */}
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
@@ -443,11 +428,11 @@ const Chanel25MiniPage = () => {
           </div>
         </div>
       )}
-      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-kit" />
+      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-g" />
       <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
   );
 };
 
-export default Chanel25MiniPage;
+export default Chanel25MiniGPage;
