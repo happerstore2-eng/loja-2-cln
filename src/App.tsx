@@ -42,6 +42,7 @@ import CloudSixColPage from "@/pages/CloudSixColPage.tsx";
 import TenisBlancoColPage from "@/pages/TenisBlancoColPage.tsx";
 import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
+import YslHeelsPage from "@/pages/YslHeelsPage.tsx";
 import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
 import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
@@ -138,6 +139,7 @@ const AppContent = () => {
         <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
         <Route path="/luxe-bag2" element={<LuxeBagPage />} />
         <Route path="/ysl-heels-bag" element={<YslHeelsBagPage />} />
+        <Route path="/ysl-heels" element={<YslHeelsPage />} />
         <Route path="/white-bags" element={<WhiteBagsLandingPage />} />
         <Route path="/panthari-bag" element={<PanthariBagPage />} />
         <Route path="/panthari-bags" element={<PanthariBagPage />} />
