@@ -24,24 +24,25 @@ const IMAGES = [ysl1.url, ysl2.url, ysl3.url, ysl4.url];
 const FEATURED_REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1.url, text: "The heels arrived beautifully boxed and the finish is flawless.", highlight: "The gold monogram heel is even more stunning in person." },
   { name: "Emma R.", time: "5 days ago", image: review2.url, text: "Bought them for a wedding and they were the most complimented part of my look.", highlight: "Elegant and surprisingly comfortable." },
-  { name: "Olivia K.", time: "1 week ago", image: review3.url, text: "The patent finish is glossy and clean. Delivery took 6 days and arrived perfect.", highlight: "You genuinely cannot tell it's not from the flagship store." },
+  { name: "Olivia K.", time: "1 week ago", image: review3.url, text: "The patent finish is glossy and clean. Delivery took 6 days and arrived perfect.", highlight: "The sole and strap feel really well made." },
   { name: "Isabella T.", time: "2 weeks ago", image: review4.url, text: "Wore them on my first night out and got stopped THREE times.", highlight: "Instant compliment magnet — 10/10." },
 ];
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", text: "The heels are stunning — the gold detailing feels premium and the fit is perfect." },
-  { name: "Emma R.", time: "5 days ago", text: "I was worried about the quality at this price but honestly they look identical to the boutique version." },
+  { name: "Emma R.", time: "5 days ago", text: "Beautiful shoe. The patent leather has a deep shine and the strap holds the foot nicely." },
   { name: "Olivia K.", time: "1 week ago", text: "Got so many compliments the first night I wore them. True to size." },
   { name: "Isabella T.", time: "1 week ago", text: "Fast shipping, beautiful packaging. Elegant and well made." },
   { name: "Charlotte W.", time: "2 weeks ago", text: "Heel height is very comfortable for a full evening." },
-  { name: "Ava P.", time: "3 weeks ago", text: "The monogram detail is flawless — I keep getting stopped in the street." },
+  { name: "Ava P.", time: "3 weeks ago", text: "The monogram heel detail is flawless — I keep getting stopped in the street." },
   { name: "Mia L.", time: "3 weeks ago", text: "Bought these for my wedding after-party and I couldn't be happier." },
   { name: "Amelia G.", time: "4 weeks ago", text: "The packaging alone made me emotional — feels genuinely luxury." },
   { name: "Harper S.", time: "1 month ago", text: "I'm 5'4 and the heel gives me the perfect boost without killing my feet." },
   { name: "Evelyn D.", time: "1 month ago", text: "Ordered from the UK, arrived in 5 days. Zero customs surprises." },
-  { name: "Chloe B.", time: "1 month ago", text: "Quality is far above what I expected for the price." },
+  { name: "Chloe B.", time: "1 month ago", text: "The finishing and stitching are impeccable — a really elegant shoe." },
   { name: "Zoe H.", time: "1 month ago", text: "My best friend saw mine and ordered the same day." },
 ];
+
 
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
   CAD: 179, EUR: 119, AUD: 199, NZD: 199,
