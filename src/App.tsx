@@ -31,6 +31,7 @@ import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import Chanel25MiniDePage from "@/pages/Chanel25MiniDePage.tsx";
+import Chanel25MiniUkPage from "@/pages/Chanel25MiniUkPage.tsx";
 import Chanel25MiniWhitePage from "@/pages/Chanel25MiniWhitePage.tsx";
 import Chanel25MiniSilverPage from "@/pages/Chanel25MiniSilverPage.tsx";
 import Chanel25MiniBurgundyPage from "@/pages/Chanel25MiniBurgundyPage.tsx";
@@ -128,6 +129,7 @@ const AppContent = () => {
         <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
         <Route path="/chanel-25-mini-g" element={<Chanel25MiniGPage />} />
         <Route path="/chanel-25-mini-de" element={<Chanel25MiniDePage />} />
+        <Route path="/chanel-25-mini-uk" element={<Chanel25MiniUkPage />} />
         <Route path="/chanel-25-mini-white" element={<Chanel25MiniWhitePage />} />
         <Route path="/chanel-25-mini-silver" element={<Chanel25MiniSilverPage />} />
         <Route path="/chanel-25-mini-burgundy" element={<Chanel25MiniBurgundyPage />} />
