@@ -323,7 +323,7 @@ const Chanel25MiniUkPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Free delivery", d: "Dispatched in 24h with full tracking." },
+            { icon: Truck, t: "Local Shipping · UK", d: "Dispatched from the UK in 24h with full tracking." },
             { icon: RotateCcw, t: "30-day returns", d: "Not in love? Send it back for a full refund." },
             { icon: ShieldCheck, t: "Quality guarantee", d: "Every bag is inspected before dispatch." },
           ].map((b) => (
