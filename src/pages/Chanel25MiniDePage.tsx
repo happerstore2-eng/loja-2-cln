@@ -20,7 +20,7 @@ import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
 /** Fester Preis dieser Seite (Deutschland / Eurozone). */
-const PRICE_EUR = 249;
+const PRICE_EUR = 190;
 const COMPARE_EUR = 6900;
 const CHECKOUT_KEY = "chanel-25-mini-de";
 
