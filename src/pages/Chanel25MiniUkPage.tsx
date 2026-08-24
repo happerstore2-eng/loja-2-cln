@@ -18,13 +18,13 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
-/** Fixed price for this page (United Kingdom · EUR). */
-const PRICE_EUR = 249;
+/** Fixed price for this page (United Kingdom · GBP). */
+const PRICE_EUR = 190;
 const COMPARE_EUR = 6900;
-const CHECKOUT_KEY = "chanel-25-mini-uk";
+const CHECKOUT_KEY = "chanel-25-mini-uk-gbp";
 
 const formatEur = (amount: number) =>
-  new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", minimumFractionDigits: 0 }).format(amount);
+  new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 0 }).format(amount);
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I'm absolutely obsessed! The free earrings are gorgeous and match the bag perfectly. Everything arrived much faster than expected." },
@@ -98,7 +98,7 @@ const Chanel25MiniUkPage = () => {
 
   const handleBuy = async () => {
     setRedirecting(true);
-    const url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty, "EUR", "GB");
+    const url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty, "GBP", "GB");
     window.location.href = url;
   };
 
