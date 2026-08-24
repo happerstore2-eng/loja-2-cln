@@ -143,9 +143,13 @@ const Chanel25MiniUkPage = () => {
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatEur(COMPARE_EUR)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> Free delivery to the United Kingdom
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-600/10 text-green-700 border border-green-600/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]">
+              <Truck className="w-3 h-3" /> Local Shipping · UK
+            </span>
+            <span className="text-[11px] text-muted-foreground">Ships from a UK warehouse — no customs, no import fees.</span>
+          </div>
+
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
