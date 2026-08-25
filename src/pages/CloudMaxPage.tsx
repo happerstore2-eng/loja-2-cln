@@ -127,20 +127,14 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
   const [selectedSize, setSelectedSize] = useState("US 9");
+  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
-  const addItem = useCartStore((s) => s.addItem);
 
   const countdown = useCountdown();
-
-  // Cloud Max page is always priced in GBP locally — does NOT change global currency
-  const isEur = true;
-  const fmt = (amount: number) => `£${amount.toFixed(2)}`;
-
-  const PRICE = 79;
-  const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
   const color = COLORS.find(c => c.id === selectedColor)!;
+  const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
     color.image,
@@ -151,57 +145,30 @@ const CloudMaxPage = () => {
     cmAction2,
   ];
 
-  const handleAddToCart = async () => {
+  /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
+  const handleCheckout = () => {
     setLoading(true);
     try {
-      const sizeNorm = selectedSize.replace(/^US\s*/i, '');
-
-      // Main shoe
-      const shoeProduct = {
-        node: {
-          id: `gid://external/cloudmax-${color.id}-${selectedSize}`,
-          title: `${BRAND} Cloud Max`,
-          description: "",
-          handle: color.handle,
-          vendor: BRAND,
-          productType: "Running Shoes",
-          tags: ["cloudmax", "running"],
-          priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
-          images: { edges: [{ node: { url: color.image, altText: `${BRAND} Cloud Max — ${color.name}` } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-${color.id}-${sizeNorm}`, title: `${color.name} / ${selectedSize}`, price: { amount: String(PRICE), currencyCode: "USD" }, compareAtPrice: { amount: String(COMPARE_AT), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: color.name }, { name: "Size", value: selectedSize }] } }] },
-          options: [{ name: "Color", values: [color.name] }, { name: "Size", values: [selectedSize] }],
-        },
-      };
-
-      await addItem({
-        product: shoeProduct,
-        variantId: `gid://shopify/ProductVariant/cloudmax-${color.id}-${sizeNorm}`,
-        variantTitle: `${color.name} / ${selectedSize}`,
-        price: { amount: String(PRICE), currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [
-          { name: "Color", value: color.name },
-          { name: "Size", value: sizeNorm },
-        ],
-        isExternalProduct: false,
+      const sizeNorm = selectedSize.replace(/^US\s*/i, "");
+      const gid = getMainCheckoutVariantId(color.handle, sizeNorm);
+      const shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      if (!shoeId) {
+        setLoading(false);
+        return;
+      }
+      const lines = [`${shoeId}:${quantity}`, `${SMARTWATCH_VARIANT_ID}:1`].join(",");
+      const params = new URLSearchParams({
+        country: "GB",
+        currency: "GBP",
+        locale: "en-GB",
       });
-
-      // Smartwatch gift removed — clean up any stale gift line in the cart
-      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
-      const cartState = useCartStore.getState();
-      cartState.items
-        .filter(it =>
-          it.product.node.handle === "cloudmax-smartwatch" ||
-          (it.product.node.tags?.includes("smartwatch") && it.product.node.tags?.includes("gift")) ||
-          it.variantId === STABLE_SW_VARIANT_ID
-        )
-        .forEach(it => cartState.removeItem(it.variantId));
-
-      // toast removed: ("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
-    } finally {
+      if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
+      window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${lines}?${params.toString()}`;
+    } catch {
       setLoading(false);
     }
   };
+
 
   const reviews = [
     { name: "David T.", text: "Honestly the most comfortable sneakers I've owned. Wore them on a 10-hour shift, zero foot pain. The cloud sole really lives up to the name.", date: "April 2026", verified: true },
