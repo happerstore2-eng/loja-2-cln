@@ -600,24 +600,31 @@ const CloudMaxPage = () => {
             <div className="space-y-4 max-w-lg mx-auto">
               {[
                 {
-                  img: testimonial1,
-                  name: "Linda M.",
-                  location: "Verified Buyer",
-                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds.",
+                  img: rev1.url,
+                  name: "James W.",
+                  location: "Manchester, UK",
+                  text: "Only found this price here — everywhere else they're way more. Ordered on Monday, arrived in Manchester on Wednesday. Fit is true to size.",
                 },
                 {
-                  img: testimonial2,
-                  name: "Marcus T.",
-                  location: "Verified Buyer",
-                  text: "Travelled through 4 cities last month wearing only these. Zero blisters, zero foot pain. The build quality is way better than I expected for the price.",
+                  img: rev2.url,
+                  name: "Emily R.",
+                  location: "Leeds, UK",
+                  text: "This promo is a one-off, I couldn't find the same deal anywhere. Delivery to Leeds took two days and the box came perfect.",
                 },
                 {
-                  img: testimonial3,
-                  name: "Sofia R.",
-                  location: "Verified Buyer",
-                  text: "Got the Lake Mint pair for my morning walks and yoga sessions. Insanely comfortable, super lightweight, and they look gorgeous on. Already ordered a second pair in black!",
+                  img: rev3.url,
+                  name: "Chloe B.",
+                  location: "Birmingham, UK",
+                  text: "Bought two pairs because of the offer. Only site with this price and it landed in Birmingham really quickly. Super light on the foot.",
+                },
+                {
+                  img: rev4.url,
+                  name: "Daniel K.",
+                  location: "London, UK",
+                  text: "Best price I've seen for these. Shipped from the UK so it got to London in 48 hours. Wearing them daily now.",
                 },
               ].map((t, i) => (
+
                 <div key={i} className="border border-border rounded-2xl overflow-hidden bg-card">
                   <img
                     src={t.img}
