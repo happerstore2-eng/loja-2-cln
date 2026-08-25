@@ -34,8 +34,41 @@ const COLORS = [
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
-const EUR_COUNTRIES = new Set(['DE','FR','IT','ES','PT','NL','BE','AT','FI','IE','GR','LU','SK','SI','EE','LV','LT','MT','CY','HR']);
-const isEurCurrency = (currency: string) => currency === 'EUR';
+/* ===== UK landing page config ===== */
+const PRICE = 120;
+const COMPARE_AT = 180;
+const SECOND_UNIT_PRICE = Math.round(PRICE * 0.7); // 30% off on the 2nd pair
+const CHECKOUT_DOMAIN = "pantharioficialus.com";
+const SMARTWATCH_VARIANT_ID = "59407872229457"; // free gift
+const BUNDLE_DISCOUNT_CODE = "CLOUD30"; // applies 30% off the 2nd pair at checkout
+
+const fmt = (amount: number) => `£${amount.toFixed(2)}`;
+
+/* Minimal landing header — logo only, no navigation to other collections */
+const LandingHeader = () => (
+  <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
+    <div className="bg-black text-white text-center py-2 px-4">
+      <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2">
+        <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · Dispatched from our London warehouse
+      </p>
+    </div>
+    <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
+      <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+    </div>
+  </header>
+);
+
+const LandingFooter = () => (
+  <footer className="border-t border-border mt-6">
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 text-center space-y-3">
+      <img src={logoBlack} alt="Panthari" className="h-7 w-auto object-contain mx-auto opacity-80" />
+      <p className="text-xs text-muted-foreground">UK Local Express Shipping · 30-Day Money-Back Guarantee · Secure SSL Checkout</p>
+      <p className="text-[11px] text-muted-foreground">Customer care: support@panthari-oficial.com · Mon–Fri, 9am–6pm GMT</p>
+      <p className="text-[10px] text-muted-foreground/70">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+    </div>
+  </footer>
+);
+
 
 const useCountdown = () => {
   const [time, setTime] = useState({ h: 3, m: 14, s: 52 });
