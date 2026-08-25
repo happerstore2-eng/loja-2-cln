@@ -1,17 +1,15 @@
 import { useState, useEffect } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
+import { Loader2, Star, Check, ChevronLeft, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { getConfigForVariant } from "@/lib/luxuryCheckout";
 
 import logoBlack from "@/assets/logo-black.png";
-import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
-import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
-import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
-import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
-import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
+import rev1 from "@/assets/cloudmax-uk/reviews/rev-1.png.asset.json";
+import rev2 from "@/assets/cloudmax-uk/reviews/rev-2.png.asset.json";
+import rev3 from "@/assets/cloudmax-uk/reviews/rev-3.png.asset.json";
+import rev4 from "@/assets/cloudmax-uk/reviews/rev-4.png.asset.json";
 
 import white1 from "@/assets/cloudmax-uk/white-1.avif.asset.json";
 import white2 from "@/assets/cloudmax-uk/white-2.avif.asset.json";
@@ -39,7 +37,6 @@ import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
 
 
-const BRAND = "PANTHARI";
 
 const COLORS = [
   {
@@ -54,7 +51,7 @@ const COLORS = [
     name: "Blush Pink",
     handle: "cloudmax-pure-white",
     checkoutKey: "cloudmax-uk-pink",
-    images: [pink1.url, pink2.url, pink3.url, pink4.url, pink5.url, pink6.url],
+    images: [pink3.url, pink4.url, pink6.url, pink5.url, pink1.url, pink2.url],
   },
   {
     id: "black",
@@ -96,11 +93,6 @@ const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 /* Minimal landing header — logo only, no navigation to other collections */
 const LandingHeader = () => (
   <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-    <div className="bg-black text-white text-center py-2 px-4">
-      <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2">
-        <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · Dispatched from our London warehouse
-      </p>
-    </div>
     <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
       <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
     </div>
@@ -175,6 +167,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
+  const [secondColor, setSecondColor] = useState("white");
   const [selectedSize, setSelectedSize] = useState("UK 8");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -183,50 +176,57 @@ const CloudMaxPage = () => {
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
   const color = COLORS.find(c => c.id === selectedColor)!;
+  const color2 = COLORS.find(c => c.id === secondColor)!;
   const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
     ...color.images,
     ...COLORS.filter(c => c.id !== selectedColor).map(c => c.images[0]),
-    cmAction1,
-    cmAction2,
   ];
+
+  /** Resolves the Shopify variant ID for a colorway + UK size. */
+  const resolveVariant = async (c: typeof COLORS[number], ukSize: string) => {
+    const adminKey = `${c.checkoutKey}:UK${ukSize}`;
+    const cfg = await getConfigForVariant(adminKey);
+    if (cfg?.variants?.[adminKey]) {
+      return { id: cfg.variants[adminKey], domain: cfg.domain || CHECKOUT_DOMAIN };
+    }
+    const usSize = UK_TO_US[ukSize] || "9";
+    const gid = getMainCheckoutVariantId(c.handle, usSize);
+    return { id: gid ? gid.replace("gid://shopify/ProductVariant/", "") : null, domain: CHECKOUT_DOMAIN };
+  };
 
   /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
   const handleCheckout = async () => {
     setLoading(true);
     try {
       const ukSize = selectedSize.replace(/^UK\s*/i, "").trim();
-
-      // 1) Variant ID registered in /admin-checkouts (per colorway + UK size)
-      let shoeId: string | null = null;
-      let domain = CHECKOUT_DOMAIN;
-      const adminKey = `${color.checkoutKey}:UK${ukSize}`;
-      const cfg = await getConfigForVariant(adminKey);
-      if (cfg?.variants?.[adminKey]) {
-        shoeId = cfg.variants[adminKey];
-        domain = cfg.domain || CHECKOUT_DOMAIN;
-      }
-
-      // 2) Fallback: legacy US-size variant mapping
-      if (!shoeId) {
-        const usSize = UK_TO_US[ukSize] || "9";
-        const gid = getMainCheckoutVariantId(color.handle, usSize);
-        shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
-      }
-
-      if (!shoeId) {
+      const first = await resolveVariant(color, ukSize);
+      if (!first.id) {
         setLoading(false);
         return;
       }
-      const lines = [`${shoeId}:${quantity}`, `${SMARTWATCH_VARIANT_ID}:1`].join(",");
+
+      const lines: string[] = [];
+      if (quantity === 2) {
+        const second = await resolveVariant(color2, ukSize);
+        if (second.id && second.id !== first.id) {
+          lines.push(`${first.id}:1`, `${second.id}:1`);
+        } else {
+          lines.push(`${first.id}:2`);
+        }
+      } else {
+        lines.push(`${first.id}:1`);
+      }
+      lines.push(`${SMARTWATCH_VARIANT_ID}:1`);
+
       const params = new URLSearchParams({
         country: "GB",
         currency: "GBP",
         locale: "en-GB",
       });
       if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      window.location.href = `https://${domain}/cart/${lines}?${params.toString()}`;
+      window.location.href = `https://${first.domain}/cart/${lines.join(",")}?${params.toString()}`;
     } catch {
       setLoading(false);
     }
@@ -234,14 +234,6 @@ const CloudMaxPage = () => {
 
 
 
-  const reviews = [
-    { name: "David T.", text: "Honestly the most comfortable sneakers I've owned. Wore them on a 10-hour shift, zero foot pain. The cloud sole really lives up to the name.", date: "April 2026", verified: true },
-    { name: "Patricia M.", text: "I have wide feet and these fit perfectly without squeezing. Super lightweight and my knees stopped hurting after a week of wearing them daily.", date: "March 2026", verified: true },
-    { name: "Carlos R.", text: "Got the black pair and they're insanely comfy — it feels like walking on pillows. Great quality and the price is unbeatable.", date: "April 2026", verified: true },
-    { name: "Megan H.", text: "I walk 15k+ steps a day for work. These changed my life. No more swollen feet, no more back pain. Buying another color this week.", date: "March 2026", verified: true },
-    { name: "Tomás G.", text: "Bought the gray ones for the gym and casual wear. They breathe well, feel light and the bounce is incredible. Worth every penny.", date: "April 2026", verified: true },
-    { name: "Lina F.", text: "Stylish, comfortable, and the build quality is top-notch. Best purchase I've made this year.", date: "March 2026", verified: true },
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -264,16 +256,14 @@ const CloudMaxPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="Cloud Max" />
+                <ProductImageCarousel images={heroImages} title="On Cloud 6" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
                 <div>
-                  <p className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em] mb-1">{BRAND}</p>
                   <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    Cloud Max — Maximum<br />Comfort Sneakers
+                    On Cloud 6
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1.5">Cloud Foam Sole · All-Day Support · Memory Foam Insole</p>
                 </div>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
@@ -283,31 +273,12 @@ const CloudMaxPage = () => {
                   <span className="text-base text-muted-foreground line-through">{fmt(COMPARE_AT)}</span>
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
-                <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.14em] flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · 1–3 working days
-                </p>
-
-                <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5" />
-                  Promo price: you save {fmt(COMPARE_AT - PRICE)} today!
-                </div>
 
                 <div className="bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-xs text-orange-700 font-semibold flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 flex-shrink-0" />
-                  Only a few pairs left in this size at the promo price — UK warehouse stock is being restocked at {fmt(COMPARE_AT)}.
+                  Only a few pairs left in this size at the promo price.
                 </div>
 
-                {/* Trust badges */}
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  {[
-                    { icon: <Truck className="w-3 h-3" />, text: "UK Express Shipping" },
-                    { icon: <Clock className="w-3 h-3" />, text: "All-Day Comfort" },
-                    { icon: <ShieldCheck className="w-3 h-3" />, text: "30-Day Guarantee" },
-                    { icon: <Award className="w-3 h-3" />, text: "Doctor Recommended" },
-                  ].map((b, i) => (
-                    <span key={i} className="flex items-center gap-1 bg-secondary px-2.5 py-1.5 rounded-full font-medium">{b.icon} {b.text}</span>
-                  ))}
-                </div>
 
 
                 {/* Color selection */}
@@ -378,6 +349,35 @@ const CloudMaxPage = () => {
                   </button>
                 </div>
 
+                {/* Per-pair colour selection when buying 2 pairs */}
+                {quantity === 2 && (
+                  <div className="space-y-3 rounded-2xl border border-border p-3">
+                    <p className="text-xs font-bold tracking-wider uppercase">Choose the colour of each pair</p>
+                    {[
+                      { label: "Pair 1", value: selectedColor, set: setSelectedColor },
+                      { label: "Pair 2", value: secondColor, set: setSecondColor },
+                    ].map((pair) => (
+                      <div key={pair.label} className="space-y-1.5">
+                        <p className="text-[11px] font-semibold">
+                          {pair.label}: <span className="text-muted-foreground font-normal">{COLORS.find(c => c.id === pair.value)?.name}</span>
+                        </p>
+                        <div className="flex gap-2 flex-wrap">
+                          {COLORS.map(c => (
+                            <button
+                              key={c.id}
+                              onClick={() => pair.set(c.id)}
+                              className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${pair.value === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
+                              title={c.name}
+                            >
+                              <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Free gift */}
                 <div className="flex items-center gap-3 bg-secondary rounded-2xl p-3">
                   <img src={smartwatchProX} alt="Free Smartwatch Pro X gift" className="w-14 h-14 object-contain flex-shrink-0" loading="lazy" />
@@ -390,7 +390,7 @@ const CloudMaxPage = () => {
                 <button
                   onClick={handleCheckout}
                   disabled={loading}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
+                  className="bg-green-600 text-white hover:bg-green-700 w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
@@ -424,76 +424,35 @@ const CloudMaxPage = () => {
             ))}
           </div>
 
-          {/* Doctor Recommendation */}
-          <section className="py-6">
-            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 max-w-md mx-auto">
-              <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full overflow-hidden border border-blue-200 flex-shrink-0">
-                  <img src={drChenPodiatrist} alt="Dr. Michael Chen, Podiatrist" width={512} height={512} loading="lazy" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className="inline-block text-[9px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100 px-1.5 py-0.5 rounded-full mb-1">Doctor Recommended</span>
-                  <p className="text-[11px] leading-snug italic mb-1">
-                    "Cloud Max's foam-injected sole and ergonomic footbed make it one of the most comfortable everyday sneakers I've prescribed."
-                  </p>
-                  <p className="text-[10px] font-bold">Dr. Michael Chen, DPM <span className="font-normal text-muted-foreground">· Board-Certified Podiatrist</span></p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Action GIFs */}
-          <section className="py-6">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl overflow-hidden">
-                <img src={cmAction1} alt="Cloud Max in motion" className="w-full aspect-square object-cover" loading="lazy" />
-              </div>
-              <div className="rounded-3xl overflow-hidden">
-                <img src={cmAction2} alt="Cloud Max sole technology" className="w-full aspect-square object-cover" loading="lazy" />
-              </div>
-            </div>
-          </section>
-
-          {/* Pain Relief — Problems Solved */}
+          {/* Product description */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">END THE PAIN</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Say Goodbye to Daily Aches</h2>
+              <h2 className="text-2xl font-extrabold">On Cloud 6</h2>
               <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
-                Most everyday shoes weren't built for the human body. Flat soles and zero arch support force your feet, knees and back to absorb shock that should be cushioned.
+                A lightweight everyday trainer built on a cushioned cloud sole. Breathable knit upper, cushioned collar and a
+                flexible ride that works for the commute, the gym or a full day on your feet.
               </p>
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={COLORS[2].images[1]} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
+              <img src={COLORS[2].images[1]} alt="On Cloud 6 trainers" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
-              Cloud Max was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               {[
-                { emoji: "🦵", title: "Leg & Calf Fatigue", problem: "Hard flat soles overwork your calves, leaving legs heavy by midday.", solution: "Cloud foam reduces muscle strain by up to 40%, keeping legs fresh." },
-                { emoji: "🦴", title: "Knee Pain", problem: "Each step sends 3-5x your body weight straight into your knee joints.", solution: "Triple-density foam disperses impact, easing the load on your knees." },
-                { emoji: "🧘", title: "Lower Back Pain", problem: "Misaligned feet pull on your lower back muscles all day.", solution: "Contoured arch support realigns your stance so your spine sits naturally." },
-                { emoji: "🦶", title: "Plantar Fasciitis", problem: "Lack of arch support causes sharp stabbing pain — especially mornings.", solution: "Memory foam cradles your arch and heel, supporting the fascia all day." },
+                { title: "Cushioned cloud sole", desc: "Hollow pods compress on impact and rebound with each step." },
+                { title: "Breathable knit upper", desc: "Soft engineered mesh that keeps its shape wash after wash." },
+                { title: "True to size fit", desc: "Order your usual UK size — the fit is regular with a roomy toe box." },
+                { title: "Everyday versatility", desc: "Pairs with jeans, joggers or shorts, from the office to the weekend." },
               ].map((p, i) => (
                 <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <div className="flex items-start gap-3 mb-2">
-                    <span className="text-2xl flex-shrink-0">{p.emoji}</span>
-                    <h3 className="font-extrabold text-sm leading-tight pt-0.5">{p.title}</h3>
-                  </div>
-                  <p className="text-[12px] text-muted-foreground leading-relaxed mb-1.5">
-                    <span className="font-bold text-red-600">Problem: </span>{p.problem}
-                  </p>
-                  <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">Cloud Max: </span>{p.solution}
-                  </p>
+                  <h3 className="font-bold text-sm mb-1">{p.title}</h3>
+                  <p className="text-[12px] text-muted-foreground leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
           </section>
+
 
           {/* Comfort tech section */}
           <section className="py-10 border-t border-border">
@@ -505,7 +464,7 @@ const CloudMaxPage = () => {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={COLORS[3].images[2]} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
+              <img src={COLORS[3].images[2]} alt="On Cloud 6 comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -548,14 +507,14 @@ const CloudMaxPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">COMPARISON</span>
-              <h2 className="text-2xl font-extrabold mt-1">Cloud Max vs The Competition</h2>
+              <h2 className="text-2xl font-extrabold mt-1">On Cloud 6 vs The Competition</h2>
             </div>
             <div className="max-w-md mx-auto rounded-2xl border border-border overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-foreground text-background">
                     <th className="text-left p-3 font-bold text-xs">Feature</th>
-                    <th className="p-3 font-bold text-xs">Cloud Max</th>
+                    <th className="p-3 font-bold text-xs">On Cloud 6</th>
                     <th className="p-3 font-bold text-xs text-background/70">Others</th>
                   </tr>
                 </thead>
@@ -563,7 +522,6 @@ const CloudMaxPage = () => {
                   {[
                     ["Cloud Foam Sole", true, "Basic"],
                     ["Memory Insole", true, "Standard"],
-                    ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
                     ["UK Express Shipping", true, false],
                     ["Price", "£120", "£200+"],
@@ -599,24 +557,31 @@ const CloudMaxPage = () => {
             <div className="space-y-4 max-w-lg mx-auto">
               {[
                 {
-                  img: testimonial1,
-                  name: "Linda M.",
-                  location: "Verified Buyer",
-                  text: "I'm a nurse on 12-hour shifts and these are the only sneakers that don't leave my feet aching. They feel like walking on actual clouds.",
+                  img: rev1.url,
+                  name: "James W.",
+                  location: "Manchester, UK",
+                  text: "Only found this price here — everywhere else they're way more. Ordered on Monday, arrived in Manchester on Wednesday. Fit is true to size.",
                 },
                 {
-                  img: testimonial2,
-                  name: "Marcus T.",
-                  location: "Verified Buyer",
-                  text: "Travelled through 4 cities last month wearing only these. Zero blisters, zero foot pain. The build quality is way better than I expected for the price.",
+                  img: rev2.url,
+                  name: "Emily R.",
+                  location: "Leeds, UK",
+                  text: "This promo is a one-off, I couldn't find the same deal anywhere. Delivery to Leeds took two days and the box came perfect.",
                 },
                 {
-                  img: testimonial3,
-                  name: "Sofia R.",
-                  location: "Verified Buyer",
-                  text: "Got the Lake Mint pair for my morning walks and yoga sessions. Insanely comfortable, super lightweight, and they look gorgeous on. Already ordered a second pair in black!",
+                  img: rev3.url,
+                  name: "Chloe B.",
+                  location: "Birmingham, UK",
+                  text: "Bought two pairs because of the offer. Only site with this price and it landed in Birmingham really quickly. Super light on the foot.",
+                },
+                {
+                  img: rev4.url,
+                  name: "Daniel K.",
+                  location: "London, UK",
+                  text: "Best price I've seen for these. Shipped from the UK so it got to London in 48 hours. Wearing them daily now.",
                 },
               ].map((t, i) => (
+
                 <div key={i} className="border border-border rounded-2xl overflow-hidden bg-card">
                   <img
                     src={t.img}
@@ -654,12 +619,12 @@ const CloudMaxPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "What makes On Cloud 6 so comfortable?", a: "On Cloud 6 combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
                 { q: "How fast does shipping take?", a: "All UK orders are dispatched within 24 hours from our local warehouse. Express delivery arrives in 1-3 working days, fully tracked, free on every order." },
-                { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
+                { q: "Are they good for all-day wear?", a: "Yes. The cushioned sole and soft insole make them a popular choice for long days walking, commuting or standing." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
-                { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
+                { q: "What sizes are available?", a: "On Cloud 6 is available in UK 4 through UK 10, including half sizes. The fit is true to size — order your regular sneaker size." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If On Cloud 6 isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
