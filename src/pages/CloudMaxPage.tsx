@@ -464,7 +464,7 @@ const CloudMaxPage = () => {
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £49 each</p>
+              <p className="text-sm text-muted-foreground mt-2">Add a 2nd pair for only £84 — 30% off at checkout</p>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {COLORS.map(c => (
@@ -501,8 +501,8 @@ const CloudMaxPage = () => {
                     ["Memory Insole", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Free Shipping", true, false],
-                    ["Price", "£79", "£200+"],
+                    ["UK Express Shipping", true, false],
+                    ["Price", "£120", "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
@@ -591,7 +591,7 @@ const CloudMaxPage = () => {
             <div className="max-w-lg mx-auto space-y-3">
               {[
                 { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "How fast does shipping take?", a: "Cloud Max ships within 24 hours of your order. Standard delivery typically arrives in 5-9 business days, fully tracked, with free shipping on every order." },
+                { q: "How fast does shipping take?", a: "All UK orders are dispatched within 24 hours from our local warehouse. Express delivery arrives in 1-3 working days, fully tracked, free on every order." },
                 { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
                 { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
@@ -613,20 +613,20 @@ const CloudMaxPage = () => {
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
               <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
-              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Doctor Recommended</p>
+              <p className="text-sm text-muted-foreground mb-4">UK Local Express Shipping · 30-Day Guarantee · Free Smartwatch Gift</p>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — £79
+                Buy Now — £120
               </button>
             </div>
           </section>
         </div>
       </main>
 
-      <Footer />
+      <LandingFooter />
     </div>
   );
 };
