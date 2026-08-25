@@ -181,19 +181,19 @@ const CloudMaxPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
-      <Header />
+      <LandingHeader />
 
       <main>
         {/* Urgency banner */}
         <div className="bg-foreground text-background text-center py-2.5 px-4">
-          <p className="text-xs font-bold flex items-center justify-center gap-2">
+          <p className="text-xs font-bold flex items-center justify-center gap-2 flex-wrap">
             <Timer className="w-3.5 h-3.5" />
-            <span>Flash Sale ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
+            <span>Promo price ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
             <span className="mx-1">·</span>
-            <span>{discount}% OFF · Limited Time</span>
+            <span>{discount}% OFF · UK stock running low</span>
           </p>
         </div>
+
 
         <div className="max-w-[1280px] mx-auto px-4 lg:px-8">
           {/* Hero Product */}
