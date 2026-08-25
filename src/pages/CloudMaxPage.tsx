@@ -175,7 +175,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
-  const [selectedSize, setSelectedSize] = useState("US 9");
+  const [selectedSize, setSelectedSize] = useState("UK 8");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -186,21 +186,35 @@ const CloudMaxPage = () => {
   const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
-    color.image,
-    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image),
+    ...color.images,
+    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.images[0]),
     cmAction1,
-    cmBlackAngle,
-    cmBlackPair,
     cmAction2,
   ];
 
   /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     setLoading(true);
     try {
-      const sizeNorm = selectedSize.replace(/^US\s*/i, "");
-      const gid = getMainCheckoutVariantId(color.handle, sizeNorm);
-      const shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      const ukSize = selectedSize.replace(/^UK\s*/i, "").trim();
+
+      // 1) Variant ID registered in /admin-checkouts (per colorway + UK size)
+      let shoeId: string | null = null;
+      let domain = CHECKOUT_DOMAIN;
+      const adminKey = `${color.checkoutKey}:UK${ukSize}`;
+      const cfg = await getConfigForVariant(adminKey);
+      if (cfg?.variants?.[adminKey]) {
+        shoeId = cfg.variants[adminKey];
+        domain = cfg.domain || CHECKOUT_DOMAIN;
+      }
+
+      // 2) Fallback: legacy US-size variant mapping
+      if (!shoeId) {
+        const usSize = UK_TO_US[ukSize] || "9";
+        const gid = getMainCheckoutVariantId(color.handle, usSize);
+        shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      }
+
       if (!shoeId) {
         setLoading(false);
         return;
@@ -212,11 +226,12 @@ const CloudMaxPage = () => {
         locale: "en-GB",
       });
       if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${lines}?${params.toString()}`;
+      window.location.href = `https://${domain}/cart/${lines}?${params.toString()}`;
     } catch {
       setLoading(false);
     }
   };
+
 
 
   const reviews = [
