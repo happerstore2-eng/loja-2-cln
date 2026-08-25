@@ -2,16 +2,9 @@ import { useState, useEffect } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
+import { getConfigForVariant } from "@/lib/luxuryCheckout";
 
 import logoBlack from "@/assets/logo-black.png";
-import cmWhiteMain from "@/assets/cloudmax/cm-hero-main.jpg";
-import cmBlackAngle from "@/assets/cloudmax/cm-black-angle.jpg";
-import cmBlackPair from "@/assets/cloudmax/cm-black-pair.jpg";
-import cmWhite from "@/assets/cloudmax/cm-white-v2.webp";
-import cmLakeBlue from "@/assets/cloudmax/cm-lake-blue-v2.webp";
-import cmGray from "@/assets/cloudmax/cm-gray-v2.webp";
-import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
-import cmBlack from "@/assets/cloudmax/cm-black-v2.webp";
 import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
 import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
@@ -20,19 +13,74 @@ import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
 import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
 import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
 
+import white1 from "@/assets/cloudmax-uk/white-1.avif.asset.json";
+import white2 from "@/assets/cloudmax-uk/white-2.avif.asset.json";
+import white3 from "@/assets/cloudmax-uk/white-3.avif.asset.json";
+import white4 from "@/assets/cloudmax-uk/white-4.avif.asset.json";
+import white5 from "@/assets/cloudmax-uk/white-5.avif.asset.json";
+import white6 from "@/assets/cloudmax-uk/white-6.avif.asset.json";
+import pink1 from "@/assets/cloudmax-uk/pink-1.avif.asset.json";
+import pink2 from "@/assets/cloudmax-uk/pink-2.avif.asset.json";
+import pink3 from "@/assets/cloudmax-uk/pink-3.avif.asset.json";
+import pink4 from "@/assets/cloudmax-uk/pink-4.avif.asset.json";
+import pink5 from "@/assets/cloudmax-uk/pink-5.avif.asset.json";
+import pink6 from "@/assets/cloudmax-uk/pink-6.avif.asset.json";
+import black1 from "@/assets/cloudmax-uk/black-1.avif.asset.json";
+import black2 from "@/assets/cloudmax-uk/black-2.avif.asset.json";
+import black3 from "@/assets/cloudmax-uk/black-3.avif.asset.json";
+import black4 from "@/assets/cloudmax-uk/black-4.avif.asset.json";
+import black5 from "@/assets/cloudmax-uk/black-5.avif.asset.json";
+import black6 from "@/assets/cloudmax-uk/black-6.avif.asset.json";
+import bw1 from "@/assets/cloudmax-uk/blackwhite-1.avif.asset.json";
+import bw2 from "@/assets/cloudmax-uk/blackwhite-2.avif.asset.json";
+import bw3 from "@/assets/cloudmax-uk/blackwhite-3.avif.asset.json";
+import bw4 from "@/assets/cloudmax-uk/blackwhite-4.avif.asset.json";
+import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
+import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
+
 
 const BRAND = "PANTHARI";
 
 const COLORS = [
-  { id: "white", name: "Pure White", image: cmWhite, handle: "cloudmax-pure-white" },
-  { id: "black", name: "Stealth Black", image: cmBlack, handle: "cloudmax-stealth-black" },
-  { id: "lake-blue", name: "Lake Mint", image: cmLakeBlue, handle: "cloudmax-lake-mint" },
-  { id: "gray", name: "Volt Gray", image: cmGray, handle: "cloudmax-volt-gray" },
-  { id: "brown", name: "Earth Brown", image: cmBrown, handle: "cloudmax-earth-brown" },
-  
+  {
+    id: "white",
+    name: "Pure White",
+    handle: "cloudmax-pure-white",
+    checkoutKey: "cloudmax-uk-white",
+    images: [white1.url, white2.url, white3.url, white4.url, white5.url, white6.url],
+  },
+  {
+    id: "pink",
+    name: "Blush Pink",
+    handle: "cloudmax-pure-white",
+    checkoutKey: "cloudmax-uk-pink",
+    images: [pink1.url, pink2.url, pink3.url, pink4.url, pink5.url, pink6.url],
+  },
+  {
+    id: "black",
+    name: "Stealth Black",
+    handle: "cloudmax-stealth-black",
+    checkoutKey: "cloudmax-uk-black",
+    images: [black1.url, black2.url, black3.url, black4.url, black5.url, black6.url],
+  },
+  {
+    id: "black-white",
+    name: "Black / White",
+    handle: "cloudmax-stealth-black",
+    checkoutKey: "cloudmax-uk-black-white",
+    images: [bw1.url, bw2.url, bw3.url, bw4.url, bw5.url, bw6.url],
+  },
 ];
 
-const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
+/** UK sizing shown on the page. Value = UK size, mapped to US for legacy variant fallback. */
+export const CLOUDMAX_UK_SIZES = ["UK 4", "UK 4.5", "UK 5", "UK 5.5", "UK 6", "UK 6.5", "UK 7", "UK 7.5", "UK 8", "UK 8.5", "UK 9", "UK 10"];
+const SIZES = CLOUDMAX_UK_SIZES;
+
+/** UK → US conversion used only when no admin variant ID is registered yet. */
+const UK_TO_US: Record<string, string> = {
+  "4": "5", "4.5": "5.5", "5": "6", "5.5": "6.5", "6": "7", "6.5": "7.5",
+  "7": "8", "7.5": "8.5", "8": "9", "8.5": "9.5", "9": "10", "10": "11",
+};
 
 /* ===== UK landing page config ===== */
 const PRICE = 120;
@@ -43,6 +91,7 @@ const SMARTWATCH_VARIANT_ID = "59407872229457"; // free gift
 const BUNDLE_DISCOUNT_CODE = "CLOUD30"; // applies 30% off the 2nd pair at checkout
 
 const fmt = (amount: number) => `£${amount.toFixed(2)}`;
+
 
 /* Minimal landing header — logo only, no navigation to other collections */
 const LandingHeader = () => (
@@ -126,7 +175,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
-  const [selectedSize, setSelectedSize] = useState("US 9");
+  const [selectedSize, setSelectedSize] = useState("UK 8");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
 
@@ -137,21 +186,35 @@ const CloudMaxPage = () => {
   const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
-    color.image,
-    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.image),
+    ...color.images,
+    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.images[0]),
     cmAction1,
-    cmBlackAngle,
-    cmBlackPair,
     cmAction2,
   ];
 
   /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     setLoading(true);
     try {
-      const sizeNorm = selectedSize.replace(/^US\s*/i, "");
-      const gid = getMainCheckoutVariantId(color.handle, sizeNorm);
-      const shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      const ukSize = selectedSize.replace(/^UK\s*/i, "").trim();
+
+      // 1) Variant ID registered in /admin-checkouts (per colorway + UK size)
+      let shoeId: string | null = null;
+      let domain = CHECKOUT_DOMAIN;
+      const adminKey = `${color.checkoutKey}:UK${ukSize}`;
+      const cfg = await getConfigForVariant(adminKey);
+      if (cfg?.variants?.[adminKey]) {
+        shoeId = cfg.variants[adminKey];
+        domain = cfg.domain || CHECKOUT_DOMAIN;
+      }
+
+      // 2) Fallback: legacy US-size variant mapping
+      if (!shoeId) {
+        const usSize = UK_TO_US[ukSize] || "9";
+        const gid = getMainCheckoutVariantId(color.handle, usSize);
+        shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      }
+
       if (!shoeId) {
         setLoading(false);
         return;
@@ -163,11 +226,12 @@ const CloudMaxPage = () => {
         locale: "en-GB",
       });
       if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${lines}?${params.toString()}`;
+      window.location.href = `https://${domain}/cart/${lines}?${params.toString()}`;
     } catch {
       setLoading(false);
     }
   };
+
 
 
   const reviews = [
@@ -256,7 +320,7 @@ const CloudMaxPage = () => {
                         onClick={() => setSelectedColor(c.id)}
                         className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
                       >
-                        <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                        <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -401,7 +465,7 @@ const CloudMaxPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={cmBlackPair} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
+              <img src={COLORS[2].images[1]} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
@@ -441,7 +505,7 @@ const CloudMaxPage = () => {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={cmBlackAngle} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
+              <img src={COLORS[3].images[2]} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -466,7 +530,7 @@ const CloudMaxPage = () => {
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
               <p className="text-sm text-muted-foreground mt-2">Add a 2nd pair for only £84 — 30% off at checkout</p>
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {COLORS.map(c => (
                 <button
                   key={c.id}
@@ -474,7 +538,7 @@ const CloudMaxPage = () => {
                   className="rounded-2xl overflow-hidden bg-secondary aspect-square"
                   title={c.name}
                 >
-                  <img src={c.image} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
                 </button>
               ))}
             </div>

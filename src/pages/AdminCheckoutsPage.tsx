@@ -46,20 +46,34 @@ export default function AdminCheckoutsPage() {
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels:${s}`, label: `YSL Heels (só sapato) · ${s}` })),
   ];
+  // Cloud Max UK (landing /cloud-max) — variant IDs por cor + tamanho UK
+  const CLOUDMAX_UK_SIZES = ['UK4', 'UK4.5', 'UK5', 'UK5.5', 'UK6', 'UK6.5', 'UK7', 'UK7.5', 'UK8', 'UK8.5', 'UK9', 'UK10'];
+  const CLOUDMAX_COLORS = [
+    { key: 'cloudmax-uk-white', label: 'Cloud Max UK · Pure White' },
+    { key: 'cloudmax-uk-pink', label: 'Cloud Max UK · Blush Pink' },
+    { key: 'cloudmax-uk-black', label: 'Cloud Max UK · Stealth Black' },
+    { key: 'cloudmax-uk-black-white', label: 'Cloud Max UK · Black / White' },
+  ];
+  const CLOUDMAX_SIZE_KEYS = CLOUDMAX_COLORS.flatMap((c) =>
+    CLOUDMAX_UK_SIZES.map((s) => ({ key: `${c.key}:${s}`, label: `${c.label} · ${s}` })),
+  );
   // Bolsas estáticas já têm chave própria (ex.: `lv-neverfull-gm`). Ao cadastrá-las
   // em admin_products elas voltavam como `admin:lv-neverfull-gm`, duplicando o campo.
   const existingKeys = new Set([
     ...LUXURY_PRODUCT_KEYS.map((p) => p.key),
     ...YSL_SIZE_KEYS.map((p) => p.key),
+    ...CLOUDMAX_SIZE_KEYS.map((p) => p.key),
   ]);
   const productKeys = [
     ...LUXURY_PRODUCT_KEYS,
     ...YSL_SIZE_KEYS,
+    ...CLOUDMAX_SIZE_KEYS,
     ...adminKeys.filter((p) => {
       const handle = p.key.replace(/^admin:/, '');
       return !existingKeys.has(handle) && !existingKeys.has(p.key);
     }),
   ];
+
 
   useEffect(() => {
     supabase.functions.invoke('admin-products', {
