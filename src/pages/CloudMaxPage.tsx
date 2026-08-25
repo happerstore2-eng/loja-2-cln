@@ -530,7 +530,7 @@ const CloudMaxPage = () => {
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
               <p className="text-sm text-muted-foreground mt-2">Add a 2nd pair for only £84 — 30% off at checkout</p>
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {COLORS.map(c => (
                 <button
                   key={c.id}
