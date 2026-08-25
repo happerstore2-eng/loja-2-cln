@@ -320,7 +320,7 @@ const CloudMaxPage = () => {
                         onClick={() => setSelectedColor(c.id)}
                         className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
                       >
-                        <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                        <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -465,7 +465,7 @@ const CloudMaxPage = () => {
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={cmBlackPair} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
+              <img src={COLORS[2].images[1]} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
             <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
@@ -505,7 +505,7 @@ const CloudMaxPage = () => {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={cmBlackAngle} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
+              <img src={COLORS[3].images[2]} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -538,7 +538,7 @@ const CloudMaxPage = () => {
                   className="rounded-2xl overflow-hidden bg-secondary aspect-square"
                   title={c.name}
                 >
-                  <img src={c.image} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
                 </button>
               ))}
             </div>
