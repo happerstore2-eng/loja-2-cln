@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR } from "lucide-react";
-import { useCartStore } from "@/stores/cartStore";
-import { toast } from "sonner";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
-import { useLocaleStore } from "@/stores/localeStore";
-import { formatPrice } from "@/lib/currency";
+import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 
+import logoBlack from "@/assets/logo-black.png";
 import cmWhiteMain from "@/assets/cloudmax/cm-hero-main.jpg";
 import cmBlackAngle from "@/assets/cloudmax/cm-black-angle.jpg";
 import cmBlackPair from "@/assets/cloudmax/cm-black-pair.jpg";
@@ -24,6 +19,7 @@ import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
 import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
 import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
 import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
+
 
 const BRAND = "PANTHARI";
 
