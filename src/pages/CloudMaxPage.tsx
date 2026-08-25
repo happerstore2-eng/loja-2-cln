@@ -278,20 +278,69 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
+                {/* Quantity / bundle offer */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your offer</label>
+                  <button
+                    onClick={() => setQuantity(1)}
+                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-extrabold text-sm">1 Pair</p>
+                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-extrabold text-sm">{fmt(PRICE)}</p>
+                        <p className="text-[11px] text-muted-foreground line-through">{fmt(COMPARE_AT)}</p>
+                      </div>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setQuantity(2)}
+                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                  >
+                    <span className="absolute -top-2 right-3 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MOST POPULAR</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-extrabold text-sm">2 Pairs · 2nd pair 30% OFF</p>
+                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-extrabold text-sm">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
+                        <p className="text-[11px] text-muted-foreground line-through">{fmt(PRICE * 2)}</p>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Free gift */}
+                <div className="flex items-center gap-3 bg-secondary rounded-2xl p-3">
+                  <img src={smartwatchProX} alt="Free Smartwatch Pro X gift" className="w-14 h-14 object-contain flex-shrink-0" loading="lazy" />
+                  <div>
+                    <p className="text-xs font-extrabold flex items-center gap-1.5"><Gift className="w-3.5 h-3.5" /> FREE GIFT — Smartwatch Pro X</p>
+                    <p className="text-[11px] text-muted-foreground">Worth £89. Automatically added to your order at checkout.</p>
+                  </div>
+                </div>
+
                 <button
-                  onClick={handleAddToCart}
+                  onClick={handleCheckout}
                   disabled={loading}
                   className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Add to Cart — {fmt(PRICE)}
+                      Buy Now — {fmt(total)}
                     </>
                   )}
                 </button>
+                <p className="text-[11px] text-muted-foreground flex items-center justify-center gap-1.5">
+                  <Lock className="w-3 h-3" /> Secure checkout in GBP · UK delivery
+                </p>
 
                 <LowStockBadge seed1={71} seed2={29} />
+
               </div>
             </div>
           </div>
