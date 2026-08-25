@@ -100,15 +100,90 @@ const LandingHeader = () => (
 );
 
 const LandingFooter = () => (
-  <footer className="border-t border-border mt-6">
-    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 text-center space-y-3">
-      <img src={logoBlack} alt="Panthari" className="h-7 w-auto object-contain mx-auto opacity-80" />
-      <p className="text-xs text-muted-foreground">UK Local Express Shipping · 30-Day Money-Back Guarantee · Secure SSL Checkout</p>
-      <p className="text-[11px] text-muted-foreground">Customer care: support@panthari-oficial.com · Mon–Fri, 9am–6pm GMT</p>
-      <p className="text-[10px] text-muted-foreground/70">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+  <footer className="mt-10 bg-neutral-950 text-neutral-300">
+    {/* Trust strip */}
+    <div className="border-b border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-y-5 py-6">
+        {[
+          { t: "UK Express Shipping", d: "Dispatched locally from London." },
+          { t: "30-Day Returns", d: "Free exchange or refund." },
+          { t: "2-Year Warranty", d: "Quality guaranteed." },
+          { t: "Secure Checkout", d: "256-bit SSL encryption." },
+        ].map((i) => (
+          <div key={i.t} className="px-2 md:px-4">
+            <p className="text-[11px] uppercase tracking-[0.15em] font-semibold text-white">{i.t}</p>
+            <p className="text-[10px] text-neutral-400 mt-0.5">{i.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Newsletter */}
+    <div className="border-b border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-8 grid md:grid-cols-2 gap-5 items-center">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-neutral-500 mb-2">Newsletter</p>
+          <h3 className="text-xl text-white font-bold">Get early access to drops & offers.</h3>
+        </div>
+        <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
+          <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 outline-none py-2" />
+          <button className="text-[11px] uppercase tracking-[0.25em] text-white hover:opacity-70">Subscribe →</button>
+        </form>
+      </div>
+    </div>
+
+    {/* Columns */}
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="col-span-2 md:col-span-1">
+        <img src={logoBlack} alt="Panthari" className="h-8 w-auto object-contain invert brightness-0" style={{ filter: "brightness(0) invert(1)" }} />
+        <p className="text-xs text-neutral-400 mt-4 leading-relaxed">
+          Everyday performance trainers, engineered for all-day comfort. Shipped locally across the UK.
+        </p>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">Customer Care</h4>
+        <ul className="space-y-2 text-xs text-neutral-400">
+          <li><a href="mailto:support@panthari-oficial.com" className="hover:text-white">support@panthari-oficial.com</a></li>
+          <li>Mon–Fri · 9am–6pm GMT</li>
+          <li>Reply within 24 hours</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">Shopping</h4>
+        <ul className="space-y-2 text-xs text-neutral-400">
+          <li>Shipping &amp; Delivery</li>
+          <li>Returns &amp; Exchanges</li>
+          <li>Size Guide (UK)</li>
+          <li>Payment Methods</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">We Accept</h4>
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { l: "VISA", bg: "#1a1f71", fg: "#fff" },
+            { l: "MC", bg: "#ffffff", fg: "#000" },
+            { l: "AMEX", bg: "#006fcf", fg: "#fff" },
+            { l: "PayPal", bg: "#003087", fg: "#fff" },
+            { l: " Pay", bg: "#000000", fg: "#fff" },
+            { l: "G Pay", bg: "#ffffff", fg: "#5f6368" },
+          ].map((p) => (
+            <div key={p.l} className="h-7 min-w-[44px] px-2 rounded-md flex items-center justify-center text-[10px] font-bold tracking-wider" style={{ background: p.bg, color: p.fg }}>
+              {p.l}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div className="border-t border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-5 text-center">
+        <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 );
+
 
 
 const useCountdown = () => {
