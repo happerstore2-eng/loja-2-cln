@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
+import { Loader2, Star, Check, ChevronLeft, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { getConfigForVariant } from "@/lib/luxuryCheckout";
@@ -37,7 +37,6 @@ import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
 
 
-const BRAND = "PANTHARI";
 
 const COLORS = [
   {
@@ -257,7 +256,7 @@ const CloudMaxPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="Cloud Max" />
+                <ProductImageCarousel images={heroImages} title="On Cloud 6" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
@@ -465,7 +464,7 @@ const CloudMaxPage = () => {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={COLORS[3].images[2]} alt="Cloud Max comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
+              <img src={COLORS[3].images[2]} alt="On Cloud 6 comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -508,14 +507,14 @@ const CloudMaxPage = () => {
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">COMPARISON</span>
-              <h2 className="text-2xl font-extrabold mt-1">Cloud Max vs The Competition</h2>
+              <h2 className="text-2xl font-extrabold mt-1">On Cloud 6 vs The Competition</h2>
             </div>
             <div className="max-w-md mx-auto rounded-2xl border border-border overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-foreground text-background">
                     <th className="text-left p-3 font-bold text-xs">Feature</th>
-                    <th className="p-3 font-bold text-xs">Cloud Max</th>
+                    <th className="p-3 font-bold text-xs">On Cloud 6</th>
                     <th className="p-3 font-bold text-xs text-background/70">Others</th>
                   </tr>
                 </thead>
@@ -523,7 +522,6 @@ const CloudMaxPage = () => {
                   {[
                     ["Cloud Foam Sole", true, "Basic"],
                     ["Memory Insole", true, "Standard"],
-                    ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
                     ["UK Express Shipping", true, false],
                     ["Price", "£120", "£200+"],
@@ -621,12 +619,12 @@ const CloudMaxPage = () => {
             </div>
             <div className="max-w-lg mx-auto space-y-3">
               {[
-                { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
+                { q: "What makes On Cloud 6 so comfortable?", a: "On Cloud 6 combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
                 { q: "How fast does shipping take?", a: "All UK orders are dispatched within 24 hours from our local warehouse. Express delivery arrives in 1-3 working days, fully tracked, free on every order." },
-                { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
+                { q: "Are they good for all-day wear?", a: "Yes. The cushioned sole and soft insole make them a popular choice for long days walking, commuting or standing." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
-                { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
-                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If Cloud Max isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
+                { q: "What sizes are available?", a: "On Cloud 6 is available in UK 4 through UK 10, including half sizes. The fit is true to size — order your regular sneaker size." },
+                { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If On Cloud 6 isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
                 <details key={i} className="group border border-border rounded-2xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer font-bold text-sm">
