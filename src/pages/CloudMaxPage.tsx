@@ -52,7 +52,7 @@ const COLORS = [
     name: "Blush Pink",
     handle: "cloudmax-pure-white",
     checkoutKey: "cloudmax-uk-pink",
-    images: [pink1.url, pink2.url, pink3.url, pink4.url, pink5.url, pink6.url],
+    images: [pink3.url, pink4.url, pink6.url, pink5.url, pink1.url, pink2.url],
   },
   {
     id: "black",
