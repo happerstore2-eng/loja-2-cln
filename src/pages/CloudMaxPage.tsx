@@ -350,6 +350,35 @@ const CloudMaxPage = () => {
                   </button>
                 </div>
 
+                {/* Per-pair colour selection when buying 2 pairs */}
+                {quantity === 2 && (
+                  <div className="space-y-3 rounded-2xl border border-border p-3">
+                    <p className="text-xs font-bold tracking-wider uppercase">Choose the colour of each pair</p>
+                    {[
+                      { label: "Pair 1", value: selectedColor, set: setSelectedColor },
+                      { label: "Pair 2", value: secondColor, set: setSecondColor },
+                    ].map((pair) => (
+                      <div key={pair.label} className="space-y-1.5">
+                        <p className="text-[11px] font-semibold">
+                          {pair.label}: <span className="text-muted-foreground font-normal">{COLORS.find(c => c.id === pair.value)?.name}</span>
+                        </p>
+                        <div className="flex gap-2 flex-wrap">
+                          {COLORS.map(c => (
+                            <button
+                              key={c.id}
+                              onClick={() => pair.set(c.id)}
+                              className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${pair.value === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
+                              title={c.name}
+                            >
+                              <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Free gift */}
                 <div className="flex items-center gap-3 bg-secondary rounded-2xl p-3">
                   <img src={smartwatchProX} alt="Free Smartwatch Pro X gift" className="w-14 h-14 object-contain flex-shrink-0" loading="lazy" />
