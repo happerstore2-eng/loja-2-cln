@@ -168,6 +168,7 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
+  const [secondColor, setSecondColor] = useState("white");
   const [selectedSize, setSelectedSize] = useState("UK 8");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -176,50 +177,57 @@ const CloudMaxPage = () => {
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
   const color = COLORS.find(c => c.id === selectedColor)!;
+  const color2 = COLORS.find(c => c.id === secondColor)!;
   const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
     ...color.images,
     ...COLORS.filter(c => c.id !== selectedColor).map(c => c.images[0]),
-    cmAction1,
-    cmAction2,
   ];
+
+  /** Resolves the Shopify variant ID for a colorway + UK size. */
+  const resolveVariant = async (c: typeof COLORS[number], ukSize: string) => {
+    const adminKey = `${c.checkoutKey}:UK${ukSize}`;
+    const cfg = await getConfigForVariant(adminKey);
+    if (cfg?.variants?.[adminKey]) {
+      return { id: cfg.variants[adminKey], domain: cfg.domain || CHECKOUT_DOMAIN };
+    }
+    const usSize = UK_TO_US[ukSize] || "9";
+    const gid = getMainCheckoutVariantId(c.handle, usSize);
+    return { id: gid ? gid.replace("gid://shopify/ProductVariant/", "") : null, domain: CHECKOUT_DOMAIN };
+  };
 
   /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
   const handleCheckout = async () => {
     setLoading(true);
     try {
       const ukSize = selectedSize.replace(/^UK\s*/i, "").trim();
-
-      // 1) Variant ID registered in /admin-checkouts (per colorway + UK size)
-      let shoeId: string | null = null;
-      let domain = CHECKOUT_DOMAIN;
-      const adminKey = `${color.checkoutKey}:UK${ukSize}`;
-      const cfg = await getConfigForVariant(adminKey);
-      if (cfg?.variants?.[adminKey]) {
-        shoeId = cfg.variants[adminKey];
-        domain = cfg.domain || CHECKOUT_DOMAIN;
-      }
-
-      // 2) Fallback: legacy US-size variant mapping
-      if (!shoeId) {
-        const usSize = UK_TO_US[ukSize] || "9";
-        const gid = getMainCheckoutVariantId(color.handle, usSize);
-        shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
-      }
-
-      if (!shoeId) {
+      const first = await resolveVariant(color, ukSize);
+      if (!first.id) {
         setLoading(false);
         return;
       }
-      const lines = [`${shoeId}:${quantity}`, `${SMARTWATCH_VARIANT_ID}:1`].join(",");
+
+      const lines: string[] = [];
+      if (quantity === 2) {
+        const second = await resolveVariant(color2, ukSize);
+        if (second.id && second.id !== first.id) {
+          lines.push(`${first.id}:1`, `${second.id}:1`);
+        } else {
+          lines.push(`${first.id}:2`);
+        }
+      } else {
+        lines.push(`${first.id}:1`);
+      }
+      lines.push(`${SMARTWATCH_VARIANT_ID}:1`);
+
       const params = new URLSearchParams({
         country: "GB",
         currency: "GBP",
         locale: "en-GB",
       });
       if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      window.location.href = `https://${domain}/cart/${lines}?${params.toString()}`;
+      window.location.href = `https://${first.domain}/cart/${lines.join(",")}?${params.toString()}`;
     } catch {
       setLoading(false);
     }
