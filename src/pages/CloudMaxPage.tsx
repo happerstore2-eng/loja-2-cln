@@ -318,36 +318,37 @@ const CloudMaxPage = () => {
                   <label className="text-xs font-bold tracking-wider uppercase block">Choose your offer</label>
                   <button
                     onClick={() => setQuantity(1)}
-                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="font-extrabold text-sm">1 Pair</p>
-                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-extrabold text-sm">{fmt(PRICE)}</p>
+                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE)}</p>
                         <p className="text-[11px] text-muted-foreground line-through">{fmt(COMPARE_AT)}</p>
                       </div>
                     </div>
                   </button>
                   <button
                     onClick={() => setQuantity(2)}
-                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
                   >
-                    <span className="absolute -top-2 right-3 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MOST POPULAR</span>
+                    <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">MOST POPULAR · SAVE 30%</span>
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="font-extrabold text-sm">2 Pairs · 2nd pair 30% OFF</p>
-                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-extrabold text-sm">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
+                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
                         <p className="text-[11px] text-muted-foreground line-through">{fmt(PRICE * 2)}</p>
                       </div>
                     </div>
                   </button>
                 </div>
+
 
                 {/* Per-pair colour selection when buying 2 pairs */}
                 {quantity === 2 && (
