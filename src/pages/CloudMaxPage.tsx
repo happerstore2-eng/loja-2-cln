@@ -425,76 +425,35 @@ const CloudMaxPage = () => {
             ))}
           </div>
 
-          {/* Doctor Recommendation */}
-          <section className="py-6">
-            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 max-w-md mx-auto">
-              <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-full overflow-hidden border border-blue-200 flex-shrink-0">
-                  <img src={drChenPodiatrist} alt="Dr. Michael Chen, Podiatrist" width={512} height={512} loading="lazy" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className="inline-block text-[9px] font-bold text-blue-700 uppercase tracking-wider bg-blue-100 px-1.5 py-0.5 rounded-full mb-1">Doctor Recommended</span>
-                  <p className="text-[11px] leading-snug italic mb-1">
-                    "Cloud Max's foam-injected sole and ergonomic footbed make it one of the most comfortable everyday sneakers I've prescribed."
-                  </p>
-                  <p className="text-[10px] font-bold">Dr. Michael Chen, DPM <span className="font-normal text-muted-foreground">· Board-Certified Podiatrist</span></p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Action GIFs */}
-          <section className="py-6">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl overflow-hidden">
-                <img src={cmAction1} alt="Cloud Max in motion" className="w-full aspect-square object-cover" loading="lazy" />
-              </div>
-              <div className="rounded-3xl overflow-hidden">
-                <img src={cmAction2} alt="Cloud Max sole technology" className="w-full aspect-square object-cover" loading="lazy" />
-              </div>
-            </div>
-          </section>
-
-          {/* Pain Relief — Problems Solved */}
+          {/* Product description */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">END THE PAIN</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">Say Goodbye to Daily Aches</h2>
+              <h2 className="text-2xl font-extrabold">On Cloud 6</h2>
               <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
-                Most everyday shoes weren't built for the human body. Flat soles and zero arch support force your feet, knees and back to absorb shock that should be cushioned.
+                A lightweight everyday trainer built on a cushioned cloud sole. Breathable knit upper, cushioned collar and a
+                flexible ride that works for the commute, the gym or a full day on your feet.
               </p>
             </div>
 
             <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={COLORS[2].images[1]} alt="Cloud Max in action" className="w-full h-full object-cover" loading="lazy" />
+              <img src={COLORS[2].images[1]} alt="On Cloud 6 trainers" className="w-full h-full object-cover" loading="lazy" />
             </div>
 
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed text-center mb-6">
-              Cloud Max was engineered to <span className="font-bold text-foreground">protect your body from the ground up</span> — absorbing up to 87% of impact and relieving pressure on every joint with each step.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               {[
-                { emoji: "🦵", title: "Leg & Calf Fatigue", problem: "Hard flat soles overwork your calves, leaving legs heavy by midday.", solution: "Cloud foam reduces muscle strain by up to 40%, keeping legs fresh." },
-                { emoji: "🦴", title: "Knee Pain", problem: "Each step sends 3-5x your body weight straight into your knee joints.", solution: "Triple-density foam disperses impact, easing the load on your knees." },
-                { emoji: "🧘", title: "Lower Back Pain", problem: "Misaligned feet pull on your lower back muscles all day.", solution: "Contoured arch support realigns your stance so your spine sits naturally." },
-                { emoji: "🦶", title: "Plantar Fasciitis", problem: "Lack of arch support causes sharp stabbing pain — especially mornings.", solution: "Memory foam cradles your arch and heel, supporting the fascia all day." },
+                { title: "Cushioned cloud sole", desc: "Hollow pods compress on impact and rebound with each step." },
+                { title: "Breathable knit upper", desc: "Soft engineered mesh that keeps its shape wash after wash." },
+                { title: "True to size fit", desc: "Order your usual UK size — the fit is regular with a roomy toe box." },
+                { title: "Everyday versatility", desc: "Pairs with jeans, joggers or shorts, from the office to the weekend." },
               ].map((p, i) => (
                 <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <div className="flex items-start gap-3 mb-2">
-                    <span className="text-2xl flex-shrink-0">{p.emoji}</span>
-                    <h3 className="font-extrabold text-sm leading-tight pt-0.5">{p.title}</h3>
-                  </div>
-                  <p className="text-[12px] text-muted-foreground leading-relaxed mb-1.5">
-                    <span className="font-bold text-red-600">Problem: </span>{p.problem}
-                  </p>
-                  <p className="text-[12px] text-foreground leading-relaxed">
-                    <span className="font-bold text-green-600">Cloud Max: </span>{p.solution}
-                  </p>
+                  <h3 className="font-bold text-sm mb-1">{p.title}</h3>
+                  <p className="text-[12px] text-muted-foreground leading-relaxed">{p.desc}</p>
                 </div>
               ))}
             </div>
           </section>
+
 
           {/* Comfort tech section */}
           <section className="py-10 border-t border-border">
