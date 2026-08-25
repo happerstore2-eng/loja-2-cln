@@ -94,11 +94,6 @@ const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 /* Minimal landing header — logo only, no navigation to other collections */
 const LandingHeader = () => (
   <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-    <div className="bg-black text-white text-center py-2 px-4">
-      <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2">
-        <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · Dispatched from our London warehouse
-      </p>
-    </div>
     <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
       <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
     </div>
