@@ -100,15 +100,90 @@ const LandingHeader = () => (
 );
 
 const LandingFooter = () => (
-  <footer className="border-t border-border mt-6">
-    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 text-center space-y-3">
-      <img src={logoBlack} alt="Panthari" className="h-7 w-auto object-contain mx-auto opacity-80" />
-      <p className="text-xs text-muted-foreground">UK Local Express Shipping · 30-Day Money-Back Guarantee · Secure SSL Checkout</p>
-      <p className="text-[11px] text-muted-foreground">Customer care: support@panthari-oficial.com · Mon–Fri, 9am–6pm GMT</p>
-      <p className="text-[10px] text-muted-foreground/70">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+  <footer className="mt-10 bg-neutral-950 text-neutral-300">
+    {/* Trust strip */}
+    <div className="border-b border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-y-5 py-6">
+        {[
+          { t: "UK Express Shipping", d: "Dispatched locally from London." },
+          { t: "30-Day Returns", d: "Free exchange or refund." },
+          { t: "2-Year Warranty", d: "Quality guaranteed." },
+          { t: "Secure Checkout", d: "256-bit SSL encryption." },
+        ].map((i) => (
+          <div key={i.t} className="px-2 md:px-4">
+            <p className="text-[11px] uppercase tracking-[0.15em] font-semibold text-white">{i.t}</p>
+            <p className="text-[10px] text-neutral-400 mt-0.5">{i.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Newsletter */}
+    <div className="border-b border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-8 grid md:grid-cols-2 gap-5 items-center">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-neutral-500 mb-2">Newsletter</p>
+          <h3 className="text-xl text-white font-bold">Get early access to drops & offers.</h3>
+        </div>
+        <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
+          <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 outline-none py-2" />
+          <button className="text-[11px] uppercase tracking-[0.25em] text-white hover:opacity-70">Subscribe →</button>
+        </form>
+      </div>
+    </div>
+
+    {/* Columns */}
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="col-span-2 md:col-span-1">
+        <img src={logoBlack} alt="Panthari" className="h-8 w-auto object-contain invert brightness-0" style={{ filter: "brightness(0) invert(1)" }} />
+        <p className="text-xs text-neutral-400 mt-4 leading-relaxed">
+          Everyday performance trainers, engineered for all-day comfort. Shipped locally across the UK.
+        </p>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">Customer Care</h4>
+        <ul className="space-y-2 text-xs text-neutral-400">
+          <li><a href="mailto:support@panthari-oficial.com" className="hover:text-white">support@panthari-oficial.com</a></li>
+          <li>Mon–Fri · 9am–6pm GMT</li>
+          <li>Reply within 24 hours</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">Shopping</h4>
+        <ul className="space-y-2 text-xs text-neutral-400">
+          <li>Shipping &amp; Delivery</li>
+          <li>Returns &amp; Exchanges</li>
+          <li>Size Guide (UK)</li>
+          <li>Payment Methods</li>
+        </ul>
+      </div>
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-3">We Accept</h4>
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { l: "VISA", bg: "#1a1f71", fg: "#fff" },
+            { l: "MC", bg: "#ffffff", fg: "#000" },
+            { l: "AMEX", bg: "#006fcf", fg: "#fff" },
+            { l: "PayPal", bg: "#003087", fg: "#fff" },
+            { l: " Pay", bg: "#000000", fg: "#fff" },
+            { l: "G Pay", bg: "#ffffff", fg: "#5f6368" },
+          ].map((p) => (
+            <div key={p.l} className="h-7 min-w-[44px] px-2 rounded-md flex items-center justify-center text-[10px] font-bold tracking-wider" style={{ background: p.bg, color: p.fg }}>
+              {p.l}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div className="border-t border-white/10">
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-5 text-center">
+        <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 );
+
 
 
 const useCountdown = () => {
@@ -318,36 +393,37 @@ const CloudMaxPage = () => {
                   <label className="text-xs font-bold tracking-wider uppercase block">Choose your offer</label>
                   <button
                     onClick={() => setQuantity(1)}
-                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="font-extrabold text-sm">1 Pair</p>
-                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-extrabold text-sm">{fmt(PRICE)}</p>
+                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE)}</p>
                         <p className="text-[11px] text-muted-foreground line-through">{fmt(COMPARE_AT)}</p>
                       </div>
                     </div>
                   </button>
                   <button
                     onClick={() => setQuantity(2)}
-                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
                   >
-                    <span className="absolute -top-2 right-3 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MOST POPULAR</span>
+                    <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">MOST POPULAR · SAVE 30%</span>
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <p className="font-extrabold text-sm">2 Pairs · 2nd pair 30% OFF</p>
-                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-extrabold text-sm">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
+                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
                         <p className="text-[11px] text-muted-foreground line-through">{fmt(PRICE * 2)}</p>
                       </div>
                     </div>
                   </button>
                 </div>
+
 
                 {/* Per-pair colour selection when buying 2 pairs */}
                 {quantity === 2 && (
@@ -434,9 +510,8 @@ const CloudMaxPage = () => {
               </p>
             </div>
 
-            <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={COLORS[2].images[1]} alt="On Cloud 6 trainers" className="w-full h-full object-cover" loading="lazy" />
-            </div>
+
+
 
             <div className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               {[
@@ -462,9 +537,6 @@ const CloudMaxPage = () => {
               <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
                 Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
               </p>
-            </div>
-            <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={COLORS[3].images[2]} alt="On Cloud 6 comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
             </div>
             <div className="grid grid-cols-3 gap-3">
               {[
