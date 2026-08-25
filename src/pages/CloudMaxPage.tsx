@@ -5,13 +5,11 @@ import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { getConfigForVariant } from "@/lib/luxuryCheckout";
 
 import logoBlack from "@/assets/logo-black.png";
-import cmAction1 from "@/assets/cloudmax/cm-action-1.gif";
-import cmAction2 from "@/assets/cloudmax/cm-action-2.gif";
 import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
-import drChenPodiatrist from "@/assets/dr-chen-podiatrist.jpg";
-import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
-import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
-import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
+import rev1 from "@/assets/cloudmax-uk/reviews/rev-1.png.asset.json";
+import rev2 from "@/assets/cloudmax-uk/reviews/rev-2.png.asset.json";
+import rev3 from "@/assets/cloudmax-uk/reviews/rev-3.png.asset.json";
+import rev4 from "@/assets/cloudmax-uk/reviews/rev-4.png.asset.json";
 
 import white1 from "@/assets/cloudmax-uk/white-1.avif.asset.json";
 import white2 from "@/assets/cloudmax-uk/white-2.avif.asset.json";
