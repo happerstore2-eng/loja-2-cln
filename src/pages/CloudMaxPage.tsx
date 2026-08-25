@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
-import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, ChevronRight as ChevronR } from "lucide-react";
-import { useCartStore } from "@/stores/cartStore";
-import { toast } from "sonner";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
-import { useLocaleStore } from "@/stores/localeStore";
-import { formatPrice } from "@/lib/currency";
+import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 
+import logoBlack from "@/assets/logo-black.png";
 import cmWhiteMain from "@/assets/cloudmax/cm-hero-main.jpg";
 import cmBlackAngle from "@/assets/cloudmax/cm-black-angle.jpg";
 import cmBlackPair from "@/assets/cloudmax/cm-black-pair.jpg";
@@ -25,6 +20,7 @@ import testimonial1 from "@/assets/cloudmax/testimonial-1.jpg";
 import testimonial2 from "@/assets/cloudmax/testimonial-2.jpg";
 import testimonial3 from "@/assets/cloudmax/testimonial-3.jpg";
 
+
 const BRAND = "PANTHARI";
 
 const COLORS = [
@@ -38,8 +34,41 @@ const COLORS = [
 
 const SIZES = ["US 7", "US 7.5", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 11.5", "US 12", "US 13"];
 
-const EUR_COUNTRIES = new Set(['DE','FR','IT','ES','PT','NL','BE','AT','FI','IE','GR','LU','SK','SI','EE','LV','LT','MT','CY','HR']);
-const isEurCurrency = (currency: string) => currency === 'EUR';
+/* ===== UK landing page config ===== */
+const PRICE = 120;
+const COMPARE_AT = 180;
+const SECOND_UNIT_PRICE = Math.round(PRICE * 0.7); // 30% off on the 2nd pair
+const CHECKOUT_DOMAIN = "pantharioficialus.com";
+const SMARTWATCH_VARIANT_ID = "59407872229457"; // free gift
+const BUNDLE_DISCOUNT_CODE = "CLOUD30"; // applies 30% off the 2nd pair at checkout
+
+const fmt = (amount: number) => `£${amount.toFixed(2)}`;
+
+/* Minimal landing header — logo only, no navigation to other collections */
+const LandingHeader = () => (
+  <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
+    <div className="bg-black text-white text-center py-2 px-4">
+      <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2">
+        <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · Dispatched from our London warehouse
+      </p>
+    </div>
+    <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
+      <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+    </div>
+  </header>
+);
+
+const LandingFooter = () => (
+  <footer className="border-t border-border mt-6">
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-8 py-10 text-center space-y-3">
+      <img src={logoBlack} alt="Panthari" className="h-7 w-auto object-contain mx-auto opacity-80" />
+      <p className="text-xs text-muted-foreground">UK Local Express Shipping · 30-Day Money-Back Guarantee · Secure SSL Checkout</p>
+      <p className="text-[11px] text-muted-foreground">Customer care: support@panthari-oficial.com · Mon–Fri, 9am–6pm GMT</p>
+      <p className="text-[10px] text-muted-foreground/70">© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+    </div>
+  </footer>
+);
+
 
 const useCountdown = () => {
   const [time, setTime] = useState({ h: 3, m: 14, s: 52 });
@@ -98,20 +127,14 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 const CloudMaxPage = () => {
   const [selectedColor, setSelectedColor] = useState("black");
   const [selectedSize, setSelectedSize] = useState("US 9");
+  const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
-  const addItem = useCartStore((s) => s.addItem);
 
   const countdown = useCountdown();
-
-  // Cloud Max page is always priced in GBP locally — does NOT change global currency
-  const isEur = true;
-  const fmt = (amount: number) => `£${amount.toFixed(2)}`;
-
-  const PRICE = 79;
-  const COMPARE_AT = 199;
   const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
 
   const color = COLORS.find(c => c.id === selectedColor)!;
+  const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
 
   const heroImages = [
     color.image,
@@ -122,57 +145,30 @@ const CloudMaxPage = () => {
     cmAction2,
   ];
 
-  const handleAddToCart = async () => {
+  /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
+  const handleCheckout = () => {
     setLoading(true);
     try {
-      const sizeNorm = selectedSize.replace(/^US\s*/i, '');
-
-      // Main shoe
-      const shoeProduct = {
-        node: {
-          id: `gid://external/cloudmax-${color.id}-${selectedSize}`,
-          title: `${BRAND} Cloud Max`,
-          description: "",
-          handle: color.handle,
-          vendor: BRAND,
-          productType: "Running Shoes",
-          tags: ["cloudmax", "running"],
-          priceRange: { minVariantPrice: { amount: String(PRICE), currencyCode: "USD" } },
-          images: { edges: [{ node: { url: color.image, altText: `${BRAND} Cloud Max — ${color.name}` } }] },
-          variants: { edges: [{ node: { id: `gid://shopify/ProductVariant/cloudmax-${color.id}-${sizeNorm}`, title: `${color.name} / ${selectedSize}`, price: { amount: String(PRICE), currencyCode: "USD" }, compareAtPrice: { amount: String(COMPARE_AT), currencyCode: "USD" }, availableForSale: true, selectedOptions: [{ name: "Color", value: color.name }, { name: "Size", value: selectedSize }] } }] },
-          options: [{ name: "Color", values: [color.name] }, { name: "Size", values: [selectedSize] }],
-        },
-      };
-
-      await addItem({
-        product: shoeProduct,
-        variantId: `gid://shopify/ProductVariant/cloudmax-${color.id}-${sizeNorm}`,
-        variantTitle: `${color.name} / ${selectedSize}`,
-        price: { amount: String(PRICE), currencyCode: "USD" },
-        quantity: 1,
-        selectedOptions: [
-          { name: "Color", value: color.name },
-          { name: "Size", value: sizeNorm },
-        ],
-        isExternalProduct: false,
+      const sizeNorm = selectedSize.replace(/^US\s*/i, "");
+      const gid = getMainCheckoutVariantId(color.handle, sizeNorm);
+      const shoeId = gid ? gid.replace("gid://shopify/ProductVariant/", "") : null;
+      if (!shoeId) {
+        setLoading(false);
+        return;
+      }
+      const lines = [`${shoeId}:${quantity}`, `${SMARTWATCH_VARIANT_ID}:1`].join(",");
+      const params = new URLSearchParams({
+        country: "GB",
+        currency: "GBP",
+        locale: "en-GB",
       });
-
-      // Smartwatch gift removed — clean up any stale gift line in the cart
-      const STABLE_SW_VARIANT_ID = "gid://shopify/ProductVariant/59407872229457";
-      const cartState = useCartStore.getState();
-      cartState.items
-        .filter(it =>
-          it.product.node.handle === "cloudmax-smartwatch" ||
-          (it.product.node.tags?.includes("smartwatch") && it.product.node.tags?.includes("gift")) ||
-          it.variantId === STABLE_SW_VARIANT_ID
-        )
-        .forEach(it => cartState.removeItem(it.variantId));
-
-      // toast removed: ("Added to cart!", { description: `Cloud Max ${color.name} (${selectedSize})`, position: "top-center" });
-    } finally {
+      if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
+      window.location.href = `https://${CHECKOUT_DOMAIN}/cart/${lines}?${params.toString()}`;
+    } catch {
       setLoading(false);
     }
   };
+
 
   const reviews = [
     { name: "David T.", text: "Honestly the most comfortable sneakers I've owned. Wore them on a 10-hour shift, zero foot pain. The cloud sole really lives up to the name.", date: "April 2026", verified: true },
@@ -185,19 +181,19 @@ const CloudMaxPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
-      <Header />
+      <LandingHeader />
 
       <main>
         {/* Urgency banner */}
         <div className="bg-foreground text-background text-center py-2.5 px-4">
-          <p className="text-xs font-bold flex items-center justify-center gap-2">
+          <p className="text-xs font-bold flex items-center justify-center gap-2 flex-wrap">
             <Timer className="w-3.5 h-3.5" />
-            <span>Flash Sale ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
+            <span>Promo price ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
             <span className="mx-1">·</span>
-            <span>{discount}% OFF · Limited Time</span>
+            <span>{discount}% OFF · UK stock running low</span>
           </p>
         </div>
+
 
         <div className="max-w-[1280px] mx-auto px-4 lg:px-8">
           {/* Hero Product */}
@@ -218,21 +214,29 @@ const CloudMaxPage = () => {
 
                 <StarRow rating="4.9" count="3,127 reviews" />
 
-                <div className="flex items-baseline gap-3">
+                <div className="flex items-baseline gap-3 flex-wrap">
                   <span className="text-[32px] font-extrabold leading-none">{fmt(PRICE)}</span>
                   <span className="text-base text-muted-foreground line-through">{fmt(COMPARE_AT)}</span>
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
+                <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.14em] flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5" /> UK Local Express Shipping · 1–3 working days
+                </p>
 
                 <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5" />
-                  You save {fmt(COMPARE_AT - PRICE)}!
+                  Promo price: you save {fmt(COMPARE_AT - PRICE)} today!
+                </div>
+
+                <div className="bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-xs text-orange-700 font-semibold flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 flex-shrink-0" />
+                  Only a few pairs left in this size at the promo price — UK warehouse stock is being restocked at {fmt(COMPARE_AT)}.
                 </div>
 
                 {/* Trust badges */}
                 <div className="flex flex-wrap gap-1.5 text-[11px]">
                   {[
-                    { icon: <Truck className="w-3 h-3" />, text: "Free Shipping" },
+                    { icon: <Truck className="w-3 h-3" />, text: "UK Express Shipping" },
                     { icon: <Clock className="w-3 h-3" />, text: "All-Day Comfort" },
                     { icon: <ShieldCheck className="w-3 h-3" />, text: "30-Day Guarantee" },
                     { icon: <Award className="w-3 h-3" />, text: "Doctor Recommended" },
@@ -240,6 +244,7 @@ const CloudMaxPage = () => {
                     <span key={i} className="flex items-center gap-1 bg-secondary px-2.5 py-1.5 rounded-full font-medium">{b.icon} {b.text}</span>
                   ))}
                 </div>
+
 
                 {/* Color selection */}
                 <div className="space-y-2">
@@ -273,20 +278,69 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
+                {/* Quantity / bundle offer */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your offer</label>
+                  <button
+                    onClick={() => setQuantity(1)}
+                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-extrabold text-sm">1 Pair</p>
+                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-extrabold text-sm">{fmt(PRICE)}</p>
+                        <p className="text-[11px] text-muted-foreground line-through">{fmt(COMPARE_AT)}</p>
+                      </div>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setQuantity(2)}
+                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-foreground bg-secondary" : "border-border hover:border-foreground/30"}`}
+                  >
+                    <span className="absolute -top-2 right-3 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">MOST POPULAR</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-extrabold text-sm">2 Pairs · 2nd pair 30% OFF</p>
+                        <p className="text-[11px] text-muted-foreground">Free Smartwatch Pro X included</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-extrabold text-sm">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
+                        <p className="text-[11px] text-muted-foreground line-through">{fmt(PRICE * 2)}</p>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Free gift */}
+                <div className="flex items-center gap-3 bg-secondary rounded-2xl p-3">
+                  <img src={smartwatchProX} alt="Free Smartwatch Pro X gift" className="w-14 h-14 object-contain flex-shrink-0" loading="lazy" />
+                  <div>
+                    <p className="text-xs font-extrabold flex items-center gap-1.5"><Gift className="w-3.5 h-3.5" /> FREE GIFT — Smartwatch Pro X</p>
+                    <p className="text-[11px] text-muted-foreground">Worth £89. Automatically added to your order at checkout.</p>
+                  </div>
+                </div>
+
                 <button
-                  onClick={handleAddToCart}
+                  onClick={handleCheckout}
                   disabled={loading}
                   className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Add to Cart — {fmt(PRICE)}
+                      Buy Now — {fmt(total)}
                     </>
                   )}
                 </button>
+                <p className="text-[11px] text-muted-foreground flex items-center justify-center gap-1.5">
+                  <Lock className="w-3 h-3" /> Secure checkout in GBP · UK delivery
+                </p>
 
                 <LowStockBadge seed1={71} seed2={29} />
+
               </div>
             </div>
           </div>
@@ -410,7 +464,7 @@ const CloudMaxPage = () => {
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add extra pairs in the cart for only £49 each</p>
+              <p className="text-sm text-muted-foreground mt-2">Add a 2nd pair for only £84 — 30% off at checkout</p>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {COLORS.map(c => (
@@ -447,8 +501,8 @@ const CloudMaxPage = () => {
                     ["Memory Insole", true, "Standard"],
                     ["Doctor Recommended", true, false],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
-                    ["Free Shipping", true, false],
-                    ["Price", "£79", "£200+"],
+                    ["UK Express Shipping", true, false],
+                    ["Price", "£120", "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
@@ -537,7 +591,7 @@ const CloudMaxPage = () => {
             <div className="max-w-lg mx-auto space-y-3">
               {[
                 { q: "What makes Cloud Max so comfortable?", a: "Cloud Max combines a hollow-pod cloud foam sole, memory foam insole and breathable engineered knit upper. Together, they cradle your feet and absorb impact at every step — perfect for all-day wear." },
-                { q: "How fast does shipping take?", a: "Cloud Max ships within 24 hours of your order. Standard delivery typically arrives in 5-9 business days, fully tracked, with free shipping on every order." },
+                { q: "How fast does shipping take?", a: "All UK orders are dispatched within 24 hours from our local warehouse. Express delivery arrives in 1-3 working days, fully tracked, free on every order." },
                 { q: "Are Cloud Max good for people who stand all day?", a: "Absolutely. Nurses, teachers, retail workers and travellers consistently tell us Cloud Max eliminates foot fatigue and back pain after long days on their feet." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
                 { q: "What sizes are available?", a: "Cloud Max is available in US sizes 7 through 13, including half sizes. The fit is true to size — order your regular sneaker size." },
@@ -559,20 +613,20 @@ const CloudMaxPage = () => {
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
               <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
-              <p className="text-sm text-muted-foreground mb-4">Free Shipping · 30-Day Guarantee · Doctor Recommended</p>
+              <p className="text-sm text-muted-foreground mb-4">UK Local Express Shipping · 30-Day Guarantee · Free Smartwatch Gift</p>
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Shop Now — £79
+                Buy Now — £120
               </button>
             </div>
           </section>
         </div>
       </main>
 
-      <Footer />
+      <LandingFooter />
     </div>
   );
 };
