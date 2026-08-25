@@ -463,9 +463,6 @@ const CloudMaxPage = () => {
                 Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
               </p>
             </div>
-            <div className="rounded-3xl overflow-hidden mb-6">
-              <img src={COLORS[3].images[2]} alt="On Cloud 6 comfort technology" className="w-full object-cover aspect-[16/9]" loading="lazy" />
-            </div>
             <div className="grid grid-cols-3 gap-3">
               {[
                 { icon: "☁️", title: "Cloud Foam Sole", desc: "Hollow-pod outsole compresses and rebounds, absorbing impact at every step." },
