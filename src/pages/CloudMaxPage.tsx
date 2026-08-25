@@ -434,9 +434,8 @@ const CloudMaxPage = () => {
               </p>
             </div>
 
-            <div className="rounded-3xl overflow-hidden mb-6 aspect-[16/9]">
-              <img src={COLORS[2].images[1]} alt="On Cloud 6 trainers" className="w-full h-full object-cover" loading="lazy" />
-            </div>
+
+
 
             <div className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               {[
