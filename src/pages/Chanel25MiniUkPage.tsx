@@ -19,7 +19,7 @@ import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 
 /** Fixed price for this page (United Kingdom · GBP). */
-const PRICE_EUR = 190;
+const PRICE_EUR = 229;
 const COMPARE_EUR = 6900;
 const CHECKOUT_KEY = "chanel-25-mini-uk-gbp";
 
