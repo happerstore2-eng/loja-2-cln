@@ -8,6 +8,9 @@ import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
 import img4 from "@/assets/dyson/dyson-247.png.asset.json";
 import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
+import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
+import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
+import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
