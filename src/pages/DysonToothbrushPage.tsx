@@ -180,7 +180,7 @@ export default function DysonToothbrushPage() {
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">${COMPARE}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">${PRICE}</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] bg-foreground text-background rounded-full px-3 py-1">Save 70%</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] bg-foreground text-background rounded-full px-3 py-1">Launch Price</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
@@ -359,9 +359,9 @@ export default function DysonToothbrushPage() {
       {/* Final CTA */}
       <section className="container mx-auto px-4 lg:px-8 pb-16">
         <div className="bg-foreground text-background rounded-3xl p-10 text-center max-w-3xl mx-auto">
-          <h2 className="font-serif text-3xl sm:text-4xl mb-3 leading-[1.05]">Launch offer ends soon</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl mb-3 leading-[1.05]">Launch edition · One single price</h2>
           <p className="text-sm opacity-70 mb-6">
-            ${COMPARE} ${PRICE} — one price, free express shipping.
+            One launch price of ${PRICE}, +2 exclusive gifts and free express shipping.
           </p>
           <button
             onClick={checkout}
