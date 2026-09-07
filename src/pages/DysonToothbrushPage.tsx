@@ -131,7 +131,7 @@ export default function DysonToothbrushPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <MaisonHeader staticNav />
+      <MaisonHeader staticNav hideTopBar />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -214,7 +214,7 @@ export default function DysonToothbrushPage() {
                 }`}
               >
                 {b.badge && (
-                  <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="absolute -top-2 right-3 bg-[#C6A15B] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                     {b.badge} · SAVE 30%
                   </span>
                 )}
@@ -239,7 +239,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-green-600 text-white hover:bg-green-700 disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-[#C6A15B] text-white hover:bg-[#b08e4c] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {loading ? "Redirecting..." : `Secure Checkout — $${total}`}
@@ -366,7 +366,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-green-600 text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-green-700 transition-colors disabled:opacity-60"
+            className="bg-[#C6A15B] text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-[#b08e4c] transition-colors disabled:opacity-60"
           >
             {loading ? "Redirecting..." : `Claim mine — $${PRICE}`}
           </button>
@@ -385,7 +385,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-green-600 text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+            className="bg-[#C6A15B] text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
           >
             {loading ? "..." : `Buy — $${total}`}
           </button>

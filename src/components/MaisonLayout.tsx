@@ -64,7 +64,7 @@ const useLinkGuard = (staticNav?: boolean) =>
       }
     : undefined;
 
-export const MaisonHeader = ({ staticNav }: { staticNav?: boolean } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; hideTopBar?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
   const guard = useLinkGuard(staticNav);
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
@@ -80,7 +80,7 @@ export const MaisonHeader = ({ staticNav }: { staticNav?: boolean } = {}) => {
 
   return (
     <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-      <TopBar />
+      {!hideTopBar && <TopBar />}
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
