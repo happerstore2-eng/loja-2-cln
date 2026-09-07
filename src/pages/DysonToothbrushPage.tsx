@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -97,6 +97,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 export default function DysonToothbrushPage() {
+  const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -136,6 +137,7 @@ export default function DysonToothbrushPage() {
         {/* Gallery carousel */}
         <div>
           <div
+            ref={trackRef}
             className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-3 rounded-2xl no-scrollbar"
             onScroll={(e) => {
               const el = e.currentTarget;
@@ -153,12 +155,21 @@ export default function DysonToothbrushPage() {
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-center gap-2 mt-3">
-            {GALLERY.map((_, i) => (
-              <span
+          <div className="grid grid-cols-3 gap-2 mt-3">
+            {GALLERY.map((src, i) => (
+              <button
                 key={i}
-                className={`h-1.5 rounded-full transition-all ${active === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"}`}
-              />
+                onClick={() => {
+                  setActive(i);
+                  const el = trackRef.current;
+                  if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+                }}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${
+                  active === i ? "border-foreground" : "border-transparent"
+                }`}
+              >
+                <img src={src} alt={`Dyson CameraJet thumbnail ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+              </button>
             ))}
           </div>
         </div>
