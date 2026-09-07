@@ -28,9 +28,6 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
   { key: 'ysl-heels', label: 'YSL Heels (somente sapato)' },
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
-  { key: 'dyson-camerajet-white', label: 'Dyson CameraJet · White' },
-  { key: 'dyson-camerajet-black', label: 'Dyson CameraJet · Black' },
-  { key: 'dyson-camerajet-blue', label: 'Dyson CameraJet · Blue' },
   { key: GIFT_KEY, label: '🎁 Brinde exclusivo (2+ bolsas)' },
 ];
 
@@ -67,9 +64,6 @@ const FALLBACK: ActiveConfig = {
     'ysl-heels-bag': '59638507339857',
     'ysl-heels': '59638507339857',
     'dyson-ai-toothbrush': '59638507339857',
-    'dyson-camerajet-white': '59638507339857',
-    'dyson-camerajet-black': '59638507339857',
-    'dyson-camerajet-blue': '59638507339857',
   },
 };
 
