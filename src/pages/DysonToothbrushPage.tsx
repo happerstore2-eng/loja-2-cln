@@ -1,13 +1,23 @@
-import { useState } from "react";
-import { ShieldCheck, Truck, RotateCcw, Star, Lock, Sparkles, Check } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
 import img4 from "@/assets/dyson/dyson-247.png.asset.json";
 
 const GALLERY = [img1.url, img2.url, img3.url, img4.url];
+
+const PRICE = 149;
+const COMPARE = 499;
+
+const COLORS: { key: string; name: string; swatch: string; ring: string }[] = [
+  { key: "dyson-camerajet-white", name: "Ceramic White", swatch: "#f2f2f0", ring: "#c9c9c4" },
+  { key: "dyson-camerajet-black", name: "Graphite Black", swatch: "#22252a", ring: "#22252a" },
+  { key: "dyson-camerajet-blue", name: "Prussian Blue", swatch: "#1e3f6b", ring: "#1e3f6b" },
+];
 
 const BENEFITS = [
   {
@@ -30,19 +40,23 @@ const BENEFITS = [
 
 const REVIEWS = [
   {
-    name: "Verified Buyer",
+    name: "Rachel P.",
+    time: "2 days ago",
     text: "My teeth look genuinely whiter after three weeks. The yellow film on my front teeth is gone and I stopped being shy about smiling in photos.",
   },
   {
-    name: "Verified Buyer",
+    name: "Daniel K.",
+    time: "5 days ago",
     text: "The live view on the app is unreal. It showed me exactly where I was missing plaque every single day. My dentist noticed the difference at my last check-up.",
   },
   {
-    name: "Verified Buyer",
+    name: "Megan T.",
+    time: "1 week ago",
     text: "My gums used to bleed every morning. Two weeks in, that stopped completely. Worth every penny at this launch price.",
   },
   {
-    name: "Verified Buyer",
+    name: "Chris A.",
+    time: "2 weeks ago",
     text: "I've used premium electric brushes before, nothing comes close. It feels like a professional cleaning at home, and breath stays fresh all day.",
   },
 ];
@@ -66,193 +80,328 @@ const FAQ = [
   },
 ];
 
+const FAQItem = ({ q, a }: { q: string; a: string }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+      <div className="flex justify-between items-center gap-4">
+        <span className="text-sm font-medium">{q}</span>
+        <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </div>
+      {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
+    </button>
+  );
+};
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+const CountdownBar = () => {
+  const [left, setLeft] = useState(3 * 3600 + 42 * 60);
+  useEffect(() => {
+    const t = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const h = Math.floor(left / 3600);
+  const m = Math.floor((left % 3600) / 60);
+  const s = left % 60;
+  return (
+    <div className="bg-red-50 border border-red-200 rounded-2xl px-4 py-3 flex items-center justify-center gap-3 text-red-600">
+      <span className="text-[10px] uppercase tracking-[0.2em] font-bold">Launch offer ends in</span>
+      <span className="font-mono text-lg font-bold tabular-nums">
+        {two(h)}:{two(m)}:{two(s)}
+      </span>
+    </div>
+  );
+};
+
 export default function DysonToothbrushPage() {
   const [active, setActive] = useState(0);
+  const [color, setColor] = useState(COLORS[0].key);
+  const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [showStickyCta, setShowStickyCta] = useState(false);
+  const [viewers] = useState(() => 38 + Math.floor(Math.random() * 27));
+  const stockLeft = 17;
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = document.getElementById("buy-section");
+      if (el) setShowStickyCta(el.getBoundingClientRect().bottom < 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const total = PRICE * qty;
 
   const checkout = async () => {
     setLoading(true);
     try {
-      const url = await buildLuxuryCheckoutUrl("dyson-ai-toothbrush", 1);
-      window.open(url, "_blank");
+      const url = await buildLuxuryCheckoutUrl(color, qty);
+      window.location.href = url;
     } finally {
       setLoading(false);
     }
   };
 
+  const colorName = COLORS.find((c) => c.key === color)?.name ?? "";
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <MaisonHeader staticNav />
 
-      <main>
-        {/* Hero / buy box */}
-        <section className="container mx-auto px-4 py-8 lg:py-14 grid lg:grid-cols-2 gap-10 items-start">
-          <div>
-            <div className="rounded-3xl overflow-hidden bg-secondary aspect-square">
-              <img
-                src={GALLERY[active]}
-                alt="Dyson CameraJet"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-            </div>
-            <div className="grid grid-cols-4 gap-3 mt-3">
-              {GALLERY.map((src, i) => (
-                <button
-                  key={src}
-                  onClick={() => setActive(i)}
-                  className={`rounded-2xl overflow-hidden aspect-square bg-secondary border-2 transition-colors ${
-                    active === i ? "border-primary" : "border-transparent"
-                  }`}
-                >
-                  <img src={src} alt={`Dyson CameraJet view ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
-                </button>
-              ))}
-            </div>
+      {/* Hero / Product */}
+      <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
+        {/* Gallery */}
+        <div>
+          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src={GALLERY[active]} alt="Dyson CameraJet" className="w-full h-full object-cover" loading="eager" />
           </div>
-
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <span className="text-xs text-muted-foreground">4.9 · 2,184 reviews</span>
-            </div>
-
-            <h1 className="font-display text-3xl lg:text-5xl tracking-tight leading-[1.05] mb-3">
-              Dyson CameraJet
-            </h1>
-            <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-6">
-              Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque
-              you can't.
-            </p>
-
-            <div className="flex items-end gap-3 mb-1">
-              <span className="text-4xl font-semibold">$149</span>
-              <span className="text-lg text-muted-foreground line-through mb-1">$499</span>
-              <span className="text-xs uppercase tracking-[0.15em] bg-primary text-primary-foreground rounded-full px-3 py-1 mb-2">
-                Save 70%
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground mb-6">Launch price · one price, no bundles, while stock lasts.</p>
-
-            <button
-              onClick={checkout}
-              disabled={loading}
-              className="w-full rounded-full bg-primary text-primary-foreground uppercase tracking-[0.15em] text-sm font-semibold py-4 hover:opacity-90 transition-opacity disabled:opacity-60"
-            >
-              {loading ? "Loading…" : "Buy now — $149"}
-            </button>
-            <p className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground mt-3">
-              <Lock className="h-3 w-3" /> Secure checkout · Encrypted payment
-            </p>
-
-            <ul className="grid grid-cols-2 gap-3 mt-7">
-              {[
-                { icon: Truck, label: "Free express shipping" },
-                { icon: RotateCcw, label: "30-day returns" },
-                { icon: ShieldCheck, label: "2-year warranty" },
-                { icon: Sparkles, label: "Whitening results in 14 days" },
-              ].map((b) => (
-                <li key={b.label} className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <b.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                  {b.label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Benefits */}
-        <section className="bg-secondary py-14">
-          <div className="container mx-auto px-4">
-            <h2 className="font-display text-2xl lg:text-4xl tracking-tight text-center mb-10">
-              Say goodbye to yellow teeth
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {BENEFITS.map((b) => (
-                <div key={b.title} className="bg-background rounded-2xl p-6">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Check className="h-4 w-4" />
-                    <h3 className="font-semibold text-sm uppercase tracking-[0.1em]">{b.title}</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{b.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Feature image */}
-        <section className="container mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10 items-center">
-          <img src={img3.url} alt="Micro-jet cleaning technology" className="rounded-3xl w-full object-cover" loading="lazy" />
-          <div>
-            <h2 className="font-display text-2xl lg:text-4xl tracking-tight mb-4">
-              A dentist-level clean, twice a day
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              Ordinary brushes clean the surface. Micro-jet bursts of water reach between teeth and under the gumline
-              where stains and bacteria build up — the exact places that make teeth look dull and yellow.
-            </p>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              The onboard sensor tracks pressure, angle and coverage, so you never scrub too hard or miss a tooth again.
-            </p>
-          </div>
-        </section>
-
-        {/* Reviews */}
-        <section className="bg-secondary py-14">
-          <div className="container mx-auto px-4">
-            <h2 className="font-display text-2xl lg:text-4xl tracking-tight text-center mb-10">What customers say</h2>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {REVIEWS.map((r, i) => (
-                <div key={i} className="bg-background rounded-2xl p-6">
-                  <div className="flex mb-3">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
-                  <p className="text-xs uppercase tracking-[0.15em] font-medium">{r.name}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="container mx-auto px-4 py-14 max-w-3xl">
-          <h2 className="font-display text-2xl lg:text-4xl tracking-tight text-center mb-8">Questions</h2>
-          <div className="divide-y divide-border">
-            {FAQ.map((f) => (
-              <details key={f.q} className="py-4 group">
-                <summary className="cursor-pointer text-sm font-medium list-none flex justify-between items-center">
-                  {f.q}
-                  <span className="text-muted-foreground group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-3">{f.a}</p>
-              </details>
+          <div className="grid grid-cols-4 gap-2 mt-2">
+            {GALLERY.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${
+                  active === i ? "border-foreground" : "border-transparent"
+                }`}
+              >
+                <img src={src} alt={`Dyson CameraJet view ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+              </button>
             ))}
           </div>
-        </section>
+        </div>
 
-        {/* Final CTA */}
-        <section className="container mx-auto px-4 pb-16">
-          <div className="bg-primary text-primary-foreground rounded-3xl p-10 text-center max-w-3xl mx-auto">
-            <h2 className="font-display text-2xl lg:text-4xl tracking-tight mb-3">Launch offer ends soon</h2>
-            <p className="text-sm text-primary-foreground/70 mb-6">$499 $149 — one price, free express shipping.</p>
-            <button
-              onClick={checkout}
-              disabled={loading}
-              className="bg-primary-foreground text-primary uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
-            >
-              {loading ? "Loading…" : "Claim my brush — $149"}
-            </button>
+        {/* Info */}
+        <div className="flex flex-col">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Dyson</p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Dyson CameraJet</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
+            Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque you can't.
+          </p>
+
+          <div className="flex items-center gap-2 mt-3">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">4.9/5 · 2,184 reviews</span>
           </div>
-        </section>
-      </main>
+
+          <div className="flex items-baseline gap-3 mt-4 flex-wrap">
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">${COMPARE}</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">${PRICE}</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] bg-foreground text-background rounded-full px-3 py-1">Save 70%</span>
+          </div>
+          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+          </p>
+
+          {/* Scarcity triggers */}
+          <div className="mt-4 space-y-2">
+            <CountdownBar />
+            <div className="flex items-center gap-2 text-xs text-red-600 font-medium">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+              </span>
+              Only {stockLeft} units left at this launch price
+            </div>
+            <div className="h-1.5 rounded-full bg-neutral-200 overflow-hidden">
+              <div className="h-full bg-red-500 rounded-full" style={{ width: "83%" }} />
+            </div>
+            <p className="text-[11px] text-muted-foreground">{viewers} people are viewing this product right now</p>
+          </div>
+
+          {/* Colors */}
+          <div className="mt-6">
+            <div className="flex items-center justify-between">
+              <span className="text-xs uppercase tracking-wider">Color</span>
+              <span className="text-xs text-muted-foreground">{colorName}</span>
+            </div>
+            <div className="flex items-center gap-3 mt-3">
+              {COLORS.map((c) => (
+                <button
+                  key={c.key}
+                  onClick={() => setColor(c.key)}
+                  aria-label={c.name}
+                  className={`w-11 h-11 rounded-full border-2 transition ${
+                    color === c.key ? "border-foreground scale-105" : "border-border"
+                  }`}
+                  style={{ background: c.swatch, boxShadow: color === c.key ? `0 0 0 2px ${c.ring}22` : undefined }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Quantity */}
+          <div className="mt-6 flex items-center gap-4">
+            <span className="text-xs uppercase tracking-wider">Quantity</span>
+            <div className="flex items-center border border-border rounded-full">
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
+              <span className="w-9 text-center text-sm">{qty}</span>
+              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <button
+            onClick={checkout}
+            disabled={loading}
+            className="bg-foreground text-background hover:opacity-90 disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <Lock className="w-4 h-4" />
+            {loading ? "Redirecting..." : `Secure Checkout — $${total}`}
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
+            <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
+          </div>
+
+          {/* Trust */}
+          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+            <div className="text-center">
+              <Truck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
+            </div>
+            <div className="text-center">
+              <RotateCcw className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">30-Day Returns</p>
+            </div>
+            <div className="text-center">
+              <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
+              <p className="text-[10px] uppercase tracking-wider">2-Year Warranty</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Launch notice */}
+      <section className="py-10 lg:py-14">
+        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Launch Release · Limited Units</p>
+          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            This first production run is offered at a special launch price to introduce the CameraJet. Once the
+            allocated units are sold, the price returns to ${COMPARE}.
+          </p>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="bg-secondary/40 py-12 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center leading-[1.05]">Say goodbye to yellow teeth</h2>
+          <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
+            {BENEFITS.map((b) => (
+              <div key={b.title} className="bg-background rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <Check className="h-4 w-4" />
+                  <h3 className="font-semibold text-sm uppercase tracking-[0.1em]">{b.title}</h3>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Feature */}
+      <section className="container mx-auto px-4 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
+        <img src={GALLERY[2]} alt="Micro-jet cleaning technology" className="rounded-3xl w-full object-cover" loading="lazy" />
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Technology</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">A dentist-level clean, twice a day</h2>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mt-5">
+            Ordinary brushes clean the surface. Micro-jet bursts of water reach between teeth and under the gumline where
+            stains and bacteria build up — the exact places that make teeth look dull and yellow.
+          </p>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mt-4">
+            The onboard sensor tracks pressure, angle and coverage, so you never scrub too hard or miss a tooth again.
+          </p>
+          <div className="flex items-center gap-2 mt-6 text-xs text-muted-foreground">
+            <Sparkles className="w-4 h-4" /> Visible whitening results in 14 days
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="bg-secondary/40 py-12 lg:py-20">
+        <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
+          <div className="text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
+            <div className="flex items-center justify-center gap-2 mt-3">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="text-xs text-muted-foreground">4.9/5 · 2,184 reviews</span>
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6 mt-10">
+            {REVIEWS.map((r, i) => (
+              <div key={i} className="bg-background rounded-2xl p-6">
+                <div className="flex mb-3">
+                  {[...Array(5)].map((_, s) => (
+                    <Star key={s} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{r.text}"</p>
+                <p className="text-xs uppercase tracking-[0.15em] font-medium">
+                  {r.name} <span className="text-muted-foreground normal-case tracking-normal">· {r.time}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container mx-auto px-4 lg:px-8 py-12 lg:py-16 max-w-3xl">
+        <h2 className="font-serif text-3xl sm:text-4xl text-center leading-[1.05] mb-8">Questions</h2>
+        {FAQ.map((f) => (
+          <FAQItem key={f.q} q={f.q} a={f.a} />
+        ))}
+      </section>
+
+      {/* Final CTA */}
+      <section className="container mx-auto px-4 lg:px-8 pb-16">
+        <div className="bg-foreground text-background rounded-3xl p-10 text-center max-w-3xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-4xl mb-3 leading-[1.05]">Launch offer ends soon</h2>
+          <p className="text-sm opacity-70 mb-6">
+            ${COMPARE} ${PRICE} — one price, free express shipping.
+          </p>
+          <button
+            onClick={checkout}
+            disabled={loading}
+            className="bg-background text-foreground uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
+          >
+            {loading ? "Redirecting..." : `Claim mine — $${PRICE}`}
+          </button>
+        </div>
+      </section>
+
+      {/* Sticky CTA */}
+      {showStickyCta && (
+        <div className="fixed bottom-0 inset-x-0 z-40 bg-background/95 backdrop-blur border-t border-border px-4 py-3 flex items-center gap-3">
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-medium truncate">Dyson CameraJet · {colorName}</p>
+            <p className="text-[11px] text-muted-foreground">
+              <span className="line-through">${COMPARE}</span> ${PRICE}
+            </p>
+          </div>
+          <button
+            onClick={checkout}
+            disabled={loading}
+            className="bg-foreground text-background rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+          >
+            {loading ? "..." : `Buy — $${total}`}
+          </button>
+        </div>
+      )}
 
       <MaisonFooter staticNav />
     </div>
