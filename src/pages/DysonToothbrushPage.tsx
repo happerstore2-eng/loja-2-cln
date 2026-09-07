@@ -14,10 +14,12 @@ const GALLERY = [imgKit.url, img1.url, img2.url, img3.url, img4.url];
 const PRICE = 149;
 const COMPARE = 499;
 
-const COLORS: { key: string; name: string; swatch: string; ring: string }[] = [
-  { key: "dyson-camerajet-white", name: "Ceramic White", swatch: "#f2f2f0", ring: "#c9c9c4" },
-  { key: "dyson-camerajet-black", name: "Graphite Black", swatch: "#22252a", ring: "#22252a" },
-  { key: "dyson-camerajet-blue", name: "Prussian Blue", swatch: "#1e3f6b", ring: "#1e3f6b" },
+const CHECKOUT_KEY = "dyson-ai-toothbrush";
+const BUNDLE_DISCOUNT_CODE = "DYSON30"; // 30% off when buying 2 units
+
+const BUNDLES = [
+  { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
+  { qty: 2, label: "2 Units", note: "30% OFF each", total: Math.round(PRICE * 2 * 0.7), badge: "MOST POPULAR" },
 ];
 
 const BENEFITS = [
@@ -117,7 +119,6 @@ const CountdownBar = () => {
 
 export default function DysonToothbrushPage() {
   const [active, setActive] = useState(0);
-  const [color, setColor] = useState(COLORS[0].key);
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -134,19 +135,20 @@ export default function DysonToothbrushPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const total = PRICE * qty;
+  const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
+  const total = bundle.total;
 
   const checkout = async () => {
     setLoading(true);
     try {
-      const url = await buildLuxuryCheckoutUrl(color, qty);
+      let url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty);
+      if (qty >= 2) url += `&discount=${BUNDLE_DISCOUNT_CODE}`;
       window.location.href = url;
     } finally {
       setLoading(false);
     }
   };
 
-  const colorName = COLORS.find((c) => c.key === color)?.name ?? "";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -224,36 +226,38 @@ export default function DysonToothbrushPage() {
             <p className="text-[11px] text-muted-foreground">{viewers} people are viewing this product right now</p>
           </div>
 
-          {/* Colors */}
-          <div className="mt-6">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider">Color</span>
-              <span className="text-xs text-muted-foreground">{colorName}</span>
-            </div>
-            <div className="flex items-center gap-3 mt-3">
-              {COLORS.map((c) => (
-                <button
-                  key={c.key}
-                  onClick={() => setColor(c.key)}
-                  aria-label={c.name}
-                  className={`w-11 h-11 rounded-full border-2 transition ${
-                    color === c.key ? "border-foreground scale-105" : "border-border"
-                  }`}
-                  style={{ background: c.swatch, boxShadow: color === c.key ? `0 0 0 2px ${c.ring}22` : undefined }}
-                />
-              ))}
-            </div>
+          {/* Bundle */}
+          <div className="mt-6 space-y-3">
+            <span className="text-xs uppercase tracking-wider">Choose your bundle</span>
+            {BUNDLES.map((b) => (
+              <button
+                key={b.qty}
+                onClick={() => setQty(b.qty)}
+                className={`relative w-full text-left rounded-2xl border-2 px-4 py-3 transition ${
+                  qty === b.qty ? "border-foreground bg-muted/40" : "border-border hover:border-foreground/40"
+                }`}
+              >
+                {b.badge && (
+                  <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    {b.badge} · SAVE 30%
+                  </span>
+                )}
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold">{b.label}</p>
+                    <p className="text-[11px] text-muted-foreground">{b.note} · +2 exclusive gifts included</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-base font-semibold">${b.total}</p>
+                    {b.qty > 1 && (
+                      <p className="text-[11px] text-muted-foreground line-through">${PRICE * b.qty}</p>
+                    )}
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
 
-          {/* Quantity */}
-          <div className="mt-6 flex items-center gap-4">
-            <span className="text-xs uppercase tracking-wider">Quantity</span>
-            <div className="flex items-center border border-border rounded-full">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
-              <span className="w-9 text-center text-sm">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
-            </div>
-          </div>
 
           {/* CTA */}
           <button
@@ -397,7 +401,7 @@ export default function DysonToothbrushPage() {
       {showStickyCta && (
         <div className="fixed bottom-0 inset-x-0 z-40 bg-background/95 backdrop-blur border-t border-border px-4 py-3 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium truncate">Dyson CameraJet · {colorName}</p>
+            <p className="text-xs font-medium truncate">Dyson CameraJet · {bundle.label}</p>
             <p className="text-[11px] text-muted-foreground">
               <span className="line-through">${COMPARE}</span> ${PRICE}
             </p>
