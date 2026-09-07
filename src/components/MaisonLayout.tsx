@@ -105,12 +105,12 @@ export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; h
       </div>
 
       <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
-        {NAV.map((n) => renderNavItem(n))}
+        {navItems.map((n) => renderNavItem(n))}
       </nav>
 
       {open && (
         <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
-          {NAV.map((n) => renderNavItem(n, () => setOpen(false)))}
+          {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
       <LuxuryCartDrawer />
