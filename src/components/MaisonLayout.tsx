@@ -55,8 +55,18 @@ const LuxuryCartButton = () => {
   );
 };
 
-export const MaisonHeader = () => {
+/** Prevents any anchor/link navigation inside a subtree (used by standalone landing pages). */
+const useLinkGuard = (staticNav?: boolean) =>
+  staticNav
+    ? (e: React.MouseEvent) => {
+        const a = (e.target as HTMLElement)?.closest?.("a");
+        if (a) e.preventDefault();
+      }
+    : undefined;
+
+export const MaisonHeader = ({ staticNav }: { staticNav?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
+  const guard = useLinkGuard(staticNav);
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
       <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
@@ -69,7 +79,7 @@ export const MaisonHeader = () => {
     );
 
   return (
-    <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
+    <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
       <TopBar />
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
@@ -137,8 +147,19 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = () => (
-  <footer id="footer" className="bg-neutral-950 text-neutral-300">
+export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
+  <footer
+    id="footer"
+    onClickCapture={
+      staticNav
+        ? (e: React.MouseEvent) => {
+            const a = (e.target as HTMLElement)?.closest?.("a");
+            if (a) e.preventDefault();
+          }
+        : undefined
+    }
+    className="bg-neutral-950 text-neutral-300"
+  >
     {/* Trust strip */}
     <div className="border-b border-white/10">
       <div className="container mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">

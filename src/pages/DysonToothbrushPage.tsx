@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, Lock, Sparkles, Check } from "lucide-react";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
@@ -81,15 +82,7 @@ export default function DysonToothbrushPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="bg-primary text-primary-foreground text-center text-[11px] uppercase tracking-[0.2em] py-2.5 font-medium">
-        Launch offer · 70% off · Free express shipping
-      </div>
-
-      <header className="border-b border-border">
-        <div className="container mx-auto px-4 py-4 text-center">
-          <span className="font-display text-lg tracking-[0.3em] uppercase">Dyson CameraJet</span>
-        </div>
-      </header>
+      <MaisonHeader staticNav />
 
       <main>
         {/* Hero / buy box */}
@@ -261,9 +254,7 @@ export default function DysonToothbrushPage() {
         </section>
       </main>
 
-      <footer className="border-t border-border py-8 text-center">
-        <p className="text-[11px] text-muted-foreground">© {new Date().getFullYear()} Dyson CameraJet. All rights reserved.</p>
-      </footer>
+      <MaisonFooter staticNav />
     </div>
   );
 }
