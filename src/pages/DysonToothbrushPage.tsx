@@ -14,10 +14,12 @@ const GALLERY = [imgKit.url, img1.url, img2.url, img3.url, img4.url];
 const PRICE = 149;
 const COMPARE = 499;
 
-const COLORS: { key: string; name: string; swatch: string; ring: string }[] = [
-  { key: "dyson-camerajet-white", name: "Ceramic White", swatch: "#f2f2f0", ring: "#c9c9c4" },
-  { key: "dyson-camerajet-black", name: "Graphite Black", swatch: "#22252a", ring: "#22252a" },
-  { key: "dyson-camerajet-blue", name: "Prussian Blue", swatch: "#1e3f6b", ring: "#1e3f6b" },
+const CHECKOUT_KEY = "dyson-ai-toothbrush";
+const BUNDLE_DISCOUNT_CODE = "DYSON30"; // 30% off when buying 2 units
+
+const BUNDLES = [
+  { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
+  { qty: 2, label: "2 Units", note: "30% OFF each", total: Math.round(PRICE * 2 * 0.7), badge: "MOST POPULAR" },
 ];
 
 const BENEFITS = [
@@ -117,7 +119,6 @@ const CountdownBar = () => {
 
 export default function DysonToothbrushPage() {
   const [active, setActive] = useState(0);
-  const [color, setColor] = useState(COLORS[0].key);
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -134,19 +135,20 @@ export default function DysonToothbrushPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const total = PRICE * qty;
+  const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
+  const total = bundle.total;
 
   const checkout = async () => {
     setLoading(true);
     try {
-      const url = await buildLuxuryCheckoutUrl(color, qty);
+      let url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty);
+      if (qty >= 2) url += `&discount=${BUNDLE_DISCOUNT_CODE}`;
       window.location.href = url;
     } finally {
       setLoading(false);
     }
   };
 
-  const colorName = COLORS.find((c) => c.key === color)?.name ?? "";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -397,7 +399,7 @@ export default function DysonToothbrushPage() {
       {showStickyCta && (
         <div className="fixed bottom-0 inset-x-0 z-40 bg-background/95 backdrop-blur border-t border-border px-4 py-3 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium truncate">Dyson CameraJet · {colorName}</p>
+            <p className="text-xs font-medium truncate">Dyson CameraJet · {bundle.label}</p>
             <p className="text-[11px] text-muted-foreground">
               <span className="line-through">${COMPARE}</span> ${PRICE}
             </p>
