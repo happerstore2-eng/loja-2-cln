@@ -226,36 +226,38 @@ export default function DysonToothbrushPage() {
             <p className="text-[11px] text-muted-foreground">{viewers} people are viewing this product right now</p>
           </div>
 
-          {/* Colors */}
-          <div className="mt-6">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider">Color</span>
-              <span className="text-xs text-muted-foreground">{colorName}</span>
-            </div>
-            <div className="flex items-center gap-3 mt-3">
-              {COLORS.map((c) => (
-                <button
-                  key={c.key}
-                  onClick={() => setColor(c.key)}
-                  aria-label={c.name}
-                  className={`w-11 h-11 rounded-full border-2 transition ${
-                    color === c.key ? "border-foreground scale-105" : "border-border"
-                  }`}
-                  style={{ background: c.swatch, boxShadow: color === c.key ? `0 0 0 2px ${c.ring}22` : undefined }}
-                />
-              ))}
-            </div>
+          {/* Bundle */}
+          <div className="mt-6 space-y-3">
+            <span className="text-xs uppercase tracking-wider">Choose your bundle</span>
+            {BUNDLES.map((b) => (
+              <button
+                key={b.qty}
+                onClick={() => setQty(b.qty)}
+                className={`relative w-full text-left rounded-2xl border-2 px-4 py-3 transition ${
+                  qty === b.qty ? "border-foreground bg-muted/40" : "border-border hover:border-foreground/40"
+                }`}
+              >
+                {b.badge && (
+                  <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    {b.badge} · SAVE 30%
+                  </span>
+                )}
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-semibold">{b.label}</p>
+                    <p className="text-[11px] text-muted-foreground">{b.note} · +2 exclusive gifts included</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-base font-semibold">${b.total}</p>
+                    {b.qty > 1 && (
+                      <p className="text-[11px] text-muted-foreground line-through">${PRICE * b.qty}</p>
+                    )}
+                  </div>
+                </div>
+              </button>
+            ))}
           </div>
 
-          {/* Quantity */}
-          <div className="mt-6 flex items-center gap-4">
-            <span className="text-xs uppercase tracking-wider">Quantity</span>
-            <div className="flex items-center border border-border rounded-full">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
-              <span className="w-9 text-center text-sm">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
-            </div>
-          </div>
 
           {/* CTA */}
           <button
