@@ -8,6 +8,9 @@ import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
 import img4 from "@/assets/dyson/dyson-247.png.asset.json";
 import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
+import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
+import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
+import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
@@ -45,16 +48,19 @@ const REVIEWS = [
   {
     name: "Rachel P.",
     time: "2 days ago",
+    photo: rev249.url,
     text: "My teeth look genuinely whiter after three weeks. The yellow film on my front teeth is gone and I stopped being shy about smiling in photos.",
   },
   {
     name: "Sophie L.",
     time: "5 days ago",
+    photo: rev251.url,
     text: "The live view on the app is unreal. It showed me exactly where I was missing plaque every single day. My dentist noticed the difference at my last check-up.",
   },
   {
     name: "Megan T.",
     time: "1 week ago",
+    photo: rev250.url,
     text: "My gums used to bleed every morning. Two weeks in, that stopped completely. Worth every penny at this launch price.",
   },
   {
@@ -352,7 +358,16 @@ export default function DysonToothbrushPage() {
           </div>
           <div className="grid sm:grid-cols-2 gap-6 mt-10">
             {REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-2xl p-6">
+              <div key={i} className="bg-background rounded-2xl overflow-hidden">
+                {r.photo && (
+                  <img
+                    src={r.photo}
+                    alt={`Customer photo from ${r.name}`}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover"
+                  />
+                )}
+                <div className="p-6">
                 <div className="flex mb-3">
                   {[...Array(5)].map((_, s) => (
                     <Star key={s} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
@@ -362,6 +377,7 @@ export default function DysonToothbrushPage() {
                 <p className="text-xs uppercase tracking-[0.15em] font-medium">
                   {r.name} <span className="text-muted-foreground normal-case tracking-normal">· {r.time}</span>
                 </p>
+                </div>
               </div>
             ))}
           </div>
