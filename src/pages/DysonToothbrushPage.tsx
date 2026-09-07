@@ -48,16 +48,19 @@ const REVIEWS = [
   {
     name: "Rachel P.",
     time: "2 days ago",
+    photo: rev249.url,
     text: "My teeth look genuinely whiter after three weeks. The yellow film on my front teeth is gone and I stopped being shy about smiling in photos.",
   },
   {
     name: "Sophie L.",
     time: "5 days ago",
+    photo: rev251.url,
     text: "The live view on the app is unreal. It showed me exactly where I was missing plaque every single day. My dentist noticed the difference at my last check-up.",
   },
   {
     name: "Megan T.",
     time: "1 week ago",
+    photo: rev250.url,
     text: "My gums used to bleed every morning. Two weeks in, that stopped completely. Worth every penny at this launch price.",
   },
   {
