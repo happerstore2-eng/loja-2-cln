@@ -377,6 +377,7 @@ export default function DysonToothbrushPage() {
                 <p className="text-xs uppercase tracking-[0.15em] font-medium">
                   {r.name} <span className="text-muted-foreground normal-case tracking-normal">· {r.time}</span>
                 </p>
+                </div>
               </div>
             ))}
           </div>
