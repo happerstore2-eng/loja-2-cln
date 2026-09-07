@@ -7,8 +7,9 @@ import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
 import img4 from "@/assets/dyson/dyson-247.png.asset.json";
+import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
 
-const GALLERY = [img1.url, img2.url, img3.url, img4.url];
+const GALLERY = [imgKit.url, img1.url, img2.url, img3.url, img4.url];
 
 const PRICE = 149;
 const COMPARE = 499;
@@ -178,8 +179,16 @@ export default function DysonToothbrushPage() {
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Dyson</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Dyson CameraJet</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque you can't.
+            Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque you can't. This launch bundle includes <strong>+2 exclusive gifts</strong>: Whitening Toothpaste Spearmint and Cleansing Rinse Spearmint.
           </p>
+
+          <div className="mt-3 rounded-2xl border border-border bg-muted/40 p-3">
+            <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">+2 Exclusive Gifts</p>
+            <ul className="mt-2 space-y-1.5 text-xs">
+              <li className="flex items-center gap-2"><Sparkles className="w-3.5 h-3.5" /> Dyson Whitening Toothpaste Spearmint — free</li>
+              <li className="flex items-center gap-2"><Sparkles className="w-3.5 h-3.5" /> Dyson Cleansing Rinse Spearmint — free</li>
+            </ul>
+          </div>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">
