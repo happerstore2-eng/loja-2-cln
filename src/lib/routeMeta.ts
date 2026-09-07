@@ -27,7 +27,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/kirari-whitening", label: "Kirari Whitening" },
   { path: "/chunta", label: "Chunta" },
   { path: "/cloud-max", label: "Cloud Max" },
-  { path: "/dyson-toothbrush", label: "Dyson AI Toothbrush" },
+  { path: "/dyson-toothbrush", label: "Dyson CameraJet" },
   { path: "/nike-mind-002", label: "Nike Mind 002" },
   { path: "/cellulift", label: "CelluLift" },
   { path: "/cellulift-jp", label: "CelluLift JP" },

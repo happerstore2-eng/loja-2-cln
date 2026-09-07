@@ -87,7 +87,7 @@ export default function DysonToothbrushPage() {
 
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 text-center">
-          <span className="font-display text-lg tracking-[0.3em] uppercase">Dyson Care</span>
+          <span className="font-display text-lg tracking-[0.3em] uppercase">Dyson CameraJet</span>
         </div>
       </header>
 
@@ -98,7 +98,7 @@ export default function DysonToothbrushPage() {
             <div className="rounded-3xl overflow-hidden bg-secondary aspect-square">
               <img
                 src={GALLERY[active]}
-                alt="Dyson AI electric toothbrush"
+                alt="Dyson CameraJet"
                 className="w-full h-full object-cover"
                 loading="eager"
               />
@@ -112,7 +112,7 @@ export default function DysonToothbrushPage() {
                     active === i ? "border-primary" : "border-transparent"
                   }`}
                 >
-                  <img src={src} alt={`Dyson AI toothbrush view ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                  <img src={src} alt={`Dyson CameraJet view ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -129,7 +129,7 @@ export default function DysonToothbrushPage() {
             </div>
 
             <h1 className="font-display text-3xl lg:text-5xl tracking-tight leading-[1.05] mb-3">
-              Dyson AI Electric Toothbrush
+              Dyson CameraJet
             </h1>
             <p className="text-muted-foreground text-sm lg:text-base leading-relaxed mb-6">
               Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque
@@ -262,7 +262,7 @@ export default function DysonToothbrushPage() {
       </main>
 
       <footer className="border-t border-border py-8 text-center">
-        <p className="text-[11px] text-muted-foreground">© {new Date().getFullYear()} Dyson Care. All rights reserved.</p>
+        <p className="text-[11px] text-muted-foreground">© {new Date().getFullYear()} Dyson CameraJet. All rights reserved.</p>
       </footer>
     </div>
   );
