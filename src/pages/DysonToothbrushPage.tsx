@@ -209,7 +209,7 @@ export default function DysonToothbrushPage() {
 
           {/* Scarcity triggers */}
           <div className="mt-4 space-y-2">
-            <CountdownBar />
+            
             <div className="flex items-center gap-2 text-xs text-red-600 font-medium">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
