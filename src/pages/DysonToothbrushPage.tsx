@@ -358,7 +358,16 @@ export default function DysonToothbrushPage() {
           </div>
           <div className="grid sm:grid-cols-2 gap-6 mt-10">
             {REVIEWS.map((r, i) => (
-              <div key={i} className="bg-background rounded-2xl p-6">
+              <div key={i} className="bg-background rounded-2xl overflow-hidden">
+                {r.photo && (
+                  <img
+                    src={r.photo}
+                    alt={`Customer photo from ${r.name}`}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover"
+                  />
+                )}
+                <div className="p-6">
                 <div className="flex mb-3">
                   {[...Array(5)].map((_, s) => (
                     <Star key={s} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
