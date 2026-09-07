@@ -68,6 +68,7 @@ import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
+import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
 import { DesktopCloaker } from "@/components/DesktopCloaker.tsx";
 import { PageCloakRouter } from "@/components/PageCloakRouter.tsx";
 import { AutoTranslator } from "@/components/AutoTranslator.tsx";
@@ -161,6 +162,7 @@ const AppContent = () => {
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-boulogne" element={<LvBoulognePage />} />
         <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
+        <Route path="/dyson-toothbrush" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />

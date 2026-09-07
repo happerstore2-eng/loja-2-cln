@@ -51,6 +51,7 @@ import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
 import YslHeelsPage from "@/pages/YslHeelsPage.tsx";
 import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
+import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
@@ -91,6 +92,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/kirari-whitening": KirariPage,
   "/chunta": ChuntaPage,
   "/cloud-max": CloudMaxPage,
+  "/dyson-toothbrush": DysonToothbrushPage,
   "/nike-mind-002": NikeMind002Page,
   "/cellulift": CelluLiftPage,
   "/cellulift-jp": CelluLiftJPPage,
