@@ -64,9 +64,13 @@ const useLinkGuard = (staticNav?: boolean) =>
       }
     : undefined;
 
+/** Nav without bag / Chanel-specific entries, used by standalone product landing pages. */
+const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`));
+
 export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; hideTopBar?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
   const guard = useLinkGuard(staticNav);
+  const navItems = staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
       <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
@@ -101,12 +105,12 @@ export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; h
       </div>
 
       <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
-        {NAV.map((n) => renderNavItem(n))}
+        {navItems.map((n) => renderNavItem(n))}
       </nav>
 
       {open && (
         <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
-          {NAV.map((n) => renderNavItem(n, () => setOpen(false)))}
+          {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
       <LuxuryCartDrawer />
@@ -225,16 +229,18 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
         </ul>
       </div>
 
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
-        <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/chanel-25-mini" className="hover:text-white">Chanel 25 Mini</Link></li>
-          <li><a href="/#featured" className="hover:text-white">Featured Bags</a></li>
-          <li><a href="/#categories" className="hover:text-white">Categories</a></li>
-          <li><Link to="/chanel-25-mini" className="hover:text-white">New In</Link></li>
-          <li><Link to="/chanel-25-mini" className="hover:text-white">Icons</Link></li>
-        </ul>
-      </div>
+      {!staticNav && (
+        <div>
+          <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
+          <ul className="space-y-2.5 text-xs text-neutral-400">
+            <li><Link to="/chanel-25-mini" className="hover:text-white">Chanel 25 Mini</Link></li>
+            <li><a href="/#featured" className="hover:text-white">Featured Bags</a></li>
+            <li><a href="/#categories" className="hover:text-white">Categories</a></li>
+            <li><Link to="/chanel-25-mini" className="hover:text-white">New In</Link></li>
+            <li><Link to="/chanel-25-mini" className="hover:text-white">Icons</Link></li>
+          </ul>
+        </div>
+      )}
 
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
