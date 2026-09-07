@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
@@ -17,8 +17,7 @@ const GALLERY = [imgKit.url, img1.url, img2.url];
 const PRICE = 149;
 const COMPARE = 499;
 
-const CHECKOUT_KEY = "dyson-ai-toothbrush";
-const BUNDLE_DISCOUNT_CODE = "DYSON30"; // 30% off when buying 2 units
+const CHECKOUT_URL = "https://whop.com/checkout/plan_an0fVPTi0y1nw";
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
@@ -122,15 +121,9 @@ export default function DysonToothbrushPage() {
   const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
   const total = bundle.total;
 
-  const checkout = async () => {
+  const checkout = () => {
     setLoading(true);
-    try {
-      let url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty);
-      if (qty >= 2) url += `&discount=${BUNDLE_DISCOUNT_CODE}`;
-      window.location.href = url;
-    } finally {
-      setLoading(false);
-    }
+    window.location.href = CHECKOUT_URL;
   };
 
 
