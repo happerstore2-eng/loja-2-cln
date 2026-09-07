@@ -48,7 +48,7 @@ const REVIEWS = [
     text: "My teeth look genuinely whiter after three weeks. The yellow film on my front teeth is gone and I stopped being shy about smiling in photos.",
   },
   {
-    name: "Daniel K.",
+    name: "Sophie L.",
     time: "5 days ago",
     text: "The live view on the app is unreal. It showed me exactly where I was missing plaque every single day. My dentist noticed the difference at my last check-up.",
   },
