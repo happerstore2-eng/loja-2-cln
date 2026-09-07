@@ -147,3 +147,5 @@
 .animate-soft-pulse {
   animation: soft-pulse 2.5s ease-in-out infinite;
 }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

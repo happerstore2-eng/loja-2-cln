@@ -9,7 +9,7 @@ import img3 from "@/assets/dyson/dyson-246.png.asset.json";
 import img4 from "@/assets/dyson/dyson-247.png.asset.json";
 import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
 
-const GALLERY = [imgKit.url, img1.url, img2.url, img3.url, img4.url];
+const GALLERY = [imgKit.url, img1.url, img2.url];
 
 const PRICE = 149;
 const COMPARE = 499;
@@ -101,8 +101,6 @@ export default function DysonToothbrushPage() {
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const [viewers] = useState(() => 38 + Math.floor(Math.random() * 27));
-  const stockLeft = 17;
 
   useEffect(() => {
     const onScroll = () => {
@@ -135,22 +133,32 @@ export default function DysonToothbrushPage() {
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
-        {/* Gallery */}
+        {/* Gallery carousel */}
         <div>
-          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={GALLERY[active]} alt="Dyson CameraJet" className="w-full h-full object-cover" loading="eager" />
-          </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div
+            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-3 rounded-2xl no-scrollbar"
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              setActive(Math.round(el.scrollLeft / el.clientWidth));
+            }}
+          >
             {GALLERY.map((src, i) => (
-              <button
+              <div key={i} className="snap-center shrink-0 w-full aspect-square bg-neutral-100 rounded-2xl overflow-hidden">
+                <img
+                  src={src}
+                  alt={`Dyson CameraJet view ${i + 1}`}
+                  className="w-full h-full object-cover"
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-center gap-2 mt-3">
+            {GALLERY.map((_, i) => (
+              <span
                 key={i}
-                onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${
-                  active === i ? "border-foreground" : "border-transparent"
-                }`}
-              >
-                <img src={src} alt={`Dyson CameraJet view ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
-              </button>
+                className={`h-1.5 rounded-full transition-all ${active === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"}`}
+              />
             ))}
           </div>
         </div>
@@ -180,27 +188,10 @@ export default function DysonToothbrushPage() {
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">${COMPARE}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">${PRICE}</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] bg-foreground text-background rounded-full px-3 py-1">Launch Price</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
-
-          {/* Scarcity triggers */}
-          <div className="mt-4 space-y-2">
-            
-            <div className="flex items-center gap-2 text-xs text-red-600 font-medium">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-              </span>
-              Only {stockLeft} units left at this launch price
-            </div>
-            <div className="h-1.5 rounded-full bg-neutral-200 overflow-hidden">
-              <div className="h-full bg-red-500 rounded-full" style={{ width: "83%" }} />
-            </div>
-            <p className="text-[11px] text-muted-foreground">{viewers} people are viewing this product right now</p>
-          </div>
 
           {/* Bundle */}
           <div className="mt-6 space-y-3">
@@ -298,7 +289,7 @@ export default function DysonToothbrushPage() {
 
       {/* Feature */}
       <section className="container mx-auto px-4 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
-        <img src={GALLERY[2]} alt="Micro-jet cleaning technology" className="rounded-3xl w-full object-cover" loading="lazy" />
+        <img src={img3.url} alt="Micro-jet cleaning technology" className="rounded-3xl w-full object-cover" loading="lazy" />
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Technology</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">A dentist-level clean, twice a day</h2>
@@ -313,6 +304,24 @@ export default function DysonToothbrushPage() {
             <Sparkles className="w-4 h-4" /> Visible whitening results in 14 days
           </div>
         </div>
+      </section>
+
+      {/* In use */}
+      <section className="container mx-auto px-4 lg:px-8 pb-12 lg:pb-16 grid lg:grid-cols-2 gap-10 items-center">
+        <div className="order-2 lg:order-1">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Everyday Ritual</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Two minutes, morning and night</h2>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mt-5">
+            The handle guides you through each quadrant and stops when your mouth is truly clean. No guesswork, no
+            harsh scrubbing — just a brighter, smoother smile you can feel with your tongue.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+            <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Charges in under an hour, lasts weeks</li>
+            <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Travel case and dock included</li>
+            <li className="flex items-center gap-2"><Check className="w-4 h-4" /> Launch release · one single price</li>
+          </ul>
+        </div>
+        <img src={img4.url} alt="Dyson CameraJet in daily use" className="order-1 lg:order-2 rounded-3xl w-full object-cover" loading="lazy" />
       </section>
 
       {/* Reviews */}
