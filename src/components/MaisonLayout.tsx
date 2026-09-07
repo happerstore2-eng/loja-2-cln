@@ -64,9 +64,13 @@ const useLinkGuard = (staticNav?: boolean) =>
       }
     : undefined;
 
+/** Nav without bag / Chanel-specific entries, used by standalone product landing pages. */
+const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`));
+
 export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; hideTopBar?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
   const guard = useLinkGuard(staticNav);
+  const navItems = staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
       <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
