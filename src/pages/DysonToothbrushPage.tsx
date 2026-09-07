@@ -96,27 +96,6 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const two = (n: number) => String(n).padStart(2, "0");
-
-const CountdownBar = () => {
-  const [left, setLeft] = useState(3 * 3600 + 42 * 60);
-  useEffect(() => {
-    const t = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
-    return () => clearInterval(t);
-  }, []);
-  const h = Math.floor(left / 3600);
-  const m = Math.floor((left % 3600) / 60);
-  const s = left % 60;
-  return (
-    <div className="bg-red-50 border border-red-200 rounded-2xl px-4 py-3 flex items-center justify-center gap-3 text-red-600">
-      <span className="text-[10px] uppercase tracking-[0.2em] font-bold">Launch offer ends in</span>
-      <span className="font-mono text-lg font-bold tabular-nums">
-        {two(h)}:{two(m)}:{two(s)}
-      </span>
-    </div>
-  );
-};
-
 export default function DysonToothbrushPage() {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
@@ -180,9 +159,6 @@ export default function DysonToothbrushPage() {
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Dyson</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Dyson CameraJet</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            Whiter teeth, healthier gums and fresher breath — guided by artificial intelligence that sees the plaque you can't. This launch bundle includes <strong>+2 exclusive gifts</strong>: Whitening Toothpaste Spearmint and Cleansing Rinse Spearmint.
-          </p>
 
           <div className="mt-3 rounded-2xl border border-border bg-muted/40 p-3">
             <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">+2 Exclusive Gifts</p>
@@ -212,7 +188,7 @@ export default function DysonToothbrushPage() {
 
           {/* Scarcity triggers */}
           <div className="mt-4 space-y-2">
-            <CountdownBar />
+            
             <div className="flex items-center gap-2 text-xs text-red-600 font-medium">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
@@ -263,7 +239,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-foreground text-background hover:opacity-90 disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-green-600 text-white hover:bg-green-700 disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {loading ? "Redirecting..." : `Secure Checkout — $${total}`}
@@ -390,7 +366,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-background text-foreground uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
+            className="bg-green-600 text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-green-700 transition-colors disabled:opacity-60"
           >
             {loading ? "Redirecting..." : `Claim mine — $${PRICE}`}
           </button>
@@ -409,7 +385,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-foreground text-background rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+            className="bg-green-600 text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
           >
             {loading ? "..." : `Buy — $${total}`}
           </button>
