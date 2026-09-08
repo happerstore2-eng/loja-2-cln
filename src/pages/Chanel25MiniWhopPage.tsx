@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { CHANEL_25_MAIN_GALLERY } from "@/components/ChanelColorSelector";
+import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,7 +83,7 @@ const Chanel25MiniWhopPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
-  const IMAGES = CHANEL_25_MAIN_GALLERY;
+  const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
   const orderRef = useRef(`CH-${Math.floor(1000 + Math.random() * 9000)}`).current;
 
   useEffect(() => {
@@ -208,7 +207,7 @@ const Chanel25MiniWhopPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">${PRICE}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+            <Truck className="w-3 h-3" /> Local Shipping · US
           </p>
 
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
@@ -243,7 +242,7 @@ const Chanel25MiniWhopPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
+              <p className="text-[10px] uppercase tracking-wider">Local Shipping · US</p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
