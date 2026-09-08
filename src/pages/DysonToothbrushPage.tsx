@@ -597,40 +597,84 @@ export default function DysonToothbrushPage() {
                 <div className="space-y-3">
                   <input required value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   <input required type="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input value={form.phone} onChange={set("phone")} placeholder="Phone (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
               <div>
                 <p className="text-sm font-semibold mb-3">Shipping details</p>
                 <div className="space-y-3">
+                  <select
+                    required
+                    value={form.country}
+                    onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, state: "", city: "" }))}
+                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
                   <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <div className="space-y-3">
+                  {states.length > 0 ? (
+                    <select
+                      required
+                      value={form.state}
+                      onChange={(e) => setForm((f) => ({ ...f, state: e.target.value, city: "" }))}
+                      className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                    >
+                      <option value="">Select state</option>
+                      {states.map((s) => (
+                        <option key={s.code} value={s.code}>{s.name}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input required value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  )}
+                  {cities.length > 0 ? (
+                    <select required value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm">
+                      <option value="">Select city</option>
+                      {cities.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                      <option value="Other">Other</option>
+                    </select>
+                  ) : (
                     <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                    <input value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  </div>
-                  <div className="space-y-3">
-                    <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                    <input required value={form.country} onChange={set("country")} placeholder="Country" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  </div>
+                  )}
+                  <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <Lock className="w-4 h-4" />
-                {loading ? "Processing..." : `Continue to payment — $${total}`}
-              </button>
+              {!sessionId && (
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  {loading ? "Processing..." : `Continue to payment — $${total}`}
+                </button>
+              )}
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </form>
+
+            {sessionId && (
+              <div id="whop-embed" className="bg-white rounded-2xl border border-black/10 p-5">
+                <p className="text-sm font-semibold mb-3">Payment details</p>
+                <div
+                  key={sessionId}
+                  data-whop-checkout-session={sessionId}
+                  data-whop-checkout-theme="light"
+                  data-whop-checkout-hide-price="false"
+                  className="min-h-[520px]"
+                />
+              </div>
+            )}
+
             </div>
           </div>
 
