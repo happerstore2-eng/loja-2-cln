@@ -282,24 +282,46 @@ export default function DysonToothbrushPage() {
     return data as { sessionId?: string; purchaseUrl?: string };
   };
 
-  const submitOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Create the Whop session via API as soon as the checkout opens, then render
+  // the embedded payment form inline (no redirect).
+  useEffect(() => {
+    if (!formOpen || sessionId || loading) return;
+    let cancelled = false;
     setLoading(true);
     setError(null);
-    try {
-      const data = await createSession({});
-      if (data.sessionId) setSessionId(data.sessionId);
-      trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
-      const url =
-        data.purchaseUrl ??
-        (data.sessionId ? `https://whop.com/checkout/${WHOP_PLAN_ID}?session=${data.sessionId}` : null);
-      if (url) window.location.href = url;
-    } catch (err) {
-      console.error(err);
-      setError("We couldn't start your checkout. Please try again.");
-      setLoading(false);
+    createSession({})
+      .then((data) => {
+        if (cancelled) return;
+        if (data.sessionId) setSessionId(data.sessionId);
+        trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
+      })
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setError("We couldn't start your checkout. Please try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formOpen]);
+
+  // Whop embed loader
+  useEffect(() => {
+    if (!sessionId) return;
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://js.whop.com/static/checkout/loader.js"]');
+    if (existing) {
+      (window as unknown as { wc?: { init?: () => void } }).wc?.init?.();
+      return;
     }
-  };
+    const s = document.createElement("script");
+    s.src = "https://js.whop.com/static/checkout/loader.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }, [sessionId]);
+
 
 
 
@@ -700,38 +722,34 @@ export default function DysonToothbrushPage() {
             <div className="space-y-5">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                Continue to the secure payment page to complete your order.
-              </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
               </p>
             </div>
 
-
-            <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
-
-
-              {error && <p className="text-xs text-destructive">{error}</p>}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#049006] hover:bg-[#037504] text-white rounded-full py-4 text-sm uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
-              >
-                {loading ? "Processing..." : `Pay securely — $${total}`}
-              </button>
-
-
-
-
-              <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+            <div className="bg-white rounded-2xl border border-black/10 p-3">
+              {error && <p className="text-xs text-destructive p-3">{error}</p>}
+              {!error && !sessionId && (
+                <p className="text-sm text-muted-foreground p-4 text-center">Loading secure payment…</p>
+              )}
+              {sessionId && (
+                <div
+                  key={sessionId}
+                  data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                  data-whop-checkout-session={sessionId}
+                  data-whop-checkout-theme="light"
+                  data-whop-checkout-skip-redirect="true"
+                  style={{ minHeight: 600 }}
+                />
+              )}
+              <p className="mt-3 text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
-            </form>
+            </div>
 
 
             </div>
+
           </div>
 
         </div>
