@@ -739,21 +739,9 @@ export default function DysonToothbrushPage() {
 
               <div id="whop-embed" className="pt-4 border-t border-black/10">
                 <p className="text-sm font-semibold mb-3">Payment details</p>
-                {sessionId ? (
-                  <div
-                    key={sessionId}
-                    data-whop-checkout-plan-id={WHOP_PLAN_ID}
-                    data-whop-checkout-session={sessionId}
-                    data-whop-checkout-theme="light"
-                    data-whop-checkout-hide-price="false"
-                    className="min-h-[600px]"
-                  />
-                ) : (
-                  <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
-                    Loading secure payment form...
-                  </div>
-                )}
+                <WhopEmbeddedCheckout planId={WHOP_PLAN_ID} />
               </div>
+
 
 
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
