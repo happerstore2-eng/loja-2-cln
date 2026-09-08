@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
+import { supabase } from "@/integrations/supabase/client";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
@@ -18,7 +19,6 @@ const PRICE = 1;
 const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
-const CHECKOUT_URL = `https://whop.com/checkout/${WHOP_PLAN_ID}`;
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
@@ -108,6 +108,26 @@ export default function DysonToothbrushPage() {
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address1: "",
+    address2: "",
+    city: "",
+    state: "",
+    zip: "",
+    country: "United States",
+  });
+
+  useEffect(() => {
+    document.body.style.overflow = formOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [formOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -123,9 +143,37 @@ export default function DysonToothbrushPage() {
   const total = bundle.total;
 
   const checkout = () => {
-    setLoading(true);
-    window.location.href = CHECKOUT_URL;
+    setError(null);
+    setFormOpen(true);
   };
+
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submitOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
+        body: {
+          planId: WHOP_PLAN_ID,
+          quantity: qty,
+          redirectUrl: window.location.origin + "/dyson-toothbrush",
+          ...form,
+        },
+      });
+      if (fnError) throw fnError;
+      if (!data?.purchaseUrl) throw new Error("No checkout URL returned");
+      window.location.href = data.purchaseUrl;
+    } catch (err) {
+      console.error(err);
+      setError("We couldn't start your checkout. Please check your details and try again.");
+      setLoading(false);
+    }
+  };
+
+
 
 
   return (
@@ -419,6 +467,72 @@ export default function DysonToothbrushPage() {
           >
             {loading ? "..." : `Buy — $${total}`}
           </button>
+        </div>
+      )}
+
+      {/* Native checkout */}
+      {formOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm overflow-y-auto">
+          <div className="min-h-full flex items-start justify-center p-0 sm:p-6">
+            <div className="bg-background w-full sm:max-w-lg sm:rounded-3xl overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+                <p className="text-xs uppercase tracking-[0.2em] font-semibold">Checkout</p>
+                <button
+                  type="button"
+                  onClick={() => setFormOpen(false)}
+                  className="text-xs uppercase tracking-wider text-muted-foreground"
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="px-5 py-4 border-b border-border flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Dyson CameraJet · {bundle.label}</span>
+                <span className="font-semibold">${total}</span>
+              </div>
+
+              <form onSubmit={submitOrder} className="p-5 space-y-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Contact</p>
+                  <div className="space-y-3">
+                    <input required value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input value={form.phone} onChange={set("phone")} placeholder="Phone (optional)" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Shipping address</p>
+                  <div className="space-y-3">
+                    <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                      <input value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                      <input required value={form.country} onChange={set("country")} placeholder="Country" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    </div>
+                  </div>
+                </div>
+
+                {error && <p className="text-xs text-destructive">{error}</p>}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  {loading ? "Processing..." : `Continue to payment — $${total}`}
+                </button>
+                <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+                  <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
+                </p>
+              </form>
+            </div>
+          </div>
         </div>
       )}
 
