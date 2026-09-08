@@ -159,8 +159,8 @@ export function trackAddToCart(params: {
   value: number;
   currency: string;
   contentName?: string;
-
   contentId?: string;
+
   quantity?: number;
 }) {
   void fire("AddToCart", {
