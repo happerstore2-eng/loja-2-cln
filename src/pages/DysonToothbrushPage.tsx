@@ -709,8 +709,8 @@ export default function DysonToothbrushPage() {
               <div>
                 <p className="text-sm font-semibold mb-3">Contact</p>
                 <div className="space-y-3">
-                  <input required name="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input required name="email" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
+                  <input required name="email" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
                 </div>
               </div>
 
@@ -723,14 +723,14 @@ export default function DysonToothbrushPage() {
                     autoComplete="country-name"
                     value={form.country}
                     onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, state: "", city: "" }))}
-                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <input required name="address1" autoComplete="address-line1" value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input name="address2" autoComplete="address-line2" value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="address1" autoComplete="address-line1" value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
+                  <input name="address2" autoComplete="address-line2" value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
                   {states.length > 0 ? (
                     <select
                       required
@@ -738,7 +738,7 @@ export default function DysonToothbrushPage() {
                       autoComplete="address-level1"
                       value={form.state}
                       onChange={(e) => setForm((f) => ({ ...f, state: e.target.value, city: "" }))}
-                      className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                      className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]"
                     >
                       <option value="">Select state</option>
                       {states.map((s) => (
@@ -746,10 +746,10 @@ export default function DysonToothbrushPage() {
                       ))}
                     </select>
                   ) : (
-                    <input required name="state" autoComplete="address-level1" value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                    <input required name="state" autoComplete="address-level1" value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
                   )}
                   {cities.length > 0 ? (
-                    <select required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm">
+                    <select required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]">
                       <option value="">Select city</option>
                       {cities.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -757,9 +757,9 @@ export default function DysonToothbrushPage() {
                       <option value="Other">Other</option>
                     </select>
                   ) : (
-                    <input required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                    <input required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
                   )}
-                  <input required name="zip" autoComplete="postal-code" value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="zip" autoComplete="postal-code" value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base h-[52px]" />
                 </div>
               </div>
 
