@@ -342,9 +342,25 @@ export default function DysonToothbrushPage() {
     const s = document.createElement("script");
     s.id = id;
     s.async = true;
+    s.referrerPolicy = "no-referrer";
     s.src = "https://js.whop.com/static/checkout/loader.js";
     document.body.appendChild(s);
   }, [sessionId]);
+
+  // Strip the store URL from anything the Whop embed loads
+  useEffect(() => {
+    const strip = () => {
+      document.querySelectorAll<HTMLIFrameElement>('iframe[src*="whop.com"]').forEach((f) => {
+        if (f.referrerPolicy !== "no-referrer") f.referrerPolicy = "no-referrer";
+      });
+    };
+    strip();
+    const obs = new MutationObserver(strip);
+    obs.observe(document.body, { childList: true, subtree: true });
+    return () => obs.disconnect();
+  }, []);
+
+
 
   // ViewContent once per page visit
   useEffect(() => {
