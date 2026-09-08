@@ -485,8 +485,8 @@ export default function DysonToothbrushPage() {
       {formOpen && (
         <div className="fixed inset-0 z-[100] bg-[#F7F2EA] text-foreground overflow-y-auto">
           <div className="sticky top-0 z-10 bg-[#F7F2EA]/95 backdrop-blur border-b border-black/10">
-            <div className="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.25em] font-semibold">Secure Checkout</p>
+            <div className="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+              <p className="text-xs uppercase tracking-[0.25em] font-semibold">Secure Checkout · Order {orderRef}</p>
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
@@ -497,7 +497,9 @@ export default function DysonToothbrushPage() {
             </div>
           </div>
 
-          <div className="max-w-2xl mx-auto px-5 py-6 space-y-6">
+          <div className="max-w-5xl mx-auto px-5 py-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-10 items-start">
+            <div className="space-y-6 lg:order-2 lg:sticky lg:top-20">
+
             {/* Order summary */}
             <div className="bg-white/70 border border-black/10 rounded-2xl p-5">
               <h2 className="text-2xl mb-5">Order summary</h2>
@@ -554,8 +556,10 @@ export default function DysonToothbrushPage() {
                 <p className="text-sm text-muted-foreground">Order today · ships in 24h · 3–5 business days by tracked courier</p>
               </div>
             </div>
+            </div>
 
-            {/* Payment */}
+            {/* Payment column */}
+            <div className="space-y-5 lg:order-1">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
@@ -565,6 +569,7 @@ export default function DysonToothbrushPage() {
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
               </p>
             </div>
+
 
             <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
               <div>
@@ -606,7 +611,9 @@ export default function DysonToothbrushPage() {
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </form>
+            </div>
           </div>
+
         </div>
       )}
 
