@@ -146,6 +146,21 @@ const Chanel25MiniWhopPage = () => {
     document.body.appendChild(s);
   }, [sessionId]);
 
+  // Strip the store URL from anything the Whop embed loads
+  useEffect(() => {
+    const strip = () => {
+      document.querySelectorAll<HTMLIFrameElement>('iframe[src*="whop.com"]').forEach((f) => {
+        if (f.referrerPolicy !== "no-referrer") f.referrerPolicy = "no-referrer";
+      });
+    };
+    strip();
+    const obs = new MutationObserver(strip);
+    obs.observe(document.body, { childList: true, subtree: true });
+    return () => obs.disconnect();
+  }, []);
+
+
+
   useEffect(() => {
     const purchased = { done: false };
     const onMessage = (ev: MessageEvent) => {
