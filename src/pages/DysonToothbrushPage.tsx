@@ -709,8 +709,8 @@ export default function DysonToothbrushPage() {
               <div>
                 <p className="text-sm font-semibold mb-3">Contact</p>
                 <div className="space-y-3">
-                  <input required value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input required type="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="email" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
@@ -719,6 +719,8 @@ export default function DysonToothbrushPage() {
                 <div className="space-y-3">
                   <select
                     required
+                    name="country"
+                    autoComplete="country-name"
                     value={form.country}
                     onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, state: "", city: "" }))}
                     className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
@@ -727,11 +729,13 @@ export default function DysonToothbrushPage() {
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="address1" autoComplete="address-line1" value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input name="address2" autoComplete="address-line2" value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   {states.length > 0 ? (
                     <select
                       required
+                      name="state"
+                      autoComplete="address-level1"
                       value={form.state}
                       onChange={(e) => setForm((f) => ({ ...f, state: e.target.value, city: "" }))}
                       className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
@@ -742,10 +746,10 @@ export default function DysonToothbrushPage() {
                       ))}
                     </select>
                   ) : (
-                    <input required value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                    <input required name="state" autoComplete="address-level1" value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   )}
                   {cities.length > 0 ? (
-                    <select required value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm">
+                    <select required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm">
                       <option value="">Select city</option>
                       {cities.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -753,9 +757,9 @@ export default function DysonToothbrushPage() {
                       <option value="Other">Other</option>
                     </select>
                   ) : (
-                    <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                    <input required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   )}
-                  <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  <input required name="zip" autoComplete="postal-code" value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
@@ -771,23 +775,26 @@ export default function DysonToothbrushPage() {
                   {loading ? "Processing..." : `Continue to payment — $${total}`}
                 </button>
               )}
+
+              {sessionId && (
+                <div id="whop-embed" className="pt-2 border-t border-black/10">
+                  <p className="text-sm font-semibold mb-3 mt-4">Payment details</p>
+                  <div
+                    key={sessionId}
+                    data-whop-checkout-session={sessionId}
+                    data-whop-checkout-theme="light"
+                    data-whop-checkout-hide-price="false"
+                    data-whop-checkout-skip-utm="true"
+                    className="min-h-[520px]"
+                  />
+                </div>
+              )}
+
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </form>
 
-            {sessionId && (
-              <div id="whop-embed" className="bg-white rounded-2xl border border-black/10 p-5">
-                <p className="text-sm font-semibold mb-3">Payment details</p>
-                <div
-                  key={sessionId}
-                  data-whop-checkout-session={sessionId}
-                  data-whop-checkout-theme="light"
-                  data-whop-checkout-hide-price="false"
-                  className="min-h-[520px]"
-                />
-              </div>
-            )}
 
             </div>
           </div>
