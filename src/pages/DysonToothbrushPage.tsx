@@ -485,7 +485,7 @@ export default function DysonToothbrushPage() {
       {formOpen && (
         <div className="fixed inset-0 z-[100] bg-[#F7F2EA] text-foreground overflow-y-auto">
           <div className="sticky top-0 z-10 bg-[#F7F2EA]/95 backdrop-blur border-b border-black/10">
-            <div className="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+            <div className="max-w-xl mx-auto px-5 py-4 flex items-center justify-between">
               <p className="text-xs uppercase tracking-[0.25em] font-semibold">Secure Checkout · Order {orderRef}</p>
               <button
                 type="button"
@@ -497,8 +497,8 @@ export default function DysonToothbrushPage() {
             </div>
           </div>
 
-          <div className="max-w-5xl mx-auto px-5 py-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-10 items-start">
-            <div className="space-y-6 lg:order-2 lg:sticky lg:top-20">
+          <div className="max-w-xl mx-auto px-5 py-6 space-y-6">
+            <div className="space-y-6">
 
             {/* Order summary */}
             <div className="bg-white/70 border border-black/10 rounded-2xl p-5">
@@ -559,7 +559,7 @@ export default function DysonToothbrushPage() {
             </div>
 
             {/* Payment column */}
-            <div className="space-y-5 lg:order-1">
+            <div className="space-y-5">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
@@ -586,11 +586,11 @@ export default function DysonToothbrushPage() {
                 <div className="space-y-3">
                   <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-3">
                     <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                     <input value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-3">
                     <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                     <input required value={form.country} onChange={set("country")} placeholder="Country" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   </div>
