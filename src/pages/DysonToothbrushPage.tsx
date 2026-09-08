@@ -781,12 +781,13 @@ export default function DysonToothbrushPage() {
                   <p className="text-sm font-semibold mb-3 mt-4">Payment details</p>
                   <div
                     key={sessionId}
+                    data-whop-checkout-plan-id={WHOP_PLAN_ID}
                     data-whop-checkout-session={sessionId}
                     data-whop-checkout-theme="light"
                     data-whop-checkout-hide-price="false"
-                    data-whop-checkout-skip-utm="true"
-                    className="min-h-[520px]"
+                    className="min-h-[600px]"
                   />
+
                 </div>
               )}
 
