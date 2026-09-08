@@ -760,7 +760,7 @@ export default function DysonToothbrushPage() {
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
-              <p className="text-sm text-muted-foreground mt-1">
+
                 Enter your contact details below to continue to secure payment.
               </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
