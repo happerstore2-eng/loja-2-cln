@@ -20,6 +20,61 @@ const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
 
+const COUNTRIES = [
+  "United States",
+  "Canada",
+  "United Kingdom",
+  "Australia",
+  "Ireland",
+  "New Zealand",
+  "Germany",
+  "France",
+  "Spain",
+  "Italy",
+  "Netherlands",
+  "Portugal",
+];
+
+const US_STATES: { code: string; name: string; cities: string[] }[] = [
+  { code: "AL", name: "Alabama", cities: ["Birmingham", "Montgomery", "Mobile", "Huntsville"] },
+  { code: "AZ", name: "Arizona", cities: ["Phoenix", "Tucson", "Mesa", "Scottsdale"] },
+  { code: "CA", name: "California", cities: ["Los Angeles", "San Diego", "San Jose", "San Francisco", "Sacramento", "Fresno"] },
+  { code: "CO", name: "Colorado", cities: ["Denver", "Colorado Springs", "Aurora", "Boulder"] },
+  { code: "CT", name: "Connecticut", cities: ["Bridgeport", "New Haven", "Hartford", "Stamford"] },
+  { code: "FL", name: "Florida", cities: ["Miami", "Orlando", "Tampa", "Jacksonville", "Fort Lauderdale"] },
+  { code: "GA", name: "Georgia", cities: ["Atlanta", "Savannah", "Augusta", "Columbus"] },
+  { code: "IL", name: "Illinois", cities: ["Chicago", "Aurora", "Naperville", "Springfield"] },
+  { code: "IN", name: "Indiana", cities: ["Indianapolis", "Fort Wayne", "Evansville"] },
+  { code: "MA", name: "Massachusetts", cities: ["Boston", "Worcester", "Springfield", "Cambridge"] },
+  { code: "MD", name: "Maryland", cities: ["Baltimore", "Columbia", "Silver Spring", "Annapolis"] },
+  { code: "MI", name: "Michigan", cities: ["Detroit", "Grand Rapids", "Ann Arbor", "Lansing"] },
+  { code: "MN", name: "Minnesota", cities: ["Minneapolis", "Saint Paul", "Rochester"] },
+  { code: "MO", name: "Missouri", cities: ["Kansas City", "St. Louis", "Springfield"] },
+  { code: "NC", name: "North Carolina", cities: ["Charlotte", "Raleigh", "Greensboro", "Durham"] },
+  { code: "NJ", name: "New Jersey", cities: ["Newark", "Jersey City", "Paterson", "Trenton"] },
+  { code: "NV", name: "Nevada", cities: ["Las Vegas", "Henderson", "Reno"] },
+  { code: "NY", name: "New York", cities: ["New York City", "Brooklyn", "Buffalo", "Rochester", "Albany"] },
+  { code: "OH", name: "Ohio", cities: ["Columbus", "Cleveland", "Cincinnati", "Toledo"] },
+  { code: "OR", name: "Oregon", cities: ["Portland", "Salem", "Eugene"] },
+  { code: "PA", name: "Pennsylvania", cities: ["Philadelphia", "Pittsburgh", "Allentown"] },
+  { code: "SC", name: "South Carolina", cities: ["Charleston", "Columbia", "Greenville"] },
+  { code: "TN", name: "Tennessee", cities: ["Nashville", "Memphis", "Knoxville", "Chattanooga"] },
+  { code: "TX", name: "Texas", cities: ["Houston", "Dallas", "Austin", "San Antonio", "Fort Worth"] },
+  { code: "UT", name: "Utah", cities: ["Salt Lake City", "Provo", "Ogden"] },
+  { code: "VA", name: "Virginia", cities: ["Virginia Beach", "Richmond", "Norfolk", "Arlington"] },
+  { code: "WA", name: "Washington", cities: ["Seattle", "Spokane", "Tacoma", "Bellevue"] },
+  { code: "WI", name: "Wisconsin", cities: ["Milwaukee", "Madison", "Green Bay"] },
+];
+
+const CA_PROVINCES: { code: string; name: string; cities: string[] }[] = [
+  { code: "AB", name: "Alberta", cities: ["Calgary", "Edmonton"] },
+  { code: "BC", name: "British Columbia", cities: ["Vancouver", "Victoria", "Surrey"] },
+  { code: "MB", name: "Manitoba", cities: ["Winnipeg"] },
+  { code: "ON", name: "Ontario", cities: ["Toronto", "Ottawa", "Mississauga", "Hamilton"] },
+  { code: "QC", name: "Quebec", cities: ["Montreal", "Quebec City", "Laval"] },
+];
+
+
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
   { qty: 2, label: "2 Units", note: "30% OFF each", total: Math.round(PRICE * 2 * 0.7), badge: "MOST POPULAR" },
