@@ -122,8 +122,8 @@ const CA_PROVINCES: { code: string; name: string; cities: string[] }[] = [
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
-  { qty: 2, label: "2 Units", note: "30% OFF each", total: Math.round(PRICE * 2 * 0.7), badge: "MOST POPULAR" },
 ];
+
 
 const BENEFITS = [
   {
