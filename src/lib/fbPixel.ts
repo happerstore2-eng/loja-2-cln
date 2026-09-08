@@ -82,16 +82,21 @@ type TtEvent = string;
 
 const FB_EVENT_MAP: Record<string, FbEvent> = {
   PageView: "PageView",
+  ViewContent: "ViewContent",
   AddToCart: "AddToCart",
+  AddPaymentInfo: "AddPaymentInfo",
   InitiateCheckout: "InitiateCheckout",
   Purchase: "Purchase",
 };
 const TT_EVENT_MAP: Record<string, TtEvent> = {
   PageView: "Pageview",
+  ViewContent: "ViewContent",
   AddToCart: "AddToCart",
+  AddPaymentInfo: "AddPaymentInfo",
   InitiateCheckout: "InitiateCheckout",
   Purchase: "CompletePayment",
 };
+
 
 async function fire(eventName: keyof typeof FB_EVENT_MAP, data: Record<string, unknown> = {}) {
   const pixels = await activePixels();
