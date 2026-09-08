@@ -700,38 +700,34 @@ export default function DysonToothbrushPage() {
             <div className="space-y-5">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                Continue to the secure payment page to complete your order.
-              </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
               </p>
             </div>
 
-
-            <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
-
-
-              {error && <p className="text-xs text-destructive">{error}</p>}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#049006] hover:bg-[#037504] text-white rounded-full py-4 text-sm uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
-              >
-                {loading ? "Processing..." : `Pay securely — $${total}`}
-              </button>
-
-
-
-
-              <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+            <div className="bg-white rounded-2xl border border-black/10 p-3">
+              {error && <p className="text-xs text-destructive p-3">{error}</p>}
+              {!error && !sessionId && (
+                <p className="text-sm text-muted-foreground p-4 text-center">Loading secure payment…</p>
+              )}
+              {sessionId && (
+                <div
+                  key={sessionId}
+                  data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                  data-whop-checkout-session={sessionId}
+                  data-whop-checkout-theme="light"
+                  data-whop-checkout-skip-redirect="true"
+                  style={{ minHeight: 600 }}
+                />
+              )}
+              <p className="mt-3 text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
-            </form>
+            </div>
 
 
             </div>
+
           </div>
 
         </div>
