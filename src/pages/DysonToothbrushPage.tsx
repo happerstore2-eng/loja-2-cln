@@ -23,7 +23,7 @@ import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
-const PRICE = 1;
+const PRICE = 149;
 const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
