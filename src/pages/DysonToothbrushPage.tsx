@@ -470,6 +470,72 @@ export default function DysonToothbrushPage() {
         </div>
       )}
 
+      {/* Native checkout */}
+      {formOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm overflow-y-auto">
+          <div className="min-h-full flex items-start justify-center p-0 sm:p-6">
+            <div className="bg-background w-full sm:max-w-lg sm:rounded-3xl overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+                <p className="text-xs uppercase tracking-[0.2em] font-semibold">Checkout</p>
+                <button
+                  type="button"
+                  onClick={() => setFormOpen(false)}
+                  className="text-xs uppercase tracking-wider text-muted-foreground"
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="px-5 py-4 border-b border-border flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Dyson CameraJet · {bundle.label}</span>
+                <span className="font-semibold">${total}</span>
+              </div>
+
+              <form onSubmit={submitOrder} className="p-5 space-y-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Contact</p>
+                  <div className="space-y-3">
+                    <input required value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input value={form.phone} onChange={set("phone")} placeholder="Phone (optional)" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Shipping address</p>
+                  <div className="space-y-3">
+                    <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                      <input value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                      <input required value={form.country} onChange={set("country")} placeholder="Country" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+                    </div>
+                  </div>
+                </div>
+
+                {error && <p className="text-xs text-destructive">{error}</p>}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  {loading ? "Processing..." : `Continue to payment — $${total}`}
+                </button>
+                <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+                  <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
       <MaisonFooter staticNav />
     </div>
   );
