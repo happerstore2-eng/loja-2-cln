@@ -5,6 +5,7 @@ const WHOP_API_KEY = Deno.env.get('WHOP_API_KEY');
 interface Body {
   planId?: string;
   quantity?: number;
+  orderRef?: string;
   email?: string;
   name?: string;
   address1?: string;
@@ -16,6 +17,7 @@ interface Body {
   phone?: string;
   redirectUrl?: string;
 }
+
 
 const str = (v: unknown, max = 200) =>
   typeof v === 'string' ? v.trim().slice(0, max) : '';
