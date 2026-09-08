@@ -70,7 +70,9 @@ Deno.serve(async (req) => {
     const payload: Record<string, unknown> = {
       plan_id: planId,
       metadata,
-      ...(body.redirectUrl ? { redirect_url: str(body.redirectUrl, 300) } : {}),
+      ...(str(body.redirectUrl, 300).startsWith('https://')
+        ? { redirect_url: str(body.redirectUrl, 300) }
+        : {}),
     };
 
     const res = await fetch('https://api.whop.com/api/v2/checkout_sessions', {
