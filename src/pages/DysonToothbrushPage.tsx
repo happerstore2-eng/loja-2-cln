@@ -12,6 +12,7 @@ import {
 
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { WhopEmbeddedCheckout } from "@/components/WhopEmbeddedCheckout";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
@@ -325,19 +326,6 @@ export default function DysonToothbrushPage() {
   };
 
 
-  useEffect(() => {
-    if (!sessionId) return;
-    const id = "whop-checkout-loader";
-    if (document.getElementById(id)) {
-      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
-      return;
-    }
-    const s = document.createElement("script");
-    s.id = id;
-    s.async = true;
-    s.src = "https://js.whop.com/static/checkout/loader.js";
-    document.body.appendChild(s);
-  }, [sessionId]);
 
   // ViewContent once per page visit
   useEffect(() => {
@@ -739,21 +727,9 @@ export default function DysonToothbrushPage() {
 
               <div id="whop-embed" className="pt-4 border-t border-black/10">
                 <p className="text-sm font-semibold mb-3">Payment details</p>
-                {sessionId ? (
-                  <div
-                    key={sessionId}
-                    data-whop-checkout-plan-id={WHOP_PLAN_ID}
-                    data-whop-checkout-session={sessionId}
-                    data-whop-checkout-theme="light"
-                    data-whop-checkout-hide-price="false"
-                    className="min-h-[600px]"
-                  />
-                ) : (
-                  <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
-                    Loading secure payment form...
-                  </div>
-                )}
+                <WhopEmbeddedCheckout planId={WHOP_PLAN_ID} />
               </div>
+
 
 
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
