@@ -2,6 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
+import {
+  trackViewContent,
+  trackAddToCart,
+  trackInitiateCheckout,
+  trackAddPaymentInfo,
+  trackPurchase,
+} from "@/lib/fbPixel";
+
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
@@ -216,7 +224,21 @@ export default function DysonToothbrushPage() {
   const checkout = () => {
     setError(null);
     setFormOpen(true);
+    trackAddToCart({
+      value: total,
+      currency: "USD",
+      contentName: "Dyson CameraJet",
+      contentId: WHOP_PLAN_ID,
+      quantity: qty,
+    });
+    trackInitiateCheckout({
+      value: total,
+      currency: "USD",
+      numItems: qty,
+      contentIds: [WHOP_PLAN_ID],
+    });
   };
+
 
   const set = (k: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -238,9 +260,11 @@ export default function DysonToothbrushPage() {
       if (!data?.sessionId) throw new Error("No checkout session returned");
       setSessionId(data.sessionId);
       setLoading(false);
+      trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
       setTimeout(() => {
         document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
+
     } catch (err) {
       console.error(err);
       setError("We couldn't start your checkout. Please check your details and try again.");
@@ -262,6 +286,37 @@ export default function DysonToothbrushPage() {
     document.body.appendChild(s);
   }, [sessionId]);
 
+  // ViewContent once per page visit
+  useEffect(() => {
+    trackViewContent({
+      value: PRICE,
+      currency: "USD",
+      contentName: "Dyson CameraJet",
+      contentId: WHOP_PLAN_ID,
+    });
+  }, []);
+
+  // Purchase — fired when Whop reports the checkout as completed
+  useEffect(() => {
+    const purchased = { done: false };
+    const onMessage = (ev: MessageEvent) => {
+      if (typeof ev.origin === "string" && !ev.origin.includes("whop.com")) return;
+      const raw = typeof ev.data === "string" ? ev.data : JSON.stringify(ev.data ?? "");
+      if (!/complete|success|payment_succeeded|purchase/i.test(raw)) return;
+      if (purchased.done) return;
+      purchased.done = true;
+      trackPurchase({
+        value: total,
+        currency: "USD",
+        numItems: qty,
+        contentIds: [WHOP_PLAN_ID],
+        contentName: "Dyson CameraJet",
+        orderId: sessionId ?? orderRef,
+      });
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [total, qty, sessionId, orderRef]);
 
 
 

@@ -82,16 +82,21 @@ type TtEvent = string;
 
 const FB_EVENT_MAP: Record<string, FbEvent> = {
   PageView: "PageView",
+  ViewContent: "ViewContent",
   AddToCart: "AddToCart",
+  AddPaymentInfo: "AddPaymentInfo",
   InitiateCheckout: "InitiateCheckout",
   Purchase: "Purchase",
 };
 const TT_EVENT_MAP: Record<string, TtEvent> = {
   PageView: "Pageview",
+  ViewContent: "ViewContent",
   AddToCart: "AddToCart",
+  AddPaymentInfo: "AddPaymentInfo",
   InitiateCheckout: "InitiateCheckout",
   Purchase: "CompletePayment",
 };
+
 
 async function fire(eventName: keyof typeof FB_EVENT_MAP, data: Record<string, unknown> = {}) {
   const pixels = await activePixels();
@@ -119,11 +124,43 @@ export function trackPageView() {
   void fire("PageView");
 }
 
+export function trackViewContent(params: {
+  value?: number;
+  currency?: string;
+  contentName?: string;
+  contentId?: string;
+}) {
+  void fire("ViewContent", {
+    value: params.value,
+    currency: params.currency,
+    content_name: params.contentName,
+    content_ids: params.contentId ? [params.contentId] : undefined,
+    content_type: "product",
+    contents: params.contentId ? [{ id: params.contentId, quantity: 1 }] : undefined,
+  });
+}
+
+export function trackAddPaymentInfo(params: {
+  value: number;
+  currency: string;
+  contentIds?: string[];
+  numItems?: number;
+}) {
+  void fire("AddPaymentInfo", {
+    value: params.value,
+    currency: params.currency,
+    content_ids: params.contentIds,
+    num_items: params.numItems,
+    content_type: "product",
+  });
+}
+
 export function trackAddToCart(params: {
   value: number;
   currency: string;
   contentName?: string;
   contentId?: string;
+
   quantity?: number;
 }) {
   void fire("AddToCart", {
