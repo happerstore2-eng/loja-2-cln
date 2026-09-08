@@ -669,6 +669,10 @@ export default function DysonToothbrushPage() {
 
               <div className="mt-5 pt-5 border-t border-black/10 space-y-2 text-sm">
                 <div className="flex justify-between">
+                  <span className="text-muted-foreground">Original price</span>
+                  <span className="line-through text-muted-foreground">${COMPARE * qty}.00</span>
+                </div>
+                <div className="flex justify-between">
                   <span className="text-muted-foreground">Subtotal</span>
                   <span>${total}.00</span>
                 </div>
@@ -679,8 +683,12 @@ export default function DysonToothbrushPage() {
               </div>
               <div className="mt-4 pt-4 border-t border-black/10 flex justify-between items-center">
                 <span className="text-lg font-semibold">Total</span>
-                <span className="text-xl font-bold">${total}.00</span>
+                <span className="text-xl font-bold">
+                  <span className="text-sm font-normal line-through text-muted-foreground mr-2">${COMPARE * qty}</span>
+                  ${total}.00
+                </span>
               </div>
+
               <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
                 <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
               </p>
