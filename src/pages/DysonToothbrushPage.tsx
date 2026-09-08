@@ -17,7 +17,8 @@ const GALLERY = [imgKit.url, img1.url, img2.url];
 const PRICE = 149;
 const COMPARE = 499;
 
-const CHECKOUT_URL = "https://whop.com/checkout/plan_an0fVPTi0y1nw";
+const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
+const CHECKOUT_URL = `https://whop.com/checkout/${WHOP_PLAN_ID}`;
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
