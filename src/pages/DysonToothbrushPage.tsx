@@ -439,6 +439,35 @@ export default function DysonToothbrushPage() {
         </div>
       )}
 
+      {/* Embedded Whop checkout */}
+      {checkoutOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
+          <div className="bg-background w-full sm:max-w-lg h-[92vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+              <p className="text-xs uppercase tracking-[0.2em] font-semibold">Secure Checkout</p>
+              <button
+                onClick={() => setCheckoutOpen(false)}
+                aria-label="Close checkout"
+                className="text-xs uppercase tracking-wider text-muted-foreground"
+              >
+                Close
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">
+              <div
+                data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                data-whop-checkout-theme="light"
+                data-whop-checkout-skip-redirect="false"
+                style={{ height: "100%" }}
+              />
+              <noscript>
+                <a href={CHECKOUT_URL}>Continue to checkout</a>
+              </noscript>
+            </div>
+          </div>
+        </div>
+      )}
+
       <MaisonFooter staticNav />
     </div>
   );
