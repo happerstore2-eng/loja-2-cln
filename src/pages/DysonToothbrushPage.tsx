@@ -12,7 +12,6 @@ import {
 
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { WhopEmbeddedCheckout } from "@/components/WhopEmbeddedCheckout";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
