@@ -29,7 +29,7 @@ const COMPARE = 6900;
 const PRODUCT_NAME = "CHANEL 25 Mini Bag";
 
 /** Whop plan for this product. */
-const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
+const WHOP_PLAN_ID = "plan_srylKCRrb1OuP";
 
 const REVIEWS = [
   { name: "Sophia M.", time: "2 days ago", image: review1, text: "I absolutely loved it! The free earrings were gorgeous and matched the bag perfectly. Everything arrived so much faster than I expected." },
