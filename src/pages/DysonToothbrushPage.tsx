@@ -824,14 +824,6 @@ export default function DysonToothbrushPage() {
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#C6A15B] text-white h-[52px] rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <Lock className="w-4 h-4" />
-                {loading ? "Processing..." : `Save shipping details — $${total}`}
-              </button>
 
               <div id="whop-embed" className="pt-4 border-t border-black/10">
                 <p className="text-sm font-semibold mb-3">Payment details</p>
