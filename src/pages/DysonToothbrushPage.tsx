@@ -248,14 +248,6 @@ export default function DysonToothbrushPage() {
   const cities = states.find((s) => s.code === form.state)?.cities ?? [];
 
   const orderRef = useRef(`DY-${Math.floor(1000 + Math.random() * 9000)}`).current;
-  const deliveryRange = (() => {
-    const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    const a = new Date();
-    a.setDate(a.getDate() + 3);
-    const b = new Date();
-    b.setDate(b.getDate() + 7);
-    return `${fmt(a)} – ${fmt(b)}`;
-  })();
 
 
   const checkout = () => {
@@ -723,14 +715,6 @@ export default function DysonToothbrushPage() {
               </p>
             </div>
 
-            {/* Delivery estimate */}
-            <div className="bg-[#EFE6D8] rounded-2xl p-5 flex gap-3">
-              <Truck className="w-5 h-5 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold">Estimated delivery: {deliveryRange}</p>
-                <p className="text-sm text-muted-foreground">Order today · ships in 24h · 3–5 business days by tracked courier</p>
-              </div>
-            </div>
             </div>
 
             {/* Payment column */}
