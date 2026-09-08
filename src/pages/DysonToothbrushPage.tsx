@@ -20,6 +20,7 @@ import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
 import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
 import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
 import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
+import storeLogo from "@/assets/logo-black.png";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
