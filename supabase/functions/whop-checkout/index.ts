@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
       state: str(body.state, 100),
       zip,
       country,
-      phone: str(body.phone, 40),
+      
       quantity: String(quantity),
     };
 
