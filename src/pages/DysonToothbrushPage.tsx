@@ -109,11 +109,11 @@ export default function DysonToothbrushPage() {
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
-    phone: "",
     address1: "",
     address2: "",
     city: "",
@@ -121,6 +121,7 @@ export default function DysonToothbrushPage() {
     zip: "",
     country: "United States",
   });
+
 
   useEffect(() => {
     document.body.style.overflow = formOpen ? "hidden" : "";
