@@ -770,13 +770,6 @@ export default function DysonToothbrushPage() {
 
 
             <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
-              <div>
-                <p className="text-sm font-semibold mb-3">Contact</p>
-                <div className="space-y-3">
-                  <input required name="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Full name" className={FIELD} />
-                  <input required name="email" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="Email address" className={FIELD} />
-                </div>
-              </div>
 
 
               {error && <p className="text-xs text-destructive">{error}</p>}
