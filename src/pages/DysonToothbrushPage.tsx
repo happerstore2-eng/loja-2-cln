@@ -141,8 +141,7 @@ export default function DysonToothbrushPage() {
   const total = bundle.total;
 
   const checkout = () => {
-    setLoading(true);
-    window.location.href = CHECKOUT_URL;
+    setCheckoutOpen(true);
   };
 
 
