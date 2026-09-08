@@ -282,24 +282,46 @@ export default function DysonToothbrushPage() {
     return data as { sessionId?: string; purchaseUrl?: string };
   };
 
-  const submitOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Create the Whop session via API as soon as the checkout opens, then render
+  // the embedded payment form inline (no redirect).
+  useEffect(() => {
+    if (!formOpen || sessionId || loading) return;
+    let cancelled = false;
     setLoading(true);
     setError(null);
-    try {
-      const data = await createSession({});
-      if (data.sessionId) setSessionId(data.sessionId);
-      trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
-      const url =
-        data.purchaseUrl ??
-        (data.sessionId ? `https://whop.com/checkout/${WHOP_PLAN_ID}?session=${data.sessionId}` : null);
-      if (url) window.location.href = url;
-    } catch (err) {
-      console.error(err);
-      setError("We couldn't start your checkout. Please try again.");
-      setLoading(false);
+    createSession({})
+      .then((data) => {
+        if (cancelled) return;
+        if (data.sessionId) setSessionId(data.sessionId);
+        trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
+      })
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setError("We couldn't start your checkout. Please try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formOpen]);
+
+  // Whop embed loader
+  useEffect(() => {
+    if (!sessionId) return;
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://js.whop.com/static/checkout/loader.js"]');
+    if (existing) {
+      (window as unknown as { wc?: { init?: () => void } }).wc?.init?.();
+      return;
     }
-  };
+    const s = document.createElement("script");
+    s.src = "https://js.whop.com/static/checkout/loader.js";
+    s.async = true;
+    document.body.appendChild(s);
+  }, [sessionId]);
+
 
 
 
