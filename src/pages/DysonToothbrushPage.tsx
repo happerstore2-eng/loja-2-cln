@@ -469,7 +469,7 @@ export default function DysonToothbrushPage() {
                 }`}
               >
                 {b.badge && (
-                  <span className="absolute -top-2 right-3 bg-[#C6A15B] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="absolute -top-2 right-3 bg-[#049006] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                     {b.badge} · SAVE 30%
                   </span>
                 )}
@@ -494,7 +494,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-[#C6A15B] text-white hover:bg-[#b08e4c] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {loading ? "Redirecting..." : `Secure Checkout — $${total}`}
@@ -649,7 +649,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-[#C6A15B] text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-[#b08e4c] transition-colors disabled:opacity-60"
+            className="bg-[#049006] text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-[#037504] transition-colors disabled:opacity-60"
           >
             {loading ? "Redirecting..." : `Claim mine — $${PRICE}`}
           </button>
@@ -668,7 +668,7 @@ export default function DysonToothbrushPage() {
           <button
             onClick={checkout}
             disabled={loading}
-            className="bg-[#C6A15B] text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+            className="bg-[#049006] text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
           >
             {loading ? "..." : `Buy — $${total}`}
           </button>
@@ -703,7 +703,7 @@ export default function DysonToothbrushPage() {
               <div className="flex gap-4">
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
                   <img src={GALLERY[0]} alt="Dyson CameraJet" className="w-full h-full object-cover" />
-                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#C6A15B] text-white text-[11px] flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#049006] text-white text-[11px] flex items-center justify-center">
                     {qty}
                   </span>
                 </div>
