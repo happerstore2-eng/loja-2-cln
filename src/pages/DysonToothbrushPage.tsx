@@ -28,6 +28,9 @@ const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
 
+const FIELD =
+  "w-full h-[52px] rounded-xl border border-black/15 bg-white px-4 text-base text-black placeholder:text-black/40 focus:outline-none focus:border-black/40 appearance-none";
+
 const COUNTRIES = [
   "United States",
   "Canada",
