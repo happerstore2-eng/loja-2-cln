@@ -760,7 +760,8 @@ export default function DysonToothbrushPage() {
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
-                Enter your contact and shipping details below to continue to secure payment.
+
+                Enter your contact details below to continue to secure payment.
               </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
@@ -777,54 +778,6 @@ export default function DysonToothbrushPage() {
                 </div>
               </div>
 
-              <div>
-                <p className="text-sm font-semibold mb-3">Shipping details</p>
-                <div className="space-y-3">
-                  <select
-                    required
-                    name="country"
-                    autoComplete="country-name"
-                    value={form.country}
-                    onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, state: "", city: "" }))}
-                    className={FIELD}
-                  >
-                    {COUNTRIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                  <input required name="address1" autoComplete="address-line1" value={form.address1} onChange={set("address1")} placeholder="Address" className={FIELD} />
-                  <input name="address2" autoComplete="address-line2" value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className={FIELD} />
-                  {states.length > 0 ? (
-                    <select
-                      required
-                      name="state"
-                      autoComplete="address-level1"
-                      value={form.state}
-                      onChange={(e) => setForm((f) => ({ ...f, state: e.target.value, city: "" }))}
-                      className={FIELD}
-                    >
-                      <option value="">Select state</option>
-                      {states.map((s) => (
-                        <option key={s.code} value={s.code}>{s.name}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input required name="state" autoComplete="address-level1" value={form.state} onChange={set("state")} placeholder="State / Region" className={FIELD} />
-                  )}
-                  {cities.length > 0 ? (
-                    <select required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} className={FIELD}>
-                      <option value="">Select city</option>
-                      {cities.map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                      <option value="Other">Other</option>
-                    </select>
-                  ) : (
-                    <input required name="city" autoComplete="address-level2" value={form.city} onChange={set("city")} placeholder="City" className={FIELD} />
-                  )}
-                  <input required name="zip" autoComplete="postal-code" value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className={FIELD} />
-                </div>
-              </div>
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
