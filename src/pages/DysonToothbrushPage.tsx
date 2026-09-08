@@ -277,33 +277,56 @@ export default function DysonToothbrushPage() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const createSession = async (payload: Record<string, unknown>) => {
+    const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
+      body: { planId: WHOP_PLAN_ID, quantity: qty, ...payload },
+    });
+    if (fnError) throw fnError;
+    if (!data?.sessionId) throw new Error("No checkout session returned");
+    return data.sessionId as string;
+  };
+
+  // Open payment details immediately when the checkout opens
+  useEffect(() => {
+    if (!formOpen || sessionId) return;
+    let cancelled = false;
+    setLoading(true);
+    createSession({})
+      .then((id) => {
+        if (!cancelled) setSessionId(id);
+      })
+      .catch((err) => {
+        console.error(err);
+        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formOpen]);
+
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
-        body: {
-          planId: WHOP_PLAN_ID,
-          quantity: qty,
-          ...form,
-        },
-      });
-      if (fnError) throw fnError;
-      if (!data?.sessionId) throw new Error("No checkout session returned");
-      setSessionId(data.sessionId);
+      const id = await createSession({ ...form });
+      setSessionId(id);
       setLoading(false);
       trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
       setTimeout(() => {
         document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
-
     } catch (err) {
       console.error(err);
       setError("We couldn't start your checkout. Please check your details and try again.");
       setLoading(false);
     }
   };
+
 
   useEffect(() => {
     if (!sessionId) return;
