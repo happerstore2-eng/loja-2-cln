@@ -52,8 +52,11 @@ Deno.serve(async (req) => {
 
 
     const quantity = Math.min(Math.max(Number(body.quantity) || 1, 1), 10);
+    const orderRef = str(body.orderRef, 50);
 
     const metadata: Record<string, string> = {
+      order_ref: orderRef,
+      order_code: orderRef,
       customer_name: name,
       customer_email: email,
       address_line1: address1,
@@ -62,9 +65,9 @@ Deno.serve(async (req) => {
       state: str(body.state, 100),
       zip,
       country,
-      
       quantity: String(quantity),
     };
+
 
     const payload: Record<string, unknown> = {
       plan_id: planId,
