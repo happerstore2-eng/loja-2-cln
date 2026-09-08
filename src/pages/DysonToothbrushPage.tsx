@@ -645,10 +645,16 @@ export default function DysonToothbrushPage() {
                 <div className="flex-1">
                   <div className="flex justify-between gap-3">
                     <p className="text-sm font-medium leading-snug">Dyson CameraJet AI Electric Toothbrush</p>
-                    <p className="text-sm font-semibold whitespace-nowrap">${total}.00</p>
+                    <p className="text-sm whitespace-nowrap">
+                      <span className="line-through text-muted-foreground mr-1">${COMPARE * qty}.00</span>
+                      <span className="font-semibold">${total}.00</span>
+                    </p>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">{bundle.label}</p>
-                  <p className="text-sm text-muted-foreground">${(total / qty).toFixed(2)} each</p>
+                  <p className="text-sm text-muted-foreground">
+                    <span className="line-through">${COMPARE}.00</span> ${(total / qty).toFixed(2)} each
+                  </p>
+
                 </div>
               </div>
 
