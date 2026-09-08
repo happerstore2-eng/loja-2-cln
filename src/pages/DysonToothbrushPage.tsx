@@ -279,51 +279,29 @@ export default function DysonToothbrushPage() {
       body: { planId: WHOP_PLAN_ID, quantity: qty, orderRef, ...payload },
     });
     if (fnError) throw fnError;
-    if (!data?.sessionId) throw new Error("No checkout session returned");
-    return data.sessionId as string;
+    if (!data?.purchaseUrl && !data?.sessionId) throw new Error("No checkout session returned");
+    return data as { sessionId?: string; purchaseUrl?: string };
   };
-
-
-  // Open payment details immediately when the checkout opens
-  useEffect(() => {
-    if (!formOpen || sessionId) return;
-    let cancelled = false;
-    setLoading(true);
-    createSession({})
-      .then((id) => {
-        if (!cancelled) setSessionId(id);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formOpen]);
 
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      const id = await createSession({ ...form });
-      setSessionId(id);
-      setLoading(false);
+      const data = await createSession({});
+      if (data.sessionId) setSessionId(data.sessionId);
       trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
-      setTimeout(() => {
-        document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 150);
+      const url =
+        data.purchaseUrl ??
+        (data.sessionId ? `https://whop.com/checkout/${WHOP_PLAN_ID}?session=${data.sessionId}` : null);
+      if (url) window.location.href = url;
     } catch (err) {
       console.error(err);
-      setError("We couldn't start your checkout. Please check your details and try again.");
+      setError("We couldn't start your checkout. Please try again.");
       setLoading(false);
     }
   };
+
 
 
 
