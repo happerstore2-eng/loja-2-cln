@@ -64,13 +64,12 @@ Deno.serve(async (req) => {
       quantity: String(quantity),
     };
 
+    // No redirect_url / referrer data is forwarded: the order origin stays hidden.
     const payload: Record<string, unknown> = {
       plan_id: planId,
       metadata,
-      ...(str(body.redirectUrl, 300).startsWith('https://')
-        ? { redirect_url: str(body.redirectUrl, 300) }
-        : {}),
     };
+
 
     const res = await fetch('https://api.whop.com/api/v2/checkout_sessions', {
       method: 'POST',
