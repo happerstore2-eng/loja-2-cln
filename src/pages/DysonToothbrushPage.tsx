@@ -20,6 +20,61 @@ const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
 
+const COUNTRIES = [
+  "United States",
+  "Canada",
+  "United Kingdom",
+  "Australia",
+  "Ireland",
+  "New Zealand",
+  "Germany",
+  "France",
+  "Spain",
+  "Italy",
+  "Netherlands",
+  "Portugal",
+];
+
+const US_STATES: { code: string; name: string; cities: string[] }[] = [
+  { code: "AL", name: "Alabama", cities: ["Birmingham", "Montgomery", "Mobile", "Huntsville"] },
+  { code: "AZ", name: "Arizona", cities: ["Phoenix", "Tucson", "Mesa", "Scottsdale"] },
+  { code: "CA", name: "California", cities: ["Los Angeles", "San Diego", "San Jose", "San Francisco", "Sacramento", "Fresno"] },
+  { code: "CO", name: "Colorado", cities: ["Denver", "Colorado Springs", "Aurora", "Boulder"] },
+  { code: "CT", name: "Connecticut", cities: ["Bridgeport", "New Haven", "Hartford", "Stamford"] },
+  { code: "FL", name: "Florida", cities: ["Miami", "Orlando", "Tampa", "Jacksonville", "Fort Lauderdale"] },
+  { code: "GA", name: "Georgia", cities: ["Atlanta", "Savannah", "Augusta", "Columbus"] },
+  { code: "IL", name: "Illinois", cities: ["Chicago", "Aurora", "Naperville", "Springfield"] },
+  { code: "IN", name: "Indiana", cities: ["Indianapolis", "Fort Wayne", "Evansville"] },
+  { code: "MA", name: "Massachusetts", cities: ["Boston", "Worcester", "Springfield", "Cambridge"] },
+  { code: "MD", name: "Maryland", cities: ["Baltimore", "Columbia", "Silver Spring", "Annapolis"] },
+  { code: "MI", name: "Michigan", cities: ["Detroit", "Grand Rapids", "Ann Arbor", "Lansing"] },
+  { code: "MN", name: "Minnesota", cities: ["Minneapolis", "Saint Paul", "Rochester"] },
+  { code: "MO", name: "Missouri", cities: ["Kansas City", "St. Louis", "Springfield"] },
+  { code: "NC", name: "North Carolina", cities: ["Charlotte", "Raleigh", "Greensboro", "Durham"] },
+  { code: "NJ", name: "New Jersey", cities: ["Newark", "Jersey City", "Paterson", "Trenton"] },
+  { code: "NV", name: "Nevada", cities: ["Las Vegas", "Henderson", "Reno"] },
+  { code: "NY", name: "New York", cities: ["New York City", "Brooklyn", "Buffalo", "Rochester", "Albany"] },
+  { code: "OH", name: "Ohio", cities: ["Columbus", "Cleveland", "Cincinnati", "Toledo"] },
+  { code: "OR", name: "Oregon", cities: ["Portland", "Salem", "Eugene"] },
+  { code: "PA", name: "Pennsylvania", cities: ["Philadelphia", "Pittsburgh", "Allentown"] },
+  { code: "SC", name: "South Carolina", cities: ["Charleston", "Columbia", "Greenville"] },
+  { code: "TN", name: "Tennessee", cities: ["Nashville", "Memphis", "Knoxville", "Chattanooga"] },
+  { code: "TX", name: "Texas", cities: ["Houston", "Dallas", "Austin", "San Antonio", "Fort Worth"] },
+  { code: "UT", name: "Utah", cities: ["Salt Lake City", "Provo", "Ogden"] },
+  { code: "VA", name: "Virginia", cities: ["Virginia Beach", "Richmond", "Norfolk", "Arlington"] },
+  { code: "WA", name: "Washington", cities: ["Seattle", "Spokane", "Tacoma", "Bellevue"] },
+  { code: "WI", name: "Wisconsin", cities: ["Milwaukee", "Madison", "Green Bay"] },
+];
+
+const CA_PROVINCES: { code: string; name: string; cities: string[] }[] = [
+  { code: "AB", name: "Alberta", cities: ["Calgary", "Edmonton"] },
+  { code: "BC", name: "British Columbia", cities: ["Vancouver", "Victoria", "Surrey"] },
+  { code: "MB", name: "Manitoba", cities: ["Winnipeg"] },
+  { code: "ON", name: "Ontario", cities: ["Toronto", "Ottawa", "Mississauga", "Hamilton"] },
+  { code: "QC", name: "Quebec", cities: ["Montreal", "Quebec City", "Laval"] },
+];
+
+
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
   { qty: 2, label: "2 Units", note: "30% OFF each", total: Math.round(PRICE * 2 * 0.7), badge: "MOST POPULAR" },
@@ -109,11 +164,11 @@ export default function DysonToothbrushPage() {
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
-    phone: "",
     address1: "",
     address2: "",
     city: "",
@@ -121,6 +176,7 @@ export default function DysonToothbrushPage() {
     zip: "",
     country: "United States",
   });
+
 
   useEffect(() => {
     document.body.style.overflow = formOpen ? "hidden" : "";
@@ -142,6 +198,10 @@ export default function DysonToothbrushPage() {
   const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
   const total = bundle.total;
 
+  const states =
+    form.country === "United States" ? US_STATES : form.country === "Canada" ? CA_PROVINCES : [];
+  const cities = states.find((s) => s.code === form.state)?.cities ?? [];
+
   const orderRef = useRef(`DY-${Math.floor(1000 + Math.random() * 9000)}`).current;
   const deliveryRange = (() => {
     const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -158,8 +218,9 @@ export default function DysonToothbrushPage() {
     setFormOpen(true);
   };
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof typeof form) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -170,19 +231,37 @@ export default function DysonToothbrushPage() {
         body: {
           planId: WHOP_PLAN_ID,
           quantity: qty,
-          redirectUrl: window.location.origin + "/dyson-toothbrush",
           ...form,
         },
       });
       if (fnError) throw fnError;
-      if (!data?.purchaseUrl) throw new Error("No checkout URL returned");
-      window.location.href = data.purchaseUrl;
+      if (!data?.sessionId) throw new Error("No checkout session returned");
+      setSessionId(data.sessionId);
+      setLoading(false);
+      setTimeout(() => {
+        document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
     } catch (err) {
       console.error(err);
       setError("We couldn't start your checkout. Please check your details and try again.");
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const id = "whop-checkout-loader";
+    if (document.getElementById(id)) {
+      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
+      return;
+    }
+    const s = document.createElement("script");
+    s.id = id;
+    s.async = true;
+    s.src = "https://js.whop.com/static/checkout/loader.js";
+    document.body.appendChild(s);
+  }, [sessionId]);
+
 
 
 
@@ -577,40 +656,84 @@ export default function DysonToothbrushPage() {
                 <div className="space-y-3">
                   <input required value={form.name} onChange={set("name")} placeholder="Full name" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   <input required type="email" value={form.email} onChange={set("email")} placeholder="johnappleseed@gmail.com" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <input value={form.phone} onChange={set("phone")} placeholder="Phone (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
               <div>
                 <p className="text-sm font-semibold mb-3">Shipping details</p>
                 <div className="space-y-3">
+                  <select
+                    required
+                    value={form.country}
+                    onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, state: "", city: "" }))}
+                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                  >
+                    {COUNTRIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
                   <input required value={form.address1} onChange={set("address1")} placeholder="Address" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                   <input value={form.address2} onChange={set("address2")} placeholder="Apartment, suite (optional)" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  <div className="space-y-3">
+                  {states.length > 0 ? (
+                    <select
+                      required
+                      value={form.state}
+                      onChange={(e) => setForm((f) => ({ ...f, state: e.target.value, city: "" }))}
+                      className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm"
+                    >
+                      <option value="">Select state</option>
+                      {states.map((s) => (
+                        <option key={s.code} value={s.code}>{s.name}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input required value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
+                  )}
+                  {cities.length > 0 ? (
+                    <select required value={form.city} onChange={set("city")} className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm">
+                      <option value="">Select city</option>
+                      {cities.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                      <option value="Other">Other</option>
+                    </select>
+                  ) : (
                     <input required value={form.city} onChange={set("city")} placeholder="City" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                    <input value={form.state} onChange={set("state")} placeholder="State / Region" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  </div>
-                  <div className="space-y-3">
-                    <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                    <input required value={form.country} onChange={set("country")} placeholder="Country" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
-                  </div>
+                  )}
+                  <input required value={form.zip} onChange={set("zip")} placeholder="ZIP / Postal code" className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm" />
                 </div>
               </div>
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <Lock className="w-4 h-4" />
-                {loading ? "Processing..." : `Continue to payment — $${total}`}
-              </button>
+              {!sessionId && (
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-[#C6A15B] text-white py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <Lock className="w-4 h-4" />
+                  {loading ? "Processing..." : `Continue to payment — $${total}`}
+                </button>
+              )}
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </form>
+
+            {sessionId && (
+              <div id="whop-embed" className="bg-white rounded-2xl border border-black/10 p-5">
+                <p className="text-sm font-semibold mb-3">Payment details</p>
+                <div
+                  key={sessionId}
+                  data-whop-checkout-session={sessionId}
+                  data-whop-checkout-theme="light"
+                  data-whop-checkout-hide-price="false"
+                  className="min-h-[520px]"
+                />
+              </div>
+            )}
+
             </div>
           </div>
 
