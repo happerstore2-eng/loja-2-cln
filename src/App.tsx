@@ -30,6 +30,7 @@ import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
+import Chanel25MiniWhopPage from "@/pages/Chanel25MiniWhopPage.tsx";
 import Chanel25MiniDePage from "@/pages/Chanel25MiniDePage.tsx";
 import Chanel25MiniUkPage from "@/pages/Chanel25MiniUkPage.tsx";
 import Chanel25MiniWhitePage from "@/pages/Chanel25MiniWhitePage.tsx";
