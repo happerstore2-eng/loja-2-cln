@@ -159,8 +159,9 @@ export default function DysonToothbrushPage() {
     setFormOpen(true);
   };
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof typeof form) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,19 +172,37 @@ export default function DysonToothbrushPage() {
         body: {
           planId: WHOP_PLAN_ID,
           quantity: qty,
-          redirectUrl: window.location.origin + "/dyson-toothbrush",
           ...form,
         },
       });
       if (fnError) throw fnError;
-      if (!data?.purchaseUrl) throw new Error("No checkout URL returned");
-      window.location.href = data.purchaseUrl;
+      if (!data?.sessionId) throw new Error("No checkout session returned");
+      setSessionId(data.sessionId);
+      setLoading(false);
+      setTimeout(() => {
+        document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
     } catch (err) {
       console.error(err);
       setError("We couldn't start your checkout. Please check your details and try again.");
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const id = "whop-checkout-loader";
+    if (document.getElementById(id)) {
+      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
+      return;
+    }
+    const s = document.createElement("script");
+    s.id = id;
+    s.async = true;
+    s.src = "https://js.whop.com/static/checkout/loader.js";
+    document.body.appendChild(s);
+  }, [sessionId]);
+
 
 
 
