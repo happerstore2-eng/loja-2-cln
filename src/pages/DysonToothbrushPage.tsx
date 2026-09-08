@@ -198,6 +198,10 @@ export default function DysonToothbrushPage() {
   const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
   const total = bundle.total;
 
+  const states =
+    form.country === "United States" ? US_STATES : form.country === "Canada" ? CA_PROVINCES : [];
+  const cities = states.find((s) => s.code === form.state)?.cities ?? [];
+
   const orderRef = useRef(`DY-${Math.floor(1000 + Math.random() * 9000)}`).current;
   const deliveryRange = (() => {
     const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
