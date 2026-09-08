@@ -20,6 +20,7 @@ import imgKit from "@/assets/dyson/dyson-kit.png.asset.json";
 import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
 import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
 import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
+import storeLogo from "@/assets/logo-black.png";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
@@ -678,15 +679,18 @@ export default function DysonToothbrushPage() {
       {formOpen && (
         <div className="fixed inset-0 z-[100] bg-[#F7F2EA] text-foreground overflow-y-auto">
           <div className="sticky top-0 z-10 bg-[#F7F2EA]/95 backdrop-blur border-b border-black/10">
-            <div className="max-w-xl mx-auto px-5 py-4 flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.25em] font-semibold">Secure Checkout · Order {orderRef}</p>
+            <div className="max-w-xl mx-auto px-5 py-4 relative">
+              <img src={storeLogo} alt="Panthari" className="h-7 mx-auto object-contain" />
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="text-xs uppercase tracking-wider text-muted-foreground"
+                className="absolute right-5 top-1/2 -translate-y-1/2 text-xs uppercase tracking-wider text-muted-foreground"
               >
                 Close
               </button>
+              <p className="mt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                Secure Checkout · Order {orderRef}
+              </p>
             </div>
           </div>
 
