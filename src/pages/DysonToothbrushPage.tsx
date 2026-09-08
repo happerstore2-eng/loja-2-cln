@@ -2,6 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
+import {
+  trackViewContent,
+  trackAddToCart,
+  trackInitiateCheckout,
+  trackAddPaymentInfo,
+  trackPurchase,
+} from "@/lib/fbPixel";
+
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
