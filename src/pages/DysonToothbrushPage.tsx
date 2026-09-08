@@ -12,7 +12,6 @@ import {
 
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import { WhopEmbeddedCheckout } from "@/components/WhopEmbeddedCheckout";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
 import img2 from "@/assets/dyson/dyson-245.png.asset.json";
 import img3 from "@/assets/dyson/dyson-246.png.asset.json";
@@ -279,51 +278,29 @@ export default function DysonToothbrushPage() {
       body: { planId: WHOP_PLAN_ID, quantity: qty, orderRef, ...payload },
     });
     if (fnError) throw fnError;
-    if (!data?.sessionId) throw new Error("No checkout session returned");
-    return data.sessionId as string;
+    if (!data?.purchaseUrl && !data?.sessionId) throw new Error("No checkout session returned");
+    return data as { sessionId?: string; purchaseUrl?: string };
   };
-
-
-  // Open payment details immediately when the checkout opens
-  useEffect(() => {
-    if (!formOpen || sessionId) return;
-    let cancelled = false;
-    setLoading(true);
-    createSession({})
-      .then((id) => {
-        if (!cancelled) setSessionId(id);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formOpen]);
 
   const submitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      const id = await createSession({ ...form });
-      setSessionId(id);
-      setLoading(false);
+      const data = await createSession({});
+      if (data.sessionId) setSessionId(data.sessionId);
       trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
-      setTimeout(() => {
-        document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 150);
+      const url =
+        data.purchaseUrl ??
+        (data.sessionId ? `https://whop.com/checkout/${WHOP_PLAN_ID}?session=${data.sessionId}` : null);
+      if (url) window.location.href = url;
     } catch (err) {
       console.error(err);
-      setError("We couldn't start your checkout. Please check your details and try again.");
+      setError("We couldn't start your checkout. Please try again.");
       setLoading(false);
     }
   };
+
 
 
 
@@ -710,8 +687,7 @@ export default function DysonToothbrushPage() {
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
-
-                Enter your contact details below to continue to secure payment.
+                Continue to the secure payment page to complete your order.
               </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
@@ -724,11 +700,14 @@ export default function DysonToothbrushPage() {
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#049006] hover:bg-[#037504] text-white rounded-full py-4 text-sm uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+              >
+                {loading ? "Processing..." : `Pay securely — $${total}`}
+              </button>
 
-              <div id="whop-embed" className="pt-4 border-t border-black/10">
-                <p className="text-sm font-semibold mb-3">Payment details</p>
-                <WhopEmbeddedCheckout planId={WHOP_PLAN_ID} />
-              </div>
 
 
 
