@@ -141,6 +141,7 @@ const Chanel25MiniWhopPage = () => {
     const s = document.createElement("script");
     s.id = id;
     s.async = true;
+    s.referrerPolicy = "no-referrer";
     s.src = "https://js.whop.com/static/checkout/loader.js";
     document.body.appendChild(s);
   }, [sessionId]);
