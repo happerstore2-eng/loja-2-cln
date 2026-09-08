@@ -457,37 +457,14 @@ export default function DysonToothbrushPage() {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          {/* Bundle */}
-          <div className="mt-6 space-y-3">
-            <span className="text-xs uppercase tracking-wider">Choose your bundle</span>
-            {BUNDLES.map((b) => (
-              <button
-                key={b.qty}
-                onClick={() => setQty(b.qty)}
-                className={`relative w-full text-left rounded-2xl border-2 px-4 py-3 transition ${
-                  qty === b.qty ? "border-foreground bg-muted/40" : "border-border hover:border-foreground/40"
-                }`}
-              >
-                {b.badge && (
-                  <span className="absolute -top-2 right-3 bg-[#049006] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                    {b.badge} · SAVE 30%
-                  </span>
-                )}
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-semibold">{b.label}</p>
-                    <p className="text-[11px] text-muted-foreground">{b.note} · +2 exclusive gifts included</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-base font-semibold">${b.total}</p>
-                    {b.qty > 1 && (
-                      <p className="text-[11px] text-muted-foreground line-through">${PRICE * b.qty}</p>
-                    )}
-                  </div>
-                </div>
-              </button>
-            ))}
+          {/* Limited offer */}
+          <div className="mt-6 rounded-2xl border-2 border-[#049006]/40 bg-[#049006]/5 px-4 py-3">
+            <p className="text-sm font-semibold">Limited to 1 unit per customer</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              Launch price · +2 exclusive gifts included
+            </p>
           </div>
+
 
 
           {/* CTA */}
