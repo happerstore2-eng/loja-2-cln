@@ -108,6 +108,24 @@ export default function DysonToothbrushPage() {
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+
+  // Load Whop embedded checkout script once
+  useEffect(() => {
+    const SRC = "https://js.whop.com/static/checkout/loader.js";
+    if (document.querySelector(`script[src="${SRC}"]`)) return;
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = checkoutOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [checkoutOpen]);
 
   useEffect(() => {
     const onScroll = () => {
