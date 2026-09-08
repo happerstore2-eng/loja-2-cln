@@ -143,9 +143,37 @@ export default function DysonToothbrushPage() {
   const total = bundle.total;
 
   const checkout = () => {
-    setLoading(true);
-    window.location.href = CHECKOUT_URL;
+    setError(null);
+    setFormOpen(true);
   };
+
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submitOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
+        body: {
+          planId: WHOP_PLAN_ID,
+          quantity: qty,
+          redirectUrl: window.location.origin + "/dyson-toothbrush",
+          ...form,
+        },
+      });
+      if (fnError) throw fnError;
+      if (!data?.purchaseUrl) throw new Error("No checkout URL returned");
+      window.location.href = data.purchaseUrl;
+    } catch (err) {
+      console.error(err);
+      setError("We couldn't start your checkout. Please check your details and try again.");
+      setLoading(false);
+    }
+  };
+
+
 
 
   return (
