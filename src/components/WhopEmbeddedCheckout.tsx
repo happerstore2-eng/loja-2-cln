@@ -11,7 +11,9 @@ export function WhopEmbeddedCheckout({ planId }: Props) {
 
   return (
     <WhopElements elements={elements}>
-      <Checkout plan={planId}>
+      {/* No attribution, no returnUrl and no analytics: nothing about the
+          origin site is attached to the order. */}
+      <Checkout plan={planId} analytics={false}>
         <CheckoutElement />
       </Checkout>
     </WhopElements>
