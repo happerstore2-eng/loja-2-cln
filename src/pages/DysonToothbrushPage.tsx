@@ -556,8 +556,10 @@ export default function DysonToothbrushPage() {
                 <p className="text-sm text-muted-foreground">Order today · ships in 24h · 3–5 business days by tracked courier</p>
               </div>
             </div>
+            </div>
 
-            {/* Payment */}
+            {/* Payment column */}
+            <div className="space-y-5 lg:order-1">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
@@ -567,6 +569,7 @@ export default function DysonToothbrushPage() {
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
               </p>
             </div>
+
 
             <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
               <div>
