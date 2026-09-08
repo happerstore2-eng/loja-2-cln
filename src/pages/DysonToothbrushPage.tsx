@@ -325,19 +325,6 @@ export default function DysonToothbrushPage() {
   };
 
 
-  useEffect(() => {
-    if (!sessionId) return;
-    const id = "whop-checkout-loader";
-    if (document.getElementById(id)) {
-      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
-      return;
-    }
-    const s = document.createElement("script");
-    s.id = id;
-    s.async = true;
-    s.src = "https://js.whop.com/static/checkout/loader.js";
-    document.body.appendChild(s);
-  }, [sessionId]);
 
   // ViewContent once per page visit
   useEffect(() => {
