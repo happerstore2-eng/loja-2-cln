@@ -36,6 +36,7 @@ import Chanel25MiniWhitePage from "@/pages/Chanel25MiniWhitePage.tsx";
 import Chanel25MiniSilverPage from "@/pages/Chanel25MiniSilverPage.tsx";
 import Chanel25MiniBurgundyPage from "@/pages/Chanel25MiniBurgundyPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
+import Chanel25MiniWhopPage from "@/pages/Chanel25MiniWhopPage.tsx";
 import BagsCollectionPage from "@/pages/BagsCollectionPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
