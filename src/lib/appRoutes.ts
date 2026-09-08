@@ -54,6 +54,7 @@ import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
+import ThankYouPage from "@/pages/ThankYouPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
@@ -121,6 +122,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/white-bags": WhiteBagsLandingPage,
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
+  "/thank-you": ThankYouPage,
   "/dashboard-cod": DashboardCodPage,
   "/admin": AdminHubPage,
   "/admin-pixels": AdminPixelsPage,
