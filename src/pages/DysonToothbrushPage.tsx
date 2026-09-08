@@ -17,7 +17,8 @@ const GALLERY = [imgKit.url, img1.url, img2.url];
 const PRICE = 149;
 const COMPARE = 499;
 
-const CHECKOUT_URL = "https://whop.com/checkout/plan_an0fVPTi0y1nw";
+const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
+const CHECKOUT_URL = `https://whop.com/checkout/${WHOP_PLAN_ID}`;
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
@@ -107,6 +108,24 @@ export default function DysonToothbrushPage() {
   const [qty, setQty] = useState(1);
   const [loading, setLoading] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+
+  // Load Whop embedded checkout script once
+  useEffect(() => {
+    const SRC = "https://js.whop.com/static/checkout/loader.js";
+    if (document.querySelector(`script[src="${SRC}"]`)) return;
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = checkoutOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [checkoutOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -122,8 +141,7 @@ export default function DysonToothbrushPage() {
   const total = bundle.total;
 
   const checkout = () => {
-    setLoading(true);
-    window.location.href = CHECKOUT_URL;
+    setCheckoutOpen(true);
   };
 
 
@@ -418,6 +436,35 @@ export default function DysonToothbrushPage() {
           >
             {loading ? "..." : `Buy — $${total}`}
           </button>
+        </div>
+      )}
+
+      {/* Embedded Whop checkout */}
+      {checkoutOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
+          <div className="bg-background w-full sm:max-w-lg h-[92vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+              <p className="text-xs uppercase tracking-[0.2em] font-semibold">Secure Checkout</p>
+              <button
+                onClick={() => setCheckoutOpen(false)}
+                aria-label="Close checkout"
+                className="text-xs uppercase tracking-wider text-muted-foreground"
+              >
+                Close
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">
+              <div
+                data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                data-whop-checkout-theme="light"
+                data-whop-checkout-skip-redirect="false"
+                style={{ height: "100%" }}
+              />
+              <noscript>
+                <a href={CHECKOUT_URL}>Continue to checkout</a>
+              </noscript>
+            </div>
+          </div>
         </div>
       )}
 
