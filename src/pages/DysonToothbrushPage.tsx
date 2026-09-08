@@ -688,8 +688,7 @@ export default function DysonToothbrushPage() {
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
               <p className="text-sm text-muted-foreground mt-1">
-
-                Enter your contact details below to continue to secure payment.
+                Continue to the secure payment page to complete your order.
               </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
@@ -702,11 +701,14 @@ export default function DysonToothbrushPage() {
 
               {error && <p className="text-xs text-destructive">{error}</p>}
 
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#049006] hover:bg-[#037504] text-white rounded-full py-4 text-sm uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
+              >
+                {loading ? "Processing..." : `Pay securely — $${total}`}
+              </button>
 
-              <div id="whop-embed" className="pt-4 border-t border-black/10">
-                <p className="text-sm font-semibold mb-3">Payment details</p>
-                <WhopEmbeddedCheckout planId={WHOP_PLAN_ID} />
-              </div>
 
 
 
