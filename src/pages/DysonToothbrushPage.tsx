@@ -216,7 +216,21 @@ export default function DysonToothbrushPage() {
   const checkout = () => {
     setError(null);
     setFormOpen(true);
+    trackAddToCart({
+      value: total,
+      currency: "USD",
+      contentName: "Dyson CameraJet",
+      contentId: WHOP_PLAN_ID,
+      quantity: qty,
+    });
+    trackInitiateCheckout({
+      value: total,
+      currency: "USD",
+      numItems: qty,
+      contentIds: [WHOP_PLAN_ID],
+    });
   };
+
 
   const set = (k: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
