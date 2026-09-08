@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
+import { supabase } from "@/integrations/supabase/client";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import img1 from "@/assets/dyson/dyson-244.png.asset.json";
@@ -18,7 +19,6 @@ const PRICE = 1;
 const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
-const CHECKOUT_URL = `https://whop.com/checkout/${WHOP_PLAN_ID}`;
 
 const BUNDLES = [
   { qty: 1, label: "1 Unit", note: "Launch price", total: PRICE, badge: "" },
