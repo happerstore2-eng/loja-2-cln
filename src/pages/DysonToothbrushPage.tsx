@@ -252,9 +252,11 @@ export default function DysonToothbrushPage() {
       if (!data?.sessionId) throw new Error("No checkout session returned");
       setSessionId(data.sessionId);
       setLoading(false);
+      trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
       setTimeout(() => {
         document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
+
     } catch (err) {
       console.error(err);
       setError("We couldn't start your checkout. Please check your details and try again.");
