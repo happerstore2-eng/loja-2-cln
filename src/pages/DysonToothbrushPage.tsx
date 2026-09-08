@@ -611,7 +611,9 @@ export default function DysonToothbrushPage() {
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </form>
+            </div>
           </div>
+
         </div>
       )}
 
