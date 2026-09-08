@@ -283,12 +283,13 @@ export default function DysonToothbrushPage() {
 
   const createSession = async (payload: Record<string, unknown>) => {
     const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
-      body: { planId: WHOP_PLAN_ID, quantity: qty, ...payload },
+      body: { planId: WHOP_PLAN_ID, quantity: qty, orderRef, ...payload },
     });
     if (fnError) throw fnError;
     if (!data?.sessionId) throw new Error("No checkout session returned");
     return data.sessionId as string;
   };
+
 
   // Open payment details immediately when the checkout opens
   useEffect(() => {
