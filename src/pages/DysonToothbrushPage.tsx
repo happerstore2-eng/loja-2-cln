@@ -25,7 +25,7 @@ import storeLogo from "@/assets/logo-black.png";
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
 const PRICE = 149;
-const COMPARE = 499;
+const COMPARE = 500;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
 
