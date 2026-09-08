@@ -5,7 +5,6 @@ const WHOP_API_KEY = Deno.env.get('WHOP_API_KEY');
 interface Body {
   planId?: string;
   quantity?: number;
-  orderRef?: string;
   email?: string;
   name?: string;
   address1?: string;
@@ -17,7 +16,6 @@ interface Body {
   phone?: string;
   redirectUrl?: string;
 }
-
 
 const str = (v: unknown, max = 200) =>
   typeof v === 'string' ? v.trim().slice(0, max) : '';
@@ -52,11 +50,8 @@ Deno.serve(async (req) => {
 
 
     const quantity = Math.min(Math.max(Number(body.quantity) || 1, 1), 10);
-    const orderRef = str(body.orderRef, 50);
 
     const metadata: Record<string, string> = {
-      order_ref: orderRef,
-      order_code: orderRef,
       customer_name: name,
       customer_email: email,
       address_line1: address1,
@@ -65,9 +60,9 @@ Deno.serve(async (req) => {
       state: str(body.state, 100),
       zip,
       country,
+      
       quantity: String(quantity),
     };
-
 
     const payload: Record<string, unknown> = {
       plan_id: planId,

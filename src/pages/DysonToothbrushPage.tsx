@@ -25,7 +25,7 @@ import storeLogo from "@/assets/logo-black.png";
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
 const PRICE = 149;
-const COMPARE = 500;
+const COMPARE = 499;
 
 const WHOP_PLAN_ID = "plan_an0fVPTi0y1nw";
 
@@ -248,6 +248,14 @@ export default function DysonToothbrushPage() {
   const cities = states.find((s) => s.code === form.state)?.cities ?? [];
 
   const orderRef = useRef(`DY-${Math.floor(1000 + Math.random() * 9000)}`).current;
+  const deliveryRange = (() => {
+    const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const a = new Date();
+    a.setDate(a.getDate() + 3);
+    const b = new Date();
+    b.setDate(b.getDate() + 7);
+    return `${fmt(a)} – ${fmt(b)}`;
+  })();
 
 
   const checkout = () => {
@@ -275,29 +283,25 @@ export default function DysonToothbrushPage() {
 
   const createSession = async (payload: Record<string, unknown>) => {
     const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
-      body: { planId: WHOP_PLAN_ID, quantity: qty, orderRef, ...payload },
+      body: { planId: WHOP_PLAN_ID, quantity: qty, ...payload },
     });
     if (fnError) throw fnError;
-    if (!data?.purchaseUrl && !data?.sessionId) throw new Error("No checkout session returned");
-    return data as { sessionId?: string; purchaseUrl?: string };
+    if (!data?.sessionId) throw new Error("No checkout session returned");
+    return data.sessionId as string;
   };
 
-  // Create the Whop session via API as soon as the checkout opens, then render
-  // the embedded payment form inline (no redirect).
+  // Open payment details immediately when the checkout opens
   useEffect(() => {
-    if (!formOpen || sessionId || loading) return;
+    if (!formOpen || sessionId) return;
     let cancelled = false;
     setLoading(true);
-    setError(null);
     createSession({})
-      .then((data) => {
-        if (cancelled) return;
-        if (data.sessionId) setSessionId(data.sessionId);
-        trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
+      .then((id) => {
+        if (!cancelled) setSessionId(id);
       })
       .catch((err) => {
         console.error(err);
-        if (!cancelled) setError("We couldn't start your checkout. Please try again.");
+        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -308,23 +312,39 @@ export default function DysonToothbrushPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formOpen]);
 
-  // Whop embed loader
+  const submitOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      const id = await createSession({ ...form });
+      setSessionId(id);
+      setLoading(false);
+      trackAddPaymentInfo({ value: total, currency: "USD", numItems: qty, contentIds: [WHOP_PLAN_ID] });
+      setTimeout(() => {
+        document.getElementById("whop-embed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    } catch (err) {
+      console.error(err);
+      setError("We couldn't start your checkout. Please check your details and try again.");
+      setLoading(false);
+    }
+  };
+
+
   useEffect(() => {
     if (!sessionId) return;
-    const existing = document.querySelector<HTMLScriptElement>('script[src="https://js.whop.com/static/checkout/loader.js"]');
-    if (existing) {
-      (window as unknown as { wc?: { init?: () => void } }).wc?.init?.();
+    const id = "whop-checkout-loader";
+    if (document.getElementById(id)) {
+      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
       return;
     }
     const s = document.createElement("script");
-    s.src = "https://js.whop.com/static/checkout/loader.js";
+    s.id = id;
     s.async = true;
+    s.src = "https://js.whop.com/static/checkout/loader.js";
     document.body.appendChild(s);
   }, [sessionId]);
-
-
-
-
 
   // ViewContent once per page visit
   useEffect(() => {
@@ -667,16 +687,10 @@ export default function DysonToothbrushPage() {
                 <div className="flex-1">
                   <div className="flex justify-between gap-3">
                     <p className="text-sm font-medium leading-snug">Dyson CameraJet AI Electric Toothbrush</p>
-                    <p className="text-sm whitespace-nowrap">
-                      <span className="line-through text-muted-foreground mr-1">${COMPARE * qty}.00</span>
-                      <span className="font-semibold">${total}.00</span>
-                    </p>
+                    <p className="text-sm font-semibold whitespace-nowrap">${total}.00</p>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">{bundle.label}</p>
-                  <p className="text-sm text-muted-foreground">
-                    <span className="line-through">${COMPARE}.00</span> ${(total / qty).toFixed(2)} each
-                  </p>
-
+                  <p className="text-sm text-muted-foreground">${(total / qty).toFixed(2)} each</p>
                 </div>
               </div>
 
@@ -691,10 +705,6 @@ export default function DysonToothbrushPage() {
 
               <div className="mt-5 pt-5 border-t border-black/10 space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Original price</span>
-                  <span className="line-through text-muted-foreground">${COMPARE * qty}.00</span>
-                </div>
-                <div className="flex justify-between">
                   <span className="text-muted-foreground">Subtotal</span>
                   <span>${total}.00</span>
                 </div>
@@ -705,51 +715,69 @@ export default function DysonToothbrushPage() {
               </div>
               <div className="mt-4 pt-4 border-t border-black/10 flex justify-between items-center">
                 <span className="text-lg font-semibold">Total</span>
-                <span className="text-xl font-bold">
-                  <span className="text-sm font-normal line-through text-muted-foreground mr-2">${COMPARE * qty}</span>
-                  ${total}.00
-                </span>
+                <span className="text-xl font-bold">${total}.00</span>
               </div>
-
               <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
                 <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
               </p>
             </div>
 
+            {/* Delivery estimate */}
+            <div className="bg-[#EFE6D8] rounded-2xl p-5 flex gap-3">
+              <Truck className="w-5 h-5 mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-semibold">Estimated delivery: {deliveryRange}</p>
+                <p className="text-sm text-muted-foreground">Order today · ships in 24h · 3–5 business days by tracked courier</p>
+              </div>
+            </div>
             </div>
 
             {/* Payment column */}
             <div className="space-y-5">
             <div>
               <h2 className="text-2xl">Payment · Order {orderRef}</h2>
+              <p className="text-sm text-muted-foreground mt-1">
+
+                Enter your contact details below to continue to secure payment.
+              </p>
               <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                 <Lock className="w-4 h-4" /> Your items are reserved while you complete this payment.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-black/10 p-3">
-              {error && <p className="text-xs text-destructive p-3">{error}</p>}
-              {!error && !sessionId && (
-                <p className="text-sm text-muted-foreground p-4 text-center">Loading secure payment…</p>
-              )}
-              {sessionId && (
-                <div
-                  key={sessionId}
-                  data-whop-checkout-plan-id={WHOP_PLAN_ID}
-                  data-whop-checkout-session={sessionId}
-                  data-whop-checkout-theme="light"
-                  data-whop-checkout-skip-redirect="true"
-                  style={{ minHeight: 600 }}
-                />
-              )}
-              <p className="mt-3 text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+
+            <form onSubmit={submitOrder} className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
+
+
+              {error && <p className="text-xs text-destructive">{error}</p>}
+
+
+              <div id="whop-embed" className="pt-4 border-t border-black/10">
+                <p className="text-sm font-semibold mb-3">Payment details</p>
+                {sessionId ? (
+                  <div
+                    key={sessionId}
+                    data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                    data-whop-checkout-session={sessionId}
+                    data-whop-checkout-theme="light"
+                    data-whop-checkout-hide-price="false"
+                    className="min-h-[600px]"
+                  />
+                ) : (
+                  <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
+                    Loading secure payment form...
+                  </div>
+                )}
+              </div>
+
+
+              <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
-            </div>
+            </form>
 
 
             </div>
-
           </div>
 
         </div>
