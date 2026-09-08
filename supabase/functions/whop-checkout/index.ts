@@ -41,16 +41,13 @@ Deno.serve(async (req) => {
     const zip = str(body.zip, 30);
     const country = str(body.country, 60);
 
-    const missing = Object.entries({ planId, email, name, address1, city, zip, country })
-      .filter(([, v]) => !v)
-      .map(([k]) => k);
-
-    if (missing.length || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return new Response(JSON.stringify({ error: 'Invalid input', missing }), {
+    if (!planId || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) {
+      return new Response(JSON.stringify({ error: 'Invalid input' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+
 
     const quantity = Math.min(Math.max(Number(body.quantity) || 1, 1), 10);
 
