@@ -142,6 +142,17 @@ export default function DysonToothbrushPage() {
   const bundle = BUNDLES.find((b) => b.qty === qty) ?? BUNDLES[0];
   const total = bundle.total;
 
+  const orderRef = useRef(`DY-${Math.floor(1000 + Math.random() * 9000)}`).current;
+  const deliveryRange = (() => {
+    const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const a = new Date();
+    a.setDate(a.getDate() + 3);
+    const b = new Date();
+    b.setDate(b.getDate() + 7);
+    return `${fmt(a)} – ${fmt(b)}`;
+  })();
+
+
   const checkout = () => {
     setError(null);
     setFormOpen(true);
