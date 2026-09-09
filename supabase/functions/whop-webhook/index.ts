@@ -1,6 +1,7 @@
 // Whop webhook -> server-side Purchase tracking (Meta CAPI + TikTok Events API)
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
+import { recordWhopOrder } from "../_shared/whop-orders.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,6 +154,22 @@ Deno.serve(async (req) => {
     } catch (e) {
       results.push({ pixel: px.pixel_id, error: String((e as Error).message) });
     }
+  }
+
+  // Registra o pedido e envia a confirmação por e-mail (idempotente).
+  try {
+    await recordWhopOrder(sb, {
+      paymentId: eventId,
+      email,
+      customerName: String(p.metadata?.customer_name || p.membership_metadata?.customer_name || ""),
+      planId: String(p.plan_id || p.plan || ""),
+      amount: value,
+      currency,
+      quantity: qty,
+      paidAtSec: Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000)),
+    });
+  } catch (e) {
+    console.error("recordWhopOrder failed:", (e as Error).message);
   }
 
   return json({ ok: true, event_id: eventId, value, currency, sent: results });
