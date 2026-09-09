@@ -165,7 +165,11 @@ Deno.serve(async (req) => {
       await recordWhopOrder(sb, {
         paymentId,
         email,
-        customerName: String(p.metadata?.customer_name || p.user?.username || ""),
+        customerName: String(
+          p.metadata?.customer_name ||
+            [p.billing_first_name, p.billing_last_name].filter(Boolean).join(" ") ||
+            p.shipping_address?.name || p.billing_address?.name || "",
+        ),
         planId: String(p.plan_id || p.plan || ""),
         amount: value,
         currency,
