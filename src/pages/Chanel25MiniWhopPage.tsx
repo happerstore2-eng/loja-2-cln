@@ -3,6 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import {
   trackViewContent,
@@ -116,7 +117,7 @@ const Chanel25MiniWhopPage = () => {
     let cancelled = false;
     setLoading(true);
     supabase.functions
-      .invoke("whop-checkout", { body: { planId: WHOP_PLAN_ID, quantity: 1 } })
+      .invoke("whop-checkout", { body: { planId: WHOP_PLAN_ID, quantity: 1, ...getClickIds() } })
       .then(({ data, error: fnError }) => {
         if (fnError) throw fnError;
         if (!data?.sessionId) throw new Error("No checkout session returned");

@@ -14,10 +14,20 @@ export function getClickIds() {
 
   const ttclid = params.get("ttclid") || cookie("ttclid") || undefined;
 
-  return {
+  const ids = {
     fbc: fbc || undefined,
     fbp: cookie("_fbp") || undefined,
     ttclid,
     ttp: cookie("_ttp") || undefined,
   };
+
+  // Persist so the identifiers survive navigation to the checkout page.
+  try {
+    const stored = JSON.parse(localStorage.getItem("pnt_click_ids") || "{}");
+    const merged = { ...stored, ...Object.fromEntries(Object.entries(ids).filter(([, v]) => v)) };
+    localStorage.setItem("pnt_click_ids", JSON.stringify(merged));
+    return merged as typeof ids;
+  } catch {
+    return ids;
+  }
 }
