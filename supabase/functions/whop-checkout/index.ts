@@ -1,4 +1,5 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const WHOP_API_KEY = Deno.env.get('WHOP_API_KEY');
 
@@ -15,6 +16,10 @@ interface Body {
   country?: string;
   phone?: string;
   redirectUrl?: string;
+  fbc?: string;
+  fbp?: string;
+  ttclid?: string;
+  ttp?: string;
 }
 
 const str = (v: unknown, max = 200) =>
@@ -102,6 +107,28 @@ Deno.serve(async (req) => {
       data?.purchase_url ??
       data?.data?.purchase_url ??
       (sessionId ? `https://whop.com/checkout/${sessionId}` : null);
+
+    // Store ad-click identifiers so the Purchase event can be attributed to the campaign.
+    try {
+      const sb = createClient(
+        Deno.env.get('SUPABASE_URL')!,
+        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      );
+      await sb.from('whop_attribution').insert({
+        session_id: sessionId ? String(sessionId) : null,
+        plan_id: planId,
+        fbc: str(body.fbc, 255) || null,
+        fbp: str(body.fbp, 255) || null,
+        ttclid: str(body.ttclid, 255) || null,
+        ttp: str(body.ttp, 255) || null,
+        user_agent: (req.headers.get('user-agent') || '').slice(0, 500) || null,
+        client_ip:
+          (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || null,
+        email: email || null,
+      });
+    } catch (e) {
+      console.warn('attribution insert failed', e);
+    }
 
     return new Response(JSON.stringify({ sessionId, purchaseUrl }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

@@ -1,5 +1,6 @@
 // Whop webhook -> server-side Purchase tracking (Meta CAPI + TikTok Events API)
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -90,6 +91,11 @@ Deno.serve(async (req) => {
 
   const results: unknown[] = [];
   const emailHash = email ? await sha256(email) : null;
+  const attr = await findAttribution(sb, {
+    sessionId: String(p.checkout_session_id || p.checkout_session || p.metadata?.session_id || ""),
+    planId: String(p.plan_id || p.plan || ""),
+    eventTimeSec: Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000)),
+  });
 
   for (const px of pixels || []) {
     if (!px.api_token) continue;
@@ -106,7 +112,7 @@ Deno.serve(async (req) => {
                 event_time: Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000)),
                 event_id: eventId,
                 action_source: "website",
-                user_data: emailHash ? { em: [emailHash] } : {},
+                user_data: fbUserData(emailHash, attr),
                 custom_data: {
                   value,
                   currency,
@@ -131,7 +137,7 @@ Deno.serve(async (req) => {
               event: "CompletePayment",
               event_time: Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000)),
               event_id: eventId,
-              user: emailHash ? { email: emailHash } : {},
+              user: ttUserData(emailHash, attr),
               properties: {
                 value,
                 currency,

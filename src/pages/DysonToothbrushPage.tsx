@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
+import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import {
   trackViewContent,
@@ -283,7 +284,7 @@ export default function DysonToothbrushPage() {
 
   const createSession = async (payload: Record<string, unknown>) => {
     const { data, error: fnError } = await supabase.functions.invoke("whop-checkout", {
-      body: { planId: WHOP_PLAN_ID, quantity: qty, ...payload },
+      body: { planId: WHOP_PLAN_ID, quantity: qty, ...getClickIds(), ...payload },
     });
     if (fnError) throw fnError;
     if (!data?.sessionId) throw new Error("No checkout session returned");

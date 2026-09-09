@@ -1,6 +1,7 @@
 // Fallback tracking: polls Whop payments and sends Purchase events to
 // Meta CAPI + TikTok Events API for any paid order not yet reported.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -33,6 +34,8 @@ async function sendPurchase(
     productId: string;
     email: string;
     eventTime: number;
+    sessionId?: string;
+    planId?: string;
   },
 ) {
   const { data: pixels } = await sb
@@ -41,6 +44,11 @@ async function sendPurchase(
     .eq("enabled", true);
 
   const emailHash = p.email ? await sha256(p.email) : null;
+  const attr = await findAttribution(sb, {
+    sessionId: p.sessionId,
+    planId: p.planId,
+    eventTimeSec: p.eventTime,
+  });
   const results: unknown[] = [];
 
   for (const px of pixels || []) {
@@ -59,7 +67,7 @@ async function sendPurchase(
                 event_id: p.eventId,
                 action_source: "website",
                 event_source_url: "https://panthari-oficial.com",
-                user_data: emailHash ? { em: [emailHash] } : {},
+                user_data: fbUserData(emailHash, attr),
                 custom_data: {
                   value: p.value,
                   currency: p.currency,
@@ -85,7 +93,7 @@ async function sendPurchase(
               event_time: p.eventTime,
               event_id: p.eventId,
               page: { url: "https://panthari-oficial.com" },
-              user: emailHash ? { email: emailHash } : {},
+              user: ttUserData(emailHash, attr),
               properties: {
                 value: p.value,
                 currency: p.currency,
@@ -163,6 +171,8 @@ Deno.serve(async (req) => {
       productId: String(p.product || p.product_id || p.plan_id || ""),
       email: String(p.metadata?.customer_email || p.user_email || ""),
       eventTime,
+      sessionId: String(p.checkout_session_id || p.checkout_session || p.metadata?.session_id || ""),
+      planId: String(p.plan_id || p.plan || ""),
     });
 
     await sb.from("whop_events_sent").insert({ payment_id: paymentId, value, currency });
