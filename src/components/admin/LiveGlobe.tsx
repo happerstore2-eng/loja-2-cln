@@ -40,7 +40,7 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
         state.height = width * 2;
         state.markers = markersRef.current.map((m) => ({ location: [m.lat, m.lng], size: m.size }));
       },
-    });
+    }) as unknown as Parameters<typeof createGlobe>[1]);
 
     return () => {
       globe.destroy();
