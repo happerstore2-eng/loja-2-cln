@@ -125,9 +125,6 @@ export async function applyTracking(
   if (!order.email) {
     return { payment_id: order.payment_id, emailed: false, reason: "no email" };
   }
-  if (!order.email) {
-    return { payment_id: order.payment_id, emailed: false, reason: "no email" };
-  }
 
   const ok = await sendEmail(sb, "order-shipped", order.email, `whop-shipped-${order.payment_id}-${code}`, {
     orderNumber: order.order_number || orderNumberFor(order.payment_id),
