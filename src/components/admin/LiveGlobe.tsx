@@ -19,7 +19,7 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
     };
     window.addEventListener("resize", onResize);
 
-    const globe = createGlobe(canvas, {
+    const globe = createGlobe(canvas, ({
       devicePixelRatio: 2,
       width: width * 2,
       height: width * 2,
