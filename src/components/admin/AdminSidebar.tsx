@@ -35,16 +35,13 @@ const NAV = [
   { title: "Contabilidade", url: "/admin/accounting", icon: Calculator },
 
   { title: "Pedidos", url: "/admin/orders", icon: ShoppingBag },
-  { title: "COD", url: "/admin/cod", icon: CreditCard },
   { title: "Produtos", url: "/admin/products", icon: Boxes },
   { title: "Checkouts", url: "/admin/checkouts", icon: Package },
   { title: "Lojas Shopify", url: "/admin/stores", icon: Building2 },
   { title: "Reviews", url: "/admin/reviews", icon: Star },
   { title: "Pixels", url: "/admin/pixels", icon: Radar },
-  { title: "Mastershop", url: "/admin/mastershop", icon: Store },
   { title: "E-mails & Rastreio", url: "/admin/shipping", icon: Truck },
   { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
-  { title: "Analytics", url: "/admin/analytics", icon: BarChart3, soon: true },
 ];
 
 export function AdminSidebar() {
