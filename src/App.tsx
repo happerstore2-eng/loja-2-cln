@@ -7,6 +7,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import { useLocaleStore } from "@/stores/localeStore";
 import { PixelManager } from "@/components/PixelManager";
 import Index from "@/pages/Index.tsx";
+import HomeLegacyPage from "@/pages/HomeLegacyPage.tsx";
 import ProductPage from "@/pages/ProductPage.tsx";
 import PolicyPage from "@/pages/PolicyPage.tsx";
 import NikeMindPage from "@/pages/NikeMindPage.tsx";
@@ -109,6 +110,7 @@ const AppContent = () => {
       <Routes>
         <Route path="/access-denied" element={<AccessDeniedPage />} />
         <Route path="/" element={<Index />} />
+        <Route path="/home" element={<HomeLegacyPage />} />
 
         <Route path="/product/:handle" element={<ProductPage />} />
         <Route path="/policies/:slug" element={<PolicyPage />} />
