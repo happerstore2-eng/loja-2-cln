@@ -703,6 +703,63 @@ export type Database = {
         }
         Relationships: []
       }
+      whop_orders: {
+        Row: {
+          amount: number
+          confirmation_sent_at: string | null
+          created_at: string
+          currency: string
+          customer_name: string | null
+          email: string | null
+          order_number: string | null
+          paid_at: string | null
+          payment_id: string
+          plan_id: string | null
+          product_name: string | null
+          quantity: number
+          shipped_email_sent_at: string | null
+          tracking_code: string | null
+          tracking_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          confirmation_sent_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_name?: string | null
+          email?: string | null
+          order_number?: string | null
+          paid_at?: string | null
+          payment_id: string
+          plan_id?: string | null
+          product_name?: string | null
+          quantity?: number
+          shipped_email_sent_at?: string | null
+          tracking_code?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          confirmation_sent_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_name?: string | null
+          email?: string | null
+          order_number?: string | null
+          paid_at?: string | null
+          payment_id?: string
+          plan_id?: string | null
+          product_name?: string | null
+          quantity?: number
+          shipped_email_sent_at?: string | null
+          tracking_code?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
