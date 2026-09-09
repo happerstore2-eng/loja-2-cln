@@ -61,6 +61,8 @@ import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
 import AdminCheckoutsPage from "@/pages/AdminCheckoutsPage.tsx";
 import AdminOrdersPage from "@/pages/AdminOrdersPage.tsx";
 import AdminAccountingPage from "@/pages/AdminAccountingPage.tsx";
+import AdminLiveViewPage from "@/pages/AdminLiveViewPage.tsx";
+
 import AdminReviewsPage from "@/pages/AdminReviewsPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
@@ -175,7 +177,9 @@ const AppContent = () => {
         {/* Unified admin shell — sidebar + shared header + rotation ticker */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminHubPage />} />
+          <Route path="live" element={<AdminLiveViewPage />} />
           <Route path="accounting" element={<AdminAccountingPage />} />
+
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="cod" element={<DashboardCodPage />} />
           <Route path="checkouts" element={<AdminCheckoutsPage />} />
