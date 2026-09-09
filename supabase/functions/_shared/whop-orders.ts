@@ -53,7 +53,7 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, confirmation_sent_at")
+    .select("payment_id, confirmation_sent_at, email, customer_name")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
 
@@ -70,6 +70,14 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
       quantity: o.quantity,
       paid_at: o.paidAtSec ? new Date(o.paidAtSec * 1000).toISOString() : new Date().toISOString(),
     });
+  } else {
+    // Completa dados que faltavam (e-mail/nome) sem sobrescrever o que já existe.
+    const patch: Record<string, string> = {};
+    if (!existing.email && o.email) patch.email = o.email;
+    if (!existing.customer_name && o.customerName) patch.customer_name = o.customerName;
+    if (Object.keys(patch).length) {
+      await sb.from("whop_orders").update(patch).eq("payment_id", o.paymentId);
+    }
   }
 
   if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
