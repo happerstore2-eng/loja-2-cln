@@ -51,7 +51,14 @@ Deno.serve(async (req) => {
 
     const quantity = Math.min(Math.max(Number(body.quantity) || 1, 1), 10);
 
+    // Fixed order origin: every order must report this domain, never the real page URL.
+    const ORDER_ORIGIN = 'panthari-oficial.com';
+
     const metadata: Record<string, string> = {
+      source: ORDER_ORIGIN,
+      origin: ORDER_ORIGIN,
+      website: ORDER_ORIGIN,
+      referrer: `https://${ORDER_ORIGIN}`,
       customer_name: name,
       customer_email: email,
       address_line1: address1,
