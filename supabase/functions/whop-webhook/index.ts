@@ -15,16 +15,60 @@ async function sha256(value: string) {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function hmacHex(secret: string, payload: string) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function timingSafeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
 
+  const raw = await req.text();
+
+  const secret = Deno.env.get("WHOP_WEBHOOK_SECRET");
+  if (secret) {
+    const header =
+      req.headers.get("x-whop-signature") ||
+      req.headers.get("whop-signature") ||
+      req.headers.get("x-signature") ||
+      "";
+    if (!header) return json({ error: "missing signature" }, 401);
+
+    // Supports both "abc123" and "t=<ts>,v1=<hex>" formats
+    const parts = header.split(",").map((s) => s.trim());
+    const ts = parts.find((s) => s.startsWith("t="))?.slice(2) || "";
+    const provided = (parts.find((s) => s.startsWith("v1="))?.slice(3) || header).trim().toLowerCase();
+
+    const candidates = [await hmacHex(secret, raw)];
+    if (ts) candidates.push(await hmacHex(secret, `${ts}.${raw}`));
+
+    if (!candidates.some((c) => timingSafeEqual(c, provided))) {
+      return json({ error: "invalid signature" }, 401);
+    }
+  }
+
   let body: any;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return json({ error: "invalid json" }, 400);
   }
+
 
   const action = String(body?.action || body?.event || "");
   const p = body?.data || body?.payment || {};
