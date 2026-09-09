@@ -468,13 +468,6 @@ const Chanel25MiniWhopPage = () => {
               </p>
             </div>
 
-            <div className="bg-neutral-50 border border-black/10 rounded-2xl p-5 flex gap-3">
-              <Truck className="w-5 h-5 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold">Delivery</p>
-                <p className="text-sm text-muted-foreground">Order today · ships in 24h · tracked courier</p>
-              </div>
-            </div>
 
             <div className="space-y-4">
               <div>
