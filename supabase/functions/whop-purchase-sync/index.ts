@@ -2,6 +2,7 @@
 // Meta CAPI + TikTok Events API for any paid order not yet reported.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
+import { recordWhopOrder } from "../_shared/whop-orders.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -176,6 +177,22 @@ Deno.serve(async (req) => {
     });
 
     await sb.from("whop_events_sent").insert({ payment_id: paymentId, value, currency });
+
+    // Registra o pedido e dispara o e-mail de confirmação (uma única vez).
+    try {
+      await recordWhopOrder(sb, {
+        paymentId,
+        email: String(p.metadata?.customer_email || p.user_email || ""),
+        customerName: String(p.metadata?.customer_name || ""),
+        planId: String(p.plan_id || p.plan || ""),
+        amount: value,
+        currency,
+        quantity: qty,
+        paidAtSec: eventTime,
+      });
+    } catch (e) {
+      console.error("recordWhopOrder failed:", (e as Error).message);
+    }
     sent.push({ payment_id: paymentId, value, currency, results });
   }
 
