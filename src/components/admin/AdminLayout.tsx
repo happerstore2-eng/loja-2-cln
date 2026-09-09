@@ -49,7 +49,8 @@ export default function AdminLayout() {
             </div>
           </div>
         </SidebarProvider>
-      </div>
-    </AdminAuthGate>
+      </AdminAuthGate>
+    </div>
+
   );
 }
