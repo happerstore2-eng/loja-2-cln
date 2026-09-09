@@ -498,7 +498,10 @@ const Chanel25MiniWhopPage = () => {
               <div className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
                 {error && <p className="text-xs text-destructive">{error}</p>}
                 <div id="whop-embed">
-                  <p className="text-sm font-semibold mb-3">Payment details</p>
+                  <p className="text-sm font-semibold mb-1">Payment details</p>
+                  <p className="text-[11px] text-muted-foreground mb-3">
+                    We accept Visa and Mastercard only. American Express and Discover are not accepted.
+                  </p>
                   {sessionId ? (
                     <div
                       key={sessionId}
