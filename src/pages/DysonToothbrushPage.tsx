@@ -665,7 +665,7 @@ export default function DysonToothbrushPage() {
             <div className="space-y-6">
 
             {/* Order summary */}
-            <div className="bg-white/70 border border-black/10 rounded-2xl p-5">
+            <div className="bg-white border border-black/10 rounded-2xl p-5">
               <h2 className="text-2xl mb-5">Order summary</h2>
               <div className="flex gap-4">
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
@@ -726,7 +726,7 @@ export default function DysonToothbrushPage() {
             </div>
 
             {/* Delivery estimate */}
-            <div className="bg-[#EFE6D8] rounded-2xl p-5 flex gap-3">
+            <div className="bg-neutral-50 border border-black/10 rounded-2xl p-5 flex gap-3">
               <Truck className="w-5 h-5 mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm font-semibold">Delivery</p>
