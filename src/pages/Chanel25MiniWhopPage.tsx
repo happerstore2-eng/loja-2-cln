@@ -412,7 +412,7 @@ const Chanel25MiniWhopPage = () => {
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
               <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
-              <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-4 mx-auto mt-2 object-contain" />
+              
             </div>
           </div>
 
