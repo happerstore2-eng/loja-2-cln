@@ -131,6 +131,14 @@ const Chanel25MiniWhopPage = () => {
     };
   }, [formOpen, sessionId]);
 
+  // Show a loading skeleton for 2s while the Whop embed renders
+  useEffect(() => {
+    if (!sessionId) return;
+    setEmbedReady(false);
+    const t = setTimeout(() => setEmbedReady(true), 2000);
+    return () => clearTimeout(t);
+  }, [sessionId]);
+
   useEffect(() => {
     if (!sessionId) return;
     const id = "whop-checkout-loader";
