@@ -1,0 +1,23 @@
+/**
+ * Captures the ad-click identifiers (Facebook / TikTok) present on the page so
+ * server-side Purchase events can be attributed to the campaign that drove the sale.
+ */
+const cookie = (name: string) =>
+  document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1];
+
+export function getClickIds() {
+  const params = new URLSearchParams(window.location.search);
+
+  let fbc = cookie("_fbp") && cookie("_fbc") ? cookie("_fbc") : cookie("_fbc");
+  const fbclid = params.get("fbclid");
+  if (!fbc && fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+
+  const ttclid = params.get("ttclid") || cookie("ttclid") || undefined;
+
+  return {
+    fbc: fbc || undefined,
+    fbp: cookie("_fbp") || undefined,
+    ttclid,
+    ttp: cookie("_ttp") || undefined,
+  };
+}
