@@ -8,6 +8,7 @@
  */
 import type { ComponentType } from "react";
 import Index from "@/pages/Index.tsx";
+import HomeLegacyPage from "@/pages/HomeLegacyPage.tsx";
 import ProductPage from "@/pages/ProductPage.tsx";
 import PolicyPage from "@/pages/PolicyPage.tsx";
 import NikeMindPage from "@/pages/NikeMindPage.tsx";
@@ -76,6 +77,7 @@ export type AppRoute = AppRouteMeta & {
 
 const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], ComponentType> = {
   "/": Index,
+  "/home": HomeLegacyPage,
   "/product/:handle": ProductPage,
   "/policies/:slug": PolicyPage,
   "/nike-mind-001": MindHomePage,
