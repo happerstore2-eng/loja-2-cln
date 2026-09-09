@@ -169,8 +169,26 @@ export default function AdminShippingPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
+          <div className="rounded-lg border border-dashed p-4 space-y-2">
+            <p className="text-sm font-medium">Enviar arquivo (CSV / TXT)</p>
+            <p className="text-xs text-muted-foreground">
+              Cada linha precisa ter o e-mail do cliente ou o nº do pedido e o código de rastreio — a ordem das
+              colunas não importa. Pedidos que já têm rastreio são ignorados automaticamente.
+            </p>
+            <input
+              type="file"
+              accept=".csv,.txt,.tsv,text/csv,text/plain"
+              disabled={uploading}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (f) onFile(f);
+              }}
+              className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-foreground file:px-3 file:py-2 file:text-background file:text-sm"
+            />
+          </div>
           <p className="text-xs text-muted-foreground">
-            Uma linha por pedido: <code>email ou nº do pedido, código de rastreio</code>
+            Ou cole manualmente — uma linha por pedido: <code>email ou nº do pedido, código de rastreio</code>
           </p>
           <Textarea
             rows={6}
