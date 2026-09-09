@@ -6,6 +6,8 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { ensureInjected, getActivePixelsForPath, loadActivePixels, type ActivePixel } from "@/lib/pixelRegistry";
+import { logLiveEvent, type LiveEventName } from "@/lib/liveTrack";
+
 
 // Legacy export kept for any straggler imports.
 export const FB_PIXEL_ID = "";
@@ -98,9 +100,26 @@ const TT_EVENT_MAP: Record<string, TtEvent> = {
 };
 
 
+const LIVE_MAP: Record<string, LiveEventName> = {
+  PageView: "page_view",
+  ViewContent: "view_content",
+  AddToCart: "add_to_cart",
+  InitiateCheckout: "initiate_checkout",
+  Purchase: "purchase",
+};
+
 async function fire(eventName: keyof typeof FB_EVENT_MAP, data: Record<string, unknown> = {}) {
+  const live = LIVE_MAP[eventName];
+  if (live) {
+    void logLiveEvent(live, {
+      value: Number((data as any)?.value || 0),
+      currency: String((data as any)?.currency || "USD"),
+      product: (data as any)?.content_name ? String((data as any).content_name) : undefined,
+    });
+  }
   const pixels = await activePixels();
   for (const pixel of pixels) {
+
     ensureInjected(pixel);
     const eventId = genEventId();
     if (pixel.platform === "facebook" && typeof window.fbq === "function") {
