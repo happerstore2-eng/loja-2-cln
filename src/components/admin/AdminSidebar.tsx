@@ -2,14 +2,10 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Activity,
-
   Calculator,
   ShoppingBag,
-  CreditCard,
   Star,
   Radar,
-  Store,
-  BarChart3,
   Package,
   Building2,
   Boxes,
