@@ -499,9 +499,11 @@ const Chanel25MiniWhopPage = () => {
                 {error && <p className="text-xs text-destructive">{error}</p>}
                 <div id="whop-embed">
                   <p className="text-sm font-semibold mb-1">Payment details</p>
-                  <p className="text-[12px] font-semibold mb-3 rounded-lg border border-red-300 bg-red-50 text-red-700 px-3 py-2">
-                    Visa & Mastercard only — American Express and Discover cards will be declined.
-                  </p>
+                  <div className="flex items-center gap-2 mb-3">
+                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
+                    <span className="text-[11px] text-muted-foreground">Visa & Mastercard only</span>
+                  </div>
                   {sessionId ? (
                     <div
                       key={sessionId}
