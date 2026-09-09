@@ -640,6 +640,48 @@ export type Database = {
         }
         Relationships: []
       }
+      whop_attribution: {
+        Row: {
+          client_ip: string | null
+          created_at: string
+          email: string | null
+          fbc: string | null
+          fbp: string | null
+          id: string
+          plan_id: string | null
+          session_id: string | null
+          ttclid: string | null
+          ttp: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          client_ip?: string | null
+          created_at?: string
+          email?: string | null
+          fbc?: string | null
+          fbp?: string | null
+          id?: string
+          plan_id?: string | null
+          session_id?: string | null
+          ttclid?: string | null
+          ttp?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          client_ip?: string | null
+          created_at?: string
+          email?: string | null
+          fbc?: string | null
+          fbp?: string | null
+          id?: string
+          plan_id?: string | null
+          session_id?: string | null
+          ttclid?: string | null
+          ttp?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       whop_events_sent: {
         Row: {
           currency: string | null
