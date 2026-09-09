@@ -139,7 +139,7 @@ const AppContent = () => {
         <Route path="/chanel-25-mini-silver" element={<Chanel25MiniSilverPage />} />
         <Route path="/chanel-25-mini-burgundy" element={<Chanel25MiniBurgundyPage />} />
         <Route path="/chanel-25-mini-cart" element={<Chanel25MiniCartPage />} />
-        <Route path="/chanel-25-mini-whop" element={<Chanel25MiniWhopPage />} />
+        <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bags" element={<BagsCollectionPage />} />
         <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
         <Route path="/vomero" element={<VomeroPage />} />
@@ -167,7 +167,7 @@ const AppContent = () => {
         <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-boulogne" element={<LvBoulognePage />} />
         <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
-        <Route path="/dyson-toothbrush" element={<DysonToothbrushPage />} />
+        <Route path="/dy-whop" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
