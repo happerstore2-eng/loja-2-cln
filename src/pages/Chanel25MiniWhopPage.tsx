@@ -161,26 +161,7 @@ const Chanel25MiniWhopPage = () => {
 
 
 
-  useEffect(() => {
-    const purchased = { done: false };
-    const onMessage = (ev: MessageEvent) => {
-      if (typeof ev.origin === "string" && !ev.origin.includes("whop.com")) return;
-      const raw = typeof ev.data === "string" ? ev.data : JSON.stringify(ev.data ?? "");
-      if (!/complete|success|payment_succeeded|purchase/i.test(raw)) return;
-      if (purchased.done) return;
-      purchased.done = true;
-      trackPurchase({
-        value: PRICE,
-        currency: "USD",
-        numItems: 1,
-        contentIds: [WHOP_PLAN_ID],
-        contentName: PRODUCT_NAME,
-        orderId: sessionId ?? orderRef,
-      });
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [sessionId, orderRef]);
+  // Purchase is tracked server-side from the Whop webhook (whop-webhook edge function).
 
   return (
     <div className="min-h-screen bg-background text-foreground">
