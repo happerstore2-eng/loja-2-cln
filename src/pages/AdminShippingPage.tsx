@@ -62,23 +62,60 @@ export default function AdminShippingPage() {
     refresh();
   }, [refresh]);
 
-  const upload = useCallback(async () => {
-    if (!bulk.trim()) return;
-    setUploading(true);
-    try {
-      const res = await call({ action: "upload_tracking", text: bulk });
-      const okCount = (res.results || []).filter((r: any) => r.ok && r.emailed).length;
-      const failed = (res.results || []).filter((r: any) => !r.ok);
-      toast.success(`${okCount} e-mail(s) de rastreio enviado(s)`);
-      if (failed.length) toast.error(`${failed.length} linha(s) com problema: ${failed[0].reason}`);
-      setBulk("");
-      await refresh();
-    } catch (e: any) {
-      toast.error(e.message);
-    } finally {
-      setUploading(false);
-    }
-  }, [bulk, refresh]);
+  const submit = useCallback(
+    async (text: string) => {
+      if (!text.trim()) return;
+      setUploading(true);
+      try {
+        const res = await call({ action: "upload_tracking", text });
+        const results: any[] = res.results || [];
+        const sent = results.filter((r) => r.ok && r.emailed).length;
+        const skipped = results.filter((r) => r.ok && r.skipped).length;
+        const failed = results.filter((r) => !r.ok);
+        toast.success(`${sent} e-mail(s) enviado(s)${skipped ? ` · ${skipped} já tinham rastreio` : ""}`);
+        if (failed.length) toast.error(`${failed.length} linha(s) ignorada(s): ${failed[0].reason}`);
+        setBulk("");
+        await refresh();
+      } catch (e: any) {
+        toast.error(e.message);
+      } finally {
+        setUploading(false);
+      }
+    },
+    [refresh],
+  );
+
+  const upload = useCallback(() => submit(bulk), [submit, bulk]);
+
+  // Lê CSV/TXT e detecta sozinho a coluna do pedido e a do rastreio.
+  const onFile = useCallback(
+    async (file: File) => {
+      const raw = await file.text();
+      const lines: string[] = [];
+      for (const rowRaw of raw.split(/\r?\n/)) {
+        const row = rowRaw.trim();
+        if (!row) continue;
+        const cells = row
+          .split(/[,;\t]/)
+          .map((c) => c.trim().replace(/^"|"$/g, ""))
+          .filter(Boolean);
+        if (cells.length < 2) continue;
+        const key = cells.find(
+          (c) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) || /^pth-[a-z0-9]+$/i.test(c) || /^pay_/i.test(c),
+        );
+        if (!key) continue; // cabeçalho ou linha sem identificação
+        const code = cells.find((c) => c !== key && /^[a-z0-9-]{8,}$/i.test(c) && !c.includes("@"));
+        if (!code) continue;
+        lines.push(`${key},${code}`);
+      }
+      if (!lines.length) {
+        toast.error("Não encontrei pedidos e códigos nesse arquivo.");
+        return;
+      }
+      await submit(lines.join("\n"));
+    },
+    [submit],
+  );
 
   const sendOne = useCallback(
     async (o: WhopOrder) => {
@@ -132,8 +169,26 @@ export default function AdminShippingPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
+          <div className="rounded-lg border border-dashed p-4 space-y-2">
+            <p className="text-sm font-medium">Enviar arquivo (CSV / TXT)</p>
+            <p className="text-xs text-muted-foreground">
+              Cada linha precisa ter o e-mail do cliente ou o nº do pedido e o código de rastreio — a ordem das
+              colunas não importa. Pedidos que já têm rastreio são ignorados automaticamente.
+            </p>
+            <input
+              type="file"
+              accept=".csv,.txt,.tsv,text/csv,text/plain"
+              disabled={uploading}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (f) onFile(f);
+              }}
+              className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-foreground file:px-3 file:py-2 file:text-background file:text-sm"
+            />
+          </div>
           <p className="text-xs text-muted-foreground">
-            Uma linha por pedido: <code>email ou nº do pedido, código de rastreio</code>
+            Ou cole manualmente — uma linha por pedido: <code>email ou nº do pedido, código de rastreio</code>
           </p>
           <Textarea
             rows={6}
