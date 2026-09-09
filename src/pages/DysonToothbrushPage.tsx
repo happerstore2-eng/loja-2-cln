@@ -209,6 +209,7 @@ export default function DysonToothbrushPage() {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [embedReady, setEmbedReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",

@@ -79,6 +79,7 @@ const Chanel25MiniWhopPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [embedReady, setEmbedReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
