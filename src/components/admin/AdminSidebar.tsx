@@ -1,6 +1,8 @@
 import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
+  Activity,
+
   Calculator,
   ShoppingBag,
   CreditCard,
@@ -28,7 +30,9 @@ import {
 
 const NAV = [
   { title: "Overview", url: "/admin", icon: LayoutDashboard, exact: true },
+  { title: "Live View", url: "/admin/live", icon: Activity },
   { title: "Contabilidade", url: "/admin/accounting", icon: Calculator },
+
   { title: "Pedidos", url: "/admin/orders", icon: ShoppingBag },
   { title: "COD", url: "/admin/cod", icon: CreditCard },
   { title: "Produtos", url: "/admin/products", icon: Boxes },

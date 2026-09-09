@@ -218,6 +218,51 @@ export type Database = {
         }
         Relationships: []
       }
+      live_events: {
+        Row: {
+          city: string | null
+          country: string | null
+          created_at: string
+          currency: string
+          event: string
+          id: string
+          lat: number | null
+          lng: number | null
+          path: string | null
+          product: string | null
+          session_id: string
+          value: number
+        }
+        Insert: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          event: string
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          path?: string | null
+          product?: string | null
+          session_id: string
+          value?: number
+        }
+        Update: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          event?: string
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          path?: string | null
+          product?: string | null
+          session_id?: string
+          value?: number
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           created_at: string

@@ -709,7 +709,154 @@ Deno.serve(async (req) => {
       });
     }
 
+    // ==== Live View: visitantes ativos, eventos recentes e localizações ====
+    if (action === "live") {
+      const sinceIso = new Date(Date.now() - 30 * 60_000).toISOString();
+      const { data: rows, error } = await sb
+        .from("live_events")
+        .select("session_id,event,path,product,value,currency,country,city,lat,lng,created_at")
+        .gte("created_at", sinceIso)
+        .order("created_at", { ascending: false })
+        .limit(2000);
+      if (error) return json({ error: error.message }, 500);
+
+      const now = Date.now();
+      const all = rows || [];
+      const within = (mins: number) => all.filter((r) => now - new Date(r.created_at).getTime() <= mins * 60_000);
+      const last5 = within(5);
+      const last10 = within(10);
+
+      const activeSessions = new Set(last5.map((r) => r.session_id));
+      const locMap = new Map<string, { city: string; country: string; lat: number; lng: number; sessions: Set<string> }>();
+      for (const r of last5) {
+        if (r.lat == null || r.lng == null) continue;
+        const key = `${r.city}|${r.country}`;
+        const l = locMap.get(key) || { city: r.city || "?", country: r.country || "?", lat: Number(r.lat), lng: Number(r.lng), sessions: new Set<string>() };
+        l.sessions.add(r.session_id);
+        locMap.set(key, l);
+      }
+      const locations = [...locMap.values()]
+        .map((l) => ({ city: l.city, country: l.country, lat: l.lat, lng: l.lng, visitors: l.sessions.size }))
+        .sort((a, b) => b.visitors - a.visitors);
+
+      const count = (ev: string, list: typeof all) => list.filter((r) => r.event === ev).length;
+      const purchases10 = last10.filter((r) => r.event === "purchase");
+
+      return json({
+        ok: true,
+        visitors_now: activeSessions.size,
+        last_10min: {
+          page_views: count("page_view", last10),
+          product_views: count("view_content", last10),
+          add_to_cart: count("add_to_cart", last10),
+          checkouts: count("initiate_checkout", last10),
+          purchases: purchases10.length,
+          revenue: +purchases10.reduce((s, r) => s + Number(r.value || 0), 0).toFixed(2),
+        },
+        locations,
+        feed: all.slice(0, 40).map((r) => ({
+          event: r.event, path: r.path, product: r.product,
+          value: Number(r.value || 0), currency: r.currency,
+          city: r.city, country: r.country, lat: r.lat, lng: r.lng,
+          created_at: r.created_at,
+        })),
+      });
+    }
+
+    // ==== Faturamento e lucro por período (ontem, 3, 7, 15, 30 dias) ====
+    if (action === "periods") {
+      const nowShifted = shiftToTz(new Date());
+      const todayStartUtc = new Date(Date.UTC(
+        nowShifted.getUTCFullYear(), nowShifted.getUTCMonth(), nowShifted.getUTCDate(), 3, 0, 0,
+      ));
+      const dayStart = (offset: number) => new Date(todayStartUtc.getTime() - offset * 86_400_000);
+      const sinceIso = dayStart(30).toISOString();
+
+      const stores = await listStores();
+      const adminVariantMap = await loadAdminVariantMap(sb);
+      const { data: costRows } = await sb.from("product_costs").select("sku,cost,product_id");
+      const costByProductId = new Map<string, number>();
+      const costBySku = new Map<string, number>();
+      for (const c of costRows || []) {
+        if (c.product_id) costByProductId.set(String(c.product_id), Number(c.cost || 0));
+        if (c.sku && !String(c.sku).startsWith("product-")) costBySku.set(String(c.sku), Number(c.cost || 0));
+      }
+
+      type Row = { ts: number; revenue: number; cogs: number };
+      const rows: Row[] = [];
+      const errors: unknown[] = [];
+      for (const store of stores) {
+        try {
+          const orders = await fetchAllOrders(store, sinceIso);
+          for (const o of orders) {
+            if (o.cancelled_at) continue;
+            let cogs = 0;
+            for (const li of o.line_items || []) {
+              const sku = li.sku ? String(li.sku) : null;
+              const pid = accountingProductId(li, adminVariantMap);
+              const qty = Number(li.quantity || 0);
+              const unit = (pid && costByProductId.get(pid)) ?? (sku && costBySku.get(sku)) ?? 0;
+              cogs += Number(unit) * qty;
+            }
+            rows.push({ ts: new Date(o.created_at).getTime(), revenue: Number(o.total_price || 0), cogs });
+          }
+        } catch (e) {
+          errors.push({ store: store.id, error: String((e as Error).message) });
+        }
+      }
+
+      const { data: adRows } = await sb.from("ad_spend").select("date,end_date,amount");
+      const adsBetween = (startMs: number, endMs: number) => {
+        let total = 0;
+        for (const a of adRows || []) {
+          const s = new Date(String(a.date) + "T03:00:00Z").getTime();
+          const e = new Date(String(a.end_date || a.date) + "T03:00:00Z").getTime();
+          const days = Math.round((e - s) / 86_400_000) + 1;
+          const perDay = days > 0 ? Number(a.amount || 0) / days : 0;
+          for (let i = 0; i < days; i++) {
+            const d = s + i * 86_400_000;
+            if (d >= startMs && d < endMs) total += perDay;
+          }
+        }
+        return total;
+      };
+
+      const block = (label: string, startMs: number, endMs: number) => {
+        const list = rows.filter((r) => r.ts >= startMs && r.ts < endMs);
+        const revenue = list.reduce((s, r) => s + r.revenue, 0);
+        const cogs = list.reduce((s, r) => s + r.cogs, 0);
+        const ads = adsBetween(startMs, endMs);
+        const profit = revenue - cogs - ads;
+        return {
+          key: label,
+          revenue: +revenue.toFixed(2),
+          orders: list.length,
+          cogs: +cogs.toFixed(2),
+          ads: +ads.toFixed(2),
+          profit: +profit.toFixed(2),
+          margin: revenue > 0 ? +((profit / revenue) * 100).toFixed(1) : 0,
+          roas: ads > 0 ? +(revenue / ads).toFixed(2) : null,
+        };
+      };
+
+      const nowMs = Date.now();
+      const t0 = todayStartUtc.getTime();
+      return json({
+        ok: true,
+        periods: [
+          block("today", t0, nowMs),
+          block("yesterday", t0 - 86_400_000, t0),
+          block("3d", t0 - 2 * 86_400_000, nowMs),
+          block("7d", t0 - 6 * 86_400_000, nowMs),
+          block("15d", t0 - 14 * 86_400_000, nowMs),
+          block("30d", t0 - 29 * 86_400_000, nowMs),
+        ],
+        errors,
+      });
+    }
+
     return json({ error: "unknown action" }, 400);
+
   } catch (e) {
     console.error("[accounting-admin] error", e);
     return json({ error: String((e as Error).message || e) }, 500);
