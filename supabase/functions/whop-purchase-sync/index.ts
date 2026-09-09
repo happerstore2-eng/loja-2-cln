@@ -112,8 +112,12 @@ Deno.serve(async (req) => {
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+  const syncKey = Deno.env.get("WHOP_SYNC_KEY") || "";
   const provided = req.headers.get("x-internal-key") || "";
-  if (provided !== serviceKey && !(adminPwd && provided === adminPwd)) {
+  const ok = provided === serviceKey ||
+    (syncKey && provided === syncKey) ||
+    (adminPwd && provided === adminPwd);
+  if (!ok) {
     return json({ error: "unauthorized" }, 401);
   }
 
