@@ -1,7 +1,17 @@
 import { useEffect, useRef } from "react";
-import createGlobe from "cobe";
+import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from "d3-geo";
+import { feature } from "topojson-client";
+import land110m from "world-atlas/land-110m.json";
+import type { FeatureCollection, Geometry } from "geojson";
 
 export type GlobeMarker = { lat: number; lng: number; size: number };
+
+const LAND = feature(
+  land110m as never,
+  (land110m as never as { objects: { land: unknown } }).objects.land as never,
+) as unknown as FeatureCollection<Geometry>;
+
+const GRATICULE = geoGraticule10();
 
 export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -11,54 +21,113 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    let phi = 0;
-    let width = canvas.offsetWidth || canvas.clientWidth || 480;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    const onResize = () => {
-      width = canvas.offsetWidth || canvas.clientWidth || width;
+    let size = 0;
+    let rotation = 0;
+    let raf = 0;
+
+    const projection = geoOrthographic().clipAngle(90);
+    const path = geoPath(projection, ctx);
+
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const css = canvas.clientWidth || 480;
+      size = css;
+      canvas.width = Math.round(css * dpr);
+      canvas.height = Math.round(css * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", onResize);
-    const ro = new ResizeObserver(onResize);
+    resize();
+    const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    requestAnimationFrame(onResize);
 
-    const globe = createGlobe(canvas, ({
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
-      phi: 0,
-      theta: 0.25,
-      dark: 1,
-      diffuse: 1.6,
-      mapSamples: 26000,
-      mapBrightness: 9,
-      baseColor: [0.32, 0.42, 0.68],
-      markerColor: [0.35, 0.92, 0.6],
-      glowColor: [0.18, 0.24, 0.42],
+    const draw = (t: number) => {
+      raf = requestAnimationFrame(draw);
+      if (!size) return;
 
-      markers: markersRef.current.map((m) => ({ location: [m.lat, m.lng], size: m.size })),
-      onRender: (state: Record<string, unknown>) => {
-        phi += 0.0035;
-        state.phi = phi;
-        state.width = width * 2;
-        state.height = width * 2;
-        state.markers = markersRef.current.map((m) => ({ location: [m.lat, m.lng], size: m.size }));
-      },
-    }) as unknown as Parameters<typeof createGlobe>[1]);
+      const r = size / 2 - 6;
+      projection.scale(r).translate([size / 2, size / 2]).rotate([rotation, -12, 0]);
+      rotation = (rotation + 0.12) % 360;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Ocean sphere
+      ctx.beginPath();
+      path({ type: "Sphere" });
+      const ocean = ctx.createRadialGradient(
+        size * 0.38, size * 0.32, r * 0.1,
+        size / 2, size / 2, r,
+      );
+      ocean.addColorStop(0, "#1b2b52");
+      ocean.addColorStop(1, "#0a1226");
+      ctx.fillStyle = ocean;
+      ctx.fill();
+
+      // Graticule
+      ctx.beginPath();
+      path(GRATICULE);
+      ctx.strokeStyle = "rgba(120,160,220,0.13)";
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+
+      // Continents
+      ctx.beginPath();
+      path(LAND);
+      ctx.fillStyle = "#2f7d63";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(150,255,210,0.35)";
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      // Sphere outline + glow
+      ctx.beginPath();
+      path({ type: "Sphere" });
+      ctx.strokeStyle = "rgba(120,180,255,0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Markers (visitors)
+      const center = projection.rotate();
+      const centerCoords: [number, number] = [-center[0], -center[1]];
+      const pulse = (Math.sin(t / 420) + 1) / 2;
+
+      for (const m of markersRef.current) {
+        const coords: [number, number] = [m.lng, m.lat];
+        if (geoDistance(coords, centerCoords) > Math.PI / 2) continue;
+        const pt = projection(coords);
+        if (!pt) continue;
+        const [x, y] = pt;
+        const base = 2.5 + m.size * 40;
+
+        ctx.beginPath();
+        ctx.arc(x, y, base + pulse * base * 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(52,211,153,${0.28 * (1 - pulse)})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x, y, base, 0, Math.PI * 2);
+        ctx.fillStyle = "#34d399";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    };
+
+    raf = requestAnimationFrame(draw);
 
     return () => {
-      globe.destroy();
+      cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener("resize", onResize);
     };
-
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
       className="w-full aspect-square max-w-[560px] mx-auto"
-      style={{ contain: "layout paint size" }}
     />
   );
 }
