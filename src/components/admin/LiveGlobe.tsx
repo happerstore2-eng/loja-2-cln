@@ -48,8 +48,10 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
 
     return () => {
       globe.destroy();
+      ro.disconnect();
       window.removeEventListener("resize", onResize);
     };
+
   }, []);
 
   return (
