@@ -10,6 +10,7 @@ import {
   trackInitiateCheckout,
 } from "@/lib/fbPixel";
 import storeLogo from "@/assets/logo-black.png";
+import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -409,9 +410,7 @@ const Chanel25MiniWhopPage = () => {
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
               <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
-              <p className="mt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Secure Checkout · Order {orderRef}
-              </p>
+              <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-4 mx-auto mt-2 object-contain" />
             </div>
           </div>
 
@@ -421,8 +420,8 @@ const Chanel25MiniWhopPage = () => {
 
               <h2 className="text-2xl mb-5">Order summary</h2>
               <div className="flex gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
-                  <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-cover" />
+                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
+                  <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
                   <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#CFB178] text-black text-[11px] flex items-center justify-center">1</span>
                 </div>
                 <div className="flex-1">
@@ -433,7 +432,7 @@ const Chanel25MiniWhopPage = () => {
                       ${PRICE}.00
                     </p>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-1">1 Unit · Free CC Crystal Earrings</p>
+                  <p className="text-sm text-muted-foreground mt-1">1 Unit · Free Chanel Crystal Earrings</p>
                 </div>
               </div>
 
@@ -470,13 +469,6 @@ const Chanel25MiniWhopPage = () => {
               </p>
             </div>
 
-            <div className="bg-neutral-50 border border-black/10 rounded-2xl p-5 flex gap-3">
-              <Truck className="w-5 h-5 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold">Delivery</p>
-                <p className="text-sm text-muted-foreground">Order today · ships in 24h · tracked courier</p>
-              </div>
-            </div>
 
             <div className="space-y-4">
               <div>
