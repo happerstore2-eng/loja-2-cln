@@ -7,7 +7,9 @@ import { AdminAuthGate } from "./AdminAuthGate";
 
 const TITLES: Record<string, { title: string; sub?: string }> = {
   "/admin": { title: "Overview", sub: "Atalhos rápidos para todas as áreas." },
+  "/admin/live": { title: "Live View", sub: "Visitantes, carrinhos e vendas em tempo real." },
   "/admin/accounting": { title: "Contabilidade", sub: "Faturamento, COGS, ads, lucro por loja." },
+
   "/admin/orders": { title: "Pedidos", sub: "Pedidos recebidos via Shopify." },
   "/admin/cod": { title: "Dashboard COD", sub: "Pagamentos e conversão COD." },
   "/admin/checkouts": { title: "Checkouts", sub: "Slots de checkout e rotação automática." },
