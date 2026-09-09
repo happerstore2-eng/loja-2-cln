@@ -10,6 +10,7 @@ import {
   trackInitiateCheckout,
 } from "@/lib/fbPixel";
 import storeLogo from "@/assets/logo-black.png";
+import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
