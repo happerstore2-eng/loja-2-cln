@@ -1,326 +1,52 @@
-import { useEffect, useRef, useState } from "react";
-import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
-import { Link } from "react-router-dom";
-import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
-import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
-import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
-import { useLocaleStore } from "@/stores/localeStore";
-import { useLiveCurrency } from "@/hooks/useLiveCurrency";
-import { formatPrice } from "@/lib/currency";
-
-
-import hero from "@/assets/luxe-bag/hero-editorial.jpg";
-import bagBlack from "@/assets/luxe-bag/bag-black.jpg";
-import bagTan from "@/assets/luxe-bag/bag-tan.jpg";
-import bagIvory from "@/assets/luxe-bag/bag-ivory.jpg";
-import lifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
-import bannerCollection from "@/assets/luxe-bag/banner-collection.jpg";
-import ugc1 from "@/assets/luxe-bag/ugc-1.jpg";
-import ugc2 from "@/assets/luxe-bag/ugc-2.jpg";
-import ugc3 from "@/assets/luxe-bag/ugc-3.jpg";
-import ugc4 from "@/assets/luxe-bag/ugc-4.jpg";
-import ugc5 from "@/assets/luxe-bag/ugc-5.jpg";
-import ugc6 from "@/assets/luxe-bag/ugc-6.jpg";
-import chanelBag from "@/assets/chanel25black/image-223.png.asset.json";
-import chanelWhiteBag from "@/assets/chanel25white/bag-main.png.asset.json";
-import chanelSilverBag from "@/assets/chanel25silver/bag-main.png.asset.json";
-import chanelBurgundyBag from "@/assets/chanel25burgundy/bag-main.png.asset.json";
-import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
-
-import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
-import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
-import coachBag from "@/assets/coach-tabby/bag-main-grey.jpg";
-import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
-import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
-import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
-import bannerIconic from "@/assets/panthari-banners/banner-iconic.png.asset.json";
-import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
-
-
-/* ============================ CATEGORY TILES ============================ */
-const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
-  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
-  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
-];
-
-/* ============================ FEATURED BAGS ============================ */
-const BAGS: { name: string; brand: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
-  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
-  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
-  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
-  { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-heels-bag", key: "ysl-heels-bag", contain: true },
-];
-
-/* ============================ ADD TO CART BUTTON ============================ */
-const AddToCartButton = ({
-  productKey,
-  name,
-  image,
-  price,
-  compare,
-  className = "",
-  label = "Add to Cart",
-}: {
-  productKey: LuxuryProductKey;
-  name: string;
-  image: string;
-  price: number;
-  compare: number;
-  className?: string;
-  label?: string;
-}) => {
-  const addItem = useLuxuryCart((s) => s.addItem);
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addItem({ key: productKey, name, image, price, compare });
-  };
-  return (
-    <button
-      onClick={handleClick}
-      className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
-    >
-      <ShoppingBag className="w-3.5 h-3.5" />
-      {label}
-    </button>
-  );
-};
-
-
-
-/* ============================ UGC TESTIMONIAL CAROUSEL ============================ */
-const UGC = [
-  { img: ugc1, name: "Emily R.", city: "Verified Buyer", text: "The finish is impeccable. Better than bags I've paid ten times more for." },
-  { img: ugc2, name: "Sophia M.", city: "Verified Buyer", text: "I take mine everywhere. It has aged so gracefully." },
-  { img: ugc3, name: "Isabella G.", city: "Verified Buyer", text: "Elegant, understated, and beautifully made. Obsessed." },
-  { img: ugc4, name: "Chloe D.", city: "Verified Buyer", text: "Perfect proportions, gorgeous leather. Feels like a real investment piece." },
-  { img: ugc5, name: "Ava L.", city: "Verified Buyer", text: "Wore my clutch to a wedding — I got compliments all night." },
-  { img: ugc6, name: "Mia P.", city: "Verified Buyer", text: "The tote fits everything and still looks refined at the office." },
-];
-
-const UgcCarousel = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const scroll = (dir: 1 | -1) => {
-    ref.current?.scrollBy({ left: dir * (ref.current.clientWidth * 0.8), behavior: "smooth" });
-  };
-  return (
-    <div className="relative">
-      <div
-        ref={ref}
-        className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 lg:-mx-10 px-6 lg:px-10 pb-2"
-        style={{ scrollbarWidth: "none" }}
-      >
-        {UGC.map((u, i) => (
-          <figure
-            key={i}
-            className="snap-start shrink-0 w-[75%] sm:w-[45%] md:w-[32%] lg:w-[24%] bg-neutral-100"
-          >
-            <div className="aspect-[4/5] overflow-hidden">
-              <img src={u.img} alt={u.name} className="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <figcaption className="p-4">
-              <div className="flex mb-2">{[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-black text-black" />)}</div>
-              <p className="text-xs leading-relaxed mb-3">"{u.text}"</p>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">{u.name} · {u.city}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="flex justify-end gap-2 mt-6">
-        <button onClick={() => scroll(-1)} className="w-10 h-10 border border-black flex items-center justify-center hover:bg-black hover:text-white transition" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
-        <button onClick={() => scroll(1)} className="w-10 h-10 border border-black flex items-center justify-center hover:bg-black hover:text-white transition" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
-      </div>
-    </div>
-  );
-};
+import { Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 
 /* ============================ SERVICE PROMISES ============================ */
 const PROMISES = [
   { icon: Truck, title: "Complimentary Shipping", text: "Free worldwide delivery on every order." },
   { icon: RotateCcw, title: "30-Day Returns", text: "Free returns and exchanges, no questions asked." },
   { icon: ShieldCheck, title: "Secure Payment", text: "SSL-encrypted checkout with trusted providers." },
-  { icon: Sparkles, title: "Crafted With Care", text: "Made by hand in our European atelier." },
+  { icon: Sparkles, title: "Crafted With Care", text: "Made by hand in our atelier." },
 ];
 
 /* ============================ EDIT PILLARS ============================ */
 const EDIT = [
-  { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
+  { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one piece that finishes every look." },
   { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
   { title: "Timeless By Design", text: "Neutral palettes and clean lines — pieces made to outlive a season." },
 ];
 
-/* ============================ INDEX ============================ */
 const Index = () => {
-  const currency = useLiveCurrency();
-  const fmt = (usd: number) => formatPrice(usd, currency);
-  const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
-  useEffect(() => {
-    fetchAdminProductsAll().then(setAdminBags);
-  }, []);
-  const mergedBags = [
-    ...adminOnlyProducts(adminBags, BAGS).map((p) => ({
-      name: p.title,
-      brand: p.vendor || "Panthari",
-      tag: "New In",
-      price: p.price,
-      compare: p.compare_at ?? p.price,
-      image: p.images[0] || "",
-      href: `/shop/${p.handle}`,
-      key: `admin:${p.handle}` as LuxuryProductKey,
-      contain: true,
-      imageClass: undefined as string | undefined,
-    })),
-    ...applyAdminOverrides(BAGS, adminBags),
-  ];
   return (
     <div className="min-h-screen bg-white text-black">
-      <MaisonHeader />
+      <MaisonHeader staticNav />
 
-      <main>
+      <main className="bg-white">
         {/* HERO */}
-        <section className="relative">
-          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
-            <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
-          </Link>
+        <section className="container mx-auto px-6 lg:px-10 py-24 lg:py-36 text-center">
+          <p className="text-[10px] uppercase tracking-[0.5em] text-neutral-500 mb-5">Maison Panthari</p>
+          <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-6">Quiet luxury, made to last.</h1>
+          <p className="text-sm lg:text-base text-neutral-600 max-w-xl mx-auto leading-relaxed">
+            Considered design, honest materials and a calm palette. Everything we make is built to be worn for years, not seasons.
+          </p>
         </section>
 
-
-        {/* PROMO — GIFT */}
-        <section className="bg-black text-white">
-          <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
-            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> On Your Second Bag — Receive an Exclusive Gift
-            </span>
-          </div>
-        </section>
-
-
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
-
-        {/* CHANEL KIT + GIFT PROMO */}
-        <section className="bg-neutral-50">
-          <Link to="/chanel-25-mini" className="block">
-            <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className={`relative aspect-square ${BAG_SURFACE} overflow-hidden`}>
-                <img src={chanelKitBag.url} alt="Chanel 25 Mini + Free Earrings" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
-                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
-                  <Gift className="w-3 h-3" /> Free Gift Included
-                </span>
-              </div>
-              <div className="text-center md:text-left">
-                <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Exclusive Kit</p>
-                <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-4">Chanel 25 Mini + Gift</h2>
-                <p className="text-sm text-neutral-600 leading-relaxed mb-6 max-w-md md:max-w-none mx-auto">
-                  Order the iconic Chanel 25 Mini and receive a pair of signature earrings — complimentary with your kit.
-                </p>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
-                  <span className="font-medium text-2xl">{fmt(249)}</span>
-                  <span className="text-neutral-400 line-through">{fmt(6900)}</span>
-                </div>
-                <AddToCartButton
-                  productKey="chanel-25-mini-kit"
-                  name="CHANEL 25 Mini Bag"
-                  image={chanelKitBag.url}
-                  price={249}
-                  compare={6900}
-                  label="Add to Cart"
-                  className="px-9 py-4 text-[11px] tracking-[0.3em]"
-                />
-                <span className="sr-only">Shop the Kit</span>
-              </div>
-            </div>
-          </Link>
-        </section>
-
-        {/* YSL HEELS + HANDBAG KIT PROMO */}
-        <section className="bg-black text-white">
-          <Link to="/ysl-heels-bag" className="block">
-            <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="relative aspect-square bg-neutral-900 overflow-hidden order-1 md:order-2">
-                <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
-                <span className="absolute top-4 left-4 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-3 py-1.5 inline-flex items-center gap-1.5">
-                  <Gift className="w-3 h-3" /> Free Handbag Included
-                </span>
-              </div>
-              <div className="text-center md:text-left order-2 md:order-1">
-                <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-3">Exclusive Kit</p>
-                <h2 className="font-serif text-3xl lg:text-5xl tracking-tight mb-4">YSL Heels + Handbag</h2>
-                <p className="text-sm text-neutral-300 leading-relaxed mb-6 max-w-md md:max-w-none mx-auto">
-                  Step up in style with the signature monogram heels and receive the YSL Handbag 5 à 7 Black — complimentary with your kit.
-                </p>
-                <div className="flex items-center justify-center md:justify-start gap-3 mb-8">
-                  <span className="font-medium text-2xl">{fmt(349)}</span>
-                  <span className="text-neutral-500 line-through">{fmt(4900)}</span>
-                </div>
-                <span className="inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:bg-[#b89a63] transition">
-                  Shop the Kit <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </section>
-
-
-
-        {/* FEATURED BAGS */}
-        <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
-          <div className="flex items-end justify-between mb-6">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Edit</p>
-              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight">Featured Bags</h2>
-            </div>
-            <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
-              View All <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 mb-8 text-[11px] text-neutral-600">
-            <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>Add a second bag to your order and receive an exclusive gift.</span>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
-            {mergedBags.map((b) => (
-              <div key={b.name} className="group flex flex-col h-full">
-                <Link to={b.href} className="flex flex-col flex-1">
-                  <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
-                    <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
-                    <span className="absolute top-3 left-3 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">{b.tag}</span>
-                  </div>
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
-                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
-                  <div className="flex items-center gap-2 text-sm mb-3">
-                    <span className="font-medium">{fmt(b.price)}</span>
-                    <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
-                  </div>
-                </Link>
-                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full mt-auto" />
+        {/* PROMISES */}
+        <section className="border-t border-black/10">
+          <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 lg:grid-cols-4 gap-10">
+            {PROMISES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="text-center">
+                <Icon className="w-5 h-5 mx-auto mb-4" strokeWidth={1.2} />
+                <h3 className="text-[11px] uppercase tracking-[0.25em] mb-2">{title}</h3>
+                <p className="text-xs text-neutral-600 leading-relaxed">{text}</p>
               </div>
             ))}
           </div>
         </section>
 
-
-        {/* SPLIT — craft */}
-        <section id="craft">
-          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
-            <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
-          </Link>
-        </section>
-
         {/* THREE PILLARS */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="grid md:grid-cols-3 gap-10 md:gap-16">
+        <section className="border-t border-black/10">
+          <div className="container mx-auto px-6 lg:px-10 py-20 grid md:grid-cols-3 gap-10 md:gap-16">
             {EDIT.map((e) => (
               <div key={e.title}>
                 <div className="w-8 h-px bg-black mb-5" />
@@ -330,25 +56,10 @@ const Index = () => {
             ))}
           </div>
         </section>
-
-
-
-        {/* FINAL CTA */}
-        <section className="bg-black text-white">
-          <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
-            <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
-            <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
-            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </section>
       </main>
-      
-      <LuxuryInstagramSection />
-      <MaisonFooter />
-</div>
+
+      <MaisonFooter staticNav />
+    </div>
   );
 };
 
