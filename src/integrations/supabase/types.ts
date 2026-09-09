@@ -640,6 +640,27 @@ export type Database = {
         }
         Relationships: []
       }
+      whop_events_sent: {
+        Row: {
+          currency: string | null
+          payment_id: string
+          sent_at: string
+          value: number | null
+        }
+        Insert: {
+          currency?: string | null
+          payment_id: string
+          sent_at?: string
+          value?: number | null
+        }
+        Update: {
+          currency?: string | null
+          payment_id?: string
+          sent_at?: string
+          value?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
