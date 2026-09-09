@@ -153,6 +153,7 @@ async function shopifyFetchOrdersPage(store: Store, sinceIso: string, cursor?: s
 }
 
 async function fetchAllOrders(store: Store, sinceIso: string) {
+  if (store.kind === "whop") return await fetchWhopOrders(store.token, sinceIso);
   const all: any[] = [];
   let cursor: string | undefined = undefined;
   for (let i = 0; i < 10; i++) {
