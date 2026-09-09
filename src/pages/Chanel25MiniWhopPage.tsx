@@ -431,7 +431,7 @@ const Chanel25MiniWhopPage = () => {
                       ${PRICE}.00
                     </p>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-1">1 Unit · Free CC Crystal Earrings</p>
+                  <p className="text-sm text-muted-foreground mt-1">1 Unit · Free Chanel Crystal Earrings</p>
                 </div>
               </div>
 
