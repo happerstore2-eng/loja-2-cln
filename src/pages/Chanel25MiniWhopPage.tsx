@@ -389,22 +389,16 @@ const Chanel25MiniWhopPage = () => {
 
       {/* Full-screen Whop checkout */}
       {formOpen && (
-        <div className="fixed inset-0 z-[100] bg-[#F7F2EA] text-foreground overflow-y-auto">
-          <div className="sticky top-0 z-10 bg-[#F7F2EA]/95 backdrop-blur border-b border-black/10">
+        <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto">
+          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-5 py-4 relative">
-              <img src={storeLogo} alt="Panthari" className="h-7 mx-auto object-contain" />
-              <button
-                type="button"
-                onClick={() => setFormOpen(false)}
-                className="absolute right-5 top-1/2 -translate-y-1/2 text-xs uppercase tracking-wider text-muted-foreground"
-              >
-                Close
-              </button>
+              <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
               <p className="mt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 Secure Checkout · Order {orderRef}
               </p>
             </div>
           </div>
+
 
           <div className="max-w-xl mx-auto px-5 py-6 space-y-6">
             <div className="bg-white/70 border border-black/10 rounded-2xl p-5">
