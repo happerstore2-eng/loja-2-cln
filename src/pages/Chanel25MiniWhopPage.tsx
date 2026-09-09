@@ -8,7 +8,6 @@ import {
   trackViewContent,
   trackAddToCart,
   trackInitiateCheckout,
-  trackPurchase,
 } from "@/lib/fbPixel";
 import storeLogo from "@/assets/logo-black.png";
 import earrings from "@/assets/chanel25black/earrings.png";

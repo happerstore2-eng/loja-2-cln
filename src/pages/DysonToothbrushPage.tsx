@@ -7,7 +7,6 @@ import {
   trackAddToCart,
   trackInitiateCheckout,
   trackAddPaymentInfo,
-  trackPurchase,
 } from "@/lib/fbPixel";
 
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
