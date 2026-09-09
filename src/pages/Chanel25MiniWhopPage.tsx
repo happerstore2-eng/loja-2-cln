@@ -419,8 +419,8 @@ const Chanel25MiniWhopPage = () => {
 
               <h2 className="text-2xl mb-5">Order summary</h2>
               <div className="flex gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
-                  <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-cover" />
+                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
+                  <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
                   <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#CFB178] text-black text-[11px] flex items-center justify-center">1</span>
                 </div>
                 <div className="flex-1">
