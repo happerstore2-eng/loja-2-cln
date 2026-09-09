@@ -104,19 +104,26 @@ export async function applyTracking(
     order_number: string | null;
     email: string | null;
     customer_name: string | null;
+    tracking_code?: string | null;
     shipped_email_sent_at: string | null;
   },
   trackingCode: string,
 ) {
   const code = trackingCode.trim();
   const url = trackingUrlFor(code);
+
+  // Já tem rastreio ou e-mail já enviado -> não faz absolutamente nada.
+  if (order.tracking_code || order.shipped_email_sent_at) {
+    return { payment_id: order.payment_id, emailed: false, skipped: true, reason: "já possui rastreio" };
+  }
+
   await sb
     .from("whop_orders")
     .update({ tracking_code: code, tracking_url: url })
     .eq("payment_id", order.payment_id);
 
-  if (order.shipped_email_sent_at) {
-    return { payment_id: order.payment_id, emailed: false, reason: "already sent" };
+  if (!order.email) {
+    return { payment_id: order.payment_id, emailed: false, reason: "no email" };
   }
   if (!order.email) {
     return { payment_id: order.payment_id, emailed: false, reason: "no email" };
