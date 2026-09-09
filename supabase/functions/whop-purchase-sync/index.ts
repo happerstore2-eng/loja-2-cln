@@ -152,38 +152,24 @@ Deno.serve(async (req) => {
     const paymentId = String(p.id || "");
     if (!paymentId) continue;
 
-    const { data: exists } = await sb
-      .from("whop_events_sent")
-      .select("payment_id")
-      .eq("payment_id", paymentId)
-      .maybeSingle();
-    if (exists) continue;
-
     const value = Number(p.final_amount ?? p.subtotal ?? 0);
     const currency = String(p.currency || "usd").toUpperCase();
     const qty = Math.max(1, Number(p.metadata?.quantity || 1));
     const eventTime = Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000));
-
-    const results = await sendPurchase(sb, {
-      eventId: paymentId,
-      value,
-      currency,
-      qty,
-      productId: String(p.product || p.product_id || p.plan_id || ""),
-      email: String(p.metadata?.customer_email || p.user_email || ""),
-      eventTime,
-      sessionId: String(p.checkout_session_id || p.checkout_session || p.metadata?.session_id || ""),
-      planId: String(p.plan_id || p.plan || ""),
-    });
-
-    await sb.from("whop_events_sent").insert({ payment_id: paymentId, value, currency });
+    const email = String(
+      p.metadata?.customer_email || p.user_email || p.email || p.user?.email || "",
+    );
 
     // Registra o pedido e dispara o e-mail de confirmação (uma única vez).
     try {
       await recordWhopOrder(sb, {
         paymentId,
-        email: String(p.metadata?.customer_email || p.user_email || ""),
-        customerName: String(p.metadata?.customer_name || ""),
+        email,
+        customerName: String(
+          p.metadata?.customer_name ||
+            [p.billing_first_name, p.billing_last_name].filter(Boolean).join(" ") ||
+            p.shipping_address?.name || p.billing_address?.name || "",
+        ),
         planId: String(p.plan_id || p.plan || ""),
         amount: value,
         currency,
@@ -193,8 +179,31 @@ Deno.serve(async (req) => {
     } catch (e) {
       console.error("recordWhopOrder failed:", (e as Error).message);
     }
+
+    const { data: exists } = await sb
+      .from("whop_events_sent")
+      .select("payment_id")
+      .eq("payment_id", paymentId)
+      .maybeSingle();
+    if (exists) continue;
+
+    const results = await sendPurchase(sb, {
+      eventId: paymentId,
+      value,
+      currency,
+      qty,
+      productId: String(p.product || p.product_id || p.plan_id || ""),
+      email,
+      eventTime,
+      sessionId: String(p.checkout_session_id || p.checkout_session || p.metadata?.session_id || ""),
+      planId: String(p.plan_id || p.plan || ""),
+    });
+
+    await sb.from("whop_events_sent").insert({ payment_id: paymentId, value, currency });
+
     sent.push({ payment_id: paymentId, value, currency, results });
   }
+
 
   return json({ ok: true, checked: payments.length, sent });
 });

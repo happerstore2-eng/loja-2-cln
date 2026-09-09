@@ -68,7 +68,8 @@ Deno.serve(async (req) => {
           (o) =>
             String(o.payment_id).toLowerCase() === key ||
             String(o.order_number || "").toLowerCase() === key ||
-            String(o.email || "").toLowerCase() === key,
+            String(o.email || "").toLowerCase() === key ||
+            String(o.customer_name || "").trim().toLowerCase() === key,
         );
         if (!order) {
           results.push({ line, ok: false, reason: "pedido não encontrado" });
