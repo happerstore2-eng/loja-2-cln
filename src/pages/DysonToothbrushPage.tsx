@@ -650,9 +650,9 @@ export default function DysonToothbrushPage() {
 
       {/* Full-screen checkout */}
       {formOpen && (
-        <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto">
+        <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto animate-[fade-in_0.25s_ease-out]">
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
-            <div className="max-w-xl mx-auto px-5 py-4 relative">
+            <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
               <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
               <p className="mt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 Secure Checkout · Order {orderRef}
@@ -661,11 +661,12 @@ export default function DysonToothbrushPage() {
           </div>
 
 
-          <div className="max-w-xl mx-auto px-5 py-6 space-y-6">
-            <div className="space-y-6">
+          <div className="max-w-xl mx-auto px-4 sm:px-5 py-5 sm:py-6 space-y-5 animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
+            <div className="space-y-5">
 
             {/* Order summary */}
-            <div className="bg-white border border-black/10 rounded-2xl p-5">
+            <div className="bg-white border border-black/10 rounded-2xl p-4 sm:p-5">
+
               <h2 className="text-2xl mb-5">Order summary</h2>
               <div className="flex gap-4">
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
