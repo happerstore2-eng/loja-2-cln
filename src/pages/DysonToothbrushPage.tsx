@@ -784,8 +784,8 @@ export default function DysonToothbrushPage() {
 
               <div id="whop-embed" className="pt-4 border-t border-black/10">
                 <p className="text-sm font-semibold mb-1">Payment details</p>
-                <p className="text-[11px] text-muted-foreground mb-3">
-                  We accept Visa and Mastercard only. American Express and Discover are not accepted.
+                <p className="text-[12px] font-semibold mb-3 rounded-lg border border-red-300 bg-red-50 text-red-700 px-3 py-2">
+                  Visa & Mastercard only — American Express and Discover cards will be declined.
                 </p>
                 {sessionId ? (
                   <div
