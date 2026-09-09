@@ -70,6 +70,7 @@ import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminStoresPage from "@/pages/AdminStoresPage.tsx";
 import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
 import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
+import AdminShippingPage from "@/pages/AdminShippingPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
@@ -191,6 +192,7 @@ const AppContent = () => {
           <Route path="pixels" element={<AdminPixelsPage />} />
           <Route path="mastershop" element={<AdminMastershopPage />} />
           <Route path="cloaker" element={<AdminPageCloakPage />} />
+          <Route path="shipping" element={<AdminShippingPage />} />
         </Route>
         {/* Legacy /admin-* routes removed: access admin only via /admin */}
 

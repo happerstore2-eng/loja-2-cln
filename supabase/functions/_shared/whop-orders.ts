@@ -1,0 +1,140 @@
+// Shared helpers for Whop order records + transactional emails.
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+
+export const PLAN_PRODUCTS: Record<string, string> = {
+  plan_an0fVPTi0y1nw: "Dyson CameraJet AI Electric Toothbrush",
+  plan_srylKCRrb1OuP: "Mini Bag 25",
+};
+
+export function orderNumberFor(paymentId: string) {
+  const tail = paymentId.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase();
+  return `PTH-${tail || "000000"}`;
+}
+
+export function trackingUrlFor(code: string) {
+  return `https://www.17track.net/en/track?nums=${encodeURIComponent(code)}`;
+}
+
+export type WhopOrderInput = {
+  paymentId: string;
+  email: string;
+  customerName?: string;
+  planId?: string;
+  productName?: string;
+  amount: number;
+  currency: string;
+  quantity: number;
+  paidAtSec?: number;
+};
+
+async function sendEmail(
+  sb: SupabaseClient,
+  templateName: string,
+  recipientEmail: string,
+  idempotencyKey: string,
+  templateData: Record<string, unknown>,
+) {
+  const { error } = await sb.functions.invoke("send-transactional-email", {
+    body: { templateName, recipientEmail, idempotencyKey, templateData },
+  });
+  if (error) {
+    console.error(`email ${templateName} failed for ${recipientEmail}:`, error.message);
+    return false;
+  }
+  return true;
+}
+
+/** Records the paid Whop order and sends the order confirmation once. */
+export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
+  const orderNumber = orderNumberFor(o.paymentId);
+  const productName = o.productName ||
+    (o.planId ? PLAN_PRODUCTS[o.planId] : undefined) ||
+    "Panthari Order";
+
+  const { data: existing } = await sb
+    .from("whop_orders")
+    .select("payment_id, confirmation_sent_at")
+    .eq("payment_id", o.paymentId)
+    .maybeSingle();
+
+  if (!existing) {
+    await sb.from("whop_orders").insert({
+      payment_id: o.paymentId,
+      order_number: orderNumber,
+      email: o.email || null,
+      customer_name: o.customerName || null,
+      product_name: productName,
+      plan_id: o.planId || null,
+      amount: o.amount,
+      currency: o.currency,
+      quantity: o.quantity,
+      paid_at: o.paidAtSec ? new Date(o.paidAtSec * 1000).toISOString() : new Date().toISOString(),
+    });
+  }
+
+  if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
+
+  const ok = await sendEmail(sb, "order-confirmation", o.email, `whop-confirm-${o.paymentId}`, {
+    orderNumber,
+    customerName: o.customerName || undefined,
+    items: [{
+      name: productName,
+      quantity: o.quantity,
+      price: (o.amount / Math.max(1, o.quantity)).toFixed(2),
+    }],
+    total: o.amount.toFixed(2),
+    currency: o.currency,
+  });
+
+  if (ok) {
+    await sb
+      .from("whop_orders")
+      .update({ confirmation_sent_at: new Date().toISOString() })
+      .eq("payment_id", o.paymentId);
+  }
+
+  return { orderNumber, emailed: ok };
+}
+
+/** Saves a tracking code on an order and sends the "shipped" email once. */
+export async function applyTracking(
+  sb: SupabaseClient,
+  order: {
+    payment_id: string;
+    order_number: string | null;
+    email: string | null;
+    customer_name: string | null;
+    shipped_email_sent_at: string | null;
+  },
+  trackingCode: string,
+) {
+  const code = trackingCode.trim();
+  const url = trackingUrlFor(code);
+  await sb
+    .from("whop_orders")
+    .update({ tracking_code: code, tracking_url: url })
+    .eq("payment_id", order.payment_id);
+
+  if (order.shipped_email_sent_at) {
+    return { payment_id: order.payment_id, emailed: false, reason: "already sent" };
+  }
+  if (!order.email) {
+    return { payment_id: order.payment_id, emailed: false, reason: "no email" };
+  }
+
+  const ok = await sendEmail(sb, "order-shipped", order.email, `whop-shipped-${order.payment_id}-${code}`, {
+    orderNumber: order.order_number || orderNumberFor(order.payment_id),
+    customerName: order.customer_name || undefined,
+    trackingCode: code,
+    trackingUrl: url,
+  });
+
+  if (ok) {
+    await sb
+      .from("whop_orders")
+      .update({ shipped_email_sent_at: new Date().toISOString() })
+      .eq("payment_id", order.payment_id);
+  }
+
+  return { payment_id: order.payment_id, emailed: ok };
+}
