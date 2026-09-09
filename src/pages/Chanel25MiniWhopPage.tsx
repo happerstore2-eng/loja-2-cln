@@ -79,6 +79,7 @@ const Chanel25MiniWhopPage = () => {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [embedReady, setEmbedReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -129,6 +130,14 @@ const Chanel25MiniWhopPage = () => {
       cancelled = true;
     };
   }, [formOpen, sessionId]);
+
+  // Show a loading skeleton for 2s while the Whop embed renders
+  useEffect(() => {
+    if (!sessionId) return;
+    setEmbedReady(false);
+    const t = setTimeout(() => setEmbedReady(true), 2000);
+    return () => clearTimeout(t);
+  }, [sessionId]);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -484,18 +493,29 @@ const Chanel25MiniWhopPage = () => {
                   <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
                   <span className="text-[11px] text-muted-foreground">Visa & Mastercard only</span>
                 </div>
-                {sessionId ? (
+                {sessionId && (
                   <div
                     key={sessionId}
                     data-whop-checkout-plan-id={WHOP_PLAN_ID}
                     data-whop-checkout-session={sessionId}
                     data-whop-checkout-theme="light"
                     data-whop-checkout-hide-price="false"
-                    className="min-h-[600px] -mx-1"
+                    className={embedReady ? "min-h-[600px] -mx-1" : "h-0 overflow-hidden opacity-0"}
                   />
-                ) : (
-                  <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
-                    {loading ? "Loading secure payment form..." : "Preparing checkout..."}
+                )}
+                {(!sessionId || !embedReady) && (
+                  <div className="animate-fade-in space-y-3 py-2">
+                    <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
+                    <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
+                      <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
+                    </div>
+                    <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
+                    <div className="h-12 rounded-lg bg-black/[0.09] animate-pulse" />
+                    <p className="text-xs text-muted-foreground text-center pt-1">
+                      Loading secure payment form...
+                    </p>
                   </div>
                 )}
               </div>
