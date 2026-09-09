@@ -21,7 +21,7 @@ function cleanDomain(v: string | undefined): string {
   return (v || "").trim().replace(/^https?:?\/\//i, "").replace(/\/+$/, "");
 }
 
-type Store = { id: string; label: string; domain: string; token: string };
+type Store = { id: string; label: string; domain: string; token: string; kind?: "shopify" | "whop" };
 
 async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
