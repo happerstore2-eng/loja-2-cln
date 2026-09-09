@@ -468,43 +468,41 @@ const Chanel25MiniWhopPage = () => {
               </div>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               <div>
-                <h2 className="text-2xl">Payment · Order {orderRef}</h2>
+                <h2 className="text-xl sm:text-2xl">Payment</h2>
                 <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                   <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-black/10 p-5 space-y-5">
-                {error && <p className="text-xs text-destructive">{error}</p>}
-                <div id="whop-embed">
-                  <p className="text-sm font-semibold mb-1">Payment details</p>
-                  <div className="flex items-center gap-2 mb-3">
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-                    <span className="text-[11px] text-muted-foreground">Visa & Mastercard only</span>
-                  </div>
-                  {sessionId ? (
-                    <div
-                      key={sessionId}
-                      data-whop-checkout-plan-id={WHOP_PLAN_ID}
-                      data-whop-checkout-session={sessionId}
-                      data-whop-checkout-theme="light"
-                      data-whop-checkout-hide-price="false"
-                      className="min-h-[600px]"
-                    />
-                  ) : (
-                    <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
-                      {loading ? "Loading secure payment form..." : "Preparing checkout..."}
-                    </div>
-                  )}
+              {error && <p className="text-xs text-destructive">{error}</p>}
+              <div id="whop-embed">
+                <div className="flex items-center gap-2 mb-3">
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
+                  <span className="text-[11px] text-muted-foreground">Visa & Mastercard only</span>
                 </div>
-                <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
-                  <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
-                </p>
+                {sessionId ? (
+                  <div
+                    key={sessionId}
+                    data-whop-checkout-plan-id={WHOP_PLAN_ID}
+                    data-whop-checkout-session={sessionId}
+                    data-whop-checkout-theme="light"
+                    data-whop-checkout-hide-price="false"
+                    className="min-h-[600px] -mx-1"
+                  />
+                ) : (
+                  <div className="min-h-[220px] rounded-xl border border-dashed border-black/15 flex items-center justify-center text-sm text-muted-foreground">
+                    {loading ? "Loading secure payment form..." : "Preparing checkout..."}
+                  </div>
+                )}
               </div>
+              <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
+                <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
+              </p>
             </div>
+
           </div>
         </div>
       )}
