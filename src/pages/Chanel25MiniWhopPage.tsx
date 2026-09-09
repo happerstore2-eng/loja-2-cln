@@ -522,6 +522,8 @@ const Chanel25MiniWhopPage = () => {
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </div>
+            <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
+
             </div>
           </div>
 
