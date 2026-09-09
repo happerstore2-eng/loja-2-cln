@@ -81,6 +81,8 @@ const Chanel25MiniWhopPage = () => {
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [embedReady, setEmbedReady] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
@@ -415,59 +417,64 @@ const Chanel25MiniWhopPage = () => {
           </div>
 
 
-          <div className="max-w-xl mx-auto px-4 sm:px-5 py-5 sm:py-6 space-y-5 animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
-            <div className="bg-white border border-black/10 rounded-2xl p-4 sm:p-5">
-
-              <h2 className="text-2xl mb-5">Order summary</h2>
-              <div className="flex gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
-                  <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
-                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#CFB178] text-black text-[11px] flex items-center justify-center">1</span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex justify-between gap-3">
-                    <p className="text-sm font-medium leading-snug">{PRODUCT_NAME}</p>
-                    <p className="text-sm font-semibold whitespace-nowrap">
-                      <span className="text-muted-foreground line-through mr-1.5 font-normal">${COMPARE}.00</span>
-                      ${PRICE}.00
-                    </p>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-1">1 Unit · Free Chanel Crystal Earrings</p>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-5 border-t border-black/10">
-                <p className="flex items-center gap-2 text-sm">
-                  <Truck className="w-4 h-4" /> You've unlocked free shipping.
-                </p>
-                <div className="mt-3 h-1.5 rounded-full bg-black/10 overflow-hidden">
-                  <div className="h-full w-full bg-[#4A3728]" />
-                </div>
-              </div>
-
-              <div className="mt-5 pt-5 border-t border-black/10 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span>
-                    <span className="text-muted-foreground line-through mr-1.5">${COMPARE}.00</span>${PRICE}.00
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Shipping</span>
-                  <span>Free</span>
-                </div>
-              </div>
-              <div className="mt-4 pt-4 border-t border-black/10 flex justify-between items-center">
-                <span className="text-lg font-semibold">Total</span>
-                <span className="text-xl font-bold">
-                  <span className="text-sm font-normal text-muted-foreground line-through mr-1.5">${COMPARE}.00</span>${PRICE}.00
+          <div className="max-w-xl mx-auto animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
+            {/* Collapsed order summary bar */}
+            <div className="bg-[#f5f5f5] border-b border-black/10">
+              <button
+                type="button"
+                onClick={() => setSummaryOpen((v) => !v)}
+                className="w-full max-w-xl mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
+              >
+                <span className="flex items-center gap-1.5 text-sm">
+                  Order summary
+                  <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
                 </span>
-              </div>
+                <span className="text-right leading-tight">
+                  <span className="block text-xs text-muted-foreground line-through">${COMPARE}.00</span>
+                  <span className="block text-lg font-semibold">${PRICE}.00</span>
+                </span>
+              </button>
 
-              <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
-              </p>
+              {summaryOpen && (
+                <div className="px-4 sm:px-5 pb-4 animate-fade-in">
+                  <div className="flex gap-4">
+                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
+                      <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
+                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#CFB178] text-black text-[10px] flex items-center justify-center">1</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex justify-between gap-3">
+                        <p className="text-sm font-medium leading-snug">{PRODUCT_NAME}</p>
+                        <p className="text-sm font-semibold whitespace-nowrap">${PRICE}.00</p>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">1 Unit · Free Chanel Crystal Earrings</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Subtotal</span>
+                      <span>
+                        <span className="text-muted-foreground line-through mr-1.5">${COMPARE}.00</span>${PRICE}.00
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shipping</span>
+                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free</span>
+                    </div>
+                    <div className="flex justify-between pt-2 border-t border-black/10">
+                      <span className="font-semibold">Total</span>
+                      <span className="font-bold">${PRICE}.00</span>
+                    </div>
+                  </div>
+                  <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+                    <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
+                  </p>
+                </div>
+              )}
             </div>
+
+            <div className="px-4 sm:px-5 py-5 sm:py-6 space-y-5">
+
 
 
             <div className="space-y-4">
@@ -515,8 +522,9 @@ const Chanel25MiniWhopPage = () => {
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
             </div>
-
+            </div>
           </div>
+
         </div>
       )}
 
