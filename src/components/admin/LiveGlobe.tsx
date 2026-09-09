@@ -12,12 +12,15 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let phi = 0;
-    let width = canvas.offsetWidth;
+    let width = canvas.offsetWidth || canvas.clientWidth || 480;
 
     const onResize = () => {
-      width = canvas.offsetWidth;
+      width = canvas.offsetWidth || canvas.clientWidth || width;
     };
     window.addEventListener("resize", onResize);
+    const ro = new ResizeObserver(onResize);
+    ro.observe(canvas);
+    requestAnimationFrame(onResize);
 
     const globe = createGlobe(canvas, ({
       devicePixelRatio: 2,
@@ -26,12 +29,13 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
       phi: 0,
       theta: 0.25,
       dark: 1,
-      diffuse: 1.2,
-      mapSamples: 16000,
-      mapBrightness: 6,
-      baseColor: [0.25, 0.34, 0.55],
-      markerColor: [0.4, 0.85, 0.6],
-      glowColor: [0.15, 0.2, 0.35],
+      diffuse: 1.6,
+      mapSamples: 26000,
+      mapBrightness: 9,
+      baseColor: [0.32, 0.42, 0.68],
+      markerColor: [0.35, 0.92, 0.6],
+      glowColor: [0.18, 0.24, 0.42],
+
       markers: markersRef.current.map((m) => ({ location: [m.lat, m.lng], size: m.size })),
       onRender: (state: Record<string, unknown>) => {
         phi += 0.0035;
@@ -44,8 +48,10 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
 
     return () => {
       globe.destroy();
+      ro.disconnect();
       window.removeEventListener("resize", onResize);
     };
+
   }, []);
 
   return (
