@@ -83,11 +83,6 @@ export function AdminSidebar() {
                       {!collapsed && (
                         <span className="flex-1 truncate">{item.title}</span>
                       )}
-                      {!collapsed && item.soon && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground uppercase">
-                          soon
-                        </span>
-                      )}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
