@@ -2,14 +2,10 @@ import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Activity,
-
   Calculator,
   ShoppingBag,
-  CreditCard,
   Star,
   Radar,
-  Store,
-  BarChart3,
   Package,
   Building2,
   Boxes,
@@ -35,16 +31,13 @@ const NAV = [
   { title: "Contabilidade", url: "/admin/accounting", icon: Calculator },
 
   { title: "Pedidos", url: "/admin/orders", icon: ShoppingBag },
-  { title: "COD", url: "/admin/cod", icon: CreditCard },
   { title: "Produtos", url: "/admin/products", icon: Boxes },
   { title: "Checkouts", url: "/admin/checkouts", icon: Package },
   { title: "Lojas Shopify", url: "/admin/stores", icon: Building2 },
   { title: "Reviews", url: "/admin/reviews", icon: Star },
   { title: "Pixels", url: "/admin/pixels", icon: Radar },
-  { title: "Mastershop", url: "/admin/mastershop", icon: Store },
   { title: "E-mails & Rastreio", url: "/admin/shipping", icon: Truck },
   { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
-  { title: "Analytics", url: "/admin/analytics", icon: BarChart3, soon: true },
 ];
 
 export function AdminSidebar() {
@@ -89,11 +82,6 @@ export function AdminSidebar() {
                       <item.icon className="h-4 w-4 shrink-0" />
                       {!collapsed && (
                         <span className="flex-1 truncate">{item.title}</span>
-                      )}
-                      {!collapsed && item.soon && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground uppercase">
-                          soon
-                        </span>
                       )}
                     </NavLink>
                   </SidebarMenuButton>
