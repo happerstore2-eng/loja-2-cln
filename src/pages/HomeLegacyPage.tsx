@@ -11,6 +11,8 @@ import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
+import { whopHrefForKey } from "@/lib/whopBags";
+
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
