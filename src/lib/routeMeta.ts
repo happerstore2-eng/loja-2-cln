@@ -58,6 +58,8 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/revyve", label: "Revyve" },
   { path: "/refund-request", label: "Refund Request" },
   { path: "/thank-you", label: "Thank You (EN)" },
+  { path: "/account", label: "Customer Account" },
+  { path: "/reset-password", label: "Reset Password", hideFromPixelDashboard: true },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin", label: "Admin Hub", hideFromPixelDashboard: true },
   { path: "/admin-pixels", label: "Admin Pixels", hideFromPixelDashboard: true },
