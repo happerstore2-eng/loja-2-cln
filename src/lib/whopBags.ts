@@ -28,6 +28,10 @@ import tabbyMain from "@/assets/coach-tabby/bag-main.png.asset.json";
 import tabbySide from "@/assets/coach-tabby/bag-side.png.asset.json";
 import tabbyInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import tabbyDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
+import kitHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
+import kitShoe1 from "@/assets/ysl-heels/img-233.png.asset.json";
+import kitShoe2 from "@/assets/ysl-heels/img-234.png.asset.json";
+import kitShoe3 from "@/assets/ysl-heels/img-235.png.asset.json";
 
 export interface WhopBag {
   /** URL slug: /w/<slug> */
@@ -198,6 +202,25 @@ export const WHOP_BAGS: WhopBag[] = [
     compare: 249,
     images: [tabbyMain.url, tabbySide.url, tabbyInterior.url, tabbyDetail.url],
     planId: "plan_9a9lUyNCjDzwf",
+  },
+  {
+    slug: "heels-handbag-kit",
+    catalogKey: "ysl-heels-bag",
+    name: "Heels + Handbag Kit",
+    tagline: "Monogram-style heels with a complimentary matching handbag.",
+    description:
+      "Signature monogram-style heels paired with a complimentary matching handbag. Premium leather upper, cushioned insole and sculpted heel; the handbag features a magnetic flap and adjustable strap. Ships within 24 hours with tracking, 30-day returns.",
+    highlights: [
+      "Premium leather upper",
+      "Sculpted, walkable heel",
+      "Cushioned insole",
+      "Free matching handbag included",
+      "Ships within 24 hours",
+    ],
+    price: 349,
+    compare: 4900,
+    images: [kitHero.url, kitShoe1.url, kitShoe2.url, kitShoe3.url],
+    planId: "plan_IKiKZKgnx5xsD",
   },
 ];
 
