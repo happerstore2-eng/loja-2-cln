@@ -21,6 +21,7 @@ import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
 import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
 import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 import storeLogo from "@/assets/logo-black.png";
+import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
@@ -211,6 +212,7 @@ export default function DysonToothbrushPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [embedReady, setEmbedReady] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
