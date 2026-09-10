@@ -383,3 +383,24 @@ export const WHOP_BAGS: WhopBag[] = [
 export function getWhopBag(slug?: string): WhopBag | undefined {
   return WHOP_BAGS.find((b) => b.slug === slug);
 }
+
+/** Extra catalog keys used on the storefront that map to a Whop bag slug. */
+const KEY_ALIASES: Record<string, string> = {
+  "chanel-25-mini-kit": "chanel-25-mini",
+  "chanel-25-mini-white-kit": "chanel-25-mini-white",
+  "chanel-25-mini-silver-kit": "chanel-25-mini-silver",
+  "chanel-25-mini-burgundy-kit": "chanel-25-mini-burgundy",
+  "coach-tabby-20": "coach-tabby",
+};
+
+/**
+ * Resolves a storefront product key (or `admin:<handle>`) to its Whop
+ * checkout route, when that bag has a Whop plan linked.
+ */
+export function whopHrefForKey(key?: string): string | undefined {
+  if (!key) return undefined;
+  const raw = key.replace(/^admin:/, "");
+  const catalogKey = KEY_ALIASES[raw] || raw;
+  const bag = WHOP_BAGS.find((b) => b.catalogKey === catalogKey && b.planId);
+  return bag ? `/w/${bag.slug}` : undefined;
+}
