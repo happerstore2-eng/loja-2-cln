@@ -793,6 +793,21 @@ export type Database = {
           variants: Json
         }[]
       }
+      get_my_whop_orders: {
+        Args: never
+        Returns: {
+          amount: number
+          created_at: string
+          currency: string
+          order_number: string
+          paid_at: string
+          product_name: string
+          quantity: number
+          shipped_at: string
+          tracking_code: string
+          tracking_url: string
+        }[]
+      }
       get_order_tracking: {
         Args: { order_num: string }
         Returns: {
