@@ -38,6 +38,7 @@ import Chanel25MiniSilverPage from "@/pages/Chanel25MiniSilverPage.tsx";
 import Chanel25MiniBurgundyPage from "@/pages/Chanel25MiniBurgundyPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import Chanel25MiniWhopPage from "@/pages/Chanel25MiniWhopPage.tsx";
+import WhopBagPage from "@/pages/WhopBagPage.tsx";
 import BagsCollectionPage from "@/pages/BagsCollectionPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
@@ -112,6 +113,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/chanel-25-mini-burgundy": Chanel25MiniBurgundyPage,
   "/chanel-25-mini-cart": Chanel25MiniCartPage,
   "/ch-whop": Chanel25MiniWhopPage,
+  "/w/:slug": WhopBagPage,
   "/lv-neverfull-gm": LvNeverfullPage,
   "/lv-neverfull-noir": LvNeverfullNoirPage,
   "/lv-boulogne": LvBoulognePage,
