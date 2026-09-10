@@ -5,7 +5,7 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
-import { getWhopBag } from "@/lib/whopBags";
+import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
 import storeLogo from "@/assets/logo-black.png";
 import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
@@ -60,8 +60,8 @@ const WhopBagPage = () => {
 
   useEffect(() => {
     if (!bag) return;
-    document.title = `${bag.name} — Panthari`;
-    trackViewContent({ value: bag.price, currency: "USD", contentName: bag.name, contentId: planId ?? bag.slug });
+    document.title = `${bagDisplayName(bag)} — Panthari`;
+    trackViewContent({ value: bag.price, currency: "USD", contentName: bagDisplayName(bag), contentId: planId ?? bag.slug });
   }, [bag, planId]);
 
   useEffect(() => {
@@ -123,7 +123,9 @@ const WhopBagPage = () => {
 
   if (!bag) return <Navigate to="/" replace />;
 
-  const { name, price, compare, images, tagline, description, highlights } = bag;
+  const { price, compare, images, tagline, description, highlights } = bag;
+  const name = bagDisplayName(bag);
+  const brand = bagBrand(bag);
   void nameRef;
   void loading;
 
@@ -143,7 +145,7 @@ const WhopBagPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <MaisonHeader staticNav hideTopBar />
+      <MaisonHeader />
 
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
@@ -164,6 +166,7 @@ const WhopBagPage = () => {
         </div>
 
         <div className="flex flex-col">
+          {brand && <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-1.5">{brand}</p>}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">{name}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">{tagline}</p>
 
@@ -365,6 +368,9 @@ const WhopBagPage = () => {
                   <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                     <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
                   </p>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                    Limited stock: 1 unit per order. Want more bags? Just place another order.
+                  </p>
                 </div>
 
                 {error && <p className="text-xs text-destructive">{error}</p>}
@@ -411,7 +417,7 @@ const WhopBagPage = () => {
         </div>
       )}
 
-      <MaisonFooter staticNav />
+      <MaisonFooter />
     </div>
   );
 };
