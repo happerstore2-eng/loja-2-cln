@@ -32,6 +32,9 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
           <Text style={sectionTitle}>ORDER ITEMS</Text>
           {items.map((item, i) => (
             <Section key={i} style={itemRow}>
+              {item.image && (
+                <Img src={item.image} alt={item.name} width="120" height="auto" style={itemImage} />
+              )}
               <Text style={itemName}>{item.name}{item.variant ? ` — ${item.variant}` : ''}</Text>
               <Text style={itemDetail}>Qty: {item.quantity} · {currency} {item.price}</Text>
             </Section>
