@@ -131,7 +131,7 @@ const WhopBagPage = () => {
 
   const faqs = [
     { q: "What materials is it made of?", a: description },
-    { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days, with full tracking." },
+    { q: "How long does shipping take?", a: "Orders ship within 72 business hours. Standard delivery in 5–7 business days, with full tracking." },
     { q: "What is your return policy?", a: "Free 30-day returns. If you're not in love with it, send it back for a full refund." },
     { q: "Is my payment secure?", a: "Yes. Payment is processed on an encrypted, PCI-compliant checkout. We never see your card details." },
   ];
