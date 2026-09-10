@@ -398,9 +398,52 @@ const KEY_ALIASES: Record<string, string> = {
  * checkout route, when that bag has a Whop plan linked.
  */
 export function whopHrefForKey(key?: string): string | undefined {
+  const bag = whopBagForKey(key);
+  return bag ? `/w/${bag.slug}` : undefined;
+}
+
+/** Resolves a storefront product key (or `admin:<handle>`) to its Whop bag. */
+export function whopBagForKey(key?: string): WhopBag | undefined {
   if (!key) return undefined;
   const raw = key.replace(/^admin:/, "");
   const catalogKey = KEY_ALIASES[raw] || raw;
-  const bag = WHOP_BAGS.find((b) => b.catalogKey === catalogKey && b.planId);
-  return bag ? `/w/${bag.slug}` : undefined;
+  return WHOP_BAGS.find((b) => b.catalogKey === catalogKey && b.planId);
+}
+
+/**
+ * Storefront (branded) names. Only Whop itself uses the generic `name`;
+ * every page on our own site shows the real product name below.
+ */
+const DISPLAY: Record<string, { name: string; brand: string }> = {
+  "chanel-25-mini": { name: "Chanel 25 Mini - Black", brand: "Chanel" },
+  "chanel-25-mini-white": { name: "Chanel 25 Mini · White", brand: "Chanel" },
+  "chanel-25-mini-silver": { name: "Chanel 25 Mini · Silver", brand: "Chanel" },
+  "chanel-25-mini-burgundy": { name: "Chanel 25 Mini · Burgundy", brand: "Chanel" },
+  "lv-neverfull-gm": { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton" },
+  "lv-neverfull-noir": { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton" },
+  "lv-boulogne": { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton" },
+  "coach-tabby": { name: "Coach Tabby Shoulder 20", brand: "Coach" },
+  "ysl-heels-bag": { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent" },
+  "medium-le-city-bag-in-black-balenciaga": { name: "Balenciaga Medium Le City Bag in Black", brand: "Balenciaga" },
+  "celine-classique-triomphe-bag-in-natural-calfskin-leather": { name: "Celine Classique Triomphe Bag in Natural Calfskin Leather", brand: "Celine" },
+  "gucci-dionysus-super-mini-supreme-bag": { name: "Gucci Dionysus Super Mini Supreme Bag", brand: "Gucci" },
+  "gucci-ophidia-mini-bag": { name: "Gucci Ophidia Mini Bag", brand: "Gucci" },
+  "louis-vuitton-alma-bb-bag": { name: "Louis Vuitton Alma BB Bag", brand: "Louis Vuitton" },
+  "louis-vuitton-pochette-felicie": { name: "Louis Vuitton Pochette Félicie", brand: "Louis Vuitton" },
+  "mini-rowan-crossbody-bag-in-signature-canvas-coach": { name: "Coach Mini Rowan Crossbody Bag in Signature Canvas", brand: "Coach" },
+  "mini-ysl-vanity-bag-in-lambskin-leather": { name: "Mini YSL Vanity Bag in Lambskin Leather", brand: "Saint Laurent" },
+  "prada-bonnie-medium-suede-handbag": { name: "Prada Bonnie Medium Suede Handbag", brand: "Prada" },
+  "saint-laurent-le-37-leather-bucket-bag": { name: "Saint Laurent Le 37 Leather Bucket Bag", brand: "Saint Laurent" },
+  "saint-laurent-le-5-a-7-hobo-bag": { name: "Saint Laurent Le 5 À 7 Hobo Bag", brand: "Saint Laurent" },
+  "saint-laurent-le-5-a-7-hobo-bag-black": { name: "Saint Laurent Le 5 À 7 Hobo Bag - Black", brand: "Saint Laurent" },
+  "saint-laurent-medium-kate-shoulder-bag": { name: "Saint Laurent Medium Kate Shoulder Bag", brand: "Saint Laurent" },
+};
+
+/** Branded name shown on our storefront/checkout (Whop keeps the generic one). */
+export function bagDisplayName(bag: WhopBag): string {
+  return DISPLAY[bag.catalogKey]?.name ?? bag.name;
+}
+
+export function bagBrand(bag: WhopBag): string | undefined {
+  return DISPLAY[bag.catalogKey]?.brand;
 }

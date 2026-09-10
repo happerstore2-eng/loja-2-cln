@@ -26,13 +26,12 @@ export const TopBar = () => {
 
 /* ========== HEADER (Chanel-style) ========== */
 const NAV: { l: string; h: string; to?: string }[] = [
-  { l: "Home", h: "/", to: "/" },
-  { l: "Tracking", h: "/tracking", to: "/tracking" },
+  { l: "Home", h: "/home", to: "/home" },
   { l: "All Bags", h: "/bags", to: "/bags" },
-  { l: "New In", h: "/#featured" },
-  { l: "Handbags", h: "/bags", to: "/bags" },
-  { l: "Icons", h: "/chanel-25-mini-cart", to: "/chanel-25-mini-cart" },
-  { l: "Journal", h: "/#press" },
+  { l: "New In", h: "/bags", to: "/bags" },
+  { l: "Icons", h: "/w/mini-bag-25-black", to: "/w/mini-bag-25-black" },
+  { l: "Tracking", h: "/tracking", to: "/tracking" },
+  { l: "My Orders", h: "/account", to: "/account" },
   { l: "Contact", h: "/#footer" },
 ];
 
@@ -233,11 +232,11 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
         <div>
           <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
           <ul className="space-y-2.5 text-xs text-neutral-400">
-            <li><Link to="/chanel-25-mini" className="hover:text-white">Chanel 25 Mini</Link></li>
-            <li><a href="/#featured" className="hover:text-white">Featured Bags</a></li>
-            <li><a href="/#categories" className="hover:text-white">Categories</a></li>
-            <li><Link to="/chanel-25-mini" className="hover:text-white">New In</Link></li>
-            <li><Link to="/chanel-25-mini" className="hover:text-white">Icons</Link></li>
+            <li><Link to="/w/mini-bag-25-black" className="hover:text-white">Chanel 25 Mini</Link></li>
+            <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
+            <li><Link to="/home" className="hover:text-white">Featured Bags</Link></li>
+            <li><Link to="/bags" className="hover:text-white">New In</Link></li>
+            <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
           </ul>
         </div>
       )}
