@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Loader2, ArrowLeft } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
