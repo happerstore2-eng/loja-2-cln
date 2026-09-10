@@ -21,6 +21,7 @@ import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
 import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
 import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 import storeLogo from "@/assets/logo-black.png";
+import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
@@ -211,6 +212,7 @@ export default function DysonToothbrushPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [embedReady, setEmbedReady] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
@@ -665,88 +667,69 @@ export default function DysonToothbrushPage() {
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
               <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
-              <p className="mt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Secure Checkout · Order {orderRef}
-              </p>
             </div>
           </div>
 
-
-          <div className="max-w-xl mx-auto px-4 sm:px-5 py-5 sm:py-6 space-y-5 animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
-            <div className="space-y-5">
-
-            {/* Order summary */}
-            <div className="bg-white border border-black/10 rounded-2xl p-4 sm:p-5">
-
-              <h2 className="text-2xl mb-5">Order summary</h2>
-              <div className="flex gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
-                  <img src={GALLERY[0]} alt="Dyson CameraJet" className="w-full h-full object-cover" />
-                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#049006] text-white text-[11px] flex items-center justify-center">
-                    {qty}
-                  </span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex justify-between gap-3">
-                    <p className="text-sm font-medium leading-snug">Dyson CameraJet AI Electric Toothbrush</p>
-                    <p className="text-sm font-semibold whitespace-nowrap">
-                      <span className="text-muted-foreground line-through mr-1.5 font-normal">${COMPARE * qty}.00</span>
-                      ${total}.00
-                    </p>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-1">{bundle.label}</p>
-                  <p className="text-sm text-muted-foreground">
-                    <span className="line-through mr-1.5">${COMPARE}.00</span>${(total / qty).toFixed(2)} each
-                  </p>
-
-                </div>
-              </div>
-
-              <div className="mt-5 pt-5 border-t border-black/10">
-                <p className="flex items-center gap-2 text-sm">
-                  <Truck className="w-4 h-4" /> You've unlocked free shipping.
-                </p>
-                <div className="mt-3 h-1.5 rounded-full bg-black/10 overflow-hidden">
-                  <div className="h-full w-full bg-[#4A3728]" />
-                </div>
-              </div>
-
-              <div className="mt-5 pt-5 border-t border-black/10 space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span>
-                    <span className="text-muted-foreground line-through mr-1.5">${COMPARE * qty}.00</span>
-                    ${total}.00
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Shipping</span>
-                  <span>Free</span>
-                </div>
-              </div>
-              <div className="mt-4 pt-4 border-t border-black/10 flex justify-between items-center">
-                <span className="text-lg font-semibold">Total</span>
-                <span className="text-xl font-bold">
-                  <span className="text-sm font-normal text-muted-foreground line-through mr-1.5">${COMPARE * qty}.00</span>
-                  ${total}.00
+          <div className="max-w-xl mx-auto animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
+            {/* Collapsed order summary bar */}
+            <div className="bg-[#f5f5f5] border-b border-black/10">
+              <button
+                type="button"
+                onClick={() => setSummaryOpen((v) => !v)}
+                className="w-full max-w-xl mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
+              >
+                <span className="flex items-center gap-1.5 text-sm">
+                  Order summary
+                  <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
                 </span>
-              </div>
+                <span className="text-right leading-tight">
+                  <span className="block text-xs text-muted-foreground line-through">${COMPARE * qty}.00</span>
+                  <span className="block text-lg font-semibold">${total}.00</span>
+                </span>
+              </button>
 
-              <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-                <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
-              </p>
+              {summaryOpen && (
+                <div className="px-4 sm:px-5 pb-4 animate-fade-in">
+                  <div className="flex gap-4">
+                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
+                      <img src={GALLERY[0]} alt="Dyson CameraJet" className="w-full h-full object-contain p-1" />
+                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#049006] text-white text-[10px] flex items-center justify-center">
+                        {qty}
+                      </span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex justify-between gap-3">
+                        <p className="text-sm font-medium leading-snug">Dyson CameraJet AI Electric Toothbrush</p>
+                        <p className="text-sm font-semibold whitespace-nowrap">${total}.00</p>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">1 Unit · +2 exclusive gifts included</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Subtotal</span>
+                      <span>
+                        <span className="text-muted-foreground line-through mr-1.5">${COMPARE * qty}.00</span>${total}.00
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Shipping</span>
+                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free</span>
+                    </div>
+                    <div className="flex justify-between pt-2 border-t border-black/10">
+                      <span className="font-semibold">Total</span>
+                      <span className="font-bold">${total}.00</span>
+                    </div>
+                  </div>
+                  <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+                    <ShieldCheck className="w-4 h-4" /> Tracked express delivery · 30-day returns
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Delivery estimate */}
-            <div className="bg-neutral-50 border border-black/10 rounded-2xl p-5 flex gap-3">
-              <Truck className="w-5 h-5 mt-0.5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold">Delivery</p>
-                <p className="text-sm text-muted-foreground">Order today · ships in 24h · 3–5 business days by tracked courier</p>
+            <div className="px-4 sm:px-5 py-5 sm:py-6 space-y-5">
 
-              </div>
-            </div>
-            </div>
 
             {/* Payment column */}
             <div className="space-y-4">
@@ -797,6 +780,9 @@ export default function DysonToothbrushPage() {
             </p>
             </div>
 
+            <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
+
+            </div>
           </div>
 
         </div>

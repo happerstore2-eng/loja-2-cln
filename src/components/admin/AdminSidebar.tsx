@@ -37,6 +37,7 @@ const NAV = [
   { title: "Reviews", url: "/admin/reviews", icon: Star },
   { title: "Pixels", url: "/admin/pixels", icon: Radar },
   { title: "E-mails & Rastreio", url: "/admin/shipping", icon: Truck },
+  { title: "Quickdrop", url: "/admin/quickdrop", icon: Package },
   { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
 ];
 
