@@ -182,7 +182,8 @@ const Index = () => {
       imageClass: undefined as string | undefined,
     })),
     ...applyAdminOverrides(BAGS, adminBags),
-  ];
+  ].map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }));
+
   return (
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
