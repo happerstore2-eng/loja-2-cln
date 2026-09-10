@@ -95,11 +95,13 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
 
+  const info = productInfoForPlan(o.planId);
   const ok = await sendEmail(sb, "order-confirmation", o.email, `whop-confirm-${o.paymentId}`, {
     orderNumber,
     customerName: o.customerName || undefined,
     items: [{
-      name: productName,
+      name: info?.name || productName,
+      image: info?.image,
       quantity: o.quantity,
       price: (o.amount / Math.max(1, o.quantity)).toFixed(2),
     }],
