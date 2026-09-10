@@ -46,6 +46,11 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
         {trackingUrl && <Button style={button} href={trackingUrl}>Track Order</Button>}
         
         <Text style={text}>Next up: your order will be inspected and prepared for shipping. We'll send you an update as soon as it's on its way!</Text>
+
+        <Section style={ctaSection}>
+          <Button style={button} href={SHOP_URL}>Browse More Bags</Button>
+        </Section>
+
         <Text style={footer}>Team Panthari · pantharisports.com</Text>
       </Container>
     </Body>
