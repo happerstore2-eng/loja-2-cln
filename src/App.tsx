@@ -56,6 +56,8 @@ import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import ThankYouPage from "@/pages/ThankYouPage.tsx";
+import AccountPage from "@/pages/AccountPage.tsx";
+import ResetPasswordPage from "@/pages/ResetPasswordPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
@@ -174,6 +176,8 @@ const AppContent = () => {
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
         <Route path="/shop/:handle" element={<ShopProductPage />} />
