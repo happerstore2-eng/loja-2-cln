@@ -64,36 +64,31 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-heels-bag", key: "ysl-heels-bag", contain: true },
 ];
 
-/* ============================ ADD TO CART BUTTON ============================ */
-const AddToCartButton = ({
+/* ============================ SECURE CHECKOUT BUTTON ============================ */
+const CheckoutButton = ({
   productKey,
-  name,
-  image,
-  price,
-  compare,
+  href,
   className = "",
-  label = "Add to Cart",
+  label = "Secure Checkout",
 }: {
   productKey: LuxuryProductKey;
-  name: string;
-  image: string;
-  price: number;
-  compare: number;
+  href?: string;
   className?: string;
   label?: string;
 }) => {
-  const addItem = useLuxuryCart((s) => s.addItem);
+  const navigate = useNavigate();
+  const target = whopHrefForKey(productKey) ?? href ?? "/";
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem({ key: productKey, name, image, price, compare });
+    navigate(target);
   };
   return (
     <button
       onClick={handleClick}
       className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
     >
-      <ShoppingBag className="w-3.5 h-3.5" />
+      <Lock className="w-3.5 h-3.5" />
       {label}
     </button>
   );
