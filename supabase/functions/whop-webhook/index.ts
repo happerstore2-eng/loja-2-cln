@@ -84,8 +84,9 @@ Deno.serve(async (req) => {
   try {
     body = JSON.parse(raw);
   } catch {
-    return json({ error: "invalid json" }, 400);
+    return json({ ok: true, error: "invalid json" });
   }
+
 
 
   const action = String(body?.action || body?.event || "");
