@@ -38,7 +38,7 @@ function timingSafeEqual(a: string, b: string) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
+  if (req.method !== "POST") return json({ ok: true, ignored: req.method });
 
   const raw = await req.text();
 
