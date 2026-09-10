@@ -11,6 +11,8 @@ import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
+import { whopHrefForKey } from "@/lib/whopBags";
+
 
 
 import hero from "@/assets/luxe-bag/hero-editorial.jpg";
@@ -182,7 +184,8 @@ const Index = () => {
       imageClass: undefined as string | undefined,
     })),
     ...applyAdminOverrides(BAGS, adminBags),
-  ];
+  ].map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }));
+
   return (
     <div className="min-h-screen bg-white text-black">
       <MaisonHeader />
