@@ -6,10 +6,12 @@ import type { TemplateEntry } from './registry.ts'
 const SITE_NAME = 'Panthari'
 const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/public/email-assets/logo-black.png'
 
+const SHOP_URL = 'https://panthari-oficial.com/home'
+
 interface OrderConfirmationProps {
   orderNumber?: string
   customerName?: string
-  items?: Array<{ name: string; variant?: string; quantity: number; price: string }>
+  items?: Array<{ name: string; variant?: string; quantity: number; price: string; image?: string }>
   total?: string
   currency?: string
   trackingUrl?: string
@@ -30,6 +32,9 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
           <Text style={sectionTitle}>ORDER ITEMS</Text>
           {items.map((item, i) => (
             <Section key={i} style={itemRow}>
+              {item.image && (
+                <Img src={item.image} alt={item.name} width="120" height="auto" style={itemImage} />
+              )}
               <Text style={itemName}>{item.name}{item.variant ? ` — ${item.variant}` : ''}</Text>
               <Text style={itemDetail}>Qty: {item.quantity} · {currency} {item.price}</Text>
             </Section>
@@ -41,6 +46,11 @@ const OrderConfirmationEmail = ({ orderNumber = 'PTH-00000', customerName, items
         {trackingUrl && <Button style={button} href={trackingUrl}>Track Order</Button>}
         
         <Text style={text}>Next up: your order will be inspected and prepared for shipping. We'll send you an update as soon as it's on its way!</Text>
+
+        <Section style={ctaSection}>
+          <Button style={button} href={SHOP_URL}>Browse More Bags</Button>
+        </Section>
+
         <Text style={footer}>Team Panthari · pantharisports.com</Text>
       </Container>
     </Body>
@@ -55,10 +65,9 @@ export const template = {
     orderNumber: 'PTH-29481',
     customerName: 'John',
     items: [
-      { name: 'Nike Air Max 90', variant: 'Size 10', quantity: 1, price: '189.90' },
-      { name: 'Adidas Superstar', variant: 'Size 9', quantity: 1, price: '159.90' },
+      { name: 'Chanel 25 Mini - Black', quantity: 1, price: '249.00', image: 'https://panthari-oficial.com/__l5e/assets-v1/c9968419-487a-4921-933a-31343f9b1d7d/chanel25mini-black-nobg.png' },
     ],
-    total: '349.80',
+    total: '249.00',
     currency: 'USD',
     trackingUrl: 'https://pantharisports.com/tracking?order=PTH-29481',
   },
@@ -72,6 +81,8 @@ const text = { fontSize: '14px', color: '#55575d', lineHeight: '1.6', margin: '0
 const sectionTitle = { fontSize: '11px', fontWeight: 'bold' as const, color: '#000000', letterSpacing: '2px', margin: '0 0 12px', textTransform: 'uppercase' as const }
 const itemsSection = { backgroundColor: '#f9f9f9', borderRadius: '12px', padding: '20px', margin: '0 0 25px' }
 const itemRow = { margin: '0 0 10px' }
+const itemImage = { display: 'block', margin: '0 0 10px', borderRadius: '8px', backgroundColor: '#ffffff' }
+const ctaSection = { margin: '10px 0 0' }
 const itemName = { fontSize: '14px', fontWeight: '600' as const, color: '#000000', margin: '0 0 2px' }
 const itemDetail = { fontSize: '12px', color: '#888888', margin: '0' }
 const divider = { borderColor: '#e5e5e5', margin: '15px 0' }

@@ -1,11 +1,11 @@
 // Shared helpers for Whop order records + transactional emails.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { forwardOrderToQuickdrop } from "./quickdrop.ts";
+import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
 
-export const PLAN_PRODUCTS: Record<string, string> = {
-  plan_an0fVPTi0y1nw: "Dyson CameraJet AI Electric Toothbrush",
-  plan_srylKCRrb1OuP: "Mini Bag 25",
-};
+export const PLAN_PRODUCTS: Record<string, string> = Object.fromEntries(
+  Object.entries(PLAN_PRODUCT_INFO).map(([plan, info]) => [plan, info.name]),
+);
 
 export function orderNumberFor(paymentId: string) {
   const tail = paymentId.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase();
@@ -95,11 +95,13 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
 
+  const info = productInfoForPlan(o.planId);
   const ok = await sendEmail(sb, "order-confirmation", o.email, `whop-confirm-${o.paymentId}`, {
     orderNumber,
     customerName: o.customerName || undefined,
     items: [{
-      name: productName,
+      name: info?.name || productName,
+      image: info?.image,
       quantity: o.quantity,
       price: (o.amount / Math.max(1, o.quantity)).toFixed(2),
     }],
