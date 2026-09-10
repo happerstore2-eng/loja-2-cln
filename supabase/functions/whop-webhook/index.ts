@@ -167,6 +167,7 @@ Deno.serve(async (req) => {
       currency,
       quantity: qty,
       paidAtSec: Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000)),
+      shippingAddress: p.shipping_address || p.billing_address || null,
     });
   } catch (e) {
     console.error("recordWhopOrder failed:", (e as Error).message);
