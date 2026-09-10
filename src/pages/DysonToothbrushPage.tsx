@@ -780,6 +780,9 @@ export default function DysonToothbrushPage() {
             </p>
             </div>
 
+            <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
+
+            </div>
           </div>
 
         </div>
