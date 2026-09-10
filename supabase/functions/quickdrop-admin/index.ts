@@ -1,0 +1,102 @@
+// Admin: mapeamento de produtos e envio de pedidos para a Quickdrop.
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { forwardOrderToQuickdrop, quickdropCall } from "../_shared/quickdrop.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-admin-password",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), { status: s, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  try {
+    const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+    const provided = req.headers.get("x-admin-password") || "";
+    if (!adminPwd || provided !== adminPwd) return json({ error: "unauthorized" }, 401);
+
+    const body = await req.json().catch(() => ({}));
+    const action = String(body.action || "");
+
+    const sb = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+
+    if (action === "list") {
+      const [{ data: products }, { data: orders }] = await Promise.all([
+        sb.from("quickdrop_products").select("*").order("plan_id"),
+        sb
+          .from("whop_orders")
+          .select(
+            "payment_id, order_number, plan_id, product_name, customer_name, email, quantity, amount, currency, paid_at, shipping_address, quickdrop_order_no, quickdrop_sent_at, quickdrop_error",
+          )
+          .order("paid_at", { ascending: false })
+          .limit(200),
+      ]);
+      return json({ products: products || [], orders: orders || [], shopId: Deno.env.get("QUICKDROP_SHOP_ID") || "" });
+    }
+
+    if (action === "save_product") {
+      const planId = String(body.plan_id || "").trim();
+      if (!planId) return json({ error: "plan_id required" }, 400);
+      const { error } = await sb.from("quickdrop_products").upsert({
+        plan_id: planId,
+        product_name: String(body.product_name || ""),
+        sku: String(body.sku || "").trim(),
+        supplier_product_id: String(body.supplier_product_id || "").trim(),
+        supplier_variant_id: String(body.supplier_variant_id || "").trim() || null,
+        view_url: String(body.view_url || "").trim(),
+        quoted_price: Number(body.quoted_price || 0),
+      });
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
+    if (action === "delete_product") {
+      const planId = String(body.plan_id || "");
+      const { error } = await sb.from("quickdrop_products").delete().eq("plan_id", planId);
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
+    if (action === "send_order") {
+      const paymentId = String(body.payment_id || "");
+      if (!paymentId) return json({ error: "payment_id required" }, 400);
+      return json(await forwardOrderToQuickdrop(sb, paymentId, { force: Boolean(body.force) }));
+    }
+
+    if (action === "send_pending") {
+      const { data: pending } = await sb
+        .from("whop_orders")
+        .select("payment_id")
+        .is("quickdrop_order_no", null)
+        .limit(100);
+      const results = [];
+      for (const o of pending || []) {
+        results.push({ payment_id: o.payment_id, ...(await forwardOrderToQuickdrop(sb, o.payment_id)) });
+      }
+      return json({ results });
+    }
+
+    if (action === "test_connection") {
+      const res = await quickdropCall("/customopen/queryorder", {
+        ShopId: Deno.env.get("QUICKDROP_SHOP_ID") || "",
+        BeginOrderTime: new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19).replace("T", " "),
+        EndOrderTime: new Date(Date.now() + 864e5).toISOString().slice(0, 19).replace("T", " "),
+        PageIndex: 1,
+        PageSize: 1,
+      });
+      return json({ ok: !res.HasError, message: res.Message });
+    }
+
+    return json({ error: "unknown action" }, 400);
+  } catch (e) {
+    console.error(e);
+    return json({ error: String((e as Error).message) }, 500);
+  }
+});
