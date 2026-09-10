@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
-import { Link } from "react-router-dom";
-import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Gift, Loader2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Lock, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
@@ -64,36 +64,31 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-heels-bag", key: "ysl-heels-bag", contain: true },
 ];
 
-/* ============================ ADD TO CART BUTTON ============================ */
-const AddToCartButton = ({
+/* ============================ SECURE CHECKOUT BUTTON ============================ */
+const CheckoutButton = ({
   productKey,
-  name,
-  image,
-  price,
-  compare,
+  href,
   className = "",
-  label = "Add to Cart",
+  label = "Secure Checkout",
 }: {
   productKey: LuxuryProductKey;
-  name: string;
-  image: string;
-  price: number;
-  compare: number;
+  href?: string;
   className?: string;
   label?: string;
 }) => {
-  const addItem = useLuxuryCart((s) => s.addItem);
+  const navigate = useNavigate();
+  const target = whopHrefForKey(productKey) ?? href ?? "/";
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem({ key: productKey, name, image, price, compare });
+    navigate(target);
   };
   return (
     <button
       onClick={handleClick}
       className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
     >
-      <ShoppingBag className="w-3.5 h-3.5" />
+      <Lock className="w-3.5 h-3.5" />
       {label}
     </button>
   );
@@ -232,13 +227,9 @@ const Index = () => {
                   <span className="font-medium text-2xl">{fmt(249)}</span>
                   <span className="text-neutral-400 line-through">{fmt(6900)}</span>
                 </div>
-                <AddToCartButton
+                <CheckoutButton
                   productKey="chanel-25-mini-kit"
-                  name="CHANEL 25 Mini Bag"
-                  image={chanelKitBag.url}
-                  price={249}
-                  compare={6900}
-                  label="Add to Cart"
+                  href="/chanel-25-mini"
                   className="px-9 py-4 text-[11px] tracking-[0.3em]"
                 />
                 <span className="sr-only">Shop the Kit</span>
@@ -307,7 +298,7 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full mt-auto" />
+                <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
               </div>
             ))}
           </div>
