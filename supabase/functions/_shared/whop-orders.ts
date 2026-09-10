@@ -1,11 +1,11 @@
 // Shared helpers for Whop order records + transactional emails.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { forwardOrderToQuickdrop } from "./quickdrop.ts";
+import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
 
-export const PLAN_PRODUCTS: Record<string, string> = {
-  plan_an0fVPTi0y1nw: "Dyson CameraJet AI Electric Toothbrush",
-  plan_srylKCRrb1OuP: "Mini Bag 25",
-};
+export const PLAN_PRODUCTS: Record<string, string> = Object.fromEntries(
+  Object.entries(PLAN_PRODUCT_INFO).map(([plan, info]) => [plan, info.name]),
+);
 
 export function orderNumberFor(paymentId: string) {
   const tail = paymentId.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase();
