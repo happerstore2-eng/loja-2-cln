@@ -203,6 +203,25 @@ export const WHOP_BAGS: WhopBag[] = [
     images: [tabbyMain.url, tabbySide.url, tabbyInterior.url, tabbyDetail.url],
     planId: "plan_9a9lUyNCjDzwf",
   },
+  {
+    slug: "heels-handbag-kit",
+    catalogKey: "ysl-heels-bag",
+    name: "Heels + Handbag Kit",
+    tagline: "Monogram-style heels with a complimentary matching handbag.",
+    description:
+      "Signature monogram-style heels paired with a complimentary matching handbag. Premium leather upper, cushioned insole and sculpted heel; the handbag features a magnetic flap and adjustable strap. Ships within 24 hours with tracking, 30-day returns.",
+    highlights: [
+      "Premium leather upper",
+      "Sculpted, walkable heel",
+      "Cushioned insole",
+      "Free matching handbag included",
+      "Ships within 24 hours",
+    ],
+    price: 349,
+    compare: 4900,
+    images: [kitHero.url, kitShoe1.url, kitShoe2.url, kitShoe3.url],
+    planId: "plan_IKiKZKgnx5xsD",
+  },
 ];
 
 export function getWhopBag(slug?: string): WhopBag | undefined {
