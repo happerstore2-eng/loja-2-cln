@@ -114,6 +114,13 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
       .from("whop_orders")
       .update({ confirmation_sent_at: new Date().toISOString() })
       .eq("payment_id", o.paymentId);
+
+    // "Pedido em preparação" (prazo de 2 dias úteis) — enviado uma única vez,
+    // logo após a confirmação, com a mesma trava de idempotência.
+    await sendEmail(sb, "order-processing", o.email, `whop-processing-${o.paymentId}`, {
+      orderNumber,
+      customerName: o.customerName || undefined,
+    });
   }
 
   return { orderNumber, emailed: ok };
@@ -154,6 +161,7 @@ export async function applyTracking(
     customerName: order.customer_name || undefined,
     trackingCode: code,
     trackingUrl: url,
+    siteTrackingUrl: `https://panthari-oficial.com/tracking?nums=${encodeURIComponent(code)}`,
   });
 
   if (ok) {
