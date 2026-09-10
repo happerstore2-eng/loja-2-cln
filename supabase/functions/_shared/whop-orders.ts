@@ -1,5 +1,6 @@
 // Shared helpers for Whop order records + transactional emails.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { forwardOrderToQuickdrop } from "./quickdrop.ts";
 
 export const PLAN_PRODUCTS: Record<string, string> = {
   plan_an0fVPTi0y1nw: "Dyson CameraJet AI Electric Toothbrush",
