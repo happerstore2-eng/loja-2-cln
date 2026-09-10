@@ -26,6 +26,7 @@ export type WhopOrderInput = {
   currency: string;
   quantity: number;
   paidAtSec?: number;
+  shippingAddress?: Record<string, unknown> | null;
 };
 
 async function sendEmail(
