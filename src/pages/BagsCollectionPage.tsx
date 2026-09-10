@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { ShoppingBag, Gift, ArrowRight } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Lock, Gift, ArrowRight } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import collectionHeroBanner from "@/assets/collection-hero-banner-v2.png.asset.json";
@@ -10,6 +10,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
+import { whopHrefForKey } from "@/lib/whopBags";
 
 
 const EXCLUDED_BAG_KEYS = new Set([
@@ -29,6 +30,8 @@ const EDIT = [
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
+  void addItem;
+  const navigate = useNavigate();
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
   const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
@@ -53,7 +56,8 @@ const BagsCollectionPage = () => {
     if (isChanelA && !isChanelB) return -1;
     if (!isChanelA && isChanelB) return 1;
     return a.name.localeCompare(b.name);
-  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name));
+  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name))
+    .map((b) => ({ ...b, href: whopHrefForKey(String(b.key)) ?? b.href }));
 
 
   return (
@@ -114,12 +118,12 @@ const BagsCollectionPage = () => {
                 <button
                   onClick={(e) => {
                     e.preventDefault();
-                    addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare });
+                    navigate(b.href);
                   }}
                   className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  Add to Cart
+                  <Lock className="w-3.5 h-3.5" />
+                  Secure Checkout
                 </button>
               </div>
             ))}

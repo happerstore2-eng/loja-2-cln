@@ -7,6 +7,7 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { fetchAdminProductByHandle, type AdminProduct } from "@/lib/adminProducts";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { whopHrefForKey } from "@/lib/whopBags";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
@@ -102,6 +103,9 @@ export default function ShopProductPage() {
       </div>
     );
   }
+
+  const whopHref = product ? whopHrefForKey(`admin:${product.handle}`) : undefined;
+  if (product && whopHref) return <Navigate to={whopHref} replace />;
 
   if (!product) {
     return (
