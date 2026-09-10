@@ -298,7 +298,7 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                <AddToCartButton productKey={b.key} name={b.name} image={b.image} price={b.price} compare={b.compare} className="w-full mt-auto" />
+                <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
               </div>
             ))}
           </div>
