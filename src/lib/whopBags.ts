@@ -83,6 +83,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 249,
     compare: 6900,
     images: [chanelWhite.url, chanelWhite2.url, chanelWhite3.url, chanelWhite4.url],
+    planId: "plan_RW86XxPdhXSKS",
   },
   {
     slug: "mini-bag-25-silver",
@@ -101,6 +102,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 249,
     compare: 6900,
     images: [chanelSilver.url, chanelSilver2.url, chanelSilver3.url],
+    planId: "plan_3271NXAJvpW35",
   },
   {
     slug: "mini-bag-25-burgundy",
@@ -119,6 +121,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 249,
     compare: 6900,
     images: [chanelBurgundy.url, chanelBurgundy2.url, chanelBurgundy3.url, chanelBurgundy4.url],
+    planId: "plan_qcgq1EKEEpWPY",
   },
   {
     slug: "classic-tote-gm-beige",
@@ -137,6 +140,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 210,
     compare: 1100,
     images: [lvMain.url, lvSide.url, lvInterior.url, lvModel.url],
+    planId: "plan_h3x6Hb747ymkt",
   },
   {
     slug: "classic-tote-mm-noir",
@@ -155,6 +159,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 280,
     compare: 3800,
     images: [noirMain.url, noirFront.url, noirInterior.url, noirDetail.url],
+    planId: "plan_LRCWQ7BxvfVi0",
   },
   {
     slug: "monogram-shoulder-bag",
@@ -173,6 +178,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 190,
     compare: 1875,
     images: [boulogneMain.url, boulogneFront.url, boulogneSide.url, boulogneInterior.url],
+    planId: "plan_Yyq85PLl6nyj8",
   },
   {
     slug: "shoulder-bag-20",
@@ -191,6 +197,7 @@ export const WHOP_BAGS: WhopBag[] = [
     price: 129,
     compare: 249,
     images: [tabbyMain.url, tabbySide.url, tabbyInterior.url, tabbyDetail.url],
+    planId: "plan_9a9lUyNCjDzwf",
   },
 ];
 
