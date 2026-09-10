@@ -44,25 +44,41 @@ Deno.serve(async (req) => {
 
   const secret = Deno.env.get("WHOP_WEBHOOK_SECRET");
   if (secret) {
-    const header =
-      req.headers.get("x-whop-signature") ||
-      req.headers.get("whop-signature") ||
-      req.headers.get("x-signature") ||
-      "";
-    if (!header) return json({ error: "missing signature" }, 401);
+    // Aceita qualquer cabeçalho de assinatura enviado pela Whop.
+    let header = "";
+    const headerNames: string[] = [];
+    for (const [k, v] of req.headers) {
+      headerNames.push(k);
+      if (!header && /signature/i.test(k)) header = v;
+    }
 
-    // Supports both "abc123" and "t=<ts>,v1=<hex>" formats
+    // Suporta "abc123", "t=<ts>,v1=<hex>" e valores em base64.
     const parts = header.split(",").map((s) => s.trim());
     const ts = parts.find((s) => s.startsWith("t="))?.slice(2) || "";
-    const provided = (parts.find((s) => s.startsWith("v1="))?.slice(3) || header).trim().toLowerCase();
+    const provided = (parts.find((s) => s.startsWith("v1="))?.slice(3) || header).trim();
+    const providedHex = provided.toLowerCase();
+    let providedFromB64 = "";
+    try {
+      const bin = atob(provided.replace(/-/g, "+").replace(/_/g, "/"));
+      providedFromB64 = Array.from(bin, (c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+    } catch { /* não é base64 */ }
 
     const candidates = [await hmacHex(secret, raw)];
     if (ts) candidates.push(await hmacHex(secret, `${ts}.${raw}`));
 
-    if (!candidates.some((c) => timingSafeEqual(c, provided))) {
-      return json({ error: "invalid signature" }, 401);
+    const valid = Boolean(provided) &&
+      candidates.some((c) => timingSafeEqual(c, providedHex) || timingSafeEqual(c, providedFromB64));
+
+    if (!valid) {
+      // Nunca devolve erro: a Whop desativa o webhook após respostas não-2xx.
+      console.error("whop-webhook: assinatura não confere", {
+        headers: headerNames,
+        signaturePreview: provided.slice(0, 12),
+      });
+      return json({ ok: true, unverified: true });
     }
   }
+
 
   let body: any;
   try {
