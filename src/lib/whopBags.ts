@@ -28,6 +28,10 @@ import tabbyMain from "@/assets/coach-tabby/bag-main.png.asset.json";
 import tabbySide from "@/assets/coach-tabby/bag-side.png.asset.json";
 import tabbyInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import tabbyDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
+import kitHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
+import kitShoe1 from "@/assets/ysl-heels/img-233.png.asset.json";
+import kitShoe2 from "@/assets/ysl-heels/img-234.png.asset.json";
+import kitShoe3 from "@/assets/ysl-heels/img-235.png.asset.json";
 
 export interface WhopBag {
   /** URL slug: /w/<slug> */
