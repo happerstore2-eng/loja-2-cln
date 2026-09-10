@@ -55,7 +55,7 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, confirmation_sent_at, email, customer_name")
+    .select("payment_id, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
 
@@ -70,15 +70,26 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
       amount: o.amount,
       currency: o.currency,
       quantity: o.quantity,
+      shipping_address: o.shippingAddress || null,
       paid_at: o.paidAtSec ? new Date(o.paidAtSec * 1000).toISOString() : new Date().toISOString(),
     });
   } else {
-    // Completa dados que faltavam (e-mail/nome) sem sobrescrever o que já existe.
-    const patch: Record<string, string> = {};
+    // Completa dados que faltavam (e-mail/nome/endereço) sem sobrescrever o que já existe.
+    const patch: Record<string, unknown> = {};
     if (!existing.email && o.email) patch.email = o.email;
     if (!existing.customer_name && o.customerName) patch.customer_name = o.customerName;
+    if (!existing.shipping_address && o.shippingAddress) patch.shipping_address = o.shippingAddress;
     if (Object.keys(patch).length) {
       await sb.from("whop_orders").update(patch).eq("payment_id", o.paymentId);
+    }
+  }
+
+  // Envia o pedido para o fornecedor (Quickdrop) uma única vez.
+  if (!existing?.quickdrop_order_no) {
+    try {
+      await forwardOrderToQuickdrop(sb, o.paymentId);
+    } catch (e) {
+      console.error("quickdrop forward failed:", (e as Error).message);
     }
   }
 
