@@ -8,7 +8,7 @@ import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
 export const TopBar = () => {
-  const message = "On Your Second Bag — Receive an Exclusive Gift";
+  const message = "Promotional Price — Maximum 1 Unit Per Order";
   const items = Array.from({ length: 12 });
   return (
     <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase overflow-hidden">
