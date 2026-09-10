@@ -6,10 +6,12 @@ import type { TemplateEntry } from './registry.ts'
 const SITE_NAME = 'Panthari'
 const LOGO_URL = 'https://qxbdvukdezmcsonsstre.supabase.co/storage/v1/object/public/email-assets/logo-black.png'
 
+const SHOP_URL = 'https://panthari-oficial.com/home'
+
 interface OrderConfirmationProps {
   orderNumber?: string
   customerName?: string
-  items?: Array<{ name: string; variant?: string; quantity: number; price: string }>
+  items?: Array<{ name: string; variant?: string; quantity: number; price: string; image?: string }>
   total?: string
   currency?: string
   trackingUrl?: string
