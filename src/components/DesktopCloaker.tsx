@@ -11,7 +11,7 @@ const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag
 // Bag pages: on desktop with the cloaker on, these render the /home page
 // instead of the real product page (URL stays the same, no product elements).
 const BAG_PATH_RE =
-  /^\/(bags|w\/[^/]+|ch-25(-g|-de|-uk|-wht|-slv|-brg|-cart)?|ch-whop|lv-nf-gm|lv-nf-nr|lv-blg|co-tb-20|lx-bag|ysl-hb|ysl-heels)\/?$/i;
+  /^\/(bags|w\/[^/]+|ch-25(-g|-de|-uk|-wht|-slv|-brg|-cart)?|ch-whop|dy-whop|lv-nf-gm|lv-nf-nr|lv-blg|co-tb-20|lx-bag|ysl-hb|ysl-heels)\/?$/i;
 
 
 // Google ad-review / search crawlers must always reach the real destination,
