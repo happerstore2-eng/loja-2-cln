@@ -1,7 +1,7 @@
 // Whop webhook -> server-side Purchase tracking (Meta CAPI + TikTok Events API)
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
-import { recordWhopOrder } from "../_shared/whop-orders.ts";
+import { recordWhopOrder, whopMemberEmail } from "../_shared/whop-orders.ts";
 import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
 const corsHeaders = {
@@ -100,7 +100,8 @@ Deno.serve(async (req) => {
   const qty = Math.max(1, Number(p.metadata?.quantity || p.membership_metadata?.quantity || 1));
   const productId = String(p.product || p.product_id || p.access_pass || "");
   const eventId = String(p.id || crypto.randomUUID());
-  const email = String(p.metadata?.customer_email || p.membership_metadata?.customer_email || p.user_email || "");
+  let email = String(p.metadata?.customer_email || p.membership_metadata?.customer_email || p.user_email || "").trim();
+  if (!email && p.user) email = await whopMemberEmail(String(p.user));
 
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: pixels } = await sb
