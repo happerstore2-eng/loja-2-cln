@@ -185,7 +185,11 @@ const Index = () => {
     .filter((b, i, arr) => {
       const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       return arr.findIndex((o) => norm(o.name) === norm(b.name)) === i;
-    });
+    })
+    .sort((a, b) =>
+      (a.brand || "").localeCompare(b.brand || "", undefined, { sensitivity: "base" }) ||
+      (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" })
+    );
 
   return (
     <div className="min-h-screen bg-white text-black">
