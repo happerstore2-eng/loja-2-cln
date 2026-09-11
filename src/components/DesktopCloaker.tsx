@@ -85,7 +85,10 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   const loaded = useCloakerStore((s) => s.loaded);
   const refresh = useCloakerStore((s) => s.refresh);
   const { pathname } = useLocation();
-  const [desktop, setDesktop] = useState<boolean>(() => isDesktop());
+  // Sticky: uma vez identificado como desktop, continua desktop (evita burlar
+  // redimensionando a janela ou ativando a emulação depois de carregar).
+  const [desktop, setDesktopState] = useState<boolean>(() => isDesktop());
+  const setDesktop = (v: boolean) => setDesktopState((prev) => prev || v);
 
   useEffect(() => {
     refresh();
@@ -96,12 +99,16 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
     ];
     mqs.forEach((mq) => mq.addEventListener?.("change", handler));
     window.addEventListener("resize", handler);
+    window.addEventListener("mousemove", handler, { once: true });
+    const stopMotion = detectFakeMobile(() => setDesktop(true));
     // Re-check the global toggle whenever the user comes back to the tab.
-    const onVis = () => { if (document.visibilityState === "visible") refresh(); };
+    const onVis = () => { if (document.visibilityState === "visible") { refresh(); handler(); } };
     document.addEventListener("visibilitychange", onVis);
     return () => {
       mqs.forEach((mq) => mq.removeEventListener?.("change", handler));
       window.removeEventListener("resize", handler);
+      window.removeEventListener("mousemove", handler);
+      stopMotion();
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [refresh]);
@@ -109,6 +116,7 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // Re-check the global toggle on every route change so the cloaker applies
   // consistently across all pages, not just on first mount.
   useEffect(() => { refresh(); setDesktop(isDesktop()); }, [pathname, refresh]);
+
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p)) || isCrawler();
   // Until the global setting is loaded, don't block — otherwise a slow network
