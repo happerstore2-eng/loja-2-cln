@@ -146,6 +146,7 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
     const onVis = () => { if (document.visibilityState === "visible") { refresh(); handler(); } };
     document.addEventListener("visibilitychange", onVis);
     return () => {
+      window.clearInterval(poll);
       mqs.forEach((mq) => mq.removeEventListener?.("change", handler));
       window.removeEventListener("resize", handler);
       window.removeEventListener("mousemove", handler);
@@ -156,15 +157,18 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
 
   // Re-check the global toggle on every route change so the cloaker applies
   // consistently across all pages, not just on first mount.
-  useEffect(() => { refresh(); setDesktop(isDesktop()); }, [pathname, refresh]);
+  useEffect(() => { refresh(); setDesktop(isDesktop()); setFaked(isFakeMobile()); }, [pathname, refresh]);
 
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p)) || isCrawler();
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
-  if (loaded && enabled && desktop && !bypass) {
+  if (loaded && enabled && (desktop || faked) && !bypass) {
+    // Emulação de celular no DevTools: bloqueio total.
+    if (faked) return <AccessDeniedPage />;
     // Bag pages show the generic /home page instead of the product page.
     if (BAG_PATH_RE.test(pathname)) return <Index />;
+
     // Everywhere else: unmount the whole app — no hidden DOM, no data in the page.
     return <AccessDeniedPage />;
   }
