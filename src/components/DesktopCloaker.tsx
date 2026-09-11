@@ -49,9 +49,44 @@ function isDesktop(): boolean {
   // 4) Tela física grande (quando não é sobrescrita pela emulação).
   if ((window.screen?.width ?? 0) >= 1200 && (window.screen?.height ?? 0) >= 800) return true;
 
+  // 4b) availWidth/availHeight normalmente NÃO são falsificados pela emulação.
+  if ((window.screen?.availWidth ?? 0) >= 1200 || (window.screen?.availHeight ?? 0) >= 900) return true;
+
+  // 4c) Hardware típico de computador (celulares raramente reportam isso).
+  const cores = (navigator as unknown as { hardwareConcurrency?: number }).hardwareConcurrency ?? 0;
+  const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 0;
+  if (cores >= 10 && mem >= 8) return true;
+
+  // 4d) Sem giroscópio/acelerômetro no objeto window = não é celular real.
+  const hasMotion = "ondevicemotion" in window || "DeviceMotionEvent" in window;
+  const hasOrientationSensor = "ondeviceorientation" in window;
+  if (!hasMotion && !hasOrientationSensor) return true;
+
   // 5) Janela larga com mouse.
   return window.matchMedia("(min-width: 1024px)").matches && finePointer;
 }
+
+/**
+ * Emulação de celular (F12 → device toolbar): o navegador se declara "mobile"
+ * mas os sinais reais continuam sendo de computador.
+ */
+function isFakeMobile(): boolean {
+  if (typeof window === "undefined") return false;
+  const claimsTouch =
+    (navigator.maxTouchPoints ?? 0) > 0 ||
+    window.matchMedia("(pointer: coarse)").matches ||
+    /android|iphone|ipad|mobile/i.test(navigator.userAgent);
+  if (!claimsTouch) return false;
+  const outerW = window.outerWidth || 0;
+  const outerH = window.outerHeight || 0;
+  return (
+    outerW >= 900 ||
+    outerH >= 900 ||
+    (window.screen?.availWidth ?? 0) >= 1200 ||
+    (outerW > 0 && outerW - window.innerWidth > 250)
+  );
+}
+
 
 /**
  * Celulares reais emitem eventos de movimento (acelerômetro); o emulador do
@@ -89,10 +124,16 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // redimensionando a janela ou ativando a emulação depois de carregar).
   const [desktop, setDesktopState] = useState<boolean>(() => isDesktop());
   const setDesktop = (v: boolean) => setDesktopState((prev) => prev || v);
+  // Emulação de celular no DevTools: bloqueio total, nunca mostra a home.
+  const [faked, setFakedState] = useState<boolean>(() => isFakeMobile());
+  const setFaked = (v: boolean) => setFakedState((prev) => prev || v);
+
 
   useEffect(() => {
     refresh();
-    const handler = () => setDesktop(isDesktop());
+    const handler = () => { setDesktop(isDesktop()); setFaked(isFakeMobile()); };
+    const poll = window.setInterval(handler, 1500);
+
     const mqs = [
       window.matchMedia("(min-width: 1024px)"),
       window.matchMedia("(hover: hover) and (pointer: fine)"),
@@ -105,6 +146,7 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
     const onVis = () => { if (document.visibilityState === "visible") { refresh(); handler(); } };
     document.addEventListener("visibilitychange", onVis);
     return () => {
+      window.clearInterval(poll);
       mqs.forEach((mq) => mq.removeEventListener?.("change", handler));
       window.removeEventListener("resize", handler);
       window.removeEventListener("mousemove", handler);
@@ -115,15 +157,18 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
 
   // Re-check the global toggle on every route change so the cloaker applies
   // consistently across all pages, not just on first mount.
-  useEffect(() => { refresh(); setDesktop(isDesktop()); }, [pathname, refresh]);
+  useEffect(() => { refresh(); setDesktop(isDesktop()); setFaked(isFakeMobile()); }, [pathname, refresh]);
 
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p)) || isCrawler();
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
-  if (loaded && enabled && desktop && !bypass) {
+  if (loaded && enabled && (desktop || faked) && !bypass) {
+    // Emulação de celular no DevTools: bloqueio total.
+    if (faked) return <AccessDeniedPage />;
     // Bag pages show the generic /home page instead of the product page.
     if (BAG_PATH_RE.test(pathname)) return <Index />;
+
     // Everywhere else: unmount the whole app — no hidden DOM, no data in the page.
     return <AccessDeniedPage />;
   }
