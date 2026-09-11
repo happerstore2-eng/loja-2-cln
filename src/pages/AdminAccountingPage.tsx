@@ -14,7 +14,7 @@ import {
 import {
   Loader2, RefreshCw, TrendingUp, TrendingDown, DollarSign, ShoppingBag, Target,
   Percent, Trash2, Plus, Store as StoreIcon, ArrowUpRight, ArrowDownRight,
-  Wallet, Receipt, Megaphone, Activity, Calendar, ListOrdered,
+  Receipt, Megaphone, Activity, Calendar, ListOrdered,
 } from "lucide-react";
 import AdAccountsPanel from "@/components/admin/AdAccountsPanel";
 
@@ -726,7 +726,7 @@ function DayHero({ title, data, compareTo, highlight, muted }: {
   const delta = compareTo ? pctDelta(data?.revenue || 0, compareTo?.revenue || 0) : null;
   const deltaOrders = compareTo ? pctDelta(data?.orders || 0, compareTo?.orders || 0) : null;
   return (
-    <div className={`rounded-2xl p-5 border ${
+    <div className={`rounded-2xl p-4 sm:p-5 border ${
       highlight
         ? "bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent border-emerald-500/40"
         : "bg-[#0d0d0d] border-zinc-800/60"
