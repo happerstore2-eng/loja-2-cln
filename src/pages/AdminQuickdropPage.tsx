@@ -64,6 +64,42 @@ export default function AdminQuickdropPage() {
   const [loading, setLoading] = useState(false);
   const [draft, setDraft] = useState<Product>(EMPTY);
   const [busy, setBusy] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+
+  const setAddr = (paymentId: string, key: string, value: string) =>
+    setOrders((list) =>
+      list.map((o) =>
+        o.payment_id === paymentId
+          ? { ...o, shipping_address: { ...(o.shipping_address || {}), [key]: value } }
+          : o,
+      ),
+    );
+
+  const addrField = (label: string, key: string, o: Order) => (
+    <div className="space-y-1" key={key}>
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <Input
+        value={String(o.shipping_address?.[key] ?? "")}
+        onChange={(e) => setAddr(o.payment_id, key, e.target.value)}
+      />
+    </div>
+  );
+
+  const saveAddress = async (o: Order) => {
+    const a = o.shipping_address || {};
+    if (!a.line1?.trim() || !a.country?.trim()) return toast.error("Informe ao menos endereço e país");
+    setBusy(`addr-${o.payment_id}`);
+    try {
+      const r = await call({ action: "save_address", payment_id: o.payment_id, address: a, send: true });
+      toast[r.ok ? "success" : "error"](r.ok ? "Pedido enviado à Quickdrop" : `Não enviado: ${r.reason}`);
+      setEditing(null);
+      await refresh();
+    } catch (e: any) {
+      toast.error(e.message);
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const refresh = useCallback(async () => {
     setLoading(true);
