@@ -201,7 +201,7 @@ const WhopBagPage = () => {
           <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
             <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-            <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
+            
           </div>
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
@@ -303,7 +303,9 @@ const WhopBagPage = () => {
         <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto animate-[fade-in_0.25s_ease-out]">
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
-              <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
+              <a href="/home" className="block">
+                <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
+              </a>
             </div>
           </div>
 
@@ -368,7 +370,7 @@ const WhopBagPage = () => {
                   <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                     <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
                   </p>
-                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                  <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium leading-relaxed text-foreground">
                     Limited stock: 1 unit per order. Want more bags? Just place another order.
                   </p>
                 </div>
@@ -378,11 +380,6 @@ const WhopBagPage = () => {
                   <p className="text-xs text-destructive">This product is not available for checkout yet.</p>
                 )}
                 <div id="whop-embed">
-                  <div className="flex items-center gap-2 mb-3">
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-                    <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
-                  </div>
                   {sessionId && planId && (
                     <div
                       key={sessionId}
@@ -395,6 +392,7 @@ const WhopBagPage = () => {
                   )}
                   {planId && (!sessionId || !embedReady) && (
                     <div className="animate-fade-in space-y-3 py-2">
+                      <p className="text-xs text-muted-foreground text-center pb-1">Loading secure payment form...</p>
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="grid grid-cols-2 gap-3">
@@ -403,9 +401,12 @@ const WhopBagPage = () => {
                       </div>
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="h-12 rounded-lg bg-black/[0.09] animate-pulse" />
-                      <p className="text-xs text-muted-foreground text-center pt-1">Loading secure payment form...</p>
                     </div>
                   )}
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
                 </div>
                 <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                   <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
