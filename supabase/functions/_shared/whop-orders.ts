@@ -157,7 +157,10 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
     await sendEmail(sb, "order-processing", o.email, `whop-processing-${o.paymentId}`, {
       orderNumber,
       customerName: o.customerName || undefined,
+      productName: info?.name || productName,
+      productImage: info?.image,
     });
+
   }
 
   return { orderNumber, emailed: ok };
@@ -194,9 +197,12 @@ export async function applyTracking(
     order_number: string | null;
     email: string | null;
     customer_name: string | null;
+    plan_id?: string | null;
+    product_name?: string | null;
     tracking_code?: string | null;
     shipped_email_sent_at: string | null;
   },
+
   trackingCode: string,
 ) {
   const code = trackingCode.trim();
@@ -219,13 +225,17 @@ export async function applyTracking(
     return { payment_id: order.payment_id, emailed: false, whop, reason: "no email" };
   }
 
+  const info = productInfoForPlan(order.plan_id);
   const ok = await sendEmail(sb, "order-shipped", order.email, `whop-shipped-${order.payment_id}-${code}`, {
     orderNumber: order.order_number || orderNumberFor(order.payment_id),
     customerName: order.customer_name || undefined,
     trackingCode: code,
     trackingUrl: url,
     siteTrackingUrl: `https://panthari-oficial.com/tracking?nums=${encodeURIComponent(code)}`,
+    productName: info?.name || order.product_name || undefined,
+    productImage: info?.image,
   });
+
 
   if (ok) {
     await sb
