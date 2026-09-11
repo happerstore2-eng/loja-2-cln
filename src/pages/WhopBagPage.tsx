@@ -337,6 +337,7 @@ const WhopBagPage = () => {
                         <p className="text-sm font-medium leading-snug">{name}</p>
                         <p className="text-sm font-semibold whitespace-nowrap">${price}.00</p>
                       </div>
+                      {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
                     </div>
                   </div>
