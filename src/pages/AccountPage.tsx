@@ -322,17 +322,25 @@ export default function AccountPage() {
                       <p className="text-muted-foreground">
                         Tracking code: <span className="font-mono">{o.tracking_code}</span>
                       </p>
-                      <a
-                        href={
-                          o.tracking_url ||
-                          `https://www.17track.net/en/track?nums=${encodeURIComponent(o.tracking_code)}`
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 underline font-medium"
-                      >
-                        Track my parcel <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                      <div className="flex flex-wrap items-center gap-4">
+                        <Link
+                          to={`/tracking?nums=${encodeURIComponent(o.tracking_code)}`}
+                          className="inline-flex items-center gap-1.5 underline font-medium"
+                        >
+                          Track my parcel
+                        </Link>
+                        <a
+                          href={
+                            o.tracking_url ||
+                            `https://www.17track.net/en/track?nums=${encodeURIComponent(o.tracking_code)}`
+                          }
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-muted-foreground underline"
+                        >
+                          Carrier site <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </div>
                   ) : (
                     <div className="rounded-xl border p-3 text-muted-foreground">
@@ -350,6 +358,8 @@ export default function AccountPage() {
           </div>
         )}
       </div>
-    </main>
+      </main>
+      <MaisonFooter />
+    </div>
   );
 }
