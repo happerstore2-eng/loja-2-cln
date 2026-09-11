@@ -188,6 +188,12 @@ const WhopBagPage = () => {
             <Truck className="w-3 h-3" /> Local Shipping · US
           </p>
 
+          {bag.gift && (
+            <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium text-foreground">
+              + {bag.gift}
+            </p>
+          )}
+
           <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground text-center">
             Limited to 1 unit per customer at this price
           </p>
