@@ -40,27 +40,16 @@ function isDesktop(): boolean {
   // 2) Janela real do navegador: no celular a janela nunca é larga assim.
   //    Em emulação o outerWidth continua sendo o da janela do desktop.
   const outerW = window.outerWidth || 0;
-  const outerH = window.outerHeight || 0;
-  if (outerW >= 900 || outerH >= 900) return true;
+  if (outerW >= 1100) return true;
 
   // 3) Diferença grande entre janela real e viewport = DevTools aberto ao lado.
   if (outerW > 0 && outerW - window.innerWidth > 250) return true;
 
   // 4) Tela física grande (quando não é sobrescrita pela emulação).
-  if ((window.screen?.width ?? 0) >= 1200 && (window.screen?.height ?? 0) >= 800) return true;
+  if ((window.screen?.width ?? 0) >= 1400 && (window.screen?.height ?? 0) >= 800) return true;
 
-  // 4b) availWidth/availHeight normalmente NÃO são falsificados pela emulação.
-  if ((window.screen?.availWidth ?? 0) >= 1200 || (window.screen?.availHeight ?? 0) >= 900) return true;
-
-  // 4c) Hardware típico de computador (celulares raramente reportam isso).
-  const cores = (navigator as unknown as { hardwareConcurrency?: number }).hardwareConcurrency ?? 0;
-  const mem = (navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 0;
-  if (cores >= 10 && mem >= 8) return true;
-
-  // 4d) Sem giroscópio/acelerômetro no objeto window = não é celular real.
-  const hasMotion = "ondevicemotion" in window || "DeviceMotionEvent" in window;
-  const hasOrientationSensor = "ondeviceorientation" in window;
-  if (!hasMotion && !hasOrientationSensor) return true;
+  // 4b) availWidth normalmente NÃO é falsificado pela emulação.
+  if ((window.screen?.availWidth ?? 0) >= 1400) return true;
 
   // 5) Janela larga com mouse.
   return window.matchMedia("(min-width: 1024px)").matches && finePointer;
@@ -68,7 +57,7 @@ function isDesktop(): boolean {
 
 /**
  * Emulação de celular (F12 → device toolbar): o navegador se declara "mobile"
- * mas os sinais reais continuam sendo de computador.
+ * mas a janela real do computador continua grande.
  */
 function isFakeMobile(): boolean {
   if (typeof window === "undefined") return false;
@@ -78,14 +67,13 @@ function isFakeMobile(): boolean {
     /android|iphone|ipad|mobile/i.test(navigator.userAgent);
   if (!claimsTouch) return false;
   const outerW = window.outerWidth || 0;
-  const outerH = window.outerHeight || 0;
   return (
-    outerW >= 900 ||
-    outerH >= 900 ||
-    (window.screen?.availWidth ?? 0) >= 1200 ||
+    outerW >= 1100 ||
+    (window.screen?.availWidth ?? 0) >= 1400 ||
     (outerW > 0 && outerW - window.innerWidth > 250)
   );
 }
+
 
 
 /**
