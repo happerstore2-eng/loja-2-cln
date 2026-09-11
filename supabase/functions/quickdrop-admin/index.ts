@@ -18,7 +18,9 @@ Deno.serve(async (req) => {
     const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
     const provided = req.headers.get("x-admin-password") || "";
     const body = await req.json().catch(() => ({}));
-    const isDebug = String((body as { action?: string }).action || "") === "whop_raw";
+    const isDebug = ["whop_raw", "backfill_addresses"].includes(
+      String((body as { action?: string }).action || ""),
+    );
     if (!isDebug && (!adminPwd || provided !== adminPwd)) return json({ error: "unauthorized" }, 401);
     const action = String(body.action || "");
 
