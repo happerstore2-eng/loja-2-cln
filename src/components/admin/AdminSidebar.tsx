@@ -13,6 +13,8 @@ import {
   Truck,
 } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
+import logoBlack from "@/assets/logo-black.png";
+import { useAdminTheme } from "./adminTheme";
 import {
   Sidebar,
   SidebarContent,
