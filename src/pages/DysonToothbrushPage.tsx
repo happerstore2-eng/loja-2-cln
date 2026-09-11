@@ -751,12 +751,27 @@ export default function DysonToothbrushPage() {
               {sessionId && (
                 <div
                   key={sessionId}
+                  id="whop-embedded-checkout"
                   data-whop-checkout-plan-id={WHOP_PLAN_ID}
                   data-whop-checkout-session={sessionId}
                   data-whop-checkout-theme="light"
                   data-whop-checkout-hide-price="false"
+                  data-whop-checkout-hide-submit-button="true"
                   className={embedReady ? "min-h-[600px] -mx-1" : "h-0 overflow-hidden opacity-0"}
                 />
+              )}
+              {sessionId && embedReady && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    (window as unknown as { wco?: { submit?: (id: string) => void } }).wco?.submit?.(
+                      "whop-embedded-checkout",
+                    )
+                  }
+                  className="mt-3 w-full rounded-lg bg-[#049006] py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#037504]"
+                >
+                  Buy Now
+                </button>
               )}
               {(!sessionId || !embedReady) && (
                 <div className="animate-fade-in space-y-3 py-2">
