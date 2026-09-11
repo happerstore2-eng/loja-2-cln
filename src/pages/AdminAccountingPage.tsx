@@ -175,6 +175,15 @@ export default function AdminAccountingPage() {
     } catch (e: any) { toast.error(e.message); }
     finally { setLoading(false); }
   };
+  const syncCostsFromWhop = async () => {
+    try {
+      setLoading(true);
+      const r = await call(pwd, { action: "sync_costs_from_whop" });
+      toast.success(`Whop: ${r.created} novos, ${r.updated} atualizados (${r.scanned_products} produtos)`);
+      refresh();
+    } catch (e: any) { toast.error(e.message); }
+    finally { setLoading(false); }
+  };
   const saveAd = async () => {
     if (!adForm.start_date || !adForm.end_date || !adForm.store_id || !adForm.platform) return toast.error("Preencha todos os campos");
     if (adForm.end_date < adForm.start_date) return toast.error("Data final deve ser >= inicial");
