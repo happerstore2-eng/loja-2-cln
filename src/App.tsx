@@ -77,6 +77,8 @@ import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
 import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
 import AdminShippingPage from "@/pages/AdminShippingPage.tsx";
 import AdminQuickdropPage from "@/pages/AdminQuickdropPage.tsx";
+import AdminCostsPage from "@/pages/AdminCostsPage.tsx";
+import AdminConnectionsPage from "@/pages/AdminConnectionsPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
