@@ -1,6 +1,7 @@
 // Admin: mapeamento de produtos e envio de pedidos para a Quickdrop.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { forwardOrderToQuickdrop, quickdropCall } from "../_shared/quickdrop.ts";
+import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -107,6 +108,37 @@ Deno.serve(async (req) => {
         results.push({ payment_id: o.payment_id, ...(await forwardOrderToQuickdrop(sb, o.payment_id)) });
       }
       return json({ results });
+    }
+
+    if (action === "backfill_addresses") {
+      const key = Deno.env.get("WHOP_API_KEY") || "";
+      const { data: pending } = await sb
+        .from("whop_orders")
+        .select("payment_id, shipping_address")
+        .is("quickdrop_order_no", null)
+        .limit(50);
+      const out: unknown[] = [];
+      for (const o of pending || []) {
+        const r = await fetch(`https://api.whop.com/api/v2/payments/${o.payment_id}`, {
+          headers: { Authorization: `Bearer ${key}` },
+        });
+        if (!r.ok) {
+          out.push({ payment_id: o.payment_id, ok: false, reason: `whop ${r.status}` });
+          continue;
+        }
+        const p = await r.json();
+        const addr = resolveWhopAddress(p);
+        if (!addr) {
+          out.push({ payment_id: o.payment_id, ok: false, reason: "sem endereço na Whop" });
+          continue;
+        }
+        await sb.from("whop_orders").update({ shipping_address: addr }).eq("payment_id", o.payment_id);
+        out.push({
+          payment_id: o.payment_id,
+          ...(await forwardOrderToQuickdrop(sb, o.payment_id, { force: true })),
+        });
+      }
+      return json({ out });
     }
 
     if (action === "whop_raw") {
