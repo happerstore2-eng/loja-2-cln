@@ -123,7 +123,7 @@ const BagsCollectionPage = () => {
                   className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  Shop Now
+                  Secure Checkout
                 </button>
               </div>
             ))}
