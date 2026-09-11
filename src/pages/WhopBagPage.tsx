@@ -402,7 +402,7 @@ const WhopBagPage = () => {
                       }
                       className="mt-3 w-full rounded-lg bg-[#049006] py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#037504]"
                     >
-                      Buy Now
+                      Comprar agora
                     </button>
                   )}
                   {planId && (!sessionId || !embedReady) && (
