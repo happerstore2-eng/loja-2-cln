@@ -17,6 +17,7 @@ Deno.serve(async (req) => {
   try {
     const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
     const provided = req.headers.get("x-admin-password") || "";
+    console.log("auth-debug", JSON.stringify({ hasPwd: !!provided, keys: [...req.headers.keys()] }));
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
     const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const isService = serviceKey.length > 0 && bearer === serviceKey;
