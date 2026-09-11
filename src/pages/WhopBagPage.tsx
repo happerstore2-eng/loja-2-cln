@@ -188,6 +188,12 @@ const WhopBagPage = () => {
             <Truck className="w-3 h-3" /> Local Shipping · US
           </p>
 
+          {bag.gift && (
+            <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium text-foreground">
+              + {bag.gift}
+            </p>
+          )}
+
           <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground text-center">
             Limited to 1 unit per customer at this price
           </p>
@@ -341,6 +347,7 @@ const WhopBagPage = () => {
                       </div>
                       {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
+                      {bag.gift && <p className="text-xs font-medium text-[#8a6d2f] mt-1">+ {bag.gift}</p>}
                     </div>
                   </div>
                   <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">

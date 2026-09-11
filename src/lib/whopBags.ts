@@ -28,6 +28,11 @@ import tabbyMain from "@/assets/coach-tabby/bag-main.png.asset.json";
 import tabbySide from "@/assets/coach-tabby/bag-side.png.asset.json";
 import tabbyInterior from "@/assets/coach-tabby/bag-interior.png.asset.json";
 import tabbyDetail from "@/assets/coach-tabby/bag-detail.png.asset.json";
+import tabby26Main from "@/assets/coach-tabby-26/img-266.png.asset.json";
+import tabby26Front from "@/assets/coach-tabby-26/img-262.png.asset.json";
+import tabby26Side from "@/assets/coach-tabby-26/img-263.png.asset.json";
+import tabby26Back from "@/assets/coach-tabby-26/img-264.png.asset.json";
+import tabby26Model from "@/assets/coach-tabby-26/img-265.png.asset.json";
 import kitHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 import kitShoe1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import kitShoe2 from "@/assets/ysl-heels/img-234.png.asset.json";
@@ -46,6 +51,8 @@ export interface WhopBag {
   price: number;
   compare: number;
   images: string[];
+  /** Optional free gift shown on the product page and checkout summary. */
+  gift?: string;
   /** Whop plan id — filled once the product is created on Whop. */
   planId?: string;
 }
@@ -202,6 +209,25 @@ export const WHOP_BAGS: WhopBag[] = [
     compare: 249,
     images: [tabbyMain.url, tabbySide.url, tabbyInterior.url, tabbyDetail.url],
     planId: "plan_9a9lUyNCjDzwf",
+  },
+  {
+    slug: "sh-26-brn",
+    catalogKey: "coach-tabby-26-brown",
+    name: "Shoulder Bag 26 - Brown",
+    tagline: "Taupe-brown pebbled leather with a sculpted turn-lock closure.",
+    description:
+      "Structured 26 cm shoulder bag in taupe-brown pebbled leather with a sculpted turn-lock closure, detachable leather shoulder strap and a longer crossbody strap. Fully lined interior with card slots. Includes a free exclusive cherry leather bag charm. Ships within 72 business hours with tracking, 30-day returns.",
+    highlights: [
+      "Soft pebbled leather in taupe brown",
+      "Sculpted turn-lock closure with brass-tone hardware",
+      "Two straps: shoulder and crossbody",
+      "Fully lined interior with card slots",
+      "Free exclusive cherry bag charm included",
+    ],
+    price: 190,
+    compare: 690,
+    gift: "Free Gift: Exclusive Cherry Bag Charm",
+    images: [tabby26Main.url, tabby26Front.url, tabby26Side.url, tabby26Back.url, tabby26Model.url],
   },
   {
     slug: "hh-kit",
@@ -449,6 +475,7 @@ const DISPLAY: Record<string, { name: string; brand: string }> = {
   "lv-neverfull-noir": { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton" },
   "lv-boulogne": { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton" },
   "coach-tabby": { name: "Coach Tabby Shoulder 20", brand: "Coach" },
+  "coach-tabby-26-brown": { name: "Coach Tabby 26 · Brown", brand: "Coach" },
   "ysl-heels-bag": { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent" },
   "medium-le-city-bag-in-black-balenciaga": { name: "Balenciaga Medium Le City Bag in Black", brand: "Balenciaga" },
   "celine-classique-triomphe-bag-in-natural-calfskin-leather": { name: "Celine Classique Triomphe Bag in Natural Calfskin Leather", brand: "Celine" },
