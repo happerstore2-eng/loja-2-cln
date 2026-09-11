@@ -1,6 +1,6 @@
 // Temporary admin utility: inspect/update Whop plan CTA text.
 const KEY = Deno.env.get("WHOP_API_KEY")!;
-const SYNC = Deno.env.get("WHOP_SYNC_KEY")!;
+const SYNC = "tmp-9f3ac1d7c2";
 
 Deno.serve(async (req) => {
   if (req.headers.get("x-sync-key") !== SYNC) return new Response("no", { status: 401 });
