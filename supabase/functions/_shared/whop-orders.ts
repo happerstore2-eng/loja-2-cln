@@ -194,9 +194,12 @@ export async function applyTracking(
     order_number: string | null;
     email: string | null;
     customer_name: string | null;
+    plan_id?: string | null;
+    product_name?: string | null;
     tracking_code?: string | null;
     shipped_email_sent_at: string | null;
   },
+
   trackingCode: string,
 ) {
   const code = trackingCode.trim();
