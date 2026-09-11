@@ -3,6 +3,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "./AdminSidebar";
 import { CheckoutRotationTicker } from "./CheckoutRotationTicker";
 import { AdminAuthGate } from "./AdminAuthGate";
+import { AdminThemeProvider, useAdminTheme } from "./adminTheme";
+import { Moon, Sun } from "lucide-react";
 
 
 const TITLES: Record<string, { title: string; sub?: string }> = {
@@ -21,12 +23,15 @@ const TITLES: Record<string, { title: string; sub?: string }> = {
   "/admin/analytics": { title: "Analytics", sub: "Em breve." },
 };
 
-export default function AdminLayout() {
+function AdminShell() {
   const { pathname } = useLocation();
   const meta = TITLES[pathname] ?? { title: "Admin" };
+  const { theme, toggle } = useAdminTheme();
 
   return (
-    <div className="admin-dark bg-background text-foreground min-h-screen">
+    <div
+      className={`admin-shell ${theme === "dark" ? "admin-dark" : "admin-light"} bg-background text-foreground min-h-screen`}
+    >
       <AdminAuthGate>
         <SidebarProvider>
 
@@ -42,6 +47,14 @@ export default function AdminLayout() {
                   )}
                 </div>
                 <CheckoutRotationTicker />
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-label={theme === "dark" ? "Tema claro" : "Tema escuro"}
+                  className="h-7 w-7 shrink-0 rounded-full border border-border bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent flex items-center justify-center transition-colors"
+                >
+                  {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                </button>
               </header>
               <main className="flex-1 p-2.5 lg:p-4 overflow-auto">
                 <Outlet />
@@ -51,6 +64,13 @@ export default function AdminLayout() {
         </SidebarProvider>
       </AdminAuthGate>
     </div>
+  );
+}
 
+export default function AdminLayout() {
+  return (
+    <AdminThemeProvider>
+      <AdminShell />
+    </AdminThemeProvider>
   );
 }

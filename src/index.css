@@ -96,28 +96,96 @@
 
     color-scheme: dark;
   }
+
+  /* Scoped light theme for /admin */
+  .admin-light {
+    --background: 210 20% 96%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 162 60% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 93%;
+    --secondary-foreground: 215 25% 20%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 12% 45%;
+
+    --accent: 162 45% 92%;
+    --accent-foreground: 165 45% 22%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 162 60% 42%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 20% 32%;
+    --sidebar-primary: 162 60% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 162 45% 93%;
+    --sidebar-accent-foreground: 165 45% 22%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 162 60% 42%;
+
+    color-scheme: light;
+  }
 }
 
 /* Densidade compacta apenas no admin */
-.admin-dark {
+.admin-shell {
   font-size: 13px;
 }
-.admin-dark h1 { font-size: 1.05rem; line-height: 1.3; }
-.admin-dark h2 { font-size: 0.95rem; line-height: 1.3; }
-.admin-dark h3 { font-size: 0.85rem; line-height: 1.3; }
-.admin-dark table { font-size: 0.78rem; }
-.admin-dark td, .admin-dark th { padding-top: 0.35rem; padding-bottom: 0.35rem; }
-.admin-dark input,
-.admin-dark button,
-.admin-dark select,
-.admin-dark [role="combobox"] {
+.admin-shell h1 { font-size: 1.05rem; line-height: 1.3; }
+.admin-shell h2 { font-size: 0.95rem; line-height: 1.3; }
+.admin-shell h3 { font-size: 0.85rem; line-height: 1.3; }
+.admin-shell table { font-size: 0.78rem; }
+.admin-shell td, .admin-shell th { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.admin-shell input,
+.admin-shell button,
+.admin-shell select,
+.admin-shell [role="combobox"] {
   font-size: 0.78rem;
 }
-.admin-dark .p-6 { padding: 0.85rem; }
-.admin-dark .p-4 { padding: 0.7rem; }
-.admin-dark .space-y-6 > * + * { margin-top: 0.85rem; }
-.admin-dark .space-y-5 > * + * { margin-top: 0.7rem; }
-.admin-dark .gap-6 { gap: 0.85rem; }
+.admin-shell .p-6 { padding: 0.85rem; }
+.admin-shell .p-4 { padding: 0.7rem; }
+.admin-shell .space-y-6 > * + * { margin-top: 0.85rem; }
+.admin-shell .space-y-5 > * + * { margin-top: 0.7rem; }
+.admin-shell .gap-6 { gap: 0.85rem; }
+
+/* Cartões estilo dashboard */
+.admin-shell [data-slot="card"],
+.admin-shell .rounded-lg.border {
+  border-radius: 0.9rem;
+}
+.admin-light [data-slot="card"] {
+  box-shadow: 0 1px 2px hsl(215 25% 15% / 0.04), 0 8px 24px -16px hsl(215 25% 15% / 0.18);
+}
+
+/* Compatibilidade: telas antigas com cores fixas escuras viram claras no tema claro */
+.admin-light [class*="bg-[#0"],
+.admin-light .bg-black,
+.admin-light .bg-zinc-900,
+.admin-light .bg-zinc-950 {
+  background-color: hsl(var(--card)) !important;
+}
+.admin-light .bg-zinc-800 { background-color: hsl(var(--secondary)) !important; }
+.admin-light .text-white,
+.admin-light .text-zinc-100,
+.admin-light .text-zinc-200,
+.admin-light .text-zinc-300 { color: hsl(var(--foreground)) !important; }
+.admin-light .text-zinc-400,
+.admin-light .text-zinc-500,
+.admin-light .text-zinc-600 { color: hsl(var(--muted-foreground)) !important; }
+.admin-light [class*="border-zinc-"] { border-color: hsl(var(--border)) !important; }
 
 @layer base {
   * {
