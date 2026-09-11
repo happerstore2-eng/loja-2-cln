@@ -124,6 +124,10 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // redimensionando a janela ou ativando a emulação depois de carregar).
   const [desktop, setDesktopState] = useState<boolean>(() => isDesktop());
   const setDesktop = (v: boolean) => setDesktopState((prev) => prev || v);
+  // Emulação de celular no DevTools: bloqueio total, nunca mostra a home.
+  const [faked, setFakedState] = useState<boolean>(() => isFakeMobile());
+  const setFaked = (v: boolean) => setFakedState((prev) => prev || v);
+
 
   useEffect(() => {
     refresh();
