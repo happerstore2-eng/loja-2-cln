@@ -11,6 +11,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/", label: "Home" },
   { path: "/home", label: "Home (antiga · marcas e bolsas)" },
   { path: "/product/:handle", label: "Produto (Shopify)" },
+  { path: "/s/:handle", label: "Produto (Loja)" },
   { path: "/w/:slug", label: "Bolsa (Whop)" },
   { path: "/policies/:slug", label: "Políticas" },
   { path: "/nike-mind-001", label: "Nike Mind 001 — Landing" },
