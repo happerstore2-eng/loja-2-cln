@@ -209,13 +209,13 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Shop Now — ${price}
+            <Lock className="w-4 h-4" /> Secure Checkout — ${price}
           </button>
 
           <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
             <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-            <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
+            <span className="text-[11px] text-muted-foreground">We accept Visa &amp; Mastercard</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
@@ -289,7 +289,7 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Shop Now
+            <Lock className="w-4 h-4" /> Secure Checkout
           </button>
         </div>
       </section>
@@ -399,7 +399,7 @@ const WhopBagPage = () => {
                   <div className="flex items-center justify-center gap-2 mb-3">
                     <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
                     <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-                    <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
+                    <span className="text-[11px] text-muted-foreground">We accept Visa &amp; Mastercard</span>
                   </div>
                   {sessionId && planId && (
                     <div
