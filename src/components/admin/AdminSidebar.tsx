@@ -44,6 +44,14 @@ const NAV = [
   { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
 ];
 
+const NAV_FINANCE = [
+  { title: "Custo dos Produtos", url: "/admin/costs", icon: Tag },
+];
+
+const NAV_INTEGRATIONS = [
+  { title: "Conexões", url: "/admin/connections", icon: Plug },
+];
+
 export function AdminSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
