@@ -19,6 +19,24 @@ Deno.serve(async (req) => {
   const apiKey = Deno.env.get("WHOP_API_KEY");
   if (!apiKey) return json({ error: "missing WHOP_API_KEY" }, 500);
 
+
+  if (new URL(req.url).searchParams.get("probe") === "1") {
+    const uid = "user_N5cxbJNoOEQxQ";
+    const mem = "mem_6JHklxPgnkFaMI";
+    const urls = [
+      `https://api.whop.com/api/v2/users/${uid}`,
+      `https://api.whop.com/api/v2/members/${uid}`,
+      `https://api.whop.com/api/v2/memberships/${mem}`,
+      `https://api.whop.com/api/v5/company/members/${uid}`,
+    ];
+    const probes: unknown[] = [];
+    for (const u of urls) {
+      const r = await fetch(u, { headers: { Authorization: `Bearer ${apiKey}` } });
+      probes.push({ u, status: r.status, body: (await r.text()).slice(0, 600) });
+    }
+    return json({ probes });
+  }
+
   const sb = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
