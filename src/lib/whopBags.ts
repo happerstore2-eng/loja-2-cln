@@ -211,6 +211,25 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_9a9lUyNCjDzwf",
   },
   {
+    slug: "sh-26-brn",
+    catalogKey: "coach-tabby-26-brown",
+    name: "Shoulder Bag 26 - Brown",
+    tagline: "Taupe-brown pebbled leather with a sculpted turn-lock closure.",
+    description:
+      "Structured 26 cm shoulder bag in taupe-brown pebbled leather with a sculpted turn-lock closure, detachable leather shoulder strap and a longer crossbody strap. Fully lined interior with card slots. Includes a free exclusive cherry leather bag charm. Ships within 72 business hours with tracking, 30-day returns.",
+    highlights: [
+      "Soft pebbled leather in taupe brown",
+      "Sculpted turn-lock closure with brass-tone hardware",
+      "Two straps: shoulder and crossbody",
+      "Fully lined interior with card slots",
+      "Free exclusive cherry bag charm included",
+    ],
+    price: 190,
+    compare: 690,
+    gift: "Free Gift: Exclusive Cherry Bag Charm",
+    images: [tabby26Main.url, tabby26Front.url, tabby26Side.url, tabby26Back.url, tabby26Model.url],
+  },
+  {
     slug: "hh-kit",
     catalogKey: "ysl-heels-bag",
     name: "Heels + Handbag Kit",
