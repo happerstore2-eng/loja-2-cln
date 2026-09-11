@@ -862,3 +862,31 @@ function DataTable<T>({ rows, cols, empty }: {
     </Card>
   );
 }
+
+function BigStat({ label, value, icon: Icon, tone = "emerald", highlight, delta, sub }: {
+  label: string; value: string; icon: any; tone?: "emerald" | "amber" | "rose";
+  highlight?: boolean; delta?: number | null; sub?: string;
+}) {
+  const ring: Record<string, string> = {
+    emerald: "text-emerald-400 border-emerald-500/40",
+    amber: "text-amber-400 border-amber-500/40",
+    rose: "text-rose-400 border-rose-500/40",
+  };
+  return (
+    <div className={`rounded-2xl p-5 border ${highlight ? "border-emerald-500/50 bg-emerald-500/5" : "border-border bg-card"}`}>
+      <div className="flex items-center gap-4">
+        <div className={`w-12 h-12 shrink-0 rounded-full border-2 flex items-center justify-center ${ring[tone]}`}>
+          <Icon className="w-5 h-5" />
+        </div>
+        <div className="min-w-0">
+          <div className="text-sm text-muted-foreground truncate">{label}</div>
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-2xl md:text-3xl font-bold font-mono">{value}</span>
+            {delta != null && <DeltaTiny v={delta} />}
+          </div>
+          {sub && <div className="text-[11px] text-muted-foreground mt-0.5">{sub}</div>}
+        </div>
+      </div>
+    </div>
+  );
+}
