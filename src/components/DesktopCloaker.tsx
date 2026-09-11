@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useCloakerStore } from "@/stores/cloakerStore";
 import AccessDeniedPage from "@/pages/AccessDeniedPage";
-import HomeLegacyPage from "@/pages/HomeLegacyPage";
+import Index from "@/pages/Index";
 
 // Bypass on admin pages so the user can always disable the cloaker.
 // Standalone landing pages are also bypassed so they remain accessible on desktop.
