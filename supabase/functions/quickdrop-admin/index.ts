@@ -64,6 +64,30 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    if (action === "save_address") {
+      const paymentId = String(body.payment_id || "");
+      if (!paymentId) return json({ error: "payment_id required" }, 400);
+      const a = (body.address || {}) as Record<string, unknown>;
+      const address = {
+        name: String(a.name || ""),
+        line1: String(a.line1 || ""),
+        line2: String(a.line2 || ""),
+        city: String(a.city || ""),
+        state: String(a.state || ""),
+        postal_code: String(a.postal_code || ""),
+        country: String(a.country || ""),
+      };
+      const { error } = await sb
+        .from("whop_orders")
+        .update({ shipping_address: address })
+        .eq("payment_id", paymentId);
+      if (error) throw error;
+      if (body.send) {
+        return json(await forwardOrderToQuickdrop(sb, paymentId, { force: true }));
+      }
+      return json({ ok: true });
+    }
+
     if (action === "send_order") {
       const paymentId = String(body.payment_id || "");
       if (!paymentId) return json({ error: "payment_id required" }, 400);
