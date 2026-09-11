@@ -14,7 +14,7 @@ import {
 import {
   Loader2, RefreshCw, TrendingUp, TrendingDown, DollarSign, ShoppingBag, Target,
   Percent, Trash2, Plus, Store as StoreIcon, ArrowUpRight, ArrowDownRight,
-  Wallet, Receipt, Megaphone, Activity, Calendar, ListOrdered,
+  Receipt, Megaphone, Activity, Calendar, ListOrdered,
 } from "lucide-react";
 import AdAccountsPanel from "@/components/admin/AdAccountsPanel";
 
@@ -228,48 +228,34 @@ export default function AdminAccountingPage() {
   return (
     <div className="min-h-screen text-foreground">
       <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Contabilidade</h1>
-              <p className="text-xs text-zinc-500">Horário Brasil (UTC-3) · Atualiza a cada refresh</p>
-            </div>
+        {/* Compact toolbar */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center rounded-lg border border-zinc-800 bg-black overflow-hidden">
+            <button
+              onClick={() => setDisplayCurrency("USD")}
+              className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "USD" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+            >USD</button>
+            <button
+              onClick={() => setDisplayCurrency("BRL")}
+              className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "BRL" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
+            >BRL</button>
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-zinc-500 hidden md:inline">
-              {new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })}
-            </span>
-            {/* Currency toggle */}
-            <div className="flex items-center rounded-lg border border-zinc-800 bg-black overflow-hidden">
-              <button
-                onClick={() => setDisplayCurrency("USD")}
-                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "USD" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
-              >USD</button>
-              <button
-                onClick={() => setDisplayCurrency("BRL")}
-                className={`px-3 h-9 text-xs font-semibold transition ${displayCurrency === "BRL" ? "bg-emerald-500 text-black" : "text-zinc-400 hover:text-white"}`}
-              >BRL</button>
+          {displayCurrency === "BRL" && (
+            <div className="flex items-center gap-1 bg-black border border-zinc-800 rounded-lg px-2 h-9">
+              <span className="text-[10px] text-zinc-500 uppercase">1 USD =</span>
+              <Input
+                type="number" step="0.01" value={fxRate}
+                onChange={(e) => setFxRate(Number(e.target.value) || 0)}
+                className="bg-transparent border-0 text-white h-7 w-16 text-xs p-0 focus-visible:ring-0"
+              />
+              <span className="text-[10px] text-zinc-500">BRL</span>
             </div>
-            {displayCurrency === "BRL" && (
-              <div className="flex items-center gap-1 bg-black border border-zinc-800 rounded-lg px-2 h-9">
-                <span className="text-[10px] text-zinc-500 uppercase">1 USD =</span>
-                <Input
-                  type="number" step="0.01" value={fxRate}
-                  onChange={(e) => setFxRate(Number(e.target.value) || 0)}
-                  className="bg-transparent border-0 text-white h-7 w-16 text-xs p-0 focus-visible:ring-0"
-                />
-                <span className="text-[10px] text-zinc-500">BRL</span>
-              </div>
-            )}
-            <Button onClick={refresh} disabled={loading} className="bg-emerald-500 hover:bg-emerald-400 text-black font-semibold">
-              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} /> Atualizar
-            </Button>
-          </div>
+          )}
+          <Button onClick={refresh} disabled={loading} size="sm" className="h-9 ml-auto bg-emerald-500 hover:bg-emerald-400 text-black font-semibold">
+            <RefreshCw className={`w-4 h-4 sm:mr-2 ${loading ? "animate-spin" : ""}`} /> <span className="hidden sm:inline">Atualizar</span>
+          </Button>
         </div>
+
 
         {/* HOJE vs ONTEM — Hero */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -279,9 +265,9 @@ export default function AdminAccountingPage() {
 
         {/* Period selector */}
         <Card className="bg-[#0d0d0d] border-zinc-800/60">
-          <CardContent className="p-4 flex flex-wrap gap-3 items-end justify-between">
-            <div className="flex gap-2 flex-wrap items-center">
-              <Calendar className="w-4 h-4 text-emerald-400" />
+          <CardContent className="p-3 sm:p-4 flex flex-wrap gap-3 items-end justify-between">
+            <div className="flex gap-1.5 sm:gap-2 flex-wrap items-center">
+              <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
               {PRESETS.map((p) => (
                 <button key={p.key} onClick={() => applyPreset(p.key)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
@@ -291,21 +277,21 @@ export default function AdminAccountingPage() {
                   }`}>{p.label}</button>
               ))}
             </div>
-            <div className="flex gap-2 items-end">
-              <div>
+            <div className="flex gap-2 items-end w-full sm:w-auto">
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">De</Label>
                 <Input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPreset("custom"); }}
-                  className="bg-black border-zinc-800 text-white h-8 w-36 text-xs" />
+                  className="bg-black border-zinc-800 text-white h-9 w-full sm:w-36 text-xs" />
               </div>
-              <div>
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Até</Label>
                 <Input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPreset("custom"); }}
-                  className="bg-black border-zinc-800 text-white h-8 w-36 text-xs" />
+                  className="bg-black border-zinc-800 text-white h-9 w-full sm:w-36 text-xs" />
               </div>
-              <div>
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Agrupar</Label>
                 <Select value={granularity} onValueChange={(v) => setGranularity(v as Granularity)}>
-                  <SelectTrigger className="bg-black border-zinc-800 text-white h-8 w-28 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="bg-black border-zinc-800 text-white h-9 w-full sm:w-28 text-xs"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
                     <SelectItem value="day">Dia</SelectItem>
                     <SelectItem value="week">Semana</SelectItem>
@@ -740,7 +726,7 @@ function DayHero({ title, data, compareTo, highlight, muted }: {
   const delta = compareTo ? pctDelta(data?.revenue || 0, compareTo?.revenue || 0) : null;
   const deltaOrders = compareTo ? pctDelta(data?.orders || 0, compareTo?.orders || 0) : null;
   return (
-    <div className={`rounded-2xl p-5 border ${
+    <div className={`rounded-2xl p-4 sm:p-5 border ${
       highlight
         ? "bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent border-emerald-500/40"
         : "bg-[#0d0d0d] border-zinc-800/60"
@@ -752,16 +738,16 @@ function DayHero({ title, data, compareTo, highlight, muted }: {
         </div>
         {delta != null && <DeltaPill value={delta} />}
       </div>
-      <div className={`font-bold font-mono ${highlight ? "text-4xl text-emerald-300" : "text-3xl text-zinc-300"}`}>
+      <div className={`font-bold font-mono break-all ${highlight ? "text-3xl sm:text-4xl text-emerald-300" : "text-2xl sm:text-3xl text-zinc-300"}`}>
         {fmtBRL(data?.revenue || 0)}
       </div>
-      <div className="mt-3 grid grid-cols-4 gap-2 text-xs">
+      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs">
         <Stat label="Pedidos" value={String(data?.orders || 0)} sub={deltaOrders != null ? <DeltaTiny v={deltaOrders} /> : null} />
         <Stat label="Custo" value={fmtBRL(data?.cogs || 0)} tone="amber" />
         <Stat label="Ads" value={fmtBRL(data?.ads || 0)} tone="rose" />
         <Stat label="Lucro" value={fmtBRL(data?.profit || 0)} tone={(data?.profit || 0) >= 0 ? "emerald" : "rose"} />
       </div>
-      <div className="mt-2 flex items-center gap-4 text-[11px] text-zinc-500">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-500">
         <span>Margem: <b className={(data?.margin || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}>{data?.margin || 0}%</b></span>
         <span>ROAS: <b className="text-emerald-400">{data?.roas != null ? `${data.roas}x` : "—"}</b></span>
       </div>
