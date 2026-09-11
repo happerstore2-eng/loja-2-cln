@@ -153,12 +153,19 @@ const WhopBagPage = () => {
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={images[active]} alt={name} className="w-full h-full object-contain p-1 sm:p-3" />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div
+            className={
+              images.length > 4
+                ? "flex gap-2 mt-2 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+                : "grid grid-cols-4 gap-2 mt-2"
+            }
+            style={images.length > 4 ? { scrollbarWidth: "none" } : undefined}
+          >
             {images.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${active === i ? "border-foreground" : "border-transparent"}`}
+                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${images.length > 4 ? "shrink-0 snap-start basis-[calc(25%-0.375rem)]" : ""} ${active === i ? "border-foreground" : "border-transparent"}`}
               >
                 <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
               </button>
