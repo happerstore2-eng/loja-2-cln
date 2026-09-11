@@ -3,6 +3,7 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -518,7 +519,7 @@ const Chanel25MiniWhopPage = () => {
                     }
                     className="mt-3 w-full rounded-lg bg-[#049006] py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#037504]"
                   >
-                    Comprar agora
+                    Buy Now
                   </button>
                 )}
                 {(!sessionId || !embedReady) && (
@@ -548,6 +549,8 @@ const Chanel25MiniWhopPage = () => {
 
         </div>
       )}
+
+      <WhopBagsCarousel excludeSlug="b25-blk" />
 
       <MaisonFooter staticNav />
     </div>
