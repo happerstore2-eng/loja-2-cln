@@ -32,7 +32,7 @@ const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Icons", h: "/w/mini-bag-25-black", to: "/w/mini-bag-25-black" },
   { l: "Tracking", h: "/tracking", to: "/tracking" },
   { l: "My Orders", h: "/account", to: "/account" },
-  { l: "Contact", h: "/#footer" },
+  { l: "Contact", h: "/contact", to: "/contact" },
 ];
 
 const LuxuryCartButton = () => {
@@ -213,18 +213,19 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
           <li><Link to="/policies/shipping" className="hover:text-white">Shipping</Link></li>
           <li><Link to="/policies/returns" className="hover:text-white">Returns & Exchanges</Link></li>
           <li><Link to="/refund-request" className="hover:text-white">Refund Request</Link></li>
-          <li><a href="mailto:contact@storepanthari.com" className="hover:text-white">Contact Us</a></li>
+          <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
+          <li><Link to="/account" className="hover:text-white">My Account</Link></li>
         </ul>
       </div>
 
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Panthari</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><a href="/#house" className="hover:text-white">Our Story</a></li>
-          <li><a href="/#craft" className="hover:text-white">Craftsmanship</a></li>
-          <li><a href="/#press" className="hover:text-white">Journal</a></li>
-          <li><a href="#" className="hover:text-white">Boutiques</a></li>
-          <li><a href="#" className="hover:text-white">Sustainability</a></li>
+          <li><a href="/home#house" className="hover:text-white">Our Story</a></li>
+          <li><a href="/home#craft" className="hover:text-white">Craftsmanship</a></li>
+          <li><a href="/home#press" className="hover:text-white">Journal</a></li>
+          <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
+          <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
         </ul>
       </div>
 
