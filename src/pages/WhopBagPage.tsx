@@ -196,7 +196,7 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Buy Now — ${price}
+            <Lock className="w-4 h-4" /> Secure Checkout — ${price}
           </button>
 
           <div className="flex items-center justify-center gap-2 mt-3">
@@ -276,7 +276,7 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Buy Now
+            <Lock className="w-4 h-4" /> Secure Checkout
           </button>
         </div>
       </section>
