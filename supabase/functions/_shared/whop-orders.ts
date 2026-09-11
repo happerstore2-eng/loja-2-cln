@@ -194,5 +194,5 @@ export async function applyTracking(
       .eq("payment_id", order.payment_id);
   }
 
-  return { payment_id: order.payment_id, emailed: ok };
+  return { payment_id: order.payment_id, emailed: ok, whop };
 }
