@@ -776,6 +776,7 @@ export default function DysonToothbrushPage() {
               )}
               {(!sessionId || !embedReady) && (
                 <div className="animate-fade-in space-y-3 py-2">
+                  <p className="text-xs text-muted-foreground text-center pb-1">Loading secure payment form...</p>
                   <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                   <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                   <div className="grid grid-cols-2 gap-3">
@@ -784,9 +785,6 @@ export default function DysonToothbrushPage() {
                   </div>
                   <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                   <div className="h-12 rounded-lg bg-black/[0.09] animate-pulse" />
-                  <p className="text-xs text-muted-foreground text-center pt-1">
-                    Loading secure payment form...
-                  </p>
                 </div>
               )}
             </div>
