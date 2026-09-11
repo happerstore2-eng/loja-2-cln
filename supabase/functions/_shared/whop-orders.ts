@@ -157,7 +157,10 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
     await sendEmail(sb, "order-processing", o.email, `whop-processing-${o.paymentId}`, {
       orderNumber,
       customerName: o.customerName || undefined,
+      productName: info?.name || productName,
+      productImage: info?.image,
     });
+
   }
 
   return { orderNumber, emailed: ok };
