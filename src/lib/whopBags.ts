@@ -228,6 +228,7 @@ export const WHOP_BAGS: WhopBag[] = [
     compare: 690,
     gift: "Free Gift: Exclusive Cherry Bag Charm",
     images: [tabby26Main.url, tabby26Front.url, tabby26Side.url, tabby26Back.url, tabby26Model.url],
+    planId: "plan_Hll0kls18I8C8",
   },
   {
     slug: "hh-kit",
