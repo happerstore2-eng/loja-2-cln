@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
@@ -434,6 +435,8 @@ const WhopBagPage = () => {
           </div>
         </div>
       )}
+
+      <WhopBagsCarousel excludeSlug={bag?.slug} />
 
       <MaisonFooter />
     </div>
