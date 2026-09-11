@@ -10,6 +10,7 @@ Deno.serve(async (req) => {
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
+      ...(body.apiKeyHeader ? { "x-api-key": key } : {}),
       ...((body.headers || {}) as Record<string, string>),
     },
     body: payload ? JSON.stringify(payload) : undefined,
