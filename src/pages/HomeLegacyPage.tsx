@@ -36,6 +36,7 @@ import chanelKitBag from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
 import lvNoirBag from "@/assets/lv-neverfull-noir/bag-main.png.asset.json";
 import coachBag from "@/assets/coach-tabby/bag-main-grey.jpg";
+import tabby26Main from "@/assets/coach-tabby-26/img-266.png.asset.json";
 import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
 import trustpilotBanner from "@/assets/trustpilot-panthari.png.asset.json";
 import bannerGift from "@/assets/panthari-banners/banner-gift.png.asset.json";
