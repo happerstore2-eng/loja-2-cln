@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
 
       const { data: orders, error } = await sb
         .from("whop_orders")
-        .select("payment_id, order_number, email, customer_name, tracking_code, shipped_email_sent_at");
+        .select("payment_id, order_number, email, customer_name, plan_id, product_name, tracking_code, shipped_email_sent_at");
       if (error) throw error;
 
       const results: unknown[] = [];
@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
       if (!paymentId || !code) return json({ error: "missing fields" }, 400);
       const { data: order, error } = await sb
         .from("whop_orders")
-        .select("payment_id, order_number, email, customer_name, tracking_code, shipped_email_sent_at")
+        .select("payment_id, order_number, email, customer_name, plan_id, product_name, tracking_code, shipped_email_sent_at")
         .eq("payment_id", paymentId)
         .maybeSingle();
       if (error) throw error;
