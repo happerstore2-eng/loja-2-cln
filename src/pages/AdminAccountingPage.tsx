@@ -372,27 +372,9 @@ export default function AdminAccountingPage() {
           </CardContent>
         </Card>
 
-        {/* Lucro líquido + ranking */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <Card className="bg-card border-border">
-            <CardContent className="p-5">
-              <h3 className="text-sm font-semibold mb-2">Lucro Líquido</h3>
-              <div className="flex items-end gap-3 flex-wrap">
-                <span className={`text-3xl md:text-4xl font-bold font-mono ${totals.profit >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
-                  {fmtBRL(totals.profit)}
-                </span>
-                {pctDelta(dayToday.profit || 0, dayYest.profit || 0) != null && (
-                  <DeltaTiny v={pctDelta(dayToday.profit || 0, dayYest.profit || 0) as number} />
-                )}
-              </div>
-              <p className="text-[11px] text-muted-foreground mt-1">no período selecionado</p>
-              <div className="mt-4 pt-3 border-t border-border grid grid-cols-3 gap-2 text-xs">
-                <Metric label="Margem" value={`${totals.margin}%`} color="text-emerald-400" />
-                <Metric label="ROAS" value={totals.roas != null ? `${totals.roas}x` : "—"} color="text-emerald-300" />
-                <Metric label="CPA" value={totals.cpa != null ? fmtBRL(totals.cpa) : "—"} color="text-muted-foreground" />
-              </div>
-            </CardContent>
-          </Card>
+        {/* Ranking */}
+        <div className="grid grid-cols-1 gap-3">
+
 
           <Card className="bg-card border-border">
             <CardContent className="p-5">
