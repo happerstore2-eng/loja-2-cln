@@ -70,7 +70,7 @@ const CheckoutButton = ({
   productKey,
   href,
   className = "",
-  label = "Secure Checkout",
+  label = "Shop Now",
 }: {
   productKey: LuxuryProductKey;
   href?: string;
