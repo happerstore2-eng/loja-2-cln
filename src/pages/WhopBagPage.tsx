@@ -199,8 +199,9 @@ const WhopBagPage = () => {
           </button>
 
           <div className="flex items-center justify-center gap-2 mt-3">
-            <span className="text-xs text-muted-foreground">Aceitamos Visa e Mastercard</span>
-            
+            <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+            <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
+            <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
@@ -420,7 +421,9 @@ const WhopBagPage = () => {
                   )}
                 </div>
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-xs text-muted-foreground">Aceitamos Visa e Mastercard</span>
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
+                  <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                   <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
