@@ -2,10 +2,17 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useCloakerStore } from "@/stores/cloakerStore";
 import AccessDeniedPage from "@/pages/AccessDeniedPage";
+import HomeLegacyPage from "@/pages/HomeLegacyPage";
 
 // Bypass on admin pages so the user can always disable the cloaker.
 // Standalone landing pages are also bypassed so they remain accessible on desktop.
 const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag", "/pb"];
+
+// Bag pages: on desktop with the cloaker on, these render the /home page
+// instead of the real product page (URL stays the same, no product elements).
+const BAG_PATH_RE =
+  /^\/(bags|w\/[^/]+|ch-25(-g|-de|-uk|-wht|-slv|-brg|-cart)?|ch-whop|lv-nf-gm|lv-nf-nr|lv-blg|co-tb-20|lx-bag|ysl-hb|ysl-heels)\/?$/i;
+
 
 // Google ad-review / search crawlers must always reach the real destination,
 // otherwise Google reports the ad destination as broken or misleading.
@@ -62,7 +69,9 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && desktop && !bypass) {
-    // Unmount the whole app on desktop: no hidden DOM, no data in the page.
+    // Bag pages show the generic /home page instead of the product page.
+    if (BAG_PATH_RE.test(pathname)) return <HomeLegacyPage />;
+    // Everywhere else: unmount the whole app — no hidden DOM, no data in the page.
     return <AccessDeniedPage />;
   }
   return <>{children}</>;
