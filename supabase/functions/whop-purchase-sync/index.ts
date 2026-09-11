@@ -176,7 +176,7 @@ Deno.serve(async (req) => {
         currency,
         quantity: qty,
         paidAtSec: eventTime,
-        shippingAddress: p.shipping_address || p.billing_address || null,
+        shippingAddress: resolveWhopAddress(p),
       });
     } catch (e) {
       console.error("recordWhopOrder failed:", (e as Error).message);
