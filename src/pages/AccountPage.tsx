@@ -253,13 +253,18 @@ export default function AccountPage() {
             </button>
           </p>
         </div>
-      </main>
+        </main>
+        <MaisonFooter />
+      </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-background px-5 py-10">
+    <div className="min-h-screen flex flex-col bg-background">
+      <MaisonHeader />
+      <main className="flex-1 px-5 py-10">
       <div className="max-w-2xl mx-auto">
+        <TrackingLookup />
         <div className="flex items-start justify-between gap-4 mb-8">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">My orders</h1>
