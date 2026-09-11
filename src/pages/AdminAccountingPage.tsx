@@ -316,6 +316,30 @@ export default function AdminAccountingPage() {
           </CardContent>
         </Card>
 
+        {/* Lucro líquido — hero */}
+        <div className="rounded-2xl p-5 bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-300 text-black">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h3 className="text-lg font-semibold">Lucro Líquido</h3>
+              <div className="text-3xl md:text-4xl font-bold font-mono mt-1">{fmtBRL(totals.profit)}</div>
+              <div className="mt-1 flex items-center gap-3 text-xs font-semibold">
+                {pctDelta(dayToday.profit || 0, dayYest.profit || 0) != null && (
+                  <span>▲ {pctDelta(dayToday.profit || 0, dayYest.profit || 0)}% vs ontem</span>
+                )}
+                <span>Margem {totals.margin}%</span>
+                <span>ROAS {totals.roas != null ? `${totals.roas}x` : "—"}</span>
+              </div>
+            </div>
+            <div className="hidden sm:flex items-end gap-1.5 h-20">
+              {series.slice(-8).map((s: any, i: number) => {
+                const max = Math.max(...series.slice(-8).map((x: any) => Math.abs(x.profit || 0)), 1);
+                const h = Math.max(8, (Math.abs(s.profit || 0) / max) * 80);
+                return <div key={i} style={{ height: `${h}px` }} className="w-5 rounded-md bg-emerald-900/70" />;
+              })}
+            </div>
+          </div>
+        </div>
+
         {/* Big KPIs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <BigStat
@@ -372,27 +396,9 @@ export default function AdminAccountingPage() {
           </CardContent>
         </Card>
 
-        {/* Lucro líquido + ranking */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <Card className="bg-card border-border">
-            <CardContent className="p-5">
-              <h3 className="text-sm font-semibold mb-2">Lucro Líquido</h3>
-              <div className="flex items-end gap-3 flex-wrap">
-                <span className={`text-3xl md:text-4xl font-bold font-mono ${totals.profit >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
-                  {fmtBRL(totals.profit)}
-                </span>
-                {pctDelta(dayToday.profit || 0, dayYest.profit || 0) != null && (
-                  <DeltaTiny v={pctDelta(dayToday.profit || 0, dayYest.profit || 0) as number} />
-                )}
-              </div>
-              <p className="text-[11px] text-muted-foreground mt-1">no período selecionado</p>
-              <div className="mt-4 pt-3 border-t border-border grid grid-cols-3 gap-2 text-xs">
-                <Metric label="Margem" value={`${totals.margin}%`} color="text-emerald-400" />
-                <Metric label="ROAS" value={totals.roas != null ? `${totals.roas}x` : "—"} color="text-emerald-300" />
-                <Metric label="CPA" value={totals.cpa != null ? fmtBRL(totals.cpa) : "—"} color="text-muted-foreground" />
-              </div>
-            </CardContent>
-          </Card>
+        {/* Ranking */}
+        <div className="grid grid-cols-1 gap-3">
+
 
           <Card className="bg-card border-border">
             <CardContent className="p-5">
