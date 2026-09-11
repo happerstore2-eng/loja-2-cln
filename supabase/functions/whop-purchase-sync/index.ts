@@ -2,7 +2,7 @@
 // Meta CAPI + TikTok Events API for any paid order not yet reported.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
-import { recordWhopOrder } from "../_shared/whop-orders.ts";
+import { recordWhopOrder, whopMemberEmail } from "../_shared/whop-orders.ts";
 import { forwardOrderToQuickdrop } from "../_shared/quickdrop.ts";
 import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
