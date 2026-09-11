@@ -107,6 +107,24 @@ Deno.serve(async (req) => {
       return json({ results });
     }
 
+    if (action === "whop_raw") {
+      const key = Deno.env.get("WHOP_API_KEY") || "";
+      const pid = String(body.payment_id || "");
+      const urls = pid
+        ? [
+          `https://api.whop.com/api/v2/payments/${pid}`,
+          `https://api.whop.com/api/v5/company/payments/${pid}`,
+        ]
+        : ["https://api.whop.com/api/v2/payments?page=1&per=3"];
+      const out: unknown[] = [];
+      for (const u of urls) {
+        const r = await fetch(u, { headers: { Authorization: `Bearer ${key}` } });
+        const t = await r.text();
+        out.push({ url: u, status: r.status, body: t.slice(0, 4000) });
+      }
+      return json({ out });
+    }
+
     if (action === "test_connection") {
       const res = await quickdropCall("/customopen/queryorder", {
         ShopId: Deno.env.get("QUICKDROP_SHOP_ID") || "",
