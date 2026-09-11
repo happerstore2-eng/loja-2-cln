@@ -61,6 +61,7 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
   { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/co-tb-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
+  { name: "Coach Tabby 26 · Brown", brand: "Coach", tag: "New In", price: 190, compare: 690, image: tabby26Main.url, href: "/w/sh-26-brn", key: "coach-tabby-26-brown" as LuxuryProductKey, contain: true },
 ];
 
 /* ============================ SECURE CHECKOUT BUTTON ============================ */
