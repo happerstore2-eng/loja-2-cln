@@ -7,7 +7,11 @@ Deno.serve(async (req) => {
   const payload = body.payload;
   const r = await fetch(url, {
     method,
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      ...((body.headers || {}) as Record<string, string>),
+    },
     body: payload ? JSON.stringify(payload) : undefined,
   });
   const text = await r.text();
