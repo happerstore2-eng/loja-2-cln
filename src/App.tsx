@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useCartSync } from "@/hooks/useCartSync";
@@ -114,6 +114,22 @@ const AppContent = () => {
       */}
       <Routes>
         <Route path="/access-denied" element={<AccessDeniedPage />} />
+        {/* Legacy bag URLs → short URLs */}
+        <Route path="/chanel-25-mini" element={<Navigate to="/ch-25" replace />} />
+        <Route path="/chanel-25-mini-g" element={<Navigate to="/ch-25-g" replace />} />
+        <Route path="/chanel-25-mini-de" element={<Navigate to="/ch-25-de" replace />} />
+        <Route path="/chanel-25-mini-uk" element={<Navigate to="/ch-25-uk" replace />} />
+        <Route path="/chanel-25-mini-white" element={<Navigate to="/ch-25-wht" replace />} />
+        <Route path="/chanel-25-mini-silver" element={<Navigate to="/ch-25-slv" replace />} />
+        <Route path="/chanel-25-mini-burgundy" element={<Navigate to="/ch-25-brg" replace />} />
+        <Route path="/chanel-25-mini-cart" element={<Navigate to="/ch-25-cart" replace />} />
+        <Route path="/lv-neverfull-gm" element={<Navigate to="/lv-nf-gm" replace />} />
+        <Route path="/lv-neverfull-noir" element={<Navigate to="/lv-nf-nr" replace />} />
+        <Route path="/lv-boulogne" element={<Navigate to="/lv-blg" replace />} />
+        <Route path="/coach-tabby-20" element={<Navigate to="/co-tb-20" replace />} />
+        <Route path="/ysl-heels-bag" element={<Navigate to="/ysl-hb" replace />} />
+        <Route path="/luxe-bag2" element={<Navigate to="/lx-bag" replace />} />
+        <Route path="/white-bags" element={<Navigate to="/wht-bags" replace />} />
         <Route path="/" element={<Index />} />
         <Route path="/home" element={<HomeLegacyPage />} />
 
