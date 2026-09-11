@@ -21,12 +21,15 @@ const TITLES: Record<string, { title: string; sub?: string }> = {
   "/admin/analytics": { title: "Analytics", sub: "Em breve." },
 };
 
-export default function AdminLayout() {
+function AdminShell() {
   const { pathname } = useLocation();
   const meta = TITLES[pathname] ?? { title: "Admin" };
+  const { theme, toggle } = useAdminTheme();
 
   return (
-    <div className="admin-dark bg-background text-foreground min-h-screen">
+    <div
+      className={`admin-shell ${theme === "dark" ? "admin-dark" : "admin-light"} bg-background text-foreground min-h-screen`}
+    >
       <AdminAuthGate>
         <SidebarProvider>
 
