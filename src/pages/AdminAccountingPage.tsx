@@ -464,10 +464,16 @@ export default function AdminAccountingPage() {
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
                   <p className="text-[11px] text-zinc-500">Cadastro manual ou sincronize automaticamente todos os produtos que já tiveram pedidos.</p>
-                  <Button size="sm" variant="outline" onClick={syncCostsFromOrders} disabled={loading}
-                    className="border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 h-8 text-xs">
-                    <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Sincronizar produtos dos pedidos
-                  </Button>
+                  <div className="flex gap-2 flex-wrap">
+                    <Button size="sm" variant="outline" onClick={syncCostsFromWhop} disabled={loading}
+                      className="border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 h-8 text-xs">
+                      <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Puxar produtos da Whop
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={syncCostsFromOrders} disabled={loading}
+                      className="border-zinc-700 text-zinc-300 hover:bg-zinc-800 h-8 text-xs">
+                      <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Produtos dos pedidos Shopify
+                    </Button>
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
                   <div>
