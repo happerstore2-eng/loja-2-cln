@@ -11,6 +11,8 @@ import {
   Boxes,
   EyeOff,
   Truck,
+  Tag,
+  Plug,
 } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import logoBlack from "@/assets/logo-black.png";
@@ -44,6 +46,14 @@ const NAV = [
   { title: "Cloaker de Páginas", url: "/admin/cloaker", icon: EyeOff },
 ];
 
+const NAV_FINANCE = [
+  { title: "Custo dos Produtos", url: "/admin/costs", icon: Tag },
+];
+
+const NAV_INTEGRATIONS = [
+  { title: "Conexões", url: "/admin/connections", icon: Plug },
+];
+
 export function AdminSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
@@ -66,32 +76,38 @@ export function AdminSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup className="py-1">
-          <SidebarGroupLabel className="h-6 text-[9px] uppercase tracking-[0.18em] text-muted-foreground/70">
-            Painel
-          </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu className="gap-0.5">
-              {NAV.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive(item.url, item.exact)}
-                    tooltip={item.title}
-                    className="h-7 text-[12px]"
-                  >
-                    <NavLink to={item.url} className="flex items-center gap-2">
-                      <item.icon className="h-3.5 w-3.5 shrink-0" />
-                      {!collapsed && (
-                        <span className="flex-1 truncate">{item.title}</span>
-                      )}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {[
+          { label: "Painel", items: NAV },
+          { label: "Financeiro", items: NAV_FINANCE },
+          { label: "Integrações", items: NAV_INTEGRATIONS },
+        ].map((group) => (
+          <SidebarGroup key={group.label} className="py-1">
+            <SidebarGroupLabel className="h-6 text-[9px] uppercase tracking-[0.18em] text-muted-foreground/70">
+              {group.label}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5">
+                {group.items.map((item: any) => (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(item.url, item.exact)}
+                      tooltip={item.title}
+                      className="h-7 text-[12px]"
+                    >
+                      <NavLink to={item.url} className="flex items-center gap-2">
+                        <item.icon className="h-3.5 w-3.5 shrink-0" />
+                        {!collapsed && (
+                          <span className="flex-1 truncate">{item.title}</span>
+                        )}
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
     </Sidebar>
   );

@@ -77,6 +77,8 @@ import AdminProductsPage from "@/pages/AdminProductsPage.tsx";
 import AdminPageCloakPage from "@/pages/AdminPageCloakPage.tsx";
 import AdminShippingPage from "@/pages/AdminShippingPage.tsx";
 import AdminQuickdropPage from "@/pages/AdminQuickdropPage.tsx";
+import AdminCostsPage from "@/pages/AdminCostsPage.tsx";
+import AdminConnectionsPage from "@/pages/AdminConnectionsPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
@@ -233,6 +235,8 @@ const AppContent = () => {
           <Route path="cloaker" element={<AdminPageCloakPage />} />
           <Route path="shipping" element={<AdminShippingPage />} />
           <Route path="quickdrop" element={<AdminQuickdropPage />} />
+          <Route path="costs" element={<AdminCostsPage />} />
+          <Route path="connections" element={<AdminConnectionsPage />} />
         </Route>
         {/* Legacy /admin-* routes removed: access admin only via /admin */}
 
