@@ -55,7 +55,7 @@ export function AdminSidebar() {
       <SidebarHeader className="border-b border-sidebar-border">
         <div className="flex items-center justify-center px-2 py-2.5">
           <img
-            src={logoWhite}
+            src={theme === "dark" ? logoWhite : logoBlack}
             alt="Panthari"
             className={`object-contain ${collapsed ? "h-5 w-5" : "h-7 w-auto max-w-[130px]"}`}
           />
