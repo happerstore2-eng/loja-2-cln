@@ -180,7 +180,12 @@ const Index = () => {
       imageClass: undefined as string | undefined,
     })),
     ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)),
-  ].map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }));
+  ]
+    .map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }))
+    .filter((b, i, arr) => {
+      const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      return arr.findIndex((o) => norm(o.name) === norm(b.name)) === i;
+    });
 
   return (
     <div className="min-h-screen bg-white text-black">
