@@ -3,6 +3,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "./AdminSidebar";
 import { CheckoutRotationTicker } from "./CheckoutRotationTicker";
 import { AdminAuthGate } from "./AdminAuthGate";
+import { AdminThemeProvider, useAdminTheme } from "./adminTheme";
+import { Moon, Sun } from "lucide-react";
 
 
 const TITLES: Record<string, { title: string; sub?: string }> = {
