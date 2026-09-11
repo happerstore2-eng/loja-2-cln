@@ -147,13 +147,17 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="w-full aspect-square max-w-[560px] mx-auto"
+      className="w-full aspect-square max-w-[460px] mx-auto cursor-grab active:cursor-grabbing touch-none select-none"
     />
   );
 }
