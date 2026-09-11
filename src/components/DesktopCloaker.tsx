@@ -131,7 +131,9 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refresh();
-    const handler = () => setDesktop(isDesktop());
+    const handler = () => { setDesktop(isDesktop()); setFaked(isFakeMobile()); };
+    const poll = window.setInterval(handler, 1500);
+
     const mqs = [
       window.matchMedia("(min-width: 1024px)"),
       window.matchMedia("(hover: hover) and (pointer: fine)"),
