@@ -47,6 +47,14 @@ function AdminShell() {
                   )}
                 </div>
                 <CheckoutRotationTicker />
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-label={theme === "dark" ? "Tema claro" : "Tema escuro"}
+                  className="h-7 w-7 shrink-0 rounded-full border border-border bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent flex items-center justify-center transition-colors"
+                >
+                  {theme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                </button>
               </header>
               <main className="flex-1 p-2.5 lg:p-4 overflow-auto">
                 <Outlet />
