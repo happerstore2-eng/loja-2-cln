@@ -167,6 +167,14 @@ Deno.serve(async (req) => {
       return json({ ok: !res.HasError, message: res.Message });
     }
 
+    if (action === "qd_raw") {
+      const path = String(body.path || "");
+      const payload = (body.payload || {}) as Record<string, unknown>;
+      if (!path.startsWith("/customopen/")) return json({ error: "invalid path" }, 400);
+      const res = await quickdropCall(path, payload);
+      return json(res);
+    }
+
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     console.error(e);
