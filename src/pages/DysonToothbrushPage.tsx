@@ -755,6 +755,7 @@ export default function DysonToothbrushPage() {
                   data-whop-checkout-plan-id={WHOP_PLAN_ID}
                   data-whop-checkout-session={sessionId}
                   data-whop-checkout-theme="light"
+                    data-whop-checkout-locale="en"
                   data-whop-checkout-hide-price="false"
                   data-whop-checkout-hide-submit-button="true"
                   className={embedReady ? "min-h-[600px] -mx-1" : "h-0 overflow-hidden opacity-0"}
