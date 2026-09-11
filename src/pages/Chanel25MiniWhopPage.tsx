@@ -412,7 +412,9 @@ const Chanel25MiniWhopPage = () => {
         <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto animate-[fade-in_0.25s_ease-out]">
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
             <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
-              <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
+              <a href="/home" className="block w-fit mx-auto" aria-label="Panthari home">
+                <img src={storeLogo} alt="Panthari" className="h-5 object-contain" />
+              </a>
               
             </div>
           </div>
