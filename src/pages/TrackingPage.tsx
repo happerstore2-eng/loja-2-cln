@@ -80,6 +80,15 @@ const TrackingPage = () => {
     setError(null);
     setOrder(null);
     try {
+      // 1) Orders placed through the new checkout (tracking code or order number)
+      const { data: whop } = await supabase.rpc("get_whop_tracking", { code });
+      const hit = Array.isArray(whop) ? whop[0] : whop;
+      if (hit) {
+        setOrder({ found: true, ...(hit as Record<string, unknown>) } as OrderInfo);
+        return;
+      }
+
+      // 2) Legacy store orders
       const { data, error } = await supabase.functions.invoke("shopify-order-tracking", {
         body: { order: code },
       });
@@ -95,6 +104,7 @@ const TrackingPage = () => {
       setLoading(false);
     }
   };
+
 
   useEffect(() => {
     if (initial.trim()) runLookup(initial.trim());

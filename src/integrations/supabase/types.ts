@@ -914,6 +914,17 @@ export type Database = {
         }[]
       }
       get_setting: { Args: { _key: string }; Returns: Json }
+      get_whop_tracking: {
+        Args: { code: string }
+        Returns: {
+          created_at: string
+          customer_first_name: string
+          order_number: string
+          shipping_city: string
+          shipping_country: string
+          shipping_state: string
+        }[]
+      }
       list_active_pixels: {
         Args: never
         Returns: {
