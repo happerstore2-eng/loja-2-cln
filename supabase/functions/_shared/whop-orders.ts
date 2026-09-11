@@ -150,7 +150,12 @@ export async function pushTrackingToWhop(paymentId: string, trackingCode: string
     const res = await fetch("https://api.whop.com/api/v1/shipments", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ account_id: accountId, payment_id: paymentId, tracking_code: trackingCode }),
+      body: JSON.stringify({
+        account_id: accountId,
+        payment_id: paymentId,
+        tracking_number: trackingCode,
+        tracking_code: trackingCode,
+      }),
     });
     const text = await res.text();
     return { ok: res.ok, status: res.status, body: text.slice(0, 300) };

@@ -101,5 +101,6 @@ Deno.serve(async (req) => {
     out.push({ order: o.order_number, email: email || null, code, whop, emailed });
   }
 
-  return json({ foundPayments: byId.size, results: out });
+  const sample = byId.get("pay_wyek7W462kUUkT") || [...byId.values()][0] || null;
+  return json({ foundPayments: byId.size, sample, results: out });
 });
