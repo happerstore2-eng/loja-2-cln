@@ -738,16 +738,16 @@ function DayHero({ title, data, compareTo, highlight, muted }: {
         </div>
         {delta != null && <DeltaPill value={delta} />}
       </div>
-      <div className={`font-bold font-mono ${highlight ? "text-4xl text-emerald-300" : "text-3xl text-zinc-300"}`}>
+      <div className={`font-bold font-mono break-all ${highlight ? "text-3xl sm:text-4xl text-emerald-300" : "text-2xl sm:text-3xl text-zinc-300"}`}>
         {fmtBRL(data?.revenue || 0)}
       </div>
-      <div className="mt-3 grid grid-cols-4 gap-2 text-xs">
+      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs">
         <Stat label="Pedidos" value={String(data?.orders || 0)} sub={deltaOrders != null ? <DeltaTiny v={deltaOrders} /> : null} />
         <Stat label="Custo" value={fmtBRL(data?.cogs || 0)} tone="amber" />
         <Stat label="Ads" value={fmtBRL(data?.ads || 0)} tone="rose" />
         <Stat label="Lucro" value={fmtBRL(data?.profit || 0)} tone={(data?.profit || 0) >= 0 ? "emerald" : "rose"} />
       </div>
-      <div className="mt-2 flex items-center gap-4 text-[11px] text-zinc-500">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-500">
         <span>Margem: <b className={(data?.margin || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}>{data?.margin || 0}%</b></span>
         <span>ROAS: <b className="text-emerald-400">{data?.roas != null ? `${data.roas}x` : "—"}</b></span>
       </div>
