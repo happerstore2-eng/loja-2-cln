@@ -310,42 +310,32 @@ Deno.serve(async (req) => {
       return json({ orders: rows, stats, errors, tz: "America/Sao_Paulo (UTC-3)" });
     }
 
-    // ==== Puxa produtos dos pedidos Whop → placeholders em product_costs ====
+    // ==== Puxa produtos da Whop → placeholders em product_costs (chave whop:<product_id>) ====
     if (action === "sync_costs_from_whop") {
-      const { data: rows, error } = await sb
-        .from("whop_orders")
-        .select("plan_id, product_name")
-        .limit(2000);
-      if (error) throw error;
+      const token = Deno.env.get("WHOP_API_KEY") || "";
+      if (!token) return json({ error: "WHOP_API_KEY ausente" }, 400);
+      whopProductNames = null; // força refresh
+      const names = await loadWhopProductNames(token);
 
-      const found = new Map<string, string>();
-      for (const r of rows || []) {
-        const pid = r.plan_id ? String(r.plan_id) : "";
-        if (!pid) continue;
-        if (!found.has(pid) || (!found.get(pid) && r.product_name)) {
-          found.set(pid, String(r.product_name || `Whop ${pid}`));
-        }
-      }
-
-      const { data: existingRows } = await sb.from("product_costs").select("product_id, product_title, name");
+      const { data: existingRows } = await sb.from("product_costs").select("product_id, product_title");
       const existing = new Set((existingRows || []).map((r) => String(r.product_id || "")));
 
       let created = 0;
       let updated = 0;
-      for (const [pid, title] of found.entries()) {
-        if (existing.has(pid)) {
+      for (const [prodId, title] of names.entries()) {
+        const key = `whop:${prodId}`;
+        if (existing.has(key)) {
           const { error: e2 } = await sb.from("product_costs")
             .update({ product_title: title, name: title })
-            .eq("product_id", pid)
-            .is("product_title", null);
+            .eq("product_id", key);
           if (!e2) updated++;
           continue;
         }
         const { error: e3 } = await sb.from("product_costs")
-          .insert({ sku: `whop-${pid}`, product_id: pid, product_title: title, name: title, cost: 0 });
+          .insert({ sku: `whop-${prodId}`, product_id: key, product_title: title, name: title, cost: 0 });
         if (!e3) created++;
       }
-      return json({ ok: true, scanned_products: found.size, created, updated, errors: [] });
+      return json({ ok: true, scanned_products: names.size, created, updated, errors: [] });
     }
 
     // ==== Costs CRUD (by product_id, com fallback SKU legado) ====
