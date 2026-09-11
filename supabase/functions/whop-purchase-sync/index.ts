@@ -204,7 +204,24 @@ Deno.serve(async (req) => {
 
     sent.push({ payment_id: paymentId, value, currency, results });
   }
+  // Reenvia automaticamente os pedidos pagos que ainda não entraram na Quickdrop
+  // (ex.: produto que ainda não estava mapeado na hora da compra).
+  const retried: unknown[] = [];
+  const { data: pending } = await sb
+    .from("whop_orders")
+    .select("payment_id")
+    .is("quickdrop_order_no", null)
+    .not("paid_at", "is", null)
+    .order("paid_at", { ascending: false })
+    .limit(25);
+  for (const o of pending || []) {
+    try {
+      retried.push({ payment_id: o.payment_id, ...(await forwardOrderToQuickdrop(sb, o.payment_id)) });
+    } catch (e) {
+      retried.push({ payment_id: o.payment_id, ok: false, reason: (e as Error).message });
+    }
+  }
 
-
-  return json({ ok: true, checked: payments.length, sent });
+  return json({ ok: true, checked: payments.length, sent, quickdrop_retried: retried });
 });
+
