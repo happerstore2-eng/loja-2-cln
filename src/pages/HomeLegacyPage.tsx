@@ -166,7 +166,9 @@ const Index = () => {
     fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const mergedBags = [
-    ...adminOnlyProducts(adminBags, BAGS).map((p) => ({
+    ...adminOnlyProducts(adminBags, BAGS)
+      .filter((p) => !/kit/i.test(p.title))
+      .map((p) => ({
       name: p.title,
       brand: p.vendor || "Panthari",
       tag: "New In",
