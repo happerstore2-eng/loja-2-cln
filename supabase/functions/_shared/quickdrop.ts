@@ -154,13 +154,20 @@ export async function forwardOrderToQuickdrop(
     },
     Details: [{
       Sku: map.sku,
+      SkuCode: map.sku,
+      ProductSku: map.sku,
+      VariantSku: map.sku,
+      Barcode: map.sku,
       Num: qty,
+      Quantity: qty,
       Name: map.product_name || order.product_name || "",
+      Title: map.product_name || order.product_name || "",
       ProductId: map.supplier_product_id || map.sku,
       VariantId: map.supplier_variant_id || map.sku,
       RelationId: `${orderNo}-1`,
       ProductViewUrl: map.view_url || "https://panthari-oficial.com",
       QuotedPrice: Number(map.quoted_price || 0),
+      Price: Number(map.quoted_price || 0),
     }],
   };
 

@@ -128,6 +128,24 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
   return { orderNumber, emailed: ok };
 }
 
+/** Registra o código de rastreio na Whop (cria um shipment no pedido). */
+export async function pushTrackingToWhop(paymentId: string, trackingCode: string) {
+  const key = Deno.env.get("WHOP_API_KEY") || "";
+  const accountId = Deno.env.get("WHOP_COMPANY_ID") || "biz_6wMc3BIJ8STIwd";
+  if (!key) return { ok: false, reason: "sem WHOP_API_KEY" };
+  try {
+    const res = await fetch("https://api.whop.com/api/v1/shipments", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ account_id: accountId, payment_id: paymentId, tracking_code: trackingCode }),
+    });
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, body: text.slice(0, 300) };
+  } catch (e) {
+    return { ok: false, reason: String((e as Error).message) };
+  }
+}
+
 /** Saves a tracking code on an order and sends the "shipped" email once. */
 export async function applyTracking(
   sb: SupabaseClient,
@@ -154,8 +172,11 @@ export async function applyTracking(
     .update({ tracking_code: code, tracking_url: url })
     .eq("payment_id", order.payment_id);
 
+  // Lança o rastreio também dentro da Whop (shipment do pedido).
+  const whop = await pushTrackingToWhop(order.payment_id, code);
+
   if (!order.email) {
-    return { payment_id: order.payment_id, emailed: false, reason: "no email" };
+    return { payment_id: order.payment_id, emailed: false, whop, reason: "no email" };
   }
 
   const ok = await sendEmail(sb, "order-shipped", order.email, `whop-shipped-${order.payment_id}-${code}`, {
@@ -173,5 +194,5 @@ export async function applyTracking(
       .eq("payment_id", order.payment_id);
   }
 
-  return { payment_id: order.payment_id, emailed: ok };
+  return { payment_id: order.payment_id, emailed: ok, whop };
 }

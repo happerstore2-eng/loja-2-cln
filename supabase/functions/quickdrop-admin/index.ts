@@ -17,9 +17,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
     const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
     const provided = req.headers.get("x-admin-password") || "";
+    const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const body = await req.json().catch(() => ({}));
-    if (!adminPwd || provided !== adminPwd) return json({ error: "unauthorized" }, 401);
+    const authorized = (adminPwd && provided === adminPwd) || (serviceKey && bearer === serviceKey);
+    if (!authorized) return json({ error: "unauthorized" }, 401);
     const action = String(body.action || "");
 
     const sb = createClient(
@@ -165,6 +168,14 @@ Deno.serve(async (req) => {
         PageSize: 1,
       });
       return json({ ok: !res.HasError, message: res.Message });
+    }
+
+    if (action === "qd_raw") {
+      const path = String(body.path || "");
+      const payload = (body.payload || {}) as Record<string, unknown>;
+      if (!path.startsWith("/customopen/")) return json({ error: "invalid path" }, 400);
+      const res = await quickdropCall(path, payload);
+      return json(res);
     }
 
     return json({ error: "unknown action" }, 400);
