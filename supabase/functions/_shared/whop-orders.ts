@@ -60,16 +60,17 @@ async function sendEmail(
 
 /** Records the paid Whop order and sends the order confirmation once. */
 export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
-  const orderNumber = orderNumberFor(o.paymentId);
   const productName = o.productName ||
     (o.planId ? PLAN_PRODUCTS[o.planId] : undefined) ||
     "Panthari Order";
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
+    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
+
+  const orderNumber = existing?.order_number || await nextOrderNumber(sb, o.paymentId);
 
   if (!existing) {
     await sb.from("whop_orders").insert({
