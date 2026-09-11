@@ -24,6 +24,21 @@ export async function nextOrderNumber(sb: SupabaseClient, paymentId: string) {
   }
 }
 
+/** Busca o e-mail do cliente na Whop quando o pagamento não traz. */
+export async function whopMemberEmail(userId: string) {
+  const key = Deno.env.get("WHOP_API_KEY") || "";
+  if (!key || !userId) return "";
+  try {
+    const r = await fetch(`https://api.whop.com/api/v2/members/${userId}`, {
+      headers: { Authorization: `Bearer ${key}` },
+    });
+    if (!r.ok) return "";
+    return String((await r.json())?.email || "").trim();
+  } catch {
+    return "";
+  }
+}
+
 export function trackingUrlFor(code: string) {
   return `https://www.17track.net/en/track?nums=${encodeURIComponent(code)}`;
 }
@@ -48,11 +63,18 @@ async function sendEmail(
   idempotencyKey: string,
   templateData: Record<string, unknown>,
 ) {
-  const { error } = await sb.functions.invoke("send-transactional-email", {
-    body: { templateName, recipientEmail, idempotencyKey, templateData },
+  const resp = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/send-transactional-email`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ templateName, recipientEmail, idempotencyKey, templateData }),
   });
-  if (error) {
-    console.error(`email ${templateName} failed for ${recipientEmail}:`, error.message);
+  if (!resp.ok) {
+    console.error(
+      `email ${templateName} failed for ${recipientEmail}: ${resp.status} ${(await resp.text()).slice(0, 200)}`,
+    );
     return false;
   }
   return true;
