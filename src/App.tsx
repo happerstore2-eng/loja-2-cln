@@ -233,6 +233,8 @@ const AppContent = () => {
           <Route path="cloaker" element={<AdminPageCloakPage />} />
           <Route path="shipping" element={<AdminShippingPage />} />
           <Route path="quickdrop" element={<AdminQuickdropPage />} />
+          <Route path="costs" element={<AdminCostsPage />} />
+          <Route path="connections" element={<AdminConnectionsPage />} />
         </Route>
         {/* Legacy /admin-* routes removed: access admin only via /admin */}
 
