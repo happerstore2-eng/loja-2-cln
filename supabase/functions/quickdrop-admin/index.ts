@@ -17,9 +17,12 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
     const adminPwd = Deno.env.get("CHECKOUT_ADMIN_PASSWORD") || "";
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
     const provided = req.headers.get("x-admin-password") || "";
+    const bearer = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const body = await req.json().catch(() => ({}));
-    if (!adminPwd || provided !== adminPwd) return json({ error: "unauthorized" }, 401);
+    const authorized = (adminPwd && provided === adminPwd) || (serviceKey && bearer === serviceKey);
+    if (!authorized) return json({ error: "unauthorized" }, 401);
     const action = String(body.action || "");
 
     const sb = createClient(
