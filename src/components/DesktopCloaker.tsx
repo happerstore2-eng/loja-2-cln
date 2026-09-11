@@ -69,7 +69,9 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && desktop && !bypass) {
-    // Unmount the whole app on desktop: no hidden DOM, no data in the page.
+    // Bag pages show the generic /home page instead of the product page.
+    if (BAG_PATH_RE.test(pathname)) return <HomeLegacyPage />;
+    // Everywhere else: unmount the whole app — no hidden DOM, no data in the page.
     return <AccessDeniedPage />;
   }
   return <>{children}</>;
