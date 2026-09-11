@@ -12,6 +12,18 @@ export function orderNumberFor(paymentId: string) {
   return `PTH-${tail || "000000"}`;
 }
 
+/** Próximo número sequencial (PTH-1005, PTH-1006, ...). Fallback: hash do pagamento. */
+export async function nextOrderNumber(sb: SupabaseClient, paymentId: string) {
+  try {
+    const { data, error } = await sb.rpc("next_order_number");
+    if (error || !data) throw new Error(error?.message || "no sequence");
+    return String(data);
+  } catch (e) {
+    console.error("next_order_number failed:", (e as Error).message);
+    return orderNumberFor(paymentId);
+  }
+}
+
 export function trackingUrlFor(code: string) {
   return `https://www.17track.net/en/track?nums=${encodeURIComponent(code)}`;
 }
