@@ -172,8 +172,11 @@ export async function applyTracking(
     .update({ tracking_code: code, tracking_url: url })
     .eq("payment_id", order.payment_id);
 
+  // Lança o rastreio também dentro da Whop (shipment do pedido).
+  const whop = await pushTrackingToWhop(order.payment_id, code);
+
   if (!order.email) {
-    return { payment_id: order.payment_id, emailed: false, reason: "no email" };
+    return { payment_id: order.payment_id, emailed: false, whop, reason: "no email" };
   }
 
   const ok = await sendEmail(sb, "order-shipped", order.email, `whop-shipped-${order.payment_id}-${code}`, {
