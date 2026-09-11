@@ -2,6 +2,7 @@
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { forwardOrderToQuickdrop } from "./quickdrop.ts";
 import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
+import { sendTemplateEmail } from "./transactional-email-templates/send-email.ts";
 
 export const PLAN_PRODUCTS: Record<string, string> = Object.fromEntries(
   Object.entries(PLAN_PRODUCT_INFO).map(([plan, info]) => [plan, info.name]),
@@ -56,6 +57,22 @@ export type WhopOrderInput = {
   shippingAddress?: Record<string, unknown> | null;
 };
 
+async function logSend(
+  sb: SupabaseClient,
+  templateName: string,
+  recipientEmail: string,
+  status: "sent" | "suppressed" | "failed",
+  errorMessage?: string,
+) {
+  const { error } = await sb.from("email_send_log").insert({
+    template_name: templateName,
+    recipient_email: recipientEmail,
+    status,
+    error_message: errorMessage ?? null,
+  });
+  if (error) console.error("email_send_log insert failed:", error.code, error.message);
+}
+
 async function sendEmail(
   sb: SupabaseClient,
   templateName: string,
@@ -63,21 +80,23 @@ async function sendEmail(
   idempotencyKey: string,
   templateData: Record<string, unknown>,
 ) {
-  const resp = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/send-transactional-email`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ templateName, recipientEmail, idempotencyKey, templateData }),
-  });
-  if (!resp.ok) {
-    console.error(
-      `email ${templateName} failed for ${recipientEmail}: ${resp.status} ${(await resp.text()).slice(0, 200)}`,
-    );
+  try {
+    const result = await sendTemplateEmail(templateName, recipientEmail, {
+      templateData,
+      idempotencyKey,
+    });
+    if (!result.sent) {
+      await logSend(sb, templateName, recipientEmail, "suppressed");
+      return false;
+    }
+    await logSend(sb, templateName, recipientEmail, "sent");
+    return true;
+  } catch (e) {
+    const msg = (e as Error).message || String(e);
+    console.error(`email ${templateName} failed: ${msg.slice(0, 200)}`);
+    await logSend(sb, templateName, recipientEmail, "failed", msg.slice(0, 1000));
     return false;
   }
-  return true;
 }
 
 /** Records the paid Whop order and sends the order confirmation once. */

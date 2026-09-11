@@ -17,7 +17,6 @@ import MindProductPage from "@/pages/MindProductPage.tsx";
 import NikeMindJPPage from "@/pages/NikeMindJPPage.tsx";
 import ExternalProductPage from "@/pages/ExternalProductPage.tsx";
 import TrackingPage from "@/pages/TrackingPage.tsx";
-import UnsubscribePage from "@/pages/UnsubscribePage.tsx";
 import CollectionPage from "@/pages/CollectionPage.tsx";
 import RingLandingPage from "@/pages/RingLandingPage.tsx";
 import BodyLiftProPage from "@/pages/BodyLiftProPage.tsx";
@@ -93,7 +92,6 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/nike-mind-001-jp": NikeMindJPPage,
   "/product/external/:handle": ExternalProductPage,
   "/tracking": TrackingPage,
-  "/unsubscribe": UnsubscribePage,
   "/collection/:slug": CollectionPage,
   "/quilted-luxe-ring": RingLandingPage,
   "/bodylift-pro": BodyLiftProPage,

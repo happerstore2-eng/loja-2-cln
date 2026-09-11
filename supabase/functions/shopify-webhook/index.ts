@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import * as crypto from 'node:crypto'
 import { Buffer } from 'node:buffer'
+import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -120,17 +121,29 @@ Deno.serve(async (req) => {
   }
 
   // Send the transactional email
-  const { error } = await supabase.functions.invoke('send-transactional-email', {
-    body: {
-      templateName,
-      recipientEmail: customerEmail,
-      idempotencyKey: `shopify-${topic}-${payload.id}`,
-      templateData,
-    },
-  })
+  const logSend = async (
+    status: 'sent' | 'suppressed' | 'failed',
+    errorMessage?: string,
+  ) => {
+    const { error: logError } = await supabase.from('email_send_log').insert({
+      template_name: templateName,
+      recipient_email: customerEmail,
+      status,
+      error_message: errorMessage ?? null,
+    })
+    if (logError) console.error('email_send_log insert failed:', logError.code, logError.message)
+  }
 
-  if (error) {
-    console.error('Failed to send email:', error)
+  try {
+    const result = await sendTemplateEmail(templateName, customerEmail, {
+      templateData,
+      idempotencyKey: `shopify-${topic}-${payload.id}`,
+    })
+    await logSend(result.sent ? 'sent' : 'suppressed')
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    console.error('Failed to send email:', message)
+    await logSend('failed', message.slice(0, 1000))
     return new Response(JSON.stringify({ error: 'Failed to trigger email' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

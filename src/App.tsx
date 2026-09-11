@@ -16,7 +16,6 @@ import MindProductPage from "@/pages/MindProductPage.tsx";
 import NikeMindJPPage from "@/pages/NikeMindJPPage.tsx";
 import ExternalProductPage from "@/pages/ExternalProductPage.tsx";
 import TrackingPage from "@/pages/TrackingPage.tsx";
-import UnsubscribePage from "@/pages/UnsubscribePage.tsx";
 import CollectionPage from "@/pages/CollectionPage.tsx";
 import RingLandingPage from "@/pages/RingLandingPage.tsx";
 import BodyLiftProPage from "@/pages/BodyLiftProPage.tsx";
@@ -147,7 +146,6 @@ const AppContent = () => {
         <Route path="/nike-mind-001-jp" element={<NikeMindJPPage />} />
         <Route path="/product/external/:handle" element={<ExternalProductPage />} />
         <Route path="/tracking" element={<TrackingPage />} />
-        <Route path="/unsubscribe" element={<UnsubscribePage />} />
         <Route path="/collection/:slug" element={<CollectionPage />} />
         <Route path="/quilted-luxe-ring" element={<RingLandingPage />} />
         <Route path="/bodylift-pro" element={<BodyLiftProPage />} />
