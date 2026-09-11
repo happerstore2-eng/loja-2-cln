@@ -352,7 +352,7 @@ const WhopBagPage = () => {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Shipping</span>
                       <span className="flex items-center gap-1">
-                        <Truck className="w-3.5 h-3.5" /> Free
+                        <Truck className="w-3.5 h-3.5" /> Local Shipping · US
                       </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
