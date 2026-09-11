@@ -370,7 +370,7 @@ const WhopBagPage = () => {
                   <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                     <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
                   </p>
-                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                  <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium leading-relaxed text-foreground">
                     Limited stock: 1 unit per order. Want more bags? Just place another order.
                   </p>
                 </div>
