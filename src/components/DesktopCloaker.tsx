@@ -24,14 +24,59 @@ function isCrawler(): boolean {
   return CRAWLER_RE.test(navigator.userAgent);
 }
 
+/**
+ * Detecção de desktop resistente ao "modo dispositivo" do DevTools (F12).
+ * O DevTools falsifica largura, touch e user agent, mas NÃO falsifica o
+ * tamanho real da janela do navegador (outerWidth/outerHeight).
+ */
 function isDesktop(): boolean {
   if (typeof window === "undefined") return false;
-  // A device with a fine pointer and hover is a desktop/laptop, regardless of
-  // window width (a resized browser window is still desktop).
-  const noTouch = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // 1) Sinal clássico: mouse de verdade.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const noTouchPoints = (navigator.maxTouchPoints ?? 0) === 0;
-  const wide = window.matchMedia("(min-width: 1024px)").matches;
-  return (noTouch && noTouchPoints) || (wide && noTouch);
+  if (finePointer && noTouchPoints) return true;
+
+  // 2) Janela real do navegador: no celular a janela nunca é larga assim.
+  //    Em emulação o outerWidth continua sendo o da janela do desktop.
+  const outerW = window.outerWidth || 0;
+  const outerH = window.outerHeight || 0;
+  if (outerW >= 900 || outerH >= 900) return true;
+
+  // 3) Diferença grande entre janela real e viewport = DevTools aberto ao lado.
+  if (outerW > 0 && outerW - window.innerWidth > 250) return true;
+
+  // 4) Tela física grande (quando não é sobrescrita pela emulação).
+  if ((window.screen?.width ?? 0) >= 1200 && (window.screen?.height ?? 0) >= 800) return true;
+
+  // 5) Janela larga com mouse.
+  return window.matchMedia("(min-width: 1024px)").matches && finePointer;
+}
+
+/**
+ * Celulares reais emitem eventos de movimento (acelerômetro); o emulador do
+ * DevTools não emite nada. Usado apenas como reforço em aparelhos Android
+ * (no iOS o evento exige permissão explícita, então é ignorado).
+ */
+function detectFakeMobile(onDesktop: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const DME = (window as unknown as { DeviceMotionEvent?: { requestPermission?: unknown } }).DeviceMotionEvent;
+  if (!DME || typeof DME.requestPermission === "function") return () => {};
+  if ((navigator.maxTouchPoints ?? 0) === 0) return () => {};
+
+  let moved = false;
+  const onMotion = (e: DeviceMotionEvent) => {
+    if (e.accelerationIncludingGravity?.x != null || e.rotationRate?.alpha != null) moved = true;
+  };
+  window.addEventListener("devicemotion", onMotion);
+  const timer = window.setTimeout(() => {
+    window.removeEventListener("devicemotion", onMotion);
+    if (!moved) onDesktop();
+  }, 2500);
+  return () => {
+    window.clearTimeout(timer);
+    window.removeEventListener("devicemotion", onMotion);
+  };
 }
 
 
