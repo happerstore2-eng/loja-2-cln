@@ -135,8 +135,10 @@ export async function forwardOrderToQuickdrop(
 
   const payload = {
     ShopId: shopId,
+    ShopName: "Panthari",
+    StoreName: "Panthari",
     OrderNo: orderNo,
-    Name: `#${orderNo}`,
+    Name: `Panthari #${orderNo}`,
     OrderTime: orderTime,
     Currency: String(order.currency || "USD"),
     Address: {
