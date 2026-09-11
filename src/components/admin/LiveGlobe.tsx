@@ -75,8 +75,7 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
       if (!size) return;
 
       const r = size / 2 - 6;
-      projection.scale(r).translate([size / 2, size / 2]).rotate([rotation, -12, 0]);
-      rotation = (rotation + 0.12) % 360;
+      projection.scale(r).translate([size / 2, size / 2]).rotate([lambda, phi, 0]);
 
       ctx.clearRect(0, 0, size, size);
 
