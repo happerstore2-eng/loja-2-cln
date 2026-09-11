@@ -15,6 +15,7 @@ export const PLAN_PRODUCT_INFO: Record<string, WhopProductInfo> = {
   plan_Yyq85PLl6nyj8: { name: "Louis Vuitton Monogram Boulogne", image: "https://panthari-oficial.com/__l5e/assets-v1/26f92db1-4567-4d45-a081-2c671b379708/bag-main.png" },
   plan_9a9lUyNCjDzwf: { name: "Coach Tabby Shoulder 20", image: "https://panthari-oficial.com/__l5e/assets-v1/2904b5fc-2a42-4c39-af54-280992ce7876/bag-main.png" },
   plan_MjBFNEWdS0ukD: { name: "YSL Heels + Handbag Kit", image: "https://panthari-oficial.com/__l5e/assets-v1/80c89706-b457-4123-bd55-8bb63fe0ebfb/ysl-hero.png" },
+  plan_Hll0kls18I8C8: { name: "Coach Tabby 26 · Brown", image: "https://panthari-oficial.com" + IMG_TABBY26 },
   plan_ZzDorG5wBEfui: { name: "Balenciaga Medium Le City Bag in Black", image: "https://balenciaga.dam.kering.com/asset/79c9b8b0-4605-42cf-83c7-290499bf1983/Large/8657602ACLR1000_F.jpg?v=1" },
   plan_ZpCsELTlMGVF1: { name: "Celine Classique Triomphe Bag in Natural Calfskin Leather", image: "https://image.celine.com/asset/9154eb06-393a-40e5-9061-e4fad7e57542/187363BFN-04LU_1_LIB.jpg?V2&im=Resize=(1440)" },
   plan_JTZhI1FLgHd1B: { name: "Gucci Dionysus Super Mini Supreme Bag", image: "https://bobags.com.br/assets-v2/products/bolsa-dionysus-super-mini-supreme-gc447-9394adf430dd89ba10535b4da647548fd61ca603.png?w=1600&cache=d4b44564722748239b0dcf03249071f80c913&fm=webp&s=5f5f850991f42aa43835bdf67f356d7f" },
