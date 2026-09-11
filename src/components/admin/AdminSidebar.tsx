@@ -11,6 +11,8 @@ import {
   Boxes,
   EyeOff,
   Truck,
+  Tag,
+  Plug,
 } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import logoBlack from "@/assets/logo-black.png";
