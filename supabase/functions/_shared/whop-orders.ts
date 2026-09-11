@@ -2,6 +2,7 @@
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { forwardOrderToQuickdrop } from "./quickdrop.ts";
 import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
+import { sendTemplateEmail } from "./transactional-email-templates/send-email.ts";
 
 export const PLAN_PRODUCTS: Record<string, string> = Object.fromEntries(
   Object.entries(PLAN_PRODUCT_INFO).map(([plan, info]) => [plan, info.name]),
