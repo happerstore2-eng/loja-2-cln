@@ -64,6 +64,13 @@ function AdminShell() {
         </SidebarProvider>
       </AdminAuthGate>
     </div>
+  );
+}
 
+export default function AdminLayout() {
+  return (
+    <AdminThemeProvider>
+      <AdminShell />
+    </AdminThemeProvider>
   );
 }
