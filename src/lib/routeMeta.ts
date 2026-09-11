@@ -61,6 +61,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/refund-request", label: "Refund Request" },
   { path: "/thank-you", label: "Thank You (EN)" },
   { path: "/account", label: "Customer Account" },
+  { path: "/contact", label: "Contact" },
   { path: "/reset-password", label: "Reset Password", hideFromPixelDashboard: true },
   { path: "/dashboard-cod", label: "Dashboard COD", hideFromPixelDashboard: true },
   { path: "/admin", label: "Admin Hub", hideFromPixelDashboard: true },

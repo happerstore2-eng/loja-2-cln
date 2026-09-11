@@ -59,6 +59,7 @@ import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import ThankYouPage from "@/pages/ThankYouPage.tsx";
 import AccountPage from "@/pages/AccountPage.tsx";
+import ContactPage from "@/pages/ContactPage.tsx";
 import ResetPasswordPage from "@/pages/ResetPasswordPage.tsx";
 import DashboardCodPage from "@/pages/DashboardCodPage.tsx";
 import AdminPixelsPage from "@/pages/AdminPixelsPage.tsx";
@@ -143,6 +144,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/refund-request": RefundRequestPage,
   "/thank-you": ThankYouPage,
   "/account": AccountPage,
+  "/contact": ContactPage,
   "/reset-password": ResetPasswordPage,
   "/dashboard-cod": DashboardCodPage,
   "/admin": AdminHubPage,

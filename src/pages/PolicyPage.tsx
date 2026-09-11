@@ -1,6 +1,4 @@
-import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { Link, useParams } from "react-router-dom";
 
 const policies: Record<string, { title: string; content: string[] }> = {
@@ -66,24 +64,22 @@ const PolicyPage = () => {
   if (!policy) {
     return (
       <div className="min-h-screen bg-background">
-        <AnnouncementBar />
-        <Header />
+        <MaisonHeader />
         <div className="container mx-auto px-4 py-32 text-center">
           <p className="text-lg text-muted-foreground">Page not found</p>
-          <Link to="/" className="btn-primary inline-block mt-6">Back to Shop</Link>
+          <Link to="/home" className="btn-primary inline-block mt-6">Back to Shop</Link>
         </div>
-        <Footer />
+        <MaisonFooter />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
-      <Header />
+      <MaisonHeader />
       <main className="container mx-auto px-4 lg:px-8 py-12 lg:py-20">
         <div className="flex items-center gap-2 text-xs text-muted-foreground mb-8">
-          <Link to="/" className="hover:text-foreground">Home</Link>
+          <Link to="/home" className="hover:text-foreground">Home</Link>
           <span>/</span>
           <span className="text-foreground">{policy.title}</span>
         </div>
@@ -107,7 +103,7 @@ const PolicyPage = () => {
           </div>
         </div>
       </main>
-      <Footer />
+      <MaisonFooter />
     </div>
   );
 };
