@@ -15,10 +15,10 @@ import burgundy3 from "@/assets/chanel25burgundy/bag-3.png.asset.json";
 import burgundy4 from "@/assets/chanel25burgundy/bag-4.png.asset.json";
 
 export const CHANEL_25_COLORS = [
-  { key: "chanel-25-mini", label: "Black", path: "/chanel-25-mini", color: "#111111" },
-  { key: "chanel-25-mini-white", label: "White", path: "/chanel-25-mini-white", color: "#f5f5f0" },
-  { key: "chanel-25-mini-silver", label: "Silver", path: "/chanel-25-mini-silver", color: "#c0c4c8" },
-  { key: "chanel-25-mini-burgundy", label: "Burgundy", path: "/chanel-25-mini-burgundy", color: "#5d1224" },
+  { key: "chanel-25-mini", label: "Black", path: "/ch-25", color: "#111111" },
+  { key: "chanel-25-mini-white", label: "White", path: "/ch-25-wht", color: "#f5f5f0" },
+  { key: "chanel-25-mini-silver", label: "Silver", path: "/ch-25-slv", color: "#c0c4c8" },
+  { key: "chanel-25-mini-burgundy", label: "Burgundy", path: "/ch-25-brg", color: "#5d1224" },
 ];
 
 export const CHANEL_25_IMAGES: Record<string, string[]> = {

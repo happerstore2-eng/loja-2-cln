@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useCartSync } from "@/hooks/useCartSync";
@@ -114,6 +114,22 @@ const AppContent = () => {
       */}
       <Routes>
         <Route path="/access-denied" element={<AccessDeniedPage />} />
+        {/* Legacy bag URLs → short URLs */}
+        <Route path="/chanel-25-mini" element={<Navigate to="/ch-25" replace />} />
+        <Route path="/chanel-25-mini-g" element={<Navigate to="/ch-25-g" replace />} />
+        <Route path="/chanel-25-mini-de" element={<Navigate to="/ch-25-de" replace />} />
+        <Route path="/chanel-25-mini-uk" element={<Navigate to="/ch-25-uk" replace />} />
+        <Route path="/chanel-25-mini-white" element={<Navigate to="/ch-25-wht" replace />} />
+        <Route path="/chanel-25-mini-silver" element={<Navigate to="/ch-25-slv" replace />} />
+        <Route path="/chanel-25-mini-burgundy" element={<Navigate to="/ch-25-brg" replace />} />
+        <Route path="/chanel-25-mini-cart" element={<Navigate to="/ch-25-cart" replace />} />
+        <Route path="/lv-neverfull-gm" element={<Navigate to="/lv-nf-gm" replace />} />
+        <Route path="/lv-neverfull-noir" element={<Navigate to="/lv-nf-nr" replace />} />
+        <Route path="/lv-boulogne" element={<Navigate to="/lv-blg" replace />} />
+        <Route path="/coach-tabby-20" element={<Navigate to="/co-tb-20" replace />} />
+        <Route path="/ysl-heels-bag" element={<Navigate to="/ysl-hb" replace />} />
+        <Route path="/luxe-bag2" element={<Navigate to="/lx-bag" replace />} />
+        <Route path="/white-bags" element={<Navigate to="/wht-bags" replace />} />
         <Route path="/" element={<Index />} />
         <Route path="/home" element={<HomeLegacyPage />} />
 
@@ -138,14 +154,14 @@ const AppContent = () => {
         <Route path="/nike-mind-002" element={<NikeMind002Page />} />
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
-        <Route path="/chanel-25-mini" element={<Chanel25MiniPage />} />
-        <Route path="/chanel-25-mini-g" element={<Chanel25MiniGPage />} />
-        <Route path="/chanel-25-mini-de" element={<Chanel25MiniDePage />} />
-        <Route path="/chanel-25-mini-uk" element={<Chanel25MiniUkPage />} />
-        <Route path="/chanel-25-mini-white" element={<Chanel25MiniWhitePage />} />
-        <Route path="/chanel-25-mini-silver" element={<Chanel25MiniSilverPage />} />
-        <Route path="/chanel-25-mini-burgundy" element={<Chanel25MiniBurgundyPage />} />
-        <Route path="/chanel-25-mini-cart" element={<Chanel25MiniCartPage />} />
+        <Route path="/ch-25" element={<Chanel25MiniPage />} />
+        <Route path="/ch-25-g" element={<Chanel25MiniGPage />} />
+        <Route path="/ch-25-de" element={<Chanel25MiniDePage />} />
+        <Route path="/ch-25-uk" element={<Chanel25MiniUkPage />} />
+        <Route path="/ch-25-wht" element={<Chanel25MiniWhitePage />} />
+        <Route path="/ch-25-slv" element={<Chanel25MiniSilverPage />} />
+        <Route path="/ch-25-brg" element={<Chanel25MiniBurgundyPage />} />
+        <Route path="/ch-25-cart" element={<Chanel25MiniCartPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/w/:slug" element={<WhopBagPage />} />
         <Route path="/bags" element={<BagsCollectionPage />} />
@@ -155,10 +171,10 @@ const AppContent = () => {
         <Route path="/proyector-co" element={<ProyectorColPage />} />
         <Route path="/cloud-6-co" element={<CloudSixColPage />} />
         <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
-        <Route path="/luxe-bag2" element={<LuxeBagPage />} />
-        <Route path="/ysl-heels-bag" element={<YslHeelsBagPage />} />
+        <Route path="/lx-bag" element={<LuxeBagPage />} />
+        <Route path="/ysl-hb" element={<YslHeelsBagPage />} />
         <Route path="/ysl-heels" element={<YslHeelsPage />} />
-        <Route path="/white-bags" element={<WhiteBagsLandingPage />} />
+        <Route path="/wht-bags" element={<WhiteBagsLandingPage />} />
         <Route path="/panthari-bag" element={<PanthariBagPage />} />
         <Route path="/panthari-bags" element={<PanthariBagPage />} />
         <Route path="/panthari-bag-1" element={<PanthariBagPage />} />
@@ -171,10 +187,10 @@ const AppContent = () => {
         <Route path="/panthari-bag-8" element={<PanthariBagPage />} />
         <Route path="/panthari-bag-9" element={<PanthariBagPage />} />
         <Route path="/panthari-bag-10" element={<PanthariBagPage />} />
-        <Route path="/lv-neverfull-gm" element={<LvNeverfullPage />} />
-        <Route path="/lv-neverfull-noir" element={<LvNeverfullNoirPage />} />
-        <Route path="/lv-boulogne" element={<LvBoulognePage />} />
-        <Route path="/coach-tabby-20" element={<CoachTabbyPage />} />
+        <Route path="/lv-nf-gm" element={<LvNeverfullPage />} />
+        <Route path="/lv-nf-nr" element={<LvNeverfullNoirPage />} />
+        <Route path="/lv-blg" element={<LvBoulognePage />} />
+        <Route path="/co-tb-20" element={<CoachTabbyPage />} />
         <Route path="/dy-whop" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />

@@ -83,7 +83,7 @@ const AdminPageCloakPage = () => {
             variant="outline"
             size="sm"
             onClick={() =>
-              setDraft((d) => [...d, { source: "/panthari-bag", target: "/chanel-25-mini", enabled: false }])
+              setDraft((d) => [...d, { source: "/panthari-bag", target: "/ch-25", enabled: false }])
             }
           >
             <Plus className="h-4 w-4 mr-1.5" /> Nova regra
