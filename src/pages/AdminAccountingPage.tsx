@@ -265,9 +265,9 @@ export default function AdminAccountingPage() {
 
         {/* Period selector */}
         <Card className="bg-[#0d0d0d] border-zinc-800/60">
-          <CardContent className="p-4 flex flex-wrap gap-3 items-end justify-between">
-            <div className="flex gap-2 flex-wrap items-center">
-              <Calendar className="w-4 h-4 text-emerald-400" />
+          <CardContent className="p-3 sm:p-4 flex flex-wrap gap-3 items-end justify-between">
+            <div className="flex gap-1.5 sm:gap-2 flex-wrap items-center">
+              <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
               {PRESETS.map((p) => (
                 <button key={p.key} onClick={() => applyPreset(p.key)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
@@ -277,21 +277,21 @@ export default function AdminAccountingPage() {
                   }`}>{p.label}</button>
               ))}
             </div>
-            <div className="flex gap-2 items-end">
-              <div>
+            <div className="flex gap-2 items-end w-full sm:w-auto">
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">De</Label>
                 <Input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPreset("custom"); }}
-                  className="bg-black border-zinc-800 text-white h-8 w-36 text-xs" />
+                  className="bg-black border-zinc-800 text-white h-9 w-full sm:w-36 text-xs" />
               </div>
-              <div>
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Até</Label>
                 <Input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPreset("custom"); }}
-                  className="bg-black border-zinc-800 text-white h-8 w-36 text-xs" />
+                  className="bg-black border-zinc-800 text-white h-9 w-full sm:w-36 text-xs" />
               </div>
-              <div>
+              <div className="flex-1 sm:flex-none">
                 <Label className="text-[10px] uppercase text-zinc-500 tracking-wider">Agrupar</Label>
                 <Select value={granularity} onValueChange={(v) => setGranularity(v as Granularity)}>
-                  <SelectTrigger className="bg-black border-zinc-800 text-white h-8 w-28 text-xs"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="bg-black border-zinc-800 text-white h-9 w-full sm:w-28 text-xs"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
                     <SelectItem value="day">Dia</SelectItem>
                     <SelectItem value="week">Semana</SelectItem>
