@@ -2,7 +2,7 @@
 // Meta CAPI + TikTok Events API for any paid order not yet reported.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
-import { recordWhopOrder } from "../_shared/whop-orders.ts";
+import { recordWhopOrder, whopMemberEmail } from "../_shared/whop-orders.ts";
 import { forwardOrderToQuickdrop } from "../_shared/quickdrop.ts";
 import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
@@ -158,9 +158,10 @@ Deno.serve(async (req) => {
     const currency = String(p.currency || "usd").toUpperCase();
     const qty = Math.max(1, Number(p.metadata?.quantity || 1));
     const eventTime = Number(p.paid_at || p.created_at || Math.floor(Date.now() / 1000));
-    const email = String(
+    let email = String(
       p.metadata?.customer_email || p.user_email || p.email || p.user?.email || "",
-    );
+    ).trim();
+    if (!email && p.user) email = await whopMemberEmail(String(p.user));
 
     // Registra o pedido e dispara o e-mail de confirmação (uma única vez).
     try {
