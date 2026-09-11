@@ -946,6 +946,7 @@ export type Database = {
         }
         Returns: number
       }
+      next_order_number: { Args: never; Returns: string }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {

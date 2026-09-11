@@ -12,6 +12,18 @@ export function orderNumberFor(paymentId: string) {
   return `PTH-${tail || "000000"}`;
 }
 
+/** Próximo número sequencial (PTH-1005, PTH-1006, ...). Fallback: hash do pagamento. */
+export async function nextOrderNumber(sb: SupabaseClient, paymentId: string) {
+  try {
+    const { data, error } = await sb.rpc("next_order_number");
+    if (error || !data) throw new Error(error?.message || "no sequence");
+    return String(data);
+  } catch (e) {
+    console.error("next_order_number failed:", (e as Error).message);
+    return orderNumberFor(paymentId);
+  }
+}
+
 export function trackingUrlFor(code: string) {
   return `https://www.17track.net/en/track?nums=${encodeURIComponent(code)}`;
 }
@@ -48,16 +60,17 @@ async function sendEmail(
 
 /** Records the paid Whop order and sends the order confirmation once. */
 export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
-  const orderNumber = orderNumberFor(o.paymentId);
   const productName = o.productName ||
     (o.planId ? PLAN_PRODUCTS[o.planId] : undefined) ||
     "Panthari Order";
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
+    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
+
+  const orderNumber = existing?.order_number || await nextOrderNumber(sb, o.paymentId);
 
   if (!existing) {
     await sb.from("whop_orders").insert({
