@@ -490,6 +490,63 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    // ==== Contas de anúncio conectadas (Meta / TikTok) ====
+    if (action === "list_ad_accounts") {
+      const { data, error } = await sb
+        .from("ad_accounts")
+        .select("id,platform,label,account_id,currency,store_id,enabled,last_sync_at,last_error,created_at")
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      return json({ accounts: data || [] });
+    }
+    if (action === "upsert_ad_account") {
+      const platform = String(body.platform || "").toLowerCase();
+      const account_id = String(body.account_id || "").trim();
+      const access_token = String(body.access_token || "").trim();
+      const label = String(body.label || "").trim();
+      const store_id = String(body.store_id || "all");
+      const currency = String(body.currency || "USD").toUpperCase();
+      if (!["facebook", "tiktok"].includes(platform)) return json({ error: "plataforma inválida" }, 400);
+      if (!account_id) return json({ error: "account_id obrigatório" }, 400);
+      const id = body.id ? String(body.id) : "";
+      if (id) {
+        const patch: Record<string, unknown> = { platform, account_id, label, store_id, currency };
+        if (access_token) patch.access_token = access_token;
+        if (typeof body.enabled === "boolean") patch.enabled = body.enabled;
+        const { error } = await sb.from("ad_accounts").update(patch).eq("id", id);
+        if (error) throw error;
+      } else {
+        if (!access_token) return json({ error: "access_token obrigatório" }, 400);
+        const { error } = await sb.from("ad_accounts").upsert(
+          { platform, account_id, access_token, label, store_id, currency, enabled: true, last_error: null },
+          { onConflict: "platform,account_id" },
+        );
+        if (error) throw error;
+      }
+      return json({ ok: true });
+    }
+    if (action === "delete_ad_account") {
+      const id = String(body.id || "");
+      const { error } = await sb.from("ad_accounts").delete().eq("id", id);
+      if (error) throw error;
+      return json({ ok: true });
+    }
+    if (action === "sync_ad_spend") {
+      const days = Number(body.days || 3);
+      const r = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/ad-spend-sync`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+        },
+        body: JSON.stringify({ days }),
+      });
+      const out = await r.json().catch(() => ({}));
+      return json(out, r.ok ? 200 : 500);
+    }
+
+
+
     // ==== Summary ====
     if (action === "summary") {
       const from = String(body.from || "");
