@@ -54,6 +54,7 @@ import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
+import LegacyBagRedirect from "@/pages/LegacyBagRedirect.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
 import ThankYouPage from "@/pages/ThankYouPage.tsx";
@@ -155,13 +156,13 @@ const AppContent = () => {
         <Route path="/nike-mind-002" element={<NikeMind002Page />} />
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
-        <Route path="/ch-25" element={<Chanel25MiniPage />} />
+        <Route path="/ch-25" element={<LegacyBagRedirect />} />
         <Route path="/ch-25-g" element={<Chanel25MiniGPage />} />
         <Route path="/ch-25-de" element={<Chanel25MiniDePage />} />
         <Route path="/ch-25-uk" element={<Chanel25MiniUkPage />} />
-        <Route path="/ch-25-wht" element={<Chanel25MiniWhitePage />} />
-        <Route path="/ch-25-slv" element={<Chanel25MiniSilverPage />} />
-        <Route path="/ch-25-brg" element={<Chanel25MiniBurgundyPage />} />
+        <Route path="/ch-25-wht" element={<LegacyBagRedirect />} />
+        <Route path="/ch-25-slv" element={<LegacyBagRedirect />} />
+        <Route path="/ch-25-brg" element={<LegacyBagRedirect />} />
         <Route path="/ch-25-cart" element={<Chanel25MiniCartPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/w/:slug" element={<WhopBagPage />} />
@@ -173,7 +174,7 @@ const AppContent = () => {
         <Route path="/cloud-6-co" element={<CloudSixColPage />} />
         <Route path="/tenis-blanco-co" element={<TenisBlancoColPage />} />
         <Route path="/lx-bag" element={<LuxeBagPage />} />
-        <Route path="/ysl-hb" element={<YslHeelsBagPage />} />
+        <Route path="/ysl-hb" element={<LegacyBagRedirect />} />
         <Route path="/ysl-heels" element={<YslHeelsPage />} />
         <Route path="/wht-bags" element={<WhiteBagsLandingPage />} />
         <Route path="/pb" element={<PanthariBagPage />} />
@@ -200,10 +201,10 @@ const AppContent = () => {
         <Route path="/panthari-bag-8" element={<Navigate to="/pb-8" replace />} />
         <Route path="/panthari-bag-9" element={<Navigate to="/pb-9" replace />} />
         <Route path="/panthari-bag-10" element={<Navigate to="/pb-10" replace />} />
-        <Route path="/lv-nf-gm" element={<LvNeverfullPage />} />
-        <Route path="/lv-nf-nr" element={<LvNeverfullNoirPage />} />
-        <Route path="/lv-blg" element={<LvBoulognePage />} />
-        <Route path="/co-tb-20" element={<CoachTabbyPage />} />
+        <Route path="/lv-nf-gm" element={<LegacyBagRedirect />} />
+        <Route path="/lv-nf-nr" element={<LegacyBagRedirect />} />
+        <Route path="/lv-blg" element={<LegacyBagRedirect />} />
+        <Route path="/co-tb-20" element={<LegacyBagRedirect />} />
         <Route path="/dy-whop" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />

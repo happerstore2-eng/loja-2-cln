@@ -44,6 +44,7 @@ import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
+import LegacyBagRedirect from "@/pages/LegacyBagRedirect.tsx";
 import ChanelSneakersPage from "@/pages/ChanelSneakersPage.tsx";
 import VomeroPage from "@/pages/VomeroPage.tsx";
 import VomeroColPage from "@/pages/VomeroColPage.tsx";
