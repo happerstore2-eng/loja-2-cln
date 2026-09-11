@@ -20,23 +20,6 @@ Deno.serve(async (req) => {
   if (!apiKey) return json({ error: "missing WHOP_API_KEY" }, 500);
 
 
-  if (new URL(req.url).searchParams.get("probe") === "1") {
-    const uid = "user_N5cxbJNoOEQxQ";
-    const mem = "mem_6JHklxPgnkFaMI";
-    const urls = [
-      `https://api.whop.com/api/v2/users/${uid}`,
-      `https://api.whop.com/api/v2/members/${uid}`,
-      `https://api.whop.com/api/v2/memberships/${mem}`,
-      `https://api.whop.com/api/v5/company/members/${uid}`,
-    ];
-    const probes: unknown[] = [];
-    for (const u of urls) {
-      const r = await fetch(u, { headers: { Authorization: `Bearer ${apiKey}` } });
-      probes.push({ u, status: r.status, body: (await r.text()).slice(0, 600) });
-    }
-    return json({ probes });
-  }
-
   const sb = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
@@ -67,9 +50,15 @@ Deno.serve(async (req) => {
     let name = o.customer_name || "";
 
     if (p) {
-      const pe = String(
+      let pe = String(
         p.metadata?.customer_email || p.user_email || p.email || p.user?.email || "",
       ).trim();
+      if (!pe && p.user) {
+        const r = await fetch(`https://api.whop.com/api/v2/members/${p.user}`, {
+          headers: { Authorization: `Bearer ${apiKey}` },
+        });
+        if (r.ok) pe = String((await r.json())?.email || "").trim();
+      }
       const pn = String(
         p.metadata?.customer_name ||
           [p.billing_first_name, p.billing_last_name].filter(Boolean).join(" ") ||
