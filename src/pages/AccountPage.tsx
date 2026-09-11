@@ -5,8 +5,46 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Package, Truck, LogOut, ExternalLink } from "lucide-react";
+import { Loader2, Package, Truck, LogOut, ExternalLink, Search } from "lucide-react";
 import { toast } from "sonner";
+import { Link, useNavigate } from "react-router-dom";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+
+/** Small box letting anyone follow a parcel with its tracking code. */
+const TrackingLookup = () => {
+  const [code, setCode] = useState("");
+  const navigate = useNavigate();
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const v = code.trim();
+        if (!v) return;
+        navigate(`/tracking?nums=${encodeURIComponent(v)}`);
+      }}
+      className="rounded-2xl border p-5 mb-8"
+    >
+      <p className="font-medium mb-1">Follow a parcel</p>
+      <p className="text-sm text-muted-foreground mb-3">
+        Enter your tracking code or order number to see the latest shipping updates.
+      </p>
+      <div className="flex flex-col sm:flex-row gap-2">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            className="h-12 pl-10"
+            placeholder="Tracking code or order number"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+          />
+        </div>
+        <Button type="submit" className="h-12 rounded-full px-8">
+          Track
+        </Button>
+      </div>
+    </form>
+  );
+};
 
 type MyOrder = {
   order_number: string | null;
