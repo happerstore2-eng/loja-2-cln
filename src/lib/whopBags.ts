@@ -475,6 +475,7 @@ const DISPLAY: Record<string, { name: string; brand: string }> = {
   "lv-neverfull-noir": { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton" },
   "lv-boulogne": { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton" },
   "coach-tabby": { name: "Coach Tabby Shoulder 20", brand: "Coach" },
+  "coach-tabby-26-brown": { name: "Coach Tabby 26 · Brown", brand: "Coach" },
   "ysl-heels-bag": { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent" },
   "medium-le-city-bag-in-black-balenciaga": { name: "Balenciaga Medium Le City Bag in Black", brand: "Balenciaga" },
   "celine-classique-triomphe-bag-in-natural-calfskin-leather": { name: "Celine Classique Triomphe Bag in Natural Calfskin Leather", brand: "Celine" },
