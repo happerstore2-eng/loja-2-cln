@@ -273,6 +273,9 @@ export default function AdminQuickdropPage() {
                     {o.quickdrop_error && (
                       <span className="text-xs text-destructive truncate">{o.quickdrop_error}</span>
                     )}
+                    <Button size="sm" variant="outline" onClick={() => setEditing(editing === o.payment_id ? null : o.payment_id)}>
+                      Endereço
+                    </Button>
                     <Button size="sm" onClick={() => sendOne(o)} disabled={busy === o.payment_id}>
                       {busy === o.payment_id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Enviar"}
                     </Button>
@@ -280,6 +283,23 @@ export default function AdminQuickdropPage() {
                 )}
               </div>
             </CardContent>
+            {editing === o.payment_id && !o.quickdrop_order_no && (
+              <CardContent className="pt-0 pb-4 space-y-3">
+                <div className="grid gap-3 md:grid-cols-3">
+                  {addrField("Nome do destinatário", "name", o)}
+                  {addrField("Endereço", "line1", o)}
+                  {addrField("Complemento", "line2", o)}
+                  {addrField("Cidade", "city", o)}
+                  {addrField("Estado", "state", o)}
+                  {addrField("CEP / ZIP", "postal_code", o)}
+                  {addrField("País (ex.: US)", "country", o)}
+                </div>
+                <Button size="sm" onClick={() => saveAddress(o)} disabled={busy === `addr-${o.payment_id}`}>
+                  {busy === `addr-${o.payment_id}` ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                  Salvar e enviar
+                </Button>
+              </CardContent>
+            )}
           </Card>
         ))}
       </div>
