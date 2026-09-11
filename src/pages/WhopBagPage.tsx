@@ -381,6 +381,11 @@ const WhopBagPage = () => {
                   <p className="text-xs text-destructive">This product is not available for checkout yet.</p>
                 )}
                 <div id="whop-embed">
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
+                    <span className="text-[11px] text-muted-foreground">Visa &amp; Mastercard only</span>
+                  </div>
                   {sessionId && planId && (
                     <div
                       key={sessionId}
