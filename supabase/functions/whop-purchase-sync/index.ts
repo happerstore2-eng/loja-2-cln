@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
 import { recordWhopOrder } from "../_shared/whop-orders.ts";
+import { forwardOrderToQuickdrop } from "../_shared/quickdrop.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
