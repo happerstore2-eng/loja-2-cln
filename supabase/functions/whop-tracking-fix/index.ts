@@ -80,8 +80,13 @@ Deno.serve(async (req) => {
     let emailed = false;
     if (email && !o.shipped_email_sent_at) {
       const url = trackingUrlFor(code);
-      const { error: e2 } = await sb.functions.invoke("send-transactional-email", {
-        body: {
+      const resp = await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/send-transactional-email`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           templateName: "order-shipped",
           recipientEmail: email,
           idempotencyKey: `whop-shipped-${o.payment_id}-${code}`,
@@ -92,8 +97,9 @@ Deno.serve(async (req) => {
             trackingUrl: url,
             siteTrackingUrl: `https://panthari-oficial.com/tracking?nums=${encodeURIComponent(code)}`,
           },
-        },
+        }),
       });
+      const e2 = resp.ok ? null : { message: `${resp.status}: ${(await resp.text()).slice(0, 300)}` };
       if (!e2) {
         emailed = true;
         await sb
