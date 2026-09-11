@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { findAttribution, fbUserData, ttUserData } from "../_shared/whop-attribution.ts";
 import { recordWhopOrder } from "../_shared/whop-orders.ts";
 import { forwardOrderToQuickdrop } from "../_shared/quickdrop.ts";
+import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -176,7 +177,7 @@ Deno.serve(async (req) => {
         currency,
         quantity: qty,
         paidAtSec: eventTime,
-        shippingAddress: p.shipping_address || p.billing_address || null,
+        shippingAddress: resolveWhopAddress(p),
       });
     } catch (e) {
       console.error("recordWhopOrder failed:", (e as Error).message);

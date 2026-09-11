@@ -78,7 +78,9 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
     const patch: Record<string, unknown> = {};
     if (!existing.email && o.email) patch.email = o.email;
     if (!existing.customer_name && o.customerName) patch.customer_name = o.customerName;
-    if (!existing.shipping_address && o.shippingAddress) patch.shipping_address = o.shippingAddress;
+    const cur = (existing.shipping_address || {}) as Record<string, unknown>;
+    const curEmpty = !String(cur.line1 || "").trim() || !String(cur.country || "").trim();
+    if (curEmpty && o.shippingAddress) patch.shipping_address = o.shippingAddress;
     if (Object.keys(patch).length) {
       await sb.from("whop_orders").update(patch).eq("payment_id", o.paymentId);
     }
