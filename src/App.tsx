@@ -208,6 +208,7 @@ const AppContent = () => {
         <Route path="/refund-request" element={<RefundRequestPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
         <Route path="/account" element={<AccountPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
