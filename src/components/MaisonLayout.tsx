@@ -93,7 +93,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; h
           <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
         </div>
 
-        <Link to="/home" className="absolute left-1/2 -translate-x-1/2 flex items-center">
+        <Link to={staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
           <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
         </Link>
 
