@@ -66,7 +66,7 @@ const WhopBagPage = () => {
   }, [bag, planId]);
 
   useEffect(() => {
-    if (!formOpen || sessionId || !planId) return;
+    if (sessionId || !planId) return;
     let cancelled = false;
     setLoading(true);
     supabase.functions
@@ -91,12 +91,11 @@ const WhopBagPage = () => {
   useEffect(() => {
     if (!sessionId) return;
     setEmbedReady(false);
-    const t = setTimeout(() => setEmbedReady(true), 2000);
+    const t = setTimeout(() => setEmbedReady(true), 500);
     return () => clearTimeout(t);
   }, [sessionId]);
 
   useEffect(() => {
-    if (!sessionId) return;
     const id = "whop-checkout-loader";
     if (document.getElementById(id)) {
       (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
