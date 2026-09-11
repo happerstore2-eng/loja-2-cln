@@ -61,7 +61,6 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
   { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/co-tb-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
-  { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-hb", key: "ysl-heels-bag", contain: true },
 ];
 
 /* ============================ SECURE CHECKOUT BUTTON ============================ */
@@ -166,7 +165,9 @@ const Index = () => {
     fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const mergedBags = [
-    ...adminOnlyProducts(adminBags, BAGS).map((p) => ({
+    ...adminOnlyProducts(adminBags, BAGS)
+      .filter((p) => !/kit/i.test(p.title))
+      .map((p) => ({
       name: p.title,
       brand: p.vendor || "Panthari",
       tag: "New In",
@@ -178,7 +179,7 @@ const Index = () => {
       contain: true,
       imageClass: undefined as string | undefined,
     })),
-    ...applyAdminOverrides(BAGS, adminBags),
+    ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)),
   ].map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }));
 
   return (
