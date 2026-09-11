@@ -55,7 +55,7 @@ export const LuxuryCartDrawer = () => {
   // Isolated landing pages must not promote the rest of the catalog.
   const isolatedLanding =
     typeof window !== 'undefined' &&
-    /^\/(panthari-bag|white-bags)/.test(window.location.pathname);
+    /^\/(panthari-bag|pb|white-bags|wht-bags)/.test(window.location.pathname);
   // Every bag stays visible in the carousel, even the ones already in the cart.
   const upsells = isolatedLanding ? [] : allBags;
 

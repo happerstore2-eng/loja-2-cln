@@ -39,7 +39,7 @@ export function AdminProductsHomeGrid() {
         {items.map((p) => (
           <div key={p.id} className="group">
             <Link
-              to={`/shop/${p.handle}`}
+              to={`/s/${p.handle}`}
               className={`block aspect-square ${BAG_SURFACE} rounded-2xl overflow-hidden mb-4 flex items-center justify-center`}
             >
               {p.images[0] ? (
@@ -55,7 +55,7 @@ export function AdminProductsHomeGrid() {
                 </div>
               )}
             </Link>
-            <Link to={`/shop/${p.handle}`}>
+            <Link to={`/s/${p.handle}`}>
               {p.vendor && (
                 <p className="text-[9px] uppercase tracking-[0.3em] text-neutral-500 mb-1">
                   {p.vendor}

@@ -175,18 +175,30 @@ const AppContent = () => {
         <Route path="/ysl-hb" element={<YslHeelsBagPage />} />
         <Route path="/ysl-heels" element={<YslHeelsPage />} />
         <Route path="/wht-bags" element={<WhiteBagsLandingPage />} />
-        <Route path="/panthari-bag" element={<PanthariBagPage />} />
-        <Route path="/panthari-bags" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-1" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-2" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-3" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-4" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-5" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-6" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-7" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-8" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-9" element={<PanthariBagPage />} />
-        <Route path="/panthari-bag-10" element={<PanthariBagPage />} />
+        <Route path="/pb" element={<PanthariBagPage />} />
+        <Route path="/pb-1" element={<PanthariBagPage />} />
+        <Route path="/pb-2" element={<PanthariBagPage />} />
+        <Route path="/pb-3" element={<PanthariBagPage />} />
+        <Route path="/pb-4" element={<PanthariBagPage />} />
+        <Route path="/pb-5" element={<PanthariBagPage />} />
+        <Route path="/pb-6" element={<PanthariBagPage />} />
+        <Route path="/pb-7" element={<PanthariBagPage />} />
+        <Route path="/pb-8" element={<PanthariBagPage />} />
+        <Route path="/pb-9" element={<PanthariBagPage />} />
+        <Route path="/pb-10" element={<PanthariBagPage />} />
+        {/* legacy */}
+        <Route path="/panthari-bag" element={<Navigate to="/pb" replace />} />
+        <Route path="/panthari-bags" element={<Navigate to="/pb" replace />} />
+        <Route path="/panthari-bag-1" element={<Navigate to="/pb-1" replace />} />
+        <Route path="/panthari-bag-2" element={<Navigate to="/pb-2" replace />} />
+        <Route path="/panthari-bag-3" element={<Navigate to="/pb-3" replace />} />
+        <Route path="/panthari-bag-4" element={<Navigate to="/pb-4" replace />} />
+        <Route path="/panthari-bag-5" element={<Navigate to="/pb-5" replace />} />
+        <Route path="/panthari-bag-6" element={<Navigate to="/pb-6" replace />} />
+        <Route path="/panthari-bag-7" element={<Navigate to="/pb-7" replace />} />
+        <Route path="/panthari-bag-8" element={<Navigate to="/pb-8" replace />} />
+        <Route path="/panthari-bag-9" element={<Navigate to="/pb-9" replace />} />
+        <Route path="/panthari-bag-10" element={<Navigate to="/pb-10" replace />} />
         <Route path="/lv-nf-gm" element={<LvNeverfullPage />} />
         <Route path="/lv-nf-nr" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-blg" element={<LvBoulognePage />} />
@@ -199,6 +211,7 @@ const AppContent = () => {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
+        <Route path="/s/:handle" element={<ShopProductPage />} />
         <Route path="/shop/:handle" element={<ShopProductPage />} />
         {/* Unified admin shell — sidebar + shared header + rotation ticker */}
         <Route path="/admin" element={<AdminLayout />}>
