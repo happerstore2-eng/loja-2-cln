@@ -211,6 +211,7 @@ const AppContent = () => {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
+        <Route path="/s/:handle" element={<ShopProductPage />} />
         <Route path="/shop/:handle" element={<ShopProductPage />} />
         {/* Unified admin shell — sidebar + shared header + rotation ticker */}
         <Route path="/admin" element={<AdminLayout />}>

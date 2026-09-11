@@ -22,7 +22,7 @@ export function useAllBags(): LuxuryBag[] {
           image: p.images?.[0] || "",
           price: p.price,
           compare: p.compare_at ?? p.price,
-          href: `/shop/${p.handle}`,
+          href: `/s/${p.handle}`,
           contain: true,
         })) as LuxuryBag[];
         setBags([...merged, ...extras.filter((b) => b.image)]);

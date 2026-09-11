@@ -5,7 +5,7 @@ import AccessDeniedPage from "@/pages/AccessDeniedPage";
 
 // Bypass on admin pages so the user can always disable the cloaker.
 // Standalone landing pages are also bypassed so they remain accessible on desktop.
-const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag"];
+const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag", "/pb"];
 
 // Google ad-review / search crawlers must always reach the real destination,
 // otherwise Google reports the ad destination as broken or misleading.
