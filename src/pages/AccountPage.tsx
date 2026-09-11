@@ -158,8 +158,11 @@ export default function AccountPage() {
 
   if (!session) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-background px-5 py-14">
+      <div className="min-h-screen flex flex-col bg-background">
+        <MaisonHeader />
+        <main className="flex-1 flex items-start justify-center px-5 py-14">
         <div className="w-full max-w-sm">
+          <TrackingLookup />
           <h1 className="text-2xl font-semibold tracking-tight text-center mb-1">
             {mode === "signin" ? "Sign in to your account" : "Create your account"}
           </h1>
