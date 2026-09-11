@@ -225,7 +225,7 @@ export default function AdminAccountingPage() {
   const topProducts = summary?.top_products || [];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen text-foreground">
       <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -316,65 +316,105 @@ export default function AdminAccountingPage() {
           </CardContent>
         </Card>
 
-        {/* Period KPIs */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          <KpiCard label="Faturamento" value={fmtBRL(totals.revenue)} icon={DollarSign} accent="emerald" />
-          <KpiCard label="Pedidos" value={String(totals.orders)} icon={ShoppingBag} accent="emerald" />
-          <KpiCard label="Custo produtos" value={fmtBRL(totals.cogs)} icon={Receipt} accent="amber" />
-          <KpiCard label="Gasto ads" value={fmtBRL(totals.ads)} icon={Megaphone} accent="rose" />
-          <KpiCard label="Lucro líquido" value={fmtBRL(totals.profit)} icon={TrendingUp}
-            accent={totals.profit >= 0 ? "emerald" : "rose"} />
-          <KpiCard label="Margem" value={`${totals.margin}%`} icon={Percent} accent="emerald" />
-          <KpiCard label="ROAS" value={totals.roas != null ? `${totals.roas}x` : "—"} icon={Target} accent="emerald" />
-          <KpiCard label="CPA" value={totals.cpa != null ? fmtBRL(totals.cpa) : "—"} icon={Target} accent="emerald" />
-          <KpiCard label="Ticket médio" value={fmtBRL(totals.aov)} icon={Activity} accent="emerald" />
+        {/* Big KPIs */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <BigStat
+            label="Receita líquida" value={fmtBRL(totals.revenue)} icon={DollarSign} highlight
+            delta={pctDelta(dayToday.revenue || 0, dayYest.revenue || 0)}
+          />
+          <BigStat label="Custo dos produtos" value={fmtBRL(totals.cogs)} icon={Receipt} tone="amber" />
+          <BigStat
+            label="Marketing" value={fmtBRL(totals.ads)} icon={Megaphone} tone="rose"
+            sub={totals.roas != null ? `ROAS ${totals.roas}x · CPA ${totals.cpa != null ? fmtBRL(totals.cpa) : "—"}` : undefined}
+          />
+          <BigStat label="Pedidos & Ticket médio" value={`${totals.orders}`} icon={ShoppingBag}
+            sub={`Ticket médio ${fmtBRL(totals.aov)}`} />
         </div>
 
-        {/* Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <ChartCard title="Faturamento · Custos · Ads">
-            <ResponsiveContainer width="100%" height={280}>
-              <AreaChart data={series}>
-                <defs>
-                  <linearGradient id="gRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="gCost" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#f59e0b" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#f59e0b" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="gAds" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#f43f5e" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#f43f5e" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#18181b" />
-                <XAxis dataKey="bucket" stroke="#52525b" fontSize={10} />
-                <YAxis stroke="#52525b" fontSize={10} />
-                <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #064e3b", borderRadius: 8, fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Area name="Faturamento" type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={2} fill="url(#gRev)" />
-                <Area name="Custo produtos" type="monotone" dataKey="cogs" stroke="#f59e0b" strokeWidth={2} fill="url(#gCost)" />
-                <Area name="Ads" type="monotone" dataKey="ads" stroke="#f43f5e" strokeWidth={2} fill="url(#gAds)" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </ChartCard>
+        {/* Resumo financeiro */}
+        <Card className="bg-card border-border">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-semibold">Resumo financeiro</h3>
+              <span className="text-[11px] text-muted-foreground">{from} → {to}</span>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_180px] gap-4 items-center">
+              <ResponsiveContainer width="100%" height={280}>
+                <BarChart data={series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                  <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={10} tickLine={false} axisLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} tickLine={false} axisLine={false} />
+                  <Tooltip
+                    cursor={{ fill: "hsl(var(--muted))", opacity: 0.4 }}
+                    contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 10, fontSize: 12, color: "hsl(var(--popover-foreground))" }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Bar stackId="fin" name="Lucro" dataKey="profit" fill="#22c55e" radius={[6, 6, 0, 0]} />
+                  <Bar stackId="fin" name="Custo produtos" dataKey="cogs" fill="#f59e0b" />
+                  <Bar stackId="fin" name="Ads" dataKey="ads" fill="#f43f5e" />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="space-y-4 lg:border-l lg:border-border lg:pl-4">
+                <div>
+                  <div className="text-xl font-bold font-mono text-emerald-400">{fmtBRL(totals.revenue)}</div>
+                  <div className="text-[11px] text-muted-foreground">Receita bruta do período</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold font-mono">{fmtBRL(totals.cogs + totals.ads)}</div>
+                  <div className="text-[11px] text-muted-foreground">Custos totais (produtos + ads)</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold font-mono">{totals.margin}%</div>
+                  <div className="text-[11px] text-muted-foreground">Margem líquida</div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
-          <ChartCard title="Lucro & Pedidos">
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={series}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#18181b" />
-                <XAxis dataKey="bucket" stroke="#52525b" fontSize={10} />
-                <YAxis yAxisId="left" stroke="#10b981" fontSize={10} />
-                <YAxis yAxisId="right" orientation="right" stroke="#6ee7b7" fontSize={10} />
-                <Tooltip contentStyle={{ background: "#0a0a0a", border: "1px solid #064e3b", borderRadius: 8, fontSize: 12 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar yAxisId="left" name="Lucro" dataKey="profit" fill="#10b981" radius={[6, 6, 0, 0]} />
-                <Bar yAxisId="right" name="Pedidos" dataKey="orders" fill="#6ee7b7" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartCard>
+        {/* Lucro líquido + ranking */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <Card className="bg-card border-border">
+            <CardContent className="p-5">
+              <h3 className="text-sm font-semibold mb-2">Lucro Líquido</h3>
+              <div className="flex items-end gap-3 flex-wrap">
+                <span className={`text-3xl md:text-4xl font-bold font-mono ${totals.profit >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                  {fmtBRL(totals.profit)}
+                </span>
+                {pctDelta(dayToday.profit || 0, dayYest.profit || 0) != null && (
+                  <DeltaTiny v={pctDelta(dayToday.profit || 0, dayYest.profit || 0) as number} />
+                )}
+              </div>
+              <p className="text-[11px] text-muted-foreground mt-1">no período selecionado</p>
+              <div className="mt-4 pt-3 border-t border-border grid grid-cols-3 gap-2 text-xs">
+                <Metric label="Margem" value={`${totals.margin}%`} color="text-emerald-400" />
+                <Metric label="ROAS" value={totals.roas != null ? `${totals.roas}x` : "—"} color="text-emerald-300" />
+                <Metric label="CPA" value={totals.cpa != null ? fmtBRL(totals.cpa) : "—"} color="text-muted-foreground" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border">
+            <CardContent className="p-5">
+              <h3 className="text-sm font-semibold mb-3">Ranking de produtos</h3>
+              <div className="space-y-2.5">
+                {topProducts.slice(0, 5).map((p: any, i: number) => (
+                  <div key={p.product_id || p.title || i} className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-emerald-400 w-7">#{i + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs truncate">{p.title || p.product_title || p.name}</div>
+                      <div className="text-[11px] text-muted-foreground font-mono">
+                        {fmtBRL(p.revenue || 0)} ({p.units || p.quantity || 0})
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {topProducts.length === 0 && (
+                  <div className="text-xs text-muted-foreground">Nenhuma venda no período</div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Tabs: costs / ads / top products / orders */}
@@ -820,5 +860,33 @@ function DataTable<T>({ rows, cols, empty }: {
         </table>
       </CardContent>
     </Card>
+  );
+}
+
+function BigStat({ label, value, icon: Icon, tone = "emerald", highlight, delta, sub }: {
+  label: string; value: string; icon: any; tone?: "emerald" | "amber" | "rose";
+  highlight?: boolean; delta?: number | null; sub?: string;
+}) {
+  const ring: Record<string, string> = {
+    emerald: "text-emerald-400 border-emerald-500/40",
+    amber: "text-amber-400 border-amber-500/40",
+    rose: "text-rose-400 border-rose-500/40",
+  };
+  return (
+    <div className={`rounded-2xl p-5 border ${highlight ? "border-emerald-500/50 bg-emerald-500/5" : "border-border bg-card"}`}>
+      <div className="flex items-center gap-4">
+        <div className={`w-12 h-12 shrink-0 rounded-full border-2 flex items-center justify-center ${ring[tone]}`}>
+          <Icon className="w-5 h-5" />
+        </div>
+        <div className="min-w-0">
+          <div className="text-sm text-muted-foreground truncate">{label}</div>
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-2xl md:text-3xl font-bold font-mono">{value}</span>
+            {delta != null && <DeltaTiny v={delta} />}
+          </div>
+          {sub && <div className="text-[11px] text-muted-foreground mt-0.5">{sub}</div>}
+        </div>
+      </div>
+    </div>
   );
 }
