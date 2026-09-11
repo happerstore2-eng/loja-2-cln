@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      ad_accounts: {
+        Row: {
+          access_token: string
+          account_id: string
+          created_at: string
+          currency: string
+          enabled: boolean
+          extra: Json
+          id: string
+          label: string
+          last_error: string | null
+          last_sync_at: string | null
+          platform: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          access_token: string
+          account_id: string
+          created_at?: string
+          currency?: string
+          enabled?: boolean
+          extra?: Json
+          id?: string
+          label?: string
+          last_error?: string | null
+          last_sync_at?: string | null
+          platform: string
+          store_id?: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          account_id?: string
+          created_at?: string
+          currency?: string
+          enabled?: boolean
+          extra?: Json
+          id?: string
+          label?: string
+          last_error?: string | null
+          last_sync_at?: string | null
+          platform?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ad_spend: {
         Row: {
           amount: number
