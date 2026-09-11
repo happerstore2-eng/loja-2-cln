@@ -25,8 +25,35 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
     if (!ctx) return;
 
     let size = 0;
-    let rotation = 0;
     let raf = 0;
+    let lambda = 0; // rotação horizontal controlada pelo mouse
+    let phi = -12; // inclinação controlada pelo mouse
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const k = 0.35;
+      lambda = (lambda + (e.clientX - lastX) * k) % 360;
+      phi = Math.max(-80, Math.min(80, phi - (e.clientY - lastY) * k));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    };
+    const onUp = (e: PointerEvent) => {
+      dragging = false;
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    };
+    canvas.addEventListener("pointerdown", onDown);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerup", onUp);
+    canvas.addEventListener("pointercancel", onUp);
 
     const projection = geoOrthographic().clipAngle(90);
     const path = geoPath(projection, ctx);
@@ -48,8 +75,7 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
       if (!size) return;
 
       const r = size / 2 - 6;
-      projection.scale(r).translate([size / 2, size / 2]).rotate([rotation, -12, 0]);
-      rotation = (rotation + 0.12) % 360;
+      projection.scale(r).translate([size / 2, size / 2]).rotate([lambda, phi, 0]);
 
       ctx.clearRect(0, 0, size, size);
 
@@ -121,13 +147,17 @@ export default function LiveGlobe({ markers }: { markers: GlobeMarker[] }) {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="w-full aspect-square max-w-[560px] mx-auto"
+      className="w-full aspect-square max-w-[460px] mx-auto cursor-grab active:cursor-grabbing touch-none select-none"
     />
   );
 }

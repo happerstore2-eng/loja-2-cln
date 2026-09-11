@@ -12,6 +12,7 @@ import {
   EyeOff,
   Truck,
 } from "lucide-react";
+import logoWhite from "@/assets/logo-white.png";
 import {
   Sidebar,
   SidebarContent,
@@ -52,35 +53,32 @@ export function AdminSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-sidebar-border">
-        <div className="flex items-center gap-2 px-2 py-3">
-          <div className="w-8 h-8 rounded-lg bg-primary/10 grid place-items-center text-primary font-bold">
-            P
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold">Panthari</span>
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                Admin
-              </span>
-            </div>
-          )}
+        <div className="flex items-center justify-center px-2 py-2.5">
+          <img
+            src={logoWhite}
+            alt="Panthari"
+            className={`object-contain ${collapsed ? "h-5 w-5" : "h-7 w-auto max-w-[130px]"}`}
+          />
         </div>
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Painel</SidebarGroupLabel>
+        <SidebarGroup className="py-1">
+          <SidebarGroupLabel className="h-6 text-[9px] uppercase tracking-[0.18em] text-muted-foreground/70">
+            Painel
+          </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="gap-0.5">
               {NAV.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton
                     asChild
                     isActive={isActive(item.url, item.exact)}
                     tooltip={item.title}
+                    className="h-7 text-[12px]"
                   >
                     <NavLink to={item.url} className="flex items-center gap-2">
-                      <item.icon className="h-4 w-4 shrink-0" />
+                      <item.icon className="h-3.5 w-3.5 shrink-0" />
                       {!collapsed && (
                         <span className="flex-1 truncate">{item.title}</span>
                       )}

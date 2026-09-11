@@ -2,44 +2,34 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Loader2, RefreshCw, CheckCircle2, PackageCheck, Truck, Clock, XCircle, ExternalLink } from "lucide-react";
+import { RefreshCw, Truck, Clock, ExternalLink, Mail, PackageCheck } from "lucide-react";
 
 const PWD_KEY = "orders-admin-pwd";
 
-type OrderRow = {
-  store_id: string;
-  store_label: string;
-  id: number;
-  name: string;
-  created_at: string;
-  financial_status: string | null;
-  fulfillment_status: string | null;
-  cancelled_at: string | null;
-  total_price: string;
+type WhopOrder = {
+  payment_id: string;
+  order_number: string | null;
+  email: string | null;
+  customer_name: string | null;
+  product_name: string | null;
+  plan_id: string | null;
+  amount: number;
   currency: string;
-  customer_name: string;
-  customer_email: string;
-  shipping_city: string;
-  shipping_country: string;
-  items: { title: string; qty: number }[];
-  fulfillments: {
-    id: number;
-    status: string;
-    shipment_status: string | null;
-    tracking_number: string | null;
-    tracking_url: string | null;
-    tracking_company: string | null;
-  }[];
-  status: string;
-  delivered: boolean;
+  quantity: number;
+  paid_at: string | null;
+  confirmation_sent_at: string | null;
+  tracking_code: string | null;
+  tracking_url: string | null;
+  shipped_email_sent_at: string | null;
+  shipping_address: Record<string, unknown> | null;
 };
 
-async function call(pwd: string, body: Record<string, unknown>) {
-  const { data, error } = await supabase.functions.invoke("orders-admin", {
+async function call(body: Record<string, unknown>) {
+  const pwd = sessionStorage.getItem(PWD_KEY) || "";
+  const { data, error } = await supabase.functions.invoke("whop-orders-admin", {
     body,
     headers: { "x-admin-password": pwd },
   });
@@ -48,255 +38,174 @@ async function call(pwd: string, body: Record<string, unknown>) {
   return data as any;
 }
 
-const STATUS_UI: Record<string, { label: string; className: string; icon: any }> = {
-  delivered: { label: "Entregue", className: "bg-green-600 text-white", icon: PackageCheck },
-  out_for_delivery: { label: "Saiu para entrega", className: "bg-blue-600 text-white", icon: Truck },
-  in_transit: { label: "Em trânsito", className: "bg-sky-500 text-white", icon: Truck },
-  attempted_delivery: { label: "Tentativa de entrega", className: "bg-amber-500 text-white", icon: Truck },
-  ready_for_pickup: { label: "Pronto p/ retirada", className: "bg-indigo-500 text-white", icon: Truck },
-  shipped: { label: "Enviado", className: "bg-cyan-600 text-white", icon: Truck },
-  failure: { label: "Falha na entrega", className: "bg-red-600 text-white", icon: XCircle },
-  paid: { label: "Pago (não enviado)", className: "bg-emerald-500 text-white", icon: Clock },
-  pending: { label: "Pendente", className: "bg-yellow-500 text-white", icon: Clock },
-  cancelled: { label: "Cancelado", className: "bg-neutral-500 text-white", icon: XCircle },
-};
+const FILTERS = [
+  { key: "all", label: "Todos" },
+  { key: "paid", label: "Pago (não enviado)" },
+  { key: "shipped", label: "Enviado" },
+] as const;
+type Filter = (typeof FILTERS)[number]["key"];
 
-const FILTERS = ["all", "delivered", "in_transit", "out_for_delivery", "shipped", "paid", "pending", "cancelled"] as const;
-type Filter = (typeof FILTERS)[number];
+const money = (n: number, cur: string) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(Number(n || 0));
 
 export default function AdminOrdersPage() {
-  const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
-  const [authed] = useState(true);
+  const [orders, setOrders] = useState<WhopOrder[]>([]);
   const [loading, setLoading] = useState(false);
-  const [syncing, setSyncing] = useState(false);
-  const [orders, setOrders] = useState<OrderRow[]>([]);
-  const [errors, setErrors] = useState<any[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
-  const [markingId, setMarkingId] = useState<number | null>(null);
 
-
-  const refresh = useCallback(async (p = pwd) => {
+  const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await call(p, { action: "list", limit: 100 });
+      const res = await call({ action: "list" });
       setOrders(res.orders || []);
-      setErrors(res.errors || []);
     } catch (e: any) {
       toast.error(e.message);
     } finally {
       setLoading(false);
     }
-  }, [pwd]);
-
-  const autoSync = useCallback(async () => {
-    setSyncing(true);
-    try {
-      const res = await call(pwd, { action: "auto_sync" });
-      const total = (res.summary || []).reduce((n: number, s: any) => n + (s.updated || 0), 0);
-      if (total > 0) toast.success(`${total} pedido(s) marcado(s) como entregue automaticamente`);
-      await refresh();
-    } catch (e: any) {
-      toast.error(e.message);
-    } finally {
-      setSyncing(false);
-    }
-  }, [pwd, refresh]);
-
-  const markDelivered = useCallback(
-    async (o: OrderRow) => {
-      if (!confirm(`Marcar pedido ${o.name} como ENTREGUE na Shopify?`)) return;
-      setMarkingId(o.id);
-      try {
-        await call(pwd, { action: "mark_delivered", store_id: o.store_id, order_id: o.id });
-        toast.success(`${o.name} marcado como entregue`);
-        await refresh();
-      } catch (e: any) {
-        toast.error(e.message);
-      } finally {
-        setMarkingId(null);
-      }
-    },
-    [pwd, refresh],
-  );
+  }, []);
 
   useEffect(() => {
-    if (pwd) refresh(pwd);
-  }, [pwd, refresh]);
-
-
-  // Auto refresh + auto sync a cada 5 min quando autenticado
-  useEffect(() => {
-    if (!authed) return;
     refresh();
-    autoSync();
-    const iv = setInterval(() => {
-      autoSync();
-    }, 5 * 60 * 1000);
-    return () => clearInterval(iv);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authed]);
+  }, [refresh]);
+
+  const statusOf = (o: WhopOrder) => (o.tracking_code ? "shipped" : "paid");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return orders.filter((o) => {
-      if (filter !== "all" && o.status !== filter) return false;
+      if (filter !== "all" && statusOf(o) !== filter) return false;
       if (!q) return true;
-      return (
-        o.name.toLowerCase().includes(q) ||
-        o.customer_name.toLowerCase().includes(q) ||
-        o.customer_email.toLowerCase().includes(q) ||
-        (o.fulfillments[0]?.tracking_number || "").toLowerCase().includes(q)
-      );
+      return [o.order_number, o.email, o.customer_name, o.product_name, o.tracking_code, o.payment_id]
+        .some((v) => (v || "").toLowerCase().includes(q));
     });
   }, [orders, filter, query]);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { all: orders.length };
-    for (const o of orders) c[o.status] = (c[o.status] || 0) + 1;
-    return c;
+  const totals = useMemo(() => {
+    const revenue = orders.reduce((s, o) => s + Number(o.amount || 0), 0);
+    const shipped = orders.filter((o) => o.tracking_code).length;
+    return { revenue, shipped, count: orders.length };
   }, [orders]);
 
-
-
-
   return (
-    <div className="min-h-screen bg-background p-4 md:p-6">
-      <div className="max-w-7xl mx-auto space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold">Pedidos</h1>
-            <p className="text-sm text-muted-foreground">
-              Ordenados por horário. Auto-sync verifica entrega e atualiza status na Shopify a cada 5 min. Pedidos enviados há 20+ dias são considerados entregues.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => refresh()} disabled={loading}>
-              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} /> Atualizar
-            </Button>
-            <Button onClick={autoSync} disabled={syncing}>
-              <CheckCircle2 className={`w-4 h-4 mr-2 ${syncing ? "animate-spin" : ""}`} />
-              Sincronizar entregas
-            </Button>
-          </div>
-        </div>
+    <div className="space-y-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <p className="text-[11px] text-muted-foreground">
+          Pedidos do checkout Whop. Rastreio é enviado em E-mails &amp; Rastreio.
+        </p>
+        <Button size="sm" variant="outline" className="h-8" onClick={refresh} disabled={loading}>
+          <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${loading ? "animate-spin" : ""}`} /> Atualizar
+        </Button>
+      </div>
 
-        {errors.length > 0 && (
-          <Card className="border-destructive">
-            <CardContent className="pt-4 text-sm text-destructive">
-              {errors.map((e, i) => (
-                <div key={i}>
-                  <b>{e.store}:</b> {e.error}
-                </div>
-              ))}
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: "Pedidos", value: String(totals.count) },
+          { label: "Enviados", value: String(totals.shipped) },
+          { label: "Receita", value: money(totals.revenue, "USD") },
+        ].map((k) => (
+          <Card key={k.label}>
+            <CardContent className="p-3">
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{k.label}</p>
+              <p className="text-base font-semibold mt-0.5">{k.value}</p>
             </CardContent>
           </Card>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {FILTERS.map((f) => {
+          const active = filter === f.key;
+          const n = f.key === "all" ? orders.length : orders.filter((o) => statusOf(o) === f.key).length;
+          return (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+                active
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-card text-foreground border-border hover:bg-accent"
+              }`}
+            >
+              {f.label} <span className="opacity-60">({n})</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <Input
+        placeholder="Buscar por pedido, cliente, e-mail, produto ou rastreio…"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        className="h-8"
+      />
+
+      <div className="space-y-1.5">
+        {!loading && filtered.length === 0 && (
+          <p className="text-xs text-muted-foreground py-8 text-center">Nenhum pedido.</p>
         )}
-
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => {
-            const active = filter === f;
-            const label = f === "all" ? "Todos" : STATUS_UI[f]?.label || f;
-            return (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
-                  active
-                    ? "bg-foreground text-background border-foreground"
-                    : "bg-background text-foreground border-border hover:bg-accent"
-                }`}
-              >
-                {label} <span className="opacity-60">({counts[f] || 0})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <Input
-          placeholder="Buscar por #pedido, cliente, e-mail ou rastreio…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-
-        <div className="space-y-2">
-          {filtered.length === 0 && !loading && (
-            <p className="text-sm text-muted-foreground py-8 text-center">Nenhum pedido.</p>
-          )}
-          {filtered.map((o) => {
-            const ui = STATUS_UI[o.status] || { label: o.status, className: "bg-muted", icon: Clock };
-            const Icon = ui.icon;
-            const f = o.fulfillments[0];
-            return (
-              <Card key={`${o.store_id}-${o.id}`} className="overflow-hidden">
-                <CardContent className="p-4 flex flex-col md:flex-row md:items-center gap-4">
-                  <div className="flex-shrink-0 md:w-40">
-                    <div className="text-xs text-muted-foreground">{o.store_label}</div>
-                    <div className="font-bold text-lg">{o.name}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {new Date(o.created_at).toLocaleString("pt-BR")}
-                    </div>
+        {filtered.map((o) => {
+          const shipped = !!o.tracking_code;
+          return (
+            <Card key={o.payment_id}>
+              <CardContent className="p-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                <div className="md:w-40 min-w-0">
+                  <div className="font-semibold text-[13px] truncate">{o.order_number || o.payment_id}</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    {o.paid_at ? new Date(o.paid_at).toLocaleString("pt-BR") : "—"}
                   </div>
+                </div>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="font-medium truncate">{o.customer_name || "—"}</div>
-                    <div className="text-xs text-muted-foreground truncate">{o.customer_email}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {[o.shipping_city, o.shipping_country].filter(Boolean).join(" · ")}
-                    </div>
-                    <div className="text-xs mt-1 line-clamp-1">
-                      {o.items.map((i) => `${i.qty}× ${i.title}`).join(" · ")}
-                    </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[12px] truncate">{o.customer_name || "—"}</div>
+                  <div className="text-[10px] text-muted-foreground truncate">{o.email || "—"}</div>
+                  <div className="text-[11px] truncate">
+                    {o.quantity || 1}× {o.product_name || o.plan_id || "—"}
                   </div>
+                </div>
 
-                  <div className="md:w-56 text-sm">
-                    <div className="font-semibold">
-                      {o.currency} {Number(o.total_price).toFixed(2)}
+                <div className="md:w-48 text-[11px]">
+                  <div className="font-semibold text-[13px]">{money(o.amount, o.currency)}</div>
+                  {shipped && (
+                    <div className="truncate">
+                      <span className="text-muted-foreground">Rastreio: </span>
+                      {o.tracking_url ? (
+                        <a
+                          href={o.tracking_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline inline-flex items-center gap-1"
+                        >
+                          {o.tracking_code} <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <span className="font-mono">{o.tracking_code}</span>
+                      )}
                     </div>
-                    {f?.tracking_number && (
-                      <div className="text-xs">
-                        <span className="text-muted-foreground">{f.tracking_company || "Rastreio"}: </span>
-                        {f.tracking_url ? (
-                          <a
-                            href={f.tracking_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="underline inline-flex items-center gap-1"
-                          >
-                            {f.tracking_number} <ExternalLink className="w-3 h-3" />
-                          </a>
-                        ) : (
-                          <span className="font-mono">{f.tracking_number}</span>
-                        )}
-                      </div>
-                    )}
-                  </div>
+                  )}
+                </div>
 
-                  <div className="flex flex-col items-start md:items-end gap-2">
-                    <Badge className={`${ui.className} flex items-center gap-1`}>
-                      <Icon className="w-3 h-3" /> {ui.label}
+                <div className="flex items-center gap-1.5 flex-wrap md:justify-end">
+                  <Badge className={shipped ? "bg-primary text-primary-foreground gap-1" : "bg-amber-500 text-black gap-1"}>
+                    {shipped ? <Truck className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
+                    {shipped ? "Enviado" : "Pago"}
+                  </Badge>
+                  {o.confirmation_sent_at && (
+                    <Badge variant="outline" className="gap-1 text-[10px]">
+                      <Mail className="w-3 h-3" /> Confirmação
                     </Badge>
-                    {!o.delivered && o.fulfillments.length > 0 && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={markingId === o.id}
-                        onClick={() => markDelivered(o)}
-                      >
-                        {markingId === o.id ? (
-                          <Loader2 className="w-3 h-3 animate-spin mr-1" />
-                        ) : (
-                          <PackageCheck className="w-3 h-3 mr-1" />
-                        )}
-                        Marcar entregue
-                      </Button>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
+                  )}
+                  {o.shipped_email_sent_at && (
+                    <Badge variant="outline" className="gap-1 text-[10px]">
+                      <PackageCheck className="w-3 h-3" /> Aviso de envio
+                    </Badge>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );
