@@ -440,7 +440,7 @@ const Chanel25MiniWhopPage = () => {
                 <div className="px-4 sm:px-5 pb-4 animate-fade-in">
                   <div className="flex gap-4">
                     <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
-                      <img src={IMAGES[0]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
+                      <img src={IMAGES[1]} alt={PRODUCT_NAME} className="w-full h-full object-contain p-1" />
                       <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#CFB178] text-black text-[10px] flex items-center justify-center">1</span>
                     </div>
                     <div className="flex-1">
@@ -448,7 +448,8 @@ const Chanel25MiniWhopPage = () => {
                         <p className="text-sm font-medium leading-snug">{PRODUCT_NAME}</p>
                         <p className="text-sm font-semibold whitespace-nowrap">${PRICE}.00</p>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1">1 Unit · Free Chanel Crystal Earrings</p>
+                      <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
+                      <p className="text-xs font-medium text-[#CFB178] mt-0.5">+ Free Gift: Chanel Earrings</p>
                     </div>
                   </div>
                   <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">
@@ -460,7 +461,7 @@ const Chanel25MiniWhopPage = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Shipping</span>
-                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free</span>
+                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Local Shipping · US</span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
                       <span className="font-semibold">Total</span>
