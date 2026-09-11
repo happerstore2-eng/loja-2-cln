@@ -16,6 +16,7 @@ import {
   Percent, Trash2, Plus, Store as StoreIcon, ArrowUpRight, ArrowDownRight,
   Wallet, Receipt, Megaphone, Activity, Calendar, ListOrdered,
 } from "lucide-react";
+import AdAccountsPanel from "@/components/admin/AdAccountsPanel";
 
 const PWD_KEY = "orders-admin-pwd";
 type Granularity = "day" | "week" | "month";
