@@ -51,6 +51,8 @@ export interface WhopBag {
   price: number;
   compare: number;
   images: string[];
+  /** Optional free gift shown on the product page and checkout summary. */
+  gift?: string;
   /** Whop plan id — filled once the product is created on Whop. */
   planId?: string;
 }
