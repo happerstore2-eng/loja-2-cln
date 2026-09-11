@@ -52,7 +52,7 @@ export interface WhopBag {
 
 export const WHOP_BAGS: WhopBag[] = [
   {
-    slug: "mini-bag-25-black",
+    slug: "b25-blk",
     catalogKey: "chanel-25-mini",
     name: "Mini Bag 25 - Black",
     tagline: "Quilted leather, gold-tone chain, timeless silhouette.",
@@ -71,7 +71,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_srylKCRrb1OuP",
   },
   {
-    slug: "mini-bag-25-white",
+    slug: "b25-wht",
     catalogKey: "chanel-25-mini-white",
     name: "Mini Bag 25 - White",
     tagline: "Ivory quilted leather with a soft, luminous finish.",
@@ -90,7 +90,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_RW86XxPdhXSKS",
   },
   {
-    slug: "mini-bag-25-silver",
+    slug: "b25-slv",
     catalogKey: "chanel-25-mini-silver",
     name: "Mini Bag 25 - Silver",
     tagline: "Metallic quilted leather for evening statements.",
@@ -109,7 +109,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_3271NXAJvpW35",
   },
   {
-    slug: "mini-bag-25-burgundy",
+    slug: "b25-brg",
     catalogKey: "chanel-25-mini-burgundy",
     name: "Mini Bag 25 - Burgundy",
     tagline: "Deep wine tone in soft quilted leather.",
@@ -128,7 +128,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_qcgq1EKEEpWPY",
   },
   {
-    slug: "classic-tote-gm-beige",
+    slug: "tote-gm-bge",
     catalogKey: "lv-neverfull-gm",
     name: "Classic Tote GM - Beige",
     tagline: "Roomy monogram-style tote for everyday carry.",
@@ -147,7 +147,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_h3x6Hb747ymkt",
   },
   {
-    slug: "classic-tote-mm-noir",
+    slug: "tote-mm-nr",
     catalogKey: "lv-neverfull-noir",
     name: "Classic Tote MM - Black Embossed",
     tagline: "Embossed black leather, softly structured.",
@@ -166,7 +166,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_LRCWQ7BxvfVi0",
   },
   {
-    slug: "monogram-shoulder-bag",
+    slug: "mono-sh",
     catalogKey: "lv-boulogne",
     name: "Monogram Shoulder Bag",
     tagline: "Compact crescent shape with an adjustable strap.",
@@ -185,7 +185,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_Yyq85PLl6nyj8",
   },
   {
-    slug: "shoulder-bag-20",
+    slug: "sh-20",
     catalogKey: "coach-tabby",
     name: "Shoulder Bag 20",
     tagline: "Polished leather with a turn-lock closure.",
@@ -204,7 +204,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_9a9lUyNCjDzwf",
   },
   {
-    slug: "heels-handbag-kit",
+    slug: "hh-kit",
     catalogKey: "ysl-heels-bag",
     name: "Heels + Handbag Kit",
     tagline: "Monogram-style heels with a complimentary matching handbag.",
@@ -223,7 +223,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_MjBFNEWdS0ukD",
   },
   {
-    slug: "medium-city-bag-black",
+    slug: "city-blk",
     catalogKey: "medium-le-city-bag-in-black-balenciaga",
     name: "Medium City Bag - Black",
     tagline: "Medium city bag in black grained leather with polished hardware, top handles and a removable shoulder strap.",
@@ -235,7 +235,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_ZzDorG5wBEfui",
   },
   {
-    slug: "classique-shoulder-bag-natural-calfskin",
+    slug: "clsq-sh-nat",
     catalogKey: "celine-classique-triomphe-bag-in-natural-calfskin-leather",
     name: "Classique Shoulder Bag - Natural Calfskin",
     tagline: "Structured shoulder bag in natural calfskin leather with gold-tone clasp closure and adjustable strap.",
@@ -247,7 +247,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_ZpCsELTlMGVF1",
   },
   {
-    slug: "super-mini-chain-bag",
+    slug: "smc-bag",
     catalogKey: "gucci-dionysus-super-mini-supreme-bag",
     name: "Super Mini Chain Bag",
     tagline: "Super mini shoulder bag in coated canvas with leather trim, sliding chain strap and a sculpted closure.",
@@ -259,7 +259,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_JTZhI1FLgHd1B",
   },
   {
-    slug: "mini-web-stripe-bag",
+    slug: "web-str",
     catalogKey: "gucci-ophidia-mini-bag",
     name: "Mini Web Stripe Bag",
     tagline: "Mini shoulder bag in coated canvas with signature web stripe, leather trim and adjustable strap.",
@@ -271,7 +271,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_YBe5PBXV3G5Ly",
   },
   {
-    slug: "structured-dome-bag-bb",
+    slug: "dome-bb",
     catalogKey: "louis-vuitton-alma-bb-bag",
     name: "Structured Dome Bag BB",
     tagline: "Structured dome-shaped handbag in coated canvas with leather trim, top handles and a removable shoulder strap.",
@@ -283,7 +283,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_xP6cZXUnyLyaM",
   },
   {
-    slug: "chain-pochette-bag",
+    slug: "chn-poch",
     catalogKey: "louis-vuitton-pochette-felicie",
     name: "Chain Pochette Bag",
     tagline: "Slim pochette in coated canvas with leather trim and a fine gold-tone chain strap.",
@@ -295,7 +295,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_EPRKa65OeIoMS",
   },
   {
-    slug: "mini-signature-canvas-crossbody",
+    slug: "sig-cross",
     catalogKey: "mini-rowan-crossbody-bag-in-signature-canvas-coach",
     name: "Mini Signature Canvas Crossbody",
     tagline: "Mini crossbody bag in signature coated canvas with leather trim, zip closure and adjustable strap.",
@@ -307,7 +307,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_q9GQSzTyc51ab",
   },
   {
-    slug: "mini-vanity-bag-lambskin",
+    slug: "vanity-lmb",
     catalogKey: "mini-ysl-vanity-bag-in-lambskin-leather",
     name: "Mini Vanity Bag - Lambskin",
     tagline: "Mini vanity bag in quilted lambskin leather with polished hardware, top handle and removable shoulder strap.",
@@ -319,7 +319,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_hEjjBgyDb9L2Z",
   },
   {
-    slug: "medium-suede-handbag",
+    slug: "suede-md",
     catalogKey: "prada-bonnie-medium-suede-handbag",
     name: "Medium Suede Handbag",
     tagline: "Medium handbag in soft suede with rolled top handles and a removable strap.",
@@ -331,7 +331,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_sQKf906rpWuiV",
   },
   {
-    slug: "leather-bucket-bag-37",
+    slug: "bucket-37",
     catalogKey: "saint-laurent-le-37-leather-bucket-bag",
     name: "Leather Bucket Bag 37",
     tagline: "Bucket bag in smooth leather with drawstring closure, braided detailing and adjustable shoulder strap.",
@@ -343,7 +343,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_3thc9Bjw74Fmj",
   },
   {
-    slug: "hobo-shoulder-bag",
+    slug: "hobo-sh",
     catalogKey: "saint-laurent-le-5-a-7-hobo-bag",
     name: "Hobo Shoulder Bag",
     tagline: "Soft hobo shoulder bag in supple leather with a curved silhouette and polished hardware.",
@@ -355,7 +355,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_c5N5eliQ4UPxU",
   },
   {
-    slug: "hobo-shoulder-bag-black",
+    slug: "hobo-sh-blk",
     catalogKey: "saint-laurent-le-5-a-7-hobo-bag-black",
     name: "Hobo Shoulder Bag - Black",
     tagline: "Soft hobo shoulder bag in black supple leather with a curved silhouette and polished hardware.",
@@ -367,7 +367,7 @@ export const WHOP_BAGS: WhopBag[] = [
     planId: "plan_WnV33FnFJwKv2",
   },
   {
-    slug: "medium-chain-shoulder-bag",
+    slug: "chain-sh-md",
     catalogKey: "saint-laurent-medium-kate-shoulder-bag",
     name: "Medium Chain Shoulder Bag",
     tagline: "Medium shoulder bag in smooth leather with a flap closure, tassel detail and sliding chain strap.",
@@ -380,8 +380,34 @@ export const WHOP_BAGS: WhopBag[] = [
   },
 ];
 
+const LEGACY_SLUGS: Record<string, string> = {
+  "hobo-shoulder-bag-black": "hobo-sh-blk",
+  "mini-bag-25-black": "b25-blk",
+  "mini-bag-25-white": "b25-wht",
+  "mini-bag-25-silver": "b25-slv",
+  "mini-bag-25-burgundy": "b25-brg",
+  "classic-tote-gm-beige": "tote-gm-bge",
+  "classic-tote-mm-noir": "tote-mm-nr",
+  "monogram-shoulder-bag": "mono-sh",
+  "shoulder-bag-20": "sh-20",
+  "heels-handbag-kit": "hh-kit",
+  "medium-city-bag-black": "city-blk",
+  "classique-shoulder-bag-natural-calfskin": "clsq-sh-nat",
+  "super-mini-chain-bag": "smc-bag",
+  "mini-web-stripe-bag": "web-str",
+  "structured-dome-bag-bb": "dome-bb",
+  "chain-pochette-bag": "chn-poch",
+  "mini-signature-canvas-crossbody": "sig-cross",
+  "mini-vanity-bag-lambskin": "vanity-lmb",
+  "medium-suede-handbag": "suede-md",
+  "leather-bucket-bag-37": "bucket-37",
+  "hobo-shoulder-bag": "hobo-sh",
+  "medium-chain-shoulder-bag": "chain-sh-md",
+};
+
 export function getWhopBag(slug?: string): WhopBag | undefined {
-  return WHOP_BAGS.find((b) => b.slug === slug);
+  const s = slug ? (LEGACY_SLUGS[slug] || slug) : slug;
+  return WHOP_BAGS.find((b) => b.slug === s);
 }
 
 /** Extra catalog keys used on the storefront that map to a Whop bag slug. */
