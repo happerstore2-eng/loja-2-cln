@@ -50,7 +50,7 @@ const WhiteBagsLandingPage = () => {
       {/* Minimal header — no logo, no external links */}
       <header className="border-b border-neutral-100">
         <div className="container mx-auto px-5 py-4 flex items-center justify-between">
-          <Link to="/white-bags" className="text-sm tracking-[0.35em] uppercase font-medium">
+          <Link to="/wht-bags" className="text-sm tracking-[0.35em] uppercase font-medium">
             Boutique
           </Link>
           <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 hidden sm:inline">

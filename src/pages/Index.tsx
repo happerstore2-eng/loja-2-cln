@@ -12,7 +12,7 @@ import bagMain from "@/assets/luxe-bag/main.jpg";
 import bagDetail from "@/assets/luxe-bag/detail.jpg";
 import lifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
 
-const SHOP = "/luxe-bag2";
+const SHOP = "/lx-bag";
 
 /* ============================ BAGS (no brands) ============================ */
 const BAGS = [

@@ -45,23 +45,23 @@ import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
-  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
-  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", price: 190, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
+  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
+  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 190, compare: 1875 },
+  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; brand: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/chanel-25-mini-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/chanel-25-mini-white", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/chanel-25-mini-silver", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/chanel-25-mini-burgundy", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-neverfull-gm", key: "lv-neverfull-gm", contain: true },
-  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-neverfull-noir", key: "lv-neverfull-noir", contain: true },
-  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-boulogne", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
-  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/coach-tabby-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
-  { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-heels-bag", key: "ysl-heels-bag", contain: true },
+  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelWhiteBag.url, href: "/ch-25-wht", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelSilverBag.url, href: "/ch-25-slv", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 249, compare: 6900, image: chanelBurgundyBag.url, href: "/ch-25-brg", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", contain: true },
+  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
+  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
+  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 129, compare: 249, image: coachBag, href: "/co-tb-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
+  { name: "YSL Heels + Handbag Kit", brand: "Yves Saint Laurent", tag: "Gift Included", price: 349, compare: 4900, image: yslHero.url, href: "/ysl-hb", key: "ysl-heels-bag", contain: true },
 ];
 
 /* ============================ SECURE CHECKOUT BUTTON ============================ */
@@ -188,7 +188,7 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative">
-          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
+          <Link to="/ch-25-cart" className="block w-full cursor-pointer">
             <img src={bannerGift.url} alt="On your second bag, get an exclusive gift" className="w-full h-auto object-cover" />
           </Link>
         </section>
@@ -209,7 +209,7 @@ const Index = () => {
 
         {/* CHANEL KIT + GIFT PROMO */}
         <section className="bg-neutral-50">
-          <Link to="/chanel-25-mini" className="block">
+          <Link to="/ch-25" className="block">
             <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className={`relative aspect-square ${BAG_SURFACE} overflow-hidden`}>
                 <img src={chanelKitBag.url} alt="Chanel 25 Mini + Free Earrings" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
@@ -229,7 +229,7 @@ const Index = () => {
                 </div>
                 <CheckoutButton
                   productKey="chanel-25-mini-kit"
-                  href="/chanel-25-mini"
+                  href="/ch-25"
                   className="px-9 py-4 text-[11px] tracking-[0.3em]"
                 />
                 <span className="sr-only">Shop the Kit</span>
@@ -240,7 +240,7 @@ const Index = () => {
 
         {/* YSL HEELS + HANDBAG KIT PROMO */}
         <section className="bg-black text-white">
-          <Link to="/ysl-heels-bag" className="block">
+          <Link to="/ysl-hb" className="block">
             <div className="container mx-auto px-6 lg:px-10 py-12 lg:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="relative aspect-square bg-neutral-900 overflow-hidden order-1 md:order-2">
                 <img src={yslHero.url} alt="YSL Heels + Handbag Kit" className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`} loading="lazy" />
@@ -307,7 +307,7 @@ const Index = () => {
 
         {/* SPLIT — craft */}
         <section id="craft">
-          <Link to="/chanel-25-mini-cart" className="block w-full cursor-pointer">
+          <Link to="/ch-25-cart" className="block w-full cursor-pointer">
             <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
           </Link>
         </section>
