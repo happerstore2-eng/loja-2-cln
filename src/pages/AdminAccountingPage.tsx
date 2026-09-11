@@ -430,7 +430,12 @@ export default function AdminAccountingPage() {
             <TabsTrigger value="costs" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Custos de Produtos</TabsTrigger>
             <TabsTrigger value="top" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Top produtos</TabsTrigger>
             <TabsTrigger value="orders" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Pedidos por loja</TabsTrigger>
+            <TabsTrigger value="connections" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Conexões de Ads</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="connections">
+            <AdAccountsPanel pwd={pwd} onSynced={refresh} />
+          </TabsContent>
 
           <TabsContent value="ads" className="space-y-3">
             <Card className="bg-[#0d0d0d] border-zinc-800/60">
