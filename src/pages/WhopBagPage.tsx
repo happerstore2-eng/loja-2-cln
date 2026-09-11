@@ -392,6 +392,7 @@ const WhopBagPage = () => {
                   )}
                   {planId && (!sessionId || !embedReady) && (
                     <div className="animate-fade-in space-y-3 py-2">
+                      <p className="text-xs text-muted-foreground text-center pb-1">Loading secure payment form...</p>
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="grid grid-cols-2 gap-3">
@@ -400,9 +401,12 @@ const WhopBagPage = () => {
                       </div>
                       <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
                       <div className="h-12 rounded-lg bg-black/[0.09] animate-pulse" />
-                      <p className="text-xs text-muted-foreground text-center pt-1">Loading secure payment form...</p>
                     </div>
                   )}
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
+                  <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
                 </div>
                 <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                   <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
