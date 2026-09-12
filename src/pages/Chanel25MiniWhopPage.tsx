@@ -114,7 +114,7 @@ const Chanel25MiniWhopPage = () => {
 
   // Create the Whop session as soon as the checkout opens
   useEffect(() => {
-    if (sessionId) return;
+    if (!formOpen || sessionId) return;
     let cancelled = false;
     setLoading(true);
     supabase.functions
@@ -145,6 +145,7 @@ const Chanel25MiniWhopPage = () => {
   }, [sessionId]);
 
   useEffect(() => {
+    if (!formOpen) return;
     const id = "whop-checkout-loader";
     if (document.getElementById(id)) {
       (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();

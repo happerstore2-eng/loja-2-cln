@@ -295,7 +295,7 @@ export default function DysonToothbrushPage() {
 
   // Open payment details immediately when the checkout opens
   useEffect(() => {
-    if (sessionId) return;
+    if (!formOpen || sessionId) return;
     let cancelled = false;
     setLoading(true);
     createSession({})
@@ -345,6 +345,7 @@ export default function DysonToothbrushPage() {
 
 
   useEffect(() => {
+    if (!formOpen) return;
     const id = "whop-checkout-loader";
     if (document.getElementById(id)) {
       (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
