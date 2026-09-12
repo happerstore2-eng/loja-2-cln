@@ -46,10 +46,10 @@ import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
-  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
-  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 190, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
+  { name: "Handbags", productName: "Mini Bag 25", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
+  { name: "Totes", productName: "Classic Tote GM - Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
+  { name: "Shoulder", productName: "Monogram Shoulder Bag", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 190, compare: 1875 },
+  { name: "Clutches", productName: "Mini Bag 25", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 249, compare: 6900 },
 ];
 
 /* ============================ FEATURED BAGS ============================ */
