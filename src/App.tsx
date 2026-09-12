@@ -165,6 +165,7 @@ const AppContent = () => {
         <Route path="/ch-25-brg" element={<LegacyBagRedirect />} />
         <Route path="/ch-25-cart" element={<Chanel25MiniCartPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
+        <Route path="/bga25" element={<Chanel25MiniWhopPage />} />
         <Route path="/w/:slug" element={<WhopBagPage />} />
         <Route path="/bags" element={<BagsCollectionPage />} />
         <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
