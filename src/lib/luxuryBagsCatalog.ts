@@ -41,15 +41,15 @@ export const LV_BOULOGNE_ZOOM = "object-contain scale-105 origin-bottom object-b
 export const COACH_ZOOM = "object-contain scale-110 origin-bottom object-bottom";
 
 export const LUXURY_BAGS: LuxuryBag[] = [
-  { key: 'chanel-25-mini-kit', name: 'Chanel 25 Mini - Black', brand: 'Chanel', image: chanelBag.url, price: 249, compare: 6900, href: '/ch-25-cart', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-white', name: 'Chanel 25 Mini · White', brand: 'Chanel', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/ch-25-wht', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-silver', name: 'Chanel 25 Mini · Silver', brand: 'Chanel', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/ch-25-slv', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'chanel-25-mini-burgundy', name: 'Chanel 25 Mini · Burgundy', brand: 'Chanel', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/ch-25-brg', contain: true, imageClass: CHANEL_ZOOM },
-  { key: 'lv-neverfull-gm', name: 'Louis Vuitton Neverfull GM · Beige', brand: 'Louis Vuitton', image: lvBag.url, price: 210, compare: 1100, href: '/lv-nf-gm', contain: true },
-  { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', brand: 'Louis Vuitton', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-nf-nr', contain: true },
-  { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', brand: 'Louis Vuitton', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-blg', contain: true, imageClass: LV_BOULOGNE_ZOOM },
-  { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', brand: 'Coach', image: coachBag, price: 129, compare: 249, href: '/co-tb-20', contain: true, imageClass: COACH_ZOOM },
-  { key: 'coach-tabby-26-brown', name: 'Coach Tabby 26 · Brown', brand: 'Coach', image: tabby26Main.url, price: 190, compare: 690, href: '/w/sh-26-brn', contain: true },
+  { key: 'chanel-25-mini-kit', name: 'Mini Bag 25 - Black', brand: 'Panthari', image: chanelBag.url, price: 249, compare: 6900, href: '/ch-25-cart', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-white', name: 'Mini Bag 25 - White', brand: 'Panthari', image: chanelWhiteBag.url, price: 249, compare: 6900, href: '/ch-25-wht', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-silver', name: 'Mini Bag 25 - Silver', brand: 'Panthari', image: chanelSilverBag.url, price: 249, compare: 6900, href: '/ch-25-slv', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'chanel-25-mini-burgundy', name: 'Mini Bag 25 - Burgundy', brand: 'Panthari', image: chanelBurgundyBag.url, price: 249, compare: 6900, href: '/ch-25-brg', contain: true, imageClass: CHANEL_ZOOM },
+  { key: 'lv-neverfull-gm', name: 'Classic Tote GM - Beige', brand: 'Panthari', image: lvBag.url, price: 210, compare: 1100, href: '/lv-nf-gm', contain: true },
+  { key: 'lv-neverfull-noir', name: 'Classic Tote MM - Black Embossed', brand: 'Panthari', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-nf-nr', contain: true },
+  { key: 'lv-boulogne', name: 'Monogram Shoulder Bag', brand: 'Panthari', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-blg', contain: true, imageClass: LV_BOULOGNE_ZOOM },
+  { key: 'coach-tabby-20', name: 'Shoulder Bag 20', brand: 'Panthari', image: coachBag, price: 129, compare: 249, href: '/co-tb-20', contain: true, imageClass: COACH_ZOOM },
+  { key: 'coach-tabby-26-brown', name: 'Shoulder Bag 26 - Brown', brand: 'Panthari', image: tabby26Main.url, price: 190, compare: 690, href: '/w/sh-26-brn', contain: true },
 ];
 
 
