@@ -1,5 +1,6 @@
 // Quickdrop (app.quickdropping.com) — integração de envio automático de pedidos.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { PLAN_PRODUCT_INFO } from "./whop-products.ts";
 
 const BASE = "https://app.quickdropping.com";
 
