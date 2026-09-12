@@ -30,8 +30,17 @@ export const usePageCloakStore = create<State>()((set) => ({
   loaded: false,
 
   refresh: async () => {
-    const value = await getSetting<PageCloak[]>(SETTING_KEY);
-    set({ cloaks: normalize(value), loaded: true });
+    // Never let a slow/unreachable backend keep the site blank: give up after
+    // 2.5s and render the original pages.
+    try {
+      const value = await Promise.race([
+        getSetting<PageCloak[]>(SETTING_KEY),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+      ]);
+      set({ cloaks: normalize(value), loaded: true });
+    } catch {
+      set({ cloaks: [], loaded: true });
+    }
   },
 
   save: async (cloaks) => {

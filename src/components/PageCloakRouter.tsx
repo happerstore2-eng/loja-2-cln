@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { usePageCloakStore, resolveCloak } from "@/stores/pageCloakStore";
 import { APP_ROUTES } from "@/lib/appRoutes";
@@ -14,9 +14,13 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
   const loaded = usePageCloakStore((s) => s.loaded);
   const refresh = usePageCloakStore((s) => s.refresh);
   const { pathname } = useLocation();
+  // Safety net: never keep the screen blank for more than 3s.
+  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
     refresh();
+    const t = window.setTimeout(() => setTimedOut(true), 3000);
+    return () => window.clearTimeout(t);
   }, [pathname, refresh]);
 
   useEffect(() => {
@@ -32,7 +36,7 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
 
   // Until the cloak config is loaded, render nothing: otherwise the original
   // page mounts for a moment and its elements flash before being swapped.
-  if (!loaded) return null;
+  if (!loaded && !timedOut) return null;
 
   const target = resolveCloak(cloaks, pathname);
   if (!target) return <>{children}</>;
