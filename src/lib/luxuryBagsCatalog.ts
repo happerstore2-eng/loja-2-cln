@@ -69,6 +69,23 @@ export interface BagOverrideSource {
  * Static bags are also registered in `admin_products` (handle === bag key) so the
  * whole catalog is editable from the dashboard. This merges those edits back in.
  */
+/** Brand words that must never appear on the storefront (white label store). */
+const BRAND_WORDS =
+  /(chanel|louis\s*vuitton|yves\s*saint\s*laurent|saint\s*laurent|ysl|coach|gucci|prada|balenciaga|c[eé]line|herm[eè]s|dior|fendi|bottega\s*veneta|loewe|dyson|nike)/gi;
+
+/** Removes any external brand from a product name / vendor. */
+export function whiteLabel(name?: string | null): string {
+  const clean = (name ?? "")
+    .replace(BRAND_WORDS, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s\-–·|,]+|[\s\-–·|,]+$/g, "")
+    .trim();
+  return clean;
+}
+
+/** Brand label shown on cards — always our own store, never an external brand. */
+export const STORE_BRAND = "Panthari";
+
 export function applyAdminOverrides<T extends { key: string; name: string; brand?: string; price: number; compare: number; image: string }>(
   bags: T[],
   products: BagOverrideSource[],
@@ -76,11 +93,16 @@ export function applyAdminOverrides<T extends { key: string; name: string; brand
   const byHandle = new Map(products.map((p) => [p.handle, p]));
   return bags.map((b) => {
     const p = byHandle.get(String(b.key));
-    if (!p) return b;
+    if (!p) return { ...b, name: whiteLabel(b.name) || b.name, brand: STORE_BRAND };
+    // Admin titles may still carry brand names — keep the catalog's brand-free
+    // name whenever stripping the brand would leave a partial title.
+    const adminName = whiteLabel(p.title);
+    const keepCatalogName = !adminName || BRAND_WORDS.test(p.title ?? "");
+    BRAND_WORDS.lastIndex = 0;
     return {
       ...b,
-      name: p.title || b.name,
-      brand: p.vendor || (b as any).brand,
+      name: keepCatalogName ? whiteLabel(b.name) || b.name : adminName,
+      brand: STORE_BRAND,
       price: p.price ?? b.price,
       compare: p.compare_at ?? b.compare,
       image: p.images?.[0] || b.image,
