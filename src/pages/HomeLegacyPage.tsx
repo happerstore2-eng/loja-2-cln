@@ -216,8 +216,6 @@ const Index = () => {
         </section>
 
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
 
 
 
