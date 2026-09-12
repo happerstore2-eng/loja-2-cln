@@ -5,13 +5,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, RotateCcw, Sparkles, ShoppingBag, Lock, Gift, Loader2 } from "lucide-react";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
-import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
+import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts, whiteLabel, STORE_BRAND } from "@/lib/luxuryBagsCatalog";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
-import { whopHrefForKey } from "@/lib/whopBags";
+import { whopHrefForKey, genericNameForKey } from "@/lib/whopBags";
 
 
 
