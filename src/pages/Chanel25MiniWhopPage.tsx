@@ -312,6 +312,7 @@ const Chanel25MiniWhopPage = () => {
         </div>
       </section>
 
+      {branded && (
       <section className="container mx-auto px-4 lg:px-8 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
           {PRESS_PHOTOS.map((src, i) => (
