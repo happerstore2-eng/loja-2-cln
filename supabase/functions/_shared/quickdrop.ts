@@ -152,6 +152,8 @@ export async function forwardOrderToQuickdrop(
     Name: `Panthari #${orderNo}`,
     OrderTime: orderTime,
     Currency: String(order.currency || "USD"),
+    Remarks: `SKU: ${map.sku}`,
+    Note: `SKU: ${map.sku}`,
     Address: {
       Contact: addr.name || order.customer_name || "",
       Country: addr.country,
@@ -165,14 +167,20 @@ export async function forwardOrderToQuickdrop(
     },
     Details: [{
       Sku: map.sku,
+      SkuId: map.sku,
+      SkuNo: map.sku,
       SkuCode: map.sku,
+      SellerSku: map.sku,
+      MerchantSku: map.sku,
+      OuterSku: map.sku,
       ProductSku: map.sku,
       VariantSku: map.sku,
       Barcode: map.sku,
       Num: qty,
       Quantity: qty,
-      Name: map.product_name || order.product_name || "",
-      Title: map.product_name || order.product_name || "",
+      Name: `${map.product_name || order.product_name || ""} (SKU: ${map.sku})`,
+      Title: `${map.product_name || order.product_name || ""} (SKU: ${map.sku})`,
+      Remarks: `SKU: ${map.sku}`,
       ProductId: map.supplier_product_id || map.sku,
       VariantId: map.supplier_variant_id || map.sku,
       RelationId: `${orderNo}-1`,
@@ -187,6 +195,7 @@ export async function forwardOrderToQuickdrop(
       QuotedPrice: Number(map.quoted_price || 0),
       Price: Number(map.quoted_price || 0),
     }],
+
   };
 
   let result: QuickdropResponse;
