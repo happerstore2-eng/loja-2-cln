@@ -1,5 +1,6 @@
 // Quickdrop (app.quickdropping.com) — integração de envio automático de pedidos.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { PLAN_PRODUCT_INFO } from "./whop-products.ts";
 
 const BASE = "https://app.quickdropping.com";
 
@@ -133,10 +134,17 @@ export async function forwardOrderToQuickdrop(
 
   const qty = Math.max(1, Number(order.quantity || 1));
 
+  const imageUrl = String(map.image_url || "") ||
+    (PLAN_PRODUCT_INFO[String(order.plan_id || "")]?.image || "");
+
   const payload = {
     ShopId: shopId,
     ShopName: "Panthari",
     StoreName: "Panthari",
+    Shop: "Panthari",
+    Store: "Panthari",
+    ShopTitle: "Panthari",
+    Platform: "Panthari",
     OrderNo: orderNo,
     Name: `Panthari #${orderNo}`,
     OrderTime: orderTime,
@@ -166,6 +174,13 @@ export async function forwardOrderToQuickdrop(
       VariantId: map.supplier_variant_id || map.sku,
       RelationId: `${orderNo}-1`,
       ProductViewUrl: map.view_url || "https://panthari-oficial.com",
+      ImageUrl: imageUrl,
+      Image: imageUrl,
+      ImgUrl: imageUrl,
+      PicUrl: imageUrl,
+      ProductImage: imageUrl,
+      ProductImageUrl: imageUrl,
+      SkuImage: imageUrl,
       QuotedPrice: Number(map.quoted_price || 0),
       Price: Number(map.quoted_price || 0),
     }],

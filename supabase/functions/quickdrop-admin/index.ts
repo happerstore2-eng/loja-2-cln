@@ -54,6 +54,7 @@ Deno.serve(async (req) => {
         supplier_product_id: String(body.supplier_product_id || "").trim(),
         supplier_variant_id: String(body.supplier_variant_id || "").trim() || null,
         view_url: String(body.view_url || "").trim(),
+        image_url: String(body.image_url || "").trim(),
         quoted_price: Number(body.quoted_price || 0),
       });
       if (error) throw error;

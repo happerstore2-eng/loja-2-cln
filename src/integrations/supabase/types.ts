@@ -493,6 +493,7 @@ export type Database = {
       quickdrop_products: {
         Row: {
           created_at: string
+          image_url: string
           plan_id: string
           product_name: string
           quoted_price: number
@@ -504,6 +505,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          image_url?: string
           plan_id: string
           product_name?: string
           quoted_price?: number
@@ -515,6 +517,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          image_url?: string
           plan_id?: string
           product_name?: string
           quoted_price?: number
