@@ -16,8 +16,12 @@ export const useCloakerStore = create<CloakerState>()((set, get) => ({
   loaded: false,
 
   refresh: async () => {
-    const value = await getSetting<boolean>("cloaker_enabled");
-    set({ enabled: value === null ? true : !!value, loaded: true });
+    try {
+      const value = await getSetting<boolean>("cloaker_enabled");
+      set({ enabled: value === null ? true : !!value, loaded: true });
+    } catch {
+      set({ enabled: true, loaded: true });
+    }
   },
 
   setEnabled: async (v) => {
