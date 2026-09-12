@@ -149,13 +149,19 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
 
 
   const bypass = BYPASS_PREFIXES.some((p) => pathname.startsWith(p)) || isCrawler();
+
+  // Bag pages on desktop always render the generic /home page (URL stays the
+  // same). This does not depend on the backend setting being loaded, so a slow
+  // or failing settings call never exposes the product page on desktop.
+  if (enabled && (desktop || faked) && !bypass && BAG_PATH_RE.test(pathname)) {
+    return <Index />;
+  }
+
   // Until the global setting is loaded, don't block — otherwise a slow network
   // flashes "Access denied" for legitimate mobile visitors on cold loads.
   if (loaded && enabled && (desktop || faked) && !bypass) {
     // Emulação de celular no DevTools: bloqueio total.
     if (faked) return <AccessDeniedPage />;
-    // Bag pages show the generic /home page instead of the product page.
-    if (BAG_PATH_RE.test(pathname)) return <Index />;
 
     // Everywhere else: unmount the whole app — no hidden DOM, no data in the page.
     return <AccessDeniedPage />;
