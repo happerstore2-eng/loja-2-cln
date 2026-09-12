@@ -580,7 +580,7 @@ const Chanel25MiniWhopPage = () => {
         </div>
       )}
 
-      <WhopBagsCarousel excludeSlug="b25-blk" />
+      {branded && <WhopBagsCarousel excludeSlug="b25-blk" />}
 
       <MaisonFooter staticNav />
     </div>
