@@ -7,6 +7,10 @@ import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
+import { useBrandUnlock } from "@/lib/brandUnlock";
+import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
+import whiteDetail from "@/assets/luxe-bag/detail.jpg";
+import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
 import storeLogo from "@/assets/logo-black.png";
 import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
@@ -20,6 +24,10 @@ const TEXT_REVIEWS = [
   { name: "Madison E.", time: "2 weeks ago", text: "I carry this every single day. It goes with everything and holds more than you'd expect." },
   { name: "Aria S.", time: "2 weeks ago", text: "The quality genuinely shocked me. I keep checking it for flaws and finding none." },
 ];
+
+/** Slugs that stay white-label unless the visitor arrives from a paid ad link. */
+const BRAND_GATED_SLUGS = ["sh-26-brn"];
+const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
@@ -37,6 +45,9 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const WhopBagPage = () => {
   const { slug } = useParams();
   const bag = getWhopBag(slug);
+  const unlocked = useBrandUnlock();
+  const gated = !!bag && BRAND_GATED_SLUGS.includes(bag.slug);
+  const branded = !gated || unlocked;
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -61,9 +72,10 @@ const WhopBagPage = () => {
 
   useEffect(() => {
     if (!bag) return;
-    document.title = `${bagDisplayName(bag)} — Panthari`;
-    trackViewContent({ value: bag.price, currency: "USD", contentName: bagDisplayName(bag), contentId: planId ?? bag.slug });
-  }, [bag, planId]);
+    const title = branded ? bagDisplayName(bag) : bag.name;
+    document.title = `${title} — Panthari`;
+    trackViewContent({ value: bag.price, currency: "USD", contentName: title, contentId: planId ?? bag.slug });
+  }, [bag, planId, branded]);
 
   useEffect(() => {
     if (!formOpen || sessionId || !planId) return;
@@ -124,9 +136,10 @@ const WhopBagPage = () => {
 
   if (!bag) return <Navigate to="/" replace />;
 
-  const { price, compare, images, tagline, description, highlights } = bag;
-  const name = bagDisplayName(bag);
-  const brand = bagBrand(bag);
+  const { price, compare, tagline, description, highlights } = bag;
+  const images = branded ? bag.images : WHITE_GALLERY;
+  const name = branded ? bagDisplayName(bag) : bag.name;
+  const brand = branded ? bagBrand(bag) : undefined;
   void nameRef;
   void loading;
 
@@ -451,7 +464,7 @@ const WhopBagPage = () => {
         </div>
       )}
 
-      <WhopBagsCarousel excludeSlug={bag?.slug} />
+      {branded && <WhopBagsCarousel excludeSlug={bag?.slug} />}
 
       <MaisonFooter />
     </div>
