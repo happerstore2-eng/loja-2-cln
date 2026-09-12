@@ -1,6 +1,6 @@
 // Admin: mapeamento de produtos e envio de pedidos para a Quickdrop.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { forwardOrderToQuickdrop, quickdropCall } from "../_shared/quickdrop.ts";
+import { forwardOrderToQuickdrop, quickdropCall, QUICKDROP_PANTHARI_SHOP_ID } from "../_shared/quickdrop.ts";
 import { resolveWhopAddress } from "../_shared/whop-address.ts";
 
 const corsHeaders = {
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
           .order("paid_at", { ascending: false })
           .limit(200),
       ]);
-      return json({ products: products || [], orders: orders || [], shopId: Deno.env.get("QUICKDROP_SHOP_ID") || "" });
+      return json({ products: products || [], orders: orders || [], shopId: QUICKDROP_PANTHARI_SHOP_ID });
     }
 
     if (action === "save_product") {
@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
 
     if (action === "test_connection") {
       const res = await quickdropCall("/customopen/queryorder", {
-        ShopId: Deno.env.get("QUICKDROP_SHOP_ID") || "",
+        ShopId: QUICKDROP_PANTHARI_SHOP_ID,
         BeginOrderTime: new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 19).replace("T", " "),
         EndOrderTime: new Date(Date.now() + 864e5).toISOString().slice(0, 19).replace("T", " "),
         PageIndex: 1,

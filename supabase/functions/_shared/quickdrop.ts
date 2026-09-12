@@ -4,6 +4,9 @@ import { PLAN_PRODUCT_INFO } from "./whop-products.ts";
 
 const BASE = "https://app.quickdropping.com";
 
+// Loja "Panthari" (Offline) cadastrada na Quickdrop.
+export const QUICKDROP_PANTHARI_SHOP_ID = "Offlineaa25db9d-20b5-468e-a0e6-ac4066279ea4";
+
 function gmt8Timestamp() {
   const d = new Date(Date.now() + 8 * 60 * 60 * 1000);
   const p = (n: number) => String(n).padStart(2, "0");
@@ -123,7 +126,7 @@ export async function forwardOrderToQuickdrop(
     .maybeSingle();
   if (!map || !map.sku) return await fail("produto não mapeado na Quickdrop");
 
-  const shopId = Deno.env.get("QUICKDROP_SHOP_ID") || "";
+  const shopId = QUICKDROP_PANTHARI_SHOP_ID;
   if (!shopId) return await fail("loja Quickdrop não configurada");
 
   const orderNo = order.order_number || paymentId;
