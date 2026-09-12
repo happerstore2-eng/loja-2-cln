@@ -5,12 +5,12 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import collectionHeroBanner from "@/assets/collection-hero-banner-v2.png.asset.json";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts, whiteLabel, STORE_BRAND } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
-import { whopHrefForKey, genericNameForKey } from "@/lib/whopBags";
+import { whopHrefForKey } from "@/lib/whopBags";
 
 
 const EXCLUDED_BAG_KEYS = new Set([
@@ -41,8 +41,8 @@ const BagsCollectionPage = () => {
   const merged = [
     ...adminOnlyProducts(adminBags, LUXURY_BAGS).map((p) => ({
       key: `admin:${p.handle}` as any,
-      name: genericNameForKey(p.handle) ?? whiteLabel(p.title) ?? p.title,
-      brand: STORE_BRAND,
+      name: p.title,
+      brand: p.vendor || "Panthari",
       price: p.price,
       compare: p.compare_at ?? p.price,
       image: p.images[0] || "",
@@ -51,10 +51,10 @@ const BagsCollectionPage = () => {
     })),
     ...applyAdminOverrides(LUXURY_BAGS, adminBags),
   ].sort((a, b) => {
-    const isSignatureA = /mini bag 25/i.test(a.name);
-    const isSignatureB = /mini bag 25/i.test(b.name);
-    if (isSignatureA && !isSignatureB) return -1;
-    if (!isSignatureA && isSignatureB) return 1;
+    const isChanelA = /chanel/i.test(a.brand);
+    const isChanelB = /chanel/i.test(b.brand);
+    if (isChanelA && !isChanelB) return -1;
+    if (!isChanelA && isChanelB) return 1;
     return a.name.localeCompare(b.name);
   }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name))
     .map((b) => ({ ...b, href: whopHrefForKey(String(b.key)) ?? b.href }));
