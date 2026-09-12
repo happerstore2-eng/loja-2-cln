@@ -133,10 +133,17 @@ export async function forwardOrderToQuickdrop(
 
   const qty = Math.max(1, Number(order.quantity || 1));
 
+  const imageUrl = String(map.image_url || "") ||
+    (PLAN_PRODUCT_INFO[String(order.plan_id || "")]?.image || "");
+
   const payload = {
     ShopId: shopId,
     ShopName: "Panthari",
     StoreName: "Panthari",
+    Shop: "Panthari",
+    Store: "Panthari",
+    ShopTitle: "Panthari",
+    Platform: "Panthari",
     OrderNo: orderNo,
     Name: `Panthari #${orderNo}`,
     OrderTime: orderTime,
