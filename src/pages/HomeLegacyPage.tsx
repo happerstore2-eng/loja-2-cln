@@ -11,7 +11,7 @@ import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
-import { whopHrefForKey } from "@/lib/whopBags";
+import { whopHrefForKey, whiteLabelName, whiteLabelBrand, storeBranded } from "@/lib/whopBags";
 
 
 
@@ -183,7 +183,12 @@ const Index = () => {
     })),
     ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)),
   ]
-    .map((b) => ({ ...b, href: whopHrefForKey(b.key) ?? b.href }))
+    .map((b) => ({
+      ...b,
+      href: whopHrefForKey(b.key) ?? b.href,
+      name: whiteLabelName(String(b.key), b.name),
+      brand: whiteLabelBrand(b.brand),
+    }))
     .filter((b, i, arr) => {
       const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       return arr.findIndex((o) => norm(o.name) === norm(b.name)) === i;
@@ -217,7 +222,7 @@ const Index = () => {
 
 
         {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
+        {storeBranded() && <LuxuryBrandsMarquee />}
 
 
 

@@ -233,7 +233,7 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
         <div>
           <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
           <ul className="space-y-2.5 text-xs text-neutral-400">
-            <li><Link to="/w/mini-bag-25-black" className="hover:text-white">Chanel 25 Mini</Link></li>
+            <li><Link to="/w/b25-blk" className="hover:text-white">Mini Bag 25</Link></li>
             <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
             <li><Link to="/home" className="hover:text-white">Featured Bags</Link></li>
             <li><Link to="/bags" className="hover:text-white">New In</Link></li>
