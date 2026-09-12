@@ -31,6 +31,7 @@ import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import Chanel25MiniWhopPage from "@/pages/Chanel25MiniWhopPage.tsx";
+import Bga25Redirect from "@/pages/Bga25Redirect.tsx";
 import WhopBagPage from "@/pages/WhopBagPage.tsx";
 import Chanel25MiniDePage from "@/pages/Chanel25MiniDePage.tsx";
 import Chanel25MiniUkPage from "@/pages/Chanel25MiniUkPage.tsx";
@@ -165,7 +166,7 @@ const AppContent = () => {
         <Route path="/ch-25-brg" element={<LegacyBagRedirect />} />
         <Route path="/ch-25-cart" element={<Chanel25MiniCartPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
-        <Route path="/bga25" element={<Chanel25MiniWhopPage />} />
+        <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/w/:slug" element={<WhopBagPage />} />
         <Route path="/bags" element={<BagsCollectionPage />} />
         <Route path="/chanel-sneakers" element={<ChanelSneakersPage />} />
