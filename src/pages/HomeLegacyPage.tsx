@@ -170,8 +170,8 @@ const Index = () => {
     ...adminOnlyProducts(adminBags, BAGS)
       .filter((p) => !/kit/i.test(p.title))
       .map((p) => ({
-      name: p.title,
-      brand: p.vendor || "Panthari",
+      name: genericNameForKey(p.handle) ?? whiteLabel(p.title) ?? p.title,
+      brand: STORE_BRAND,
       tag: "New In",
       price: p.price,
       compare: p.compare_at ?? p.price,
