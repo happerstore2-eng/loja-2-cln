@@ -25,6 +25,20 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import whiteMain from "@/assets/luxe-bag/main.jpg";
+import whiteDetail from "@/assets/luxe-bag/detail.jpg";
+import whiteLifestyle from "@/assets/luxe-bag/lifestyle.jpg";
+
+/** White-label gallery + reviews (no brand), shown to non-unlocked visitors. */
+const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
+const WHITE_REVIEWS = [
+  { name: "Emily R.", time: "Verified Buyer", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
+  { name: "Sophia M.", time: "Verified Buyer", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
+  { name: "Isabella G.", time: "Verified Buyer", text: "Arrived in a week, perfectly packaged. Exactly like the pictures — clean and minimalist." },
+  { name: "Chloe D.", time: "Verified Buyer", text: "I love the neutral color. Goes with every outfit, and the inside pockets are super practical." },
+  { name: "Ava L.", time: "Verified Buyer", text: "Great quality for the money. Feels sturdy but light. Would buy again in another color." },
+  { name: "Mia P.", time: "Verified Buyer", text: "Really elegant. The gold hardware is a nice touch. 100% recommend it." },
+];
 
 const PRICE = 249;
 const COMPARE = 6900;
