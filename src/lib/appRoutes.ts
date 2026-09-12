@@ -113,6 +113,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/ch-25-brg": LegacyBagRedirect,
   "/ch-25-cart": Chanel25MiniCartPage,
   "/ch-whop": Chanel25MiniWhopPage,
+  "/bga25": Chanel25MiniWhopPage,
   "/w/:slug": WhopBagPage,
   "/lv-nf-gm": LegacyBagRedirect,
   "/lv-nf-nr": LegacyBagRedirect,
