@@ -236,6 +236,7 @@ export default function AdminQuickdropPage() {
                 {field("ID do produto", "supplier_product_id", p, (n) => setProducts((l) => l.map((x) => (x.plan_id === p.plan_id ? n : x))))}
                 {field("ID da variante", "supplier_variant_id" as keyof Product, p, (n) => setProducts((l) => l.map((x) => (x.plan_id === p.plan_id ? n : x))))}
                 {field("Link do produto", "view_url", p, (n) => setProducts((l) => l.map((x) => (x.plan_id === p.plan_id ? n : x))))}
+                {field("Imagem do produto", "image_url", p, (n) => setProducts((l) => l.map((x) => (x.plan_id === p.plan_id ? n : x))))}
                 {field("Custo unitário", "quoted_price", p, (n) => setProducts((l) => l.map((x) => (x.plan_id === p.plan_id ? n : x))))}
               </div>
               <div className="flex gap-2">
@@ -258,6 +259,7 @@ export default function AdminQuickdropPage() {
               {field("ID do produto", "supplier_product_id", draft, setDraft)}
               {field("ID da variante", "supplier_variant_id" as keyof Product, draft, setDraft)}
               {field("Link do produto", "view_url", draft, setDraft, "https://...")}
+              {field("Imagem do produto", "image_url", draft, setDraft, "https://...")}
               {field("Custo unitário", "quoted_price", draft, setDraft)}
             </div>
             <Button size="sm" onClick={() => save(draft)} disabled={busy === "save"}>
