@@ -55,6 +55,7 @@ const EMPTY: Product = {
   supplier_product_id: "",
   supplier_variant_id: "",
   view_url: "",
+  image_url: "",
   quoted_price: 0,
 };
 
