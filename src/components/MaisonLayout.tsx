@@ -29,7 +29,7 @@ const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/home", to: "/home" },
   { l: "All Bags", h: "/bags", to: "/bags" },
   { l: "New In", h: "/bags", to: "/bags" },
-  { l: "Icons", h: "/w/mini-bag-25-black", to: "/w/mini-bag-25-black" },
+  { l: "Icons", h: "/w/b25-blk", to: "/w/b25-blk" },
   { l: "Tracking", h: "/tracking", to: "/tracking" },
   { l: "My Orders", h: "/account", to: "/account" },
   { l: "Contact", h: "/contact", to: "/contact" },
