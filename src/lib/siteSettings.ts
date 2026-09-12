@@ -54,5 +54,6 @@ export async function setSetting(key: string, value: unknown): Promise<boolean> 
     console.error("set_setting", key, error || (data as any)?.error);
     return false;
   }
+  clearSettingCache(key);
   return true;
 }
