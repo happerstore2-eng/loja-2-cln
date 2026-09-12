@@ -10,7 +10,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
-import { whopHrefForKey } from "@/lib/whopBags";
+import { whopHrefForKey, whiteLabelName, whiteLabelBrand } from "@/lib/whopBags";
 
 
 const EXCLUDED_BAG_KEYS = new Set([
@@ -57,7 +57,12 @@ const BagsCollectionPage = () => {
     if (!isChanelA && isChanelB) return 1;
     return a.name.localeCompare(b.name);
   }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name))
-    .map((b) => ({ ...b, href: whopHrefForKey(String(b.key)) ?? b.href }));
+    .map((b) => ({
+      ...b,
+      href: whopHrefForKey(String(b.key)) ?? b.href,
+      name: whiteLabelName(String(b.key), b.name),
+      brand: whiteLabelBrand(b.brand),
+    }));
 
 
   return (
