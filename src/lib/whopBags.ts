@@ -38,6 +38,8 @@ import kitShoe1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import kitShoe2 from "@/assets/ysl-heels/img-234.png.asset.json";
 import kitShoe3 from "@/assets/ysl-heels/img-235.png.asset.json";
 
+import { isBrandUnlocked } from "@/lib/brandUnlock";
+
 export interface WhopBag {
   /** URL slug: /w/<slug> */
   slug: string;
@@ -493,11 +495,50 @@ const DISPLAY: Record<string, { name: string; brand: string }> = {
   "saint-laurent-medium-kate-shoulder-bag": { name: "Saint Laurent Medium Kate Shoulder Bag", brand: "Saint Laurent" },
 };
 
+export const STORE_BRAND = "Panthari";
+
+const BRAND_WORDS =
+  /\b(chanel|louis\s+vuitton|lv|coach|gucci|prada|balenciaga|c[ée]line|saint\s+laurent|yves\s+saint\s+laurent|ysl|dior|herm[eè]s|fendi|loewe|bottega\s+veneta|burberry|versace|dyson|nike)\b/gi;
+
+/** True when the visitor arrived through a paid-ad link with the secret param. */
+export function storeBranded(): boolean {
+  return isBrandUnlocked();
+}
+
+/** Removes external brand words from a free-text product name. */
+export function stripBrandWords(name: string): string {
+  return name
+    .replace(BRAND_WORDS, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s·\-–|]+|[\s·\-–|]+$/g, "")
+    .trim() || "Luxury Bag";
+}
+
+const bagByKey = (key?: string): WhopBag | undefined => {
+  if (!key) return undefined;
+  const raw = key.replace(/^admin:/, "");
+  const catalogKey = KEY_ALIASES[raw] || raw;
+  return WHOP_BAGS.find((b) => b.catalogKey === catalogKey);
+};
+
+/** Product name for the storefront: branded only for unlocked ad traffic. */
+export function whiteLabelName(key: string | undefined, name: string): string {
+  if (storeBranded()) return name;
+  return bagByKey(key)?.name ?? stripBrandWords(name);
+}
+
+/** Vendor label for the storefront: Panthari unless unlocked. */
+export function whiteLabelBrand(brand?: string): string {
+  return storeBranded() ? (brand ?? STORE_BRAND) : STORE_BRAND;
+}
+
 /** Branded name shown on our storefront/checkout (Whop keeps the generic one). */
 export function bagDisplayName(bag: WhopBag): string {
+  if (!storeBranded()) return bag.name;
   return DISPLAY[bag.catalogKey]?.name ?? bag.name;
 }
 
 export function bagBrand(bag: WhopBag): string | undefined {
+  if (!storeBranded()) return STORE_BRAND;
   return DISPLAY[bag.catalogKey]?.brand;
 }
