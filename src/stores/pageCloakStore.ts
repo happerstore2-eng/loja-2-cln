@@ -25,9 +25,34 @@ function normalize(raw: unknown): PageCloak[] {
     .map((c: any) => ({ source: c.source, target: c.target, enabled: !!c.enabled }));
 }
 
+const CACHE_KEY = "page-cloaks-cache-v1";
+
+function readCache(): PageCloak[] | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = normalize(JSON.parse(raw));
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(cloaks: PageCloak[]) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cloaks));
+  } catch {
+    /* ignore */
+  }
+}
+
+const cached = typeof window !== "undefined" ? readCache() : null;
+
 export const usePageCloakStore = create<State>()((set) => ({
-  cloaks: [],
-  loaded: false,
+  // Render instantly using the last known config; the fresh value replaces it
+  // as soon as the backend answers.
+  cloaks: cached ?? [],
+  loaded: cached !== null,
 
   refresh: async () => {
     // Never let a slow/unreachable backend keep the site blank: give up after
@@ -35,9 +60,15 @@ export const usePageCloakStore = create<State>()((set) => ({
     try {
       const value = await Promise.race([
         getSetting<PageCloak[]>(SETTING_KEY),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+        new Promise<"timeout">((resolve) => setTimeout(() => resolve("timeout"), 1500)),
       ]);
-      set({ cloaks: normalize(value), loaded: true });
+      if (value === "timeout") {
+        set({ loaded: true });
+        return;
+      }
+      const next = normalize(value);
+      writeCache(next);
+      set({ cloaks: next, loaded: true });
     } catch {
       set({ cloaks: [], loaded: true });
     }
@@ -45,6 +76,7 @@ export const usePageCloakStore = create<State>()((set) => ({
 
   save: async (cloaks) => {
     set({ cloaks });
+    writeCache(cloaks);
     await setSetting(SETTING_KEY, cloaks);
   },
 }));

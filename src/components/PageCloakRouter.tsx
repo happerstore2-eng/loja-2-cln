@@ -19,7 +19,7 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refresh();
-    const t = window.setTimeout(() => setTimedOut(true), 3000);
+    const t = window.setTimeout(() => setTimedOut(true), 1200);
     return () => window.clearTimeout(t);
   }, [pathname, refresh]);
 
