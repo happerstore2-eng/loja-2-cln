@@ -363,8 +363,9 @@ const Chanel25MiniWhopPage = () => {
               </div>
             ))}
           </div>
+          )}
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-10" style={{ scrollbarWidth: "none" }}>
-            {TEXT_REVIEWS.map((r, i) => (
+            {(branded ? TEXT_REVIEWS : WHITE_REVIEWS).map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-bold">{r.name}</p>
