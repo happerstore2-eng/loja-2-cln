@@ -106,8 +106,8 @@ const Chanel25MiniWhopPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
-  const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
   const branded = useBrandUnlock();
+  const IMAGES = branded ? CHANEL_25_IMAGES["chanel-25-mini"] : WHITE_GALLERY;
   const PRODUCT_NAME = branded ? PRODUCT_NAME_BRANDED : PRODUCT_NAME_WHITE;
   const GIFT_NAME = branded ? GIFT_BRANDED : GIFT_WHITE;
   const orderRef = useRef(`CH-${Math.floor(1000 + Math.random() * 9000)}`).current;
