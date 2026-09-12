@@ -16,8 +16,30 @@ let cache: ActivePixel[] | null = null;
 let loadingPromise: Promise<ActivePixel[]> | null = null;
 const injected = new Set<string>(); // `${platform}:${pixel_id}`
 
+const SESSION_KEY = "active-pixels-v1";
+const SESSION_TTL_MS = 10 * 60_000;
+
+function readSessionCache(): ActivePixel[] | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at: number; list: ActivePixel[] };
+    if (!parsed?.at || Date.now() - parsed.at > SESSION_TTL_MS) return null;
+    return Array.isArray(parsed.list) ? parsed.list : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadActivePixels(force = false): Promise<ActivePixel[]> {
   if (!force && cache) return cache;
+  if (!force) {
+    const stored = readSessionCache();
+    if (stored) {
+      cache = stored;
+      return cache;
+    }
+  }
   if (!force && loadingPromise) return loadingPromise;
   loadingPromise = (async () => {
     const { data, error } = await supabase.rpc("list_active_pixels");
@@ -26,6 +48,11 @@ export async function loadActivePixels(force = false): Promise<ActivePixel[]> {
       return [];
     }
     cache = (data || []) as ActivePixel[];
+    try {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ at: Date.now(), list: cache }));
+    } catch {
+      /* storage unavailable — memory cache still applies */
+    }
     return cache;
   })();
   const res = await loadingPromise;
