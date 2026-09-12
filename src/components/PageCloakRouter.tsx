@@ -14,9 +14,13 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
   const loaded = usePageCloakStore((s) => s.loaded);
   const refresh = usePageCloakStore((s) => s.refresh);
   const { pathname } = useLocation();
+  // Safety net: never keep the screen blank for more than 3s.
+  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
     refresh();
+    const t = window.setTimeout(() => setTimedOut(true), 3000);
+    return () => window.clearTimeout(t);
   }, [pathname, refresh]);
 
   useEffect(() => {
