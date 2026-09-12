@@ -51,10 +51,10 @@ const BagsCollectionPage = () => {
     })),
     ...applyAdminOverrides(LUXURY_BAGS, adminBags),
   ].sort((a, b) => {
-    const isChanelA = /chanel/i.test(a.brand);
-    const isChanelB = /chanel/i.test(b.brand);
-    if (isChanelA && !isChanelB) return -1;
-    if (!isChanelA && isChanelB) return 1;
+    const isSignatureA = /mini bag 25/i.test(a.name);
+    const isSignatureB = /mini bag 25/i.test(b.name);
+    if (isSignatureA && !isSignatureB) return -1;
+    if (!isSignatureA && isSignatureB) return 1;
     return a.name.localeCompare(b.name);
   }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name))
     .map((b) => ({ ...b, href: whopHrefForKey(String(b.key)) ?? b.href }));
