@@ -5,6 +5,7 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lu
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
+import { useBrandUnlock } from "@/lib/brandUnlock";
 import { supabase } from "@/integrations/supabase/client";
 import {
   trackViewContent,
@@ -27,7 +28,10 @@ import review10 from "@/assets/chanel25black/review-10.png";
 
 const PRICE = 249;
 const COMPARE = 6900;
-const PRODUCT_NAME = "CHANEL 25 Mini Bag";
+const PRODUCT_NAME_BRANDED = "CHANEL 25 Mini Bag";
+const PRODUCT_NAME_WHITE = "Mini Bag 25 - Black";
+const GIFT_BRANDED = "CC Crystal Earrings";
+const GIFT_WHITE = "Crystal Earrings";
 
 /** Whop plan for this product. */
 const WHOP_PLAN_ID = "plan_srylKCRrb1OuP";
@@ -61,7 +65,7 @@ const faqs = [
   { q: "What are the dimensions?", a: "Mini size: approximately 18 × 18 × 9 cm (7\" × 7\" × 3.5\"). Perfect for everyday essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days, with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If you're not in love with it, send it back for a full refund." },
-  { q: "Is the free gift really included?", a: "Yes — every order today ships with a complimentary pair of CC Crystal Earrings, while supplies last." },
+  { q: "Is the free gift really included?", a: "Yes — every order today ships with a complimentary pair of Crystal Earrings, while supplies last." },
 ];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -89,6 +93,9 @@ const Chanel25MiniWhopPage = () => {
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
+  const branded = useBrandUnlock();
+  const PRODUCT_NAME = branded ? PRODUCT_NAME_BRANDED : PRODUCT_NAME_WHITE;
+  const GIFT_NAME = branded ? GIFT_BRANDED : GIFT_WHITE;
   const orderRef = useRef(`CH-${Math.floor(1000 + Math.random() * 9000)}`).current;
 
   useEffect(() => {
@@ -199,7 +206,7 @@ const Chanel25MiniWhopPage = () => {
         </div>
 
         <div className="flex flex-col">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{branded ? "CHANEL" : "PANTHARI"}</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{PRODUCT_NAME}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
@@ -222,14 +229,14 @@ const Chanel25MiniWhopPage = () => {
 
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
             <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
-              <img src={earrings} alt="Free CC Crystal Earrings" className="w-full h-full object-cover" />
+              <img src={earrings} alt={`Free ${GIFT_NAME}`} className="w-full h-full object-cover" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
                 <Gift className="w-3.5 h-3.5" />
                 <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
               </div>
-              <p className="font-serif text-base mt-0.5 leading-tight">CC Crystal Earrings</p>
+              <p className="font-serif text-base mt-0.5 leading-tight">{GIFT_NAME}</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">Complimentary with every bag — today only.</p>
             </div>
           </div>
@@ -379,7 +386,7 @@ const Chanel25MiniWhopPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— ${PRICE}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">{`Free ${GIFT_NAME} with every order, while supplies last.`}</p>
           <button
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
@@ -452,7 +459,7 @@ const Chanel25MiniWhopPage = () => {
                         <p className="text-sm font-semibold whitespace-nowrap">${PRICE}.00</p>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
-                      <p className="text-xs font-medium text-[#CFB178] mt-0.5">+ Free Gift: Chanel Earrings</p>
+                      <p className="text-xs font-medium text-[#CFB178] mt-0.5">{`+ Free Gift: ${GIFT_NAME}`}</p>
                     </div>
                   </div>
                   <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">
