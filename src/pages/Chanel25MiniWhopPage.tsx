@@ -25,6 +25,20 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import whiteMain from "@/assets/luxe-bag/main.jpg";
+import whiteDetail from "@/assets/luxe-bag/detail.jpg";
+import whiteLifestyle from "@/assets/luxe-bag/lifestyle.jpg";
+
+/** White-label gallery + reviews (no brand), shown to non-unlocked visitors. */
+const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
+const WHITE_REVIEWS = [
+  { name: "Emily R.", time: "Verified Buyer", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
+  { name: "Sophia M.", time: "Verified Buyer", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
+  { name: "Isabella G.", time: "Verified Buyer", text: "Arrived in a week, perfectly packaged. Exactly like the pictures — clean and minimalist." },
+  { name: "Chloe D.", time: "Verified Buyer", text: "I love the neutral color. Goes with every outfit, and the inside pockets are super practical." },
+  { name: "Ava L.", time: "Verified Buyer", text: "Great quality for the money. Feels sturdy but light. Would buy again in another color." },
+  { name: "Mia P.", time: "Verified Buyer", text: "Really elegant. The gold hardware is a nice touch. 100% recommend it." },
+];
 
 const PRICE = 249;
 const COMPARE = 6900;
@@ -92,8 +106,8 @@ const Chanel25MiniWhopPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
-  const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
   const branded = useBrandUnlock();
+  const IMAGES = branded ? CHANEL_25_IMAGES["chanel-25-mini"] : WHITE_GALLERY;
   const PRODUCT_NAME = branded ? PRODUCT_NAME_BRANDED : PRODUCT_NAME_WHITE;
   const GIFT_NAME = branded ? GIFT_BRANDED : GIFT_WHITE;
   const orderRef = useRef(`CH-${Math.floor(1000 + Math.random() * 9000)}`).current;
@@ -229,7 +243,13 @@ const Chanel25MiniWhopPage = () => {
 
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
             <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
-              <img src={earrings} alt={`Free ${GIFT_NAME}`} className="w-full h-full object-cover" />
+              {branded ? (
+                <img src={earrings} alt={`Free ${GIFT_NAME}`} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-neutral-100">
+                  <Gift className="w-6 h-6 text-foreground/70" />
+                </div>
+              )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
@@ -298,6 +318,7 @@ const Chanel25MiniWhopPage = () => {
         </div>
       </section>
 
+      {branded && (
       <section className="container mx-auto px-4 lg:px-8 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
           {PRESS_PHOTOS.map((src, i) => (
@@ -307,6 +328,7 @@ const Chanel25MiniWhopPage = () => {
           ))}
         </div>
       </section>
+      )}
 
       <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
@@ -328,9 +350,10 @@ const Chanel25MiniWhopPage = () => {
       <section className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{branded ? "Real Customers · Real Photos" : "Verified Buyers"}</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
           </div>
+          {branded && (
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
             {REVIEWS.map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
@@ -346,8 +369,9 @@ const Chanel25MiniWhopPage = () => {
               </div>
             ))}
           </div>
+          )}
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-10" style={{ scrollbarWidth: "none" }}>
-            {TEXT_REVIEWS.map((r, i) => (
+            {(branded ? TEXT_REVIEWS : WHITE_REVIEWS).map((r, i) => (
               <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-bold">{r.name}</p>
@@ -556,7 +580,7 @@ const Chanel25MiniWhopPage = () => {
         </div>
       )}
 
-      <WhopBagsCarousel excludeSlug="b25-blk" />
+      {branded && <WhopBagsCarousel excludeSlug="b25-blk" />}
 
       <MaisonFooter staticNav />
     </div>
