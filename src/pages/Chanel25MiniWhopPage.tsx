@@ -243,7 +243,13 @@ const Chanel25MiniWhopPage = () => {
 
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
             <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
-              <img src={earrings} alt={`Free ${GIFT_NAME}`} className="w-full h-full object-cover" />
+              {branded ? (
+                <img src={earrings} alt={`Free ${GIFT_NAME}`} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-neutral-100">
+                  <Gift className="w-6 h-6 text-foreground/70" />
+                </div>
+              )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
