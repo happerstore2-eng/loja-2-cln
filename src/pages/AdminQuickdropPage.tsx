@@ -16,6 +16,7 @@ type Product = {
   supplier_product_id: string;
   supplier_variant_id: string | null;
   view_url: string;
+  image_url: string;
   quoted_price: number;
 };
 
