@@ -139,19 +139,23 @@ export async function buildLuxuryCheckoutUrl(
 ): Promise<string> {
   let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
+  const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
   const suffixed = variantKey ? `${productKey}:${variantKey}` : null;
   const suffixedLegacy = variantKey ? `${legacyKey}:${variantKey}` : null;
+  const suffixedAdmin = variantKey ? `${adminKey}:${variantKey}` : null;
   const pick = (c: ActiveConfig) =>
     (suffixed && c.variants[suffixed]) ||
     (suffixedLegacy && c.variants[suffixedLegacy]) ||
+    (suffixedAdmin && c.variants[suffixedAdmin]) ||
     c.variants[productKey] ||
-    c.variants[legacyKey];
+    c.variants[legacyKey] ||
+    c.variants[adminKey];
 
   let variantId = pick(cfg);
 
   // The active store may not carry this exact size/product — use one that does.
   if (!variantId) {
-    for (const k of [suffixed, suffixedLegacy, productKey, legacyKey].filter(Boolean) as string[]) {
+    for (const k of [suffixed, suffixedLegacy, suffixedAdmin, productKey, legacyKey, adminKey].filter(Boolean) as string[]) {
       const alt = await getConfigForVariant(k);
       if (alt) {
         cfg = alt;
@@ -196,10 +200,13 @@ export async function buildLuxuryMultiCheckoutUrl(
   const cfg = await getActiveLuxuryConfig();
   const resolve = async (key: string): Promise<string | undefined> => {
     const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
+    const admin = key.startsWith('admin:') ? key : `admin:${key}`;
     return (
       cfg.variants[key] ||
       cfg.variants[legacy] ||
+      cfg.variants[admin] ||
       (await getConfigForVariant(key))?.variants?.[key] ||
+      (await getConfigForVariant(admin))?.variants?.[admin] ||
       FALLBACK.variants[key] ||
       FALLBACK.variants[legacy]
     );
