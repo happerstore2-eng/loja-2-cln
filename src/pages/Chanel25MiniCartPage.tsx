@@ -20,6 +20,7 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 const IMAGES = [bagMain.url, bag2, bag1, bag4];
 
@@ -106,7 +107,7 @@ const Chanel25MiniCartPage = () => {
     setRedirecting(true);
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
     const url = await buildLuxuryCheckoutUrl("chanel-25-mini-kit", qty, displayCurrency, countryCode);
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
 

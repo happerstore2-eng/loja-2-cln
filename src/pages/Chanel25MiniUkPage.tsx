@@ -17,6 +17,7 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Fixed price for this page (United Kingdom · GBP). */
 const PRICE_EUR = 229;
@@ -99,7 +100,7 @@ const Chanel25MiniUkPage = () => {
   const handleBuy = async () => {
     setRedirecting(true);
     const url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty, "GBP", "GB");
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
   return (

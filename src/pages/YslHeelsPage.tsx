@@ -15,6 +15,7 @@ import review1 from "@/assets/ysl-heels/reviews/rev-237.png.asset.json";
 import review2 from "@/assets/ysl-heels/reviews/rev-238.png.asset.json";
 import review3 from "@/assets/ysl-heels/reviews/rev-239.png.asset.json";
 import review4 from "@/assets/ysl-heels/reviews/rev-240.png.asset.json";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 const PRICE_USD = 190;
 const COMPARE_USD = 3900;
@@ -107,7 +108,7 @@ const YslHeelsPage = () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
     const sizeKey = size.replace(/\s+/g, "");
     const url = await buildLuxuryCheckoutUrl("ysl-heels", qty, displayCurrency, countryCode, sizeKey);
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
   return (

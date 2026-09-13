@@ -35,6 +35,7 @@ import bw3 from "@/assets/cloudmax-uk/blackwhite-3.avif.asset.json";
 import bw4 from "@/assets/cloudmax-uk/blackwhite-4.avif.asset.json";
 import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 
 
@@ -301,7 +302,7 @@ const CloudMaxPage = () => {
         locale: "en-GB",
       });
       if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      window.location.href = `https://${first.domain}/cart/${lines.join(",")}?${params.toString()}`;
+      navigateSameTab(`https://${first.domain}/cart/${lines.join(",")}?${params.toString()}`);
     } catch {
       setLoading(false);
     }

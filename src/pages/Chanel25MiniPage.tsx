@@ -21,6 +21,7 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 
 
@@ -142,7 +143,7 @@ const Chanel25MiniPage = () => {
       qty > 1
         ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, countryCode)
         : await buildLuxuryCheckoutUrl(productKey(color), qty, displayCurrency, countryCode);
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
   return (

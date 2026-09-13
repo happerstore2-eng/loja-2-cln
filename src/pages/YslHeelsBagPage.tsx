@@ -12,6 +12,7 @@ import review1 from "@/assets/ysl-heels-bag/reviews/review-1.png.asset.json";
 import review2 from "@/assets/ysl-heels-bag/reviews/review-2.png.asset.json";
 import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
 import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 const PRICE_USD = 289;
 const COMPARE_USD = 4900;
@@ -103,7 +104,7 @@ const YslHeelsBagPage = () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
     const sizeKey = size.replace(/\s+/g, ""); // "EU 37" -> "EU37"
     const url = await buildLuxuryCheckoutUrl("ysl-heels-bag", qty, displayCurrency, countryCode, sizeKey);
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
   return (

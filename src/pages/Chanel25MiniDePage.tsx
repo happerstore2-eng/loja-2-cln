@@ -18,6 +18,7 @@ import review7 from "@/assets/chanel25black/review-7.png";
 import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Fester Preis dieser Seite (Deutschland / Eurozone). */
 const PRICE_EUR = 190;
@@ -102,7 +103,7 @@ const Chanel25MiniDePage = () => {
     setRedirecting(true);
     const countryCode = localeCountry || "DE";
     const url = await buildLuxuryCheckoutUrl(CHECKOUT_KEY, qty, "EUR", countryCode);
-    window.location.href = url;
+    navigateSameTab(url);
   };
 
   return (
