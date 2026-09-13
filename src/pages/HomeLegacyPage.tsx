@@ -11,7 +11,7 @@ import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
-import { whopHrefForKey, whiteLabelName, whiteLabelBrand, storeBranded } from "@/lib/whopBags";
+
 
 
 
@@ -78,7 +78,8 @@ const CheckoutButton = ({
   label?: string;
 }) => {
   const navigate = useNavigate();
-  const target = whopHrefForKey(productKey) ?? href ?? "/";
+  const target = href ?? "/";
+  void productKey;
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -91,6 +92,36 @@ const CheckoutButton = ({
     >
       <Lock className="w-3.5 h-3.5" />
       {label}
+    </button>
+  );
+};
+
+/* ============================ ADD TO CART BUTTON ============================ */
+const AddToCartButton = ({
+  bag,
+  className = "",
+}: {
+  bag: { key: LuxuryProductKey; name: string; image: string; price: number; compare: number };
+  className?: string;
+}) => {
+  const addItem = useLuxuryCart((s) => s.addItem);
+  return (
+    <button
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        addItem({
+          key: bag.key,
+          name: bag.name,
+          image: bag.image,
+          price: bag.price,
+          compare: bag.compare,
+        });
+      }}
+      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition ${className}`}
+    >
+      <ShoppingBag className="w-3.5 h-3.5" />
+      Add to Cart
     </button>
   );
 };
@@ -183,12 +214,7 @@ const Index = () => {
     })),
     ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)),
   ]
-    .map((b) => ({
-      ...b,
-      href: whopHrefForKey(b.key) ?? b.href,
-      name: whiteLabelName(String(b.key), b.name),
-      brand: whiteLabelBrand(b.brand),
-    }))
+    .map((b) => ({ ...b }))
     .filter((b, i, arr) => {
       const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       return arr.findIndex((o) => norm(o.name) === norm(b.name)) === i;
@@ -222,7 +248,7 @@ const Index = () => {
 
 
         {/* LUXURY BRANDS MARQUEE */}
-        {storeBranded() && <LuxuryBrandsMarquee />}
+        <LuxuryBrandsMarquee />
 
 
 
@@ -257,7 +283,11 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
+                {String(b.key).includes("chanel-25-mini") ? (
+                  <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
+                ) : (
+                  <AddToCartButton bag={b} className="w-full mt-auto" />
+                )}
               </div>
             ))}
           </div>
