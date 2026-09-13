@@ -320,8 +320,11 @@ export default function AdminCheckoutsPage() {
               <div className="space-y-2">
                 <Label className="text-sm font-semibold">Variant IDs por produto</Label>
                 {productKeys.map((p) => (
-                  <div key={p.key} className="grid grid-cols-[200px_1fr] gap-3 items-center">
-                    <span className="text-sm">{p.label}</span>
+                  <div key={p.key} className="grid grid-cols-[240px_1fr] gap-3 items-center">
+                    <span className="text-sm flex items-center gap-2">
+                      <ProductThumb src={p.image} label={p.label} />
+                      <span className="leading-tight">{p.label}</span>
+                    </span>
                     <Input
                       value={(editing.variants as any)?.[p.key] || ''}
                       onChange={(e) => setEditing({
