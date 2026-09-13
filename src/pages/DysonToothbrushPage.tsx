@@ -263,6 +263,7 @@ export default function DysonToothbrushPage() {
 
   const checkout = () => {
     setError(null);
+    setSummaryOpen(false);
     setFormOpen(true);
     trackAddToCart({
       value: total,

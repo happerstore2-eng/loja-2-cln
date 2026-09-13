@@ -128,6 +128,7 @@ const Chanel25MiniWhopPage = () => {
 
   const checkout = () => {
     setError(null);
+    setSummaryOpen(false);
     setFormOpen(true);
     trackAddToCart({ value: PRICE, currency: "USD", contentName: PRODUCT_NAME, contentId: WHOP_PLAN_ID, quantity: 1 });
     trackInitiateCheckout({ value: PRICE, currency: "USD", numItems: 1, contentIds: [WHOP_PLAN_ID] });

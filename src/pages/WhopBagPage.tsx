@@ -164,6 +164,7 @@ const WhopBagPage = () => {
       });
       return;
     }
+    setSummaryOpen(false);
     setFormOpen(true);
     trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: planId ?? bag.slug, quantity: 1 });
     trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [planId ?? bag.slug] });
