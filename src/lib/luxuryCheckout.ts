@@ -27,9 +27,9 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
   { key: 'coach-tabby-26-brown', label: 'Coach Tabby 26 + Cherry Keychain Gift' },
   { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
-  { key: 'ysl-heels', label: 'YSL Heels (somente sapato)' },
+  { key: 'ysl-heels', label: 'YSL Heels (shoes only)' },
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
-  { key: GIFT_KEY, label: '🎁 Brinde exclusivo (2+ bolsas)' },
+  { key: GIFT_KEY, label: '🎁 Exclusive Free Gift (2+ bags)' },
 ];
 
 
