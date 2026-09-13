@@ -33,8 +33,6 @@ project_id = "qxbdvukdezmcsonsstre"
     verify_jwt = false
   [functions.whop-orders-admin]
     verify_jwt = false
-  [functions.quickdrop-admin]
-    verify_jwt = false
 
 
 
