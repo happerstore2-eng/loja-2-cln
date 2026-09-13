@@ -140,14 +140,6 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
     }
   }
 
-  // Envia o pedido para o fornecedor (Quickdrop) uma única vez.
-  if (!existing?.quickdrop_order_no) {
-    try {
-      await forwardOrderToQuickdrop(sb, o.paymentId);
-    } catch (e) {
-      console.error("quickdrop forward failed:", (e as Error).message);
-    }
-  }
 
   if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
 
