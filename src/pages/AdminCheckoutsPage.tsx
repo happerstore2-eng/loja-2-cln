@@ -68,8 +68,12 @@ export default function AdminCheckoutsPage() {
       body: { action: 'list' },
       headers: { 'x-admin-password': password },
     }).then(({ data }) => {
-      const products = ((data as any)?.products || []) as { handle: string; title: string }[];
-      setAdminKeys(products.map((p) => ({ key: `admin:${p.handle}`, label: `${p.title} (admin)` })));
+      const products = ((data as any)?.products || []) as { handle: string; title: string; images?: string[] }[];
+      setAdminKeys(products.map((p) => ({
+        key: `admin:${p.handle}`,
+        label: `${p.title} (admin)`,
+        image: Array.isArray(p.images) ? p.images[0] : undefined,
+      })));
     }).catch(() => {});
   }, [password]);
 
