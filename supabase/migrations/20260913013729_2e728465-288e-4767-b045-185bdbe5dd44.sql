@@ -1,0 +1,1 @@
+ALTER TABLE public.product_costs ADD COLUMN IF NOT EXISTS image_url text;
