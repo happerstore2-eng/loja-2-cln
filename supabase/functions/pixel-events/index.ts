@@ -36,21 +36,28 @@ Deno.serve(async (req) => {
     return json({ error: "pixel_id, platform, event_name required" }, 400);
   }
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const cacheKey = `${platform}:${pixel_id}`;
+  let row = readPixelCache(cacheKey);
 
-  const { data: rows, error } = await supabase
-    .from("pixel_configs")
-    .select("api_token, enabled")
-    .eq("pixel_id", pixel_id)
-    .eq("platform", platform)
-    .limit(1);
+  if (!row) {
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
 
-  if (error) return json({ error: error.message }, 500);
-  const row = rows?.[0];
-  if (!row || !row.enabled) return json({ skipped: "pixel disabled or not found" }, 200);
+    const { data: rows, error } = await supabase
+      .from("pixel_configs")
+      .select("api_token, enabled")
+      .eq("pixel_id", pixel_id)
+      .eq("platform", platform)
+      .limit(1);
+
+    if (error) return json({ error: error.message }, 500);
+    row = (rows?.[0] as PixelRow) ?? { enabled: false, api_token: null };
+    writePixelCache(cacheKey, row);
+  }
+
+  if (!row.enabled) return json({ skipped: "pixel disabled or not found" }, 200);
   if (!row.api_token) return json({ skipped: "no api token configured" }, 200);
 
   try {
