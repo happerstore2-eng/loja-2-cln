@@ -66,13 +66,18 @@ export const LuxuryCartDrawer = () => {
     try {
       const cfg = await getActiveLuxuryConfig();
       const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      const parts = items
-        .map((i) => {
-          const legacyKey = i.key.startsWith('admin:') ? i.key.slice('admin:'.length) : i.key;
-          const vid = cfg.variants[i.key] || cfg.variants[legacyKey];
-          return vid ? `${vid}:${i.qty}` : null;
-        })
-        .filter(Boolean);
+      const parts: string[] = [];
+      for (const item of items) {
+        const legacyKey = item.key.startsWith('admin:') ? item.key.slice('admin:'.length) : item.key;
+        const adminKey = item.key.startsWith('admin:') ? item.key : `admin:${item.key}`;
+        const variantId =
+          cfg.variants[item.key] ||
+          cfg.variants[legacyKey] ||
+          cfg.variants[adminKey] ||
+          (await getConfigForVariant(item.key))?.variants?.[item.key] ||
+          (await getConfigForVariant(adminKey))?.variants?.[adminKey];
+        if (variantId) parts.push(`${variantId}:${item.qty}`);
+      }
       if (parts.length === 0) {
         setLoading(false);
         return;
