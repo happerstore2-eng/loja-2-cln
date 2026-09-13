@@ -45,6 +45,7 @@ import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
+import CoachTabby26Page from "@/pages/CoachTabby26Page.tsx";
 import LegacyBagRedirect from "@/pages/LegacyBagRedirect.tsx";
 import ChanelSneakersPage from "@/pages/ChanelSneakersPage.tsx";
 import VomeroPage from "@/pages/VomeroPage.tsx";
@@ -123,6 +124,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/lv-nf-nr": LvNeverfullNoirPage,
   "/lv-blg": LvBoulognePage,
   "/co-tb-20": CoachTabbyPage,
+  "/co-tb-26": CoachTabby26Page,
   "/chanel-sneakers": ChanelSneakersPage,
   "/vomero": VomeroPage,
   "/vomero-co": VomeroColPage,
