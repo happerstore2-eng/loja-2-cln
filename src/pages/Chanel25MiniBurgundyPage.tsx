@@ -9,7 +9,8 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-r
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import bagMainAsset from "@/assets/chanel25burgundy/bag-main.png.asset.json";
 import bag2Asset from "@/assets/chanel25burgundy/bag-2.png.asset.json";
@@ -105,15 +106,14 @@ const Chanel25MiniBurgundyPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addToLuxuryCart = useLuxuryCart((st) => st.addItem);
-  const handleBuy = () => {
+  const handleBuy = async () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
-    for (const k of keys) {
-      const productKey = CHANEL_25_KIT_KEYS[k] ?? k;
-      const bag = LUXURY_BAGS.find((b) => b.key === productKey) ?? LUXURY_BAGS.find((b) => b.key === k);
-      if (!bag) continue;
-      addToLuxuryCart({ key: productKey, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
-    }
+    const items = keys.map((k) => ({ key: CHANEL_25_KIT_KEYS[k] ?? k, qty: 1 }));
+    const url =
+      items.length > 1
+        ? await buildLuxuryMultiCheckoutUrl(items, displayCurrency, "US")
+        : await buildLuxuryCheckoutUrl(items[0].key, 1, displayCurrency, "US");
+    navigateSameTab(url);
   };
 
   return (
@@ -178,7 +178,7 @@ const Chanel25MiniBurgundyPage = () => {
             onClick={handleBuy}
             className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
+            <Lock className="w-4 h-4" /> SECURE CHECKOUT — {totalLabel}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -296,7 +296,7 @@ const Chanel25MiniBurgundyPage = () => {
               onClick={handleBuy}
               className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
+              <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
             </button>
           </div>
         </div>
