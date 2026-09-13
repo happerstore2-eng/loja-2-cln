@@ -1,6 +1,5 @@
 // Shared helpers for Whop order records + transactional emails.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { forwardOrderToQuickdrop } from "./quickdrop.ts";
 import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
 import { sendTemplateEmail } from "./transactional-email-templates/send-email.ts";
 
