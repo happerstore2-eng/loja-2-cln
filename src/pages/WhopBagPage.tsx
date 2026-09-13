@@ -10,6 +10,8 @@ import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
 import { useBrandUnlock } from "@/lib/brandUnlock";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
+import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
@@ -154,8 +156,22 @@ const WhopBagPage = () => {
     { q: "Is my payment secure?", a: "Yes. Payment is processed on an encrypted, PCI-compliant checkout. We never see your card details." },
   ];
 
-  const checkout = () => {
+  const checkout = async () => {
     setError(null);
+    if (isTabby26) {
+      setLoading(true);
+      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: bag.catalogKey, quantity: 1 });
+      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [bag.catalogKey] });
+      try {
+        const checkoutUrl = await buildLuxuryCheckoutUrl(bag.catalogKey, 1, "USD", "US");
+        navigateSameTab(checkoutUrl);
+      } catch (checkoutError) {
+        console.error(checkoutError);
+        setError("We couldn't open checkout. Please try again.");
+        setLoading(false);
+      }
+      return;
+    }
     if (!planId) {
       addToLuxuryCart({
         key: bag.catalogKey,
