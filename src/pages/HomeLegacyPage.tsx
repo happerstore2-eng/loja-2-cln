@@ -290,6 +290,49 @@ const Index = () => {
         </section>
 
 
+        {/* KIT OFFER — CHANEL 25 MINI + EARRINGS */}
+        <section id="kit-offer" className="container mx-auto px-6 lg:px-10 pb-16">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-10 items-center bg-neutral-50 rounded-3xl overflow-hidden">
+            <div className={`aspect-square md:aspect-auto md:h-full ${BAG_SURFACE} flex items-center justify-center`}>
+              <img
+                src={chanelKitBag.url}
+                alt="Chanel 25 Mini with free crystal earrings kit"
+                loading="lazy"
+                className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`}
+              />
+            </div>
+            <div className="p-6 md:p-10">
+              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Limited Kit</p>
+              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
+                Chanel 25 Mini + Crystal Earrings
+              </h2>
+              <p className="text-sm text-neutral-600 mb-5 max-w-md">
+                Our most requested piece, delivered with a pair of crystal earrings as an exclusive gift — included at no extra cost.
+              </p>
+              <div className="flex items-center gap-2 text-[11px] text-neutral-600 mb-5">
+                <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Earrings included free with this kit.</span>
+              </div>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-2xl font-medium">{fmt(249)}</span>
+                <span className="text-neutral-400 line-through text-sm">{fmt(6900)}</span>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <AddToCartButton
+                  bag={{ key: "chanel-25-mini-kit" as LuxuryProductKey, name: "Chanel 25 Mini · Black + Earrings (Kit)", image: chanelKitBag.url, price: 249, compare: 6900 }}
+                  className="sm:w-auto px-8"
+                />
+                <Link
+                  to="/ch-25-cart"
+                  className="inline-flex items-center justify-center gap-2 border border-black text-black text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-black hover:text-white transition"
+                >
+                  View Details <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* SPLIT — craft */}
         <section id="craft">
           <Link to="/ch-25-cart" className="block w-full cursor-pointer">
