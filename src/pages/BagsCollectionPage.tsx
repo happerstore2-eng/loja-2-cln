@@ -114,35 +114,22 @@ const BagsCollectionPage = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                {String(b.key).includes("chanel-25-mini") ? (
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate(b.href);
-                    }}
-                    className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                    Secure Checkout
-                  </button>
-                ) : (
-                  <button
-                    onClick={(e) => {
-                      e.preventDefault();
-                      addItem({
-                        key: b.key,
-                        name: b.name,
-                        image: b.image,
-                        price: b.price,
-                        compare: b.compare,
-                      });
-                    }}
-                    className="bg-black text-white hover:bg-neutral-800 w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
-                  >
-                    <ShoppingBag className="w-3.5 h-3.5" />
-                    Add to Cart
-                  </button>
-                )}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    addItem({
+                      key: b.key,
+                      name: b.name,
+                      image: b.image,
+                      price: b.price,
+                      compare: b.compare,
+                    });
+                  }}
+                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  Add to Cart
+                </button>
               </div>
             ))}
           </div>

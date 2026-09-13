@@ -82,7 +82,7 @@ export type AppRoute = AppRouteMeta & {
 };
 
 const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], ComponentType> = {
-  "/": Index,
+  "/": HomeLegacyPage,
   "/home": HomeLegacyPage,
   "/product/:handle": ProductPage,
   "/policies/:slug": PolicyPage,

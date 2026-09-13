@@ -118,7 +118,7 @@ const AddToCartButton = ({
           compare: bag.compare,
         });
       }}
-      className={`inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-neutral-800 transition ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
     >
       <ShoppingBag className="w-3.5 h-3.5" />
       Add to Cart
@@ -283,11 +283,7 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                {String(b.key).includes("chanel-25-mini") ? (
-                  <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
-                ) : (
-                  <AddToCartButton bag={b} className="w-full mt-auto" />
-                )}
+                <AddToCartButton bag={b} className="w-full mt-auto" />
               </div>
             ))}
           </div>
