@@ -331,6 +331,48 @@ const Index = () => {
               </div>
             </div>
           </div>
+
+          <div className="mt-6 lg:mt-10 grid md:grid-cols-2 gap-6 lg:gap-10 items-center bg-neutral-50 rounded-3xl overflow-hidden">
+            <div className={`aspect-square md:aspect-auto md:h-full ${BAG_SURFACE} flex items-center justify-center md:order-2`}>
+              <img
+                src={tabby26Main.url}
+                alt="Coach Tabby 26 with free cherry keychain gift"
+                loading="lazy"
+                className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`}
+              />
+            </div>
+            <div className="p-6 md:p-10 md:order-1">
+              <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Limited Kit</p>
+              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
+                Coach Tabby 26 + Cherry Keychain Gift
+              </h2>
+              <p className="text-sm text-neutral-600 mb-5 max-w-md">
+                Taupe-brown pebbled leather with a sculpted turn-lock closure, delivered with an exclusive cherry leather keychain as a gift.
+              </p>
+              <div className="flex items-center gap-2 text-[11px] text-neutral-600 mb-5">
+                <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span>Cherry keychain included free with this kit.</span>
+              </div>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-2xl font-medium">{fmt(190)}</span>
+                <span className="text-neutral-400 line-through text-sm">{fmt(690)}</span>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  to="/w/sh-26-brn"
+                  className="inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-neutral-800 transition"
+                >
+                  Secure Checkout
+                </Link>
+                <Link
+                  to="/w/sh-26-brn"
+                  className="inline-flex items-center justify-center gap-2 border border-black text-black text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-black hover:text-white transition"
+                >
+                  View Details <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* SPLIT — craft */}
