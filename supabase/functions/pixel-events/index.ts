@@ -18,6 +18,24 @@ type Body = {
   test_event_code?: string;
 };
 
+type PixelRow = { enabled: boolean; api_token: string | null };
+
+// In-memory cache so high-volume tracking calls don't hit the database on every event.
+const PIXEL_TTL_MS = 60_000;
+const pixelCache = new Map<string, { at: number; row: PixelRow }>();
+
+function readPixelCache(key: string): PixelRow | null {
+  const hit = pixelCache.get(key);
+  if (!hit || Date.now() - hit.at > PIXEL_TTL_MS) return null;
+  return hit.row;
+}
+
+function writePixelCache(key: string, row: PixelRow) {
+  pixelCache.set(key, { at: Date.now(), row });
+}
+
+
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
