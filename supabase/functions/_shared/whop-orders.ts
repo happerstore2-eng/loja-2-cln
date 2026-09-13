@@ -1,6 +1,5 @@
 // Shared helpers for Whop order records + transactional emails.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { forwardOrderToQuickdrop } from "./quickdrop.ts";
 import { PLAN_PRODUCT_INFO, productInfoForPlan } from "./whop-products.ts";
 import { sendTemplateEmail } from "./transactional-email-templates/send-email.ts";
 
@@ -107,7 +106,7 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
+    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
 
@@ -140,14 +139,6 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
     }
   }
 
-  // Envia o pedido para o fornecedor (Quickdrop) uma única vez.
-  if (!existing?.quickdrop_order_no) {
-    try {
-      await forwardOrderToQuickdrop(sb, o.paymentId);
-    } catch (e) {
-      console.error("quickdrop forward failed:", (e as Error).message);
-    }
-  }
 
   if (existing?.confirmation_sent_at || !o.email) return { orderNumber, emailed: false };
 
