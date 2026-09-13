@@ -6,6 +6,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { fetchAdminProductsAll } from "@/lib/adminProducts";
+
+/** Produtos de calçado esportivo não fazem mais parte do catálogo — ocultos da lista. */
+const SNEAKER_RX = /(sneaker|t[êe]nis|zapatilla|shoe|chonta|vomero|cloud\s*6|cloudrunner|cloudsurfer|air\s*force|dunk|samba|gazelle|pegasus|v2k|shox)/i;
+
+const isSneaker = (row: any) =>
+  SNEAKER_RX.test(String(row?.product_title || row?.name || ""));
 
 const PWD_KEY = "orders-admin-pwd";
 
@@ -27,18 +34,38 @@ export default function AdminCostsPage() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ product_id: "", product_title: "", cost: "" });
   const [edits, setEdits] = useState<Record<string, string>>({});
+  const [images, setImages] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     if (!pwd) return;
     setLoading(true);
     try {
       const r = await call(pwd, { action: "list_costs" });
-      setRows(r.costs || []);
+      setRows((r.costs || []).filter((c: any) => !isSneaker(c)));
     } catch (e: any) { toast.error(e.message); }
     finally { setLoading(false); }
   }, [pwd]);
 
   useEffect(() => { load(); }, [load]);
+
+  // Foto de cada produto: casa pelo handle (admin:<handle>) ou pelo título.
+  useEffect(() => {
+    fetchAdminProductsAll().then((list) => {
+      const map: Record<string, string> = {};
+      for (const p of list) {
+        const img = p.images?.[0];
+        if (!img) continue;
+        map[`admin:${p.handle}`] = img;
+        map[p.title.trim().toLowerCase()] = img;
+      }
+      setImages(map);
+    });
+  }, []);
+
+  const imageFor = (row: any) =>
+    images[String(row.product_id || "")] ||
+    images[String(row.product_title || row.name || "").trim().toLowerCase()] ||
+    "";
 
   const save = async () => {
     if (!form.product_id && !form.product_title) return toast.error("Informe o produto");
@@ -155,7 +182,17 @@ export default function AdminCostsPage() {
                 const val = edits[key] != null ? edits[key] : String(c.cost ?? "");
                 return (
                   <tr key={key} className="border-b border-border/50">
-                    <td className="px-3 py-2">{c.product_title || c.name || "—"}</td>
+                    <td className="px-3 py-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className="w-9 h-9 rounded bg-muted overflow-hidden shrink-0">
+                          {imageFor(c) ? (
+                            <img src={imageFor(c)} alt={c.product_title || c.name || ""} loading="lazy"
+                              className="w-full h-full object-cover" />
+                          ) : null}
+                        </div>
+                        <span className="truncate">{c.product_title || c.name || "—"}</span>
+                      </div>
+                    </td>
                     <td className="px-3 py-2 font-mono text-[10px] text-muted-foreground">{key}</td>
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-1 justify-end">
