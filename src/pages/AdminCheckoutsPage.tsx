@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
+import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
 import { supabase } from '@/integrations/supabase/client';
@@ -22,6 +23,34 @@ type Config = {
 };
 
 const PASSWORD_KEY = 'checkout-admin-pwd';
+
+/** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
+function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (adminImages[key]) return adminImages[key];
+  const handle = key.replace(/^admin:/, '');
+  if (adminImages[`admin:${handle}`]) return adminImages[`admin:${handle}`];
+  const base = handle.split(':')[0];
+  const exact = LUXURY_BAGS.find((b) => b.key === base);
+  if (exact) return exact.image;
+  const partial = LUXURY_BAGS
+    .filter((b) => base.startsWith(b.key) || b.key.startsWith(base))
+    .sort((a, b) => b.key.length - a.key.length)[0];
+  return partial?.image;
+}
+
+function ProductThumb({ src, label }: { src?: string; label: string }) {
+  if (!src) {
+    return <div className="w-10 h-10 rounded bg-muted shrink-0" aria-hidden />;
+  }
+  return (
+    <img
+      src={src}
+      alt={label}
+      loading="lazy"
+      className="w-10 h-10 rounded object-contain bg-muted shrink-0"
+    />
+  );
+}
 
 async function callAdmin(password: string, body: Record<string, unknown>) {
   const { data, error } = await supabase.functions.invoke('checkout-admin', {
@@ -40,39 +69,27 @@ export default function AdminCheckoutsPage() {
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
-  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
+  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string }[]>([]);
+  const adminImages = Object.fromEntries(adminKeys.map((p) => [p.key, p.image || '']));
   const YSL_SIZES = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'];
   const YSL_SIZE_KEYS = [
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels:${s}`, label: `YSL Heels (só sapato) · ${s}` })),
   ];
-  // Cloud Max UK (landing /cloud-max) — variant IDs por cor + tamanho UK
-  const CLOUDMAX_UK_SIZES = ['UK4', 'UK4.5', 'UK5', 'UK5.5', 'UK6', 'UK6.5', 'UK7', 'UK7.5', 'UK8', 'UK8.5', 'UK9', 'UK10'];
-  const CLOUDMAX_COLORS = [
-    { key: 'cloudmax-uk-white', label: 'Cloud Max UK · Pure White' },
-    { key: 'cloudmax-uk-pink', label: 'Cloud Max UK · Blush Pink' },
-    { key: 'cloudmax-uk-black', label: 'Cloud Max UK · Stealth Black' },
-    { key: 'cloudmax-uk-black-white', label: 'Cloud Max UK · Black / White' },
-  ];
-  const CLOUDMAX_SIZE_KEYS = CLOUDMAX_COLORS.flatMap((c) =>
-    CLOUDMAX_UK_SIZES.map((s) => ({ key: `${c.key}:${s}`, label: `${c.label} · ${s}` })),
-  );
   // Bolsas estáticas já têm chave própria (ex.: `lv-neverfull-gm`). Ao cadastrá-las
   // em admin_products elas voltavam como `admin:lv-neverfull-gm`, duplicando o campo.
   const existingKeys = new Set([
     ...LUXURY_PRODUCT_KEYS.map((p) => p.key),
     ...YSL_SIZE_KEYS.map((p) => p.key),
-    ...CLOUDMAX_SIZE_KEYS.map((p) => p.key),
   ]);
   const productKeys = [
     ...LUXURY_PRODUCT_KEYS,
     ...YSL_SIZE_KEYS,
-    ...CLOUDMAX_SIZE_KEYS,
     ...adminKeys.filter((p) => {
       const handle = p.key.replace(/^admin:/, '');
       return !existingKeys.has(handle) && !existingKeys.has(p.key);
     }),
-  ];
+  ].map((p) => ({ ...p, image: imageForKey(p.key, adminImages) }));
 
 
   useEffect(() => {
@@ -80,8 +97,12 @@ export default function AdminCheckoutsPage() {
       body: { action: 'list' },
       headers: { 'x-admin-password': password },
     }).then(({ data }) => {
-      const products = ((data as any)?.products || []) as { handle: string; title: string }[];
-      setAdminKeys(products.map((p) => ({ key: `admin:${p.handle}`, label: `${p.title} (admin)` })));
+      const products = ((data as any)?.products || []) as { handle: string; title: string; images?: string[] }[];
+      setAdminKeys(products.map((p) => ({
+        key: `admin:${p.handle}`,
+        label: `${p.title} (admin)`,
+        image: Array.isArray(p.images) ? p.images[0] : undefined,
+      })));
     }).catch(() => {});
   }, [password]);
 
@@ -300,8 +321,11 @@ export default function AdminCheckoutsPage() {
               <div className="space-y-2">
                 <Label className="text-sm font-semibold">Variant IDs por produto</Label>
                 {productKeys.map((p) => (
-                  <div key={p.key} className="grid grid-cols-[200px_1fr] gap-3 items-center">
-                    <span className="text-sm">{p.label}</span>
+                  <div key={p.key} className="grid grid-cols-[240px_1fr] gap-3 items-center">
+                    <span className="text-sm flex items-center gap-2">
+                      <ProductThumb src={p.image} label={p.label} />
+                      <span className="leading-tight">{p.label}</span>
+                    </span>
                     <Input
                       value={(editing.variants as any)?.[p.key] || ''}
                       onChange={(e) => setEditing({
@@ -336,7 +360,8 @@ export default function AdminCheckoutsPage() {
                   <p className="text-sm text-muted-foreground">{c.domain}</p>
                   <div className="text-xs mt-2 space-y-0.5">
                     {productKeys.map(p => (
-                      <div key={p.key}>
+                      <div key={p.key} className="flex items-center gap-2">
+                        <ProductThumb src={p.image} label={p.label} />
                         <span className="text-muted-foreground">{p.label}:</span>{' '}
                         <span className="font-mono">{c.variants?.[p.key] || '—'}</span>
                       </div>
