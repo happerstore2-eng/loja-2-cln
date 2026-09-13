@@ -18,6 +18,24 @@ type Body = {
   test_event_code?: string;
 };
 
+type PixelRow = { enabled: boolean; api_token: string | null };
+
+// In-memory cache so high-volume tracking calls don't hit the database on every event.
+const PIXEL_TTL_MS = 60_000;
+const pixelCache = new Map<string, { at: number; row: PixelRow }>();
+
+function readPixelCache(key: string): PixelRow | null {
+  const hit = pixelCache.get(key);
+  if (!hit || Date.now() - hit.at > PIXEL_TTL_MS) return null;
+  return hit.row;
+}
+
+function writePixelCache(key: string, row: PixelRow) {
+  pixelCache.set(key, { at: Date.now(), row });
+}
+
+
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
@@ -36,21 +54,28 @@ Deno.serve(async (req) => {
     return json({ error: "pixel_id, platform, event_name required" }, 400);
   }
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const cacheKey = `${platform}:${pixel_id}`;
+  let row = readPixelCache(cacheKey);
 
-  const { data: rows, error } = await supabase
-    .from("pixel_configs")
-    .select("api_token, enabled")
-    .eq("pixel_id", pixel_id)
-    .eq("platform", platform)
-    .limit(1);
+  if (!row) {
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
 
-  if (error) return json({ error: error.message }, 500);
-  const row = rows?.[0];
-  if (!row || !row.enabled) return json({ skipped: "pixel disabled or not found" }, 200);
+    const { data: rows, error } = await supabase
+      .from("pixel_configs")
+      .select("api_token, enabled")
+      .eq("pixel_id", pixel_id)
+      .eq("platform", platform)
+      .limit(1);
+
+    if (error) return json({ error: error.message }, 500);
+    row = (rows?.[0] as PixelRow) ?? { enabled: false, api_token: null };
+    writePixelCache(cacheKey, row);
+  }
+
+  if (!row.enabled) return json({ skipped: "pixel disabled or not found" }, 200);
   if (!row.api_token) return json({ skipped: "no api token configured" }, 200);
 
   try {
