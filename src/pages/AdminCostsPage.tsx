@@ -6,6 +6,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { fetchAdminProductsAll } from "@/lib/adminProducts";
+
+/** Produtos de calçado esportivo não fazem mais parte do catálogo — ocultos da lista. */
+const SNEAKER_RX = /(sneaker|t[êe]nis|zapatilla|shoe|chonta|vomero|cloud\s*6|cloudrunner|cloudsurfer|air\s*force|dunk|samba|gazelle|pegasus|v2k|shox)/i;
+
+const isSneaker = (row: any) =>
+  SNEAKER_RX.test(String(row?.product_title || row?.name || ""));
 
 const PWD_KEY = "orders-admin-pwd";
 
