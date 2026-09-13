@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
+import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
 import { supabase } from '@/integrations/supabase/client';
