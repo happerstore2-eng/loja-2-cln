@@ -49,7 +49,7 @@ export const LUXURY_BAGS: LuxuryBag[] = [
   { key: 'lv-neverfull-noir', name: 'Louis Vuitton Neverfull MM · Noir Empreinte', brand: 'Louis Vuitton', image: lvNoirBag.url, price: 280, compare: 3800, href: '/lv-nf-nr', contain: true },
   { key: 'lv-boulogne', name: 'Louis Vuitton Monogram Boulogne', brand: 'Louis Vuitton', image: lvBoulogneBag.url, price: 190, compare: 1875, href: '/lv-blg', contain: true, imageClass: LV_BOULOGNE_ZOOM },
   { key: 'coach-tabby-20', name: 'Coach Tabby Shoulder 20', brand: 'Coach', image: coachBag, price: 180, compare: 349, href: '/co-tb-20', contain: true, imageClass: COACH_ZOOM },
-  { key: 'coach-tabby-26-brown', name: 'Coach Tabby 26 + Cherry Keychain Gift', brand: 'Coach', image: tabby26Main.url, price: 220, compare: 690, href: '/co-tb-26', contain: true },
+  { key: 'coach-tabby-26-brown', name: 'Coach Tabby 26 + Cherry Keychain Gift', brand: 'Coach', image: tabby26Main.url, price: 220, compare: 690, href: '/w/sh-26-brn', contain: true },
 ];
 
 
