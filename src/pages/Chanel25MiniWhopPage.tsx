@@ -261,10 +261,6 @@ const Chanel25MiniWhopPage = () => {
             </div>
           </div>
 
-          <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground text-center">
-            Limited to 1 unit per customer at this price
-          </p>
-
           <button
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"

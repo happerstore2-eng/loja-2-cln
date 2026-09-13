@@ -466,14 +466,6 @@ export default function DysonToothbrushPage() {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          {/* Limited offer */}
-          <div className="mt-6 rounded-2xl border-2 border-[#049006]/40 bg-[#049006]/5 px-4 py-3">
-            <p className="text-sm font-semibold">Limited to 1 unit per customer</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
-              Launch price · +2 exclusive gifts included
-            </p>
-          </div>
-
 
 
           {/* CTA */}

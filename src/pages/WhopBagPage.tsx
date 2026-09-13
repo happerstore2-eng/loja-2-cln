@@ -214,10 +214,6 @@ const WhopBagPage = () => {
             </p>
           )}
 
-          <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground text-center">
-            Limited to 1 unit per customer at this price
-          </p>
-
           <button
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -398,11 +394,7 @@ const WhopBagPage = () => {
                   <h2 className="text-xl sm:text-2xl">Payment</h2>
                   <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
                     <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
-                  </p>
-                  <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium leading-relaxed text-foreground">
-                    Limited stock: 1 unit per order. Want more bags? Just place another order.
-                  </p>
-                </div>
+                  </p>                </div>
 
                 {error && <p className="text-xs text-destructive">{error}</p>}
                 {!planId && (
