@@ -125,7 +125,7 @@ const BagsCollectionPage = () => {
                       compare: b.compare,
                     });
                   }}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
+                  className="bg-[#049006] text-white hover:bg-[#037504] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   Add to Cart

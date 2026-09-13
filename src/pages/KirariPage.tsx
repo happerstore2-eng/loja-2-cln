@@ -229,7 +229,7 @@ const KirariPage = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={!selectedVariant || loading}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(147,51,234,0.3)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(147,51,234,0.25)]"
+                  className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(147,51,234,0.3)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(147,51,234,0.25)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>

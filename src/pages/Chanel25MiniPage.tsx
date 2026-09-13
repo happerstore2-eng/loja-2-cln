@@ -230,7 +230,7 @@ const Chanel25MiniPage = () => {
           <button
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting..." : `Secure Checkout — ${totalLabel}`}
@@ -414,7 +414,7 @@ const Chanel25MiniPage = () => {
           <button
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting..." : "Secure Checkout"}
@@ -436,7 +436,7 @@ const Chanel25MiniPage = () => {
             <button
               onClick={handleBuy}
               disabled={redirecting}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
               {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
