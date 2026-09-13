@@ -26,7 +26,7 @@ const TEXT_REVIEWS = [
 ];
 
 /** Slugs that stay white-label unless the visitor arrives from a paid ad link. */
-const BRAND_GATED_SLUGS = ["sh-26-brn"];
+const BRAND_GATED_SLUGS: string[] = [];
 const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
