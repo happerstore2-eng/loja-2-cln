@@ -40,7 +40,8 @@ export default function AdminCheckoutsPage() {
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
-  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string }[]>([]);
+  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string }[]>([]);
+  const adminImages = Object.fromEntries(adminKeys.map((p) => [p.key, p.image || '']));
   const YSL_SIZES = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'];
   const YSL_SIZE_KEYS = [
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
