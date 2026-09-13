@@ -434,6 +434,7 @@ export type Database = {
         Row: {
           cost: number
           created_at: string
+          image_url: string | null
           name: string | null
           product_id: string | null
           product_title: string | null
@@ -443,6 +444,7 @@ export type Database = {
         Insert: {
           cost?: number
           created_at?: string
+          image_url?: string | null
           name?: string | null
           product_id?: string | null
           product_title?: string | null
@@ -452,6 +454,7 @@ export type Database = {
         Update: {
           cost?: number
           created_at?: string
+          image_url?: string | null
           name?: string | null
           product_id?: string | null
           product_title?: string | null

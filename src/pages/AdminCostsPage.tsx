@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Image as ImageIcon, Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { fetchAdminProductsAll } from "@/lib/adminProducts";
 
 /** Produtos de calçado esportivo não fazem mais parte do catálogo — ocultos da lista. */
@@ -63,6 +63,7 @@ export default function AdminCostsPage() {
   }, []);
 
   const imageFor = (row: any) =>
+    String(row.image_url || "") ||
     images[String(row.product_id || "")] ||
     images[String(row.product_title || row.name || "").trim().toLowerCase()] ||
     "";
@@ -111,6 +112,16 @@ export default function AdminCostsPage() {
     } catch (e: any) { toast.error(e.message); }
   };
 
+  const syncImages = async () => {
+    try {
+      setLoading(true);
+      const r = await call(pwd, { action: "sync_cost_images" });
+      toast.success(`Fotos: ${r.filled} de ${r.scanned} produtos atualizados`);
+      load();
+    } catch (e: any) { toast.error(e.message); }
+    finally { setLoading(false); }
+  };
+
   const syncWhop = async () => {
     try {
       setLoading(true);
@@ -130,10 +141,16 @@ export default function AdminCostsPage() {
             Custo unitário por produto — usado no cálculo de lucro da contabilidade.
           </p>
         </div>
-        <Button size="sm" variant="outline" onClick={syncWhop} disabled={loading} className="h-8 text-xs">
-          {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
-          Puxar produtos da Whop
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="outline" onClick={syncImages} disabled={loading} className="h-8 text-xs">
+            {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5 mr-1.5" />}
+            Puxar fotos
+          </Button>
+          <Button size="sm" variant="outline" onClick={syncWhop} disabled={loading} className="h-8 text-xs">
+            {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
+            Puxar produtos da Whop
+          </Button>
+        </div>
       </div>
 
       <Card>

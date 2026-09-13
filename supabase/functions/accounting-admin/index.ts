@@ -338,6 +338,75 @@ Deno.serve(async (req) => {
       return json({ ok: true, scanned_products: names.size, created, updated, errors: [] });
     }
 
+    // ==== Puxa as fotos dos produtos (Whop + Shopify + admin_products) ====
+    if (action === "sync_cost_images") {
+      const { data: costRowsAll } = await sb.from("product_costs").select("product_id,sku,product_title,name,image_url");
+      const rowsToFill = (costRowsAll || []).filter((r: any) => !r.image_url);
+
+      // 1) admin_products (por handle e por título)
+      const { data: adminProds } = await sb.from("admin_products").select("handle,title,images");
+      const byHandle = new Map<string, string>();
+      const byTitle = new Map<string, string>();
+      for (const p of adminProds || []) {
+        const img = Array.isArray(p.images) ? String((p.images as any[])[0] || "") : "";
+        if (!img) continue;
+        byHandle.set(`admin:${p.handle}`, img);
+        byTitle.set(String(p.title || "").trim().toLowerCase(), img);
+      }
+
+      // 2) Whop products
+      const whopImages = new Map<string, string>();
+      const whopToken = Deno.env.get("WHOP_API_KEY") || "";
+      if (whopToken) {
+        for (let page = 1; page <= 5; page++) {
+          try {
+            const r = await fetch(`https://api.whop.com/api/v2/products?per=50&page=${page}`, {
+              headers: { Authorization: `Bearer ${whopToken}` },
+            });
+            if (!r.ok) break;
+            const j = await r.json();
+            for (const p of j.data || []) {
+              const img = p?.image_url || p?.image || p?.card_image_url || p?.logo || "";
+              if (p?.id && img) whopImages.set(`whop:${p.id}`, String(img));
+            }
+            const totalPages = Number(j.pagination?.total_page || j.pagination?.total_pages || 1);
+            if (page >= totalPages) break;
+          } catch { break; }
+        }
+      }
+
+      // 3) Shopify (product_id numérico)
+      const stores = (await listStores()).filter((s) => s.kind !== "whop");
+      const shopifyImage = async (pid: string): Promise<string> => {
+        for (const store of stores) {
+          try {
+            const r = await fetch(
+              `https://${store.domain}/admin/api/${API_VERSION}/products/${pid}.json?fields=id,image,images`,
+              { headers: { "X-Shopify-Access-Token": store.token, "Content-Type": "application/json" } },
+            );
+            if (!r.ok) continue;
+            const j = await r.json();
+            const src = j?.product?.image?.src || j?.product?.images?.[0]?.src || "";
+            if (src) return String(src);
+          } catch { /* próxima loja */ }
+        }
+        return "";
+      };
+
+      let filled = 0;
+      for (const row of rowsToFill) {
+        const pid = String(row.product_id || "");
+        const title = String(row.product_title || row.name || "").trim().toLowerCase();
+        let img = byHandle.get(pid) || whopImages.get(pid) || byTitle.get(title) || "";
+        if (!img && /^\d+$/.test(pid)) img = await shopifyImage(pid);
+        if (!img) continue;
+        const q = sb.from("product_costs").update({ image_url: img });
+        const { error } = pid ? await q.eq("product_id", pid) : await q.eq("sku", row.sku);
+        if (!error) filled++;
+      }
+      return json({ ok: true, scanned: rowsToFill.length, filled });
+    }
+
     // ==== Costs CRUD (by product_id, com fallback SKU legado) ====
     if (action === "list_costs") {
       const { data, error } = await sb.from("product_costs").select("*").order("product_title", { ascending: true, nullsFirst: false });
