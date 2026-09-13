@@ -493,45 +493,6 @@ export type Database = {
         }
         Relationships: []
       }
-      quickdrop_products: {
-        Row: {
-          created_at: string
-          image_url: string
-          plan_id: string
-          product_name: string
-          quoted_price: number
-          sku: string
-          supplier_product_id: string
-          supplier_variant_id: string | null
-          updated_at: string
-          view_url: string
-        }
-        Insert: {
-          created_at?: string
-          image_url?: string
-          plan_id: string
-          product_name?: string
-          quoted_price?: number
-          sku?: string
-          supplier_product_id?: string
-          supplier_variant_id?: string | null
-          updated_at?: string
-          view_url?: string
-        }
-        Update: {
-          created_at?: string
-          image_url?: string
-          plan_id?: string
-          product_name?: string
-          quoted_price?: number
-          sku?: string
-          supplier_product_id?: string
-          supplier_variant_id?: string | null
-          updated_at?: string
-          view_url?: string
-        }
-        Relationships: []
-      }
       refund_requests: {
         Row: {
           additional_comments: string | null
@@ -807,9 +768,6 @@ export type Database = {
           plan_id: string | null
           product_name: string | null
           quantity: number
-          quickdrop_error: string | null
-          quickdrop_order_no: string | null
-          quickdrop_sent_at: string | null
           shipped_email_sent_at: string | null
           shipping_address: Json | null
           tracking_code: string | null
@@ -829,9 +787,6 @@ export type Database = {
           plan_id?: string | null
           product_name?: string | null
           quantity?: number
-          quickdrop_error?: string | null
-          quickdrop_order_no?: string | null
-          quickdrop_sent_at?: string | null
           shipped_email_sent_at?: string | null
           shipping_address?: Json | null
           tracking_code?: string | null
@@ -851,9 +806,6 @@ export type Database = {
           plan_id?: string | null
           product_name?: string | null
           quantity?: number
-          quickdrop_error?: string | null
-          quickdrop_order_no?: string | null
-          quickdrop_sent_at?: string | null
           shipped_email_sent_at?: string | null
           shipping_address?: Json | null
           tracking_code?: string | null
