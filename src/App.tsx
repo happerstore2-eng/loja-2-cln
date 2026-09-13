@@ -55,6 +55,7 @@ import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
 import LvBoulognePage from "@/pages/LvBoulognePage.tsx";
 import CoachTabbyPage from "@/pages/CoachTabbyPage.tsx";
+import CoachTabby26Page from "@/pages/CoachTabby26Page.tsx";
 import LegacyBagRedirect from "@/pages/LegacyBagRedirect.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
@@ -209,6 +210,7 @@ const AppContent = () => {
         <Route path="/lv-nf-nr" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-blg" element={<LvBoulognePage />} />
         <Route path="/co-tb-20" element={<CoachTabbyPage />} />
+        <Route path="/co-tb-26" element={<CoachTabby26Page />} />
         <Route path="/dy-whop" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
