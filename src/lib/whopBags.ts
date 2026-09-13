@@ -226,7 +226,7 @@ export const WHOP_BAGS: WhopBag[] = [
       "Fully lined interior with card slots",
       "Free exclusive cherry keychain included",
     ],
-    price: 190,
+    price: 220,
     compare: 690,
     gift: "Free Gift: Exclusive Cherry Keychain",
     images: [tabby26Main.url, tabby26Front.url, tabby26Side.url, tabby26Back.url, tabby26Model.url],
