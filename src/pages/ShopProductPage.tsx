@@ -104,8 +104,8 @@ export default function ShopProductPage() {
     );
   }
 
-  const whopHref = product ? whopHrefForKey(`admin:${product.handle}`) : undefined;
-  if (product && whopHref) return <Navigate to={whopHref} replace />;
+
+
 
   if (!product) {
     return (
