@@ -63,6 +63,7 @@ export default function AdminCostsPage() {
   }, []);
 
   const imageFor = (row: any) =>
+    String(row.image_url || "") ||
     images[String(row.product_id || "")] ||
     images[String(row.product_title || row.name || "").trim().toLowerCase()] ||
     "";
