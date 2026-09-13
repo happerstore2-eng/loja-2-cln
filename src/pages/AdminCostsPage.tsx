@@ -112,6 +112,16 @@ export default function AdminCostsPage() {
     } catch (e: any) { toast.error(e.message); }
   };
 
+  const syncImages = async () => {
+    try {
+      setLoading(true);
+      const r = await call(pwd, { action: "sync_cost_images" });
+      toast.success(`Fotos: ${r.filled} de ${r.scanned} produtos atualizados`);
+      load();
+    } catch (e: any) { toast.error(e.message); }
+    finally { setLoading(false); }
+  };
+
   const syncWhop = async () => {
     try {
       setLoading(true);
