@@ -34,18 +34,38 @@ export default function AdminCostsPage() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ product_id: "", product_title: "", cost: "" });
   const [edits, setEdits] = useState<Record<string, string>>({});
+  const [images, setImages] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     if (!pwd) return;
     setLoading(true);
     try {
       const r = await call(pwd, { action: "list_costs" });
-      setRows(r.costs || []);
+      setRows((r.costs || []).filter((c: any) => !isSneaker(c)));
     } catch (e: any) { toast.error(e.message); }
     finally { setLoading(false); }
   }, [pwd]);
 
   useEffect(() => { load(); }, [load]);
+
+  // Foto de cada produto: casa pelo handle (admin:<handle>) ou pelo título.
+  useEffect(() => {
+    fetchAdminProductsAll().then((list) => {
+      const map: Record<string, string> = {};
+      for (const p of list) {
+        const img = p.images?.[0];
+        if (!img) continue;
+        map[`admin:${p.handle}`] = img;
+        map[p.title.trim().toLowerCase()] = img;
+      }
+      setImages(map);
+    });
+  }, []);
+
+  const imageFor = (row: any) =>
+    images[String(row.product_id || "")] ||
+    images[String(row.product_title || row.name || "").trim().toLowerCase()] ||
+    "";
 
   const save = async () => {
     if (!form.product_id && !form.product_title) return toast.error("Informe o produto");
