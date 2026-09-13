@@ -359,7 +359,8 @@ export default function AdminCheckoutsPage() {
                   <p className="text-sm text-muted-foreground">{c.domain}</p>
                   <div className="text-xs mt-2 space-y-0.5">
                     {productKeys.map(p => (
-                      <div key={p.key}>
+                      <div key={p.key} className="flex items-center gap-2">
+                        <ProductThumb src={p.image} label={p.label} />
                         <span className="text-muted-foreground">{p.label}:</span>{' '}
                         <span className="font-mono">{c.variants?.[p.key] || '—'}</span>
                       </div>
