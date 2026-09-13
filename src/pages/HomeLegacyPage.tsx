@@ -283,11 +283,7 @@ const Index = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                {String(b.key).includes("chanel-25-mini") ? (
-                  <CheckoutButton productKey={b.key} href={b.href} className="w-full mt-auto" />
-                ) : (
-                  <AddToCartButton bag={b} className="w-full mt-auto" />
-                )}
+                <AddToCartButton bag={b} className="w-full mt-auto" />
               </div>
             ))}
           </div>
