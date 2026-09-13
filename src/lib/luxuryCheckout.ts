@@ -231,9 +231,10 @@ export async function buildLuxuryMultiCheckoutUrl(
   const params = new URLSearchParams();
   params.set('checkout', '');
   if (currency) params.set('currency', currency);
-  if (country) {
-    params.set('country', country.toUpperCase());
-    params.set('checkout[shipping_address][country_code]', country.toUpperCase());
+  {
+    const cc = (country || 'US').toUpperCase();
+    params.set('country', cc);
+    params.set('checkout[shipping_address][country_code]', cc);
   }
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
