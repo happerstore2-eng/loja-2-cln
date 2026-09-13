@@ -88,7 +88,7 @@ const CheckoutButton = ({
   return (
     <button
       onClick={handleClick}
-      className={`inline-flex items-center justify-center gap-2 bg-[#CFB178] text-black text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#b89a63] transition ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-[#049006] text-white text-[10px] uppercase tracking-[0.25em] px-4 py-3 hover:bg-[#037504] transition ${className}`}
     >
       <Lock className="w-3.5 h-3.5" />
       {label}
