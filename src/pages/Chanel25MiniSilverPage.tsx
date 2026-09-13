@@ -11,7 +11,6 @@ import { currencies, type CurrencyCode } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import bagMainAsset from "@/assets/chanel25silver/bag-main.png.asset.json";
 import bag2Asset from "@/assets/chanel25silver/bag-2.png.asset.json";
 import bag3Asset from "@/assets/chanel25silver/bag-3.png.asset.json";
