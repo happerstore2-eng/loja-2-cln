@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Image as ImageIcon, Loader2, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { fetchAdminProductsAll } from "@/lib/adminProducts";
 
 /** Produtos de calçado esportivo não fazem mais parte do catálogo — ocultos da lista. */
