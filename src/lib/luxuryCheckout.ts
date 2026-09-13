@@ -232,7 +232,7 @@ export async function buildLuxuryMultiCheckoutUrl(
   params.set('checkout', '');
   if (currency) params.set('currency', currency);
   {
-    const cc = (country || 'US').toUpperCase();
+    const cc = 'US'; // store ships US-only: always force United States at checkout
     params.set('country', cc);
     params.set('checkout[shipping_address][country_code]', cc);
   }
