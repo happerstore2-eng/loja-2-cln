@@ -9,6 +9,7 @@ import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/f
 import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
 import { useBrandUnlock } from "@/lib/brandUnlock";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { Button } from "@/components/ui/button";
 import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
@@ -59,6 +60,7 @@ const WhopBagPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const planId = bag?.planId;
+  const isTabby26 = bag?.catalogKey === "coach-tabby-26-brown";
   const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
   const nameRef = useRef(bag?.name ?? "");
 
@@ -227,13 +229,13 @@ const WhopBagPage = () => {
             </p>
           )}
 
-          <button
+          <Button
             onClick={checkout}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className={`${isTabby26 ? "bg-[#CFB178] text-black hover:bg-[#B99A62]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
-            {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
-          </button>
+            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+          </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
@@ -308,13 +310,13 @@ const WhopBagPage = () => {
             Yours Today
             <br />— ${price}
           </h2>
-          <button
+          <Button
             onClick={checkout}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+            className={`${isTabby26 ? "bg-[#CFB178] text-black hover:bg-[#B99A62]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-6 h-auto w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2`}
           >
-            {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId ? "Secure Checkout" : "Add to Cart"}
-          </button>
+            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {planId || isTabby26 ? "Secure Checkout" : "Add to Cart"}
+          </Button>
         </div>
       </section>
 
@@ -327,13 +329,13 @@ const WhopBagPage = () => {
                 <span className="line-through mr-1.5">${compare}</span>${price}
               </p>
             </div>
-            <button
+            <Button
               onClick={checkout}
-              className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className={`${isTabby26 ? "bg-[#CFB178] text-black hover:bg-[#B99A62]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
-              {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {planId ? `Checkout — $${price}` : `Add to Cart — $${price}`}
-            </button>
+              {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+              {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+            </Button>
           </div>
         </div>
       )}
