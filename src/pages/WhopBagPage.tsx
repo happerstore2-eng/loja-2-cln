@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
 import { useBrandUnlock } from "@/lib/brandUnlock";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
@@ -58,6 +59,7 @@ const WhopBagPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const planId = bag?.planId;
+  const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
   const nameRef = useRef(bag?.name ?? "");
 
   useEffect(() => {
@@ -152,6 +154,16 @@ const WhopBagPage = () => {
 
   const checkout = () => {
     setError(null);
+    if (!planId) {
+      addToLuxuryCart({
+        key: bag.catalogKey,
+        name,
+        image: images[0],
+        price,
+        compare,
+      });
+      return;
+    }
     setFormOpen(true);
     trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: planId ?? bag.slug, quantity: 1 });
     trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [planId ?? bag.slug] });
@@ -218,14 +230,15 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Secure Checkout — ${price}
+            {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {planId ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
           </button>
 
-          <div className="flex items-center justify-center gap-2 mt-3">
+          {planId && <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
             <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
             <span className="text-[11px] text-muted-foreground">We accept Visa &amp; Mastercard</span>
-          </div>
+          </div>}
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
@@ -298,7 +311,8 @@ const WhopBagPage = () => {
             onClick={checkout}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Secure Checkout
+            {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {planId ? "Secure Checkout" : "Add to Cart"}
           </button>
         </div>
       </section>
@@ -316,7 +330,8 @@ const WhopBagPage = () => {
               onClick={checkout}
               className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Checkout — ${price}
+              {planId ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+              {planId ? `Checkout — $${price}` : `Add to Cart — $${price}`}
             </button>
           </div>
         </div>

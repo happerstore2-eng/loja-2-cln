@@ -25,6 +25,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'chanel-25-mini-burgundy', label: 'Chanel 25 Mini · Burgundy' },
   { key: 'chanel-25-mini-burgundy-kit', label: 'Chanel 25 Mini · Burgundy + Earrings (Kit)' },
   { key: 'coach-tabby-20', label: 'Coach Tabby 20' },
+  { key: 'coach-tabby-26-brown', label: 'Coach Tabby 26 + Cherry Keychain Gift' },
   { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
   { key: 'ysl-heels', label: 'YSL Heels (somente sapato)' },
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
