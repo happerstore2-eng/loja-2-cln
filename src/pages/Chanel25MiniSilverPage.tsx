@@ -174,7 +174,7 @@ const Chanel25MiniSilverPage = () => {
 
           <button
             onClick={handleBuy}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> SECURE CHECKOUT — {totalLabel}
           </button>
@@ -276,7 +276,7 @@ const Chanel25MiniSilverPage = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Limited edition — secure yours today.</p>
           <button
             onClick={handleBuy}
-            className="bg-[#CFB178] text-black hover:bg-[#b89a63] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> SECURE CHECKOUT
           </button>
@@ -292,7 +292,7 @@ const Chanel25MiniSilverPage = () => {
             </div>
             <button
               onClick={handleBuy}
-              className="bg-[#CFB178] text-black hover:bg-[#b89a63] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" /> Secure Checkout — {totalLabel}
             </button>
