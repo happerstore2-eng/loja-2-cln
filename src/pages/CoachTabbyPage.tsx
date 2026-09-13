@@ -29,12 +29,12 @@ const REVIEWS = [
 ];
 
 
-const PRICE_USD = 129;
+const PRICE_USD = 180;
 
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Buttery pebbled leather, sturdy stitching, and that iconic C hardware. It looks and feels like a bag twice the price." },
-  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at $129 but it exceeded every expectation. The proportions are perfect." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at $180 but it exceeded every expectation. The proportions are perfect." },
   { name: "Grace M.", time: "4 days ago", text: "Structured but soft, small but roomy. It has become my go-to shoulder bag for work and after." },
   { name: "Lily F.", time: "6 days ago", text: "The brown/taupe color is so wearable. Neutral but warm. Compliments all day long." },
   { name: "Hannah O.", time: "1 week ago", text: "Best bag purchase this year. The C closure gives that unmistakable Coach silhouette." },
@@ -150,7 +150,7 @@ const CoachTabbyPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(249, displayCurrency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(349, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
