@@ -5,6 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { externalProductsJP, externalProductJPToShopifyFormat } from "@/data/externalProductsJP";
 import { LowStockBadgeJP } from "@/components/LowStockBadgeJP";
 import { trackInitiateCheckout } from "@/lib/fbPixel";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /* ── Discount tiers ── */
 const TIERS = [
@@ -215,7 +216,7 @@ export const CartDrawerJP = () => {
           contentIds: items.map(i => i.checkoutVariantId || i.variantId),
         });
       } catch {}
-      window.location.href = checkoutUrl;
+      navigateSameTab(checkoutUrl);
     }
     setIsOpen(false);
   };

@@ -9,6 +9,7 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 import giftBox from '@/assets/gift/gift-box.png.asset.json';
 import earringsGift from '@/assets/chanel25black/earrings.png';
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Derives the maison name from a product title when the item isn't in the static catalog. */
 const BRAND_MATCHERS: [RegExp, string][] = [
@@ -91,7 +92,7 @@ export const LuxuryCartDrawer = () => {
         qs.set('checkout[shipping_address][country_code]', country.toUpperCase());
       }
       const query = qs.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
-      window.location.href = `https://${domain}/cart/${parts.join(',')}?${query}`;
+      navigateSameTab(`https://${domain}/cart/${parts.join(',')}?${query}`);
 
     } catch {
       setLoading(false);

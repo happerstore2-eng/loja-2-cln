@@ -11,6 +11,7 @@ import { TrustpilotBadge, StockStatus, SizeGuideButton } from "@/components/Prod
 import { Loader2, Minus, Plus, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { trackInitiateCheckout } from "@/lib/fbPixel";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 const ProductPage = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -69,7 +70,7 @@ const ProductPage = () => {
           contentIds: state.items.map(i => i.checkoutVariantId || i.variantId),
         });
       } catch {}
-      window.location.href = checkoutUrl;
+      navigateSameTab(checkoutUrl);
     }
   };
 

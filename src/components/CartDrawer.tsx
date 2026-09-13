@@ -27,6 +27,7 @@ import cmBrown from "@/assets/cloudmax/cm-brown-v2.webp";
 import shippingProtectionImg from "@/assets/shipping-protection.webp";
 import insolesUltraMaxImg from "@/assets/insoles-ultra-max.jpeg";
 import cloudComfortSocksImg from "@/assets/cloud-comfort-socks.png";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 
 const SHIPPING_PROTECTION = {
   variantId: "gid://shopify/ProductVariant/47954689392898",
@@ -1732,7 +1733,7 @@ export const CartDrawer = () => {
           contentIds: items.map(i => i.checkoutVariantId || i.variantId),
         });
       } catch {}
-      window.location.href = checkoutUrl;
+      navigateSameTab(checkoutUrl);
     }
   };
 
