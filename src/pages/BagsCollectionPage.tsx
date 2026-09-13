@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Lock, Gift, ArrowRight } from "lucide-react";
+import { Lock, Gift, ArrowRight, ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import collectionHeroBanner from "@/assets/collection-hero-banner-v2.png.asset.json";
@@ -10,7 +10,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
-import { whopHrefForKey, whiteLabelName, whiteLabelBrand } from "@/lib/whopBags";
+
 
 
 const EXCLUDED_BAG_KEYS = new Set([
@@ -30,7 +30,6 @@ const EDIT = [
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
-  void addItem;
   const navigate = useNavigate();
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
@@ -115,16 +114,35 @@ const BagsCollectionPage = () => {
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
-                <button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(b.href);
-                  }}
-                  className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  Secure Checkout
-                </button>
+                {String(b.key).includes("chanel-25-mini") ? (
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(b.href);
+                    }}
+                    className="bg-[#CFB178] text-black hover:bg-[#b89a63] w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                    Secure Checkout
+                  </button>
+                ) : (
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      addItem({
+                        key: b.key,
+                        name: b.name,
+                        image: b.image,
+                        price: b.price,
+                        compare: b.compare,
+                      });
+                    }}
+                    className="bg-black text-white hover:bg-neutral-800 w-full mt-auto inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] px-4 py-3 transition"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    Add to Cart
+                  </button>
+                )}
               </div>
             ))}
           </div>
