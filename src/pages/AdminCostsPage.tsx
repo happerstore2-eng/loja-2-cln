@@ -131,10 +131,16 @@ export default function AdminCostsPage() {
             Custo unitário por produto — usado no cálculo de lucro da contabilidade.
           </p>
         </div>
-        <Button size="sm" variant="outline" onClick={syncWhop} disabled={loading} className="h-8 text-xs">
-          {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
-          Puxar produtos da Whop
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" variant="outline" onClick={syncImages} disabled={loading} className="h-8 text-xs">
+            {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5 mr-1.5" />}
+            Puxar fotos
+          </Button>
+          <Button size="sm" variant="outline" onClick={syncWhop} disabled={loading} className="h-8 text-xs">
+            {loading ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5 mr-1.5" />}
+            Puxar produtos da Whop
+          </Button>
+        </div>
       </div>
 
       <Card>
