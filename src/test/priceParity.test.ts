@@ -57,7 +57,7 @@ const CATALOG_USD = [
   { key: 'lv-neverfull-gm', usd: 210 },
   { key: 'lv-neverfull-mm', usd: 280 },
   { key: 'lv-boulogne', usd: 190 },
-  { key: 'coach-tabby-20', usd: 129 },
+  { key: 'coach-tabby-20', usd: 180 },
 ];
 
 /** What the Shopify checkout should charge (rounded to currency decimals). */
