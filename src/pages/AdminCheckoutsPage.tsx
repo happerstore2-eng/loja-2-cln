@@ -23,6 +23,34 @@ type Config = {
 
 const PASSWORD_KEY = 'checkout-admin-pwd';
 
+/** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
+function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (adminImages[key]) return adminImages[key];
+  const handle = key.replace(/^admin:/, '');
+  if (adminImages[`admin:${handle}`]) return adminImages[`admin:${handle}`];
+  const base = handle.split(':')[0];
+  const exact = LUXURY_BAGS.find((b) => b.key === base);
+  if (exact) return exact.image;
+  const partial = LUXURY_BAGS
+    .filter((b) => base.startsWith(b.key) || b.key.startsWith(base))
+    .sort((a, b) => b.key.length - a.key.length)[0];
+  return partial?.image;
+}
+
+function ProductThumb({ src, label }: { src?: string; label: string }) {
+  if (!src) {
+    return <div className="w-10 h-10 rounded bg-muted shrink-0" aria-hidden />;
+  }
+  return (
+    <img
+      src={src}
+      alt={label}
+      loading="lazy"
+      className="w-10 h-10 rounded object-contain bg-muted shrink-0"
+    />
+  );
+}
+
 async function callAdmin(password: string, body: Record<string, unknown>) {
   const { data, error } = await supabase.functions.invoke('checkout-admin', {
     body,
