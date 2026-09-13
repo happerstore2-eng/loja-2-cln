@@ -107,7 +107,7 @@ export async function recordWhopOrder(sb: SupabaseClient, o: WhopOrderInput) {
 
   const { data: existing } = await sb
     .from("whop_orders")
-    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address, quickdrop_order_no")
+    .select("payment_id, order_number, confirmation_sent_at, email, customer_name, shipping_address")
     .eq("payment_id", o.paymentId)
     .maybeSingle();
 
