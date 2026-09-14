@@ -140,6 +140,9 @@ export async function buildLuxuryCheckoutUrl(
   let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
   const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
+  // Kit variants ship as the same product + free gift: if the active store
+  // doesn't register the "-kit" id, use the base product id from that store.
+  const baseKey = legacyKey.replace(/-kit$/, '');
   const suffixed = variantKey ? `${productKey}:${variantKey}` : null;
   const suffixedLegacy = variantKey ? `${legacyKey}:${variantKey}` : null;
   const suffixedAdmin = variantKey ? `${adminKey}:${variantKey}` : null;
@@ -149,7 +152,9 @@ export async function buildLuxuryCheckoutUrl(
     (suffixedAdmin && c.variants[suffixedAdmin]) ||
     c.variants[productKey] ||
     c.variants[legacyKey] ||
-    c.variants[adminKey];
+    c.variants[adminKey] ||
+    c.variants[baseKey] ||
+    c.variants[`admin:${baseKey}`];
 
   let variantId = pick(cfg);
 
@@ -202,10 +207,13 @@ export async function buildLuxuryMultiCheckoutUrl(
   const resolve = async (key: string): Promise<string | undefined> => {
     const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
     const admin = key.startsWith('admin:') ? key : `admin:${key}`;
+    const base = legacy.replace(/-kit$/, '');
     return (
       cfg.variants[key] ||
       cfg.variants[legacy] ||
       cfg.variants[admin] ||
+      cfg.variants[base] ||
+      cfg.variants[`admin:${base}`] ||
       (await getConfigForVariant(key))?.variants?.[key] ||
       (await getConfigForVariant(admin))?.variants?.[admin] ||
       FALLBACK.variants[key] ||
