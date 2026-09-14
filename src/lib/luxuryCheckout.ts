@@ -207,10 +207,13 @@ export async function buildLuxuryMultiCheckoutUrl(
   const resolve = async (key: string): Promise<string | undefined> => {
     const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
     const admin = key.startsWith('admin:') ? key : `admin:${key}`;
+    const base = legacy.replace(/-kit$/, '');
     return (
       cfg.variants[key] ||
       cfg.variants[legacy] ||
       cfg.variants[admin] ||
+      cfg.variants[base] ||
+      cfg.variants[`admin:${base}`] ||
       (await getConfigForVariant(key))?.variants?.[key] ||
       (await getConfigForVariant(admin))?.variants?.[admin] ||
       FALLBACK.variants[key] ||
