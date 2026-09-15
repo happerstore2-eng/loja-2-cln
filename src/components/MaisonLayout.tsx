@@ -230,15 +230,37 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Panthari</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><a href="/home#house" className="hover:text-white">Our Story</a></li>
-          <li><a href="/home#craft" className="hover:text-white">Craftsmanship</a></li>
-          <li><a href="/home#press" className="hover:text-white">Journal</a></li>
-          <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
-          <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+          {white ? (
+            <>
+              <li><Link to="/shop" className="hover:text-white">Shop All Bags</Link></li>
+              <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
+              <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+            </>
+          ) : (
+            <>
+              <li><a href="/home#house" className="hover:text-white">Our Story</a></li>
+              <li><a href="/home#craft" className="hover:text-white">Craftsmanship</a></li>
+              <li><a href="/home#press" className="hover:text-white">Journal</a></li>
+              <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+            </>
+          )}
         </ul>
       </div>
 
-      {!staticNav && (
+      {white ? (
+        <div>
+          <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
+          <ul className="space-y-2.5 text-xs text-neutral-400">
+            {WHITE_BAGS.slice(0, 5).map((b) => (
+              <li key={b.slug}>
+                <Link to={`/b/${b.slug}`} className="hover:text-white">{b.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : !staticNav ? (
         <div>
           <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
           <ul className="space-y-2.5 text-xs text-neutral-400">
@@ -249,7 +271,7 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
             <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
           </ul>
         </div>
-      )}
+      ) : null}
 
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
