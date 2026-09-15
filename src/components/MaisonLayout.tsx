@@ -305,8 +305,11 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
 
     {/* Copyright */}
     <div className="border-t border-white/10">
-      <div className="container mx-auto px-6 lg:px-10 py-5 text-center">
+      <div className="container mx-auto px-6 lg:px-10 py-5 text-center space-y-2">
         <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© 2026 Panthari. All rights reserved.</p>
+        <p className="text-[10px] text-neutral-500 leading-relaxed">
+          MKT MRQS LLC · 1209 Mountain Rd Pl NE, Ste R, Albuquerque, NM 87110, United States · EIN 98-1835099
+        </p>
       </div>
     </div>
   </footer>
