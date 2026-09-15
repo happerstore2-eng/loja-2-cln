@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Search, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
+import { WHITE_BAGS } from "@/lib/whiteBags";
 import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 
@@ -66,10 +67,19 @@ const useLinkGuard = (staticNav?: boolean) =>
 /** Nav without bag / Chanel-specific entries, used by standalone product landing pages. */
 const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`));
 
-export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; hideTopBar?: boolean } = {}) => {
+/** Fully functional unbranded navigation used by the main domain. */
+const WHITE_NAV: { l: string; h: string; to?: string }[] = [
+  { l: "Home", h: "/", to: "/" },
+  { l: "Shop All Bags", h: "/shop", to: "/shop" },
+  { l: "Tracking", h: "/tracking", to: "/tracking" },
+  { l: "My Orders", h: "/account", to: "/account" },
+  { l: "Contact", h: "/contact", to: "/contact" },
+];
+
+export const MaisonHeader = ({ staticNav, hideTopBar, white }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
-  const guard = useLinkGuard(staticNav);
-  const navItems = staticNav ? NEUTRAL_NAV : NAV;
+  const guard = useLinkGuard(staticNav && !white);
+  const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
       <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
@@ -93,7 +103,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; h
           <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
         </div>
 
-        <Link to={staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
+        <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
           <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
         </Link>
 
@@ -150,11 +160,11 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
+export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?: boolean } = {}) => (
   <footer
     id="footer"
     onClickCapture={
-      staticNav
+      staticNav && !white
         ? (e: React.MouseEvent) => {
             const a = (e.target as HTMLElement)?.closest?.("a");
             if (a) e.preventDefault();
@@ -221,15 +231,37 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Panthari</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><a href="/home#house" className="hover:text-white">Our Story</a></li>
-          <li><a href="/home#craft" className="hover:text-white">Craftsmanship</a></li>
-          <li><a href="/home#press" className="hover:text-white">Journal</a></li>
-          <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
-          <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+          {white ? (
+            <>
+              <li><Link to="/shop" className="hover:text-white">Shop All Bags</Link></li>
+              <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
+              <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+            </>
+          ) : (
+            <>
+              <li><a href="/home#house" className="hover:text-white">Our Story</a></li>
+              <li><a href="/home#craft" className="hover:text-white">Craftsmanship</a></li>
+              <li><a href="/home#press" className="hover:text-white">Journal</a></li>
+              <li><Link to="/bags" className="hover:text-white">All Bags</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+            </>
+          )}
         </ul>
       </div>
 
-      {!staticNav && (
+      {white ? (
+        <div>
+          <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
+          <ul className="space-y-2.5 text-xs text-neutral-400">
+            {WHITE_BAGS.slice(0, 5).map((b) => (
+              <li key={b.slug}>
+                <Link to={`/b/${b.slug}`} className="hover:text-white">{b.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : !staticNav ? (
         <div>
           <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Shop</h4>
           <ul className="space-y-2.5 text-xs text-neutral-400">
@@ -240,7 +272,7 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
             <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
           </ul>
         </div>
-      )}
+      ) : null}
 
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
@@ -274,8 +306,11 @@ export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
 
     {/* Copyright */}
     <div className="border-t border-white/10">
-      <div className="container mx-auto px-6 lg:px-10 py-5 text-center">
+      <div className="container mx-auto px-6 lg:px-10 py-5 text-center space-y-2">
         <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© 2026 Panthari. All rights reserved.</p>
+        <p className="text-[10px] text-neutral-500 leading-relaxed">
+          MKT MRQS LLC · 1209 Mountain Rd Pl NE, Ste R, Albuquerque, NM 87110, United States · EIN 98-1835099
+        </p>
       </div>
     </div>
   </footer>
