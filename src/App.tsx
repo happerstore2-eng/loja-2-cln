@@ -140,6 +140,11 @@ const AppContent = () => {
         <Route path="/home" element={<HomeLegacyPage />} />
         <Route path="/shop" element={<WhiteShopPage />} />
         <Route path="/b/:slug" element={<WhiteBagPage />} />
+        <Route path="/track" element={<TrackingPage />} />
+        <Route path="/orders" element={<AccountPage />} />
+        <Route path="/support" element={<ContactPage />} />
+        <Route path="/refund" element={<RefundRequestPage />} />
+        <Route path="/p/:slug" element={<PolicyPage />} />
 
         <Route path="/product/:handle" element={<ProductPage />} />
         <Route path="/policies/:slug" element={<PolicyPage />} />

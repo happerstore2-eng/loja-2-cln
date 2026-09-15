@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Search, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
 import { WHITE_BAGS } from "@/lib/whiteBags";
+import { isWhitePath } from "@/lib/whiteRoutes";
 import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 
@@ -71,13 +72,15 @@ const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`)
 const WHITE_NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/", to: "/" },
   { l: "Shop All Bags", h: "/shop", to: "/shop" },
-  { l: "Tracking", h: "/tracking", to: "/tracking" },
-  { l: "My Orders", h: "/account", to: "/account" },
-  { l: "Contact", h: "/contact", to: "/contact" },
+  { l: "Tracking", h: "/track", to: "/track" },
+  { l: "My Orders", h: "/orders", to: "/orders" },
+  { l: "Contact", h: "/support", to: "/support" },
 ];
 
-export const MaisonHeader = ({ staticNav, hideTopBar, white }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const white = whiteProp ?? isWhitePath(pathname);
   const guard = useLinkGuard(staticNav && !white);
   const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
@@ -160,7 +163,11 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?: boolean } = {}) => (
+export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: boolean; white?: boolean } = {}) => {
+  const { pathname } = useLocation();
+  const white = whiteProp ?? isWhitePath(pathname);
+  const P = (branded: string, whiteHref: string) => (white ? whiteHref : branded);
+  return (
   <footer
     id="footer"
     onClickCapture={
@@ -219,12 +226,12 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Client Care</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
-          <li><Link to="/policies/shipping" className="hover:text-white">Shipping</Link></li>
-          <li><Link to="/policies/returns" className="hover:text-white">Returns & Exchanges</Link></li>
-          <li><Link to="/refund-request" className="hover:text-white">Refund Request</Link></li>
-          <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
-          <li><Link to="/account" className="hover:text-white">My Account</Link></li>
+          <li><Link to={P("/tracking", "/track")} className="hover:text-white">Track Your Order</Link></li>
+          <li><Link to={P("/policies/shipping", "/p/shipping")} className="hover:text-white">Shipping</Link></li>
+          <li><Link to={P("/policies/returns", "/p/returns")} className="hover:text-white">Returns & Exchanges</Link></li>
+          <li><Link to={P("/refund-request", "/refund")} className="hover:text-white">Refund Request</Link></li>
+          <li><Link to={P("/contact", "/support")} className="hover:text-white">Contact Us</Link></li>
+          <li><Link to={P("/account", "/orders")} className="hover:text-white">My Account</Link></li>
         </ul>
       </div>
 
@@ -234,9 +241,9 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
           {white ? (
             <>
               <li><Link to="/shop" className="hover:text-white">Shop All Bags</Link></li>
-              <li><Link to="/tracking" className="hover:text-white">Track Your Order</Link></li>
-              <li><Link to="/account" className="hover:text-white">My Orders</Link></li>
-              <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+              <li><Link to={P("/tracking", "/track")} className="hover:text-white">Track Your Order</Link></li>
+              <li><Link to="/orders" className="hover:text-white">My Orders</Link></li>
+              <li><Link to="/support" className="hover:text-white">Contact</Link></li>
             </>
           ) : (
             <>
@@ -277,10 +284,10 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Legal</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
-          <li><Link to="/policies/privacy" className="hover:text-white">Privacy Policy</Link></li>
-          <li><Link to="/policies/terms" className="hover:text-white">Terms of Service</Link></li>
-          <li><Link to="/policies/shipping" className="hover:text-white">Shipping Policy</Link></li>
-          <li><Link to="/policies/returns" className="hover:text-white">Return Policy</Link></li>
+          <li><Link to={P("/policies/privacy", "/p/privacy")} className="hover:text-white">Privacy Policy</Link></li>
+          <li><Link to={P("/policies/terms", "/p/terms")} className="hover:text-white">Terms of Service</Link></li>
+          <li><Link to={P("/policies/shipping", "/p/shipping")} className="hover:text-white">Shipping Policy</Link></li>
+          <li><Link to={P("/policies/returns", "/p/returns")} className="hover:text-white">Return Policy</Link></li>
           <li><a href="#" className="hover:text-white">Cookies</a></li>
         </ul>
       </div>
@@ -314,4 +321,5 @@ export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?
       </div>
     </div>
   </footer>
-);
+  );
+};
