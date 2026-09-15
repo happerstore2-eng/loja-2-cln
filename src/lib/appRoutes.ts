@@ -56,6 +56,8 @@ import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
 import YslHeelsPage from "@/pages/YslHeelsPage.tsx";
 import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
+import WhiteBagPage from "@/pages/WhiteBagPage.tsx";
+import WhiteShopPage from "@/pages/WhiteShopPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
 import RevyvePage from "@/pages/RevyvePage.tsx";
 import RefundRequestPage from "@/pages/RefundRequestPage.tsx";
