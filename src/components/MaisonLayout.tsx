@@ -159,11 +159,11 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav }: { staticNav?: boolean } = {}) => (
+export const MaisonFooter = ({ staticNav, white }: { staticNav?: boolean; white?: boolean } = {}) => (
   <footer
     id="footer"
     onClickCapture={
-      staticNav
+      staticNav && !white
         ? (e: React.MouseEvent) => {
             const a = (e.target as HTMLElement)?.closest?.("a");
             if (a) e.preventDefault();
