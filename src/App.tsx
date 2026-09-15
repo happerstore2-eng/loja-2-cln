@@ -50,6 +50,8 @@ import LuxeBagPage from "@/pages/LuxeBagPage.tsx";
 import YslHeelsBagPage from "@/pages/YslHeelsBagPage.tsx";
 import YslHeelsPage from "@/pages/YslHeelsPage.tsx";
 import WhiteBagsLandingPage from "@/pages/WhiteBagsLandingPage.tsx";
+import WhiteBagPage from "@/pages/WhiteBagPage.tsx";
+import WhiteShopPage from "@/pages/WhiteShopPage.tsx";
 import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
 import LvNeverfullPage from "@/pages/LvNeverfullPage.tsx";
 import LvNeverfullNoirPage from "@/pages/LvNeverfullNoirPage.tsx";
@@ -136,6 +138,8 @@ const AppContent = () => {
         <Route path="/white-bags" element={<Navigate to="/wht-bags" replace />} />
         <Route path="/" element={<Index />} />
         <Route path="/home" element={<HomeLegacyPage />} />
+        <Route path="/shop" element={<WhiteShopPage />} />
+        <Route path="/b/:slug" element={<WhiteBagPage />} />
 
         <Route path="/product/:handle" element={<ProductPage />} />
         <Route path="/policies/:slug" element={<PolicyPage />} />

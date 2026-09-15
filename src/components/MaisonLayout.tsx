@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Search, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryCartDrawer } from "@/components/LuxuryCartDrawer";
+import { WHITE_BAGS } from "@/lib/whiteBags";
 import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 

@@ -144,6 +144,8 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/pb-9": PanthariBagPage,
   "/pb-10": PanthariBagPage,
   "/wht-bags": WhiteBagsLandingPage,
+  "/shop": WhiteShopPage,
+  "/b/:slug": WhiteBagPage,
   "/revyve": RevyvePage,
   "/refund-request": RefundRequestPage,
   "/thank-you": ThankYouPage,

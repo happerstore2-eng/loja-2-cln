@@ -10,6 +10,8 @@ export type AppRouteMeta = {
 export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/", label: "Home" },
   { path: "/home", label: "Home (antiga · marcas e bolsas)" },
+  { path: "/shop", label: "Shop All Bags (white)" },
+  { path: "/b/:slug", label: "Bolsa (white)" },
   { path: "/product/:handle", label: "Produto (Shopify)" },
   { path: "/s/:handle", label: "Produto (Loja)" },
   { path: "/w/:slug", label: "Bolsa (Whop)" },
