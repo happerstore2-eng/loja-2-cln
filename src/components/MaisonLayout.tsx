@@ -66,10 +66,19 @@ const useLinkGuard = (staticNav?: boolean) =>
 /** Nav without bag / Chanel-specific entries, used by standalone product landing pages. */
 const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`));
 
-export const MaisonHeader = ({ staticNav, hideTopBar }: { staticNav?: boolean; hideTopBar?: boolean } = {}) => {
+/** Fully functional unbranded navigation used by the main domain. */
+const WHITE_NAV: { l: string; h: string; to?: string }[] = [
+  { l: "Home", h: "/", to: "/" },
+  { l: "Shop All Bags", h: "/shop", to: "/shop" },
+  { l: "Tracking", h: "/tracking", to: "/tracking" },
+  { l: "My Orders", h: "/account", to: "/account" },
+  { l: "Contact", h: "/contact", to: "/contact" },
+];
+
+export const MaisonHeader = ({ staticNav, hideTopBar, white }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
-  const guard = useLinkGuard(staticNav);
-  const navItems = staticNav ? NEUTRAL_NAV : NAV;
+  const guard = useLinkGuard(staticNav && !white);
+  const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
       <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
