@@ -5,23 +5,19 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
 import bannerCollection from "@/assets/luxe-bag/banner-collection.jpg";
-import bagBlack from "@/assets/luxe-bag/bag-black.jpg";
-import bagTan from "@/assets/luxe-bag/bag-tan.jpg";
-import bagIvory from "@/assets/luxe-bag/bag-ivory.jpg";
-import bagMain from "@/assets/luxe-bag/main.jpg";
-import bagDetail from "@/assets/luxe-bag/detail.jpg";
 import lifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
+import { WHITE_BAGS } from "@/lib/whiteBags";
 
-const SHOP = "/lx-bag";
+const SHOP = "/shop";
 
 /* ============================ BAGS (no brands) ============================ */
-const BAGS = [
-  { name: "The Everyday Bag · Black", price: 129, compare: 249, image: bagBlack },
-  { name: "The Everyday Bag · Tan", price: 129, compare: 249, image: bagTan },
-  { name: "The Everyday Bag · Ivory", price: 129, compare: 249, image: bagIvory },
-  { name: "The Structured Tote", price: 149, compare: 289, image: bagMain },
-  { name: "The Soft Shoulder Bag", price: 139, compare: 269, image: bagDetail },
-];
+const BAGS = WHITE_BAGS.map((b) => ({
+  name: b.name,
+  price: b.price,
+  compare: b.compare,
+  image: b.images[0],
+  href: `/b/${b.slug}`,
+}));
 
 const PROMISES = [
   { icon: Truck, title: "Complimentary Shipping", text: "Free worldwide delivery on every order." },
@@ -42,7 +38,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <MaisonHeader staticNav />
+      <MaisonHeader white />
 
       <main className="bg-white">
         {/* BAG BANNER */}
@@ -71,9 +67,9 @@ const Index = () => {
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
             {BAGS.map((b) => (
-              <Link key={b.name} to={SHOP} className="group flex flex-col">
+              <Link key={b.name} to={b.href} className="group flex flex-col">
                 <div className="aspect-square overflow-hidden bg-neutral-100 rounded-2xl mb-4">
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
@@ -121,7 +117,7 @@ const Index = () => {
         </section>
       </main>
 
-      <MaisonFooter staticNav />
+      <MaisonFooter white />
     </div>
   );
 };
