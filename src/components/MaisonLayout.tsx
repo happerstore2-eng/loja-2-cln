@@ -71,13 +71,15 @@ const NEUTRAL_NAV = NAV.filter((n) => !/bag|icons|chanel/i.test(`${n.l} ${n.h}`)
 const WHITE_NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/", to: "/" },
   { l: "Shop All Bags", h: "/shop", to: "/shop" },
-  { l: "Tracking", h: "/tracking", to: "/tracking" },
-  { l: "My Orders", h: "/account", to: "/account" },
-  { l: "Contact", h: "/contact", to: "/contact" },
+  { l: "Tracking", h: "/track", to: "/track" },
+  { l: "My Orders", h: "/orders", to: "/orders" },
+  { l: "Contact", h: "/support", to: "/support" },
 ];
 
-export const MaisonHeader = ({ staticNav, hideTopBar, white }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const white = whiteProp ?? isWhitePath(pathname);
   const guard = useLinkGuard(staticNav && !white);
   const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
