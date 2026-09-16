@@ -62,7 +62,10 @@ const WhopBagPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const planId = bag?.planId;
-  const isTabby26 = bag?.catalogKey === "coach-tabby-26-brown";
+  // Every /w product checks out on the active store, using the same
+  // registered variant ids as the /home catalog.
+  const isTabby26 = true;
+  const useStoreCheckout = true;
   const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
   const nameRef = useRef(bag?.name ?? "");
 
