@@ -332,14 +332,14 @@ const Chanel25MiniWhopPage = () => {
       <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Crafted for the Everyday Icon</h3>
+          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">The Panthari Bag</h3>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            For the woman who knows quiet luxury speaks louder. Soft lambskin, refined white piping, and that unmistakable chain. From morning coffee to evening cocktails, it moves with you.
+            Quiet luxury, made for every day. Soft quilted leather, refined piping and a polished gold-tone chain. From morning coffee to evening cocktails, it moves with you.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft quilted premium leather</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant contrast piping accents</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Gold-tone chain detailing</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
