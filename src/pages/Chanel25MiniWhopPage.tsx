@@ -30,7 +30,7 @@ import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle.jpg";
 
 /** White-label gallery + reviews (no brand), shown to non-unlocked visitors. */
-const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
+const WHITE_GALLERY = [panthariBagAsset.url, whiteMain, whiteDetail, whiteLifestyle];
 const WHITE_REVIEWS = [
   { name: "Emily R.", time: "Verified Buyer", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
   { name: "Sophia M.", time: "Verified Buyer", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
