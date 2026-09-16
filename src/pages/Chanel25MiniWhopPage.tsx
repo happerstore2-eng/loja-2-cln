@@ -42,9 +42,9 @@ const WHITE_REVIEWS = [
 
 const PRICE = 249;
 const COMPARE = 6900;
-const PRODUCT_NAME_BRANDED = "CHANEL 25 Mini Bag";
-const PRODUCT_NAME_WHITE = "Mini Bag 25 - Black";
-const GIFT_BRANDED = "CC Crystal Earrings";
+const PRODUCT_NAME_BRANDED = "Panthari Bag";
+const PRODUCT_NAME_WHITE = "Panthari Bag";
+const GIFT_BRANDED = "Crystal Earrings";
 const GIFT_WHITE = "Crystal Earrings";
 
 /** Whop plan for this product. */
