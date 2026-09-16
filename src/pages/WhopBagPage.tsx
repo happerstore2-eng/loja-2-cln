@@ -6,7 +6,7 @@ import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
-import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
+import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
 import { useBrandUnlock } from "@/lib/brandUnlock";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
@@ -62,7 +62,10 @@ const WhopBagPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const planId = bag?.planId;
-  const isTabby26 = bag?.catalogKey === "coach-tabby-26-brown";
+  // Every /w product checks out on the active store, using the same
+  // registered variant ids as the /home catalog.
+  const isTabby26 = true;
+  const useStoreCheckout = true;
   const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
   const nameRef = useRef(bag?.name ?? "");
 
@@ -158,12 +161,13 @@ const WhopBagPage = () => {
 
   const checkout = async () => {
     setError(null);
-    if (isTabby26) {
+    {
+      const storeKey = bagCheckoutKey(bag);
       setLoading(true);
-      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: bag.catalogKey, quantity: 1 });
-      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [bag.catalogKey] });
+      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: storeKey, quantity: 1 });
+      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [storeKey] });
       try {
-        const checkoutUrl = await buildLuxuryCheckoutUrl(bag.catalogKey, 1, "USD", "US");
+        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, "USD", "US");
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
@@ -249,8 +253,8 @@ const WhopBagPage = () => {
             onClick={checkout}
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
-            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
           </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
@@ -330,8 +334,8 @@ const WhopBagPage = () => {
             onClick={checkout}
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-6 h-auto w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2`}
           >
-            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId || isTabby26 ? "Secure Checkout" : "Add to Cart"}
+            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {useStoreCheckout ? "Secure Checkout" : "Add to Cart"}
           </Button>
         </div>
       </section>
@@ -349,8 +353,8 @@ const WhopBagPage = () => {
               onClick={checkout}
               className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
-              {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+              {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+              {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
             </Button>
           </div>
         </div>
