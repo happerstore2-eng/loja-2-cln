@@ -76,7 +76,7 @@ const TEXT_REVIEWS = [
 ];
 
 const faqs = [
-  { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
+  { q: "What materials is the bag made of?", a: "Soft quilted premium leather with contrast piping and polished gold-tone hardware. Fully lined interior." },
   { q: "What are the dimensions?", a: "Mini size: approximately 18 × 18 × 9 cm (7\" × 7\" × 3.5\"). Perfect for everyday essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days, with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If you're not in love with it, send it back for a full refund." },
