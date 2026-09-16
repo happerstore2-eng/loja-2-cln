@@ -66,7 +66,7 @@ const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the chain, the weight in your hand — it feels like the real thing." },
-  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The lambskin is buttery soft and the gold hardware doesn't look cheap at all." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The leather is buttery soft and the gold hardware doesn't look cheap at all." },
   { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Three people asked where I got it. Worth every penny and then some." },
   { name: "Lily F.", time: "6 days ago", text: "Customer service was amazing when I had a shipping question. The bag itself? Even better than the photos." },
   { name: "Hannah O.", time: "1 week ago", text: "Honestly the best purchase I've made all year. Looks identical to the one my friend paid thousands for." },
