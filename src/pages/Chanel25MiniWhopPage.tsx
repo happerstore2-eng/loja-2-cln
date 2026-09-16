@@ -285,7 +285,7 @@ const Chanel25MiniWhopPage = () => {
             </div>
             <div className="text-center">
               <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Authentic Look</p>
+              <p className="text-[10px] uppercase tracking-wider">Quality Checked</p>
             </div>
           </div>
         </div>
