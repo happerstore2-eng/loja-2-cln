@@ -6,7 +6,7 @@ import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
-import { getWhopBag, bagDisplayName, bagBrand } from "@/lib/whopBags";
+import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
 import { useBrandUnlock } from "@/lib/brandUnlock";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
