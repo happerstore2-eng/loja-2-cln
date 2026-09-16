@@ -28,6 +28,7 @@ import review10 from "@/assets/chanel25black/review-10.png";
 import whiteMain from "@/assets/luxe-bag/main.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle.jpg";
+import panthariBagAsset from "@/assets/panthari-bag.png.asset.json";
 
 /** White-label gallery + reviews (no brand), shown to non-unlocked visitors. */
 const WHITE_GALLERY = [panthariBagAsset.url, whiteMain, whiteDetail, whiteLifestyle];
