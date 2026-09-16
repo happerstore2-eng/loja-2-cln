@@ -28,9 +28,10 @@ import review10 from "@/assets/chanel25black/review-10.png";
 import whiteMain from "@/assets/luxe-bag/main.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle.jpg";
+import panthariBagAsset from "@/assets/panthari-bag.png.asset.json";
 
 /** White-label gallery + reviews (no brand), shown to non-unlocked visitors. */
-const WHITE_GALLERY = [whiteMain, whiteDetail, whiteLifestyle];
+const WHITE_GALLERY = [panthariBagAsset.url, whiteMain, whiteDetail, whiteLifestyle];
 const WHITE_REVIEWS = [
   { name: "Emily R.", time: "Verified Buyer", text: "Beautiful bag. Fits my laptop, wallet, and everyday essentials. Better than I expected for the price." },
   { name: "Sophia M.", time: "Verified Buyer", text: "The finish looks premium and the strap is very comfortable. Got compliments the first day I wore it." },
@@ -42,9 +43,9 @@ const WHITE_REVIEWS = [
 
 const PRICE = 249;
 const COMPARE = 6900;
-const PRODUCT_NAME_BRANDED = "CHANEL 25 Mini Bag";
-const PRODUCT_NAME_WHITE = "Mini Bag 25 - Black";
-const GIFT_BRANDED = "CC Crystal Earrings";
+const PRODUCT_NAME_BRANDED = "Panthari Bag";
+const PRODUCT_NAME_WHITE = "Panthari Bag";
+const GIFT_BRANDED = "Crystal Earrings";
 const GIFT_WHITE = "Crystal Earrings";
 
 /** Whop plan for this product. */
@@ -65,7 +66,7 @@ const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the chain, the weight in your hand — it feels like the real thing." },
-  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The lambskin is buttery soft and the gold hardware doesn't look cheap at all." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The leather is buttery soft and the gold hardware doesn't look cheap at all." },
   { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Three people asked where I got it. Worth every penny and then some." },
   { name: "Lily F.", time: "6 days ago", text: "Customer service was amazing when I had a shipping question. The bag itself? Even better than the photos." },
   { name: "Hannah O.", time: "1 week ago", text: "Honestly the best purchase I've made all year. Looks identical to the one my friend paid thousands for." },
@@ -75,7 +76,7 @@ const TEXT_REVIEWS = [
 ];
 
 const faqs = [
-  { q: "What materials is the bag made of?", a: "Soft quilted lambskin leather with contrast white piping and polished gold-tone hardware. Fully lined interior." },
+  { q: "What materials is the bag made of?", a: "Soft quilted premium leather with contrast piping and polished gold-tone hardware. Fully lined interior." },
   { q: "What are the dimensions?", a: "Mini size: approximately 18 × 18 × 9 cm (7\" × 7\" × 3.5\"). Perfect for everyday essentials." },
   { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days, with full tracking." },
   { q: "What is your return policy?", a: "Free 30-day returns. If you're not in love with it, send it back for a full refund." },
@@ -106,10 +107,11 @@ const Chanel25MiniWhopPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
-  const branded = useBrandUnlock();
-  const IMAGES = branded ? CHANEL_25_IMAGES["chanel-25-mini"] : WHITE_GALLERY;
-  const PRODUCT_NAME = branded ? PRODUCT_NAME_BRANDED : PRODUCT_NAME_WHITE;
-  const GIFT_NAME = branded ? GIFT_BRANDED : GIFT_WHITE;
+  // Page is fully Panthari-branded (own product, no external brand content).
+  const branded = false;
+  const IMAGES = WHITE_GALLERY;
+  const PRODUCT_NAME = PRODUCT_NAME_WHITE;
+  const GIFT_NAME = GIFT_WHITE;
   const orderRef = useRef(`CH-${Math.floor(1000 + Math.random() * 9000)}`).current;
 
   useEffect(() => {
@@ -330,14 +332,14 @@ const Chanel25MiniWhopPage = () => {
       <section className="py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Crafted for the Everyday Icon</h3>
+          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">The Panthari Bag</h3>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            For the woman who knows quiet luxury speaks louder. Soft lambskin, refined white piping, and that unmistakable chain. From morning coffee to evening cocktails, it moves with you.
+            Quiet luxury, made for every day. Soft quilted leather, refined piping and a polished gold-tone chain. From morning coffee to evening cocktails, it moves with you.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft premium lambskin construction</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant white piping accents</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Signature chain detailing</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Soft quilted premium leather</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Elegant contrast piping accents</li>
+            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Gold-tone chain detailing</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Spacious and organized interior</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
