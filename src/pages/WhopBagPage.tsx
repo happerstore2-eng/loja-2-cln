@@ -161,12 +161,13 @@ const WhopBagPage = () => {
 
   const checkout = async () => {
     setError(null);
-    if (isTabby26) {
+    {
+      const storeKey = bagCheckoutKey(bag);
       setLoading(true);
-      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: bag.catalogKey, quantity: 1 });
-      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [bag.catalogKey] });
+      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: storeKey, quantity: 1 });
+      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [storeKey] });
       try {
-        const checkoutUrl = await buildLuxuryCheckoutUrl(bag.catalogKey, 1, "USD", "US");
+        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, "USD", "US");
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
