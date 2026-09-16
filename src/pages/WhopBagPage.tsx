@@ -249,8 +249,8 @@ const WhopBagPage = () => {
             onClick={checkout}
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
-            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
           </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
@@ -330,8 +330,8 @@ const WhopBagPage = () => {
             onClick={checkout}
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-6 h-auto w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2`}
           >
-            {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {planId || isTabby26 ? "Secure Checkout" : "Add to Cart"}
+            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {useStoreCheckout ? "Secure Checkout" : "Add to Cart"}
           </Button>
         </div>
       </section>
@@ -349,8 +349,8 @@ const WhopBagPage = () => {
               onClick={checkout}
               className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
-              {planId || isTabby26 ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {planId || isTabby26 ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+              {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+              {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
             </Button>
           </div>
         </div>

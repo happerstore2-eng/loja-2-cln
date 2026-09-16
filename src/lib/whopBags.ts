@@ -541,3 +541,12 @@ export function bagBrand(bag: WhopBag): string | undefined {
   if (!storeBranded()) return STORE_BRAND;
   return DISPLAY[bag.catalogKey]?.brand;
 }
+
+/** Storefront keys that differ from the catalog key in the checkout config. */
+const STORE_KEY_OVERRIDES: Record<string, string> = {
+  "coach-tabby": "coach-tabby-20",
+};
+
+/** Key used to resolve the active store's Shopify variant id for a bag. */
+export const bagCheckoutKey = (bag: WhopBag): string =>
+  STORE_KEY_OVERRIDES[bag.catalogKey] ?? bag.catalogKey;
