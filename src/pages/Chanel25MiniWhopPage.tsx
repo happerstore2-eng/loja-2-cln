@@ -225,16 +225,8 @@ const Chanel25MiniWhopPage = () => {
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{branded ? "CHANEL" : "PANTHARI"}</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{PRODUCT_NAME}</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Quilted premium leather, gold-tone hardware, timeless silhouette.</p>
 
-          <div className="flex items-center gap-2 mt-3">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              ))}
-            </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
-          </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">${COMPARE}</span>
