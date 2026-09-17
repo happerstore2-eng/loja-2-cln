@@ -15,6 +15,7 @@
  * and divide the total by the USD price.
  */
 import type { CurrencyCode } from './currency';
+import { measuredCurrencyForCountry } from './checkoutRates';
 
 /**
  * Master switch: set to true ONLY when the active Shopify checkout store has
@@ -88,6 +89,9 @@ export function checkoutCurrencyForCountry(country?: string | null): CurrencyCod
   if (!CHECKOUT_MARKETS_ENABLED) return 'USD';
   if (!country) return 'USD';
   const c = country.toUpperCase();
+  // What the live checkout actually charged when we last measured it.
+  const measured = measuredCurrencyForCountry(c);
+  if (measured) return measured;
   if (COUNTRY_CHECKOUT_CURRENCY[c]) return COUNTRY_CHECKOUT_CURRENCY[c];
   if (USD_FALLBACK_COUNTRIES.has(c)) return 'USD';
   return 'EUR';

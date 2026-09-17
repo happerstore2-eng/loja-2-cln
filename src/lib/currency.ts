@@ -67,11 +67,27 @@ function saveCache(cache: RatesCache) {
   try { localStorage.setItem(RATES_CACHE_KEY, JSON.stringify(cache)); } catch {}
 }
 
+// Currencies whose rate was measured on the real Shopify checkout. These are
+// the source of truth: no generic FX feed may overwrite them, otherwise the
+// page price would drift away from the checkout total.
+const pinnedByCheckout = new Set<CurrencyCode>();
+
+/** Pins a currency to the rate the Shopify checkout actually charges. */
+export function setCheckoutRate(code: CurrencyCode, rate: number) {
+  if (!currencies[code] || !(rate > 0)) return;
+  pinnedByCheckout.add(code);
+  if (currencies[code].rate !== rate) {
+    currencies[code].rate = rate;
+    notifyRatesChanged();
+  }
+}
+
 function applyRates(rates: Partial<Record<CurrencyCode, number>>) {
   liveRates = rates;
   let changed = false;
   for (const code of Object.keys(rates) as CurrencyCode[]) {
     const r = rates[code];
+    if (pinnedByCheckout.has(code)) continue;
     if (typeof r === 'number' && r > 0 && currencies[code] && currencies[code].rate !== r) {
       currencies[code].rate = r;
       changed = true;
@@ -121,6 +137,8 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
     if (!res) return;
     const code = res.currency as CurrencyCode;
     if (!currencies[code]) return;
+    // A rate measured on the real checkout always wins.
+    if (pinnedByCheckout.has(code)) return;
     const changed = currencies[code].rate !== res.rate;
     currencies[code].rate = res.rate;
     liveRates[code] = res.rate;
@@ -139,6 +157,9 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
  * exact Shopify presentment rate for that market.
  */
 export function ensureLiveRates(country?: string): Promise<void> {
+  // Rates measured on the real checkout (source of truth).
+  import('./checkoutRates').then((m) => m.loadCheckoutRates()).catch(() => {});
+
   // Hydrate synchronously from cache first so first paint uses fresh-ish rates.
   const cached = loadCache();
   if (cached?.rates) applyRates(cached.rates);
@@ -177,10 +198,14 @@ export function convertPrice(amountUsd: number, currency: CurrencyCode): number 
   return amountUsd * currencies[currency].rate;
 }
 
-export function formatPrice(amountUsd: number | string, currency: CurrencyCode): string {
+export function formatPrice(
+  amountUsd: number | string,
+  currency: CurrencyCode,
+  opts?: { alreadyConverted?: boolean },
+): string {
   const num = typeof amountUsd === 'string' ? parseFloat(amountUsd) : amountUsd;
   const info = currencies[currency];
-  const converted = convertPrice(num, currency);
+  const converted = opts?.alreadyConverted ? num : convertPrice(num, currency);
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 }
 
