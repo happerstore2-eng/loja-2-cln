@@ -179,6 +179,33 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_prices: {
+        Row: {
+          amount: number
+          country: string
+          currency: string
+          domain: string | null
+          measured_at: string
+          variant_id: string
+        }
+        Insert: {
+          amount: number
+          country: string
+          currency: string
+          domain?: string | null
+          measured_at?: string
+          variant_id: string
+        }
+        Update: {
+          amount?: number
+          country?: string
+          currency?: string
+          domain?: string | null
+          measured_at?: string
+          variant_id?: string
+        }
+        Relationships: []
+      }
       checkout_rates: {
         Row: {
           country: string

@@ -8,6 +8,13 @@
       "when": 1789647530152,
       "tag": "0000_create_checkout_rates",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789647740241,
+      "tag": "0001_create_checkout_prices",
+      "breakpoints": true
     }
   ]
 }
