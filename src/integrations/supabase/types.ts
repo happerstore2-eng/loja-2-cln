@@ -923,9 +923,11 @@ export type Database = {
           created_at: string
           customer_first_name: string
           order_number: string
+          product_name: string
           shipping_city: string
           shipping_country: string
           shipping_state: string
+          tracking_code: string
         }[]
       }
       list_active_pixels: {
