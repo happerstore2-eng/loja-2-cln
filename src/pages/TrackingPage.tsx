@@ -18,6 +18,8 @@ type OrderInfo = {
   shipping_state?: string | null;
   shipping_country?: string | null;
   customer_first_name?: string | null;
+  product_name?: string | null;
+  tracking_code?: string | null;
 };
 
 type Step = {
