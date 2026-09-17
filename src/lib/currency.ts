@@ -157,6 +157,9 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
  * exact Shopify presentment rate for that market.
  */
 export function ensureLiveRates(country?: string): Promise<void> {
+  // Rates measured on the real checkout (source of truth).
+  import('./checkoutRates').then((m) => m.loadCheckoutRates()).catch(() => {});
+
   // Hydrate synchronously from cache first so first paint uses fresh-ish rates.
   const cached = loadCache();
   if (cached?.rates) applyRates(cached.rates);
