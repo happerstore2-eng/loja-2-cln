@@ -34,6 +34,10 @@ export function PageCloakRouter({ children }: { children: React.ReactNode }) {
   // Never cloak the admin console.
   if (pathname.startsWith("/admin")) return <>{children}</>;
 
+  // Product pages under /w must always open their own content immediately.
+  // They are no longer eligible for page-level substitutions.
+  if (pathname.startsWith("/w/")) return <>{children}</>;
+
   // Until the cloak config is loaded, render nothing: otherwise the original
   // page mounts for a moment and its elements flash before being swapped.
   if (!loaded && !timedOut) return null;

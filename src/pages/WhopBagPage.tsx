@@ -170,8 +170,8 @@ const WhopBagPage = () => {
     {
       const storeKey = bagCheckoutKey(bag);
       setLoading(true);
-      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: storeKey, quantity: 1 });
-      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [storeKey] });
+      trackAddToCart({ value: price, currency, contentName: name, contentId: storeKey, quantity: 1 });
+      trackInitiateCheckout({ value: price, currency, numItems: 1, contentIds: [storeKey] });
       try {
         // Wait for country detection before building the checkout URL so a
         // fast tap can never fall back to the US market.
@@ -392,8 +392,8 @@ const WhopBagPage = () => {
                   <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
                 </span>
                 <span className="text-right leading-tight">
-                  <span className="block text-xs text-muted-foreground line-through">${compare}.00</span>
-                  <span className="block text-lg font-semibold">${price}.00</span>
+                  <span className="block text-xs text-muted-foreground line-through">{formatPrice(compare, currency)}</span>
+                  <span className="block text-lg font-semibold">{formatPrice(price, currency)}</span>
                 </span>
               </button>
 
@@ -407,7 +407,7 @@ const WhopBagPage = () => {
                     <div className="flex-1">
                       <div className="flex justify-between gap-3">
                         <p className="text-sm font-medium leading-snug">{name}</p>
-                        <p className="text-sm font-semibold whitespace-nowrap">${price}.00</p>
+                        <p className="text-sm font-semibold whitespace-nowrap">{formatPrice(price, currency)}</p>
                       </div>
                       {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
@@ -418,7 +418,7 @@ const WhopBagPage = () => {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Subtotal</span>
                       <span>
-                        <span className="text-muted-foreground line-through mr-1.5">${compare}.00</span>${price}.00
+                        <span className="text-muted-foreground line-through mr-1.5">{formatPrice(compare, currency)}</span>{formatPrice(price, currency)}
                       </span>
                     </div>
                     <div className="flex justify-between">
@@ -429,7 +429,7 @@ const WhopBagPage = () => {
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
                       <span className="font-semibold">Total</span>
-                      <span className="font-bold">${price}.00</span>
+                      <span className="font-bold">{formatPrice(price, currency)}</span>
                     </div>
                   </div>
                 </div>

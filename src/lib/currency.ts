@@ -174,10 +174,12 @@ if (typeof window !== 'undefined') {
  * back to the live FX rate otherwise.
  */
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
+  // `currencies` is updated with Shopify's live presentment rate by
+  // ensureLiveRates(). Static market rates are only a first-paint fallback.
+  const liveRate = liveRates[currency];
+  if (typeof liveRate === 'number') return amountUsd * liveRate;
   const marketRate = CHECKOUT_MARKET_RATES[currency];
-  if (typeof marketRate === 'number') {
-    return roundToMarket(amountUsd * marketRate, currency);
-  }
+  if (typeof marketRate === 'number') return roundToMarket(amountUsd * marketRate, currency);
   return amountUsd * currencies[currency].rate;
 }
 
