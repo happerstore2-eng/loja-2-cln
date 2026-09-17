@@ -15,6 +15,7 @@
  * and divide the total by the USD price.
  */
 import type { CurrencyCode } from './currency';
+import { measuredCurrencyForCountry } from './checkoutRates';
 
 /**
  * Master switch: set to true ONLY when the active Shopify checkout store has
