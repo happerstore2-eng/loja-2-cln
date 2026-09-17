@@ -153,8 +153,11 @@ export function DesktopCloaker({ children }: { children: React.ReactNode }) {
   // Bag pages on desktop always render the generic /home page (URL stays the
   // same). This does not depend on the backend setting being loaded, so a slow
   // or failing settings call never exposes the product page on desktop.
-  if (enabled && (desktop || faked) && !bypass && BAG_PATH_RE.test(pathname)) {
-    return <Index />;
+  if ((desktop || faked) && !bypass && BAG_PATH_RE.test(pathname)) {
+    // Setting still unknown: show nothing for a moment instead of flashing the
+    // home page on top of the product page.
+    if (!loaded) return null;
+    if (enabled) return <Index />;
   }
 
   // Until the global setting is loaded, don't block — otherwise a slow network
