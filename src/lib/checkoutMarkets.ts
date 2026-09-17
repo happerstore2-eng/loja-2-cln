@@ -25,7 +25,7 @@ import type { CurrencyCode } from './currency';
  * so the site must also display USD — otherwise the buyer sees £/kr/€ on the
  * page and USD at checkout.
  */
-export const CHECKOUT_MARKETS_ENABLED = false;
+export const CHECKOUT_MARKETS_ENABLED = true;
 
 /** USD → local rate used by Shopify at checkout (measured on a $249 product). */
 export const CHECKOUT_MARKET_RATES: Partial<Record<CurrencyCode, number>> = {
@@ -34,6 +34,7 @@ export const CHECKOUT_MARKET_RATES: Partial<Record<CurrencyCode, number>> = {
   EUR: 219.95 / 249,
   CHF: 207 / 249,
   SEK: 421 / 249,
+  NOK: 2_825 / 249,
   DKK: 1641 / 249,
   CAD: 353 / 249,
   AUD: 359 / 249,
@@ -58,6 +59,7 @@ export const COUNTRY_CHECKOUT_CURRENCY: Record<string, CurrencyCode> = {
   GB: 'GBP',
   CH: 'CHF', LI: 'CHF',
   SE: 'SEK',
+  NO: 'NOK',
   DK: 'DKK',
   PL: 'PLN',
   CZ: 'CZK',
@@ -74,7 +76,7 @@ export const COUNTRY_CHECKOUT_CURRENCY: Record<string, CurrencyCode> = {
 };
 
 /** Countries where Shopify falls back to the shop currency (USD) at checkout. */
-export const USD_FALLBACK_COUNTRIES = new Set(['US', 'BR', 'NO']);
+export const USD_FALLBACK_COUNTRIES = new Set(['US', 'BR']);
 
 /**
  * Currency the buyer will actually be charged in at checkout.

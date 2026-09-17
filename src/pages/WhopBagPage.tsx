@@ -12,6 +12,10 @@ import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import { useLocaleStore } from "@/stores/localeStore";
+import { useLiveCurrency } from "@/hooks/useLiveCurrency";
+import { formatPrice } from "@/lib/currency";
+import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
@@ -67,6 +71,8 @@ const WhopBagPage = () => {
   const isTabby26 = true;
   const useStoreCheckout = true;
   const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
+  const currency = useLiveCurrency();
+  const detectLocale = useLocaleStore((state) => state.detectLocale);
   const nameRef = useRef(bag?.name ?? "");
 
   useEffect(() => {
@@ -164,11 +170,14 @@ const WhopBagPage = () => {
     {
       const storeKey = bagCheckoutKey(bag);
       setLoading(true);
-      trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: storeKey, quantity: 1 });
-      trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [storeKey] });
+      trackAddToCart({ value: price, currency, contentName: name, contentId: storeKey, quantity: 1 });
+      trackInitiateCheckout({ value: price, currency, numItems: 1, contentIds: [storeKey] });
       try {
-        // Country + currency resolve from the buyer's detected market.
-        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1);
+        // Wait for country detection before building the checkout URL so a
+        // fast tap can never fall back to the US market.
+        await detectLocale();
+        const locale = useLocaleStore.getState();
+        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
@@ -237,11 +246,11 @@ const WhopBagPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">${compare}</span>
-            <span className="text-4xl sm:text-5xl font-semibold text-foreground">${price}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatPrice(compare, currency)}</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{formatPrice(price, currency)}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> Local Shipping · US
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
           {bag.gift && (
@@ -255,7 +264,7 @@ const WhopBagPage = () => {
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
             {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+            {useStoreCheckout ? `Secure Checkout — ${formatPrice(price, currency)}` : `Add to Cart — ${formatPrice(price, currency)}`}
           </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
@@ -267,7 +276,7 @@ const WhopBagPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Local Shipping · US</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
@@ -329,7 +338,7 @@ const WhopBagPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Stock</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">
             Yours Today
-            <br />— ${price}
+            <br />— {formatPrice(price, currency)}
           </h2>
           <Button
             onClick={checkout}
@@ -347,7 +356,7 @@ const WhopBagPage = () => {
             <div className="hidden sm:block">
               <p className="text-xs font-semibold">{name}</p>
               <p className="text-xs text-muted-foreground">
-                <span className="line-through mr-1.5">${compare}</span>${price}
+                <span className="line-through mr-1.5">{formatPrice(compare, currency)}</span>{formatPrice(price, currency)}
               </p>
             </div>
             <Button
@@ -355,7 +364,7 @@ const WhopBagPage = () => {
               className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
               {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {useStoreCheckout ? `Secure Checkout — $${price}` : `Add to Cart — $${price}`}
+              {useStoreCheckout ? `Secure Checkout — ${formatPrice(price, currency)}` : `Add to Cart — ${formatPrice(price, currency)}`}
             </Button>
           </div>
         </div>
@@ -383,8 +392,8 @@ const WhopBagPage = () => {
                   <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
                 </span>
                 <span className="text-right leading-tight">
-                  <span className="block text-xs text-muted-foreground line-through">${compare}.00</span>
-                  <span className="block text-lg font-semibold">${price}.00</span>
+                  <span className="block text-xs text-muted-foreground line-through">{formatPrice(compare, currency)}</span>
+                  <span className="block text-lg font-semibold">{formatPrice(price, currency)}</span>
                 </span>
               </button>
 
@@ -398,7 +407,7 @@ const WhopBagPage = () => {
                     <div className="flex-1">
                       <div className="flex justify-between gap-3">
                         <p className="text-sm font-medium leading-snug">{name}</p>
-                        <p className="text-sm font-semibold whitespace-nowrap">${price}.00</p>
+                        <p className="text-sm font-semibold whitespace-nowrap">{formatPrice(price, currency)}</p>
                       </div>
                       {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
@@ -409,18 +418,18 @@ const WhopBagPage = () => {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Subtotal</span>
                       <span>
-                        <span className="text-muted-foreground line-through mr-1.5">${compare}.00</span>${price}.00
+                        <span className="text-muted-foreground line-through mr-1.5">{formatPrice(compare, currency)}</span>{formatPrice(price, currency)}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Shipping</span>
                       <span className="flex items-center gap-1">
-                        <Truck className="w-3.5 h-3.5" /> Local Shipping · US
+                        <Truck className="w-3.5 h-3.5" /> <LocalShippingLabel />
                       </span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
                       <span className="font-semibold">Total</span>
-                      <span className="font-bold">${price}.00</span>
+                      <span className="font-bold">{formatPrice(price, currency)}</span>
                     </div>
                   </div>
                 </div>
