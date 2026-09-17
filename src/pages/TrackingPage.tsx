@@ -18,6 +18,8 @@ type OrderInfo = {
   shipping_state?: string | null;
   shipping_country?: string | null;
   customer_first_name?: string | null;
+  product_name?: string | null;
+  tracking_code?: string | null;
 };
 
 type Step = {
@@ -52,6 +54,7 @@ const STEPS: Step[] = [
   { key: "s12", offsetDays: 15.2, icon: Warehouse,    title: () => "Arrived at regional facility",            location: (c) => [c.state, c.country].filter(Boolean).join(", ") || "Regional Facility" },
   { key: "s13", offsetDays: 16.6, icon: MapPin,       title: () => "Arrived at local delivery facility",      location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Local Facility" },
   { key: "s14", offsetDays: 17.6, icon: Home,         title: () => "Out for delivery",                        location: (c) => c.city || "Local courier" },
+  { key: "s15", offsetDays: 18.4, icon: CheckCircle2, title: () => "Delivered",                               location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Delivery address" },
 ];
 
 function formatStamp(d: Date) {
@@ -80,7 +83,7 @@ const TrackingPage = () => {
     setError(null);
     setOrder(null);
     try {
-      // 1) Orders placed through the new checkout (tracking code or order number)
+      // 1) Our own order history (tracking code, order number, payment id or email)
       const { data: whop } = await supabase.rpc("get_whop_tracking", { code });
       const hit = Array.isArray(whop) ? whop[0] : whop;
       if (hit) {
@@ -88,18 +91,22 @@ const TrackingPage = () => {
         return;
       }
 
-      // 2) Legacy store orders
-      const { data, error } = await supabase.functions.invoke("shopify-order-tracking", {
-        body: { order: code },
-      });
-      if (error) throw error;
-      if (!data?.found) {
-        setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
-      } else {
-        setOrder(data as OrderInfo);
+      // 2) Legacy store lookup — best effort only; stores may be offline
+      try {
+        const { data } = await supabase.functions.invoke("shopify-order-tracking", {
+          body: { order: code },
+        });
+        if (data?.found) {
+          setOrder(data as OrderInfo);
+          return;
+        }
+      } catch {
+        /* legacy store unavailable — fall through to not-found message */
       }
+
+      setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
     } catch (e) {
-      setError("Unable to reach the tracking service. Please try again.");
+      setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
     } finally {
       setLoading(false);
     }
@@ -222,8 +229,18 @@ const TrackingPage = () => {
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {currentIndex >= 0 ? timeline[currentIndex].location(ctx) : "—"}
                     </p>
-                    {order.customer_first_name && (
+                    {order.product_name && (
                       <p className="text-[11px] text-muted-foreground mt-2">
+                        Item: <span className="text-foreground font-medium">{order.product_name}</span>
+                      </p>
+                    )}
+                    {order.tracking_code && (
+                      <p className="text-[11px] text-muted-foreground mt-1">
+                        Tracking: <span className="text-foreground font-medium">{order.tracking_code}</span>
+                      </p>
+                    )}
+                    {order.customer_first_name && (
+                      <p className="text-[11px] text-muted-foreground mt-1">
                         Recipient: <span className="text-foreground font-medium">{order.customer_first_name}</span>
                       </p>
                     )}
