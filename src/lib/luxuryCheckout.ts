@@ -1,4 +1,29 @@
 import { supabase } from '@/integrations/supabase/client';
+import { checkoutCurrencyForCountry } from './checkoutMarkets';
+
+/**
+ * Country + currency the checkout must open with.
+ *
+ * The buyer's detected country is forced into the Shopify checkout (pre-selected
+ * shipping country) and the currency is the one Shopify will actually charge in
+ * that market — so the price on the page always equals the checkout total.
+ */
+export function resolveCheckoutLocale(
+  country?: string | null,
+  currency?: string | null,
+): { country: string; currency: string } {
+  let cc = (country || '').toUpperCase();
+  if (!cc || cc === 'US') {
+    try {
+      // Lazy require to avoid a circular import at module load.
+      const detected = (window as unknown as { __panthariCountry?: string }).__panthariCountry;
+      if (detected) cc = detected.toUpperCase();
+    } catch { /* ignore */ }
+  }
+  if (!/^[A-Z]{2}$/.test(cc)) cc = 'US';
+  const cur = currency || checkoutCurrencyForCountry(cc);
+  return { country: cc, currency: cur };
+}
 
 // Known luxury product keys — arbitrary strings (e.g. handles from admin_products)
 // are also accepted at runtime; buildLuxuryCheckoutUrl falls back to FALLBACK.
