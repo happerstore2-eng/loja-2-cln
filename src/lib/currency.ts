@@ -137,6 +137,8 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
     if (!res) return;
     const code = res.currency as CurrencyCode;
     if (!currencies[code]) return;
+    // A rate measured on the real checkout always wins.
+    if (pinnedByCheckout.has(code)) return;
     const changed = currencies[code].rate !== res.rate;
     currencies[code].rate = res.rate;
     liveRates[code] = res.rate;
