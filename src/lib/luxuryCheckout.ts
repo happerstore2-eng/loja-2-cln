@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { checkoutCurrencyForCountry } from './checkoutMarkets';
+import { useLocaleStore } from '@/stores/localeStore';
 
 /**
  * Country + currency the checkout must open with.
