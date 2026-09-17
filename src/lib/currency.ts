@@ -1,5 +1,3 @@
-import { CHECKOUT_MARKET_RATES, roundToMarket } from './checkoutMarkets';
-
 export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'BRL' | 'CAD' | 'AUD' | 'JPY' | 'KRW' | 'CHF' | 'SEK' | 'NOK' | 'DKK' | 'PLN' | 'CZK' | 'MXN' | 'SGD' | 'HKD' | 'NZD' | 'ILS' | 'AED' | 'MYR' | 'HUF' | 'RON' | 'BGN' | 'ISK';
 
 export interface CurrencyInfo {
@@ -175,11 +173,7 @@ if (typeof window !== 'undefined') {
  */
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
   // `currencies` is updated with Shopify's live presentment rate by
-  // ensureLiveRates(). Static market rates are only a first-paint fallback.
-  const liveRate = liveRates[currency];
-  if (typeof liveRate === 'number') return amountUsd * liveRate;
-  const marketRate = CHECKOUT_MARKET_RATES[currency];
-  if (typeof marketRate === 'number') return roundToMarket(amountUsd * marketRate, currency);
+  // ensureLiveRates(); until it arrives, use the current FX fallback.
   return amountUsd * currencies[currency].rate;
 }
 
