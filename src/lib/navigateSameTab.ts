@@ -8,6 +8,22 @@
  */
 export function navigateSameTab(url: string) {
   if (!url) return;
+  // Never leak the originating domain to the checkout (Shopify would record it
+  // as the order's referring site / landing source). A rel="noreferrer" anchor
+  // guarantees no Referer header regardless of the document referrer policy.
+  try {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_self";
+    a.rel = "noreferrer noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  } catch {
+    /* fall through to location-based navigation */
+  }
   try {
     const target = window.top && window.top !== window ? window.top : window;
     target.location.assign(url);

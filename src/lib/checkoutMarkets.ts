@@ -82,6 +82,8 @@ export const USD_FALLBACK_COUNTRIES = new Set(['US', 'BR', 'NO']);
  * what the checkout does — so the displayed price is never a lie.
  */
 export function checkoutCurrencyForCountry(country?: string | null): CurrencyCode {
+  // Store has no international Markets yet: everyone is charged in USD.
+  if (!CHECKOUT_MARKETS_ENABLED) return 'USD';
   if (!country) return 'USD';
   const c = country.toUpperCase();
   if (COUNTRY_CHECKOUT_CURRENCY[c]) return COUNTRY_CHECKOUT_CURRENCY[c];
