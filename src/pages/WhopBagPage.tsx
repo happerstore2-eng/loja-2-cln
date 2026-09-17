@@ -7,6 +7,7 @@ import { getClickIds } from "@/lib/clickIds";
 import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
+import { useExactPrices } from "@/hooks/useExactPrice";
 import { useBrandUnlock } from "@/lib/brandUnlock";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
@@ -256,8 +257,8 @@ const WhopBagPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatPrice(compare, currency)}</span>
-            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{formatPrice(price, currency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareLabel}</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
@@ -274,7 +275,7 @@ const WhopBagPage = () => {
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
             {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {useStoreCheckout ? `Secure Checkout — ${formatPrice(price, currency)}` : `Add to Cart — ${formatPrice(price, currency)}`}
+            {useStoreCheckout ? `Secure Checkout — ${priceLabel}` : `Add to Cart — ${priceLabel}`}
           </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
@@ -348,7 +349,7 @@ const WhopBagPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Stock</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">
             Yours Today
-            <br />— {formatPrice(price, currency)}
+            <br />— {priceLabel}
           </h2>
           <Button
             onClick={checkout}
@@ -366,7 +367,7 @@ const WhopBagPage = () => {
             <div className="hidden sm:block">
               <p className="text-xs font-semibold">{name}</p>
               <p className="text-xs text-muted-foreground">
-                <span className="line-through mr-1.5">{formatPrice(compare, currency)}</span>{formatPrice(price, currency)}
+                <span className="line-through mr-1.5">{compareLabel}</span>{priceLabel}
               </p>
             </div>
             <Button
@@ -374,7 +375,7 @@ const WhopBagPage = () => {
               className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
               {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {useStoreCheckout ? `Secure Checkout — ${formatPrice(price, currency)}` : `Add to Cart — ${formatPrice(price, currency)}`}
+              {useStoreCheckout ? `Secure Checkout — ${priceLabel}` : `Add to Cart — ${priceLabel}`}
             </Button>
           </div>
         </div>
@@ -402,8 +403,8 @@ const WhopBagPage = () => {
                   <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
                 </span>
                 <span className="text-right leading-tight">
-                  <span className="block text-xs text-muted-foreground line-through">{formatPrice(compare, currency)}</span>
-                  <span className="block text-lg font-semibold">{formatPrice(price, currency)}</span>
+                  <span className="block text-xs text-muted-foreground line-through">{compareLabel}</span>
+                  <span className="block text-lg font-semibold">{priceLabel}</span>
                 </span>
               </button>
 
@@ -417,7 +418,7 @@ const WhopBagPage = () => {
                     <div className="flex-1">
                       <div className="flex justify-between gap-3">
                         <p className="text-sm font-medium leading-snug">{name}</p>
-                        <p className="text-sm font-semibold whitespace-nowrap">{formatPrice(price, currency)}</p>
+                        <p className="text-sm font-semibold whitespace-nowrap">{priceLabel}</p>
                       </div>
                       {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
                       <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
@@ -428,7 +429,7 @@ const WhopBagPage = () => {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Subtotal</span>
                       <span>
-                        <span className="text-muted-foreground line-through mr-1.5">{formatPrice(compare, currency)}</span>{formatPrice(price, currency)}
+                        <span className="text-muted-foreground line-through mr-1.5">{compareLabel}</span>{priceLabel}
                       </span>
                     </div>
                     <div className="flex justify-between">
@@ -439,7 +440,7 @@ const WhopBagPage = () => {
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
                       <span className="font-semibold">Total</span>
-                      <span className="font-bold">{formatPrice(price, currency)}</span>
+                      <span className="font-bold">{priceLabel}</span>
                     </div>
                   </div>
                 </div>
