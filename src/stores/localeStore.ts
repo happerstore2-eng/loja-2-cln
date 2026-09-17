@@ -118,20 +118,29 @@ export const useLocaleStore = create<LocaleStore>()(
         let currency: CurrencyCode = langCurrencyFallback[lang] || 'USD';
         let country: string | null = null;
 
-        try {
-          const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(3000) });
-          if (res.ok) {
+        const detectors = [
+          async () => {
+            const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(2500) });
+            if (!res.ok) return null;
             const data = await res.json();
-            country = data.country_code || null;
-            if (country) {
-              // Always use the currency the buyer is actually charged in at
-              // the Shopify checkout (falls back to USD/EUR like Shopify does).
-              currency = checkoutCurrencyForCountry(country);
-            }
+            return typeof data.country_code === 'string' ? data.country_code : null;
+          },
+          async () => {
+            const res = await fetch('https://api.country.is/', { signal: AbortSignal.timeout(2500) });
+            if (!res.ok) return null;
+            const data = await res.json();
+            return typeof data.country === 'string' ? data.country : null;
+          },
+        ];
+        for (const detect of detectors) {
+          try {
+            country = await detect();
+            if (country) break;
+          } catch {
+            // Try the next provider, then fall back to browser language.
           }
-        } catch {
-          // Fallback to language-based detection
         }
+        if (country) currency = checkoutCurrencyForCountry(country);
 
         // If the browser is in English but the buyer is in a non-English country,
         // switch to that country's default language (e.g. CH -> de, JP -> ja, BR -> pt).
@@ -149,13 +158,13 @@ export const useLocaleStore = create<LocaleStore>()(
     }),
     {
       name: 'panthari-locale',
-      version: 3,
+      version: 4,
       storage: createJSONStorage(() => localStorage),
       migrate: (persisted: any, version) => {
         // Bump: previous versions could persist `detected: true` with a wrong
         // currency (e.g. USD in Brazil) and never re-run detection. Force a
         // fresh detection for anyone coming from v<2.
-        if (version < 3 && persisted) {
+        if (version < 4 && persisted) {
           return { ...persisted, detected: false, country: null };
         }
         return persisted;
