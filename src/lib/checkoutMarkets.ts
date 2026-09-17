@@ -16,6 +16,17 @@
  */
 import type { CurrencyCode } from './currency';
 
+/**
+ * Master switch: set to true ONLY when the active Shopify checkout store has
+ * international Markets enabled (Shopify admin → Settings → Markets, with the
+ * local currency active for each country).
+ *
+ * While false, the checkout charges the shop currency (USD) for every country,
+ * so the site must also display USD — otherwise the buyer sees £/kr/€ on the
+ * page and USD at checkout.
+ */
+export const CHECKOUT_MARKETS_ENABLED = false;
+
 /** USD → local rate used by Shopify at checkout (measured on a $249 product). */
 export const CHECKOUT_MARKET_RATES: Partial<Record<CurrencyCode, number>> = {
   USD: 1,
@@ -71,6 +82,8 @@ export const USD_FALLBACK_COUNTRIES = new Set(['US', 'BR', 'NO']);
  * what the checkout does — so the displayed price is never a lie.
  */
 export function checkoutCurrencyForCountry(country?: string | null): CurrencyCode {
+  // Store has no international Markets yet: everyone is charged in USD.
+  if (!CHECKOUT_MARKETS_ENABLED) return 'USD';
   if (!country) return 'USD';
   const c = country.toUpperCase();
   if (COUNTRY_CHECKOUT_CURRENCY[c]) return COUNTRY_CHECKOUT_CURRENCY[c];

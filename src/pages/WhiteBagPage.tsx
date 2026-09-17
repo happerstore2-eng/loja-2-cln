@@ -36,7 +36,7 @@ const WhiteBagPage = () => {
   const checkout = async () => {
     setLoading(true);
     try {
-      const url = await buildLuxuryCheckoutUrl(bag.checkoutKey, 1, "USD", "US");
+      const url = await buildLuxuryCheckoutUrl(bag.checkoutKey, 1);
       navigateSameTab(url);
     } finally {
       setLoading(false);

@@ -167,7 +167,8 @@ const WhopBagPage = () => {
       trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: storeKey, quantity: 1 });
       trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [storeKey] });
       try {
-        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, "USD", "US");
+        // Country + currency resolve from the buyer's detected market.
+        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1);
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);

@@ -1,4 +1,31 @@
 import { supabase } from '@/integrations/supabase/client';
+import { checkoutCurrencyForCountry } from './checkoutMarkets';
+import { useLocaleStore } from '@/stores/localeStore';
+
+/**
+ * Country + currency the checkout must open with.
+ *
+ * The buyer's detected country is forced into the Shopify checkout (pre-selected
+ * shipping country) and the currency is the one Shopify will actually charge in
+ * that market — so the price on the page always equals the checkout total.
+ */
+export function resolveCheckoutLocale(
+  country?: string | null,
+  currency?: string | null,
+): { country: string; currency: string } {
+  let cc = (country || '').toUpperCase();
+  if (!cc || cc === 'US') {
+    try {
+      const detected = useLocaleStore.getState().country;
+      if (detected) cc = detected.toUpperCase();
+    } catch { /* store not ready — keep fallback */ }
+  }
+  if (!/^[A-Z]{2}$/.test(cc)) cc = 'US';
+  const market = checkoutCurrencyForCountry(cc);
+  // A caller-passed "USD" is just the legacy default — the market currency wins.
+  const cur = currency && currency !== 'USD' ? currency : market;
+  return { country: cc, currency: cur };
+}
 
 // Known luxury product keys — arbitrary strings (e.g. handles from admin_products)
 // are also accepted at runtime; buildLuxuryCheckoutUrl falls back to FALLBACK.
@@ -172,14 +199,12 @@ export async function buildLuxuryCheckoutUrl(
 
   variantId = variantId || FALLBACK.variants[productKey] || FALLBACK.variants[legacyKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const loc = resolveCheckoutLocale(country, currency);
   const params = new URLSearchParams();
   params.set('checkout', '');
-  if (currency) params.set('currency', currency);
-  {
-    const cc = 'US'; // store ships US-only: always force United States at checkout
-    params.set('country', cc);
-    params.set('checkout[shipping_address][country_code]', cc);
-  }
+  params.set('currency', loc.currency);
+  params.set('country', loc.country);
+  params.set('checkout[shipping_address][country_code]', loc.country);
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
 
   const lines = [`${variantId}:${qty}`];
@@ -236,14 +261,12 @@ export async function buildLuxuryMultiCheckoutUrl(
   }
   if (!lines.length) lines.push(`${FALLBACK.variants['chanel-25-mini']}:1`);
 
+  const loc = resolveCheckoutLocale(country, currency);
   const params = new URLSearchParams();
   params.set('checkout', '');
-  if (currency) params.set('currency', currency);
-  {
-    const cc = 'US'; // store ships US-only: always force United States at checkout
-    params.set('country', cc);
-    params.set('checkout[shipping_address][country_code]', cc);
-  }
+  params.set('currency', loc.currency);
+  params.set('country', loc.country);
+  params.set('checkout[shipping_address][country_code]', loc.country);
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return `https://${domain}/cart/${lines.join(',')}?${qs}`;
