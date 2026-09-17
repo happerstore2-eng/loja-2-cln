@@ -54,6 +54,7 @@ const STEPS: Step[] = [
   { key: "s12", offsetDays: 15.2, icon: Warehouse,    title: () => "Arrived at regional facility",            location: (c) => [c.state, c.country].filter(Boolean).join(", ") || "Regional Facility" },
   { key: "s13", offsetDays: 16.6, icon: MapPin,       title: () => "Arrived at local delivery facility",      location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Local Facility" },
   { key: "s14", offsetDays: 17.6, icon: Home,         title: () => "Out for delivery",                        location: (c) => c.city || "Local courier" },
+  { key: "s15", offsetDays: 18.4, icon: CheckCircle2, title: () => "Delivered",                               location: (c) => [c.city, c.state].filter(Boolean).join(", ") || "Delivery address" },
 ];
 
 function formatStamp(d: Date) {
