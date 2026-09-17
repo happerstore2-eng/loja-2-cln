@@ -149,6 +149,16 @@ const WhopBagPage = () => {
     return () => obs.disconnect();
   }, []);
 
+  // Exact amounts the live Shopify checkout charges in the buyer's market, so
+  // the page can never show a different number than the checkout.
+  const exact = useExactPrices(
+    bag ? bagCheckoutKey(bag) : null,
+    bag?.price ?? 0,
+    bag?.compare,
+  );
+  const priceLabel = exact.price;
+  const compareLabel = exact.compare ?? priceLabel;
+
   if (!bag) return <Navigate to="/" replace />;
 
   const { price, compare, tagline, description, highlights } = bag;
