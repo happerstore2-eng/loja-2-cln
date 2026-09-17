@@ -197,14 +197,12 @@ export async function buildLuxuryCheckoutUrl(
 
   variantId = variantId || FALLBACK.variants[productKey] || FALLBACK.variants[legacyKey];
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const loc = resolveCheckoutLocale(country, currency);
   const params = new URLSearchParams();
   params.set('checkout', '');
-  if (currency) params.set('currency', currency);
-  {
-    const cc = 'US'; // store ships US-only: always force United States at checkout
-    params.set('country', cc);
-    params.set('checkout[shipping_address][country_code]', cc);
-  }
+  params.set('currency', loc.currency);
+  params.set('country', loc.country);
+  params.set('checkout[shipping_address][country_code]', loc.country);
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
 
   const lines = [`${variantId}:${qty}`];
@@ -261,14 +259,12 @@ export async function buildLuxuryMultiCheckoutUrl(
   }
   if (!lines.length) lines.push(`${FALLBACK.variants['chanel-25-mini']}:1`);
 
+  const loc = resolveCheckoutLocale(country, currency);
   const params = new URLSearchParams();
   params.set('checkout', '');
-  if (currency) params.set('currency', currency);
-  {
-    const cc = 'US'; // store ships US-only: always force United States at checkout
-    params.set('country', cc);
-    params.set('checkout[shipping_address][country_code]', cc);
-  }
+  params.set('currency', loc.currency);
+  params.set('country', loc.country);
+  params.set('checkout[shipping_address][country_code]', loc.country);
   const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return `https://${domain}/cart/${lines.join(',')}?${qs}`;
