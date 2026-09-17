@@ -15,10 +15,9 @@ export function resolveCheckoutLocale(
   let cc = (country || '').toUpperCase();
   if (!cc || cc === 'US') {
     try {
-      // Lazy require to avoid a circular import at module load.
-      const detected = (window as unknown as { __panthariCountry?: string }).__panthariCountry;
+      const detected = useLocaleStore.getState().country;
       if (detected) cc = detected.toUpperCase();
-    } catch { /* ignore */ }
+    } catch { /* store not ready — keep fallback */ }
   }
   if (!/^[A-Z]{2}$/.test(cc)) cc = 'US';
   const cur = currency || checkoutCurrencyForCountry(cc);
