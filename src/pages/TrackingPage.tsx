@@ -83,7 +83,7 @@ const TrackingPage = () => {
     setError(null);
     setOrder(null);
     try {
-      // 1) Orders placed through the new checkout (tracking code or order number)
+      // 1) Our own order history (tracking code, order number, payment id or email)
       const { data: whop } = await supabase.rpc("get_whop_tracking", { code });
       const hit = Array.isArray(whop) ? whop[0] : whop;
       if (hit) {
@@ -91,18 +91,22 @@ const TrackingPage = () => {
         return;
       }
 
-      // 2) Legacy store orders
-      const { data, error } = await supabase.functions.invoke("shopify-order-tracking", {
-        body: { order: code },
-      });
-      if (error) throw error;
-      if (!data?.found) {
-        setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
-      } else {
-        setOrder(data as OrderInfo);
+      // 2) Legacy store lookup — best effort only; stores may be offline
+      try {
+        const { data } = await supabase.functions.invoke("shopify-order-tracking", {
+          body: { order: code },
+        });
+        if (data?.found) {
+          setOrder(data as OrderInfo);
+          return;
+        }
+      } catch {
+        /* legacy store unavailable — fall through to not-found message */
       }
+
+      setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
     } catch (e) {
-      setError("Unable to reach the tracking service. Please try again.");
+      setError("We couldn't find a shipment for that number yet. Please try again in a few hours.");
     } finally {
       setLoading(false);
     }
