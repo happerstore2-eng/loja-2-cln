@@ -229,8 +229,18 @@ const TrackingPage = () => {
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {currentIndex >= 0 ? timeline[currentIndex].location(ctx) : "—"}
                     </p>
-                    {order.customer_first_name && (
+                    {order.product_name && (
                       <p className="text-[11px] text-muted-foreground mt-2">
+                        Item: <span className="text-foreground font-medium">{order.product_name}</span>
+                      </p>
+                    )}
+                    {order.tracking_code && (
+                      <p className="text-[11px] text-muted-foreground mt-1">
+                        Tracking: <span className="text-foreground font-medium">{order.tracking_code}</span>
+                      </p>
+                    )}
+                    {order.customer_first_name && (
+                      <p className="text-[11px] text-muted-foreground mt-1">
                         Recipient: <span className="text-foreground font-medium">{order.customer_first_name}</span>
                       </p>
                     )}
