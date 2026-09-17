@@ -198,10 +198,14 @@ export function convertPrice(amountUsd: number, currency: CurrencyCode): number 
   return amountUsd * currencies[currency].rate;
 }
 
-export function formatPrice(amountUsd: number | string, currency: CurrencyCode): string {
+export function formatPrice(
+  amountUsd: number | string,
+  currency: CurrencyCode,
+  opts?: { alreadyConverted?: boolean },
+): string {
   const num = typeof amountUsd === 'string' ? parseFloat(amountUsd) : amountUsd;
   const info = currencies[currency];
-  const converted = convertPrice(num, currency);
+  const converted = opts?.alreadyConverted ? num : convertPrice(num, currency);
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 }
 
