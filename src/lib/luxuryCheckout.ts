@@ -21,7 +21,9 @@ export function resolveCheckoutLocale(
     } catch { /* store not ready — keep fallback */ }
   }
   if (!/^[A-Z]{2}$/.test(cc)) cc = 'US';
-  const cur = currency || checkoutCurrencyForCountry(cc);
+  const market = checkoutCurrencyForCountry(cc);
+  // A caller-passed "USD" is just the legacy default — the market currency wins.
+  const cur = currency && currency !== 'USD' ? currency : market;
   return { country: cc, currency: cur };
 }
 
