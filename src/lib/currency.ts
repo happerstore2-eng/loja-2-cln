@@ -67,11 +67,27 @@ function saveCache(cache: RatesCache) {
   try { localStorage.setItem(RATES_CACHE_KEY, JSON.stringify(cache)); } catch {}
 }
 
+// Currencies whose rate was measured on the real Shopify checkout. These are
+// the source of truth: no generic FX feed may overwrite them, otherwise the
+// page price would drift away from the checkout total.
+const pinnedByCheckout = new Set<CurrencyCode>();
+
+/** Pins a currency to the rate the Shopify checkout actually charges. */
+export function setCheckoutRate(code: CurrencyCode, rate: number) {
+  if (!currencies[code] || !(rate > 0)) return;
+  pinnedByCheckout.add(code);
+  if (currencies[code].rate !== rate) {
+    currencies[code].rate = rate;
+    notifyRatesChanged();
+  }
+}
+
 function applyRates(rates: Partial<Record<CurrencyCode, number>>) {
   liveRates = rates;
   let changed = false;
   for (const code of Object.keys(rates) as CurrencyCode[]) {
     const r = rates[code];
+    if (pinnedByCheckout.has(code)) continue;
     if (typeof r === 'number' && r > 0 && currencies[code] && currencies[code].rate !== r) {
       currencies[code].rate = r;
       changed = true;
