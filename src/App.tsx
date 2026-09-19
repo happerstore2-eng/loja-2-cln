@@ -136,7 +136,7 @@ const AppContent = () => {
         <Route path="/ysl-heels-bag" element={<Navigate to="/ysl-hb" replace />} />
         <Route path="/luxe-bag2" element={<Navigate to="/lx-bag" replace />} />
         <Route path="/white-bags" element={<Navigate to="/wht-bags" replace />} />
-        <Route path="/" element={<Index />} />
+        <Route path="/" element={<HomeLegacyPage />} />
         <Route path="/home" element={<HomeLegacyPage />} />
         <Route path="/shop" element={<WhiteShopPage />} />
         <Route path="/b/:slug" element={<WhiteBagPage />} />
