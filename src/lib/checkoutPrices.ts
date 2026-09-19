@@ -7,7 +7,7 @@
  * checkout can never disagree (not even by a rounding cent).
  */
 import { supabase } from '@/integrations/supabase/client';
-import { getActiveLuxuryConfig } from './luxuryCheckout';
+import { getActiveLuxuryConfig, splitVariantIds } from './luxuryCheckout';
 
 type PriceMap = Record<string, { currency: string; amount: number }>;
 
