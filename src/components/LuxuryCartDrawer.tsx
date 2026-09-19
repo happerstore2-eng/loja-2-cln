@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
-import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY } from '@/lib/luxuryCheckout';
+import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY, rotateVariantId } from '@/lib/luxuryCheckout';
 import { useAllBags } from '@/hooks/useAllBags';
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
