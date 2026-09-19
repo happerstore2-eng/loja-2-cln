@@ -214,7 +214,7 @@ export async function buildLuxuryCheckoutUrl(
       const alt = await getConfigForVariant(k);
       if (alt) {
         cfg = alt;
-        variantId = pick(alt);
+        variantId = rotateVariantId(pick(alt));
         break;
       }
     }
