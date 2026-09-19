@@ -256,7 +256,7 @@ export async function buildLuxuryMultiCheckoutUrl(
     const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
     const admin = key.startsWith('admin:') ? key : `admin:${key}`;
     const base = legacy.replace(/-kit$/, '');
-    return (
+    return rotateVariantId(
       cfg.variants[key] ||
       cfg.variants[legacy] ||
       cfg.variants[admin] ||
