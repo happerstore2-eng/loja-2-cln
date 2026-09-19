@@ -45,7 +45,7 @@ const WhiteBagPage = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <MaisonHeader white />
+      <MaisonHeader />
 
       <main>
         <div className="container mx-auto px-5 lg:px-10 py-8 lg:py-14 grid lg:grid-cols-2 gap-10">
@@ -175,7 +175,7 @@ const WhiteBagPage = () => {
         </section>
       </main>
 
-      <MaisonFooter white />
+      <MaisonFooter />
     </div>
   );
 };

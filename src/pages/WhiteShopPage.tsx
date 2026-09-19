@@ -15,7 +15,7 @@ const WhiteShopPage = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <MaisonHeader white />
+      <MaisonHeader />
 
       <main className="container mx-auto px-5 lg:px-10 py-12 lg:py-16">
         <header className="mb-10">
@@ -42,7 +42,7 @@ const WhiteShopPage = () => {
         </div>
       </main>
 
-      <MaisonFooter white />
+      <MaisonFooter />
     </div>
   );
 };

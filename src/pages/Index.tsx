@@ -38,7 +38,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <MaisonHeader white />
+      <MaisonHeader />
 
       <main className="bg-white">
         {/* BAG BANNER */}
@@ -117,7 +117,7 @@ const Index = () => {
         </section>
       </main>
 
-      <MaisonFooter white />
+      <MaisonFooter />
     </div>
   );
 };
