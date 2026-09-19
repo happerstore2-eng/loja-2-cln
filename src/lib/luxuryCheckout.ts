@@ -232,7 +232,7 @@ export async function buildLuxuryCheckoutUrl(
 
   const lines = [`${variantId}:${qty}`];
   for (const extra of extraKeys ?? []) {
-    const id = cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra];
+    const id = rotateVariantId(cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra]);
     if (id) lines.push(`${id}:1`);
   }
 
