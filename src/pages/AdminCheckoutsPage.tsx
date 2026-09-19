@@ -326,7 +326,9 @@ export default function AdminCheckoutsPage() {
                 </p>
                 {productKeys.map((p) => {
                   const ids = splitVariantIds((editing.variants as any)?.[p.key]);
-                  const list = ids.length ? ids : [''];
+                  const extra = extraRows[p.key] || 0;
+                  const base = ids.length ? ids : [''];
+                  const list = [...base, ...Array(extra).fill('')];
                   const setIds = (next: string[]) => setEditing({
                     ...editing,
                     variants: {
