@@ -347,11 +347,13 @@ export default function AdminCheckoutsPage() {
                           <div key={i} className="flex items-center gap-1.5">
                             <Input
                               value={id}
-                              onChange={(e) => {
-                                const next = [...list];
-                                next[i] = e.target.value;
-                                setIds(next);
-                              }}
+                               onChange={(e) => {
+                                 const next = [...list];
+                                 next[i] = e.target.value;
+                                 const filled = next.map((v) => v.trim()).filter(Boolean).length;
+                                 setExtraRows((s) => ({ ...s, [p.key]: Math.max(0, next.length - Math.max(filled, 1)) }));
+                                 setIds(next);
+                               }}
                               placeholder={i === 0 ? 'Ex: 59638507339857' : `Sub-variante ${i + 1}`}
                             />
                             {i === list.length - 1 ? (
