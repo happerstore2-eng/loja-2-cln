@@ -132,6 +132,29 @@ export function invalidateLuxuryCheckoutCache() {
   cache = null;
 }
 
+/** How often a product cycles between its registered sub-variant ids. */
+export const VARIANT_ROTATION_MS = 15 * 60 * 1000;
+
+/** Splits a stored value ("id1,id2,id3") into the list of sub-variant ids. */
+export function splitVariantIds(raw?: string | null): string[] {
+  return String(raw ?? '')
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/**
+ * A product can have several variant ids registered. They rotate deterministically
+ * every 15 minutes so every visitor in the same window gets the same id.
+ */
+export function rotateVariantId(raw?: string | null): string | undefined {
+  const ids = splitVariantIds(raw);
+  if (!ids.length) return undefined;
+  if (ids.length === 1) return ids[0];
+  const slot = Math.floor(Date.now() / VARIANT_ROTATION_MS) % ids.length;
+  return ids[slot];
+}
+
 /**
  * Finds a checkout store that actually has a variant id for `key`.
  * Prefers the active store; falls back to any other configured store
