@@ -87,7 +87,7 @@ export const LuxuryCartDrawer = () => {
       // Chanel 25 Mini already ships with its earrings inside the variant — no extra gift line.
       const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2;
       if (giftUnlockedNow) {
-        const giftId = cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY];
+        const giftId = rotateVariantId(cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY]);
         if (giftId) parts.push(`${giftId}:1`);
       }
       const qs = new URLSearchParams();
