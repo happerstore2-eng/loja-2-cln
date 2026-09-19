@@ -363,7 +363,7 @@ export default function AdminCheckoutsPage() {
                                 variant="outline"
                                 className="h-9 w-9 shrink-0"
                                 title="Adicionar sub-variante (rotação a cada 15 min)"
-                                onClick={() => setIds([...list, ''])}
+                                onClick={() => setExtraRows((s) => ({ ...s, [p.key]: (s[p.key] || 0) + 1 }))}
                               >
                                 <Plus className="w-4 h-4" />
                               </Button>
