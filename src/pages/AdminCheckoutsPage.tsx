@@ -67,6 +67,7 @@ export default function AdminCheckoutsPage() {
   const [loading, setLoading] = useState(false);
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
+  const [extraRows, setExtraRows] = useState<Record<string, number>>({});
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
   const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string }[]>([]);
