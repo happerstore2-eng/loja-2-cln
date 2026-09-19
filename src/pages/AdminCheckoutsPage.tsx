@@ -67,6 +67,7 @@ export default function AdminCheckoutsPage() {
   const [loading, setLoading] = useState(false);
   const [configs, setConfigs] = useState<Config[]>([]);
   const [editing, setEditing] = useState<Partial<Config> | null>(null);
+  const [extraRows, setExtraRows] = useState<Record<string, number>>({});
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
   const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string }[]>([]);
@@ -326,7 +327,9 @@ export default function AdminCheckoutsPage() {
                 </p>
                 {productKeys.map((p) => {
                   const ids = splitVariantIds((editing.variants as any)?.[p.key]);
-                  const list = ids.length ? ids : [''];
+                  const extra = extraRows[p.key] || 0;
+                  const base = ids.length ? ids : [''];
+                  const list = [...base, ...Array(extra).fill('')];
                   const setIds = (next: string[]) => setEditing({
                     ...editing,
                     variants: {
@@ -345,11 +348,13 @@ export default function AdminCheckoutsPage() {
                           <div key={i} className="flex items-center gap-1.5">
                             <Input
                               value={id}
-                              onChange={(e) => {
-                                const next = [...list];
-                                next[i] = e.target.value;
-                                setIds(next);
-                              }}
+                               onChange={(e) => {
+                                 const next = [...list];
+                                 next[i] = e.target.value;
+                                 const filled = next.map((v) => v.trim()).filter(Boolean).length;
+                                 setExtraRows((s) => ({ ...s, [p.key]: Math.max(0, next.length - Math.max(filled, 1)) }));
+                                 setIds(next);
+                               }}
                               placeholder={i === 0 ? 'Ex: 59638507339857' : `Sub-variante ${i + 1}`}
                             />
                             {i === list.length - 1 ? (
@@ -359,7 +364,7 @@ export default function AdminCheckoutsPage() {
                                 variant="outline"
                                 className="h-9 w-9 shrink-0"
                                 title="Adicionar sub-variante (rotação a cada 15 min)"
-                                onClick={() => setIds([...list, ''])}
+                                onClick={() => setExtraRows((s) => ({ ...s, [p.key]: (s[p.key] || 0) + 1 }))}
                               >
                                 <Plus className="w-4 h-4" />
                               </Button>
@@ -370,7 +375,12 @@ export default function AdminCheckoutsPage() {
                                 variant="ghost"
                                 className="h-9 w-9 shrink-0"
                                 title="Remover sub-variante"
-                                onClick={() => setIds(list.filter((_, j) => j !== i))}
+                                 onClick={() => {
+                                   const next = list.filter((_, j) => j !== i);
+                                   const filled = next.map((v) => v.trim()).filter(Boolean).length;
+                                   setExtraRows((s) => ({ ...s, [p.key]: Math.max(0, next.length - Math.max(filled, 1)) }));
+                                   setIds(next);
+                                 }}
                               >
                                 <Trash2 className="w-4 h-4" />
                               </Button>
