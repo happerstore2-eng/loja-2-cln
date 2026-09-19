@@ -374,7 +374,12 @@ export default function AdminCheckoutsPage() {
                                 variant="ghost"
                                 className="h-9 w-9 shrink-0"
                                 title="Remover sub-variante"
-                                onClick={() => setIds(list.filter((_, j) => j !== i))}
+                                 onClick={() => {
+                                   const next = list.filter((_, j) => j !== i);
+                                   const filled = next.map((v) => v.trim()).filter(Boolean).length;
+                                   setExtraRows((s) => ({ ...s, [p.key]: Math.max(0, next.length - Math.max(filled, 1)) }));
+                                   setIds(next);
+                                 }}
                               >
                                 <Trash2 className="w-4 h-4" />
                               </Button>
