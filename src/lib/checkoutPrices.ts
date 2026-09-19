@@ -125,7 +125,9 @@ export function checkoutPriceForKey(productKey?: string | null) {
     variantCache.set(productKey, null);
     getActiveLuxuryConfig()
       .then((cfg) => {
-        const id = cfg?.variants?.[productKey] ?? null;
+        const ids = splitVariantIds(cfg?.variants?.[productKey]);
+        // Sub-variants are the same product: any measured id gives the same price.
+        const id = ids.find((v) => checkoutPriceForVariant(v) != null) ?? ids[0] ?? null;
         variantCache.set(productKey, id);
         if (id) notify();
       })
