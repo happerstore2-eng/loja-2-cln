@@ -413,7 +413,12 @@ export default function AdminCheckoutsPage() {
                       <div key={p.key} className="flex items-center gap-2">
                         <ProductThumb src={p.image} label={p.label} />
                         <span className="text-muted-foreground">{p.label}:</span>{' '}
-                        <span className="font-mono">{c.variants?.[p.key] || '—'}</span>
+                        <span className="font-mono">{rotateVariantId(c.variants?.[p.key]) || '—'}</span>
+                        {splitVariantIds(c.variants?.[p.key]).length > 1 && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted">
+                            {splitVariantIds(c.variants?.[p.key]).length} IDs · 15 min
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>
