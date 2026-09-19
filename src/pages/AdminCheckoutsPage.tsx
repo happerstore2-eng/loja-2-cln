@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
-import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
+import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
@@ -320,22 +320,72 @@ export default function AdminCheckoutsPage() {
               </div>
               <div className="space-y-2">
                 <Label className="text-sm font-semibold">Variant IDs por produto</Label>
-                {productKeys.map((p) => (
-                  <div key={p.key} className="grid grid-cols-[240px_1fr] gap-3 items-center">
-                    <span className="text-sm flex items-center gap-2">
-                      <ProductThumb src={p.image} label={p.label} />
-                      <span className="leading-tight">{p.label}</span>
-                    </span>
-                    <Input
-                      value={(editing.variants as any)?.[p.key] || ''}
-                      onChange={(e) => setEditing({
-                        ...editing,
-                        variants: { ...(editing.variants || {}), [p.key]: e.target.value.trim() },
-                      })}
-                      placeholder="Ex: 59638507339857"
-                    />
-                  </div>
-                ))}
+                <p className="text-[11px] text-muted-foreground">
+                  Clique no + para adicionar sub-variantes do mesmo produto. Com mais de um ID,
+                  o produto alterna automaticamente entre eles a cada 15 minutos.
+                </p>
+                {productKeys.map((p) => {
+                  const ids = splitVariantIds((editing.variants as any)?.[p.key]);
+                  const list = ids.length ? ids : [''];
+                  const setIds = (next: string[]) => setEditing({
+                    ...editing,
+                    variants: {
+                      ...(editing.variants || {}),
+                      [p.key]: next.map((v) => v.trim()).filter(Boolean).join(','),
+                    },
+                  });
+                  return (
+                    <div key={p.key} className="grid grid-cols-[240px_1fr] gap-3 items-start">
+                      <span className="text-sm flex items-center gap-2 pt-1">
+                        <ProductThumb src={p.image} label={p.label} />
+                        <span className="leading-tight">{p.label}</span>
+                      </span>
+                      <div className="space-y-1.5">
+                        {list.map((id, i) => (
+                          <div key={i} className="flex items-center gap-1.5">
+                            <Input
+                              value={id}
+                              onChange={(e) => {
+                                const next = [...list];
+                                next[i] = e.target.value;
+                                setIds(next);
+                              }}
+                              placeholder={i === 0 ? 'Ex: 59638507339857' : `Sub-variante ${i + 1}`}
+                            />
+                            {i === list.length - 1 ? (
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="outline"
+                                className="h-9 w-9 shrink-0"
+                                title="Adicionar sub-variante (rotação a cada 15 min)"
+                                onClick={() => setIds([...list, ''])}
+                              >
+                                <Plus className="w-4 h-4" />
+                              </Button>
+                            ) : (
+                              <Button
+                                type="button"
+                                size="icon"
+                                variant="ghost"
+                                className="h-9 w-9 shrink-0"
+                                title="Remover sub-variante"
+                                onClick={() => setIds(list.filter((_, j) => j !== i))}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            )}
+                          </div>
+                        ))}
+                        {list.filter(Boolean).length > 1 && (
+                          <p className="text-[11px] text-muted-foreground">
+                            {list.filter(Boolean).length} IDs · rotação a cada 15 min
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
               <div className="flex gap-2">
                 <Button onClick={handleSave} disabled={loading}>Salvar</Button>
@@ -363,7 +413,12 @@ export default function AdminCheckoutsPage() {
                       <div key={p.key} className="flex items-center gap-2">
                         <ProductThumb src={p.image} label={p.label} />
                         <span className="text-muted-foreground">{p.label}:</span>{' '}
-                        <span className="font-mono">{c.variants?.[p.key] || '—'}</span>
+                        <span className="font-mono">{rotateVariantId(c.variants?.[p.key]) || '—'}</span>
+                        {splitVariantIds(c.variants?.[p.key]).length > 1 && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted">
+                            {splitVariantIds(c.variants?.[p.key]).length} IDs · 15 min
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>

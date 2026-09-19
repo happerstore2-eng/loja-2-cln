@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
-import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY } from '@/lib/luxuryCheckout';
+import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY, rotateVariantId } from '@/lib/luxuryCheckout';
 import { useAllBags } from '@/hooks/useAllBags';
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from '@/lib/luxuryBagsCatalog';
 import { useLocaleStore } from '@/stores/localeStore';
@@ -70,12 +70,13 @@ export const LuxuryCartDrawer = () => {
       for (const item of items) {
         const legacyKey = item.key.startsWith('admin:') ? item.key.slice('admin:'.length) : item.key;
         const adminKey = item.key.startsWith('admin:') ? item.key : `admin:${item.key}`;
-        const variantId =
+        const variantId = rotateVariantId(
           cfg.variants[item.key] ||
           cfg.variants[legacyKey] ||
           cfg.variants[adminKey] ||
           (await getConfigForVariant(item.key))?.variants?.[item.key] ||
-          (await getConfigForVariant(adminKey))?.variants?.[adminKey];
+          (await getConfigForVariant(adminKey))?.variants?.[adminKey]
+        );
         if (variantId) parts.push(`${variantId}:${item.qty}`);
       }
       if (parts.length === 0) {
@@ -86,7 +87,7 @@ export const LuxuryCartDrawer = () => {
       // Chanel 25 Mini already ships with its earrings inside the variant — no extra gift line.
       const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2;
       if (giftUnlockedNow) {
-        const giftId = cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY];
+        const giftId = rotateVariantId(cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY]);
         if (giftId) parts.push(`${giftId}:1`);
       }
       const qs = new URLSearchParams();

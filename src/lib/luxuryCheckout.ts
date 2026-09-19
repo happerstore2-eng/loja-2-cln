@@ -132,6 +132,29 @@ export function invalidateLuxuryCheckoutCache() {
   cache = null;
 }
 
+/** How often a product cycles between its registered sub-variant ids. */
+export const VARIANT_ROTATION_MS = 15 * 60 * 1000;
+
+/** Splits a stored value ("id1,id2,id3") into the list of sub-variant ids. */
+export function splitVariantIds(raw?: string | null): string[] {
+  return String(raw ?? '')
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/**
+ * A product can have several variant ids registered. They rotate deterministically
+ * every 15 minutes so every visitor in the same window gets the same id.
+ */
+export function rotateVariantId(raw?: string | null): string | undefined {
+  const ids = splitVariantIds(raw);
+  if (!ids.length) return undefined;
+  if (ids.length === 1) return ids[0];
+  const slot = Math.floor(Date.now() / VARIANT_ROTATION_MS) % ids.length;
+  return ids[slot];
+}
+
 /**
  * Finds a checkout store that actually has a variant id for `key`.
  * Prefers the active store; falls back to any other configured store
@@ -183,7 +206,7 @@ export async function buildLuxuryCheckoutUrl(
     c.variants[baseKey] ||
     c.variants[`admin:${baseKey}`];
 
-  let variantId = pick(cfg);
+  let variantId = rotateVariantId(pick(cfg));
 
   // The active store may not carry this exact size/product — use one that does.
   if (!variantId) {
@@ -191,7 +214,7 @@ export async function buildLuxuryCheckoutUrl(
       const alt = await getConfigForVariant(k);
       if (alt) {
         cfg = alt;
-        variantId = pick(alt);
+        variantId = rotateVariantId(pick(alt));
         break;
       }
     }
@@ -209,7 +232,7 @@ export async function buildLuxuryCheckoutUrl(
 
   const lines = [`${variantId}:${qty}`];
   for (const extra of extraKeys ?? []) {
-    const id = cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra];
+    const id = rotateVariantId(cfg.variants[extra] || (await getConfigForVariant(extra))?.variants?.[extra]);
     if (id) lines.push(`${id}:1`);
   }
 
@@ -233,7 +256,7 @@ export async function buildLuxuryMultiCheckoutUrl(
     const legacy = key.startsWith('admin:') ? key.slice('admin:'.length) : key;
     const admin = key.startsWith('admin:') ? key : `admin:${key}`;
     const base = legacy.replace(/-kit$/, '');
-    return (
+    return rotateVariantId(
       cfg.variants[key] ||
       cfg.variants[legacy] ||
       cfg.variants[admin] ||
