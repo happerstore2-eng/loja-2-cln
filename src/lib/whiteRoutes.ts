@@ -6,7 +6,6 @@
 export const WHITE_PATHS = ["/", "/shop", "/track", "/support", "/orders", "/refund"];
 export const WHITE_PREFIXES = ["/b/", "/p/"];
 
-export const isWhitePath = (pathname: string): boolean => {
-  const p = pathname.replace(/\/+$/, "") || "/";
-  return WHITE_PATHS.includes(p) || WHITE_PREFIXES.some((pre) => p.startsWith(pre));
-};
+// The unbranded ("white") chrome is disabled: every page now uses the same
+// branded header/footer as /home.
+export const isWhitePath = (_pathname: string): boolean => false;
