@@ -206,7 +206,7 @@ export async function buildLuxuryCheckoutUrl(
     c.variants[baseKey] ||
     c.variants[`admin:${baseKey}`];
 
-  let variantId = pick(cfg);
+  let variantId = rotateVariantId(pick(cfg));
 
   // The active store may not carry this exact size/product — use one that does.
   if (!variantId) {
