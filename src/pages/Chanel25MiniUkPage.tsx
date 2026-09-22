@@ -184,7 +184,7 @@ const Chanel25MiniUkPage = () => {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting..." : `Secure checkout — ${totalLabel}`}
+            {redirecting ? "Redirecting..." : `Secure checkout`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -378,7 +378,7 @@ const Chanel25MiniUkPage = () => {
               className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {redirecting ? "Redirecting..." : `Checkout — ${totalLabel}`}
+              {redirecting ? "Redirecting..." : `Checkout`}
             </button>
           </div>
         </div>

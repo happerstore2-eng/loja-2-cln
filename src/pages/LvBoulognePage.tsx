@@ -172,7 +172,7 @@ const LvBoulognePage = () => {
             onClick={handleBuy}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> ADD TO CART — {totalLabel}
+            <Lock className="w-4 h-4" /> ADD TO CART
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -331,7 +331,7 @@ const LvBoulognePage = () => {
               onClick={handleBuy}
               className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Add to Cart — {totalLabel}
+              <Lock className="w-4 h-4" /> Add to Cart
             </button>
           </div>
         </div>

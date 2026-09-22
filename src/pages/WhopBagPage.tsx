@@ -276,7 +276,7 @@ const WhopBagPage = () => {
             className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
           >
             {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {useStoreCheckout ? `Secure Checkout — ${priceLabel}` : `Add to Cart — ${priceLabel}`}
+            {useStoreCheckout ? `Secure Checkout` : `Add to Cart`}
           </Button>
 
           {planId && <div className="flex items-center justify-center gap-2 mt-3">
@@ -376,7 +376,7 @@ const WhopBagPage = () => {
               className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
             >
               {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {useStoreCheckout ? `Secure Checkout — ${priceLabel}` : `Add to Cart — ${priceLabel}`}
+              {useStoreCheckout ? `Secure Checkout` : `Add to Cart`}
             </Button>
           </div>
         </div>

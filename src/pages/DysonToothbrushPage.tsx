@@ -477,7 +477,7 @@ export default function DysonToothbrushPage() {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {loading ? "Redirecting..." : `Secure Checkout — $${total}`}
+            {loading ? "Redirecting..." : `Secure Checkout`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -632,7 +632,7 @@ export default function DysonToothbrushPage() {
             disabled={loading}
             className="bg-[#049006] text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-[#037504] transition-colors disabled:opacity-60"
           >
-            {loading ? "Redirecting..." : `Claim mine — $${PRICE}`}
+            {loading ? "Redirecting..." : `Claim mine`}
           </button>
         </div>
       </section>
@@ -651,7 +651,7 @@ export default function DysonToothbrushPage() {
             disabled={loading}
             className="bg-[#049006] text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
           >
-            {loading ? "..." : `Buy — $${total}`}
+            {loading ? "..." : `Buy`}
           </button>
         </div>
       )}

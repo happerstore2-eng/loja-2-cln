@@ -261,7 +261,7 @@ const RingLandingPage = () => {
 
             {/* Color Selector */}
             <div>
-              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color — {currentVariant.name}</p>
+              <p className="text-xs uppercase tracking-widest font-bold mb-3">Color</p>
               <div className="flex gap-3">
                 {colorVariants.map((variant, i) => (
                   <button
@@ -309,7 +309,7 @@ const RingLandingPage = () => {
                   product: {
                     node: {
                       id: `ring-${colorVariants[colorIdx].name}-${size}`,
-                      title: `Coco Crush Ring — ${colorVariants[colorIdx].name}`,
+                      title: `Coco Crush Ring`,
                       description: "18K Gold Quilted Motif Ring",
                       handle: `coco-crush-ring-${colorVariants[colorIdx].name.toLowerCase().replace(/\s/g, '-')}`,
                       vendor: "Panthari",
@@ -337,7 +337,7 @@ const RingLandingPage = () => {
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
               style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
-              ADD TO CART — {fp.price}
+              ADD TO CART
             </button>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
@@ -554,7 +554,7 @@ const RingLandingPage = () => {
                 className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
                 style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
               >
-                CLAIM YOUR RING NOW — {fp.price}
+                CLAIM YOUR RING NOW
               </button>
             </div>
             <img
@@ -610,7 +610,7 @@ const RingLandingPage = () => {
             className="py-4 px-12 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
           >
-            SHOP NOW — {fp.price}
+            SHOP NOW
           </button>
           <p className="text-[10px] opacity-40 uppercase tracking-wider">
             Free shipping · 30-day returns · Lifetime warranty

@@ -102,7 +102,7 @@ const WhiteBagPage = () => {
                 style={{ backgroundColor: "#049006" }}
                 className="w-full text-white text-[12px] uppercase tracking-[0.25em] py-4 rounded-full hover:opacity-90 transition disabled:opacity-60"
               >
-                {loading ? "Loading…" : `Secure Checkout — ${fmt(bag.price)}`}
+                {loading ? "Loading…" : `Secure Checkout`}
               </button>
               <button
                 onClick={() =>
