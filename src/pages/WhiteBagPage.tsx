@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Check, Lock, RotateCcw, ShieldCheck, ShoppingBag, Star, Truck } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
