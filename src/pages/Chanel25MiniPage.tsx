@@ -22,6 +22,8 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import { useLuxuryCart } from "@/stores/luxuryCartStore";
+import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 
 
 
