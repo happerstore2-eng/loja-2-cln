@@ -142,9 +142,16 @@ const Chanel25MiniPage = () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
     keys.forEach((k) => {
       const kit = productKey(k);
+      // Always add the KIT variant (bag + free CC earrings), for every colorway.
       const bag = LUXURY_BAGS.find((b) => b.key === kit) ?? LUXURY_BAGS.find((b) => b.key === k);
       if (bag) {
-        addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+        addToLuxuryCart({
+          key: kit as typeof bag.key,
+          name: CHANEL_25_NAMES[k] ?? bag.name,
+          image: CHANEL_25_IMAGES[k]?.[0] ?? bag.image,
+          price: bag.price,
+          compare: bag.compare,
+        });
       }
     });
   };
