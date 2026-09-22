@@ -120,6 +120,7 @@ const WhiteBagPage = () => {
               <p className="flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-neutral-500 pt-1">
                 <Lock className="w-3 h-3" /> Secure SSL checkout
               </p>
+              <TrustpilotStrip />
             </div>
 
             <div className="grid grid-cols-3 gap-3 mt-8 border-t border-black/10 pt-6">
