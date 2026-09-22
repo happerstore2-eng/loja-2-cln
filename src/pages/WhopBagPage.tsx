@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useParams, Navigate } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -508,6 +509,7 @@ const WhopBagPage = () => {
                 <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                   <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
                 </p>
+                <TrustpilotStrip />
               </div>
               <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
             </div>

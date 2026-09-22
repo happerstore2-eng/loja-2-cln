@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
@@ -272,6 +273,7 @@ const Chanel25MiniWhopPage = () => {
           <div className="flex items-center justify-center gap-1.5 mt-2 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
           </div>
+          <TrustpilotStrip />
 
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
@@ -524,6 +526,7 @@ const Chanel25MiniWhopPage = () => {
               <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
               </p>
+              <TrustpilotStrip />
             </div>
             <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
 

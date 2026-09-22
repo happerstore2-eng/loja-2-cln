@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
 
 import { getClickIds } from "@/lib/clickIds";
@@ -482,6 +483,7 @@ export default function DysonToothbrushPage() {
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
           </div>
+          <TrustpilotStrip />
 
           {/* Trust */}
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
@@ -785,6 +787,7 @@ export default function DysonToothbrushPage() {
             <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
               <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
             </p>
+            <TrustpilotStrip />
             </div>
 
             <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />

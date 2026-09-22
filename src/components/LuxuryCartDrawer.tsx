@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY, rotateVariantId } from '@/lib/luxuryCheckout';
@@ -343,6 +344,7 @@ export const LuxuryCartDrawer = () => {
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
               <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
             </div>
+            <TrustpilotStrip />
           </footer>
         )}
       </aside>
