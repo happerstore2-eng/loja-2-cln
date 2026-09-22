@@ -143,7 +143,7 @@ const CelluLiftPage = () => {
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Sticky top bar */}
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50 text-white">
-        🔥 FLASH SALE — {SAVINGS_PCT}% OFF · FREE WORLDWIDE SHIPPING
+        🔥 FLASH SALE% OFF · FREE WORLDWIDE SHIPPING
       </div>
 
       {/* Header */}
@@ -250,7 +250,7 @@ const CelluLiftPage = () => {
               style={{ backgroundColor: ACCENT, boxShadow: `0 10px 30px -10px ${ACCENT}80` }}
               className="bg-[#049006] text-white hover:bg-[#037504] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
-              ADD TO CART — {fp.price}
+              ADD TO CART
             </button>
 
             <p className="text-center text-[10px] text-neutral-500 uppercase tracking-wider">
@@ -605,7 +605,7 @@ const CelluLiftPage = () => {
             onClick={scrollToBuy}
             className="inline-block px-12 py-5 rounded-xl font-bold text-sm uppercase tracking-widest bg-white text-neutral-900 hover:bg-neutral-100 transition-colors"
           >
-            CLAIM YOURS — {SAVINGS_PCT}% OFF
+            CLAIM YOURS% OFF
           </button>
           <p className="text-[10px] uppercase tracking-wider opacity-80">
             Free worldwide shipping · 30-day money-back guarantee

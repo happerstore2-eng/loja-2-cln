@@ -121,7 +121,7 @@ const KirariPage = () => {
       variantTitle: selectedProduct.title, price: { amount: String(selectedProduct.price), currencyCode: "USD" },
       quantity: 1, selectedOptions: [{ name: "Pack", value: selectedProduct.title }], isExternalProduct: true,
     });
-    // toast removed: ("Added to cart", { description: `${BRAND} — ${selectedProduct.title}`, position: "top-center" });
+    // toast removed: ("Added to cart", { description: `${BRAND}`, position: "top-center" });
     setLoading(false);
   };
 
@@ -234,7 +234,7 @@ const KirariPage = () => {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Add to Cart — {formatUSD(selectedProduct.price)}
+                      Add to Cart
                     </>
                   )}
                 </button>

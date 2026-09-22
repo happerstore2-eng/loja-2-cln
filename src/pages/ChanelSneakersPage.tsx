@@ -236,7 +236,7 @@ const ChanelSneakersPage = () => {
             disabled={loading}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
-            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — ${totalLabel}`}
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -345,7 +345,7 @@ const ChanelSneakersPage = () => {
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today — {priceLabel}</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
           <button
             onClick={handleAddToCart}

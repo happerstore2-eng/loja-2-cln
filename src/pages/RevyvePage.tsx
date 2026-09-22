@@ -255,7 +255,7 @@ const RevyvePage = () => {
           </div>
 
           <button onClick={handleAddToCart} disabled={loading} className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60">
-            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart — $${total}`}
+            <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart`}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -408,7 +408,7 @@ const RevyvePage = () => {
       <section className="bg-red-600 text-white py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-80">Limited Stock</p>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-2">Start Today — ${CAP_PRICE}</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-2">Start Today</h2>
           <p className="mt-2 text-sm opacity-90">Hair care that actually fits into your day.</p>
           <a href="#buy" className="mt-6 inline-flex items-center gap-2 bg-white text-red-600 px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:opacity-90 transition">
             <ShoppingBag className="w-4 h-4" /> Get Yours

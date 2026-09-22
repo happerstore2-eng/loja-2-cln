@@ -194,7 +194,7 @@ const PanthariBagPage = () => {
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" />
-                    Add to Cart — $249
+                    Add to Cart
                   </>
                 )}
               </button>
@@ -260,7 +260,7 @@ const PanthariBagPage = () => {
             Limited Stock
           </p>
           <h2 className="font-serif text-2xl md:text-4xl tracking-tight mb-6">
-            Panthari Bag — $249
+            Panthari Bag
           </h2>
           <button
             onClick={handleAdd}
