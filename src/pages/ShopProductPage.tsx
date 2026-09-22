@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Loader2, ArrowLeft } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -228,6 +229,7 @@ export default function ShopProductPage() {
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
           </div>
+          <TrustpilotStrip />
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Lock, Sparkles, Package, Zap, Wind } from "lucide-react";
 import { Header } from "@/components/Header";
 import { toast } from "sonner";
@@ -248,6 +249,7 @@ const VomeroPage = () => {
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
           </div>
+          <TrustpilotStrip />
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">

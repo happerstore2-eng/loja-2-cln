@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
 import { getActiveLuxuryConfig, getConfigForVariant, GIFT_KEY, rotateVariantId } from '@/lib/luxuryCheckout';
@@ -242,9 +243,9 @@ export const LuxuryCartDrawer = () => {
           {items.length > 0 && upsells.length > 0 && (
             <div className="border-t border-black/10 py-5 bg-neutral-50">
               <div className="flex items-center justify-between px-5 mb-4">
-                <div className="flex items-center gap-2">
-                  <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <p className="text-[10px] uppercase tracking-[0.25em] font-semibold leading-tight">
+                <div className="flex items-center gap-2 bg-black text-white rounded-full pl-3 pr-4 py-2 shadow-sm">
+                  <Gift className="w-4 h-4 shrink-0" strokeWidth={1.8} />
+                  <p className="text-[11px] uppercase tracking-[0.18em] font-bold leading-tight">
                     Add 1 more bag and get an exclusive gift
                   </p>
                 </div>
@@ -343,6 +344,7 @@ export const LuxuryCartDrawer = () => {
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
               <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
             </div>
+            <TrustpilotStrip />
           </footer>
         )}
       </aside>
