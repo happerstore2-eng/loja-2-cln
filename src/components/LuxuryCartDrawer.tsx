@@ -212,11 +212,11 @@ export const LuxuryCartDrawer = () => {
                   {isChanelKit && (
                     <li className="flex gap-4 px-5 py-4 bg-green-50/60">
                       <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
-                        <img src={earringsGift} alt="CC Crystal Earrings" className="w-full h-full object-contain mix-blend-multiply" />
+                        <img src={earringsGift} alt="Chanel Earrings" className="w-full h-full object-contain mix-blend-multiply" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
-                        <p className="font-serif text-sm leading-tight">CC Crystal Earrings</p>
+                        <p className="font-serif text-sm leading-tight">Chanel Earrings</p>
                         <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
                       </div>
                     </li>
