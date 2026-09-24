@@ -38,6 +38,24 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   return partial?.image;
 }
 
+function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  if (adminPrices[key] != null) return adminPrices[key];
+  const handle = key.replace(/^admin:/, '');
+  if (adminPrices[`admin:${handle}`] != null) return adminPrices[`admin:${handle}`];
+  const base = handle.split(':')[0];
+  const exact = LUXURY_BAGS.find((b) => b.key === base);
+  if (exact) return exact.price;
+  const partial = LUXURY_BAGS
+    .filter((b) => base.startsWith(b.key) || b.key.startsWith(base))
+    .sort((a, b) => b.key.length - a.key.length)[0];
+  return partial?.price;
+}
+
+function PriceTag({ price }: { price?: number }) {
+  if (price == null || !Number.isFinite(price)) return null;
+  return <span className="text-xs font-semibold text-primary whitespace-nowrap">${price.toFixed(2).replace(/\.00$/, '')}</span>;
+}
+
 function ProductThumb({ src, label }: { src?: string; label: string }) {
   if (!src) {
     return <div className="w-10 h-10 rounded bg-muted shrink-0" aria-hidden />;
@@ -70,8 +88,9 @@ export default function AdminCheckoutsPage() {
   const [extraRows, setExtraRows] = useState<Record<string, number>>({});
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
-  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string }[]>([]);
+  const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string; price?: number }[]>([]);
   const adminImages = Object.fromEntries(adminKeys.map((p) => [p.key, p.image || '']));
+  const adminPrices = Object.fromEntries(adminKeys.filter((p) => p.price != null).map((p) => [p.key, p.price as number]));
   const YSL_SIZES = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'];
   const YSL_SIZE_KEYS = [
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
@@ -90,7 +109,7 @@ export default function AdminCheckoutsPage() {
       const handle = p.key.replace(/^admin:/, '');
       return !existingKeys.has(handle) && !existingKeys.has(p.key);
     }),
-  ].map((p) => ({ ...p, image: imageForKey(p.key, adminImages) }));
+  ].map((p) => ({ ...p, image: imageForKey(p.key, adminImages), price: priceForKey(p.key, adminPrices) }));
 
 
   useEffect(() => {
@@ -98,11 +117,12 @@ export default function AdminCheckoutsPage() {
       body: { action: 'list' },
       headers: { 'x-admin-password': password },
     }).then(({ data }) => {
-      const products = ((data as any)?.products || []) as { handle: string; title: string; images?: string[] }[];
+      const products = ((data as any)?.products || []) as { handle: string; title: string; images?: string[]; price?: number | string }[];
       setAdminKeys(products.map((p) => ({
         key: `admin:${p.handle}`,
         label: `${p.title} (admin)`,
         image: Array.isArray(p.images) ? p.images[0] : undefined,
+        price: p.price != null ? Number(p.price) : undefined,
       })));
     }).catch(() => {});
   }, [password]);
@@ -341,7 +361,7 @@ export default function AdminCheckoutsPage() {
                     <div key={p.key} className="grid grid-cols-[240px_1fr] gap-3 items-start">
                       <span className="text-sm flex items-center gap-2 pt-1">
                         <ProductThumb src={p.image} label={p.label} />
-                        <span className="leading-tight">{p.label}</span>
+                        <span className="leading-tight">{p.label} <PriceTag price={p.price} /></span>
                       </span>
                       <div className="space-y-1.5">
                         {list.map((id, i) => (
@@ -422,7 +442,7 @@ export default function AdminCheckoutsPage() {
                     {productKeys.map(p => (
                       <div key={p.key} className="flex items-center gap-2">
                         <ProductThumb src={p.image} label={p.label} />
-                        <span className="text-muted-foreground">{p.label}:</span>{' '}
+                        <span className="text-muted-foreground">{p.label}</span> <PriceTag price={p.price} /><span className="text-muted-foreground">:</span>{' '}
                         <span className="font-mono">{rotateVariantId(c.variants?.[p.key]) || '—'}</span>
                         {splitVariantIds(c.variants?.[p.key]).length > 1 && (
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted">
