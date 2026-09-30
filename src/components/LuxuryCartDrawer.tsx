@@ -54,12 +54,13 @@ export const LuxuryCartDrawer = () => {
   const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
+  const bagCount = items.filter((i) => i.key !== 'chanel-gucci-earrings-kit').reduce((sum, item) => sum + item.qty, 0);
   // Isolated landing pages must not promote the rest of the catalog.
   const isolatedLanding =
     typeof window !== 'undefined' &&
     /^\/(panthari-bag|pb|white-bags|wht-bags)/.test(window.location.pathname);
   // Every bag stays visible in the carousel, even the ones already in the cart.
-  const upsells = isolatedLanding ? [] : allBags;
+  const upsells = isolatedLanding || bagCount === 0 ? [] : allBags;
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
@@ -86,7 +87,7 @@ export const LuxuryCartDrawer = () => {
       }
       // 2+ bags unlock the exclusive gift — added to the checkout automatically.
       // Chanel 25 Mini already ships with its earrings inside the variant — no extra gift line.
-      const giftUnlockedNow = items.reduce((s, i) => s + i.qty, 0) >= 2;
+      const giftUnlockedNow = items.filter((i) => i.key !== 'chanel-gucci-earrings-kit').reduce((s, i) => s + i.qty, 0) >= 2;
       if (giftUnlockedNow) {
         const giftId = rotateVariantId(cfg.variants[GIFT_KEY] || (await getConfigForVariant(GIFT_KEY))?.variants?.[GIFT_KEY]);
         if (giftId) parts.push(`${giftId}:1`);
@@ -110,7 +111,7 @@ export const LuxuryCartDrawer = () => {
   const isChanelKitKey = (key: string) => /^chanel-25-mini(-\w+)?-kit$/.test(key);
   const isChanelKey = (key: string) => /^chanel-25-mini/.test(key);
   const hasChanelKit = items.some((i) => isChanelKitKey(i.key));
-  const giftUnlocked = itemCount >= 2 || hasChanelKit;
+  const giftUnlocked = bagCount >= 2 || hasChanelKit;
 
   return (
     <>
@@ -224,7 +225,7 @@ export const LuxuryCartDrawer = () => {
                   </div>
                 );
               })}
-              {itemCount >= 2 && (
+              {bagCount >= 2 && (
                 <li className="flex gap-4 px-5 py-4 bg-green-50/60">
                   <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
