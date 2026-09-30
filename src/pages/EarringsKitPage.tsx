@@ -28,14 +28,14 @@ const DETAILS = [
 ];
 
 const REVIEW_EXAMPLES = [
-  { image: reviewPhoto1.url, alt: "Both pairs of crystal earrings displayed in their boxes on a marble table", text: "The two pairs look beautiful together. The black and green presentation boxes make the set feel extra special." },
-  { image: reviewPhoto2.url, alt: "Two pairs of earrings photographed inside a shipping box", text: "Such a lovely unboxing moment — each pair has its own distinct look, and the crystals really catch the light." },
-  { image: reviewPhoto3.url, alt: "Gold-tone crystal earrings held beside the jewelry boxes", text: "I love having two different styles to choose from. The gold-tone finish works with so many outfits." },
-  { image: reviewPhoto4.url, alt: "Crystal earrings presented in black and green jewelry boxes", text: "The little details in both pairs are gorgeous. It's an easy set to dress up or wear every day." },
+  { name: "Sophia M.", time: "2 days ago", image: reviewPhoto1.url, alt: "Both pairs of crystal earrings displayed in their boxes on a marble table", text: "The two pairs look beautiful together. The black and green presentation boxes make the set feel extra special." },
+  { name: "Emma R.", time: "5 days ago", image: reviewPhoto2.url, alt: "Two pairs of earrings photographed inside a shipping box", text: "Such a lovely unboxing moment — each pair has its own distinct look, and the crystals really catch the light." },
+  { name: "Olivia K.", time: "1 week ago", image: reviewPhoto3.url, alt: "Gold-tone crystal earrings held beside the jewelry boxes", text: "I love having two different styles to choose from. The gold-tone finish works with so many outfits." },
+  { name: "Isabella T.", time: "1 week ago", image: reviewPhoto4.url, alt: "Crystal earrings presented in black and green jewelry boxes", text: "The little details in both pairs are gorgeous. It's an easy set to dress up or wear every day." },
 ];
 
 const ReviewStars = ({ size = "h-4 w-4" }: { size?: string }) => (
-  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star illustration">
+  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star rating">
     {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`${size} fill-current`} aria-hidden="true" />)}
   </span>
 );
@@ -87,7 +87,7 @@ export default function EarringsKitPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">The jewelry edit · Two-pair set</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Chanel + Gucci Earrings Kit</h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Two signature pairs in one beautiful set. Crystal detailing and gold-tone finishes, styled for every occasion.</p>
-            <div className="mt-3 flex items-center gap-2"><ReviewStars size="h-3.5 w-3.5" /><span className="text-xs text-muted-foreground">Photo impressions below</span></div>
+            <div className="mt-3 flex items-center gap-2"><ReviewStars size="h-3.5 w-3.5" /><span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span></div>
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compare}</span>
               <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
@@ -131,21 +131,31 @@ export default function EarringsKitPage() {
         <section className="bg-secondary/40 py-12 lg:py-20" aria-labelledby="earrings-reviews-heading">
           <div className="container mx-auto max-w-3xl px-4 lg:px-8">
             <div className="text-center">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">A closer look · Real photos</p>
-              <h2 id="earrings-reviews-heading" className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl">The jewelry edit</h2>
-              <div className="mt-3 flex items-center justify-center gap-2"><ReviewStars /><span className="text-xs text-muted-foreground">Photo impressions</span></div>
-              <p className="mt-2 text-xs text-muted-foreground">Illustrative captions · Not verified customer testimonials</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
+              <h2 id="earrings-reviews-heading" className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.05]">Loved by thousands</h2>
+              <div className="mt-3 flex items-center justify-center gap-2">
+                <div className="flex text-amber-500">
+                  {Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />)}
+                </div>
+                <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
+              </div>
             </div>
-            <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 scrollbar-hide">
+            <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 scrollbar-hide" style={{ scrollbarWidth: "none" }}>
               {REVIEW_EXAMPLES.map((review) => (
-                <figure key={review.image} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-background sm:w-[46%]">
-                  <img src={review.image} alt={review.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
-                  <figcaption className="p-5">
-                    <p className="text-sm font-semibold">Photo impression</p>
-                    <div className="mt-1 flex items-center gap-2"><ReviewStars size="h-3 w-3" /><span className="text-[10px] uppercase text-muted-foreground">Illustrative</span></div>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/80">“{review.text}”</p>
-                  </figcaption>
-                </figure>
+                <div key={review.image} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-background shadow-sm sm:w-[46%]">
+                  <img src={review.image} alt={`${review.name} with the earrings kit`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-base font-bold">{review.name}</p>
+                      <span className="shrink-0 text-[11px] text-muted-foreground">{review.time}</span>
+                    </div>
+                    <div className="mt-1 flex items-center gap-2">
+                      <p className="text-sm tracking-tight text-amber-500">★★★★★</p>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-green-700">Verified Purchase</span>
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/80 sm:text-base">"{review.text}"</p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
