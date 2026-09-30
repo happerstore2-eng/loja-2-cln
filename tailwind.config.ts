@@ -56,6 +56,10 @@ export default {
           DEFAULT: "hsl(var(--sale))",
           foreground: "hsl(var(--sale-foreground))",
         },
+        checkout: {
+          DEFAULT: "hsl(var(--checkout))",
+          foreground: "hsl(var(--checkout-foreground))",
+        },
         header: {
           DEFAULT: "hsl(var(--header))",
           foreground: "hsl(var(--header-foreground))",

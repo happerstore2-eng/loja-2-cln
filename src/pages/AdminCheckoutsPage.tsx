@@ -7,6 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
+import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
 import { supabase } from '@/integrations/supabase/client';
@@ -26,6 +27,7 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (key === 'chanel-gucci-earrings-kit') return earringsKitPhoto.url;
   if (adminImages[key]) return adminImages[key];
   const handle = key.replace(/^admin:/, '');
   if (adminImages[`admin:${handle}`]) return adminImages[`admin:${handle}`];
@@ -39,6 +41,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  if (key === 'chanel-gucci-earrings-kit') return 99;
   if (adminPrices[key] != null) return adminPrices[key];
   const handle = key.replace(/^admin:/, '');
   if (adminPrices[`admin:${handle}`] != null) return adminPrices[`admin:${handle}`];

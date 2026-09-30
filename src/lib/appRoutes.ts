@@ -74,6 +74,7 @@ import AdminMastershopPage from "@/pages/AdminMastershopPage.tsx";
 import AdminHubPage from "@/pages/AdminHubPage.tsx";
 import VisualWellness from "@/pages/VisualWellness.tsx";
 import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
+import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -116,6 +117,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/ch-25-slv": Chanel25MiniSilverPage,
   "/ch-25-brg": Chanel25MiniBurgundyPage,
   "/ch-25-cart": Chanel25MiniCartPage,
+  "/earrings-kit": EarringsKitPage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,
