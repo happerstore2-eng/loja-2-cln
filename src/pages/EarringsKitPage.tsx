@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, LockKeyhole, Minus, Plus, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { ChevronDown, LockKeyhole, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MaisonFooter, MaisonHeader } from "@/components/MaisonLayout";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -33,6 +33,12 @@ const REVIEW_EXAMPLES = [
   { image: reviewPhoto4.url, alt: "Crystal earrings presented in black and green jewelry boxes", text: "The little details in both pairs are gorgeous. It's an easy set to dress up or wear every day." },
 ];
 
+const ReviewStars = ({ size = "h-4 w-4" }: { size?: string }) => (
+  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star illustration">
+    {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`${size} fill-current`} aria-hidden="true" />)}
+  </span>
+);
+
 export default function EarringsKitPage() {
   const [active, setActive] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -60,7 +66,7 @@ export default function EarringsKitPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <MaisonHeader hideTopBar />
+      <MaisonHeader />
       <main>
         <section className="container mx-auto grid gap-6 px-4 pb-12 pt-5 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:pt-10">
           <div>
@@ -80,6 +86,7 @@ export default function EarringsKitPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">The jewelry edit · Two-pair set</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Chanel + Gucci Earrings Kit</h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Two signature pairs in one beautiful set. Crystal detailing and gold-tone finishes, styled for every occasion.</p>
+            <div className="mt-3 flex items-center gap-2"><ReviewStars size="h-3.5 w-3.5" /><span className="text-xs text-muted-foreground">Photo impressions below</span></div>
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compare}</span>
               <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
@@ -120,16 +127,23 @@ export default function EarringsKitPage() {
             <div><p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">A double statement</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">The finishing touch, twice over.</h2><p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">Wear the CC pair for a classic accent, or reach for the GG pair when the moment calls for a different look. Both pairs arrive together as one kit.</p></div>
           </div>
         </section>
-        <section className="border-b border-border py-12 lg:py-16" aria-labelledby="earrings-reviews-heading">
-          <div className="container mx-auto px-4 lg:px-8">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">Photo impressions</p>
-            <h2 id="earrings-reviews-heading" className="mt-2 text-center font-serif text-3xl sm:text-4xl">A closer look at the set</h2>
-            <p className="mt-3 text-center text-xs text-muted-foreground">Illustrative review copy · Not verified customer testimonials</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="bg-secondary/40 py-12 lg:py-20" aria-labelledby="earrings-reviews-heading">
+          <div className="container mx-auto max-w-3xl px-4 lg:px-8">
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">A closer look · Real photos</p>
+              <h2 id="earrings-reviews-heading" className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl">The jewelry edit</h2>
+              <div className="mt-3 flex items-center justify-center gap-2"><ReviewStars /><span className="text-xs text-muted-foreground">Photo impressions</span></div>
+              <p className="mt-2 text-xs text-muted-foreground">Illustrative captions · Not verified customer testimonials</p>
+            </div>
+            <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 scrollbar-hide">
               {REVIEW_EXAMPLES.map((review) => (
-                <figure key={review.image} className="overflow-hidden rounded-md border border-border bg-card">
+                <figure key={review.image} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-background sm:w-[46%]">
                   <img src={review.image} alt={review.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
-                  <figcaption className="p-4 text-sm leading-relaxed text-foreground">“{review.text}”</figcaption>
+                  <figcaption className="p-5">
+                    <p className="text-sm font-semibold">Photo impression</p>
+                    <div className="mt-1 flex items-center gap-2"><ReviewStars size="h-3 w-3" /><span className="text-[10px] uppercase text-muted-foreground">Illustrative</span></div>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/80">“{review.text}”</p>
+                  </figcaption>
                 </figure>
               ))}
             </div>
