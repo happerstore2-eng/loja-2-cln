@@ -22,7 +22,6 @@ import whiteMain from "@/assets/luxe-bag/bag-tan.jpg";
 import whiteDetail from "@/assets/luxe-bag/detail.jpg";
 import whiteLifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
 import storeLogo from "@/assets/logo-black.png";
-import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -511,7 +510,6 @@ const WhopBagPage = () => {
                 </p>
                 <TrustpilotStrip />
               </div>
-              <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
             </div>
           </div>
         </div>

@@ -22,7 +22,6 @@ import rev249 from "@/assets/dyson/dyson-rev-249.png.asset.json";
 import rev250 from "@/assets/dyson/dyson-rev-250.png.asset.json";
 import rev251 from "@/assets/dyson/dyson-rev-251.png.asset.json";
 import storeLogo from "@/assets/logo-black.png";
-import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 
 const GALLERY = [imgKit.url, img1.url, img2.url];
 
@@ -790,7 +789,6 @@ export default function DysonToothbrushPage() {
             <TrustpilotStrip />
             </div>
 
-            <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
 
             </div>
           </div>
