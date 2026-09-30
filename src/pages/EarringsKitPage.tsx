@@ -9,6 +9,10 @@ import { getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
 import { useLocaleStore } from "@/stores/localeStore";
 import openPhoto from "@/assets/earrings-kit/open.png.asset.json";
 import displayPhoto from "@/assets/earrings-kit/display.png.asset.json";
+import reviewPhoto1 from "@/assets/earrings-kit/reviews/photo-269.png.asset.json";
+import reviewPhoto2 from "@/assets/earrings-kit/reviews/photo-270.png.asset.json";
+import reviewPhoto3 from "@/assets/earrings-kit/reviews/photo-271.png.asset.json";
+import reviewPhoto4 from "@/assets/earrings-kit/reviews/photo-272.png.asset.json";
 
 const KEY = "chanel-gucci-earrings-kit";
 const GALLERY = [
@@ -20,6 +24,13 @@ const DETAILS = [
   { question: "What's included in the kit?", answer: "One pair of Chanel CC crystal earrings and one pair of Gucci GG crystal earrings, presented together as a two-pair set." },
   { question: "Can I order the pairs separately?", answer: "This offer is for the complete two-pair set shown in the photos." },
   { question: "Can I track my order?", answer: "You can check your order status on our Tracking page after purchase." },
+];
+
+const REVIEW_EXAMPLES = [
+  { image: reviewPhoto1.url, alt: "Both pairs of crystal earrings displayed in their boxes on a marble table", text: "The two pairs look beautiful together. The black and green presentation boxes make the set feel extra special." },
+  { image: reviewPhoto2.url, alt: "Two pairs of earrings photographed inside a shipping box", text: "Such a lovely unboxing moment — each pair has its own distinct look, and the crystals really catch the light." },
+  { image: reviewPhoto3.url, alt: "Gold-tone crystal earrings held beside the jewelry boxes", text: "I love having two different styles to choose from. The gold-tone finish works with so many outfits." },
+  { image: reviewPhoto4.url, alt: "Crystal earrings presented in black and green jewelry boxes", text: "The little details in both pairs are gorgeous. It's an easy set to dress up or wear every day." },
 ];
 
 export default function EarringsKitPage() {
@@ -107,6 +118,21 @@ export default function EarringsKitPage() {
           <div className="container mx-auto grid items-center gap-8 px-4 lg:grid-cols-2 lg:gap-14 lg:px-8">
             <div className="aspect-square overflow-hidden"><img src={displayPhoto.url} alt="Two pairs of crystal earrings displayed with their jewelry boxes" loading="lazy" className="h-full w-full object-cover" /></div>
             <div><p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">A double statement</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">The finishing touch, twice over.</h2><p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">Wear the CC pair for a classic accent, or reach for the GG pair when the moment calls for a different look. Both pairs arrive together as one kit.</p></div>
+          </div>
+        </section>
+        <section className="border-b border-border py-12 lg:py-16" aria-labelledby="earrings-reviews-heading">
+          <div className="container mx-auto px-4 lg:px-8">
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">Photo impressions</p>
+            <h2 id="earrings-reviews-heading" className="mt-2 text-center font-serif text-3xl sm:text-4xl">A closer look at the set</h2>
+            <p className="mt-3 text-center text-xs text-muted-foreground">Illustrative review copy · Not verified customer testimonials</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {REVIEW_EXAMPLES.map((review) => (
+                <figure key={review.image} className="overflow-hidden rounded-md border border-border bg-card">
+                  <img src={review.image} alt={review.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                  <figcaption className="p-4 text-sm leading-relaxed text-foreground">“{review.text}”</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
         <section className="container mx-auto max-w-2xl px-4 py-14 lg:py-20">
