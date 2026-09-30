@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { MaisonFooter, MaisonHeader } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useExactPrices } from "@/hooks/useExactPrice";
-import { getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
+import { buildLuxuryCheckoutUrl, getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
+import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
 import openPhoto from "@/assets/earrings-kit/open.png.asset.json";
 import displayPhoto from "@/assets/earrings-kit/display.png.asset.json";
@@ -46,8 +46,8 @@ export default function EarringsKitPage() {
   const [available, setAvailable] = useState(false);
   const [checking, setChecking] = useState(true);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
-  const addItem = useLuxuryCart((s) => s.addItem);
   const currency = useLocaleStore((s) => s.currency);
+  const country = useLocaleStore((s) => s.country);
   const { price, compare } = useExactPrices(KEY, 99, 900);
 
   useEffect(() => {
@@ -58,10 +58,15 @@ export default function EarringsKitPage() {
     return () => { mounted = false; };
   }, []);
 
-  const addToCart = () => {
-    if (!available) return;
-    for (let i = 0; i < quantity; i++) {
-      addItem({ key: KEY, name: "Chanel + Gucci Earrings Kit", image: openPhoto.url, price: 99, compare: 900 });
+  const [buying, setBuying] = useState(false);
+  const buyNow = async () => {
+    if (!available || buying) return;
+    setBuying(true);
+    try {
+      const url = await buildLuxuryCheckoutUrl(KEY, quantity, currency, country ?? undefined);
+      navigateSameTab(url);
+    } finally {
+      setBuying(false);
     }
   };
 
@@ -102,8 +107,8 @@ export default function EarringsKitPage() {
                 <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setQuantity((n) => n + 1)} aria-label="Increase quantity"><Plus /></Button>
               </div>
             </div>
-            <Button onClick={addToCart} disabled={checking || !available} className="mt-6 h-14 w-full rounded-full bg-checkout text-checkout-foreground hover:bg-checkout/90 uppercase tracking-widest">
-              <LockKeyhole /> {checking ? "Checking availability" : available ? "Add to Cart" : "Currently unavailable"}
+            <Button onClick={buyNow} disabled={checking || buying || !available} className="mt-6 h-14 w-full rounded-full bg-checkout text-checkout-foreground hover:bg-checkout/90 uppercase tracking-widest">
+              <LockKeyhole /> {checking ? "Checking availability" : buying ? "Redirecting to checkout" : available ? "Buy Now" : "Currently unavailable"}
             </Button>
             {!checking && !available && <p className="mt-2 text-center text-xs text-muted-foreground">This kit is not yet available for checkout.</p>}
             <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><LockKeyhole className="h-3 w-3" /> Secure checkout · Encrypted payment</p>
