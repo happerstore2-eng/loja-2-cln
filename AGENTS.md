@@ -1,0 +1,2 @@
+Register every new public page in `src/lib/routeMeta.ts`, `src/lib/appRoutes.ts`, and the explicit `src/App.tsx` route list; the app router and page-level cloak/pixel selectors currently use both registries.
+For products using the legacy luxury-cart checkout, only enable purchase after a real variant ID is present in the active checkout configuration; the cart resolves IDs at checkout and must not silently substitute another product.
