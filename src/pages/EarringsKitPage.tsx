@@ -46,8 +46,8 @@ export default function EarringsKitPage() {
   const [available, setAvailable] = useState(false);
   const [checking, setChecking] = useState(true);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
-  const addItem = useLuxuryCart((s) => s.addItem);
   const currency = useLocaleStore((s) => s.currency);
+  const country = useLocaleStore((s) => s.country);
   const { price, compare } = useExactPrices(KEY, 99, 900);
 
   useEffect(() => {
