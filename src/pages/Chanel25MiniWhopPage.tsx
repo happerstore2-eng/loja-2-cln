@@ -14,7 +14,6 @@ import {
   trackInitiateCheckout,
 } from "@/lib/fbPixel";
 import storeLogo from "@/assets/logo-black.png";
-import trustpilotAsset from "@/assets/trustpilot-stars.png.asset.json";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -528,7 +527,6 @@ const Chanel25MiniWhopPage = () => {
               </p>
               <TrustpilotStrip />
             </div>
-            <img src={trustpilotAsset.url} alt="Trustpilot 4.5 star rating" className="h-10 mx-auto mt-2 mb-8 object-contain" />
 
             </div>
           </div>

@@ -20,12 +20,6 @@ export const TrustpilotBadge = () => (
     <span className="text-foreground text-sm leading-snug">
       <b>4.9</b> / 5 based on <u><b>2,583 reviews.</b></u> Rated 5 stars.
     </span>
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/7/78/Trustpilot_Logo_%282022%29.svg"
-      alt="Trustpilot Logo"
-      className="w-[90px] mt-0.5 mb-1"
-      loading="lazy"
-    />
   </div>
 );
 
