@@ -56,7 +56,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'ysl-heels-bag', label: 'YSL Heels + Luxury Handbag' },
   { key: 'ysl-heels', label: 'YSL Heels (shoes only)' },
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
-  { key: 'chanel-gucci-earrings-kit', label: 'Chanel + Gucci Earrings Kit · $99' },
+  { key: 'chanel-gucci-earrings-kit', label: 'Chanel + Gucci Earrings Kit ($99)' },
   { key: GIFT_KEY, label: '🎁 Exclusive Free Gift (2+ bags)' },
 ];
 

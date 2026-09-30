@@ -7,6 +7,7 @@ import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useExactPrices } from "@/hooks/useExactPrice";
 import { getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
+import { useLocaleStore } from "@/stores/localeStore";
 import openPhoto from "@/assets/earrings-kit/open.png.asset.json";
 import displayPhoto from "@/assets/earrings-kit/display.png.asset.json";
 
@@ -17,7 +18,7 @@ const GALLERY = [
 ];
 
 const DETAILS = [
-  { question: "What's included in the kit?", answer: "One pair of Chanel-inspired CC crystal earrings and one pair of Gucci-inspired crystal earrings, presented together as a two-pair set." },
+  { question: "What's included in the kit?", answer: "One pair of Chanel CC crystal earrings and one pair of Gucci GG crystal earrings, presented together as a two-pair set." },
   { question: "Can I order the pairs separately?", answer: "This offer is for the complete two-pair set shown in the photos." },
   { question: "Can I track my order?", answer: "You can check your order status on our Tracking page after purchase." },
 ];
@@ -29,6 +30,7 @@ export default function EarringsKitPage() {
   const [checking, setChecking] = useState(true);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
   const addItem = useLuxuryCart((s) => s.addItem);
+  const currency = useLocaleStore((s) => s.currency);
   const { price, compare } = useExactPrices(KEY, 99, 900);
 
   useEffect(() => {
@@ -67,11 +69,12 @@ export default function EarringsKitPage() {
           <div className="flex flex-col lg:justify-center lg:pb-10">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">The jewelry edit · Two-pair set</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Chanel + Gucci Earrings Kit</h1>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Two signature-inspired pairs in one beautiful set. Crystal detailing and gold-tone finishes, styled for every occasion.</p>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Two signature pairs in one beautiful set. Crystal detailing and gold-tone finishes, styled for every occasion.</p>
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compare}</span>
               <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
             </div>
+            {currency !== "USD" && <p className="mt-2 text-xs text-muted-foreground">Converted estimate from USD. Your checkout determines the final local amount.</p>}
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Truck className="h-4 w-4" /><LocalShippingLabel /></p>
             <div className="mt-7 border-y border-border py-5">
               <p className="text-xs font-semibold uppercase tracking-widest">Included in your kit</p>
