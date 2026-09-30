@@ -35,8 +35,8 @@ const REVIEW_EXAMPLES = [
 ];
 
 const ReviewStars = ({ size = "h-4 w-4" }: { size?: string }) => (
-  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star rating">
-    {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`${size} fill-current`} aria-hidden="true" />)}
+  <span className="inline-flex gap-0.5 text-amber-500" aria-label="Five-star rating">
+    {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`${size} fill-amber-500`} aria-hidden="true" />)}
   </span>
 );
 
@@ -94,13 +94,7 @@ export default function EarringsKitPage() {
             </div>
             {currency !== "USD" && <p className="mt-2 text-xs text-muted-foreground">Converted estimate from USD. Your checkout determines the final local amount.</p>}
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Truck className="h-4 w-4" /><LocalShippingLabel /></p>
-            <div className="mt-7 border-y border-border py-5">
-              <p className="text-xs font-semibold uppercase tracking-widest">Included in your kit</p>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="bg-secondary p-2"><img src={openPhoto.url} alt="Chanel CC earrings in black jewelry box" className="aspect-square w-full object-contain object-left" /><p className="mt-2 text-xs font-medium">Chanel earrings · 1 pair</p></div>
-                <div className="bg-secondary p-2"><img src={displayPhoto.url} alt="Gucci GG earrings with green presentation box" className="aspect-square w-full object-contain object-right" /><p className="mt-2 text-xs font-medium">Gucci earrings · 1 pair</p></div>
-              </div>
-            </div>
+            <div className="mt-7 border-t border-border pt-5" />
             <div className="mt-6 flex items-center gap-4">
               <span className="text-xs font-semibold uppercase tracking-widest">Quantity</span>
               <div className="flex items-center rounded-full border border-border">
