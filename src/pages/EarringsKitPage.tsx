@@ -58,10 +58,15 @@ export default function EarringsKitPage() {
     return () => { mounted = false; };
   }, []);
 
-  const addToCart = () => {
-    if (!available) return;
-    for (let i = 0; i < quantity; i++) {
-      addItem({ key: KEY, name: "Chanel + Gucci Earrings Kit", image: openPhoto.url, price: 99, compare: 900 });
+  const [buying, setBuying] = useState(false);
+  const buyNow = async () => {
+    if (!available || buying) return;
+    setBuying(true);
+    try {
+      const url = await buildLuxuryCheckoutUrl(KEY, quantity, currency, country ?? undefined);
+      navigateSameTab(url);
+    } finally {
+      setBuying(false);
     }
   };
 
