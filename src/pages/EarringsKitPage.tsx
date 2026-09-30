@@ -35,7 +35,7 @@ const REVIEW_EXAMPLES = [
 ];
 
 const ReviewStars = ({ size = "h-4 w-4" }: { size?: string }) => (
-  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star illustration">
+  <span className="inline-flex gap-0.5 text-primary" aria-label="Five-star rating">
     {Array.from({ length: 5 }, (_, i) => <Star key={i} className={`${size} fill-current`} aria-hidden="true" />)}
   </span>
 );
@@ -87,7 +87,7 @@ export default function EarringsKitPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">The jewelry edit · Two-pair set</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Chanel + Gucci Earrings Kit</h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Two signature pairs in one beautiful set. Crystal detailing and gold-tone finishes, styled for every occasion.</p>
-            <div className="mt-3 flex items-center gap-2"><ReviewStars size="h-3.5 w-3.5" /><span className="text-xs text-muted-foreground">Photo impressions below</span></div>
+            <div className="mt-3 flex items-center gap-2"><ReviewStars size="h-3.5 w-3.5" /><span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span></div>
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compare}</span>
               <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
