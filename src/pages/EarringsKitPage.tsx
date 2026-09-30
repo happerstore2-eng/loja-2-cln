@@ -3,7 +3,6 @@ import { ChevronDown, LockKeyhole, Minus, Plus, RotateCcw, ShieldCheck, Truck } 
 import { Button } from "@/components/ui/button";
 import { MaisonFooter, MaisonHeader } from "@/components/MaisonLayout";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { useExactPrices } from "@/hooks/useExactPrice";
 import { getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
@@ -75,7 +74,7 @@ export default function EarringsKitPage() {
               <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
             </div>
             {currency !== "USD" && <p className="mt-2 text-xs text-muted-foreground">Converted estimate from USD. Your checkout determines the final local amount.</p>}
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Truck className="h-4 w-4" /><LocalShippingLabel /></p>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Truck className="h-4 w-4" />Local shipping</p>
             <div className="mt-7 border-y border-border py-5">
               <p className="text-xs font-semibold uppercase tracking-widest">Included in your kit</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
@@ -98,7 +97,7 @@ export default function EarringsKitPage() {
             <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><LockKeyhole className="h-3 w-3" /> Secure checkout · Encrypted payment</p>
             <TrustpilotStrip />
             <div className="mt-7 grid grid-cols-3 gap-2 border-t border-border pt-5 text-center text-[11px] uppercase tracking-wide">
-              <span><Truck className="mx-auto mb-2 h-5 w-5" /><LocalShippingLabel /></span>
+              <span><Truck className="mx-auto mb-2 h-5 w-5" />Local shipping</span>
               <span><RotateCcw className="mx-auto mb-2 h-5 w-5" />Returns</span>
               <span><ShieldCheck className="mx-auto mb-2 h-5 w-5" />Secure payment</span>
             </div>

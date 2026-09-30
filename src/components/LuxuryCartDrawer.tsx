@@ -79,7 +79,12 @@ export const LuxuryCartDrawer = () => {
           (await getConfigForVariant(item.key))?.variants?.[item.key] ||
           (await getConfigForVariant(adminKey))?.variants?.[adminKey]
         );
-        if (variantId) parts.push(`${variantId}:${item.qty}`);
+        // Never send a partial order when a configured product has no variant ID.
+        if (!variantId) {
+          setLoading(false);
+          return;
+        }
+        parts.push(`${variantId}:${item.qty}`);
       }
       if (parts.length === 0) {
         setLoading(false);
