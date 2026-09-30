@@ -94,7 +94,6 @@ export default function EarringsKitPage() {
             </div>
             {currency !== "USD" && <p className="mt-2 text-xs text-muted-foreground">Converted estimate from USD. Your checkout determines the final local amount.</p>}
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Truck className="h-4 w-4" /><LocalShippingLabel /></p>
-            <div className="mt-7 border-t border-border pt-5" />
             <div className="mt-6 flex items-center gap-4">
               <span className="text-xs font-semibold uppercase tracking-widest">Quantity</span>
               <div className="flex items-center rounded-full border border-border">
