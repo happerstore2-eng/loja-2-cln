@@ -23,8 +23,6 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 
 
 
@@ -138,23 +136,22 @@ const Chanel25MiniPage = () => {
   // This page always ships with the free CC earrings → use the KIT variant ids.
   const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
 
-  const addToLuxuryCart = useLuxuryCart((s) => s.addItem);
-  const handleBuy = () => {
-    const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
-    keys.forEach((k) => {
-      const kit = productKey(k);
-      // Always add the KIT variant (bag + free CC earrings), for every colorway.
-      const bag = LUXURY_BAGS.find((b) => b.key === kit) ?? LUXURY_BAGS.find((b) => b.key === k);
-      if (bag) {
-        addToLuxuryCart({
-          key: kit as typeof bag.key,
-          name: CHANEL_25_NAMES[k] ?? bag.name,
-          image: CHANEL_25_IMAGES[k]?.[0] ?? bag.image,
-          price: bag.price,
-          compare: bag.compare,
-        });
-      }
-    });
+  const handleBuy = async () => {
+    if (redirecting) return;
+    setRedirecting(true);
+    try {
+      // Always check out with the KIT variant (bag + free CC earrings), for every colorway.
+      const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
+      const items = keys.map((k) => ({ key: productKey(k), qty: 1 }));
+      const url = await buildLuxuryMultiCheckoutUrl(
+        items,
+        useLocalized ? localeCurrency : undefined,
+        localeCountry ?? undefined,
+      );
+      navigateSameTab(url);
+    } finally {
+      setRedirecting(false);
+    }
   };
 
   return (
