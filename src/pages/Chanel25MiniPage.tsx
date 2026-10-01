@@ -23,8 +23,6 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 
 
 
@@ -138,23 +136,22 @@ const Chanel25MiniPage = () => {
   // This page always ships with the free CC earrings → use the KIT variant ids.
   const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
 
-  const addToLuxuryCart = useLuxuryCart((s) => s.addItem);
-  const handleBuy = () => {
-    const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
-    keys.forEach((k) => {
-      const kit = productKey(k);
-      // Always add the KIT variant (bag + free CC earrings), for every colorway.
-      const bag = LUXURY_BAGS.find((b) => b.key === kit) ?? LUXURY_BAGS.find((b) => b.key === k);
-      if (bag) {
-        addToLuxuryCart({
-          key: kit as typeof bag.key,
-          name: CHANEL_25_NAMES[k] ?? bag.name,
-          image: CHANEL_25_IMAGES[k]?.[0] ?? bag.image,
-          price: bag.price,
-          compare: bag.compare,
-        });
-      }
-    });
+  const handleBuy = async () => {
+    if (redirecting) return;
+    setRedirecting(true);
+    try {
+      // Always check out with the KIT variant (bag + free CC earrings), for every colorway.
+      const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
+      const items = keys.map((k) => ({ key: productKey(k), qty: 1 }));
+      const url = await buildLuxuryMultiCheckoutUrl(
+        items,
+        useLocalized ? localeCurrency : undefined,
+        localeCountry ?? undefined,
+      );
+      navigateSameTab(url);
+    } finally {
+      setRedirecting(false);
+    }
   };
 
   return (
@@ -244,7 +241,7 @@ const Chanel25MiniPage = () => {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {`Add to Cart`}
+            {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -429,7 +426,7 @@ const Chanel25MiniPage = () => {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            Add to Cart
+            {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -451,7 +448,7 @@ const Chanel25MiniPage = () => {
               className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {`Add to Cart`}
+              {redirecting ? "Redirecting" : "Secure Checkout"}
             </button>
           </div>
         </div>
