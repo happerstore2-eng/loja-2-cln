@@ -41,7 +41,7 @@ const WHITE_REVIEWS = [
   { name: "Mia P.", time: "Verified Buyer", text: "Really elegant. The gold hardware is a nice touch. 100% recommend it." },
 ];
 
-const PRICE = 249;
+const PRICE = 459;
 const COMPARE = 6900;
 const PRODUCT_NAME_BRANDED = "Panthari Bag";
 const PRODUCT_NAME_WHITE = "Panthari Bag";
