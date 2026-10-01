@@ -448,7 +448,7 @@ const Chanel25MiniPage = () => {
               className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {`Add to Cart`}
+              {redirecting ? "Redirecting" : "Secure Checkout"}
             </button>
           </div>
         </div>
