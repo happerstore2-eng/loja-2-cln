@@ -335,9 +335,9 @@ const WhopBagPage = () => {
 
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Stock</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Pre–Black Friday</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">
-            Yours Today
+            Your Early Pick
             <br />— {priceLabel}
           </h2>
           <Button

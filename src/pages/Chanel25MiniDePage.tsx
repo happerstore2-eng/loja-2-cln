@@ -211,20 +211,20 @@ const Chanel25MiniDePage = () => {
       {/* Aktion */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Kollektionswechsel · Abverkaufspreis</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · Früher entdecken</p>
+          <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Begrenzter Bestand — schnell vergriffen
+              Pre–Black Friday · Jetzt entdecken
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Aktion zum Kollektionswechsel</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Die Geschenksaison beginnt früher</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Um Platz für die kommende Kollektion zu schaffen, bieten wir die letzten Einheiten dieses Modells zu einem besonderen Aktionspreis an. Die Verfügbarkeit ist begrenzt und das Angebot endet, sobald der Restbestand verkauft ist.
+            Entdecken Sie unsere Pre–Black Friday Auswahl und finden Sie Ihr nächstes Lieblingsstück vor der Geschenksaison.
           </p>
         </div>
       </section>

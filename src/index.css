@@ -42,6 +42,12 @@
     --checkout: 121 95% 29%;
     --checkout-foreground: 0 0% 100%;
 
+    --campaign: 0 0% 9%;
+    --campaign-foreground: 0 0% 100%;
+    --campaign-accent: 350 78% 45%;
+    --campaign-accent-foreground: 0 0% 100%;
+    --campaign-soft: 350 60% 97%;
+
     --header: 0 0% 0%;
     --header-foreground: 0 0% 100%;
 
@@ -241,3 +247,15 @@
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.campaign-hero { height: min(520px, 58vh); min-height: 360px; }
+.campaign-hero-shade { background: linear-gradient(90deg, hsl(var(--campaign) / .94), hsl(var(--campaign) / .25) 60%, transparent); }
+.campaign-marquee { animation: scroll-brands 45s linear infinite; width: max-content; }
+@media (max-width: 639px) {
+  .campaign-hero { height: 420px; min-height: 0; }
+  .campaign-hero > img { object-position: 65% center; }
+  .campaign-hero-shade { background: linear-gradient(90deg, hsl(var(--campaign) / .96), hsl(var(--campaign) / .75) 50%, hsl(var(--campaign) / .12)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-marquee { animation: none; }
+}

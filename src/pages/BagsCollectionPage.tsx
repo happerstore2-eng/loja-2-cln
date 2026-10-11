@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Lock, Gift, ArrowRight, ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import collectionHeroBanner from "@/assets/collection-hero-banner-v2.png.asset.json";
+import { PreBlackFridayHero } from "@/components/PreBlackFridayHero";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -65,32 +65,23 @@ const BagsCollectionPage = () => {
 
       <main>
         {/* HERO — main collection banner (no link) */}
-        <section className="relative">
-          <img
-            src={collectionHeroBanner.url}
-            alt="Panthari Last Pieces. Factory Pricing. Limited availability on luxury bags and heels."
-            className="w-full h-auto object-cover"
-            width={1920}
-            height={800}
-            loading="eager"
-          />
-        </section>
+        <PreBlackFridayHero collection />
 
         {/* PROMO — GIFT */}
-        <section className="bg-black text-white">
+        <section className="bg-campaign text-campaign-foreground">
           <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
             <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> On Your Second Bag — Receive an Exclusive Gift
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> Pre–Black Friday · A Free Gift With Your Second Bag
             </span>
           </div>
         </section>
 
 
-        <section className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">The Collection</p>
-          <h1 className="font-serif text-4xl lg:text-6xl tracking-tight mb-4">All Bags</h1>
+        <section id="collection" className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center scroll-mt-44">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday Selection</p>
+          <h2 className="font-serif text-4xl lg:text-6xl mb-4">All Bags</h2>
           <p className="text-sm text-neutral-600 max-w-xl mx-auto">
-            The complete Panthari edit — timeless silhouettes, crafted with intention.
+            The early edit — timeless silhouettes for your gifting season.
           </p>
         </section>
 
@@ -106,6 +97,7 @@ const BagsCollectionPage = () => {
                       loading="lazy"
                       className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`}
                     />
+                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Early Access</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
@@ -151,11 +143,11 @@ const BagsCollectionPage = () => {
         {/* FINAL CTA */}
         <section className="bg-black text-white">
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.5em] opacity-70 mb-4">The Collection</p>
-            <h2 className="font-serif text-4xl lg:text-6xl tracking-tight mb-5">Find your icon.</h2>
+            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Pre–Black Friday</p>
+            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Start the season early.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
             <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop the Collection <ArrowRight className="w-3.5 h-3.5" />
+              Shop the Early Edit <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>

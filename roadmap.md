@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Aplicar tema Pré-Black Friday no cabeçalho, home, catálogo, produtos e carrinho sem alterar preços ou checkout.
+
 - [x] Remover condicionais de acesso por parâmetro nos elementos públicos e manter atribuição dos anúncios.
 
 - [x] Deixar o checkout de /dy-whop igual ao de /ch-whop

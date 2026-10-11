@@ -174,7 +174,7 @@ const Chanel25MiniUkPage = () => {
                 <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free gift included</p>
               </div>
               <p className="font-serif text-base mt-0.5 leading-tight">CHANEL CC Crystal Earrings</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">Free with every bag — today only.</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">Free with every bag · The gift edit.</p>
             </div>
           </div>
 
@@ -213,20 +213,20 @@ const Chanel25MiniUkPage = () => {
       {/* Promotion */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection change · Clearance price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · The early edit</p>
+          <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Limited stock — selling out fast
+              Pre–Black Friday · Shop ahead of the rush
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">End of season promotion</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Start your gifting season early</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for the upcoming collection, we're offering the last units of this model at a special promotional price. Availability is limited and the offer ends once remaining stock is sold.
+            Discover the Pre–Black Friday edit and find your next everyday icon ahead of the gifting season.
           </p>
         </div>
       </section>
