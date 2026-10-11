@@ -63,6 +63,7 @@ const PRESETS = [
   { key: "7d", label: "7 dias", days: 6 },
   { key: "30d", label: "30 dias", days: 29 },
   { key: "90d", label: "90 dias", days: 89 },
+  { key: "all", label: "Todo o histórico", days: 0 },
 ];
 
 export default function AdminAccountingPage() {
@@ -86,6 +87,7 @@ export default function AdminAccountingPage() {
   const [ordersList, setOrdersList] = useState<any[]>([]);
   const [ordersStats, setOrdersStats] = useState<any[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState("ads");
   const [ordersStoreFilter, setOrdersStoreFilter] = useState<string>("all");
 
   const [costForm, setCostForm] = useState({ product_id: "", product_title: "", cost: "" });
@@ -109,6 +111,10 @@ export default function AdminAccountingPage() {
     const p = PRESETS.find((x) => x.key === k);
     if (!p) return;
     const base = new Date();
+    if (k === "all") {
+      setFrom("2000-01-01"); setTo(ymd(base)); setGranularity("month");
+      return;
+    }
     if ((p as any).yesterday) {
       const y = new Date(base); y.setDate(base.getDate() - 1);
       setFrom(ymd(y)); setTo(ymd(y)); setGranularity("day");
@@ -211,9 +217,14 @@ export default function AdminAccountingPage() {
       const r = await call(pwd, { action: "list_orders", from, to });
       setOrdersList(r.orders || []);
       setOrdersStats(r.stats || []);
+      if (r.errors?.length) toast.warning("Algumas lojas não responderam; os pedidos disponíveis foram carregados.");
     } catch (e: any) { toast.error(e.message); }
     finally { setOrdersLoading(false); }
   }, [pwd, from, to]);
+
+  useEffect(() => {
+    if (activeTab === "orders") loadOrders();
+  }, [activeTab, loadOrders, summary]);
 
 
 
@@ -411,7 +422,7 @@ export default function AdminAccountingPage() {
         </div>
 
         {/* Tabs: costs / ads / top products / orders */}
-        <Tabs defaultValue="ads" onValueChange={(v) => { if (v === "orders" && ordersList.length === 0) loadOrders(); }}>
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="bg-[#0d0d0d] border border-zinc-800/60">
             <TabsTrigger value="ads" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Gasto em Ads</TabsTrigger>
             <TabsTrigger value="costs" className="data-[state=active]:bg-emerald-500 data-[state=active]:text-black">Custos de Produtos</TabsTrigger>
@@ -587,7 +598,7 @@ export default function AdminAccountingPage() {
                 <span className="text-sm text-zinc-300">
                   Pedidos entre <b className="text-white font-mono">{from}</b> e <b className="text-white font-mono">{to}</b>
                 </span>
-                <span className="text-[11px] text-zinc-500">Cancelados excluídos · Fuso BR (UTC-3)</span>
+                <span className="text-[11px] text-zinc-500">Cancelados excluídos · Fuso de cada loja Shopify</span>
                 <div className="ml-auto flex items-center gap-2">
                   <Select value={ordersStoreFilter} onValueChange={setOrdersStoreFilter}>
                     <SelectTrigger className="bg-black border-zinc-800 text-white h-9 w-44 text-xs">

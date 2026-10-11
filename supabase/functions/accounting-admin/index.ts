@@ -2,6 +2,7 @@
 // + gasto de anúncios manual, agrupa por dia/semana/mês, calcula lucro/ROAS/CPA.
 import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { accountingDate, storeDayKey } from "../_shared/accounting-dates.ts";
 
 const corsHeaders = {
   ...baseCors,
@@ -21,7 +22,7 @@ function cleanDomain(v: string | undefined): string {
   return (v || "").trim().replace(/^https?:?\/\//i, "").replace(/\/+$/, "");
 }
 
-type Store = { id: string; label: string; domain: string; token: string; kind?: "shopify" | "whop" };
+type Store = { id: string; label: string; domain: string; token: string; timeZone?: string; kind?: "shopify" | "whop" };
 
 async function listStores(): Promise<Store[]> {
   const stores: Store[] = [];
@@ -54,6 +55,14 @@ async function listStores(): Promise<Store[]> {
   if (Deno.env.get("WHOP_API_KEY")) {
     stores.push({ id: "whop", label: "Whop", domain: "whop.com", token: Deno.env.get("WHOP_API_KEY")!, kind: "whop" });
   }
+  await Promise.all(stores.filter((s) => s.kind !== "whop").map(async (store) => {
+    const res = await fetch(`https://${store.domain}/admin/api/${API_VERSION}/shop.json?fields=iana_timezone`, {
+      headers: { "X-Shopify-Access-Token": store.token },
+    }).catch(() => null);
+    if (!res?.ok) return;
+    const data = await res.json();
+    store.timeZone = data.shop?.iana_timezone || "America/Sao_Paulo";
+  }));
   return stores;
 }
 
@@ -127,7 +136,6 @@ async function fetchWhopOrders(token: string, sinceIso: string): Promise<any[]> 
 
 async function shopifyFetchOrdersPage(store: Store, sinceIso: string, cursor?: string) {
   const params = new URLSearchParams({
-    status: "any",
     limit: "250",
     fields:
       "id,name,created_at,cancelled_at,financial_status,total_price,subtotal_price,total_discounts,currency,line_items",
@@ -135,6 +143,7 @@ async function shopifyFetchOrdersPage(store: Store, sinceIso: string, cursor?: s
   if (cursor) {
     params.set("page_info", cursor);
   } else {
+    params.set("status", "any");
     params.set("created_at_min", sinceIso);
   }
   const url = `https://${store.domain}/admin/api/${API_VERSION}/orders.json?${params.toString()}`;
@@ -163,7 +172,11 @@ async function fetchAllOrders(store: Store, sinceIso: string) {
     if (!next) break;
     cursor = next;
   }
-  return all;
+  return all.map((o) => ({
+    ...o,
+    source_created_at: o.created_at,
+    created_at: accountingDate(o.created_at, store.timeZone),
+  }));
 }
 
 async function loadAdminVariantMap(sb: any) {
@@ -247,7 +260,7 @@ Deno.serve(async (req) => {
     if (action === "verify") return json({ ok: true });
 
     if (action === "list_stores") {
-      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain })) });
+      return json({ stores: (await listStores()).map((s) => ({ id: s.id, label: s.label, domain: s.domain, time_zone: s.timeZone })) });
     }
 
     // ==== Lista pedidos por loja num range (auditoria de atribuição) ====
@@ -285,7 +298,7 @@ Deno.serve(async (req) => {
               store_domain: store.domain,
               id: o.id,
               name: o.name,
-              created_at: o.created_at,
+              created_at: o.source_created_at || o.created_at,
               br_date: brDayKey,
               total_price: revenue,
               currency: o.currency,
@@ -307,7 +320,7 @@ Deno.serve(async (req) => {
       const stats = Object.values(perStore).map((s) => ({
         ...s, revenue: +s.revenue.toFixed(2),
       }));
-      return json({ orders: rows, stats, errors, tz: "America/Sao_Paulo (UTC-3)" });
+      return json({ orders: rows, stats, errors, tz: "Fuso de cada loja Shopify" });
     }
 
     // ==== Puxa produtos da Whop → placeholders em product_costs (chave whop:<product_id>) ====
@@ -629,7 +642,7 @@ Deno.serve(async (req) => {
 
       // Fetch from earliest boundary (range start or yesterday), whichever earlier
       const earliest = fromDate < yesterdayStartUtc ? fromDate : yesterdayStartUtc;
-      const sinceIso = earliest.toISOString();
+      const sinceIso = new Date(earliest.getTime() - 86_400_000).toISOString();
 
       const stores = await listStores();
       const adminVariantMap = await loadAdminVariantMap(sb);
@@ -696,9 +709,13 @@ Deno.serve(async (req) => {
               orderCogs += lookupUnitCost(productId, sku) * qty;
             }
 
-            const st = storeTotals.get(store.id)!;
-            const inToday = created >= todayStartUtc && created < todayEndUtc;
-            const inYesterday = created >= yesterdayStartUtc && created < yesterdayEndUtc;
+            const st = storeTotals.get(store.id);
+            if (!st) continue;
+            const storeToday = storeDayKey(new Date(), store.timeZone);
+            const storeYesterday = new Date(storeToday + "T12:00:00Z");
+            storeYesterday.setUTCDate(storeYesterday.getUTCDate() - 1);
+            const inToday = ymd(created) === storeToday;
+            const inYesterday = ymd(created) === storeYesterday.toISOString().slice(0, 10);
             if (inToday) { st.today_revenue += revenue; st.today_orders += 1; st.today_cogs += orderCogs; }
             if (inYesterday) { st.yesterday_revenue += revenue; st.yesterday_orders += 1; st.yesterday_cogs += orderCogs; }
 
