@@ -53,11 +53,11 @@ const SHOPIFY_MARKETS: Record<string, { currency: string; rate: number }> = {
 
 // Product prices sold on the site (USD, from PRICE_USD constants).
 const CATALOG_USD = [
-  { key: 'chanel-25-mini', usd: 249 },
-  { key: 'lv-neverfull-gm', usd: 210 },
-  { key: 'lv-neverfull-mm', usd: 280 },
-  { key: 'lv-boulogne', usd: 190 },
-  { key: 'coach-tabby-20', usd: 180 },
+  { key: 'chanel-25-mini', usd: 459 },
+  { key: 'lv-neverfull-gm', usd: 330 },
+  { key: 'lv-neverfull-mm', usd: 400 },
+  { key: 'lv-boulogne', usd: 310 },
+  { key: 'coach-tabby-20', usd: 300 },
 ];
 
 /** What the Shopify checkout should charge (rounded to currency decimals). */

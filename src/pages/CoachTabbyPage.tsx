@@ -30,7 +30,7 @@ const REVIEWS = [
 ];
 
 
-const PRICE_USD = 180;
+const PRICE_USD = 300;
 
 
 const TEXT_REVIEWS = [
