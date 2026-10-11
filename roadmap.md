@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Conferir histórico e contagem de vendas de hoje da PANTHARI PAY 4 (k9tbpy-ng.myshopify.com).
+- [x] Conferir histórico e contagem da PANTHARI PAY 4: quatro vendas hoje, dois pedidos ontem no fuso Shopify; histórico disponível carrega e acompanha filtros de datas.
 
 - [x] Remover gatilhos extras Pré-Black Friday, aplicar preto e trocar Early Access por Cost Price.
 - [x] Aumentar preços cadastrados e preços-base das bolsas em US$120, exceto Chanel 25/25 Mini e kits dessas linhas.
