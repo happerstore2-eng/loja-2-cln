@@ -249,20 +249,20 @@ const Chanel25MiniGPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · The Early Edit</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Cost Price</p>
           <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
             <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Pre–Black Friday · Shop Ahead of the Rush
+              Cost Price
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Start Your Gifting Season Early</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Discover the Collection</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            Discover the Pre–Black Friday edit and find your next everyday icon ahead of the gifting season.
+            Discover your next everyday icon.
           </p>
         </div>
       </section>
@@ -395,8 +395,8 @@ const Chanel25MiniGPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Pre–Black Friday</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Your Early Pick<br/>— {priceLabel}</h2>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleBuy}

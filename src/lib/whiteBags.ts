@@ -64,7 +64,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "everyday-bag-tan",
     name: "The Everyday Bag · Tan",
     tagline: "Warm and wearable",
-    price: 220,
+    price: 340,
     compare: 690,
     images: [bagTan, bagDetail, lifestyle, lifestyleStreet],
     description:
@@ -81,7 +81,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "structured-tote",
     name: "The Structured Tote",
     tagline: "Room for the day",
-    price: 210,
+    price: 330,
     compare: 590,
     images: [bagMain, bagDetail, lifestyleStreet, heroEditorial],
     description:
@@ -98,7 +98,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "soft-shoulder-bag",
     name: "The Soft Shoulder Bag",
     tagline: "Relaxed shape",
-    price: 180,
+    price: 300,
     compare: 349,
     images: [bagDetail, bagMain, lifestyle, lifestyleStreet],
     description:
@@ -115,7 +115,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "evening-mini-bag",
     name: "The Evening Mini Bag",
     tagline: "For after hours",
-    price: 190,
+    price: 310,
     compare: 520,
     images: [heroEditorial, bagBlack, bagDetail, lifestyle],
     description:

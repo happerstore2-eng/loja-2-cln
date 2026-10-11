@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Remover gatilhos extras Pré-Black Friday, aplicar preto e trocar Early Access por Cost Price.
+- [x] Aumentar preços cadastrados e preços-base das bolsas em US$120, exceto Chanel 25/25 Mini e kits dessas linhas.
+- [ ] Atualizar os preços cobrados pelas variantes da loja ativa www.panth-us.com — sem acesso administrativo a essa loja; medições reais de checkout ainda retornam valores anteriores e não devem ser adulteradas.
+
 - [x] Aplicar tema Pré-Black Friday no cabeçalho, home, catálogo, produtos e carrinho sem alterar preços ou checkout.
 
 - [x] Remover condicionais de acesso por parâmetro nos elementos públicos e manter atribuição dos anúncios.

@@ -15,7 +15,7 @@ import review3 from "@/assets/ysl-heels-bag/reviews/review-3.png.asset.json";
 import review4 from "@/assets/ysl-heels-bag/reviews/review-4.png.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
-const PRICE_USD = 289;
+const PRICE_USD = 409;
 const COMPARE_USD = 4900;
 
 const IMAGES = [heroAsset.url];
@@ -236,14 +236,14 @@ const YslHeelsBagPage = () => {
       {/* Limited stock banner */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · The Early Edit</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Cost Price</p>
           <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
             <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Pre–Black Friday · Shop Ahead of the Rush
+              Cost Price
             </div>
           </div>
 

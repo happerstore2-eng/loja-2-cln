@@ -48,8 +48,8 @@ import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
   { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 459, compare: 6900 },
-  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 210, compare: 1100 },
-  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 190, compare: 1875 },
+  { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 330, compare: 1100 },
+  { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 310, compare: 1875 },
   { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 459, compare: 6900 },
 
 ];
@@ -60,11 +60,11 @@ const BAGS: { name: string; brand: string; tag: string; price: number; compare: 
   { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 459, compare: 6900, image: chanelWhiteBag.url, href: "/ch-25-wht", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 459, compare: 6900, image: chanelSilverBag.url, href: "/ch-25-slv", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 459, compare: 6900, image: chanelBurgundyBag.url, href: "/ch-25-brg", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 210, compare: 1100, image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", contain: true },
-  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 280, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
-  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 190, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
-  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 180, compare: 349, image: coachBag, href: "/co-tb-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
-  { name: "Coach Tabby 26 + Cherry Keychain Gift", brand: "Coach", tag: "New In", price: 220, compare: 690, image: tabby26Main.url, href: "/w/sh-26-brn", key: "coach-tabby-26-brown" as LuxuryProductKey, contain: true },
+  { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 330, compare: 1100, image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", contain: true },
+  { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 400, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
+  { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 310, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
+  { name: "Coach Tabby Shoulder 20", brand: "Coach", tag: "Bestseller", price: 300, compare: 349, image: coachBag, href: "/co-tb-20", key: "coach-tabby-20", contain: true, imageClass: COACH_ZOOM },
+  { name: "Coach Tabby 26 + Cherry Keychain Gift", brand: "Coach", tag: "New In", price: 340, compare: 690, image: tabby26Main.url, href: "/w/sh-26-brn", key: "coach-tabby-26-brown" as LuxuryProductKey, contain: true },
 ];
 
 /* ============================ SECURE CHECKOUT BUTTON ============================ */
@@ -255,8 +255,8 @@ const Index = () => {
         <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday Selection</p>
-              <h2 className="font-serif text-3xl lg:text-4xl">Shop ahead of the rush.</h2>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">The Bag Selection</p>
+              <h2 className="font-serif text-3xl lg:text-4xl">Discover the collection.</h2>
             </div>
             <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
               View All <ArrowRight className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ const Index = () => {
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
-                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Early Access</span>
+                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Cost Price</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
@@ -300,7 +300,7 @@ const Index = () => {
               />
             </div>
             <div className="p-6 md:p-10">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday · Gift Edit</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
                 Chanel 25 Mini + Crystal Earrings
               </h2>
@@ -340,7 +340,7 @@ const Index = () => {
               />
             </div>
             <div className="p-6 md:p-10 md:order-1">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday · Gift Edit</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
                 Coach Tabby 26 + Cherry Keychain Gift
               </h2>
@@ -352,7 +352,7 @@ const Index = () => {
                 <span>Cherry keychain included free with this kit.</span>
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{fmt(220)}</span>
+                <span className="text-2xl font-medium">{fmt(340)}</span>
                 <span className="text-neutral-400 line-through text-sm">{fmt(690)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -398,11 +398,11 @@ const Index = () => {
         {/* FINAL CTA */}
         <section className="bg-black text-white">
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Pre–Black Friday · Panthari</p>
-            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Start the season early.</h2>
+            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Panthari</p>
+            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Find your everyday icon.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
             <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop the Early Edit <ArrowRight className="w-3.5 h-3.5" />
+              Shop All Bags <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>
