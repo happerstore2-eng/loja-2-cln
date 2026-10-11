@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Remover gatilhos extras Pré-Black Friday, aplicar preto e trocar Early Access por Cost Price.
+- [ ] Aumentar bolsas em US$120, exceto linhas Chanel 25/25 Mini e kits, preservando paridade de checkout.
+
 - [x] Aplicar tema Pré-Black Friday no cabeçalho, home, catálogo, produtos e carrinho sem alterar preços ou checkout.
 
 - [x] Remover condicionais de acesso por parâmetro nos elementos públicos e manter atribuição dos anúncios.

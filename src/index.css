@@ -44,9 +44,9 @@
 
     --campaign: 0 0% 9%;
     --campaign-foreground: 0 0% 100%;
-    --campaign-accent: 350 78% 45%;
+    --campaign-accent: 0 0% 0%;
     --campaign-accent-foreground: 0 0% 100%;
-    --campaign-soft: 350 60% 97%;
+    --campaign-soft: 0 0% 96%;
 
     --header: 0 0% 0%;
     --header-foreground: 0 0% 100%;
