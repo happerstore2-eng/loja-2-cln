@@ -19,6 +19,13 @@ export default {
         display: ["Segoe UI", "system-ui", "sans-serif"],
       },
       colors: {
+        campaign: {
+          DEFAULT: "hsl(var(--campaign))",
+          foreground: "hsl(var(--campaign-foreground))",
+          accent: "hsl(var(--campaign-accent))",
+          "accent-foreground": "hsl(var(--campaign-accent-foreground))",
+          soft: "hsl(var(--campaign-soft))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

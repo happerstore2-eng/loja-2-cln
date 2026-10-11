@@ -252,7 +252,7 @@ export const LuxuryCartDrawer = () => {
                 <div className="flex items-center gap-2 bg-black text-white rounded-full pl-3 pr-4 py-2 shadow-sm">
                   <Gift className="w-4 h-4 shrink-0" strokeWidth={1.8} />
                   <p className="text-[11px] uppercase tracking-[0.18em] font-bold leading-tight">
-                    Add 1 more bag and get an exclusive gift
+                    Pre–Black Friday · Complete your gift edit
                   </p>
                 </div>
                 <div className="flex gap-1.5">
@@ -320,7 +320,7 @@ export const LuxuryCartDrawer = () => {
               <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2.5">
                 <Gift className="w-4 h-4 text-green-700 shrink-0" strokeWidth={1.5} />
                 <p className="text-[10px] uppercase tracking-[0.2em] text-green-800 font-semibold leading-tight">
-                  Exclusive gift unlocked
+                  Your complimentary gift is included
                 </p>
               </div>
             )}

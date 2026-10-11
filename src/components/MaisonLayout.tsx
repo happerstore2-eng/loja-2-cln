@@ -10,12 +10,11 @@ import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
 export const TopBar = () => {
-  const message = "Get an Exclusive Free Gift When You Add a Second Bag";
+  const message = "Pre–Black Friday · Shop Early · Free Gift With Your Second Bag";
   const items = Array.from({ length: 12 });
   return (
-    <div className="bg-black text-white text-[10px] tracking-[0.25em] uppercase overflow-hidden">
-      <style>{`@keyframes panthari-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}`}</style>
-      <div className="flex whitespace-nowrap h-9 items-center" style={{ animation: "panthari-marquee 40s linear infinite", width: "max-content" }}>
+    <div className="bg-campaign-accent text-campaign-accent-foreground text-[10px] tracking-[0.16em] uppercase overflow-hidden">
+      <div className="campaign-marquee flex whitespace-nowrap h-9 items-center">
         {items.map((_, i) => (
           <span key={i} className="px-8 opacity-90 flex items-center gap-2">
             <span aria-hidden>✦</span> {message}
@@ -30,7 +29,7 @@ export const TopBar = () => {
 const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Home", h: "/home", to: "/home" },
   { l: "All Bags", h: "/bags", to: "/bags" },
-  { l: "New In", h: "/bags", to: "/bags" },
+  { l: "Pre–Black Friday", h: "/bags", to: "/bags" },
   { l: "Icons", h: "/w/mini-bag-25-black", to: "/w/mini-bag-25-black" },
   { l: "Tracking", h: "/tracking", to: "/tracking" },
   { l: "My Orders", h: "/account", to: "/account" },
@@ -85,7 +84,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { stat
   const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
-      <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em] lg:tracking-[0.22em]">
+      <Link key={n.l} to={n.to} onClick={onClick} className={`hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.16em] ${n.l === "Pre–Black Friday" ? "text-campaign-accent font-bold" : ""}`}>
         {n.l}
       </Link>
     ) : (
@@ -199,9 +198,9 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
     <div className="border-b border-white/10">
       <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-3">Newsletter</p>
-          <h3 className="font-serif text-2xl lg:text-3xl text-white leading-tight">Stay close to Panthari.</h3>
-          <p className="text-sm text-neutral-400 mt-3 max-w-md">Receive first access to new arrivals, private events and campaigns.</p>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent-foreground/70 mb-3">Pre–Black Friday</p>
+          <h3 className="font-serif text-2xl lg:text-3xl text-campaign-foreground leading-tight">Ahead of the gifting season.</h3>
+          <p className="text-sm text-campaign-foreground/70 mt-3 max-w-md">Explore the early edit. Timeless bags to give, or keep.</p>
         </div>
         <form onSubmit={(e) => e.preventDefault()} className="flex border-b border-white/30 pb-2">
           <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm text-white placeholder:text-neutral-500 outline-none py-2" />
