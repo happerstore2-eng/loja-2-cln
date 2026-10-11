@@ -255,8 +255,8 @@ const Index = () => {
         <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday Selection</p>
-              <h2 className="font-serif text-3xl lg:text-4xl">Shop ahead of the rush.</h2>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">The Bag Selection</p>
+              <h2 className="font-serif text-3xl lg:text-4xl">Discover the collection.</h2>
             </div>
             <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
               View All <ArrowRight className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ const Index = () => {
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
-                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Early Access</span>
+                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Cost Price</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
@@ -300,7 +300,7 @@ const Index = () => {
               />
             </div>
             <div className="p-6 md:p-10">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday · Gift Edit</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
                 Chanel 25 Mini + Crystal Earrings
               </h2>
@@ -340,7 +340,7 @@ const Index = () => {
               />
             </div>
             <div className="p-6 md:p-10 md:order-1">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday · Gift Edit</p>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
               <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
                 Coach Tabby 26 + Cherry Keychain Gift
               </h2>
@@ -398,11 +398,11 @@ const Index = () => {
         {/* FINAL CTA */}
         <section className="bg-black text-white">
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Pre–Black Friday · Panthari</p>
-            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Start the season early.</h2>
+            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Panthari</p>
+            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Find your everyday icon.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
             <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop the Early Edit <ArrowRight className="w-3.5 h-3.5" />
+              Shop All Bags <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>

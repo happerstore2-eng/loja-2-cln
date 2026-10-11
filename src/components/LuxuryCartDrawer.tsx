@@ -252,7 +252,7 @@ export const LuxuryCartDrawer = () => {
                 <div className="flex items-center gap-2 bg-black text-white rounded-full pl-3 pr-4 py-2 shadow-sm">
                   <Gift className="w-4 h-4 shrink-0" strokeWidth={1.8} />
                   <p className="text-[11px] uppercase tracking-[0.18em] font-bold leading-tight">
-                    Pre–Black Friday · Complete your gift edit
+                    Complete your gift edit
                   </p>
                 </div>
                 <div className="flex gap-1.5">

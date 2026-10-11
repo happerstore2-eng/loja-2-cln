@@ -71,14 +71,14 @@ const BagsCollectionPage = () => {
         <section className="bg-campaign text-campaign-foreground">
           <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
             <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> Pre–Black Friday · A Free Gift With Your Second Bag
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> A Free Gift With Your Second Bag
             </span>
           </div>
         </section>
 
 
         <section id="collection" className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center scroll-mt-44">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Pre–Black Friday Selection</p>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">The Bag Selection</p>
           <h2 className="font-serif text-4xl lg:text-6xl mb-4">All Bags</h2>
           <p className="text-sm text-neutral-600 max-w-xl mx-auto">
             The early edit — timeless silhouettes for your gifting season.
@@ -97,7 +97,7 @@ const BagsCollectionPage = () => {
                       loading="lazy"
                       className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`}
                     />
-                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Early Access</span>
+                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Cost Price</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
@@ -143,11 +143,11 @@ const BagsCollectionPage = () => {
         {/* FINAL CTA */}
         <section className="bg-black text-white">
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Pre–Black Friday</p>
-            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Start the season early.</h2>
+            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Panthari</p>
+            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Find your everyday icon.</h2>
             <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
             <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop the Early Edit <ArrowRight className="w-3.5 h-3.5" />
+              Shop All Bags <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>
