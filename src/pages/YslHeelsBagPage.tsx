@@ -197,7 +197,7 @@ const YslHeelsBagPage = () => {
               </div>
               <p className="font-serif text-base mt-0.5 leading-tight">YSL Handbag 5 à 7 Black</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                Complimentary with every pair — today only.
+                Complimentary with every pair · The gift edit.
               </p>
             </div>
           </div>
@@ -236,14 +236,14 @@ const YslHeelsBagPage = () => {
       {/* Limited stock banner */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · The Early Edit</p>
+          <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Limited Stock — Selling Fast
+              Pre–Black Friday · Shop Ahead of the Rush
             </div>
           </div>
 

@@ -190,20 +190,20 @@ const CoachTabbyPage = () => {
 
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Season Sale · Limited Units</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Pre–Black Friday · The Early Edit</p>
+          <div className="bg-campaign-soft border border-campaign-accent/20 rounded-lg p-4 mt-2">
+            <div className="flex items-center justify-center gap-2 text-campaign-accent text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                <span className="absolute inline-flex h-full w-full rounded-full bg-campaign-accent/20"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-campaign-accent"></span>
               </span>
-              Limited Stock — Selling Fast
+              Pre–Black Friday · Shop Ahead of the Rush
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Season Promotion</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Start Your Gifting Season Early</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            The final units of the Tabby Shoulder 20 in brown are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
+            Discover the Pre–Black Friday edit and find your next everyday icon ahead of the gifting season.
           </p>
         </div>
       </section>
@@ -305,8 +305,8 @@ const CoachTabbyPage = () => {
 
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Stock</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Yours Today<br/>— {priceLabel}</h2>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Pre–Black Friday</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Your Early Pick<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Adjustable crossbody strap included with every order.</p>
           <button
             onClick={handleBuy}
