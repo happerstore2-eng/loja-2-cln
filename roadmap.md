@@ -3,6 +3,7 @@
 - [x] Conferir histórico e contagem da PANTHARI PAY 4: quatro vendas hoje, dois pedidos ontem no fuso Shopify; histórico disponível carrega e acompanha filtros de datas.
 
 - [x] Remover gatilhos extras Pré-Black Friday, aplicar preto e trocar Early Access por Cost Price.
+- [x] Restaurar o gatilho original "Limited Stock — Selling Fast" nas páginas de produto (mantendo os selos "Cost Price" na home e na coleção).
 - [x] Aumentar preços cadastrados e preços-base das bolsas em US$120, exceto Chanel 25/25 Mini e kits dessas linhas.
 - [ ] Atualizar os preços cobrados pelas variantes da loja ativa www.panth-us.com — sem acesso administrativo a essa loja; medições reais de checkout ainda retornam valores anteriores e não devem ser adulteradas.
 
