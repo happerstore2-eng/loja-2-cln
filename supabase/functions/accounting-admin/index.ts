@@ -934,6 +934,80 @@ Deno.serve(async (req) => {
       });
     }
 
+    // ==== Ranking de acessos por produto (fuso administrativo UTC-3) ====
+    if (action === "product_stats") {
+      const nowShifted = shiftToTz(new Date());
+      const todayStartUtc = new Date(Date.UTC(
+        nowShifted.getUTCFullYear(), nowShifted.getUTCMonth(), nowShifted.getUTCDate(), 3, 0, 0,
+      ));
+      const startByPeriod = {
+        today: todayStartUtc.getTime(),
+        "3d": todayStartUtc.getTime() - 2 * 86_400_000,
+        "7d": todayStartUtc.getTime() - 6 * 86_400_000,
+        "30d": todayStartUtc.getTime() - 29 * 86_400_000,
+      } as const;
+
+      type ProductView = {
+        session_id: string;
+        path: string | null;
+        product: string | null;
+        created_at: string;
+      };
+      const views: ProductView[] = [];
+      const pageSize = 1000;
+      for (let from = 0; from < 20_000; from += pageSize) {
+        const { data, error } = await sb
+          .from("live_events")
+          .select("session_id,path,product,created_at")
+          .eq("event", "view_content")
+          .gte("created_at", new Date(startByPeriod["30d"]).toISOString())
+          .order("created_at", { ascending: false })
+          .range(from, from + pageSize - 1);
+        if (error) return json({ error: error.message }, 500);
+        const page = (data || []) as ProductView[];
+        views.push(...page);
+        if (page.length < pageSize) break;
+      }
+
+      const periods = Object.entries(startByPeriod).map(([key, start]) => {
+        const totals = new Map<string, {
+          product: string;
+          path: string | null;
+          views: number;
+          sessions: Set<string>;
+        }>();
+        for (const view of views) {
+          if (new Date(view.created_at).getTime() < start) continue;
+          const product = String(view.product || view.path || "Produto sem nome").trim();
+          const mapKey = product.toLocaleLowerCase();
+          const current = totals.get(mapKey) || {
+            product,
+            path: view.path,
+            views: 0,
+            sessions: new Set<string>(),
+          };
+          current.views += 1;
+          current.sessions.add(view.session_id);
+          if (!current.path && view.path) current.path = view.path;
+          totals.set(mapKey, current);
+        }
+        return {
+          key,
+          products: [...totals.values()]
+            .map((item) => ({
+              product: item.product,
+              path: item.path,
+              views: item.views,
+              visitors: item.sessions.size,
+            }))
+            .sort((a, b) => b.views - a.views || b.visitors - a.visitors)
+            .slice(0, 20),
+        };
+      });
+
+      return json({ ok: true, periods, time_zone: "America/Sao_Paulo", capped: views.length >= 20_000 });
+    }
+
     // ==== Faturamento e lucro por período (ontem, 3, 7, 15, 30 dias) ====
     if (action === "periods") {
       const nowShifted = shiftToTz(new Date());
