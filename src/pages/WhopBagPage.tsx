@@ -122,6 +122,7 @@ const WhopBagPage = () => {
         setLoading(false);
       }
       return;
+    }
   };
 
   return (
@@ -189,6 +190,7 @@ const WhopBagPage = () => {
             <Lock className="w-4 h-4" />
             {loading ? "Opening Checkout…" : checkoutAvailable ? "Secure Checkout" : "Unavailable"}
           </Button>
+          {error && <p className="mt-2 text-center text-xs text-destructive">{error}</p>}
 
           {checkoutAvailable && <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
