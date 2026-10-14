@@ -10,7 +10,7 @@ interface Props {
   eyebrow?: string;
 }
 
-/** "You may also like" carousel showing the Whop bag catalog (/w/<slug>). */
+/** "You may also like" carousel showing the checkout-backed bag catalog. */
 export const WhopBagsCarousel = ({
   excludeSlug,
   title = "You may also like",
@@ -18,7 +18,7 @@ export const WhopBagsCarousel = ({
 }: Props) => {
   const currency = useLiveCurrency();
   const scrollId = "whop-bags-also-like";
-  const bags = WHOP_BAGS.filter((b) => b.planId && b.slug !== excludeSlug);
+  const bags = WHOP_BAGS.filter((b) => b.slug !== excludeSlug);
 
   if (!bags.length) return null;
 

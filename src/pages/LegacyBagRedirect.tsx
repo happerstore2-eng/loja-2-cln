@@ -2,7 +2,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { whopHrefForKey } from "@/lib/whopBags";
 
 /**
- * Legacy branded bag pages now use the same sales page + Whop checkout
+ * Legacy branded bag pages now use the same checkout-backed sales page
  * as /w/<slug>. Each old route maps to its catalog key.
  */
 const ROUTE_KEYS: Record<string, string> = {

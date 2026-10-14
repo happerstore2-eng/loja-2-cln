@@ -55,8 +55,6 @@ export interface WhopBag {
   images: string[];
   /** Optional free gift shown on the product page and checkout summary. */
   gift?: string;
-  /** Whop plan id — filled once the product is created on Whop. */
-  planId?: string;
 }
 
 export const WHOP_BAGS: WhopBag[] = [
@@ -449,7 +447,7 @@ const KEY_ALIASES: Record<string, string> = {
 
 /**
  * Resolves a storefront product key (or `admin:<handle>`) to its Whop
- * checkout route, when that bag has a Whop plan linked.
+ * checkout-backed product route.
  */
 export function whopHrefForKey(key?: string): string | undefined {
   const bag = whopBagForKey(key);
@@ -461,7 +459,7 @@ export function whopBagForKey(key?: string): WhopBag | undefined {
   if (!key) return undefined;
   const raw = key.replace(/^admin:/, "");
   const catalogKey = KEY_ALIASES[raw] || raw;
-  return WHOP_BAGS.find((b) => b.catalogKey === catalogKey && b.planId);
+  return WHOP_BAGS.find((b) => b.catalogKey === catalogKey);
 }
 
 /**
