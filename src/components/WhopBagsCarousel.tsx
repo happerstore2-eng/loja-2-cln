@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { WHOP_BAGS, bagDisplayName, bagBrand } from "@/lib/whopBags";
+import { WHOP_BAGS, bagDisplayName, bagBrand, bagCheckoutKey, type WhopBag } from "@/lib/whopBags";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
+import { configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 
 interface Props {
   excludeSlug?: string;
@@ -18,7 +20,18 @@ export const WhopBagsCarousel = ({
 }: Props) => {
   const currency = useLiveCurrency();
   const scrollId = "whop-bags-also-like";
-  const bags = WHOP_BAGS.filter((b) => b.slug !== excludeSlug);
+  const [bags, setBags] = useState<WhopBag[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getActiveLuxuryConfig().then((cfg) => {
+      if (cancelled) return;
+      setBags(WHOP_BAGS.filter((bag) => (
+        bag.slug !== excludeSlug && Boolean(configuredVariantId(cfg, bagCheckoutKey(bag)))
+      )));
+    }).catch(() => setBags([]));
+    return () => { cancelled = true; };
+  }, [excludeSlug]);
 
   if (!bags.length) return null;
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Vincular todos os produtos `/w` exclusivamente aos IDs e domínios configurados em Checkouts, mantendo as rotas de tráfego e removendo a compra pela Whop.
+- [x] Vincular todos os produtos `/w` exclusivamente aos IDs e domínios configurados em Checkouts, mantendo as rotas de tráfego e removendo a compra pela Whop.
 
 - [x] Adicionar ranking dos produtos mais acessados hoje e nos últimos 3, 7 e 30 dias no painel administrativo.
 
