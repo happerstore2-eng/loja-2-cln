@@ -156,6 +156,23 @@ export function rotateVariantId(raw?: string | null): string | undefined {
   return ids[slot];
 }
 
+export function configuredVariantId(
+  cfg: Pick<ActiveConfig, 'id' | 'variants'>,
+  productKey: LuxuryProductKey,
+): string | undefined {
+  if (cfg.id === FALLBACK.id) return undefined;
+  const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
+  const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
+  const baseKey = legacyKey.replace(/-kit$/, '');
+  return rotateVariantId(
+    cfg.variants[productKey] ||
+    cfg.variants[legacyKey] ||
+    cfg.variants[adminKey] ||
+    cfg.variants[baseKey] ||
+    cfg.variants[`admin:${baseKey}`],
+  );
+}
+
 /**
  * Finds a checkout store that actually has a variant id for `key`.
  * Prefers the active store; falls back to any other configured store
@@ -239,6 +256,32 @@ export async function buildLuxuryCheckoutUrl(
 
   return `https://${domain}/cart/${lines.join(',')}?${qs}`;
 
+}
+
+/**
+ * Builds a checkout only when the active configuration contains a real variant
+ * id for this product. Unlike the legacy builder, this never uses fallback ids.
+ */
+export async function buildConfiguredLuxuryCheckoutUrl(
+  productKey: LuxuryProductKey,
+  qty: number,
+  currency?: string,
+  country?: string,
+): Promise<string | null> {
+  const cfg = await getActiveLuxuryConfig();
+  const variantId = configuredVariantId(cfg, productKey);
+  if (!variantId) return null;
+
+  const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  if (!domain) return null;
+  const loc = resolveCheckoutLocale(country, currency);
+  const params = new URLSearchParams();
+  params.set('checkout', '');
+  params.set('currency', loc.currency);
+  params.set('country', loc.country);
+  params.set('checkout[shipping_address][country_code]', loc.country);
+  const qs = params.toString().replace(/^checkout=&?/, 'checkout&').replace(/&$/, '');
+  return `https://${domain}/cart/${variantId}:${Math.max(1, qty)}?${qs}`;
 }
 
 

@@ -1,23 +1,18 @@
-import { useState, useEffect, useRef } from "react";
-import { TrustpilotStrip } from "@/components/TrustpilotStrip";
+import { useState, useEffect } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, ShoppingBag } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
-import { getClickIds } from "@/lib/clickIds";
-import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
 import { useExactPrices } from "@/hooks/useExactPrice";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildConfiguredLuxuryCheckoutUrl, configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import storeLogo from "@/assets/logo-black.png";
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -49,21 +44,11 @@ const WhopBagPage = () => {
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const [formOpen, setFormOpen] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [embedReady, setEmbedReady] = useState(false);
-  const [summaryOpen, setSummaryOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const planId = bag?.planId;
-  // Every /w product checks out on the active store, using the same
-  // registered variant ids as the /home catalog.
-  const isTabby26 = true;
-  const useStoreCheckout = true;
-  const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
+  const [checkoutAvailable, setCheckoutAvailable] = useState(false);
   const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((state) => state.detectLocale);
-  const nameRef = useRef(bag?.name ?? "");
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,65 +64,18 @@ const WhopBagPage = () => {
     if (!bag) return;
     const title = bagDisplayName(bag);
     document.title = `${title} — Panthari`;
-    trackViewContent({ value: bag.price, currency: "USD", contentName: title, contentId: planId ?? bag.slug });
-  }, [bag, planId]);
+    trackViewContent({ value: bag.price, currency: "USD", contentName: title, contentId: bagCheckoutKey(bag) });
+  }, [bag]);
 
   useEffect(() => {
-    if (!formOpen || sessionId || !planId) return;
+    if (!bag) return;
     let cancelled = false;
-    setLoading(true);
-    supabase.functions
-      .invoke("whop-checkout", { body: { planId, quantity: 1, ...getClickIds() } })
-      .then(({ data, error: fnError }) => {
-        if (fnError) throw fnError;
-        if (!data?.sessionId) throw new Error("No checkout session returned");
-        if (!cancelled) setSessionId(data.sessionId as string);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [formOpen, sessionId, planId]);
-
-  useEffect(() => {
-    if (!sessionId) return;
-    setEmbedReady(false);
-    const t = setTimeout(() => setEmbedReady(true), 500);
-    return () => clearTimeout(t);
-  }, [sessionId]);
-
-  useEffect(() => {
-    if (!formOpen) return;
-    const id = "whop-checkout-loader";
-    if (document.getElementById(id)) {
-      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
-      return;
-    }
-    const s = document.createElement("script");
-    s.id = id;
-    s.async = true;
-    s.referrerPolicy = "no-referrer";
-    s.src = "https://js.whop.com/static/checkout/loader.js";
-    document.body.appendChild(s);
-  }, [sessionId]);
-
-  useEffect(() => {
-    const strip = () => {
-      document.querySelectorAll<HTMLIFrameElement>('iframe[src*="whop.com"]').forEach((f) => {
-        if (f.referrerPolicy !== "no-referrer") f.referrerPolicy = "no-referrer";
-      });
-    };
-    strip();
-    const obs = new MutationObserver(strip);
-    obs.observe(document.body, { childList: true, subtree: true });
-    return () => obs.disconnect();
-  }, []);
+    getActiveLuxuryConfig().then((cfg) => {
+      if (cancelled) return;
+      setCheckoutAvailable(Boolean(configuredVariantId(cfg, bagCheckoutKey(bag))));
+    }).catch(() => setCheckoutAvailable(false));
+    return () => { cancelled = true; };
+  }, [bag]);
 
   // Exact amounts the live Shopify checkout charges in the buyer's market, so
   // the page can never show a different number than the checkout.
@@ -155,8 +93,6 @@ const WhopBagPage = () => {
   const images = bag.images;
   const name = bagDisplayName(bag);
   const brand = bagBrand(bag);
-  void nameRef;
-  void loading;
 
   const faqs = [
     { q: "What materials is it made of?", a: description },
@@ -177,7 +113,8 @@ const WhopBagPage = () => {
         // fast tap can never fall back to the US market.
         await detectLocale();
         const locale = useLocaleStore.getState();
-        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
+        const checkoutUrl = await buildConfiguredLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
+        if (!checkoutUrl) throw new Error("Product variant is not configured in the active checkout");
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
@@ -186,20 +123,6 @@ const WhopBagPage = () => {
       }
       return;
     }
-    if (!planId) {
-      addToLuxuryCart({
-        key: bag.catalogKey,
-        name,
-        image: images[0],
-        price,
-        compare,
-      });
-      return;
-    }
-    setSummaryOpen(false);
-    setFormOpen(true);
-    trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: planId ?? bag.slug, quantity: 1 });
-    trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [planId ?? bag.slug] });
   };
 
   return (
@@ -261,13 +184,15 @@ const WhopBagPage = () => {
 
           <Button
             onClick={checkout}
-            className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2`}
+            disabled={!checkoutAvailable || loading}
+            className="mt-3 h-auto w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {useStoreCheckout ? `Secure Checkout` : `Add to Cart`}
+            <Lock className="w-4 h-4" />
+            {loading ? "Opening Checkout…" : checkoutAvailable ? "Secure Checkout" : "Unavailable"}
           </Button>
+          {error && <p className="mt-2 text-center text-xs text-destructive">{error}</p>}
 
-          {planId && <div className="flex items-center justify-center gap-2 mt-3">
+          {checkoutAvailable && <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
             <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
             <span className="text-[11px] text-muted-foreground">We accept Visa &amp; Mastercard</span>
@@ -342,15 +267,16 @@ const WhopBagPage = () => {
           </h2>
           <Button
             onClick={checkout}
-            className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} mt-6 h-auto w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2`}
+            disabled={!checkoutAvailable || loading}
+            className="mt-6 h-auto w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
-            {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {useStoreCheckout ? "Secure Checkout" : "Add to Cart"}
+            <Lock className="w-4 h-4" />
+            {loading ? "Opening Checkout…" : checkoutAvailable ? "Secure Checkout" : "Unavailable"}
           </Button>
         </div>
       </section>
 
-      {showStickyCta && !formOpen && (
+      {showStickyCta && (
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div className="hidden sm:block">
@@ -361,145 +287,12 @@ const WhopBagPage = () => {
             </div>
             <Button
               onClick={checkout}
-              className={`${isTabby26 ? "bg-[#049006] text-white hover:bg-[#037504]" : "bg-[#049006] text-white hover:bg-[#037504]"} h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2`}
+              disabled={!checkoutAvailable || loading}
+              className="h-auto flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              {useStoreCheckout ? <Lock className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {useStoreCheckout ? `Secure Checkout` : `Add to Cart`}
+              <Lock className="w-4 h-4" />
+              {loading ? "Opening Checkout…" : checkoutAvailable ? "Secure Checkout" : "Unavailable"}
             </Button>
-          </div>
-        </div>
-      )}
-
-      {formOpen && (
-        <div className="fixed inset-0 z-[100] bg-white text-foreground overflow-y-auto animate-[fade-in_0.25s_ease-out]">
-          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-black/10">
-            <div className="max-w-xl mx-auto px-4 sm:px-5 py-3 sm:py-4 relative">
-              <a href="/home" className="block">
-                <img src={storeLogo} alt="Panthari" className="h-5 mx-auto object-contain" />
-              </a>
-            </div>
-          </div>
-
-          <div className="max-w-xl mx-auto animate-[slide-up-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
-            <div className="bg-[#f5f5f5] border-b border-black/10">
-              <button
-                type="button"
-                onClick={() => setSummaryOpen((v) => !v)}
-                className="w-full max-w-xl mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3"
-              >
-                <span className="flex items-center gap-1.5 text-sm">
-                  Order summary
-                  <ChevronDown className={`w-4 h-4 transition-transform ${summaryOpen ? "rotate-180" : ""}`} />
-                </span>
-                <span className="text-right leading-tight">
-                  <span className="block text-xs text-muted-foreground line-through">{compareLabel}</span>
-                  <span className="block text-lg font-semibold">{priceLabel}</span>
-                </span>
-              </button>
-
-              {summaryOpen && (
-                <div className="px-4 sm:px-5 pb-4 animate-fade-in">
-                  <div className="flex gap-4">
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white border border-black/5 shrink-0">
-                      <img src={images[0]} alt={name} className="w-full h-full object-contain p-1" />
-                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#CFB178] text-black text-[10px] flex items-center justify-center">1</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex justify-between gap-3">
-                        <p className="text-sm font-medium leading-snug">{name}</p>
-                        <p className="text-sm font-semibold whitespace-nowrap">{priceLabel}</p>
-                      </div>
-                      {brand && <p className="text-xs text-muted-foreground mt-1">Marca: {brand}</p>}
-                      <p className="text-xs text-muted-foreground mt-1">1 Unit</p>
-                      {bag.gift && <p className="text-xs font-medium text-[#8a6d2f] mt-1">+ {bag.gift}</p>}
-                    </div>
-                  </div>
-                  <div className="mt-4 pt-4 border-t border-black/10 space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Subtotal</span>
-                      <span>
-                        <span className="text-muted-foreground line-through mr-1.5">{compareLabel}</span>{priceLabel}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shipping</span>
-                      <span className="flex items-center gap-1">
-                        <Truck className="w-3.5 h-3.5" /> <LocalShippingLabel />
-                      </span>
-                    </div>
-                    <div className="flex justify-between pt-2 border-t border-black/10">
-                      <span className="font-semibold">Total</span>
-                      <span className="font-bold">{priceLabel}</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="px-4 sm:px-5 py-5 sm:py-6 space-y-5">
-              <div className="space-y-4">
-                <div>
-                  <h2 className="text-xl sm:text-2xl">Payment</h2>
-                  <p className="text-sm text-muted-foreground mt-2 flex items-center gap-2">
-                    <Lock className="w-4 h-4" /> Your item is reserved while you complete this payment.
-                  </p>                </div>
-
-                {error && <p className="text-xs text-destructive">{error}</p>}
-                {!planId && (
-                  <p className="text-xs text-destructive">This product is not available for checkout yet.</p>
-                )}
-                <div id="whop-embed">
-                  <div className="flex items-center justify-center gap-2 mb-3">
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
-                    <img src="https://js.stripe.com/v3/fingerprinted/img/mastercard-4d8844094130711885b5e41b28c9848f.svg" alt="Mastercard" className="h-6 w-auto rounded" />
-                    <span className="text-[11px] text-muted-foreground">We accept Visa &amp; Mastercard</span>
-                  </div>
-                  {sessionId && planId && (
-                    <div
-                      key={sessionId}
-                      id="whop-embedded-checkout"
-                      data-whop-checkout-plan-id={planId}
-                      data-whop-checkout-session={sessionId}
-                      data-whop-checkout-theme="light"
-                    data-whop-checkout-locale="en"
-                      data-whop-checkout-hide-price="false"
-                      data-whop-checkout-hide-submit-button="true"
-                      className={embedReady ? "min-h-[600px] -mx-1" : "h-0 overflow-hidden opacity-0"}
-                    />
-                  )}
-                  {sessionId && planId && embedReady && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        (window as unknown as { wco?: { submit?: (id: string) => void } }).wco?.submit?.(
-                          "whop-embedded-checkout",
-                        )
-                      }
-                      className="mt-3 w-full rounded-lg bg-[#049006] py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#037504]"
-                    >
-                      Shop Now
-                    </button>
-                  )}
-                  {planId && (!sessionId || !embedReady) && (
-                    <div className="animate-fade-in space-y-3 py-2">
-                      <p className="text-xs text-muted-foreground text-center pb-1">Loading secure payment form...</p>
-                      <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
-                      <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
-                        <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
-                      </div>
-                      <div className="h-11 rounded-lg bg-black/[0.06] animate-pulse" />
-                      <div className="h-12 rounded-lg bg-black/[0.09] animate-pulse" />
-                    </div>
-                  )}
-                </div>
-                <p className="text-[11px] text-muted-foreground text-center flex items-center justify-center gap-1">
-                  <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
-                </p>
-                <TrustpilotStrip />
-              </div>
-            </div>
           </div>
         </div>
       )}

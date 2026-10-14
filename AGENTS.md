@@ -4,3 +4,4 @@ Keep campaign query strings on entry redirects solely for attribution; public pr
 Use a shared seasonal hero and semantic campaign tokens for the storefront campaign; presentation changes must preserve configured product prices, checkout behavior and gift eligibility.
 Use the Shopify shop's IANA timezone to assign accounting orders to calendar dates, retaining the original timestamp for display; this keeps daily totals consistent with Shopify.
 Aggregate product-view rankings inside the password-protected accounting function from `live_events`, using UTC-3 calendar windows; this keeps raw visitor events off the admin client.
+Resolve every `/w` purchase exclusively from the configured checkout domain and real variant ID while preserving all existing traffic routes; this removes the legacy Whop purchase path without breaking campaign links.
