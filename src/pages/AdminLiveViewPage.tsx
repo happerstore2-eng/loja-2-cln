@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import LiveGlobe, { type GlobeMarker } from "@/components/admin/LiveGlobe";
 import {
   Activity, Users, Eye, ShoppingCart, CreditCard, DollarSign,
-  RefreshCw, MapPin, TrendingUp, Wallet,
+  RefreshCw, MapPin, TrendingUp, Wallet, BarChart3,
 } from "lucide-react";
 
 const PWD_KEY = "orders-admin-pwd";
@@ -38,6 +38,25 @@ type LiveData = {
 type Period = {
   key: string; revenue: number; orders: number; cogs: number;
   ads: number; profit: number; margin: number; roas: number | null;
+};
+
+type ProductStat = {
+  product: string;
+  path: string | null;
+  views: number;
+  visitors: number;
+};
+
+type ProductStatsPeriod = {
+  key: "today" | "3d" | "7d" | "30d";
+  products: ProductStat[];
+};
+
+const PRODUCT_PERIOD_LABEL: Record<ProductStatsPeriod["key"], string> = {
+  today: "Hoje",
+  "3d": "3 dias",
+  "7d": "7 dias",
+  "30d": "30 dias",
 };
 
 const PERIOD_LABEL: Record<string, string> = {
@@ -98,6 +117,8 @@ export default function AdminLiveViewPage() {
   const [pwd] = useState<string>(() => sessionStorage.getItem(PWD_KEY) || "");
   const [live, setLive] = useState<LiveData | null>(null);
   const [periods, setPeriods] = useState<Period[]>([]);
+  const [productPeriods, setProductPeriods] = useState<ProductStatsPeriod[]>([]);
+  const [productPeriod, setProductPeriod] = useState<ProductStatsPeriod["key"]>("today");
   const [loadingPeriods, setLoadingPeriods] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -123,12 +144,22 @@ export default function AdminLiveViewPage() {
     }
   }, [pwd]);
 
+  const loadProductStats = useCallback(async () => {
+    try {
+      const d = await call(pwd, { action: "product_stats" });
+      setProductPeriods(d.periods || []);
+    } catch (e) {
+      setErr(String((e as Error).message));
+    }
+  }, [pwd]);
+
   useEffect(() => {
     void loadLive();
     void loadPeriods();
+    void loadProductStats();
     const t = setInterval(() => void loadLive(), 8000);
     return () => clearInterval(t);
-  }, [loadLive, loadPeriods]);
+  }, [loadLive, loadPeriods, loadProductStats]);
 
   const markers = useMemo<GlobeMarker[]>(() => {
     const locs = live?.locations || [];
@@ -139,6 +170,7 @@ export default function AdminLiveViewPage() {
   }, [live]);
 
   const l10 = live?.last_10min;
+  const rankedProducts = productPeriods.find((period) => period.key === productPeriod)?.products || [];
 
   return (
     <div className="space-y-6">
@@ -151,7 +183,7 @@ export default function AdminLiveViewPage() {
           <h2 className="text-lg font-semibold">Live View</h2>
           <span className="text-xs text-muted-foreground">atualiza a cada 8s</span>
         </div>
-        <Button variant="outline" size="sm" onClick={() => { void loadLive(); void loadPeriods(); }}>
+        <Button variant="outline" size="sm" onClick={() => { void loadLive(); void loadPeriods(); void loadProductStats(); }}>
           <RefreshCw className={`w-4 h-4 mr-2 ${loadingPeriods ? "animate-spin" : ""}`} /> Atualizar
         </Button>
       </div>
@@ -258,6 +290,62 @@ export default function AdminLiveViewPage() {
           })}
           {(live?.feed || []).length === 0 && (
             <p className="text-xs text-muted-foreground py-3">Nenhuma atividade nos últimos 30 minutos.</p>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <CardTitle className="text-base flex items-center gap-2">
+              <BarChart3 className="w-4 h-4" /> Produtos mais acessados
+            </CardTitle>
+            <div className="grid grid-cols-4 gap-1 rounded-md bg-muted p-1">
+              {(Object.keys(PRODUCT_PERIOD_LABEL) as ProductStatsPeriod["key"][]).map((key) => (
+                <Button
+                  key={key}
+                  type="button"
+                  size="sm"
+                  variant={productPeriod === key ? "secondary" : "ghost"}
+                  className="h-7 px-2 text-xs"
+                  onClick={() => setProductPeriod(key)}
+                >
+                  {PRODUCT_PERIOD_LABEL[key]}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {rankedProducts.length > 0 ? (
+            <div className="divide-y divide-border">
+              {rankedProducts.map((item, index) => {
+                const maxViews = Math.max(1, rankedProducts[0]?.views || 1);
+                return (
+                  <div key={`${item.product}-${item.path || index}`} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 py-3">
+                    <span className="text-sm font-semibold tabular-nums text-muted-foreground">{index + 1}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="truncate text-sm font-medium">{item.product}</p>
+                        <p className="shrink-0 text-sm font-semibold tabular-nums">{item.views.toLocaleString("pt-BR")}</p>
+                      </div>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-primary transition-all duration-500"
+                          style={{ width: `${Math.max(3, (item.views / maxViews) * 100)}%` }}
+                        />
+                      </div>
+                      <p className="mt-1 text-[11px] text-muted-foreground">
+                        {item.visitors.toLocaleString("pt-BR")} visitante(s) único(s){item.path ? ` · ${item.path}` : ""}
+                      </p>
+                    </div>
+                    <span className="text-[10px] uppercase tracking-wide text-muted-foreground">acessos</span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="py-5 text-center text-sm text-muted-foreground">Nenhum acesso de produto neste período.</p>
           )}
         </CardContent>
       </Card>

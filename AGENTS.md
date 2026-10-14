@@ -3,3 +3,4 @@ For products using the legacy luxury-cart checkout, only enable purchase after a
 Keep campaign query strings on entry redirects solely for attribution; public product rendering must not depend on an unlock hook or secret parameter, so direct and campaign visits share the same content.
 Use a shared seasonal hero and semantic campaign tokens for the storefront campaign; presentation changes must preserve configured product prices, checkout behavior and gift eligibility.
 Use the Shopify shop's IANA timezone to assign accounting orders to calendar dates, retaining the original timestamp for display; this keeps daily totals consistent with Shopify.
+Aggregate product-view rankings inside the password-protected accounting function from `live_events`, using UTC-3 calendar windows; this keeps raw visitor events off the admin client.
