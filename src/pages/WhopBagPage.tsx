@@ -1,23 +1,18 @@
-import { useState, useEffect, useRef } from "react";
-import { TrustpilotStrip } from "@/components/TrustpilotStrip";
+import { useState, useEffect } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, ShoppingBag } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
-import { getClickIds } from "@/lib/clickIds";
-import { supabase } from "@/integrations/supabase/client";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
 import { useExactPrices } from "@/hooks/useExactPrice";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { Button } from "@/components/ui/button";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
-import storeLogo from "@/assets/logo-black.png";
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -49,21 +44,11 @@ const WhopBagPage = () => {
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const [formOpen, setFormOpen] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [embedReady, setEmbedReady] = useState(false);
-  const [summaryOpen, setSummaryOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const planId = bag?.planId;
-  // Every /w product checks out on the active store, using the same
-  // registered variant ids as the /home catalog.
-  const isTabby26 = true;
-  const useStoreCheckout = true;
-  const addToLuxuryCart = useLuxuryCart((state) => state.addItem);
+  const [checkoutAvailable, setCheckoutAvailable] = useState(false);
   const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((state) => state.detectLocale);
-  const nameRef = useRef(bag?.name ?? "");
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,65 +64,25 @@ const WhopBagPage = () => {
     if (!bag) return;
     const title = bagDisplayName(bag);
     document.title = `${title} — Panthari`;
-    trackViewContent({ value: bag.price, currency: "USD", contentName: title, contentId: planId ?? bag.slug });
-  }, [bag, planId]);
+    trackViewContent({ value: bag.price, currency: "USD", contentName: title, contentId: bagCheckoutKey(bag) });
+  }, [bag]);
 
   useEffect(() => {
-    if (!formOpen || sessionId || !planId) return;
+    if (!bag) return;
     let cancelled = false;
-    setLoading(true);
-    supabase.functions
-      .invoke("whop-checkout", { body: { planId, quantity: 1, ...getClickIds() } })
-      .then(({ data, error: fnError }) => {
-        if (fnError) throw fnError;
-        if (!data?.sessionId) throw new Error("No checkout session returned");
-        if (!cancelled) setSessionId(data.sessionId as string);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!cancelled) setError("We couldn't load the payment form. Please refresh and try again.");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [formOpen, sessionId, planId]);
-
-  useEffect(() => {
-    if (!sessionId) return;
-    setEmbedReady(false);
-    const t = setTimeout(() => setEmbedReady(true), 500);
-    return () => clearTimeout(t);
-  }, [sessionId]);
-
-  useEffect(() => {
-    if (!formOpen) return;
-    const id = "whop-checkout-loader";
-    if (document.getElementById(id)) {
-      (window as unknown as { wco?: { loadCheckouts?: () => void } }).wco?.loadCheckouts?.();
-      return;
-    }
-    const s = document.createElement("script");
-    s.id = id;
-    s.async = true;
-    s.referrerPolicy = "no-referrer";
-    s.src = "https://js.whop.com/static/checkout/loader.js";
-    document.body.appendChild(s);
-  }, [sessionId]);
-
-  useEffect(() => {
-    const strip = () => {
-      document.querySelectorAll<HTMLIFrameElement>('iframe[src*="whop.com"]').forEach((f) => {
-        if (f.referrerPolicy !== "no-referrer") f.referrerPolicy = "no-referrer";
-      });
-    };
-    strip();
-    const obs = new MutationObserver(strip);
-    obs.observe(document.body, { childList: true, subtree: true });
-    return () => obs.disconnect();
-  }, []);
+    getActiveLuxuryConfig().then((cfg) => {
+      if (cancelled) return;
+      const key = bagCheckoutKey(bag);
+      const legacy = key.replace(/^admin:/, "");
+      const admin = key.startsWith("admin:") ? key : `admin:${key}`;
+      const base = legacy.replace(/-kit$/, "");
+      setCheckoutAvailable(Boolean(rotateVariantId(
+        cfg.variants[key] || cfg.variants[legacy] || cfg.variants[admin] ||
+        cfg.variants[base] || cfg.variants[`admin:${base}`],
+      )));
+    }).catch(() => setCheckoutAvailable(false));
+    return () => { cancelled = true; };
+  }, [bag]);
 
   // Exact amounts the live Shopify checkout charges in the buyer's market, so
   // the page can never show a different number than the checkout.
@@ -155,8 +100,6 @@ const WhopBagPage = () => {
   const images = bag.images;
   const name = bagDisplayName(bag);
   const brand = bagBrand(bag);
-  void nameRef;
-  void loading;
 
   const faqs = [
     { q: "What materials is it made of?", a: description },
@@ -177,7 +120,8 @@ const WhopBagPage = () => {
         // fast tap can never fall back to the US market.
         await detectLocale();
         const locale = useLocaleStore.getState();
-        const checkoutUrl = await buildLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
+        const checkoutUrl = await buildConfiguredLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
+        if (!checkoutUrl) throw new Error("Product variant is not configured in the active checkout");
         navigateSameTab(checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
@@ -185,21 +129,6 @@ const WhopBagPage = () => {
         setLoading(false);
       }
       return;
-    }
-    if (!planId) {
-      addToLuxuryCart({
-        key: bag.catalogKey,
-        name,
-        image: images[0],
-        price,
-        compare,
-      });
-      return;
-    }
-    setSummaryOpen(false);
-    setFormOpen(true);
-    trackAddToCart({ value: price, currency: "USD", contentName: name, contentId: planId ?? bag.slug, quantity: 1 });
-    trackInitiateCheckout({ value: price, currency: "USD", numItems: 1, contentIds: [planId ?? bag.slug] });
   };
 
   return (

@@ -55,6 +55,8 @@ export interface WhopBag {
   images: string[];
   /** Optional free gift shown on the product page and checkout summary. */
   gift?: string;
+  /** Legacy metadata retained for order-history compatibility; storefront checkout does not use it. */
+  planId?: string;
 }
 
 export const WHOP_BAGS: WhopBag[] = [
