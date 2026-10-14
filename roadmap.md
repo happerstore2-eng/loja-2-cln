@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Adicionar ranking dos produtos mais acessados hoje e nos últimos 3, 7 e 30 dias no painel administrativo.
+- [x] Adicionar ranking dos produtos mais acessados hoje e nos últimos 3, 7 e 30 dias no painel administrativo.
 
 - [x] Conferir histórico e contagem da PANTHARI PAY 4: quatro vendas hoje, dois pedidos ontem no fuso Shopify; histórico disponível carrega e acompanha filtros de datas.
 
