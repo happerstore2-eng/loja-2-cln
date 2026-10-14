@@ -156,6 +156,23 @@ export function rotateVariantId(raw?: string | null): string | undefined {
   return ids[slot];
 }
 
+export function configuredVariantId(
+  cfg: Pick<ActiveConfig, 'id' | 'variants'>,
+  productKey: LuxuryProductKey,
+): string | undefined {
+  if (cfg.id === FALLBACK.id) return undefined;
+  const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
+  const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
+  const baseKey = legacyKey.replace(/-kit$/, '');
+  return rotateVariantId(
+    cfg.variants[productKey] ||
+    cfg.variants[legacyKey] ||
+    cfg.variants[adminKey] ||
+    cfg.variants[baseKey] ||
+    cfg.variants[`admin:${baseKey}`],
+  );
+}
+
 /**
  * Finds a checkout store that actually has a variant id for `key`.
  * Prefers the active store; falls back to any other configured store
@@ -252,18 +269,7 @@ export async function buildConfiguredLuxuryCheckoutUrl(
   country?: string,
 ): Promise<string | null> {
   const cfg = await getActiveLuxuryConfig();
-  if (cfg.id === FALLBACK.id) return null;
-
-  const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
-  const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
-  const baseKey = legacyKey.replace(/-kit$/, '');
-  const variantId = rotateVariantId(
-    cfg.variants[productKey] ||
-    cfg.variants[legacyKey] ||
-    cfg.variants[adminKey] ||
-    cfg.variants[baseKey] ||
-    cfg.variants[`admin:${baseKey}`],
-  );
+  const variantId = configuredVariantId(cfg, productKey);
   if (!variantId) return null;
 
   const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');

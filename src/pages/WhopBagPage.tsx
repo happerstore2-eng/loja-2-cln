@@ -7,7 +7,7 @@ import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/f
 import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
 import { useExactPrices } from "@/hooks/useExactPrice";
 import { Button } from "@/components/ui/button";
-import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, rotateVariantId } from "@/lib/luxuryCheckout";
+import { buildConfiguredLuxuryCheckoutUrl, configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
@@ -72,14 +72,7 @@ const WhopBagPage = () => {
     let cancelled = false;
     getActiveLuxuryConfig().then((cfg) => {
       if (cancelled) return;
-      const key = bagCheckoutKey(bag);
-      const legacy = key.replace(/^admin:/, "");
-      const admin = key.startsWith("admin:") ? key : `admin:${key}`;
-      const base = legacy.replace(/-kit$/, "");
-      setCheckoutAvailable(Boolean(rotateVariantId(
-        cfg.variants[key] || cfg.variants[legacy] || cfg.variants[admin] ||
-        cfg.variants[base] || cfg.variants[`admin:${base}`],
-      )));
+      setCheckoutAvailable(Boolean(configuredVariantId(cfg, bagCheckoutKey(bag))));
     }).catch(() => setCheckoutAvailable(false));
     return () => { cancelled = true; };
   }, [bag]);
