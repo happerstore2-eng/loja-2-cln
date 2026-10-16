@@ -547,6 +547,21 @@ export type Database = {
         }
         Relationships: []
       }
+      pushcut_sent: {
+        Row: {
+          order_key: string
+          sent_at: string
+        }
+        Insert: {
+          order_key: string
+          sent_at?: string
+        }
+        Update: {
+          order_key?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
       refund_requests: {
         Row: {
           additional_comments: string | null
@@ -681,6 +696,9 @@ export type Database = {
           enabled: boolean
           id: string
           label: string
+          pushcut_name: string | null
+          pushcut_since: string | null
+          pushcut_url: string | null
           updated_at: string
         }
         Insert: {
@@ -690,6 +708,9 @@ export type Database = {
           enabled?: boolean
           id?: string
           label: string
+          pushcut_name?: string | null
+          pushcut_since?: string | null
+          pushcut_url?: string | null
           updated_at?: string
         }
         Update: {
@@ -699,6 +720,9 @@ export type Database = {
           enabled?: boolean
           id?: string
           label?: string
+          pushcut_name?: string | null
+          pushcut_since?: string | null
+          pushcut_url?: string | null
           updated_at?: string
         }
         Relationships: []
