@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
     if (action === "list") {
       const { data, error } = await supabase
         .from("shopify_stores")
-        .select("id,label,domain,enabled,created_at,updated_at")
+        .select("id,label,domain,enabled,created_at,updated_at,pushcut_url,pushcut_name")
         .order("created_at", { ascending: true });
       if (error) return json({ error: error.message }, 500);
       // also expose env-based stores as read-only for reference
@@ -113,6 +113,25 @@ Deno.serve(async (req) => {
 
         return json({ ok: true, id: data.id });
       }
+    }
+
+    if (action === "pushcut") {
+      const id = String(body.id || "");
+      const url = String(body.pushcut_url || "").trim();
+      const name = String(body.pushcut_name || "").trim();
+      if (!id) return json({ error: "id obrigatório" }, 400);
+      if (url && !/^https:\/\/api\.pushcut\.io\//i.test(url)) return json({ error: "Link deve começar com https://api.pushcut.io/" }, 400);
+      const { data: cur } = await supabase.from("shopify_stores").select("pushcut_url").eq("id", id).single();
+      const update: Record<string, unknown> = { pushcut_url: url || null, pushcut_name: name || null };
+      if (url && cur?.pushcut_url !== url) update.pushcut_since = new Date().toISOString();
+      const { error } = await supabase.from("shopify_stores").update(update).eq("id", id);
+      if (error) return json({ error: error.message }, 500);
+      if (body.test && url) {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: "Nova Venda", text: `Você tem um novo pedido de 3 itens totalizando $485.94 de ${name || "Loja"}.` }) });
+        if (!r.ok) return json({ error: `Pushcut respondeu HTTP ${r.status}` }, 400);
+      }
+      return json({ ok: true });
     }
 
     if (action === "delete") {
