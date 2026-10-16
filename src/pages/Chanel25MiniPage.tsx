@@ -183,7 +183,7 @@ const Chanel25MiniPage = () => {
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined for your Black Friday wishlist. Lambskin, gold hardware, timeless silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">
@@ -198,6 +198,7 @@ const Chanel25MiniPage = () => {
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(6900, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
+          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
@@ -229,7 +230,7 @@ const Chanel25MiniPage = () => {
               </div>
               <p className="font-serif text-base mt-0.5 leading-tight">CHANEL CC Crystal Earrings</p>
               <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                Complimentary with every bag · The gift edit.
+                Complimentary with every bag · Your Black Friday gift.
               </p>
             </div>
           </div>
@@ -271,20 +272,20 @@ const Chanel25MiniPage = () => {
       {/* Detail */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Black Friday Sale · Black Friday Price</p>
           <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
             <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Selling Fast
+              Limited Stock — Black Friday Price
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Your Black Friday Find</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for our upcoming collection, the final units of this model are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
+            Discover the CHANEL 25 Mini at our Black Friday price. Limited stock is available — choose your favorite color and enjoy a complimentary pair of CC Crystal Earrings with your bag, while supplies last.
           </p>
         </div>
       </section>
@@ -417,9 +418,9 @@ const Chanel25MiniPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari · Black Friday</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Your Black Friday Find<br/>— {priceLabel}</h2>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock at our Black Friday price. Free CC Crystal Earrings with every order, while supplies last.</p>
           <button
             onClick={handleBuy}
             disabled={redirecting}
