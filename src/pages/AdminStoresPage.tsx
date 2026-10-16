@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Trash2, Plus, RefreshCw, CheckCircle2, XCircle, Loader2, Pencil } from "lucide-react";
+import { Trash2, Plus, RefreshCw, CheckCircle2, XCircle, Loader2, Pencil, Bell, Send } from "lucide-react";
 import { getAdminPwd } from "@/lib/adminAuth";
 
 const FN_URL = `https://qxbdvukdezmcsonsstre.supabase.co/functions/v1/stores-admin`;
@@ -18,6 +18,8 @@ type DbStore = {
   enabled: boolean;
   source: "db";
   created_at?: string;
+  pushcut_url?: string | null;
+  pushcut_name?: string | null;
 };
 type EnvStore = { id: string; label: string; domain: string; enabled: true; source: "env" };
 
@@ -258,6 +260,20 @@ export default function AdminStoresPage() {
         )}
       </Card>
 
+      {dbStores.length > 0 && (
+        <Card className="p-0 overflow-hidden">
+          <div className="border-b px-4 py-2 text-xs font-semibold text-muted-foreground flex items-center gap-2">
+            <Bell className="w-3 h-3" /> Notificações Pushcut (vendas em dólar)
+          </div>
+          <div className="divide-y">
+            {dbStores.map((s) => <PushcutRow key={s.id} store={s} onSaved={load} />)}
+          </div>
+          <p className="px-4 py-2 text-[10px] text-muted-foreground border-t">
+            Cole o link do webhook da notificação no app Pushcut. Mensagem: “Nova Venda — Você tem um novo pedido de 3 itens totalizando $485.94 de [nome]”. Só pedidos feitos depois de salvar o link são notificados.
+          </p>
+        </Card>
+      )}
+
       {envStores.length > 0 && (
         <Card className="p-0 overflow-hidden">
           <div className="border-b px-4 py-2 text-xs font-semibold text-muted-foreground flex items-center gap-2">
@@ -276,6 +292,39 @@ export default function AdminStoresPage() {
           </div>
         </Card>
       )}
+    </div>
+  );
+}
+
+function PushcutRow({ store, onSaved }: { store: DbStore; onSaved: () => void }) {
+  const [url, setUrl] = useState(store.pushcut_url || "");
+  const [name, setName] = useState(store.pushcut_name || store.label);
+  const [busy, setBusy] = useState(false);
+  const save = async (test: boolean) => {
+    setBusy(true);
+    try {
+      await callApi({ action: "pushcut", id: store.id, pushcut_url: url, pushcut_name: name, test });
+      toast.success(test ? "Notificação de teste enviada" : "Salvo");
+      onSaved();
+    } catch (e) {
+      toast.error("Erro", { description: (e as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="px-4 py-3 space-y-2">
+      <div className="text-xs text-muted-foreground">{store.label} · {store.domain}</div>
+      <div className="grid gap-2 sm:grid-cols-[1fr_180px_auto]">
+        <Input placeholder="https://api.pushcut.io/.../notifications/..." value={url} onChange={(e) => setUrl(e.target.value)} />
+        <Input placeholder="Nome (ex.: Loja 1)" value={name} onChange={(e) => setName(e.target.value)} />
+        <div className="flex gap-2">
+          <Button size="sm" variant="outline" disabled={busy || !url} onClick={() => save(true)}>
+            <Send className="w-3.5 h-3.5 mr-1.5" /> Testar
+          </Button>
+          <Button size="sm" disabled={busy} onClick={() => save(false)}>Salvar</Button>
+        </div>
+      </div>
     </div>
   );
 }
