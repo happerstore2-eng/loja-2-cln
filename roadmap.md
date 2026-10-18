@@ -24,3 +24,4 @@
 - [x] Mostrar o país detectado no envio local da página do kit de brincos, como na /ch-25.
 - [x] Landing page standalone JBL Boombox 4 (/jbl-boombox): inglês, $450→$189, checkout direto via ID configurado
 - [x] /jbl-boombox: fotos reais do site da Vivo (azul) + seletor de cores Blue/Black/White com variantes geradas da foto real
+- [x] /jbl-boombox: 3 fotos lifestyle reais (piscina/praia/noite) + seção de brinde Galaxy Watch Ultra ($450 → FREE, hoje, últimas 10 unidades)
