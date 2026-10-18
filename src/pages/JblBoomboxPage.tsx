@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth } from "lucide-react";
+import logoBlack from "@/assets/logo-black.png";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
@@ -119,10 +120,11 @@ const JblBoomboxPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Minimal standalone header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-center">
-          <span className="text-xs uppercase tracking-[0.35em] font-semibold">Panthari Audio</span>
+          <a href="/" aria-label="Panthari home">
+            <img src={logoBlack} alt="Panthari" className="h-8 w-auto object-contain max-w-[200px]" />
+          </a>
         </div>
       </header>
 
@@ -397,7 +399,10 @@ const JblBoomboxPage = () => {
 
       {/* Minimal standalone footer */}
       <footer className="border-t border-border py-6">
-        <p className="text-center text-[11px] text-muted-foreground">© Panthari Audio · Secure Checkout</p>
+        <div className="flex flex-col items-center gap-2">
+          <img src={logoBlack} alt="Panthari" className="h-6 w-auto object-contain" />
+          <p className="text-[11px] text-muted-foreground">© Panthari · Secure Checkout</p>
+        </div>
       </footer>
     </div>
   );
