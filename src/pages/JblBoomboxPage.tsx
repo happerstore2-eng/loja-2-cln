@@ -3,7 +3,7 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, Batter
 import logoWhite from "@/assets/logo-white.png";
 import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { buildConfiguredLuxuryCheckoutUrl, JBL_COLOR_PRODUCT_KEYS } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
@@ -19,7 +19,6 @@ import jblBeach from "@/assets/jbl-beach.png.asset.json";
 import jblNight from "@/assets/jbl-night.png.asset.json";
 import galaxyWatch from "@/assets/galaxy-watch-ultra.png.asset.json";
 
-const PRODUCT_KEY = "jbl-boombox-4";
 const PRICE_USD = 189;
 const COMPARE_USD = 450;
 
@@ -111,7 +110,7 @@ const JblBoomboxPage = () => {
     setError(null);
     try {
       const url = await buildConfiguredLuxuryCheckoutUrl(
-        PRODUCT_KEY,
+        JBL_COLOR_PRODUCT_KEYS[color],
         qty,
         localeCurrency,
         localeCountry ?? currencyCountry[localeCurrency],
