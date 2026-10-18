@@ -5,16 +5,24 @@ import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import hero from "@/assets/jbl/hero.jpg";
-import detail1 from "@/assets/jbl/detail-1.jpg";
-import detail2 from "@/assets/jbl/detail-2.jpg";
-import detail3 from "@/assets/jbl/detail-3.jpg";
+import blue1 from "@/assets/jbl/blue-1.jpg";
+import blue2 from "@/assets/jbl/blue-2.jpg";
+import blue3 from "@/assets/jbl/blue-3.jpg";
+import blue4 from "@/assets/jbl/blue-4.jpg";
+import blue5 from "@/assets/jbl/blue-5.jpg";
+import black1 from "@/assets/jbl/black-1.jpg";
+import white1 from "@/assets/jbl/white-1.jpg";
 
 const PRODUCT_KEY = "jbl-boombox-4";
 const PRICE_USD = 189;
 const COMPARE_USD = 450;
 
-const IMAGES = [hero, detail1, detail2, detail3];
+type ColorKey = "blue" | "black" | "white";
+const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
+  { key: "blue", label: "Blue", swatch: "#3a5a72", images: [blue1, blue5, blue2, blue3, blue4] },
+  { key: "black", label: "Black", swatch: "#1c1c1e", images: [black1] },
+  { key: "white", label: "White", swatch: "#e8e8ea", images: [white1] },
+];
 
 const REVIEWS = [
   { name: "Marcus T.", time: "2 days ago", text: "This thing is an absolute monster. The bass shakes the whole backyard and the battery lasted the entire weekend trip. Best speaker I've ever owned." },
@@ -56,7 +64,10 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 const JblBoomboxPage = () => {
+  const [color, setColor] = useState<ColorKey>("blue");
   const [active, setActive] = useState(0);
+  const activeColor = COLORS.find((c) => c.key === color) ?? COLORS[0];
+  const IMAGES = activeColor.images;
   const [qty, setQty] = useState(1);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -118,12 +129,12 @@ const JblBoomboxPage = () => {
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="JBL Boombox 4" className="w-full h-full object-cover" fetchPriority="high" width={1024} height={1024} />
           </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+          <div className="flex gap-2 mt-2 overflow-x-auto">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${active === i ? "border-foreground" : "border-transparent"}`}
+                className={`w-20 shrink-0 aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${active === i ? "border-foreground" : "border-transparent"}`}
               >
                 <img src={src} alt="" loading="lazy" width={1024} height={1024} className="w-full h-full object-cover" />
               </button>
@@ -134,7 +145,7 @@ const JblBoomboxPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">JBL · Portable Speaker</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Boombox 4 · Blue</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Boombox 4 · {activeColor.label}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             210W of massive JBL Pro Sound, AI Sound Boost, IP68 waterproof and up to 34 hours of playtime. The party goes wherever you go.
           </p>
@@ -156,6 +167,23 @@ const JblBoomboxPage = () => {
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
+
+          {/* Color */}
+          <div className="mt-6">
+            <span className="text-xs uppercase tracking-wider">Color · {activeColor.label}</span>
+            <div className="flex gap-2 mt-2">
+              {COLORS.map((c) => (
+                <button
+                  key={c.key}
+                  onClick={() => { setColor(c.key); setActive(0); }}
+                  aria-label={c.label}
+                  className={`w-10 h-10 rounded-full border-2 flex items-center justify-center ${color === c.key ? "border-foreground" : "border-border"}`}
+                >
+                  <span className="w-7 h-7 rounded-full border border-black/10" style={{ backgroundColor: c.swatch }} />
+                </button>
+              ))}
+            </div>
+          </div>
 
           {/* Quantity */}
           <div className="mt-6 flex items-center gap-4">
@@ -233,7 +261,7 @@ const JblBoomboxPage = () => {
       {/* Lifestyle gallery */}
       <section className="container mx-auto px-4 lg:px-8 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-          {[detail1, detail2, detail3].map((src, i) => (
+          {[blue2, blue3, blue4].map((src, i) => (
             <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
               <img src={src} alt="" loading="lazy" width={1024} height={1024} className="w-full h-full object-cover" />
             </div>
@@ -323,7 +351,7 @@ const JblBoomboxPage = () => {
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div className="hidden sm:block">
-              <p className="text-xs font-semibold">JBL Boombox 4 · Blue</p>
+              <p className="text-xs font-semibold">JBL Boombox 4 · {activeColor.label}</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <button

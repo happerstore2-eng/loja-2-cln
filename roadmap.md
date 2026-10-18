@@ -23,3 +23,4 @@
 - [x] Adicionar quatro fotos e exemplos de avaliações no mesmo formato de carrossel com estrelas da /ch-25, identificados como ilustrativos até receber depoimentos reais; alinhar cabeçalho e rodapé.
 - [x] Mostrar o país detectado no envio local da página do kit de brincos, como na /ch-25.
 - [x] Landing page standalone JBL Boombox 4 (/jbl-boombox): inglês, $450→$189, checkout direto via ID configurado
+- [x] /jbl-boombox: fotos reais do site da Vivo (azul) + seletor de cores Blue/Black/White com variantes geradas da foto real
