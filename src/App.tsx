@@ -83,6 +83,7 @@ import AdminCostsPage from "@/pages/AdminCostsPage.tsx";
 import AdminConnectionsPage from "@/pages/AdminConnectionsPage.tsx";
 import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
+import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
@@ -176,6 +177,7 @@ const AppContent = () => {
         <Route path="/ch-25-brg" element={<Chanel25MiniBurgundyPage />} />
         <Route path="/ch-25-cart" element={<Chanel25MiniCartPage />} />
         <Route path="/earrings-kit" element={<EarringsKitPage />} />
+        <Route path="/jbl-boombox" element={<JblBoomboxPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />

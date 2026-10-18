@@ -22,3 +22,4 @@
 - [ ] Cadastrar o ID real da variante do kit no checkout ativo — depende do ID fornecido pelo usuário.
 - [x] Adicionar quatro fotos e exemplos de avaliações no mesmo formato de carrossel com estrelas da /ch-25, identificados como ilustrativos até receber depoimentos reais; alinhar cabeçalho e rodapé.
 - [x] Mostrar o país detectado no envio local da página do kit de brincos, como na /ch-25.
+- [x] Landing page standalone JBL Boombox 4 (/jbl-boombox): inglês, $450→$189, checkout direto via ID configurado
