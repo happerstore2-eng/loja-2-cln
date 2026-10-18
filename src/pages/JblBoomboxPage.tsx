@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth } from "lucide-react";
-import logoBlack from "@/assets/logo-black.png";
+import logoWhite from "@/assets/logo-white.png";
+import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import blue1 from "@/assets/jbl/blue-1.jpg";
 import blue2 from "@/assets/jbl/blue-2.jpg";
@@ -51,7 +52,7 @@ const faqs = [
   { q: "How loud is the Boombox 4?", a: "210W of JBL Pro Sound with AI Sound Boost — it analyzes your music in real time to deliver more power with less distortion, even at max volume." },
   { q: "Is it really waterproof?", a: "Yes — IP68 rated, fully waterproof and dustproof. Pool, beach or rain, it keeps playing." },
   { q: "How long does the battery last?", a: "Up to 34 hours of playtime thanks to Playtime Boost. Charge it once, party all weekend." },
-  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days, with full tracking." },
+  { q: "How is my order delivered?", a: "Your order is sent with local express shipping and full tracking. Delivery details are confirmed at checkout." },
   { q: "What is your return policy?", a: "Free 30-day returns. If you're not in love with it, send it back for a full refund." },
 ];
 
@@ -101,6 +102,8 @@ const JblBoomboxPage = () => {
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(PRICE_USD);
+  const localShipping = useLocalShippingLabel();
+  const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
 
   const handleBuy = async () => {
     if (redirecting) return;
@@ -125,10 +128,10 @@ const JblBoomboxPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border">
+      <header className="bg-header text-header-foreground">
         <div className="container mx-auto px-4 py-4 flex items-center justify-center">
           <a href="/" aria-label="Panthari home">
-            <img src={logoBlack} alt="Panthari" className="h-8 w-auto object-contain max-w-[200px]" />
+            <img src={logoWhite} alt="Panthari" className="h-8 w-auto object-contain max-w-[200px]" />
           </a>
         </div>
       </header>
@@ -136,7 +139,7 @@ const JblBoomboxPage = () => {
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         {/* Gallery */}
-        <div>
+        <div className="min-w-0">
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
             <img src={IMAGES[active]} alt="JBL Boombox 4" className="w-full h-full object-cover" fetchPriority="high" width={1024} height={1024} />
           </div>
@@ -154,7 +157,7 @@ const JblBoomboxPage = () => {
         </div>
 
         {/* Info */}
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">JBL · Portable Speaker</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Boombox 4 · {activeColor.label}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
@@ -176,7 +179,7 @@ const JblBoomboxPage = () => {
           </div>
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+            <Truck className="w-3 h-3" /> {shippingLabel}
           </p>
 
           {/* Color */}
@@ -206,15 +209,25 @@ const JblBoomboxPage = () => {
             </div>
           </div>
 
+          {/* Compact gift immediately before checkout */}
+          <div className="mt-5 flex items-center gap-3 border border-border rounded-lg p-3 bg-secondary/40">
+            <img src={galaxyWatch.url} alt="Samsung Galaxy Watch Ultra gift" loading="lazy" width={80} height={80} className="w-16 h-16 shrink-0 object-contain rounded-md bg-background" />
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase">Exclusive gift · Today only</p>
+              <p className="text-sm font-semibold mt-1">Galaxy Watch Ultra <span className="text-muted-foreground line-through font-normal">{fmt(450)}</span> <span className="text-checkout">FREE</span></p>
+              <p className="text-[11px] text-sale mt-1">Last 10 units in stock</p>
+            </div>
+          </div>
+
           {/* CTA */}
-          <button
+          <Button
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-3 w-full h-auto py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
-          </button>
+          </Button>
           {error && <p className="text-xs text-red-600 mt-2 text-center">{error}</p>}
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -225,7 +238,7 @@ const JblBoomboxPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
+              <p className="text-[10px] uppercase">{shippingLabel}</p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
@@ -254,29 +267,6 @@ const JblBoomboxPage = () => {
         </div>
       </section>
 
-      {/* Free gift offer */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10 max-w-4xl">
-        <div className="bg-foreground text-background rounded-3xl overflow-hidden grid sm:grid-cols-2 items-center">
-          <div className="bg-white flex items-center justify-center p-6 sm:p-10">
-            <img src={galaxyWatch.url} alt="Samsung Galaxy Watch Ultra" loading="lazy" width={512} height={512} className="w-full max-w-[280px] h-auto object-contain" />
-          </div>
-          <div className="p-6 sm:p-10 text-center sm:text-left">
-            <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Exclusive Gift · Today Only</p>
-            <h3 className="font-serif text-3xl sm:text-4xl mt-3 leading-[1.1]">Free Galaxy Watch Ultra</h3>
-            <p className="text-sm sm:text-base opacity-80 mt-3 leading-relaxed">
-              Order your Boombox 4 today and get a Samsung Galaxy Watch Ultra — worth <span className="line-through opacity-70">{fmt(450)}</span> — completely <span className="font-bold">FREE</span> with your order.
-            </p>
-            <div className="flex items-center justify-center sm:justify-start gap-2 mt-4 text-red-400 text-xs font-bold uppercase tracking-wider">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-              </span>
-              Last 10 units in stock
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Specs */}
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Boombox 4</p>
@@ -292,16 +282,28 @@ const JblBoomboxPage = () => {
         </div>
       </section>
 
-      {/* Lifestyle gallery */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Made for every moment</p>
-        <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 mb-8 leading-[1.1] text-center">The party goes where you go</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-          {[jblPool.url, jblBeach.url, jblNight.url].map((src, i) => (
-            <div key={i} className="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden">
-              <img src={src} alt="JBL Boombox 4 lifestyle" loading="lazy" width={1024} height={768} className="w-full h-full object-cover" />
+      {/* Editorial story: copy, photo, copy, photo */}
+      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-4xl">
+        {[
+          { eyebrow: "Poolside, turned up", title: "The party goes where you go", text: "Make every pool day sound bigger. With 210W of JBL Pro Sound and AI Sound Boost, your favorite tracks stay powerful and clear — from the first splash to the last song.", image: jblPool.url, alt: "Friends enjoying the blue JBL Boombox 4 by the pool" },
+          { eyebrow: "Built for the outdoors", title: "More music. Less worry.", text: "Sand, splashes and spontaneous plans are all part of the day. The IP68 waterproof and dustproof design is ready for the beach, while the carry handle makes your next spot easy to reach.", image: jblBeach.url, alt: "The blue JBL Boombox 4 on a beach day" },
+          { eyebrow: "From daylight to late nights", title: "Keep the good times playing", text: "Up to 34 hours of playtime with Playtime Boost means the soundtrack doesn't have to end at sunset. Connect with Bluetooth 5.3, settle into the evening and let the music take over.", image: jblNight.url, alt: "The blue JBL Boombox 4 at the beach at night" },
+        ].map((story) => (
+          <div key={story.title} className="mb-10 last:mb-0">
+            <div className="max-w-2xl mx-auto text-center py-6 sm:py-8">
+              <p className="text-[10px] uppercase text-muted-foreground">{story.eyebrow}</p>
+              <h2 className="font-serif text-3xl sm:text-4xl mt-3 leading-tight">{story.title}</h2>
+              <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">{story.text}</p>
             </div>
-          ))}
+            <img src={story.image} alt={story.alt} loading="lazy" width={1024} height={768} className="w-full h-auto rounded-lg" />
+          </div>
+        ))}
+        <div className="max-w-xl mx-auto flex items-center gap-3 mt-8 py-4 border-y border-border">
+          <img src={galaxyWatch.url} alt="Galaxy Watch Ultra included gift" loading="lazy" width={64} height={64} className="w-14 h-14 object-contain shrink-0" />
+          <div>
+            <p className="text-sm font-semibold">Your soundtrack, with something extra.</p>
+            <p className="text-xs text-muted-foreground leading-relaxed mt-1">Today only: Galaxy Watch Ultra, <span className="line-through">{fmt(450)}</span> → <span className="font-semibold text-checkout">FREE</span> with your Boombox 4. Last 10 units in stock.</p>
+          </div>
         </div>
       </section>
 
@@ -343,7 +345,7 @@ const JblBoomboxPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: shippingLabel, d: "Local express delivery with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every unit inspected before shipping." },
           ].map((b) => (
@@ -368,14 +370,14 @@ const JblBoomboxPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari Audio · Black Friday</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Boombox 4<br />— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock at our Black Friday price. 210W of pure power, wherever the party goes.</p>
-          <button
+          <Button
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+            className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-6 w-full sm:w-auto h-auto px-8 py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
-          </button>
+          </Button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>
@@ -390,23 +392,23 @@ const JblBoomboxPage = () => {
               <p className="text-xs font-semibold">JBL Boombox 4 · {activeColor.label}</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
-            <button
+            <Button
               onClick={handleBuy}
               disabled={redirecting}
-              className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 flex-1 sm:flex-none h-auto py-3 px-6 rounded-full uppercase text-xs font-semibold"
             >
               <Lock className="w-4 h-4" />
               {redirecting ? "Redirecting" : "Secure Checkout"}
-            </button>
+            </Button>
           </div>
         </div>
       )}
 
       {/* Minimal standalone footer */}
-      <footer id="page-footer" className="border-t border-border py-6">
+      <footer id="page-footer" className="bg-header text-header-foreground py-6">
         <div className="flex flex-col items-center gap-2">
-          <img src={logoBlack} alt="Panthari" className="h-6 w-auto object-contain" />
-          <p className="text-[11px] text-muted-foreground">© Panthari · Secure Checkout</p>
+          <img src={logoWhite} alt="Panthari" className="h-6 w-auto object-contain" />
+          <p className="text-[11px] text-header-foreground/70">© Panthari · Secure Checkout</p>
         </div>
       </footer>
     </div>
