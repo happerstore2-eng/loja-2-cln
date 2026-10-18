@@ -5,16 +5,24 @@ import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import hero from "@/assets/jbl/hero.jpg";
-import detail1 from "@/assets/jbl/detail-1.jpg";
-import detail2 from "@/assets/jbl/detail-2.jpg";
-import detail3 from "@/assets/jbl/detail-3.jpg";
+import blue1 from "@/assets/jbl/blue-1.jpg";
+import blue2 from "@/assets/jbl/blue-2.jpg";
+import blue3 from "@/assets/jbl/blue-3.jpg";
+import blue4 from "@/assets/jbl/blue-4.jpg";
+import blue5 from "@/assets/jbl/blue-5.jpg";
+import black1 from "@/assets/jbl/black-1.jpg";
+import white1 from "@/assets/jbl/white-1.jpg";
 
 const PRODUCT_KEY = "jbl-boombox-4";
 const PRICE_USD = 189;
 const COMPARE_USD = 450;
 
-const IMAGES = [hero, detail1, detail2, detail3];
+type ColorKey = "blue" | "black" | "white";
+const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
+  { key: "blue", label: "Blue", swatch: "#3a5a72", images: [blue1, blue5, blue2, blue3, blue4] },
+  { key: "black", label: "Black", swatch: "#1c1c1e", images: [black1] },
+  { key: "white", label: "White", swatch: "#e8e8ea", images: [white1] },
+];
 
 const REVIEWS = [
   { name: "Marcus T.", time: "2 days ago", text: "This thing is an absolute monster. The bass shakes the whole backyard and the battery lasted the entire weekend trip. Best speaker I've ever owned." },
