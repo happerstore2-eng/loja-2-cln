@@ -84,7 +84,12 @@ const JblBoomboxPage = () => {
   useEffect(() => {
     const onScroll = () => {
       const buySection = document.getElementById("buy-section");
-      if (buySection) setShowStickyCta(buySection.getBoundingClientRect().bottom < 0);
+      const footer = document.getElementById("page-footer");
+      if (buySection) {
+        const pastBuy = buySection.getBoundingClientRect().bottom < 0;
+        const footerVisible = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+        setShowStickyCta(pastBuy && !footerVisible);
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -398,7 +403,7 @@ const JblBoomboxPage = () => {
       )}
 
       {/* Minimal standalone footer */}
-      <footer className="border-t border-border py-6">
+      <footer id="page-footer" className="border-t border-border py-6">
         <div className="flex flex-col items-center gap-2">
           <img src={logoBlack} alt="Panthari" className="h-6 w-auto object-contain" />
           <p className="text-[11px] text-muted-foreground">© Panthari · Secure Checkout</p>
