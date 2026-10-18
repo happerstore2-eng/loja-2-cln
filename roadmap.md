@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] /jbl-boombox: mover Why Boombox 4 após reviews, adicionar faixa Black Friday/envio local e completar rodapé ecommerce.
+
 - [x] /jbl-boombox: intercalar textos e fotos, compactar brinde antes da compra e abaixo, envio expresso local, cabeçalho/rodapé pretos com logo branca.
 
 - [x] Vincular todos os produtos `/w` exclusivamente aos IDs e domínios configurados em Checkouts, mantendo as rotas de tráfego e removendo a compra pela Whop.
