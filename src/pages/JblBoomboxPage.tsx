@@ -64,7 +64,10 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 const JblBoomboxPage = () => {
+  const [color, setColor] = useState<ColorKey>("blue");
   const [active, setActive] = useState(0);
+  const activeColor = COLORS.find((c) => c.key === color) ?? COLORS[0];
+  const IMAGES = activeColor.images;
   const [qty, setQty] = useState(1);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -142,7 +145,7 @@ const JblBoomboxPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">JBL · Portable Speaker</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Boombox 4 · Blue</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Boombox 4 · {activeColor.label}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             210W of massive JBL Pro Sound, AI Sound Boost, IP68 waterproof and up to 34 hours of playtime. The party goes wherever you go.
           </p>
