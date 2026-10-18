@@ -35,6 +35,13 @@ export type LuxuryProductKey = string;
 /** Variant of the free gift unlocked when the customer buys 2+ bags. */
 export const GIFT_KEY = 'gift-exclusive';
 
+/** Preserve the existing blue key; every other color has its own configured ID. */
+export const JBL_COLOR_PRODUCT_KEYS = {
+  blue: 'jbl-boombox-4',
+  black: 'jbl-boombox-4-black',
+  white: 'jbl-boombox-4-white',
+} as const;
+
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
@@ -58,6 +65,8 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
   { key: 'chanel-gucci-earrings-kit', label: 'Chanel + Gucci Earrings Kit ($99)' },
   { key: 'jbl-boombox-4', label: 'JBL Boombox 4 · Blue ($189)' },
+  { key: JBL_COLOR_PRODUCT_KEYS.black, label: 'JBL Boombox 4 · Black ($189)' },
+  { key: JBL_COLOR_PRODUCT_KEYS.white, label: 'JBL Boombox 4 · White ($189)' },
   { key: GIFT_KEY, label: '🎁 Exclusive Free Gift (2+ bags)' },
 ];
 
