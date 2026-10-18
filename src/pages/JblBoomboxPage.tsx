@@ -12,6 +12,10 @@ import blue4 from "@/assets/jbl/blue-4.jpg";
 import blue5 from "@/assets/jbl/blue-5.jpg";
 import black1 from "@/assets/jbl/black-1.jpg";
 import white1 from "@/assets/jbl/white-1.jpg";
+import jblPool from "@/assets/jbl-pool.png.asset.json";
+import jblBeach from "@/assets/jbl-beach.png.asset.json";
+import jblNight from "@/assets/jbl-night.png.asset.json";
+import galaxyWatch from "@/assets/galaxy-watch-ultra.png.asset.json";
 
 const PRODUCT_KEY = "jbl-boombox-4";
 const PRICE_USD = 189;
