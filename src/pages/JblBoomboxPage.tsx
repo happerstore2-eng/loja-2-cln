@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth, Mail, CreditCard, ArrowUp } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
@@ -128,6 +128,13 @@ const JblBoomboxPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 px-4 py-2.5">
+        <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold uppercase text-center">
+          <span>Black Friday · Limited Stock</span>
+          <span aria-hidden="true" className="hidden sm:inline opacity-40">|</span>
+          <span className="inline-flex items-center justify-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
+        </div>
+      </div>
       <header className="bg-header text-header-foreground">
         <div className="container mx-auto px-4 py-4 flex items-center justify-center">
           <a href="/" aria-label="Panthari home">
@@ -267,21 +274,6 @@ const JblBoomboxPage = () => {
         </div>
       </section>
 
-      {/* Specs */}
-      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Boombox 4</p>
-        <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1] text-center">Bigger. Bolder. Better.</h3>
-        <div className="grid sm:grid-cols-2 gap-3 mt-8">
-          {SPECS.map((s) => (
-            <div key={s.t} className="bg-secondary/40 rounded-2xl p-5">
-              <s.icon className="w-5 h-5 mb-2" />
-              <p className="text-sm font-semibold">{s.t}</p>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Editorial story: copy, photo, copy, photo */}
       <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-4xl">
         {[
@@ -308,7 +300,7 @@ const JblBoomboxPage = () => {
       </section>
 
       {/* Reviews */}
-      <section className="bg-secondary/40 py-12 lg:py-20">
+      <section id="customer-reviews" className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Reviews</p>
@@ -341,6 +333,21 @@ const JblBoomboxPage = () => {
         </div>
       </section>
 
+      {/* Specs */}
+      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Boombox 4</p>
+        <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1] text-center">Bigger. Bolder. Better.</h3>
+        <div className="grid sm:grid-cols-2 gap-3 mt-8">
+          {SPECS.map((s) => (
+            <div key={s.t} className="bg-secondary/40 rounded-2xl p-5">
+              <s.icon className="w-5 h-5 mb-2" />
+              <p className="text-sm font-semibold">{s.t}</p>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Shipping & guarantee */}
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
@@ -359,7 +366,7 @@ const JblBoomboxPage = () => {
       </section>
 
       {/* FAQ */}
-      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
+      <section id="product-faq" className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
         {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
@@ -404,11 +411,63 @@ const JblBoomboxPage = () => {
         </div>
       )}
 
-      {/* Minimal standalone footer */}
-      <footer id="page-footer" className="bg-header text-header-foreground py-6">
-        <div className="flex flex-col items-center gap-2">
-          <img src={logoWhite} alt="Panthari" className="h-6 w-auto object-contain" />
-          <p className="text-[11px] text-header-foreground/70">© Panthari · Secure Checkout</p>
+      {/* Offer-focused ecommerce footer */}
+      <footer id="page-footer" className="bg-header text-header-foreground">
+        <div className="border-b border-header-foreground/15">
+          <div className="container mx-auto px-5 lg:px-8 py-6 grid sm:grid-cols-3 gap-5">
+            {[
+              { icon: Truck, title: "Local Express Shipping", text: localShipping.split(" · ").pop() },
+              { icon: RotateCcw, title: "30-Day Returns", text: "Shop with confidence" },
+              { icon: Lock, title: "Secure Checkout", text: "Encrypted payment protection" },
+            ].map((item) => (
+              <div key={item.title} className="flex items-center gap-3">
+                <item.icon className="w-5 h-5 shrink-0" />
+                <div><p className="text-xs font-semibold">{item.title}</p><p className="text-[11px] text-header-foreground/60 mt-1">{item.text}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="container mx-auto px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+          <div className="col-span-2 lg:col-span-1">
+            <a href="#buy-section" aria-label="Back to Boombox 4"><img src={logoWhite} alt="Panthari" className="h-8 w-auto max-w-[200px] object-contain" /></a>
+            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Big sound. Unforgettable moments.<br />Your Boombox 4 Black Friday offer.</p>
+          </div>
+          <nav aria-label="JBL product information">
+            <h3 className="text-xs font-semibold uppercase mb-4">The Boombox Edit</h3>
+            <ul className="space-y-3 text-xs text-header-foreground/65">
+              <li><a href="#buy-section" className="hover:text-header-foreground">Boombox 4 · Shop the offer</a></li>
+              <li><a href="#customer-reviews" className="hover:text-header-foreground">Customer Reviews</a></li>
+              <li><a href="#product-faq" className="hover:text-header-foreground">Frequently Asked Questions</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Customer care policies">
+            <h3 className="text-xs font-semibold uppercase mb-4">Customer Care</h3>
+            <ul className="space-y-3 text-xs text-header-foreground/65">
+              <li><a href="/track" className="hover:text-header-foreground">Track Your Order</a></li>
+              <li><a href="/policies/shipping" className="hover:text-header-foreground">Shipping & Delivery</a></li>
+              <li><a href="/policies/returns" className="hover:text-header-foreground">Returns & Refunds</a></li>
+              <li><a href="/policies/privacy" className="hover:text-header-foreground">Privacy Policy</a></li>
+              <li><a href="/policies/terms" className="hover:text-header-foreground">Terms of Service</a></li>
+            </ul>
+          </nav>
+          <div className="col-span-2 lg:col-span-1 min-w-0">
+            <h3 className="text-xs font-semibold uppercase mb-4">We're Here to Help</h3>
+            <a href="mailto:support@pantharisports.com" className="inline-flex items-start gap-2 text-xs text-header-foreground/65 hover:text-header-foreground break-all"><Mail className="w-4 h-4 shrink-0" />support@pantharisports.com</a>
+            <p className="text-xs text-header-foreground/65 mt-3 leading-relaxed">Monday–Friday<br />9:00 AM–5:00 PM (ET)</p>
+          </div>
+        </div>
+        <div className="border-t border-header-foreground/15">
+          <div className="container mx-auto px-5 lg:px-8 py-5 flex flex-wrap justify-between items-center gap-4">
+            <div className="flex items-center gap-2 text-xs text-header-foreground/65"><CreditCard className="w-4 h-4" /><span>Visa · Mastercard</span></div>
+            <div className="flex items-center gap-1.5 text-[11px] text-header-foreground/65"><Lock className="w-3.5 h-3.5" />SSL encrypted checkout</div>
+            <a href="#buy-section" className="inline-flex items-center gap-1.5 text-xs hover:underline">Back to top <ArrowUp className="w-3.5 h-3.5" /></a>
+          </div>
+        </div>
+        <div className="border-t border-header-foreground/15">
+          <div className="container mx-auto px-5 lg:px-8 py-5 space-y-2 text-[10px] leading-relaxed text-header-foreground/50">
+            <p>© {new Date().getFullYear()} Panthari. All rights reserved.</p>
+            <p>MKT MRQS LLC · 1209 Mountain Rd Pl NE, Ste R, Albuquerque, NM 87110, United States · EIN 98-1835099</p>
+          </div>
         </div>
       </footer>
     </div>
