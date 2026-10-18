@@ -247,6 +247,29 @@ const JblBoomboxPage = () => {
         </div>
       </section>
 
+      {/* Free gift offer */}
+      <section className="container mx-auto px-4 lg:px-8 pb-10 max-w-4xl">
+        <div className="bg-foreground text-background rounded-3xl overflow-hidden grid sm:grid-cols-2 items-center">
+          <div className="bg-white flex items-center justify-center p-6 sm:p-10">
+            <img src={galaxyWatch.url} alt="Samsung Galaxy Watch Ultra" loading="lazy" width={512} height={512} className="w-full max-w-[280px] h-auto object-contain" />
+          </div>
+          <div className="p-6 sm:p-10 text-center sm:text-left">
+            <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Exclusive Gift · Today Only</p>
+            <h3 className="font-serif text-3xl sm:text-4xl mt-3 leading-[1.1]">Free Galaxy Watch Ultra</h3>
+            <p className="text-sm sm:text-base opacity-80 mt-3 leading-relaxed">
+              Order your Boombox 4 today and get a Samsung Galaxy Watch Ultra — worth <span className="line-through opacity-70">{fmt(450)}</span> — completely <span className="font-bold">FREE</span> with your order.
+            </p>
+            <div className="flex items-center justify-center sm:justify-start gap-2 mt-4 text-red-400 text-xs font-bold uppercase tracking-wider">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+              </span>
+              Last 10 units in stock
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Specs */}
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Boombox 4</p>
@@ -264,10 +287,12 @@ const JblBoomboxPage = () => {
 
       {/* Lifestyle gallery */}
       <section className="container mx-auto px-4 lg:px-8 pb-10">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Made for every moment</p>
+        <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 mb-8 leading-[1.1] text-center">The party goes where you go</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
-          {[blue2, blue3, blue4].map((src, i) => (
-            <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
-              <img src={src} alt="" loading="lazy" width={1024} height={1024} className="w-full h-full object-cover" />
+          {[jblPool.url, jblBeach.url, jblNight.url].map((src, i) => (
+            <div key={i} className="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden">
+              <img src={src} alt="JBL Boombox 4 lifestyle" loading="lazy" width={1024} height={768} className="w-full h-full object-cover" />
             </div>
           ))}
         </div>
