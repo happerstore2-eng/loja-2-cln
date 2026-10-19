@@ -52,6 +52,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/ch-25-cart", label: "Chanel 25 Mini (Cart)" },
   { path: "/earrings-kit", label: "Chanel + Gucci Earrings Kit" },
   { path: "/jbl-boombox", label: "JBL Boombox 4 (Landing)" },
+  { path: "/watch-d2", label: "Watch D2 (Landing)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },

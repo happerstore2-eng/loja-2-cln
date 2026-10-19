@@ -76,6 +76,7 @@ import VisualWellness from "@/pages/VisualWellness.tsx";
 import PanthariBagPage from "@/pages/PanthariBagPage.tsx";
 import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
 import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
+import WatchD2Page from "@/pages/WatchD2Page.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -120,6 +121,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/ch-25-cart": Chanel25MiniCartPage,
   "/earrings-kit": EarringsKitPage,
   "/jbl-boombox": JblBoomboxPage,
+  "/watch-d2": WatchD2Page,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,

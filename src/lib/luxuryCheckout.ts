@@ -42,6 +42,11 @@ export const JBL_COLOR_PRODUCT_KEYS = {
   white: 'jbl-boombox-4-white',
 } as const;
 
+export const WATCH_D2_COLOR_PRODUCT_KEYS = {
+  black: 'watch-d2-black',
+  white: 'watch-d2-white',
+} as const;
+
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
@@ -67,6 +72,8 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'jbl-boombox-4', label: 'JBL Boombox 4 · Blue ($189)' },
   { key: JBL_COLOR_PRODUCT_KEYS.black, label: 'JBL Boombox 4 · Black ($189)' },
   { key: JBL_COLOR_PRODUCT_KEYS.white, label: 'JBL Boombox 4 · White ($189)' },
+  { key: WATCH_D2_COLOR_PRODUCT_KEYS.black, label: 'Watch D2 · Black ($149)' },
+  { key: WATCH_D2_COLOR_PRODUCT_KEYS.white, label: 'Watch D2 · White ($149)' },
   { key: GIFT_KEY, label: '🎁 Exclusive Free Gift (2+ bags)' },
 ];
 
