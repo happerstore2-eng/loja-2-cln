@@ -11,6 +11,8 @@ import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import jblBluePhoto from '@/assets/jbl/blue-1.jpg';
 import jblBlackPhoto from '@/assets/jbl/black-1.jpg';
 import jblWhitePhoto from '@/assets/jbl/white-1.jpg';
+import watchBlackPhoto from '@/assets/watch-d2/black-front.jpg';
+import watchWhitePhoto from '@/assets/watch-d2/gold-front.jpg';
 import { useCheckoutRotation } from '@/stores/checkoutRotationStore';
 import { useCloakerStore } from '@/stores/cloakerStore';
 import { supabase } from '@/integrations/supabase/client';
@@ -34,6 +36,8 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === 'jbl-boombox-4') return jblBluePhoto;
   if (key === 'jbl-boombox-4-black') return jblBlackPhoto;
   if (key === 'jbl-boombox-4-white') return jblWhitePhoto;
+  if (key === 'watch-d2-black') return watchBlackPhoto;
+  if (key === 'watch-d2-white') return watchWhitePhoto;
   if (adminImages[key]) return adminImages[key];
   const handle = key.replace(/^admin:/, '');
   if (adminImages[`admin:${handle}`]) return adminImages[`admin:${handle}`];
@@ -49,6 +53,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
   if (key === 'chanel-gucci-earrings-kit') return 99;
   if (['jbl-boombox-4', 'jbl-boombox-4-black', 'jbl-boombox-4-white'].includes(key)) return 189;
+  if (key === 'watch-d2-black' || key === 'watch-d2-white') return 149;
   if (adminPrices[key] != null) return adminPrices[key];
   const handle = key.replace(/^admin:/, '');
   if (adminPrices[`admin:${handle}`] != null) return adminPrices[`admin:${handle}`];
