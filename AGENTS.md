@@ -6,3 +6,4 @@ Use the Shopify shop's IANA timezone to assign accounting orders to calendar dat
 Aggregate product-view rankings inside the password-protected accounting function from `live_events`, using UTC-3 calendar windows; this keeps raw visitor events off the admin client.
 Resolve every `/w` purchase exclusively from the configured checkout domain and real variant ID while preserving all existing traffic routes; this removes the legacy Whop purchase path without breaking campaign links.
 Use the shared JBL color-to-product-key mapping for checkout registration and purchase selection, preserving the existing blue key; this keeps each color on its own configured variant without breaking saved blue IDs.
+Represent Watch D2 multi-watch offers as dedicated configured bundle variants, with one checkout line per bundle; this preserves the bundle total and included gifts without substituting full-price single units.
