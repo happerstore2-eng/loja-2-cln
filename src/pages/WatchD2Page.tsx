@@ -445,7 +445,7 @@ const WatchD2Page = () => {
         <div className="border-b border-header-foreground/15">
           <div className="container mx-auto px-5 lg:px-8 py-6 grid sm:grid-cols-3 gap-5">
             {[
-              { icon: Truck, title: "Local Express Shipping", text: localShipping.split(" · ").pop() },
+              { icon: Truck, title: "Local Express Shipping", text: shippingCode ?? "" },
               { icon: RotateCcw, title: "30-Day Returns", text: "Shop with confidence" },
               { icon: Lock, title: "Secure Checkout", text: "Encrypted payment protection" },
             ].map((item) => (
