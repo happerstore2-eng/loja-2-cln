@@ -24,10 +24,12 @@ const shippingWord: Record<string, string> = {
   ko: "국내 배송",
 };
 
-export const useLocalShippingLabel = () => {
+// Country code shown after the prefix. Strictly geolocation-driven: null
+// while detection is running or when no real country was resolved, so the
+// label never shows a guessed "US" for a buyer we haven't located.
+export const useShippingCountryCode = (): string | null => {
   const country = useLocaleStore((s) => s.country);
   const currency = useLocaleStore((s) => s.currency);
-  const language = useLocaleStore((s) => s.language);
   const detected = useLocaleStore((s) => s.detected);
   const detectLocale = useLocaleStore((s) => s.detectLocale);
 
@@ -36,12 +38,18 @@ export const useLocalShippingLabel = () => {
     if (!detected || !country) detectLocale();
   }, [detected, country, detectLocale]);
 
-  // Prefer real IP country. Fall back to the country tied to the active
+  if (!detected) return null;
+  // Real IP country first; fall back to the country tied to the active
   // currency (e.g. BRL -> BR) so the label always tracks the buyer.
-  const resolved = country || currencyCountry[currency] || "US";
-  const code = countryNames[resolved] || resolved;
+  const resolved = country || currencyCountry[currency] || null;
+  return resolved ? countryNames[resolved] || resolved : null;
+};
+
+export const useLocalShippingLabel = () => {
+  const language = useLocaleStore((s) => s.language);
+  const code = useShippingCountryCode();
   const prefix = shippingWord[language] || shippingWord.en;
-  return `${prefix} · ${code}`;
+  return code ? `${prefix} · ${code}` : prefix;
 };
 
 export const LocalShippingLabel = () => {

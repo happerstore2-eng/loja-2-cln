@@ -126,7 +126,14 @@ export const useLocaleStore = create<LocaleStore>()(
             return typeof data.country_code === 'string' ? data.country_code : null;
           },
           async () => {
+            const res = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout(2500) });
+            if (!res.ok) return null;
+            const data = await res.json();
+            return typeof data.country_code === 'string' ? data.country_code : null;
+          },
+          async () => {
             const res = await fetch('https://api.country.is/', { signal: AbortSignal.timeout(2500) });
+
             if (!res.ok) return null;
             const data = await res.json();
             return typeof data.country === 'string' ? data.country : null;
