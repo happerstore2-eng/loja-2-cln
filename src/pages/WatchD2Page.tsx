@@ -3,7 +3,10 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, HeartPulse, Bat
 import logoWhite from "@/assets/logo-white.png";
 import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildConfiguredLuxuryCheckoutUrl, WATCH_D2_COLOR_PRODUCT_KEYS } from "@/lib/luxuryCheckout";
+import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, configuredVariantId } from "@/lib/luxuryCheckout";
+import { watchD2Offer, type WatchD2Quantity } from "@/lib/watchD2Offers";
+import oximeter from "@/assets/watch-d2/oximeter.png.asset.json";
+import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
@@ -16,9 +19,6 @@ import white3 from "@/assets/watch-d2/gold-straps.jpg";
 import storyAirbag from "@/assets/watch-d2/strap-airbag.jpg";
 import storyExercise from "@/assets/watch-d2/exercise.jpg";
 import storySleep from "@/assets/watch-d2/sleep.jpg";
-
-const PRICE_USD = 149;
-const COMPARE_USD = 490;
 
 type ColorKey = "black" | "white";
 const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
@@ -68,13 +68,24 @@ const WatchD2Page = () => {
   const [active, setActive] = useState(0);
   const activeColor = COLORS.find((c) => c.key === color) ?? COLORS[0];
   const IMAGES = activeColor.images;
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState<WatchD2Quantity>(1);
+  const offer = watchD2Offer(color, qty);
+  const [availableKeys, setAvailableKeys] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
   const localeCountry = useLocaleStore((s) => s.country);
   const displayCurrency: CurrencyCode = localeCurrency;
+
+  useEffect(() => {
+    let mounted = true;
+    getActiveLuxuryConfig().then((config) => {
+      if (mounted) setAvailableKeys(['black', 'white'].flatMap((c) => [1, 2].map((q) => watchD2Offer(c as ColorKey, q as WatchD2Quantity).productKey)).filter((key) => Boolean(configuredVariantId(config, key))));
+    });
+    return () => { mounted = false; };
+  }, []);
+  const checkoutAvailable = availableKeys.includes(offer.productKey);
 
   useEffect(() => {
     const onScroll = () => {
@@ -95,18 +106,18 @@ const WatchD2Page = () => {
     const info = currencies[displayCurrency];
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
-  const priceLabel = fmt(PRICE_USD);
+  const priceLabel = fmt(offer.totalUsd);
   const localShipping = useLocalShippingLabel();
   const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
 
   const handleBuy = async () => {
-    if (redirecting) return;
+    if (redirecting || !checkoutAvailable) return;
     setRedirecting(true);
     setError(null);
     try {
       const url = await buildConfiguredLuxuryCheckoutUrl(
-        WATCH_D2_COLOR_PRODUCT_KEYS[color],
-        qty,
+        offer.productKey,
+        offer.checkoutQuantity,
         localeCurrency,
         localeCountry ?? currencyCountry[localeCurrency],
       );
@@ -175,7 +186,7 @@ const WatchD2Page = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(COMPARE_USD)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(offer.compareUsd)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
@@ -200,26 +211,42 @@ const WatchD2Page = () => {
             </div>
           </div>
 
-          {/* Quantity */}
-          <div className="mt-6 flex items-center gap-4">
-            <span className="text-xs uppercase tracking-wider">Quantity</span>
-            <div className="flex items-center border border-border rounded-full">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
-              <span className="w-9 text-center text-sm">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} className="w-9 h-9">+</button>
+          <div className="mt-6">
+            <p className="text-xs uppercase tracking-wider">Choose your offer</p>
+            <div className="grid grid-cols-2 gap-3 mt-2">
+              {([1, 2] as const).map((quantity) => (
+                <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`h-auto min-h-24 p-3 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
+                  <span className="text-sm font-semibold">{quantity === 2 ? '2 Watches' : '1 Watch'}</span>
+                  <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).totalUsd)}</span>
+                  <span className="text-[11px] text-muted-foreground">{quantity === 2 ? '2 free gifts included' : 'Single watch'}</span>
+                </Button>
+              ))}
             </div>
           </div>
+          {qty === 2 && (
+            <div className="mt-3 border-y border-border py-3">
+              <p className="text-xs font-semibold mb-2">Your two complimentary gifts</p>
+              <div className="grid grid-cols-2 gap-3">
+                {[{ image: oximeter.url, name: 'Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }].map((gift) => (
+                  <div key={gift.name} className="flex items-center gap-2 min-w-0">
+                    <img src={gift.image} alt={gift.name} className="w-14 h-14 object-contain shrink-0" />
+                    <div className="min-w-0"><p className="text-[11px] font-medium">{gift.name}</p><p className="text-xs font-bold text-checkout">FREE</p></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* CTA */}
           <Button
             onClick={handleBuy}
-            disabled={redirecting}
+            disabled={redirecting || !checkoutAvailable}
             className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-3 w-full h-auto py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
           </Button>
-          {error && <p className="text-xs text-red-600 mt-2 text-center">{error}</p>}
+          {(!checkoutAvailable || error) && <p className="text-xs text-destructive mt-2 text-center">{error ?? 'This offer is currently unavailable.'}</p>}
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
@@ -277,6 +304,12 @@ const WatchD2Page = () => {
       </section>
 
       {/* Reviews */}
+      <section className="container mx-auto px-4 lg:px-8 py-8 max-w-3xl border-t border-border">
+        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-watch offer</p><h2 className="font-serif text-3xl mt-2">Two watches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Watch D2 watches for {fmt(249)}, with a complimentary pulse oximeter and blood glucose meter.</p></div>
+        <div className="grid grid-cols-2 gap-4 mt-5">
+          {[{ image: oximeter.url, name: 'Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }].map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-watch offer</p></div>)}
+        </div>
+      </section>
       <section id="customer-reviews" className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
@@ -356,7 +389,7 @@ const WatchD2Page = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock at our Black Friday price. Your health, always on your wrist.</p>
           <Button
             onClick={handleBuy}
-            disabled={redirecting}
+            disabled={redirecting || !checkoutAvailable}
             className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-6 w-full sm:w-auto h-auto px-8 py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
@@ -378,7 +411,7 @@ const WatchD2Page = () => {
             </div>
             <Button
               onClick={handleBuy}
-              disabled={redirecting}
+              disabled={redirecting || !checkoutAvailable}
               className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 flex-1 sm:flex-none h-auto py-3 px-6 rounded-full uppercase text-xs font-semibold"
             >
               <Lock className="w-4 h-4" />
