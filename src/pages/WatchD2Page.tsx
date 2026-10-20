@@ -10,6 +10,7 @@ import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import beWarned from "@/assets/watch-d2/be-warned.png.asset.json";
 import black1 from "@/assets/watch-d2/black-front.jpg";
 import black2 from "@/assets/watch-d2/black-side.jpg";
 import black3 from "@/assets/watch-d2/black-straps.jpg";
