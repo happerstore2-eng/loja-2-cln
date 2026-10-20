@@ -219,8 +219,17 @@ const WatchD2Page = () => {
               {([1, 2] as const).map((quantity) => (
                 <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`h-auto min-h-24 p-3 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
                   <span className="text-sm font-semibold">{quantity === 2 ? '2 Watches' : '1 Watch'}</span>
-                  <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).totalUsd)}</span>
-                  <span className="text-[11px] text-muted-foreground">{quantity === 2 ? '2 free gifts included' : 'Single watch'}</span>
+                  {quantity === 2 ? (
+                    <>
+                      <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
+                      <span className="text-[11px] text-muted-foreground">{fmt(249)} total · 2 free gifts included</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-xl font-semibold">{fmt(149)} each</span>
+                      <span className="text-[11px] text-muted-foreground">Single watch</span>
+                    </>
+                  )}
                 </Button>
               ))}
             </div>
