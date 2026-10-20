@@ -216,7 +216,7 @@ const WatchD2Page = () => {
             <div className="grid grid-cols-2 gap-3 mt-2">
               {([1, 2] as const).map((quantity) => (
                 <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`h-auto min-h-24 p-3 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
-                  <span className="text-sm font-semibold">{quantity} Watch{quantity === 2 ? 'es' : ''}</span>
+                  <span className="text-sm font-semibold">{quantity === 2 ? '2 Watches' : '1 Watch'}</span>
                   <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).totalUsd)}</span>
                   <span className="text-[11px] text-muted-foreground">{quantity === 2 ? '2 free gifts included' : 'Single watch'}</span>
                 </Button>
