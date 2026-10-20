@@ -19,6 +19,11 @@ export default {
         display: ["Segoe UI", "system-ui", "sans-serif"],
       },
       colors: {
+        offer: {
+          DEFAULT: "hsl(var(--offer))",
+          soft: "hsl(var(--offer-soft))",
+          foreground: "hsl(var(--offer-foreground))",
+        },
         campaign: {
           DEFAULT: "hsl(var(--campaign))",
           foreground: "hsl(var(--campaign-foreground))",
