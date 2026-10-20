@@ -309,7 +309,7 @@ const WatchD2Page = () => {
       {/* Editorial story: copy, photo, copy, photo */}
       <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-4xl">
         {[
-          { eyebrow: "No more emergencies", title: "Be warned before it happens", text: "High blood pressure is a silent risk behind most heart attacks. A built-in micro pump and airbag strap measure it just like a cuff, and alert you the moment your numbers go out of range — before it becomes an emergency.", image: storyAirbag, alt: "Smartwatch D2 airbag strap for blood pressure" },
+          { eyebrow: "A watch that can save your life", title: "Yours and your loved ones'", text: "High blood pressure is a silent risk behind most heart attacks. A built-in micro pump and airbag strap measure it just like a cuff, and alert you the moment your numbers go out of range — before it becomes an emergency.", image: storyHeartAttack, alt: "A watch that can save your life and your loved ones'" },
           { eyebrow: "Your heart, watched 24/7", title: "Every beat, every day", text: "Continuous heart rate and SpO2 tracking spots irregular rhythms and unusual readings early, so you and your family get peace of mind instead of a hospital call.", image: storyExercise, alt: "Smartwatch D2 during exercise" },
           { eyebrow: "Protection that never sleeps", title: "Even while you rest", text: "Night-time heart, stress and sleep analysis keeps watching while you sleep — the hours when warning signs are most often missed.", image: storySleep, alt: "Smartwatch D2 sleep tracking" },
         ].map((story) => (
