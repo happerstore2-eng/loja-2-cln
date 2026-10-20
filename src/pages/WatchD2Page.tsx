@@ -63,6 +63,8 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
+const GIFTS = [{ image: oximeter.url, name: 'Fingertip Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }];
+
 const WatchD2Page = () => {
   const [color, setColor] = useState<ColorKey>("black");
   const [active, setActive] = useState(0);
@@ -134,11 +136,22 @@ const WatchD2Page = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 px-4 py-2.5">
-        <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold uppercase text-center">
-          <span>Black Friday · Limited Stock</span>
-          <span aria-hidden="true" className="hidden sm:inline opacity-40">|</span>
-          <span className="inline-flex items-center justify-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
+      <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 py-2.5 overflow-hidden">
+        <div className="flex w-max animate-marquee text-[10px] sm:text-xs font-semibold uppercase whitespace-nowrap">
+          {[0, 1].map((half) => (
+            <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="flex items-center gap-6 px-3">
+                  <span>Black Friday · Limited Stock</span>
+                  <span className="opacity-40">•</span>
+                  <span className="inline-flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
+                  <span className="opacity-40">•</span>
+                  <span>Get alerted before it happens</span>
+                  <span className="opacity-40">•</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
       <header className="bg-header text-header-foreground">
@@ -154,7 +167,7 @@ const WatchD2Page = () => {
         {/* Gallery */}
         <div className="min-w-0">
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Watch D2" className="w-full h-full object-contain" fetchPriority="high" width={1024} height={1024} />
+            <img src={IMAGES[active]} alt="Smartwatch D2" className="w-full h-full object-contain" fetchPriority="high" width={1024} height={1024} />
           </div>
           <div className="flex gap-2 mt-2 overflow-x-auto">
             {IMAGES.map((src, i) => (
@@ -172,9 +185,9 @@ const WatchD2Page = () => {
         {/* Info */}
         <div className="flex flex-col min-w-0">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Huawei · Smartwatch</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Watch D2 · {activeColor.label}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Smartwatch D2 · {activeColor.label}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            Blood pressure monitoring right on your wrist, 24/7 health tracking, a bright AMOLED display and up to 6 days of battery. Elegant outside, smart inside.
+            No more emergencies caught too late. Get alerted before it happens — 24/7 blood pressure and heart monitoring that warns you of warning signs linked to heart attacks, so you can act early.
           </p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -215,38 +228,34 @@ const WatchD2Page = () => {
 
           <div className="mt-6">
             <p className="text-xs uppercase tracking-wider">Choose your offer</p>
-            <div className="grid grid-cols-2 gap-3 mt-2">
+            <div className="flex flex-col gap-3 mt-2">
               {([1, 2] as const).map((quantity) => (
-                <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`h-auto min-h-24 p-3 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
-                  <span className="text-sm font-semibold">{quantity === 2 ? '2 Watches' : '1 Watch'}</span>
+                <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`w-full h-auto p-4 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
+                  <span className="text-sm font-semibold">{quantity === 2 ? '2 Smartwatches' : '1 Smartwatch'}</span>
                   {quantity === 2 ? (
                     <>
                       <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
                       <span className="text-[11px] text-muted-foreground">{fmt(199)} total · 2 free gifts included</span>
+                      <span className="mt-2 pt-2 border-t border-border w-full flex flex-col gap-2">
+                        {GIFTS.map((gift) => (
+                          <span key={gift.name} className="flex items-center gap-3">
+                            <img src={gift.image} alt={gift.name} className="w-12 h-12 object-contain shrink-0" />
+                            <span className="text-xs font-medium flex-1">{gift.name}</span>
+                            <span className="text-xs font-bold text-checkout">FREE</span>
+                          </span>
+                        ))}
+                      </span>
                     </>
                   ) : (
                     <>
                       <span className="text-xl font-semibold">{fmt(149)} each</span>
-                      <span className="text-[11px] text-muted-foreground">Single watch</span>
+                      <span className="text-[11px] text-muted-foreground">Single smartwatch</span>
                     </>
                   )}
                 </Button>
               ))}
             </div>
           </div>
-          {qty === 2 && (
-            <div className="mt-3 border-y border-border py-3">
-              <p className="text-xs font-semibold mb-2">Your two complimentary gifts</p>
-              <div className="grid grid-cols-2 gap-3">
-                {[{ image: oximeter.url, name: 'Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }].map((gift) => (
-                  <div key={gift.name} className="flex items-center gap-2 min-w-0">
-                    <img src={gift.image} alt={gift.name} className="w-14 h-14 object-contain shrink-0" />
-                    <div className="min-w-0"><p className="text-[11px] font-medium">{gift.name}</p><p className="text-xs font-bold text-checkout">FREE</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* CTA */}
           <Button
@@ -299,9 +308,9 @@ const WatchD2Page = () => {
       {/* Editorial story: copy, photo, copy, photo */}
       <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-4xl">
         {[
-          { eyebrow: "Health on your wrist", title: "Your blood pressure, anytime", text: "A built-in micro pump and airbag strap measure your blood pressure just like a cuff — discreetly, wherever you are, with results in seconds.", image: storyAirbag, alt: "Watch D2 airbag strap for blood pressure" },
-          { eyebrow: "Made for every move", title: "Train smarter every day", text: "Over 80 workout modes, real-time heart rate and SpO2 tracking help you push further while staying in your healthy zone.", image: storyExercise, alt: "Watch D2 during exercise" },
-          { eyebrow: "Rest, recharge, repeat", title: "Sleep you can understand", text: "Detailed sleep and stress analysis turns your nights into clear insights, so you wake up knowing exactly how you recovered.", image: storySleep, alt: "Watch D2 sleep tracking" },
+          { eyebrow: "No more emergencies", title: "Be warned before it happens", text: "High blood pressure is a silent risk behind most heart attacks. A built-in micro pump and airbag strap measure it just like a cuff, and alert you the moment your numbers go out of range — before it becomes an emergency.", image: storyAirbag, alt: "Smartwatch D2 airbag strap for blood pressure" },
+          { eyebrow: "Your heart, watched 24/7", title: "Every beat, every day", text: "Continuous heart rate and SpO2 tracking spots irregular rhythms and unusual readings early, so you and your family get peace of mind instead of a hospital call.", image: storyExercise, alt: "Smartwatch D2 during exercise" },
+          { eyebrow: "Protection that never sleeps", title: "Even while you rest", text: "Night-time heart, stress and sleep analysis keeps watching while you sleep — the hours when warning signs are most often missed.", image: storySleep, alt: "Smartwatch D2 sleep tracking" },
         ].map((story) => (
           <div key={story.title} className="mb-10 last:mb-0">
             <div className="max-w-2xl mx-auto text-center py-6 sm:py-8">
@@ -316,9 +325,9 @@ const WatchD2Page = () => {
 
       {/* Reviews */}
       <section className="container mx-auto px-4 lg:px-8 py-8 max-w-3xl border-t border-border">
-        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-watch offer</p><h2 className="font-serif text-3xl mt-2">Two watches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Watch D2 watches for {fmt(199)} — just {fmt(99.5)} each — with a complimentary pulse oximeter and blood glucose meter.</p></div>
+        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-smartwatch offer</p><h2 className="font-serif text-3xl mt-2">Two smartwatches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Smartwatch D2 for {fmt(199)} — just {fmt(99.5)} each — with a complimentary fingertip pulse oximeter and blood glucose meter.</p></div>
         <div className="grid grid-cols-2 gap-4 mt-5">
-          {[{ image: oximeter.url, name: 'Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }].map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-watch offer</p></div>)}
+          {GIFTS.map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-smartwatch offer</p></div>)}
         </div>
       </section>
       <section id="customer-reviews" className="bg-secondary/40 py-12 lg:py-20">
@@ -356,7 +365,7 @@ const WatchD2Page = () => {
 
       {/* Specs */}
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Watch D2</p>
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">Why Smartwatch D2</p>
         <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1] text-center">Elegant outside. Smart inside.</h3>
         <div className="grid sm:grid-cols-2 gap-3 mt-8">
           {SPECS.map((s) => (
@@ -396,8 +405,8 @@ const WatchD2Page = () => {
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari · Black Friday</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Watch D2<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock at our Black Friday price. Your health, always on your wrist.</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Smartwatch D2<br />— {priceLabel}</h2>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Don't wait for an emergency. Get alerted before it happens — limited stock at our Black Friday price.</p>
           <Button
             onClick={handleBuy}
             disabled={redirecting || !checkoutAvailable}
@@ -417,7 +426,7 @@ const WatchD2Page = () => {
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div className="hidden sm:block">
-              <p className="text-xs font-semibold">Watch D2 · {activeColor.label}</p>
+              <p className="text-xs font-semibold">Smartwatch D2 · {activeColor.label}</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <Button
@@ -450,13 +459,13 @@ const WatchD2Page = () => {
         </div>
         <div className="container mx-auto px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
           <div className="col-span-2 lg:col-span-1">
-            <a href="#buy-section" aria-label="Back to Watch D2"><img src={logoWhite} alt="Panthari" className="h-8 w-auto max-w-[200px] object-contain" /></a>
-            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Smart health. Timeless style.<br />Your Watch D2 Black Friday offer.</p>
+            <a href="#buy-section" aria-label="Back to Smartwatch D2"><img src={logoWhite} alt="Panthari" className="h-8 w-auto max-w-[200px] object-contain" /></a>
+            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Smart health. Timeless style.<br />Your Smartwatch D2 Black Friday offer.</p>
           </div>
           <nav aria-label="Watch product information">
-            <h3 className="text-xs font-semibold uppercase mb-4">The Watch Edit</h3>
+            <h3 className="text-xs font-semibold uppercase mb-4">The Smartwatch Edit</h3>
             <ul className="space-y-3 text-xs text-header-foreground/65">
-              <li><a href="#buy-section" className="hover:text-header-foreground">Watch D2 · Shop the offer</a></li>
+              <li><a href="#buy-section" className="hover:text-header-foreground">Smartwatch D2 · Shop the offer</a></li>
               <li><a href="#customer-reviews" className="hover:text-header-foreground">Customer Reviews</a></li>
               <li><a href="#product-faq" className="hover:text-header-foreground">Frequently Asked Questions</a></li>
             </ul>
