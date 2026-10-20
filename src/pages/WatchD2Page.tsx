@@ -8,7 +8,7 @@ import { watchD2Offer, type WatchD2Quantity } from "@/lib/watchD2Offers";
 import oximeter from "@/assets/watch-d2/oximeter.png.asset.json";
 import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
 import { currencies, type CurrencyCode } from "@/lib/currency";
-import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
+import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import black1 from "@/assets/watch-d2/black-front.jpg";
 import black2 from "@/assets/watch-d2/black-side.jpg";
