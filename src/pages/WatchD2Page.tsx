@@ -24,7 +24,7 @@ import storySleep from "@/assets/watch-d2/sleep.jpg";
 
 type ColorKey = "black" | "white";
 const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
-  { key: "black", label: "Black", swatch: "#1c1c1e", images: [black1, black2, black3] },
+  { key: "black", label: "Black", swatch: "#1c1c1e", images: [beWarned.url, black1, black2, black3] },
   { key: "white", label: "White", swatch: "#f2f0ec", images: [white1, white2, white3] },
 ];
 
