@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildConfiguredLuxuryCheckoutUrl, JBL_COLOR_PRODUCT_KEYS } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
-import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
+import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import blue1 from "@/assets/jbl/blue-1.jpg";
 import blue2 from "@/assets/jbl/blue-2.jpg";
@@ -101,8 +101,8 @@ const JblBoomboxPage = () => {
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(PRICE_USD);
-  const localShipping = useLocalShippingLabel();
-  const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
+  const shippingCode = useShippingCountryCode();
+  const shippingLabel = shippingCode ? `Local Express Shipping · ${shippingCode}` : "Local Express Shipping";
 
   const handleBuy = async () => {
     if (redirecting) return;
@@ -415,7 +415,7 @@ const JblBoomboxPage = () => {
         <div className="border-b border-header-foreground/15">
           <div className="container mx-auto px-5 lg:px-8 py-6 grid sm:grid-cols-3 gap-5">
             {[
-              { icon: Truck, title: "Local Express Shipping", text: localShipping.split(" · ").pop() },
+              { icon: Truck, title: "Local Express Shipping", text: shippingCode ?? "" },
               { icon: RotateCcw, title: "30-Day Returns", text: "Shop with confidence" },
               { icon: Lock, title: "Secure Checkout", text: "Encrypted payment protection" },
             ].map((item) => (

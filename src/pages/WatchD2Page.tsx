@@ -8,7 +8,7 @@ import { watchD2Offer, type WatchD2Quantity } from "@/lib/watchD2Offers";
 import oximeter from "@/assets/watch-d2/oximeter.png.asset.json";
 import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
 import { currencies, type CurrencyCode } from "@/lib/currency";
-import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
+import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import black1 from "@/assets/watch-d2/black-front.jpg";
 import black2 from "@/assets/watch-d2/black-side.jpg";
@@ -110,8 +110,8 @@ const WatchD2Page = () => {
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(offer.totalUsd);
-  const localShipping = useLocalShippingLabel();
-  const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
+  const shippingCode = useShippingCountryCode();
+  const shippingLabel = shippingCode ? `Local Express Shipping · ${shippingCode}` : "Local Express Shipping";
 
   const handleBuy = async () => {
     if (redirecting || !checkoutAvailable) return;
@@ -445,7 +445,7 @@ const WatchD2Page = () => {
         <div className="border-b border-header-foreground/15">
           <div className="container mx-auto px-5 lg:px-8 py-6 grid sm:grid-cols-3 gap-5">
             {[
-              { icon: Truck, title: "Local Express Shipping", text: localShipping.split(" · ").pop() },
+              { icon: Truck, title: "Local Express Shipping", text: shippingCode ?? "" },
               { icon: RotateCcw, title: "30-Day Returns", text: "Shop with confidence" },
               { icon: Lock, title: "Secure Checkout", text: "Encrypted payment protection" },
             ].map((item) => (
