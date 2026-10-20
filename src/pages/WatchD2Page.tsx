@@ -106,7 +106,8 @@ const WatchD2Page = () => {
     const info = currencies[displayCurrency];
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
-  const priceLabel = fmt(offer.totalUsd);
+  const priceLabel = fmt(offer.perUnitUsd);
+  const perUnitLabel = `${priceLabel} each`;
   const localShipping = useLocalShippingLabel();
   const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
 
@@ -186,9 +187,10 @@ const WatchD2Page = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(offer.compareUsd)}</span>
-            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(490)} each</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{perUnitLabel}</span>
           </div>
+          {qty === 2 && <p className="text-sm text-muted-foreground mt-1">{fmt(offer.totalUsd)} for the pair</p>}
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> {shippingLabel}
