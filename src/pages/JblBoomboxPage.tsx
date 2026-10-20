@@ -101,8 +101,8 @@ const JblBoomboxPage = () => {
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(PRICE_USD);
-  const localShipping = useLocalShippingLabel();
-  const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
+  const shippingCode = useShippingCountryCode();
+  const shippingLabel = shippingCode ? `Local Express Shipping · ${shippingCode}` : "Local Express Shipping";
 
   const handleBuy = async () => {
     if (redirecting) return;
