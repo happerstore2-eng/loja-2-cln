@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Watch D2: oferecer 1 por US$149 e 2 por US$249 com oxímetro e medidor de glicose grátis; cadastrar os kits por cor e verificar a seleção/checkout.
+
 - [x] Cadastrar Blue, Black e White da JBL em Checkouts com foto, preço e ID independente; direcionar a compra para a cor selecionada.
 
 - [x] /jbl-boombox: mover Why Boombox 4 após reviews, adicionar faixa Black Friday/envio local e completar rodapé ecommerce.
