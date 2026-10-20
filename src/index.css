@@ -42,6 +42,10 @@
     --checkout: 121 95% 29%;
     --checkout-foreground: 0 0% 100%;
 
+    --offer: 166 70% 28%;
+    --offer-soft: 162 45% 95%;
+    --offer-foreground: 166 65% 19%;
+
     --campaign: 0 0% 9%;
     --campaign-foreground: 0 0% 100%;
     --campaign-accent: 0 0% 0%;

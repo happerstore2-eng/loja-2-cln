@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Ajustar apresentação das ofertas Smartwatch D2: each somente na opção 2, brindes lado a lado, cores e seleção claras, sem texto abaixo do título; aviso vermelho de 15 unidades em /watch-d2 e /ch-25.
+
 - [x] Watch D2: oferecer 1 por US$149 e 2 por US$249 com oxímetro e medidor de glicose grátis; cadastrar os kits por cor e verificar a seleção e bloqueio sem ID.
 - [ ] Watch D2: liberar checkout dos kits Black/White — depende dos IDs reais dos kits de duas unidades com os dois brindes, a US$249 na loja de pagamento.
 

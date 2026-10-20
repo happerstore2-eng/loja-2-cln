@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, HeartPulse, BatteryFull, Moon, Activity, Mail, CreditCard, ArrowUp } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, HeartPulse, BatteryFull, Moon, Activity, Mail, CreditCard, ArrowUp, Circle, CircleCheck } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
 import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
@@ -109,8 +109,7 @@ const WatchD2Page = () => {
     const info = currencies[displayCurrency];
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
-  const priceLabel = fmt(offer.perUnitUsd);
-  const perUnitLabel = `${priceLabel} each`;
+  const priceLabel = fmt(offer.totalUsd);
   const localShipping = useLocalShippingLabel();
   const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
 
@@ -187,9 +186,6 @@ const WatchD2Page = () => {
         <div className="flex flex-col min-w-0">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Huawei · Smartwatch</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Smartwatch D2 · {activeColor.label}</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-            No more emergencies caught too late. Get alerted before it happens — 24/7 blood pressure and heart monitoring that warns you of warning signs linked to heart attacks, so you can act early.
-          </p>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">
@@ -201,10 +197,9 @@ const WatchD2Page = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(490)} each</span>
-            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{perUnitLabel}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(offer.compareUsd)}</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
-          {qty === 2 && <p className="text-sm text-muted-foreground mt-1">{fmt(offer.totalUsd)} for the pair</p>}
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> {shippingLabel}
@@ -231,25 +226,28 @@ const WatchD2Page = () => {
             <p className="text-xs uppercase tracking-wider">Choose your offer</p>
             <div className="flex flex-col gap-3 mt-2">
               {([1, 2] as const).map((quantity) => (
-                <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`w-full h-auto p-4 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
-                  <span className="text-sm font-semibold">{quantity === 2 ? '2 Smartwatches' : '1 Smartwatch'}</span>
+                <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`w-full h-auto p-4 rounded-lg flex-col items-start gap-1 whitespace-normal text-left border-2 hover:bg-offer-soft hover:text-offer-foreground ${qty === quantity ? 'border-offer bg-offer-soft text-offer-foreground' : 'border-border bg-background text-foreground'}`}>
+                  <span className="w-full flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold">{quantity === 2 ? '2 Smartwatches + Gifts' : '1 Smartwatch'}</span>
+                    {qty === quantity ? <CircleCheck className="w-5 h-5 text-offer shrink-0" /> : <Circle className="w-5 h-5 text-muted-foreground shrink-0" />}
+                  </span>
                   {quantity === 2 ? (
                     <>
-                      <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
+                      <span className="text-xl font-semibold text-offer">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
                       <span className="text-[11px] text-muted-foreground">{fmt(199)} total · 2 free gifts included</span>
-                      <span className="mt-2 pt-2 border-t border-border w-full flex flex-col gap-2">
+                      <span className="mt-2 pt-3 border-t border-offer/20 w-full grid grid-cols-2 gap-3">
                         {GIFTS.map((gift) => (
-                          <span key={gift.name} className="flex items-center gap-3">
-                            <img src={gift.image} alt={gift.name} className="w-12 h-12 object-contain shrink-0" />
-                            <span className="text-xs font-medium flex-1">{gift.name}</span>
-                            <span className="text-xs font-bold text-checkout">FREE</span>
+                          <span key={gift.name} className="flex flex-col items-center gap-1 text-center min-w-0">
+                            <img src={gift.image} alt={gift.name} className="w-16 h-16 object-contain shrink-0" />
+                            <span className="text-xs font-medium text-foreground leading-snug">{gift.name}</span>
+                            <span className="text-xs font-bold text-offer">FREE</span>
                           </span>
                         ))}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="text-xl font-semibold">{fmt(149)} each</span>
+                      <span className="text-xl font-semibold">{fmt(149)}</span>
                       <span className="text-[11px] text-muted-foreground">Single smartwatch</span>
                     </>
                   )}
@@ -300,7 +298,7 @@ const WatchD2Page = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Black Friday Price
+              Only 15 units in stock
             </div>
           </div>
         </div>
@@ -326,7 +324,7 @@ const WatchD2Page = () => {
 
       {/* Reviews */}
       <section className="container mx-auto px-4 lg:px-8 py-8 max-w-3xl border-t border-border">
-        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-smartwatch offer</p><h2 className="font-serif text-3xl mt-2">Two smartwatches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Smartwatch D2 for {fmt(199)} — just {fmt(99.5)} each — with a complimentary fingertip pulse oximeter and blood glucose meter.</p></div>
+        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-smartwatch offer</p><h2 className="font-serif text-3xl mt-2">Two smartwatches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Smartwatch D2 for {fmt(199)} with a complimentary fingertip pulse oximeter and blood glucose meter.</p></div>
         <div className="grid grid-cols-2 gap-4 mt-5">
           {GIFTS.map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-smartwatch offer</p></div>)}
         </div>
