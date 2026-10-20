@@ -106,7 +106,8 @@ const WatchD2Page = () => {
     const info = currencies[displayCurrency];
     return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
   };
-  const priceLabel = fmt(offer.totalUsd);
+  const priceLabel = fmt(offer.perUnitUsd);
+  const perUnitLabel = `${priceLabel} each`;
   const localShipping = useLocalShippingLabel();
   const shippingLabel = `Local Express Shipping · ${localShipping.split(" · ").pop()}`;
 
@@ -186,9 +187,10 @@ const WatchD2Page = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(offer.compareUsd)}</span>
-            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(490)} each</span>
+            <span className="text-4xl sm:text-5xl font-semibold text-foreground">{perUnitLabel}</span>
           </div>
+          {qty === 2 && <p className="text-sm text-muted-foreground mt-1">{fmt(offer.totalUsd)} for the pair</p>}
           <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> {shippingLabel}
@@ -217,8 +219,17 @@ const WatchD2Page = () => {
               {([1, 2] as const).map((quantity) => (
                 <Button key={quantity} variant="outline" aria-pressed={qty === quantity} onClick={() => { setQty(quantity); setError(null); }} className={`h-auto min-h-24 p-3 rounded-lg flex-col items-start whitespace-normal text-left ${qty === quantity ? 'border-primary bg-secondary ring-1 ring-primary' : ''}`}>
                   <span className="text-sm font-semibold">{quantity === 2 ? '2 Watches' : '1 Watch'}</span>
-                  <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).totalUsd)}</span>
-                  <span className="text-[11px] text-muted-foreground">{quantity === 2 ? '2 free gifts included' : 'Single watch'}</span>
+                  {quantity === 2 ? (
+                    <>
+                      <span className="text-xl font-semibold">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
+                      <span className="text-[11px] text-muted-foreground">{fmt(249)} total · 2 free gifts included</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-xl font-semibold">{fmt(149)} each</span>
+                      <span className="text-[11px] text-muted-foreground">Single watch</span>
+                    </>
+                  )}
                 </Button>
               ))}
             </div>
@@ -305,7 +316,7 @@ const WatchD2Page = () => {
 
       {/* Reviews */}
       <section className="container mx-auto px-4 lg:px-8 py-8 max-w-3xl border-t border-border">
-        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-watch offer</p><h2 className="font-serif text-3xl mt-2">Two watches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Watch D2 watches for {fmt(249)}, with a complimentary pulse oximeter and blood glucose meter.</p></div>
+        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-watch offer</p><h2 className="font-serif text-3xl mt-2">Two watches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Watch D2 watches for {fmt(249)} — just {fmt(124.5)} each — with a complimentary pulse oximeter and blood glucose meter.</p></div>
         <div className="grid grid-cols-2 gap-4 mt-5">
           {[{ image: oximeter.url, name: 'Pulse Oximeter' }, { image: glucoseMeter.url, name: 'Blood Glucose Meter' }].map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-watch offer</p></div>)}
         </div>
