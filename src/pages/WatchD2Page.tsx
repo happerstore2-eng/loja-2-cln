@@ -16,7 +16,8 @@ import black3 from "@/assets/watch-d2/black-straps.jpg";
 import white1 from "@/assets/watch-d2/gold-front.jpg";
 import white2 from "@/assets/watch-d2/gold-side.jpg";
 import white3 from "@/assets/watch-d2/gold-straps.jpg";
-import storyAirbag from "@/assets/watch-d2/strap-airbag.jpg";
+import heartAttackManAsset from "@/assets/watch-d2/heart-attack-man.png.asset.json";
+const storyHeartAttack = heartAttackManAsset.url;
 import storyExercise from "@/assets/watch-d2/exercise.jpg";
 import storySleep from "@/assets/watch-d2/sleep.jpg";
 
