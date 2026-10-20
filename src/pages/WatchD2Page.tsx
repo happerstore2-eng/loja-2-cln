@@ -10,6 +10,7 @@ import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import beWarned from "@/assets/watch-d2/be-warned.png.asset.json";
 import black1 from "@/assets/watch-d2/black-front.jpg";
 import black2 from "@/assets/watch-d2/black-side.jpg";
 import black3 from "@/assets/watch-d2/black-straps.jpg";
@@ -23,7 +24,7 @@ import storySleep from "@/assets/watch-d2/sleep.jpg";
 
 type ColorKey = "black" | "white";
 const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
-  { key: "black", label: "Black", swatch: "#1c1c1e", images: [black1, black2, black3] },
+  { key: "black", label: "Black", swatch: "#1c1c1e", images: [beWarned.url, black1, black2, black3] },
   { key: "white", label: "White", swatch: "#f2f0ec", images: [white1, white2, white3] },
 ];
 
