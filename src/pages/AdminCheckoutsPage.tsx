@@ -54,7 +54,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   if (key === 'chanel-gucci-earrings-kit') return 99;
   if (['jbl-boombox-4', 'jbl-boombox-4-black', 'jbl-boombox-4-white'].includes(key)) return 189;
   if (key === 'watch-d2-black' || key === 'watch-d2-white') return 149;
-  if (key === 'watch-d2-black-duo' || key === 'watch-d2-white-duo') return 249;
+  if (key === 'watch-d2-black-duo' || key === 'watch-d2-white-duo') return 199;
   if (adminPrices[key] != null) return adminPrices[key];
   const handle = key.replace(/^admin:/, '');
   if (adminPrices[`admin:${handle}`] != null) return adminPrices[`admin:${handle}`];
