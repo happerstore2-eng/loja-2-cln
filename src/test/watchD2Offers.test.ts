@@ -9,6 +9,10 @@ describe('Watch D2 offers', () => {
   it('charges $249 total for two watches', () => {
     expect(watchD2Offer('white', 2).totalUsd).toBe(249);
   });
+  it('displays price per unit: $149 each and $124.50 each with gifts', () => {
+    expect(watchD2Offer('black', 1).perUnitUsd).toBe(149);
+    expect(watchD2Offer('white', 2).perUnitUsd).toBe(124.5);
+  });
   it('includes an oximeter and glucose meter only with two watches', () => {
     expect(watchD2Offer('black', 2).gifts).toEqual(['oximeter', 'glucose-meter']);
     expect(watchD2Offer('black', 1).gifts).toEqual([]);
