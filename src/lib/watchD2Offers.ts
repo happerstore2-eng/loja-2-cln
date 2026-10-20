@@ -7,6 +7,7 @@ export function watchD2Offer(color: WatchD2Color, quantity: WatchD2Quantity) {
     quantity,
     checkoutQuantity: 1,
     totalUsd: quantity === 2 ? 249 : 149,
+    perUnitUsd: quantity === 2 ? 124.5 : 149,
     compareUsd: quantity * 490,
     gifts: quantity === 2 ? ['oximeter', 'glucose-meter'] : [],
   };
