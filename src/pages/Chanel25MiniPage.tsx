@@ -156,7 +156,7 @@ const Chanel25MiniPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <MaisonHeader dark />
+      <MaisonHeader dark topBarMessage="Stock Change · Free Local Shipping · US" />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
