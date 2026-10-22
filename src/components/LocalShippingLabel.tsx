@@ -56,3 +56,18 @@ export const LocalShippingLabel = () => {
   const label = useLocalShippingLabel();
   return <>{label}</>;
 };
+
+// "Free Local Shipping · XX": geolocation-driven free-shipping claim used
+// instead of any "worldwide" wording across landing pages and footers.
+export const useFreeShippingLabel = () => {
+  const language = useLocaleStore((s) => s.language);
+  const code = useShippingCountryCode();
+  const prefix = shippingWord[language] || shippingWord.en;
+  const label = code ? `${prefix} · ${code}` : prefix;
+  return language === "en" || !shippingWord[language] ? `Free ${label}` : label;
+};
+
+export const FreeLocalShipping = () => {
+  const label = useFreeShippingLabel();
+  return <>{label}</>;
+};

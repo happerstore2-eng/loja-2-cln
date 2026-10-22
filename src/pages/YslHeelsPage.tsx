@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
@@ -305,11 +305,11 @@ const YslHeelsPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
-          ].map((b) => (
-            <div key={b.t} className="bg-secondary/40 rounded-2xl p-4 text-center">
+          ].map((b, i) => (
+            <div key={i} className="bg-secondary/40 rounded-2xl p-4 text-center">
               <b.icon className="w-5 h-5 mx-auto mb-2" />
               <p className="text-sm font-semibold">{b.t}</p>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
@@ -327,7 +327,7 @@ const YslHeelsPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Step up in style<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Shipped worldwide in premium gift-ready packaging.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Shipped locally in premium gift-ready packaging.</p>
           <button
             onClick={handleBuy}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"

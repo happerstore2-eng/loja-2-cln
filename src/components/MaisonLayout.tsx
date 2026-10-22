@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { Link, useLocation } from "react-router-dom";
 import { Search, Heart, Menu, X, Truck, RotateCcw, ShieldCheck, Lock, Award, Star, ShoppingBag } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
@@ -154,7 +155,7 @@ const PaymentFlags = () => (
 
 /* ========== FOOTER ========== */
 const TRUST = [
-  { icon: Truck, title: "Free Worldwide Shipping", text: "On every order, no minimums." },
+  { icon: Truck, title: <FreeLocalShipping />, text: "On every order, no minimums." },
   { icon: RotateCcw, title: "30-Day Free Returns", text: "Simple exchanges or refund." },
   { icon: ShieldCheck, title: "2-Year Warranty", text: "Craftsmanship guaranteed." },
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },

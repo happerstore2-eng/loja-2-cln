@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Check, Lock, Sparkles, Package, Zap, Wind } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -150,7 +151,7 @@ const VomeroPage = () => {
     <div className="min-h-screen bg-background text-foreground">
 
       <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Worldwide Shipping · 30-Day Returns
+        Free Local Shipping · 30-Day Returns
       </div>
 
       <Header />
@@ -192,7 +193,7 @@ const VomeroPage = () => {
             <span className="text-base text-muted-foreground line-through">${COMPARE_AT}</span>
             <span className="text-[10px] uppercase tracking-wider bg-orange-500 text-white px-2 py-0.5 rounded-full font-bold">44% OFF</span>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Tax included · Free worldwide shipping</p>
+          <p className="text-xs text-muted-foreground mt-1">Tax included · Free local shipping</p>
 
           <ul className="space-y-1.5 mt-5 text-sm">
             {[
@@ -394,11 +395,11 @@ const VomeroPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Don't love them? Send them back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
-          ].map((b) => (
-            <div key={b.t} className="bg-secondary/40 rounded-2xl p-4 text-center">
+          ].map((b, i) => (
+            <div key={i} className="bg-secondary/40 rounded-2xl p-4 text-center">
               <b.icon className="w-5 h-5 mx-auto mb-2" />
               <p className="text-sm font-semibold">{b.t}</p>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
@@ -418,7 +419,7 @@ const VomeroPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Drop</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today</h2>
-          <p className="mt-2 text-sm opacity-80">Free worldwide shipping, ships in 24 hours.</p>
+          <p className="mt-2 text-sm opacity-80">Free local shipping, ships in 24 hours.</p>
           <button
             onClick={handleBuy}
             className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"

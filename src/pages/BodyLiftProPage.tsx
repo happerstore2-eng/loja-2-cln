@@ -132,7 +132,7 @@ const BodyLiftProPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar */}
       <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50 bg-foreground text-background">
-        🔥 LAUNCH SALE — 44% OFF · FREE SHIPPING WORLDWIDE
+        🔥 LAUNCH SALE — 44% OFF · FREE LOCAL SHIPPING
       </div>
 
       {/* Header */}
@@ -564,7 +564,7 @@ const BodyLiftProPage = () => {
             SHOP NOW — 44% OFF
           </button>
           <p className="text-[10px] uppercase tracking-wider opacity-50">
-            Free worldwide shipping · 30-day money-back guarantee
+            Free local shipping · 30-day money-back guarantee
           </p>
         </div>
       </section>
