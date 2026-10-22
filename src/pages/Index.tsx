@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { ArrowRight, Truck, ShieldCheck, RotateCcw, Sparkles } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
@@ -20,7 +21,7 @@ const BAGS = WHITE_BAGS.map((b) => ({
 }));
 
 const PROMISES = [
-  { icon: Truck, title: "Complimentary Shipping", text: "Free worldwide delivery on every order." },
+  { icon: Truck, title: "Complimentary Shipping", text: <FreeLocalShipping /> },
   { icon: RotateCcw, title: "30-Day Returns", text: "Free returns and exchanges, no questions asked." },
   { icon: ShieldCheck, title: "Secure Payment", text: "SSL-encrypted checkout with trusted providers." },
   { icon: Sparkles, title: "Crafted With Care", text: "Made by hand in our atelier." },

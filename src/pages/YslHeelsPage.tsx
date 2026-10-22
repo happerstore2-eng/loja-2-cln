@@ -305,11 +305,11 @@ const YslHeelsPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Free Worldwide Shipping", d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
-          ].map((b) => (
-            <div key={b.t} className="bg-secondary/40 rounded-2xl p-4 text-center">
+          ].map((b, i) => (
+            <div key={i} className="bg-secondary/40 rounded-2xl p-4 text-center">
               <b.icon className="w-5 h-5 mx-auto mb-2" />
               <p className="text-sm font-semibold">{b.t}</p>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>

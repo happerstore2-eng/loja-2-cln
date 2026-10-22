@@ -414,7 +414,7 @@ const RingLandingPage = () => {
                 <li>✓ 18K Gold</li>
                 <li>✓ Quilted motif</li>
                 <li className="font-bold" style={{ color: "#8B6914" }}>✓ 40% OFF</li>
-                <li className="font-bold" style={{ color: "#8B6914" }}>✓ Free shipping worldwide</li>
+                <li className="font-bold" style={{ color: "#8B6914" }}>✓ Free local shipping</li>
                 <li className="font-bold" style={{ color: "#8B6914" }}>✓ 30-day returns</li>
               </ul>
             </div>

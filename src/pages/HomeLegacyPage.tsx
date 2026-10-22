@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { PreBlackFridayHero } from "@/components/PreBlackFridayHero";
 import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
@@ -178,7 +179,7 @@ const UgcCarousel = () => {
 
 /* ============================ SERVICE PROMISES ============================ */
 const PROMISES = [
-  { icon: Truck, title: "Complimentary Shipping", text: "Free worldwide delivery on every order." },
+  { icon: Truck, title: "Complimentary Shipping", text: <FreeLocalShipping /> },
   { icon: RotateCcw, title: "30-Day Returns", text: "Free returns and exchanges, no questions asked." },
   { icon: ShieldCheck, title: "Secure Payment", text: "SSL-encrypted checkout with trusted providers." },
   { icon: Sparkles, title: "Crafted With Care", text: "Made by hand in our European atelier." },

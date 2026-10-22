@@ -143,7 +143,7 @@ const CelluLiftPage = () => {
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Sticky top bar */}
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50 text-white">
-        🔥 FLASH SALE% OFF · FREE WORLDWIDE SHIPPING
+        🔥 FLASH SALE% OFF · FREE LOCAL SHIPPING
       </div>
 
       {/* Header */}
@@ -608,7 +608,7 @@ const CelluLiftPage = () => {
             CLAIM YOURS% OFF
           </button>
           <p className="text-[10px] uppercase tracking-wider opacity-80">
-            Free worldwide shipping · 30-day money-back guarantee
+            Free local shipping · 30-day money-back guarantee
           </p>
         </div>
       </section>

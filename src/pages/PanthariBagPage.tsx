@@ -279,7 +279,7 @@ const PanthariBagPage = () => {
             <div className="col-span-2 md:col-span-1">
               <p className="text-sm tracking-[0.35em] uppercase font-medium mb-3">Panthari</p>
               <p className="text-xs text-neutral-500 leading-relaxed">
-                Quilted leather handbags, made to last. Shipped worldwide with
+                Quilted leather handbags, made to last. Shipped locally with
                 tracked delivery and a 30-day return window.
               </p>
             </div>

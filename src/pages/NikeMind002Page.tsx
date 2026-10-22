@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -123,7 +124,7 @@ const NikeMind002Page = () => {
           <div className="flex animate-marquee whitespace-nowrap py-3">
             {Array.from({ length: 3 }).map((_, rep) => (
               <div key={rep} className="flex items-center gap-8 mx-8 text-[10px] uppercase tracking-[0.3em] text-white/35 font-medium">
-                <span>Free Worldwide Shipping</span>
+                <span><FreeLocalShipping /></span>
                 <span className="text-orange-500">●</span>
                 <span>30-Day Returns</span>
                 <span className="text-orange-500">●</span>
@@ -236,7 +237,7 @@ const NikeMind002Page = () => {
         <section className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: Truck, label: "Free Shipping", desc: "Worldwide express delivery" },
+              { icon: Truck, label: "Free Shipping", desc: "Express delivery in your country" },
               { icon: RotateCcw, label: "30-Day Returns", desc: "No questions asked" },
               { icon: ShieldCheck, label: "100% Authentic", desc: "Genuine guarantee" },
               { icon: Star, label: "4.9★ Rating", desc: "4,800+ happy customers" },

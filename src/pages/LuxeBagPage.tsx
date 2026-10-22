@@ -24,7 +24,7 @@ const COLORS = [
 ];
 
 const FAQS = [
-  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery arrives in 5–8 business days worldwide with free tracking." },
+  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery arrives in 5–8 business days with free tracking." },
   { q: "Is shipping really free?", a: "Yes. Every order ships free — no minimums, no hidden fees at checkout." },
   { q: "Can I return the bag?", a: "Absolutely. You have 30 days from delivery for a full refund or exchange, no questions asked." },
   { q: "What material is used?", a: "Premium vegan leather with a soft, structured feel. Water-resistant and easy to clean with a damp cloth." },
@@ -154,7 +154,7 @@ const LuxeBagPage = () => {
       </header>
 
       <div className="bg-black text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
-        ✨ Free Worldwide Shipping · 30-Day Returns · Limited Stock
+        ✨ Free Local Shipping · 30-Day Returns · Limited Stock
       </div>
 
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
@@ -274,7 +274,7 @@ const LuxeBagPage = () => {
             <div className="grid sm:grid-cols-3 gap-4 mt-6 text-left">
               <div className="bg-background rounded-2xl p-5">
                 <Truck className="w-6 h-6 text-green-600 mb-2" />
-                <p className="text-sm font-bold">Free worldwide shipping</p>
+                <p className="text-sm font-bold">Free local shipping</p>
                 <p className="text-xs text-muted-foreground mt-1">Tracked delivery in 5–8 business days. No surprises at checkout.</p>
               </div>
               <div className="bg-background rounded-2xl p-5">
