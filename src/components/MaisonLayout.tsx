@@ -34,7 +34,7 @@ const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Contact", h: "/contact", to: "/contact" },
 ];
 
-const LuxuryCartButton = () => {
+const LuxuryCartButton = ({ dark }: { dark?: boolean } = {}) => {
   const { items, setIsOpen } = useLuxuryCart();
   const count = items.reduce((s, i) => s + i.qty, 0);
   return (
