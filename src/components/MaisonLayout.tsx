@@ -92,8 +92,8 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
     );
 
   return (
-    <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-      {!hideTopBar && <TopBar />}
+    <header onClickCapture={guard} className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} sticky top-0 z-40`}>
+      {!hideTopBar && <TopBar message={topBarMessage} />}
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -104,7 +104,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
         </div>
 
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
         </Link>
 
         <div className="flex items-center gap-5">
@@ -113,13 +113,13 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
         </div>
       </div>
 
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
+      <nav className={`hidden lg:flex items-center justify-center gap-10 ${dark ? "border-white/10" : "border-black/5"} border-t h-11`}>
         {navItems.map((n) => renderNavItem(n))}
       </nav>
 
       {open && (
-        <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
-          {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
+        <div className={`lg:hidden ${dark ? "border-white/10" : "border-black/5"} border-t px-6 py-6 space-y-4`}>
+          {navItems.map((n) => renderNavItem(n, () => setOpen(false))}
         </div>
       )}
       <LuxuryCartDrawer />
