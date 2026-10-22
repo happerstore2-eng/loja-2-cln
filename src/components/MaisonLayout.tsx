@@ -9,8 +9,7 @@ import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
-export const TopBar = () => {
-  const message = "Free Gift With Your Second Bag";
+export const TopBar = ({ message = "Free Gift With Your Second Bag" }: { message?: string } = {}) => {
   const items = Array.from({ length: 12 });
   return (
     <div className="bg-campaign-accent text-campaign-accent-foreground text-[10px] tracking-[0.16em] uppercase overflow-hidden">
@@ -75,7 +74,7 @@ const WHITE_NAV: { l: string; h: string; to?: string }[] = [
   { l: "Contact", h: "/support", to: "/support" },
 ];
 
-export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, topBarMessage }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean; dark?: boolean; topBarMessage?: string } = {}) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
