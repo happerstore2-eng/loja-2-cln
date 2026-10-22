@@ -240,7 +240,7 @@ const Chanel25MiniPage = () => {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
+            {redirecting ? "Redirecting to checkout" : "Checkout Now"}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -425,7 +425,7 @@ const Chanel25MiniPage = () => {
             className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
+            {redirecting ? "Redirecting to checkout" : "Checkout Now"}
           </button>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -447,7 +447,7 @@ const Chanel25MiniPage = () => {
               className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {redirecting ? "Redirecting" : "Secure Checkout"}
+              {redirecting ? "Redirecting" : "Checkout Now"}
             </button>
           </div>
         </div>
