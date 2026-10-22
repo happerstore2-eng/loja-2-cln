@@ -201,7 +201,6 @@ const WatchD2Page = () => {
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(offer.compareUsd)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> {shippingLabel}
           </p>
@@ -406,7 +405,7 @@ const WatchD2Page = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari · Black Friday</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Smartwatch D2<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Don't wait for an emergency. Get alerted before it happens — limited stock at our Black Friday price.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Don't wait for an emergency. Get alerted before it happens — limited stock available.</p>
           <Button
             onClick={handleBuy}
             disabled={redirecting || !checkoutAvailable}

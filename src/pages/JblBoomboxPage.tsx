@@ -183,7 +183,6 @@ const JblBoomboxPage = () => {
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{fmt(COMPARE_USD)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.3em] font-semibold mt-2">Black Friday Price</p>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> {shippingLabel}
           </p>
@@ -267,7 +266,7 @@ const JblBoomboxPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Black Friday Price
+              Limited Stock — Selling Fast
             </div>
           </div>
         </div>
@@ -375,7 +374,7 @@ const JblBoomboxPage = () => {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari Audio · Black Friday</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Boombox 4<br />— {priceLabel}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock at our Black Friday price. 210W of pure power, wherever the party goes.</p>
+          <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock. 210W of pure power, wherever the party goes.</p>
           <Button
             onClick={handleBuy}
             disabled={redirecting}
