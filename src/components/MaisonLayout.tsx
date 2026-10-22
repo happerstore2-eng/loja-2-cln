@@ -109,7 +109,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
 
         <div className="flex items-center gap-5">
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
-          <LuxuryCartButton />
+          <LuxuryCartButton dark={dark} />
         </div>
       </div>
 
