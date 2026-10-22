@@ -29,10 +29,10 @@ export const CHANEL_25_IMAGES: Record<string, string[]> = {
 };
 
 export const CHANEL_25_NAMES: Record<string, string> = {
-  "chanel-25-mini": "CHANEL 25 Mini Bag",
-  "chanel-25-mini-white": "CHANEL 25 Mini · White",
-  "chanel-25-mini-silver": "CHANEL 25 Mini · Silver",
-  "chanel-25-mini-burgundy": "CHANEL 25 Mini · Burgundy",
+  "chanel-25-mini": "CHANEL 25 Bag",
+  "chanel-25-mini-white": "CHANEL 25 · White",
+  "chanel-25-mini-silver": "CHANEL 25 · Silver",
+  "chanel-25-mini-burgundy": "CHANEL 25 · Burgundy",
 };
 
 /** Every colorway ships as the kit (bag + earrings) → use the kit variant ids. */
