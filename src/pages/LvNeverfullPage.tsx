@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";

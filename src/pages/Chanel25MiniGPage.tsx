@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";

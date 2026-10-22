@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
