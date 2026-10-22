@@ -129,7 +129,7 @@ const JblBoomboxPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 px-4 py-2.5">
         <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold uppercase text-center">
-          <span>Black Friday · Limited Stock</span>
+          <span>Limited Stock</span>
           <span aria-hidden="true" className="hidden sm:inline opacity-40">|</span>
           <span className="inline-flex items-center justify-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
         </div>
@@ -372,7 +372,7 @@ const JblBoomboxPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari Audio · Black Friday</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari Audio</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Boombox 4<br />— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock. 210W of pure power, wherever the party goes.</p>
           <Button
@@ -428,7 +428,7 @@ const JblBoomboxPage = () => {
         <div className="container mx-auto px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
           <div className="col-span-2 lg:col-span-1">
             <a href="#buy-section" aria-label="Back to Boombox 4"><img src={logoWhite} alt="Panthari" className="h-8 w-auto max-w-[200px] object-contain" /></a>
-            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Big sound. Unforgettable moments.<br />Your Boombox 4 Black Friday offer.</p>
+            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Big sound. Unforgettable moments.<br />Your Boombox 4 offer.</p>
           </div>
           <nav aria-label="JBL product information">
             <h3 className="text-xs font-semibold uppercase mb-4">The Boombox Edit</h3>
