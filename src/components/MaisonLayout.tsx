@@ -104,7 +104,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
         </div>
 
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-10 w-auto object-contain" />
         </Link>
 
         <div className="flex items-center gap-5">
