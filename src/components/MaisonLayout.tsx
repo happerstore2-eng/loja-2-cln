@@ -9,8 +9,7 @@ import logoBlack from "@/assets/logo-black.png";
 import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
-export const TopBar = () => {
-  const message = "Free Gift With Your Second Bag";
+export const TopBar = ({ message = "Free Gift With Your Second Bag" }: { message?: string } = {}) => {
   const items = Array.from({ length: 12 });
   return (
     <div className="bg-campaign-accent text-campaign-accent-foreground text-[10px] tracking-[0.16em] uppercase overflow-hidden">
@@ -35,7 +34,7 @@ const NAV: { l: string; h: string; to?: string }[] = [
   { l: "Contact", h: "/contact", to: "/contact" },
 ];
 
-const LuxuryCartButton = () => {
+const LuxuryCartButton = ({ dark }: { dark?: boolean } = {}) => {
   const { items, setIsOpen } = useLuxuryCart();
   const count = items.reduce((s, i) => s + i.qty, 0);
   return (
@@ -46,7 +45,7 @@ const LuxuryCartButton = () => {
     >
       <ShoppingBag className="w-5 h-5" />
       {count > 0 && (
-        <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-black text-white text-[10px] flex items-center justify-center font-bold">
+        <span className={`absolute -top-2 -right-2 h-4 w-4 rounded-full text-[10px] flex items-center justify-center font-bold ${dark ? "bg-white text-black" : "bg-black text-white"}`}>
           {count}
         </span>
       )}
@@ -75,7 +74,7 @@ const WHITE_NAV: { l: string; h: string; to?: string }[] = [
   { l: "Contact", h: "/support", to: "/support" },
 ];
 
-export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, topBarMessage }: { staticNav?: boolean; hideTopBar?: boolean; white?: boolean; dark?: boolean; topBarMessage?: string } = {}) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
@@ -93,8 +92,8 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { stat
     );
 
   return (
-    <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
-      {!hideTopBar && <TopBar />}
+    <header onClickCapture={guard} className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} sticky top-0 z-40`}>
+      {!hideTopBar && <TopBar message={topBarMessage} />}
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -105,21 +104,21 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp }: { stat
         </div>
 
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
+          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
         </Link>
 
         <div className="flex items-center gap-5">
           <button aria-label="Wishlist" className="hidden sm:block hover:opacity-60"><Heart className="w-5 h-5" /></button>
-          <LuxuryCartButton />
+          <LuxuryCartButton dark={dark} />
         </div>
       </div>
 
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
+      <nav className={`hidden lg:flex items-center justify-center gap-10 ${dark ? "border-white/10" : "border-black/5"} border-t h-11`}>
         {navItems.map((n) => renderNavItem(n))}
       </nav>
 
       {open && (
-        <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
+        <div className={`lg:hidden ${dark ? "border-white/10" : "border-black/5"} border-t px-6 py-6 space-y-4`}>
           {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
