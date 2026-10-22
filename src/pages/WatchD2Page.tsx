@@ -143,7 +143,7 @@ const WatchD2Page = () => {
             <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="flex items-center gap-6 px-3">
-                  <span>Black Friday · Limited Stock</span>
+                  <span>Limited Stock</span>
                   <span className="opacity-40">•</span>
                   <span className="inline-flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
                   <span className="opacity-40">•</span>
@@ -403,7 +403,7 @@ const WatchD2Page = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari · Black Friday</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Smartwatch D2<br />— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Don't wait for an emergency. Get alerted before it happens — limited stock available.</p>
           <Button
@@ -459,7 +459,7 @@ const WatchD2Page = () => {
         <div className="container mx-auto px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
           <div className="col-span-2 lg:col-span-1">
             <a href="#buy-section" aria-label="Back to Smartwatch D2"><img src={logoWhite} alt="Panthari" className="h-8 w-auto max-w-[200px] object-contain" /></a>
-            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Smart health. Timeless style.<br />Your Smartwatch D2 Black Friday offer.</p>
+            <p className="text-sm text-header-foreground/65 leading-relaxed mt-4 max-w-xs">Smart health. Timeless style.<br />Your Smartwatch D2 offer.</p>
           </div>
           <nav aria-label="Watch product information">
             <h3 className="text-xs font-semibold uppercase mb-4">The Smartwatch Edit</h3>
