@@ -45,7 +45,7 @@ const LuxuryCartButton = () => {
     >
       <ShoppingBag className="w-5 h-5" />
       {count > 0 && (
-        <span className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-black text-white text-[10px] flex items-center justify-center font-bold">
+        <span className={`absolute -top-2 -right-2 h-4 w-4 rounded-full text-[10px] flex items-center justify-center font-bold ${dark ? "bg-white text-black" : "bg-black text-white"}`}>
           {count}
         </span>
       )}
@@ -119,7 +119,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, white: whiteProp, dark, to
 
       {open && (
         <div className={`lg:hidden ${dark ? "border-white/10" : "border-black/5"} border-t px-6 py-6 space-y-4`}>
-          {navItems.map((n) => renderNavItem(n, () => setOpen(false))}
+          {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
         </div>
       )}
       <LuxuryCartDrawer />
