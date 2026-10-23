@@ -72,10 +72,10 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'jbl-boombox-4', label: 'JBL Boombox 4 · Blue ($189)' },
   { key: JBL_COLOR_PRODUCT_KEYS.black, label: 'JBL Boombox 4 · Black ($189)' },
   { key: JBL_COLOR_PRODUCT_KEYS.white, label: 'JBL Boombox 4 · White ($189)' },
-  { key: WATCH_D2_COLOR_PRODUCT_KEYS.black, label: 'Watch D2 · Black ($149)' },
-  { key: WATCH_D2_COLOR_PRODUCT_KEYS.white, label: 'Watch D2 · White ($149)' },
-  { key: 'watch-d2-black-duo', label: 'Watch D2 · 2 Black + Oximeter + Glucose Meter ($199)' },
-  { key: 'watch-d2-white-duo', label: 'Watch D2 · 2 White + Oximeter + Glucose Meter ($199)' },
+  { key: WATCH_D2_COLOR_PRODUCT_KEYS.black, label: 'Watch D2 · Black ($99)' },
+  { key: WATCH_D2_COLOR_PRODUCT_KEYS.white, label: 'Watch D2 · White ($99)' },
+  { key: 'watch-d2-black-duo', label: 'Watch D2 · 2 Black + Oximeter + Glucose Meter ($169)' },
+  { key: 'watch-d2-white-duo', label: 'Watch D2 · 2 White + Oximeter + Glucose Meter ($169)' },
   { key: GIFT_KEY, label: '🎁 Exclusive Free Gift (2+ bags)' },
 ];
 

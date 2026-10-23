@@ -6,8 +6,8 @@ export function watchD2Offer(color: WatchD2Color, quantity: WatchD2Quantity) {
     productKey: `watch-d2-${color}${quantity === 2 ? '-duo' : ''}`,
     quantity,
     checkoutQuantity: 1,
-    totalUsd: quantity === 2 ? 199 : 149,
-    perUnitUsd: quantity === 2 ? 99.5 : 149,
+    totalUsd: quantity === 2 ? 169 : 99,
+    perUnitUsd: quantity === 2 ? 84.5 : 99,
     compareUsd: quantity * 490,
     gifts: quantity === 2 ? ['oximeter', 'glucose-meter'] : [],
   };

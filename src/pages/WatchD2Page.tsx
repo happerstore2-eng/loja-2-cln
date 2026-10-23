@@ -234,7 +234,7 @@ const WatchD2Page = () => {
                   {quantity === 2 ? (
                     <>
                       <span className="text-xl font-semibold text-offer">{fmt(watchD2Offer(color, quantity).perUnitUsd)} each</span>
-                      <span className="text-[11px] text-muted-foreground">{fmt(199)} total · 2 free gifts included</span>
+                      <span className="text-[11px] text-muted-foreground">{fmt(169)} total · 2 free gifts included</span>
                       <span className="mt-2 pt-3 border-t border-offer/20 w-full grid grid-cols-2 gap-3">
                         {GIFTS.map((gift) => (
                           <span key={gift.name} className="flex flex-col items-center gap-1 text-center min-w-0">
@@ -247,7 +247,7 @@ const WatchD2Page = () => {
                     </>
                   ) : (
                     <>
-                      <span className="text-xl font-semibold">{fmt(149)}</span>
+                      <span className="text-xl font-semibold">{fmt(99)}</span>
                       <span className="text-[11px] text-muted-foreground">Single smartwatch</span>
                     </>
                   )}
@@ -324,7 +324,7 @@ const WatchD2Page = () => {
 
       {/* Reviews */}
       <section className="container mx-auto px-4 lg:px-8 py-8 max-w-3xl border-t border-border">
-        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-smartwatch offer</p><h2 className="font-serif text-3xl mt-2">Two smartwatches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Smartwatch D2 for {fmt(199)} with a complimentary fingertip pulse oximeter and blood glucose meter.</p></div>
+        <div className="text-center"><p className="text-xs uppercase text-muted-foreground">The two-smartwatch offer</p><h2 className="font-serif text-3xl mt-2">Two smartwatches. Two gifts.</h2><p className="text-sm text-muted-foreground mt-3">Get 2 Smartwatch D2 for {fmt(169)} with a complimentary fingertip pulse oximeter and blood glucose meter.</p></div>
         <div className="grid grid-cols-2 gap-4 mt-5">
           {GIFTS.map((gift) => <div key={gift.name} className="text-center"><img src={gift.image} alt={gift.name} loading="lazy" className="w-full h-36 object-contain" /><p className="text-sm font-semibold mt-2">{gift.name}</p><p className="text-xs text-checkout font-bold">FREE with the 2-smartwatch offer</p></div>)}
         </div>
