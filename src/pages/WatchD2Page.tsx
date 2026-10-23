@@ -22,6 +22,10 @@ const storyHeartAttack = heartAttackManAsset.url;
 import storyExercise from "@/assets/watch-d2/exercise.jpg";
 import storySleep from "@/assets/watch-d2/sleep.jpg";
 import saveYourLife from "@/assets/watch-d2/save-your-life.png.asset.json";
+import reviewPhoto1 from "@/assets/watchd2-review-1.png.asset.json";
+import reviewPhoto2 from "@/assets/watchd2-review-2.png.asset.json";
+import reviewPhoto3 from "@/assets/watchd2-review-3.png.asset.json";
+import reviewPhoto4 from "@/assets/watchd2-review-4.png.asset.json";
 
 type ColorKey = "black" | "white";
 const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
