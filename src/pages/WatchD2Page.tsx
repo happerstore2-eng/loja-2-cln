@@ -33,7 +33,7 @@ const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }
   { key: "white", label: "White", swatch: "#f2f0ec", images: [white1, white2, white3] },
 ];
 
-const REVIEWS = [
+const REVIEWS: { name: string; time: string; text: string; photo?: string }[] = [
   { name: "Robert L.", time: "2 days ago", text: "I check my blood pressure right from my wrist every morning now. The readings match the cuff at my doctor's office. Game changer.", photo: reviewPhoto3.url },
   { name: "Linda M.", time: "3 days ago", text: "Elegant enough to wear to dinner, and it tracks my sleep and heart rate all night. The white one looks gorgeous.", photo: reviewPhoto1.url },
   { name: "James P.", time: "1 week ago", text: "Battery lasts about a week for me. The ambulatory blood pressure monitoring gave me peace of mind I didn't have before.", photo: reviewPhoto2.url },
