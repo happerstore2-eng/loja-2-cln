@@ -22,6 +22,10 @@ const storyHeartAttack = heartAttackManAsset.url;
 import storyExercise from "@/assets/watch-d2/exercise.jpg";
 import storySleep from "@/assets/watch-d2/sleep.jpg";
 import saveYourLife from "@/assets/watch-d2/save-your-life.png.asset.json";
+import reviewPhoto1 from "@/assets/watchd2-review-1.png.asset.json";
+import reviewPhoto2 from "@/assets/watchd2-review-2.png.asset.json";
+import reviewPhoto3 from "@/assets/watchd2-review-3.png.asset.json";
+import reviewPhoto4 from "@/assets/watchd2-review-4.png.asset.json";
 
 type ColorKey = "black" | "white";
 const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }[] = [
@@ -29,11 +33,11 @@ const COLORS: { key: ColorKey; label: string; swatch: string; images: string[] }
   { key: "white", label: "White", swatch: "#f2f0ec", images: [white1, white2, white3] },
 ];
 
-const REVIEWS = [
-  { name: "Robert L.", time: "2 days ago", text: "I check my blood pressure right from my wrist every morning now. The readings match the cuff at my doctor's office. Game changer." },
-  { name: "Linda M.", time: "3 days ago", text: "Elegant enough to wear to dinner, and it tracks my sleep and heart rate all night. The white one looks gorgeous." },
-  { name: "James P.", time: "1 week ago", text: "Battery lasts about a week for me. The ambulatory blood pressure monitoring gave me peace of mind I didn't have before." },
-  { name: "Carol S.", time: "1 week ago", text: "Bought the black one for my husband and he never takes it off. The screen is super bright and sharp." },
+const REVIEWS: { name: string; time: string; text: string; photo?: string }[] = [
+  { name: "Robert L.", time: "2 days ago", text: "I check my blood pressure right from my wrist every morning now. The readings match the cuff at my doctor's office. Game changer.", photo: reviewPhoto3.url },
+  { name: "Linda M.", time: "3 days ago", text: "Elegant enough to wear to dinner, and it tracks my sleep and heart rate all night. The white one looks gorgeous.", photo: reviewPhoto1.url },
+  { name: "James P.", time: "1 week ago", text: "Battery lasts about a week for me. The ambulatory blood pressure monitoring gave me peace of mind I didn't have before.", photo: reviewPhoto2.url },
+  { name: "Carol S.", time: "1 week ago", text: "Bought the black one for my husband and he never takes it off. The screen is super bright and sharp.", photo: reviewPhoto4.url },
   { name: "Daniel K.", time: "2 weeks ago", text: "Workout tracking is excellent and the airbag strap is surprisingly comfortable. Fast local delivery too." },
   { name: "Grace H.", time: "3 weeks ago", text: "Worth every cent at this price. Feels premium, light on the wrist and the health reports are really detailed." },
 ];
@@ -358,6 +362,11 @@ const WatchD2Page = () => {
                   <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
                 </div>
                 <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">"{r.text}"</p>
+                {r.photo && (
+                  <div className="mt-3 rounded-xl overflow-hidden border border-border bg-secondary/40">
+                    <img src={r.photo} alt={`Photo from ${r.name}`} loading="lazy" className="w-full aspect-square object-cover" />
+                  </div>
+                )}
               </div>
             ))}
           </div>
