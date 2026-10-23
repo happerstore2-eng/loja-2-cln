@@ -362,6 +362,11 @@ const WatchD2Page = () => {
                   <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
                 </div>
                 <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">"{r.text}"</p>
+                {r.photo && (
+                  <div className="mt-3 rounded-xl overflow-hidden border border-border bg-secondary/40">
+                    <img src={r.photo} alt={`Photo from ${r.name}`} loading="lazy" className="w-full aspect-square object-cover" />
+                  </div>
+                )}
               </div>
             ))}
           </div>
