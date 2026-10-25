@@ -506,7 +506,6 @@ const WatchD2Page = () => {
         <div className="border-t border-header-foreground/15">
           <div className="container mx-auto px-5 lg:px-8 py-5 space-y-2 text-[10px] leading-relaxed text-header-foreground/50">
             <p>© {new Date().getFullYear()} Panthari. All rights reserved.</p>
-            <p>MKT MRQS LLC · 1209 Mountain Rd Pl NE, Ste R, Albuquerque, NM 87110, United States · EIN 98-1835099</p>
           </div>
         </div>
       </footer>
