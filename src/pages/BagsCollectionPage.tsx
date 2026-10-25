@@ -5,7 +5,7 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { PreBlackFridayHero } from "@/components/PreBlackFridayHero";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, adminOnlyProducts } from "@/lib/luxuryBagsCatalog";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, collectionAdminProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
@@ -38,7 +38,7 @@ const BagsCollectionPage = () => {
     fetchAdminProductsAll().then(setAdminBags);
   }, []);
   const merged = [
-    ...adminOnlyProducts(adminBags, LUXURY_BAGS).map((p) => ({
+    ...collectionAdminProducts(adminBags, LUXURY_BAGS).map((p) => ({
       key: `admin:${p.handle}` as any,
       name: p.title,
       brand: p.vendor || "Panthari",

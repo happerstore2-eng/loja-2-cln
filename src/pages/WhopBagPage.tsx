@@ -13,6 +13,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { bagStatFor, formatCount } from "@/lib/bagStats";
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -41,6 +42,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const WhopBagPage = () => {
   const { slug } = useParams();
   const bag = getWhopBag(slug);
+  const stats = bagStatFor(bag.catalogKey);
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -165,7 +167,7 @@ const WhopBagPage = () => {
                 <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · {stats ? formatCount(stats.reviews) : "2,847"} reviews</span>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
@@ -180,6 +182,12 @@ const WhopBagPage = () => {
             <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium text-foreground">
               + {bag.gift}
             </p>
+          )}
+
+          {stats && (
+            <div className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-red-600">
+              Limited Stock — Only {stats.units} Units In Stock
+            </div>
           )}
 
           <Button
