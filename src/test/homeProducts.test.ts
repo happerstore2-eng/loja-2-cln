@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { homeVisibleAdminProducts } from '@/lib/luxuryBagsCatalog';
+import { homeVisibleAdminProducts, collectionAdminProducts } from '@/lib/luxuryBagsCatalog';
 
 type Row = { handle: string; title: string; show_on_home: boolean };
 
@@ -27,5 +27,18 @@ describe('home grid product filter', () => {
     const visible = homeVisibleAdminProducts(rows, BAGS);
     expect(visible.map((p) => p.handle)).not.toContain('ysl-heels-bag');
     expect(visible.map((p) => p.handle)).not.toContain('chanel-25-mini-kit');
+  });
+});
+
+describe('/bags collection filter', () => {
+  it('keeps standalone landing-page products (JBL) out of the bag collection', () => {
+    const visible = collectionAdminProducts(rows, BAGS);
+    expect(visible.map((p) => p.handle)).not.toContain('jbl-boombox-4');
+  });
+
+  it('still lists every bag product flagged as visible', () => {
+    const visible = collectionAdminProducts(rows, BAGS);
+    expect(visible.map((p) => p.handle)).toContain('gucci-ophidia-mini-bag');
+    expect(visible.map((p) => p.handle)).toContain('ysl-heels-bag');
   });
 });
