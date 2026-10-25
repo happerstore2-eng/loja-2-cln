@@ -12,6 +12,7 @@ import { whopHrefForKey } from "@/lib/whopBags";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
+import { bagStatFor, formatCount, stockWarningFor } from "@/lib/bagStats";
 
 const REVIEW_TEXTS = [
   "Impeccable quality — exceeded my expectations.",
@@ -66,6 +67,8 @@ export default function ShopProductPage() {
   const fmt = (usd: number) => formatPrice(usd, currency);
 
   const reviewSlotKey = product?.review_slot_key || product?.handle || "__none";
+  const stats = bagStatFor(product?.handle);
+  const stockWarning = stockWarningFor(product?.handle);
   const reviewImages = useReviewOverrides(reviewSlotKey, []);
   const hasReviewPhotos = reviewSlotKey !== "__none" && reviewImages.some((x) => x);
 
@@ -197,7 +200,7 @@ export default function ShopProductPage() {
                 <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · {stats ? formatCount(stats.reviews) : "2,847"} reviews</span>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
@@ -259,7 +262,7 @@ export default function ShopProductPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Selling Fast
+              {stockWarning ?? "Limited Stock — Selling Fast"}
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
