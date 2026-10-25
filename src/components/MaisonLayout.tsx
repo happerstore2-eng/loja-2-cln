@@ -11,14 +11,18 @@ import logoWhite from "@/assets/logo-white.png";
 
 /* ========== TOP BAR ========== */
 export const TopBar = ({ message = "Buy A Second Bag & Get A Luxury Surprise Gift" }: { message?: string } = {}) => {
-  const items = Array.from({ length: 12 });
+  const items = Array.from({ length: 6 });
   return (
-    <div className="bg-campaign-accent text-campaign-accent-foreground text-[10px] tracking-[0.16em] uppercase overflow-hidden">
-      <div className="campaign-marquee flex whitespace-nowrap h-9 items-center">
-        {items.map((_, i) => (
-          <span key={i} className="px-8 opacity-90 flex items-center gap-2">
-            <span aria-hidden>✦</span> {message}
-          </span>
+    <div data-no-translate translate="no" className="bg-campaign-accent text-campaign-accent-foreground text-xs font-medium uppercase overflow-hidden h-9">
+      <div className="campaign-marquee flex whitespace-nowrap h-full items-center">
+        {[0, 1].map((half) => (
+          <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
+            {items.map((_, i) => (
+              <span key={i} className="px-6 shrink-0 flex items-center gap-2">
+                <span aria-hidden>✦</span> {message}
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>
