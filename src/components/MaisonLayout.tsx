@@ -13,7 +13,7 @@ import logoWhite from "@/assets/logo-white.png";
 export const TopBar = ({ message = "Buy A Second Bag & Get A Luxury Surprise Gift" }: { message?: string } = {}) => {
   const items = Array.from({ length: 6 });
   return (
-    <div data-no-translate translate="no" className="bg-campaign-accent text-campaign-accent-foreground text-xs font-medium uppercase overflow-hidden h-9">
+    <div className="bg-campaign-accent text-campaign-accent-foreground text-xs font-medium uppercase overflow-hidden h-9">
       <div className="campaign-marquee flex whitespace-nowrap h-full items-center">
         {[0, 1].map((half) => (
           <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
