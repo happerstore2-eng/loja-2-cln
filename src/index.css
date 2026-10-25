@@ -254,7 +254,7 @@
 
 .campaign-hero { height: min(520px, 58vh); min-height: 360px; }
 .campaign-hero-shade { background: linear-gradient(90deg, hsl(var(--campaign) / .94), hsl(var(--campaign) / .25) 60%, transparent); }
-.campaign-marquee { animation: scroll-brands 45s linear infinite; width: max-content; }
+.campaign-marquee { animation: scroll-brands 45s linear infinite; width: max-content; transform: translate3d(0, 0, 0); backface-visibility: hidden; }
 @media (max-width: 639px) {
   .campaign-hero { height: 420px; min-height: 0; }
   .campaign-hero > img { object-position: 65% center; }

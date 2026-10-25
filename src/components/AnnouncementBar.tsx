@@ -8,8 +8,6 @@ export const AnnouncementBar = () => {
   const { language } = useLocaleStore();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [animating, setAnimating] = useState(false);
-  const [direction, setDirection] = useState<"left" | "right">("left");
   const [showLocale, setShowLocale] = useState(false);
   const localeRef = useRef<HTMLDivElement>(null);
 
@@ -20,24 +18,18 @@ export const AnnouncementBar = () => {
   ];
 
   const goTo = useCallback(
-    (next: number, dir: "left" | "right") => {
-      if (animating) return;
-      setDirection(dir);
-      setAnimating(true);
-      setTimeout(() => {
-        setCurrent(next);
-        setAnimating(false);
-      }, 300);
+    (next: number) => {
+      setCurrent(next);
     },
-    [animating]
+    []
   );
 
   const next = useCallback(() => {
-    goTo((current + 1) % slides.length, "left");
+    goTo((current + 1) % slides.length);
   }, [current, goTo, slides.length]);
 
   const prev = useCallback(() => {
-    goTo((current - 1 + slides.length) % slides.length, "right");
+    goTo((current - 1 + slides.length) % slides.length);
   }, [current, goTo, slides.length]);
 
   useEffect(() => {
@@ -61,7 +53,7 @@ export const AnnouncementBar = () => {
 
 
   return (
-    <div className="bg-primary text-primary-foreground relative z-20">
+    <div data-no-translate className="bg-primary text-primary-foreground relative z-20">
       <div className="container mx-auto flex items-center h-12 px-4 lg:px-8">
         {/* Center: slides */}
         <div className="flex-1 flex items-center justify-center relative">
@@ -73,18 +65,10 @@ export const AnnouncementBar = () => {
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
 
-          <div className="flex items-center gap-2 overflow-hidden">
-            <div
-              className={`flex items-center gap-2 transition-all duration-300 ${
-                animating
-                  ? direction === "left"
-                    ? "-translate-x-4 opacity-0"
-                    : "translate-x-4 opacity-0"
-                  : "translate-x-0 opacity-100"
-              }`}
-            >
+          <div className="flex min-w-0 items-center gap-2 px-6">
+            <div className="flex min-w-0 items-center gap-2">
               <Icon className="h-4 w-4 hidden md:block flex-shrink-0 stroke-[1.5]" />
-              <p className="text-xs tracking-[0.1em] font-medium leading-tight whitespace-nowrap">
+              <p className="text-xs font-medium leading-tight text-center">
                 {slides[current].text}
               </p>
             </div>

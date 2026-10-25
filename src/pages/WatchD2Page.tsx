@@ -143,7 +143,7 @@ const WatchD2Page = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 py-2.5 overflow-hidden">
-        <div className="flex w-max animate-marquee text-[10px] sm:text-xs font-semibold uppercase whitespace-nowrap">
+        <div className="campaign-marquee flex text-xs font-semibold uppercase whitespace-nowrap">
           {[0, 1].map((half) => (
             <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
               {[0, 1, 2].map((i) => (
