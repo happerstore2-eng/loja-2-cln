@@ -197,7 +197,7 @@ const Chanel25MiniBurgundyPage = () => {
             </div>
             <div className="text-center">
               <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Authentic Look</p>
+              <p className="text-[10px] uppercase tracking-wider">Secure Checkout</p>
             </div>
           </div>
         </div>

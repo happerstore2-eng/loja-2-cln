@@ -71,7 +71,7 @@ const BagsCollectionPage = () => {
         <section className="bg-campaign text-campaign-foreground">
           <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
             <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> A Free Gift With Your Second Bag
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> Buy A Second Bag & Get A Luxury Surprise Gift
             </span>
           </div>
         </section>
@@ -97,7 +97,6 @@ const BagsCollectionPage = () => {
                       loading="lazy"
                       className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`}
                     />
-                    <span className="absolute top-2 left-2 bg-campaign-accent text-campaign-accent-foreground text-[9px] uppercase tracking-[0.06em] px-2 py-1">Cost Price</span>
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
