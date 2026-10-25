@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from "@/components/ui/button";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { X, Loader2, Minus, Plus, ShoppingBag, Lock, Truck, RotateCcw, ShieldCheck, Gift, Plus as PlusIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLuxuryCart } from '@/stores/luxuryCartStore';
@@ -43,6 +44,7 @@ export const LuxuryCartDrawer = () => {
   const allBags = useAllBags();
   const currency = useLiveCurrency();
   const country = useLocaleStore((s) => s.country);
+  const language = useLocaleStore((s) => s.language);
   const info = currencies[currency];
   const fmt = (usd: number) => formatPrice(usd, currency);
 
@@ -122,45 +124,45 @@ export const LuxuryCartDrawer = () => {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-[90] backdrop-blur-[2px]"
+          className="fixed inset-0 bg-foreground/40 z-[90] backdrop-blur-[2px]"
           onClick={() => setIsOpen(false)}
           aria-hidden
         />
       )}
       <aside
-        className={`fixed top-0 right-0 h-full w-[88%] max-w-md bg-white z-[100] shadow-2xl transform transition-transform duration-300 flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-[88%] max-w-md bg-background text-foreground z-[100] shadow-2xl transform transition-transform duration-300 flex flex-col ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-hidden={!isOpen}
       >
         {/* HEADER */}
-        <header className="flex items-center justify-between px-5 py-4 border-b border-black/10">
+        <header className="flex items-center justify-between px-5 py-4 border-b border-border">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
             <h2 className="text-[11px] uppercase tracking-[0.3em]">
-              Your Cart {itemCount > 0 && <span className="text-neutral-500">({itemCount})</span>}
+              Your Cart {itemCount > 0 && <span className="text-muted-foreground">({itemCount})</span>}
             </h2>
           </div>
-          <button onClick={() => setIsOpen(false)} aria-label="Close" className="p-1 -mr-1 hover:opacity-60">
+          <Button onClick={() => setIsOpen(false)} aria-label="Close" variant="ghost" size="icon" className="h-8 w-8 -mr-1 rounded-full">
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </header>
 
         {/* ITEMS */}
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center px-8 gap-4">
-              <ShoppingBag className="w-12 h-12 text-neutral-300" strokeWidth={1} />
-              <p className="text-sm text-neutral-500">Your cart is empty.</p>
-              <button
+              <ShoppingBag className="w-12 h-12 text-muted-foreground" strokeWidth={1} />
+              <p className="text-sm text-muted-foreground">Your cart is empty.</p>
+              <Button
                 onClick={() => setIsOpen(false)}
-                className="mt-1 text-[10px] uppercase tracking-[0.3em] border border-black px-6 py-3 hover:bg-black hover:text-white transition"
+                className="mt-1 text-[10px] uppercase tracking-[0.3em] border border-input px-6 py-3 hover:bg-primary hover:text-primary-foreground transition"
               >
                 Continue Shopping
-              </button>
+              </Button>
             </div>
           ) : (
-            <ul className="divide-y divide-black/5">
+            <ul className="divide-y divide-border">
               {items.map((i) => {
                 const isChanelKit = isChanelKitKey(i.key);
                 const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
@@ -176,54 +178,54 @@ export const LuxuryCartDrawer = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-3 mb-1">
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-0.5">{brand}</p>
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-0.5">{brand}</p>
                           <p className="font-serif text-sm leading-tight">{displayName}</p>
                         </div>
-                        <button
+                        <Button
                           onClick={() => removeItem(i.key)}
-                          className="text-neutral-400 hover:text-black shrink-0 -mt-0.5"
+                          variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-foreground shrink-0 -mt-0.5"
                           aria-label="Remove"
                         >
                           <X className="w-4 h-4" />
-                        </button>
+                        </Button>
                       </div>
 
                       <div className="flex items-baseline gap-2 mb-3 mt-1.5">
                         <span className="text-sm font-semibold">{fmt(i.price)}</span>
                         {i.compare > i.price && (
-                          <span className="text-xs text-neutral-400 line-through">{fmt(i.compare)}</span>
+                          <span className="text-xs text-muted-foreground line-through">{fmt(i.compare)}</span>
                         )}
                       </div>
 
 
-                      <div className="inline-flex items-center border border-black/15 rounded-full">
-                        <button
+                      <div className="inline-flex items-center border border-input rounded-full">
+                        <Button
                           onClick={() => updateQty(i.key, i.qty - 1)}
-                          className="w-8 h-8 flex items-center justify-center hover:bg-neutral-100 rounded-l-full"
+                          variant="ghost" size="icon" className="w-8 h-8 rounded-l-full rounded-r-none"
                           aria-label="Decrease"
                         >
                           <Minus className="w-3 h-3" />
-                        </button>
+                        </Button>
                         <span className="w-8 text-center text-xs font-medium">{i.qty}</span>
-                        <button
+                        <Button
                           onClick={() => updateQty(i.key, i.qty + 1)}
-                          className="w-8 h-8 flex items-center justify-center hover:bg-neutral-100 rounded-r-full"
+                          variant="ghost" size="icon" className="w-8 h-8 rounded-r-full rounded-l-none"
                           aria-label="Increase"
                         >
                           <Plus className="w-3 h-3" />
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </li>
                   {isChanelKit && (
-                    <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                      <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                    <li className="flex gap-4 px-5 py-4 bg-muted/50">
+                      <div className="w-16 h-20 bg-background shrink-0 rounded-sm flex items-center justify-center border border-border overflow-hidden">
                         <img src={earringsGift} alt="Chanel Earrings" className="w-full h-full object-contain mix-blend-multiply" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col justify-center">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
                         <p className="font-serif text-sm leading-tight">Chanel Earrings</p>
-                        <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
+                        <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
                       </div>
                     </li>
                   )}
@@ -231,14 +233,14 @@ export const LuxuryCartDrawer = () => {
                 );
               })}
               {bagCount >= 2 && (
-                <li className="flex gap-4 px-5 py-4 bg-green-50/60">
-                  <div className="w-16 h-20 bg-white shrink-0 rounded-sm flex items-center justify-center border border-green-200 overflow-hidden">
+                <li className="flex gap-4 px-5 py-4 bg-muted/50">
+                  <div className="w-16 h-20 bg-background shrink-0 rounded-sm flex items-center justify-center border border-border overflow-hidden">
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-green-700 mb-0.5">Free gift</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
                     <p className="font-serif text-sm leading-tight">Exclusive Gift</p>
-                    <p className="text-xs font-semibold text-green-700 mt-1.5">FREE</p>
+                    <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
                   </div>
                 </li>
               )}
@@ -247,29 +249,29 @@ export const LuxuryCartDrawer = () => {
 
           {/* UPSELLS — horizontal carousel */}
           {items.length > 0 && upsells.length > 0 && (
-            <div className="border-t border-black/10 py-5 bg-neutral-50">
+            <div className="border-t border-border py-5 bg-muted/50">
               <div className="flex items-center justify-between px-5 mb-4">
-                <div className="flex items-center gap-2 bg-black text-white rounded-full pl-3 pr-4 py-2 shadow-sm">
-                  <Gift className="w-4 h-4 shrink-0" strokeWidth={1.8} />
-                  <p className="text-[11px] uppercase tracking-[0.18em] font-bold leading-tight">
-                    Complete your gift edit
+                <div className="flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-3 py-1.5">
+                  <Gift className="w-3 h-3 shrink-0" strokeWidth={1.5} />
+                  <p className="text-[10px] tracking-normal font-medium leading-tight">
+                    {language === 'pt' ? 'Selecionado para você' : 'Selected for you'}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
-                  <button
+                  <Button
                     onClick={() => document.getElementById('luxury-upsell-scroll')?.scrollBy({ left: -220, behavior: 'smooth' })}
-                    className="w-7 h-7 border border-black/20 flex items-center justify-center hover:bg-black hover:text-white transition rounded-full"
+                    variant="outline" size="icon" className="w-7 h-7 rounded-full"
                     aria-label="Previous"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => document.getElementById('luxury-upsell-scroll')?.scrollBy({ left: 220, behavior: 'smooth' })}
-                    className="w-7 h-7 border border-black/20 flex items-center justify-center hover:bg-black hover:text-white transition rounded-full"
+                    variant="outline" size="icon" className="w-7 h-7 rounded-full"
                     aria-label="Next"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
               <div
@@ -281,7 +283,7 @@ export const LuxuryCartDrawer = () => {
                   return (
                     <div
                       key={b.key}
-                      className="snap-start shrink-0 w-[180px] bg-white p-3 rounded-sm border border-black/5 flex flex-col"
+                      className="snap-start shrink-0 w-[180px] bg-background p-3 rounded-lg border border-border flex flex-col"
                     >
                       <div className={`aspect-square ${BAG_SURFACE} overflow-hidden rounded-sm mb-2 flex items-center justify-center`}>
                         <img
@@ -293,18 +295,18 @@ export const LuxuryCartDrawer = () => {
                       <p className="font-serif text-xs leading-tight line-clamp-2 min-h-[2rem]">{b.name}</p>
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
                         <span className="text-xs font-semibold">{fmt(b.price)}</span>
-                        <span className="text-[10px] text-neutral-400 line-through">{fmt(b.compare)}</span>
+                        <span className="text-[10px] text-muted-foreground line-through">{fmt(b.compare)}</span>
                       </div>
 
-                      <button
+                      <Button
                         onClick={() =>
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
                         }
                         aria-label={`Add ${b.name} to cart`}
-                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-black text-white text-[9px] uppercase tracking-[0.2em] px-3 py-2 hover:bg-neutral-800 transition"
+                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-primary text-primary-foreground text-[10px] tracking-normal rounded-full px-3 py-2 hover:bg-primary/90 transition"
                       >
                         <PlusIcon className="w-3 h-3" /> {inCartKeys.has(b.key) ? 'Add another' : 'Add'}
-                      </button>
+                      </Button>
                     </div>
                   );
                 })}
@@ -315,11 +317,11 @@ export const LuxuryCartDrawer = () => {
 
         {/* FOOTER */}
         {items.length > 0 && (
-          <footer className="border-t border-black/10 px-5 py-4 space-y-3 bg-white">
+          <footer className="border-t border-border px-5 py-4 space-y-3 bg-background">
             {giftUnlocked && (
-              <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2.5">
-                <Gift className="w-4 h-4 text-green-700 shrink-0" strokeWidth={1.5} />
-                <p className="text-[10px] uppercase tracking-[0.2em] text-green-800 font-semibold leading-tight">
+              <div className="flex items-center gap-2 bg-muted border border-border rounded-lg px-3 py-2.5">
+                <Gift className="w-4 h-4 text-foreground shrink-0" strokeWidth={1.5} />
+                <p className="text-[10px] uppercase tracking-[0.2em] text-foreground font-semibold leading-tight">
                   Your complimentary gift is included
                 </p>
               </div>
@@ -328,24 +330,24 @@ export const LuxuryCartDrawer = () => {
             {/* Subtotal + comparative */}
             <div className="space-y-1">
               <div className="flex justify-between items-baseline">
-                <span className="uppercase tracking-[0.2em] text-[11px] text-neutral-600">Subtotal</span>
+                <span className="uppercase tracking-[0.2em] text-[11px] text-muted-foreground">Subtotal</span>
                 <div className="flex items-baseline gap-2">
                   {compareTotal > subtotal && (
-                    <span className="text-xs text-neutral-400 line-through">{info.symbol}{compareTotalLocal.toFixed(info.decimals)}</span>
+                    <span className="text-xs text-muted-foreground line-through">{info.symbol}{compareTotalLocal.toFixed(info.decimals)}</span>
                   )}
                   <span className="text-lg font-semibold">{info.symbol}{subtotalLocal.toFixed(info.decimals)}</span>
                 </div>
               </div>
             </div>
 
-            <button
+            <Button
               onClick={handleCheckout}
               disabled={loading}
-              className="bg-[#049006] text-white hover:bg-[#037504] w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 w-full h-12 rounded-full tracking-normal text-sm font-semibold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Secure Checkout
-            </button>
+              {language === 'pt' ? 'Finalizar compra' : 'Complete Purchase'}
+            </Button>
 
             <TrustpilotStrip size="sm" />
           </footer>
