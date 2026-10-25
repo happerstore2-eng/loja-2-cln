@@ -6,6 +6,8 @@
 // admin routes, and strings that are only numbers / prices / symbols.
 
 import { supabase } from "@/integrations/supabase/client";
+import { MANUAL_TRANSLATIONS } from "@/lib/manualTranslations";
+
 
 const CACHE_KEY = "panthari-i18n-cache-v2";
 const MAX_CACHE_ENTRIES = 5000;
@@ -16,11 +18,18 @@ type Cache = Record<Lang, Record<string, string>>;
 let cache: Cache = load();
 
 function load(): Cache {
+  let base: Cache = {};
   try {
     const raw = localStorage.getItem(CACHE_KEY);
-    return raw ? (JSON.parse(raw) as Cache) : {};
-  } catch { return {}; }
+    base = raw ? (JSON.parse(raw) as Cache) : {};
+  } catch { /* ignore */ }
+  // Owner-approved wording always wins over machine output.
+  for (const [lang, map] of Object.entries(MANUAL_TRANSLATIONS)) {
+    base[lang] = { ...base[lang], ...map };
+  }
+  return base;
 }
+
 function save() {
   try {
     // trim if too big

@@ -8,3 +8,4 @@ Resolve every `/w` purchase exclusively from the configured checkout domain and 
 Use the shared JBL color-to-product-key mapping for checkout registration and purchase selection, preserving the existing blue key; this keeps each color on its own configured variant without breaking saved blue IDs.
 Represent Watch D2 multi-watch offers as dedicated configured bundle variants, with one checkout line per bundle; this preserves the bundle total and included gifts without substituting full-price single units.
 Use two identical nonshrinking groups for scrolling header announcements and keep carousel text visible during slide changes; exclude explicitly localized or fixed-English announcements from DOM translation to prevent competing text updates.
+Seed owner-approved marketing wording in `src/lib/manualTranslations.ts` and merge it into the auto-translate cache at load; this keeps the exact phrasing the owner chose from being rewritten by machine translation.
