@@ -107,3 +107,15 @@ export function homeVisibleAdminProducts<T extends { handle: string; title: stri
     .filter((p) => p.show_on_home !== false)
     .filter((p) => !/kit/i.test(p.title));
 }
+
+/**
+ * Dashboard products allowed in the /bags collection grid: everything except
+ * products hidden from the home grid (show_on_home: false) — standalone
+ * landing pages like the JBL Boombox stay out of the bag catalogs.
+ */
+export function collectionAdminProducts<T extends { handle: string; show_on_home: boolean }>(
+  products: T[],
+  bags: { key: string }[],
+): T[] {
+  return adminOnlyProducts(products, bags).filter((p) => p.show_on_home !== false);
+}
