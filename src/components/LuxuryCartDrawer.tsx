@@ -44,7 +44,6 @@ export const LuxuryCartDrawer = () => {
   const allBags = useAllBags();
   const currency = useLiveCurrency();
   const country = useLocaleStore((s) => s.country);
-  const language = useLocaleStore((s) => s.language);
   const info = currencies[currency];
   const fmt = (usd: number) => formatPrice(usd, currency);
 
@@ -130,6 +129,7 @@ export const LuxuryCartDrawer = () => {
         />
       )}
       <aside
+        data-no-translate
         className={`fixed top-0 right-0 h-full w-[88%] max-w-md bg-background text-foreground z-[100] shadow-2xl transform transition-transform duration-300 flex flex-col ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
@@ -238,8 +238,8 @@ export const LuxuryCartDrawer = () => {
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
-                    <p className="font-serif text-sm leading-tight">Exclusive Gift</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
+                        <p className="font-serif text-sm leading-tight uppercase">Exclusive Gift</p>
                     <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
                   </div>
                 </li>
@@ -251,10 +251,10 @@ export const LuxuryCartDrawer = () => {
           {items.length > 0 && upsells.length > 0 && (
             <div className="border-t border-border py-5 bg-muted/50">
               <div className="flex items-center justify-between px-5 mb-4">
-                <div className="flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-3 py-1.5">
+                <div className="flex items-center gap-2 bg-foreground text-background rounded-full px-3 py-1.5">
                   <Gift className="w-3 h-3 shrink-0" strokeWidth={1.5} />
-                  <p className="text-[10px] tracking-normal font-medium leading-tight">
-                    {language === 'pt' ? 'Selecionado para você' : 'Selected for you'}
+                  <p className="text-[9px] tracking-[0.15em] font-semibold leading-tight uppercase">
+                    Your second bag gets an exclusive gift
                   </p>
                 </div>
                 <div className="flex gap-1.5">
@@ -303,7 +303,7 @@ export const LuxuryCartDrawer = () => {
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
                         }
                         aria-label={`Add ${b.name} to cart`}
-                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-primary text-primary-foreground text-[10px] tracking-normal rounded-full px-3 py-2 hover:bg-primary/90 transition"
+                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-checkout text-checkout-foreground text-[10px] tracking-wide uppercase font-bold rounded-full px-3 py-2 hover:bg-checkout/90 transition"
                       >
                         <PlusIcon className="w-3 h-3" /> {inCartKeys.has(b.key) ? 'Add another' : 'Add'}
                       </Button>
@@ -343,10 +343,10 @@ export const LuxuryCartDrawer = () => {
             <Button
               onClick={handleCheckout}
               disabled={loading}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 w-full h-12 rounded-full tracking-normal text-sm font-semibold gap-2 disabled:opacity-60"
+              className="bg-checkout text-checkout-foreground hover:bg-checkout/90 w-full h-12 rounded-full uppercase tracking-wide text-sm font-bold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              {language === 'pt' ? 'Finalizar compra' : 'Complete Purchase'}
+              Complete Purchase
             </Button>
 
             <TrustpilotStrip size="sm" />
