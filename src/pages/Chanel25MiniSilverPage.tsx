@@ -148,7 +148,7 @@ const Chanel25MiniSilverPage = () => {
                 <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 2,847 reviews</span>
+            <span className="text-xs text-muted-foreground">4.9/5 · 4,586 reviews</span>
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
@@ -211,7 +211,7 @@ const Chanel25MiniSilverPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Selling Fast
+              Limited Stock — Only 8 Units In Stock
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
