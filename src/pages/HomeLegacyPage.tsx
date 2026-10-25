@@ -202,6 +202,7 @@ const Index = () => {
   }, []);
   const mergedBags = [
     ...adminOnlyProducts(adminBags, BAGS)
+      .filter((p) => p.show_on_home)
       .filter((p) => !/kit/i.test(p.title))
       .map((p) => ({
       name: p.title,
