@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { homeVisibleAdminProducts } from '@/lib/luxuryBagsCatalog';
+
+type Row = { handle: string; title: string; show_on_home: boolean };
+
+const BAGS = [{ key: 'chanel-25-mini-kit' }, { key: 'lv-boulogne' }];
+
+const rows: Row[] = [
+  { handle: 'jbl-boombox-4', title: 'JBL Boombox 4 · Blue', show_on_home: false },
+  { handle: 'gucci-ophidia-mini-bag', title: 'Gucci Ophidia mini bag', show_on_home: true },
+  { handle: 'ysl-heels-bag', title: 'YSL Heels + Handbag Kit', show_on_home: true },
+  { handle: 'chanel-25-mini-kit', title: 'Chanel 25 Mini · Black + Earrings (Kit)', show_on_home: true },
+];
+
+describe('home grid product filter', () => {
+  it('keeps the JBL Boombox out of the home grid', () => {
+    const visible = homeVisibleAdminProducts(rows, BAGS);
+    expect(visible.map((p) => p.handle)).not.toContain('jbl-boombox-4');
+  });
+
+  it('shows dashboard bags flagged for home', () => {
+    const visible = homeVisibleAdminProducts(rows, BAGS);
+    expect(visible.map((p) => p.handle)).toContain('gucci-ophidia-mini-bag');
+  });
+
+  it('leaves kit bundles to their own home section', () => {
+    const visible = homeVisibleAdminProducts(rows, BAGS);
+    expect(visible.map((p) => p.handle)).not.toContain('ysl-heels-bag');
+    expect(visible.map((p) => p.handle)).not.toContain('chanel-25-mini-kit');
+  });
+});

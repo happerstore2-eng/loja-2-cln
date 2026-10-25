@@ -93,3 +93,17 @@ export function adminOnlyProducts<T extends { handle: string }>(products: T[], b
   const keys = new Set(bags.map((b) => String(b.key)));
   return products.filter((p) => !keys.has(p.handle));
 }
+
+/**
+ * Dashboard products that belong in the home grid: they must be explicitly
+ * flagged `show_on_home` (so electronics like the JBL Boombox stay out) and
+ * must not be a kit bundle, which has its own home section.
+ */
+export function homeVisibleAdminProducts<T extends { handle: string; title: string; show_on_home: boolean }>(
+  products: T[],
+  bags: { key: string }[],
+): T[] {
+  return adminOnlyProducts(products, bags)
+    .filter((p) => p.show_on_home !== false)
+    .filter((p) => !/kit/i.test(p.title));
+}
