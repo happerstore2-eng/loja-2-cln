@@ -238,8 +238,8 @@ export const LuxuryCartDrawer = () => {
                     <img src={giftBox.url} alt="Exclusive gift" className="w-full h-full object-contain mix-blend-multiply" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
-                    <p className="font-serif text-sm leading-tight">Exclusive Gift</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
+                        <p className="font-serif text-sm leading-tight uppercase">Exclusive Gift</p>
                     <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
                   </div>
                 </li>
