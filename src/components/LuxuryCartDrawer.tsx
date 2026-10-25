@@ -44,6 +44,7 @@ export const LuxuryCartDrawer = () => {
   const allBags = useAllBags();
   const currency = useLiveCurrency();
   const country = useLocaleStore((s) => s.country);
+  const language = useLocaleStore((s) => s.language);
   const info = currencies[currency];
   const fmt = (usd: number) => formatPrice(usd, currency);
 
@@ -253,7 +254,7 @@ export const LuxuryCartDrawer = () => {
                 <div className="flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-3 py-1.5">
                   <Gift className="w-3 h-3 shrink-0" strokeWidth={1.5} />
                   <p className="text-[10px] tracking-normal font-medium leading-tight">
-                    Selected for you
+                    {language === 'pt' ? 'Selecionado para você' : 'Selected for you'}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
@@ -345,7 +346,7 @@ export const LuxuryCartDrawer = () => {
               className="bg-primary text-primary-foreground hover:bg-primary/90 w-full h-12 rounded-full tracking-normal text-sm font-semibold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Complete Purchase
+              {language === 'pt' ? 'Finalizar compra' : 'Complete Purchase'}
             </Button>
 
             <TrustpilotStrip size="sm" />
