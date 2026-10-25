@@ -19,7 +19,6 @@ const WhiteShopPage = () => {
 
       <main className="container mx-auto px-5 lg:px-10 py-12 lg:py-16">
         <header className="mb-10">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Cost Price</p>
           <h1 className="font-serif text-3xl lg:text-5xl tracking-tight">Shop All Bags</h1>
           <p className="text-sm text-neutral-600 mt-4 max-w-md leading-relaxed">
             Start your gifting season early with timeless silhouettes. Free shipping and 30-day returns on every order.
