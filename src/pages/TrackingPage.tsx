@@ -3,10 +3,10 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { MindHeader } from "@/components/mind/MindHeader";
 import { Footer } from "@/components/Footer";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { useFreeShippingLabel } from "@/components/LocalShippingLabel";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  Package, Search, ShieldCheck, Truck, Globe2, CheckCircle2, Circle,
+  Package, Search, ShieldCheck, Truck, CheckCircle2, Circle,
   PackageCheck, Warehouse, Plane, Building2, ScanLine, MapPin, Home, Loader2,
 } from "lucide-react";
 
@@ -149,10 +149,10 @@ const TrackingPage = () => {
 
   // Current step = last "done" step; if all done, last one is current.
   const currentIndex = timeline.reduce((acc, t, i) => (t.done ? i : acc), -1);
+  const freeShip = useFreeShippingLabel();
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <AnnouncementBar />
       {isMind ? <MindHeader /> : <Header />}
 
       <main className="flex-1 px-4 py-10 md:py-16">
@@ -191,8 +191,8 @@ const TrackingPage = () => {
 
           <div className="mt-6 grid grid-cols-3 gap-3 text-center">
             {[
-              { icon: Globe2, t: "Worldwide" },
-              { icon: Truck, t: "Real-time Updates" },
+              { icon: Truck, t: freeShip },
+              { icon: Package, t: "Real-time Updates" },
               { icon: ShieldCheck, t: "Secure" },
             ].map(({ icon: Icon, t }) => (
               <div key={t} className="bg-card border border-border rounded-xl p-3 flex flex-col items-center gap-1">
