@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Aplicar envio em dois dias, frete local geolocalizado e clientes satisfeitos abaixo da compra, com pulsação verde discreta em todas as páginas de produtos.
+
 - [x] Ajustar apresentação das ofertas Smartwatch D2: each somente na opção 2, brindes lado a lado, cores e seleção claras, sem texto abaixo do título; aviso vermelho de 15 unidades em /watch-d2 e /ch-25.
 
 - [x] Watch D2: oferecer 1 por US$149 e 2 por US$249 com oxímetro e medidor de glicose grátis; cadastrar os kits por cor e verificar a seleção e bloqueio sem ID.
