@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Check, ArrowRight, Flame } from "lucide-react";
@@ -245,13 +246,12 @@ const CelluLiftPage = () => {
             </div>
 
             {/* CTA */}
-            <button
+            <ProductPurchaseButton showBenefits
               onClick={handleAddToCart}
-              style={{ backgroundColor: ACCENT, boxShadow: `0 10px 30px -10px ${ACCENT}80` }}
-              className="bg-[#049006] text-white hover:bg-[#037504] w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
+              className=" w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
               ADD TO CART
-            </button>
+            </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-neutral-500 uppercase tracking-wider">
               ⚡ 1,247 people viewing right now · 89 sold in the last hour

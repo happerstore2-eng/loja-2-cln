@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -156,7 +157,7 @@ const NikeMindJPPage = () => {
                       <div className="absolute right-4 top-1/2 -translate-y-[65%] w-2.5 h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
                     </div>
                   </div>
-                  <button
+                  <ProductPurchaseButton showBenefits
                     onClick={() => handleAddToCart(idx)}
                     disabled={!selectedVariants[idx] || loadingIdx === idx}
                     className="w-full h-[52px] rounded-2xl bg-foreground text-background font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
@@ -166,7 +167,7 @@ const NikeMindJPPage = () => {
                     ) : (
                       "カートに追加"
                     )}
-                  </button>
+                  </ProductPurchaseButton>
                   <LowStockBadgeJP seed1={idx} seed2={selectedVariants[idx] || product.variants[0].id} />
                 </div>
               </div>

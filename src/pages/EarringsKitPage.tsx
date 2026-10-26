@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { ChevronDown, LockKeyhole, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -107,9 +108,9 @@ export default function EarringsKitPage() {
                 <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setQuantity((n) => n + 1)} aria-label="Increase quantity"><Plus /></Button>
               </div>
             </div>
-            <Button onClick={buyNow} disabled={checking || buying || !available} className="mt-6 h-14 w-full rounded-full bg-checkout text-checkout-foreground hover:bg-checkout/90 uppercase tracking-widest">
+            <ProductPurchaseButton showBenefits onClick={buyNow} disabled={checking || buying || !available} className="mt-6 h-14 w-full rounded-full bg-checkout text-checkout-foreground hover:bg-checkout/90 uppercase tracking-widest">
               <LockKeyhole /> {checking ? "Checking availability" : buying ? "Redirecting to checkout" : available ? "Secure Checkout" : "Currently unavailable"}
-            </Button>
+            </ProductPurchaseButton>
             {!checking && !available && <p className="mt-2 text-center text-xs text-muted-foreground">This kit is not yet available for checkout.</p>}
             <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><LockKeyhole className="h-3 w-3" /> Secure checkout · Encrypted payment</p>
             <TrustpilotStrip />

@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
@@ -168,12 +169,12 @@ const LvNeverfullNoirPage = () => {
           </div>
 
 
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> ADD TO CART
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
@@ -308,12 +309,12 @@ const LvNeverfullNoirPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Matching removable pouch included with every order.</p>
-          <button
+          <ProductPurchaseButton
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> SECURE CHECKOUT
-          </button>
+          </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>
@@ -327,12 +328,12 @@ const LvNeverfullNoirPage = () => {
               <p className="text-xs font-semibold">Neverfull MM Empreinte Noir</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
-            <button
+            <ProductPurchaseButton
               onClick={handleBuy}
-              className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" /> Add to Cart
-            </button>
+            </ProductPurchaseButton>
           </div>
         </div>
       )}

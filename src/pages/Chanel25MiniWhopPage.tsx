@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useRef } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -257,12 +258,12 @@ const Chanel25MiniWhopPage = () => {
             </div>
           </div>
 
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={checkout}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> Secure Checkout
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-2 mt-3">
             <img src="https://js.stripe.com/v3/fingerprinted/img/visa-729c05c240c4bdb47b03ac81d9945bfe.svg" alt="Visa" className="h-6 w-auto rounded" />
@@ -366,12 +367,12 @@ const Chanel25MiniWhopPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— ${PRICE}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">{`Free ${GIFT_NAME} with every order, while supplies last.`}</p>
-          <button
+          <ProductPurchaseButton
             onClick={checkout}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> Secure Checkout
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 
@@ -384,12 +385,12 @@ const Chanel25MiniWhopPage = () => {
                 <span className="line-through mr-1.5">${COMPARE}</span>${PRICE}
               </p>
             </div>
-            <button
+            <ProductPurchaseButton
               onClick={checkout}
-              className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" /> Checkout
-            </button>
+            </ProductPurchaseButton>
           </div>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Loader2, Star, ChevronLeft, Truck, RotateCcw, ShieldCheck, Check } from "lucide-react";
@@ -183,14 +184,13 @@ const MindProductPage = () => {
             </div>
 
             {/* CTA */}
-            <button
+            <ProductPurchaseButton showBenefits
               onClick={handleAddToCart}
               disabled={loading}
-              className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_22px_45px_rgba(56,148,88,0.35)] disabled:opacity-65 flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(56,148,88,0.28)]"
-              style={{ background: "linear-gradient(135deg, #389458, #2d7a47)" }}
+              className=" w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_22px_45px_rgba(56,148,88,0.35)] disabled:opacity-65 flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(56,148,88,0.28)]"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}
-            </button>
+            </ProductPurchaseButton>
             <LowStockBadge productKey={product.handle} />
 
             {/* Trust badges */}

@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Sparkles, Zap, Package, Award, Timer } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
@@ -226,10 +227,10 @@ const KirariPage = () => {
                   })}
                 </div>
 
-                <button
+                <ProductPurchaseButton showBenefits
                   onClick={handleAddToCart}
                   disabled={!selectedVariant || loading}
-                  className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(147,51,234,0.3)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(147,51,234,0.25)]"
+                  className=" w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(147,51,234,0.3)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(147,51,234,0.25)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
@@ -237,7 +238,7 @@ const KirariPage = () => {
                       Add to Cart
                     </>
                   )}
-                </button>
+                </ProductPurchaseButton>
 
                 <LowStockBadge seed1={42} seed2={7} />
 

@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ShieldCheck, Truck, Banknote, Star, Lock, Zap, Wind, Package, Sparkles, ChevronDown, Clock, User, Phone, MapPin, ArrowRight, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -420,10 +421,10 @@ const CloudSixColPage = () => {
             </div>
           </div>
 
-          <button onClick={openOrder}
+          <ProductPurchaseButton showBenefits onClick={openOrder}
             className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg">
             <Banknote className="w-4 h-4" /> Paga al Recibir
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Sin pagos por adelantado · Pagas al recibir
@@ -585,10 +586,10 @@ const CloudSixColPage = () => {
         <h2 className="font-display font-bold text-2xl sm:text-3xl text-center mb-4">Preguntas Frecuentes</h2>
         {FAQS.map((f) => <FAQItem key={f.q} {...f} />)}
         <div className="text-center mt-8">
-          <button onClick={openOrder}
+          <ProductPurchaseButton onClick={openOrder}
             className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full uppercase tracking-[0.18em] text-xs font-bold transition inline-flex items-center gap-2 shadow-lg">
             <Banknote className="w-4 h-4" /> Paga al Recibir · {formatCOP(PRICE)}
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 

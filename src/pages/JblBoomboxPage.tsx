@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth, Mail, CreditCard, ArrowUp } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
@@ -225,14 +226,14 @@ const JblBoomboxPage = () => {
           </div>
 
           {/* CTA */}
-          <Button
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
             disabled={redirecting}
             className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-3 w-full h-auto py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
-          </Button>
+          </ProductPurchaseButton>
           {error && <p className="text-xs text-red-600 mt-2 text-center">{error}</p>}
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -375,14 +376,14 @@ const JblBoomboxPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari Audio</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Boombox 4<br />— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Limited stock. 210W of pure power, wherever the party goes.</p>
-          <Button
+          <ProductPurchaseButton
             onClick={handleBuy}
             disabled={redirecting}
             className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 mt-6 w-full sm:w-auto h-auto px-8 py-4 rounded-full uppercase text-xs sm:text-sm font-semibold"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
-          </Button>
+          </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>
@@ -397,14 +398,14 @@ const JblBoomboxPage = () => {
               <p className="text-xs font-semibold">JBL Boombox 4 · {activeColor.label}</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
-            <Button
+            <ProductPurchaseButton
               onClick={handleBuy}
               disabled={redirecting}
               className="bg-checkout text-checkout-foreground hover:bg-checkout/90 disabled:opacity-70 flex-1 sm:flex-none h-auto py-3 px-6 rounded-full uppercase text-xs font-semibold"
             >
               <Lock className="w-4 h-4" />
               {redirecting ? "Redirecting" : "Secure Checkout"}
-            </Button>
+            </ProductPurchaseButton>
           </div>
         </div>
       )}

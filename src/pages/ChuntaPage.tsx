@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Zap, Package, Award, Timer, ChevronRight as ChevronR } from "lucide-react";
 import { buildCheckoutPermalink, getMainCheckoutVariantId } from "@/lib/checkoutMapping";
@@ -550,10 +551,10 @@ const ChuntaPage = () => {
                       <span className="text-xl font-extrabold">${grandTotal.toFixed(2)}</span>
                     </div>
                   </div>
-                  <button
+                  <ProductPurchaseButton showBenefits
                     onClick={handleBuyNow}
                     disabled={loading}
-                    className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[56px] rounded-2xl (51,136,80)] font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
+                    className=" w-full h-[56px] rounded-2xl (51,136,80)] font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(51,136,80,0.25)] animate-soft-pulse"
                   >
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                       <>
@@ -562,7 +563,7 @@ const ChuntaPage = () => {
 
                       </>
                     )}
-                  </button>
+                  </ProductPurchaseButton>
                 </div>
 
                 <LowStockBadge seed1={88} seed2={13} />

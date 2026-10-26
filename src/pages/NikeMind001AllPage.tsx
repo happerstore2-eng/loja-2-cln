@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Loader2, Star, Check, ShieldCheck, Truck, ChevronLeft, ChevronRight, Zap, Package, Timer, Minus, Plus, ChevronRight as ChevronR } from "lucide-react";
 import { toast } from "sonner";
@@ -286,10 +287,10 @@ const NikeMind001AllPage = () => {
                   <span className="text-2xl font-extrabold">${bundle.price}</span>
                 </div>
               </div>
-              <button onClick={handleAddToCart} disabled={loading}
-                className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[58px] rounded-full font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
+              <ProductPurchaseButton showBenefits onClick={handleAddToCart} disabled={loading}
+                className=" w-full h-[58px] rounded-full font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-[0_18px_38px_rgba(22,163,74,0.35)]">
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><Zap className="w-4 h-4" /> Add to Cart</>)}
-              </button>
+              </ProductPurchaseButton>
 
               <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-600 pt-1">
                 <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Free Shipping</span>

@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Lock, Check, X, Sparkles, Sun, Heart } from "lucide-react";
@@ -254,9 +255,9 @@ const RevyvePage = () => {
             </div>
           </div>
 
-          <button onClick={handleAddToCart} disabled={loading} className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60">
+          <ProductPurchaseButton showBenefits onClick={handleAddToCart} disabled={loading} className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60">
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart`}
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment

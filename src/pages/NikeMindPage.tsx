@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
@@ -188,17 +189,17 @@ const NikeMindPage = () => {
                       <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-[65%] w-2 h-2 sm:w-2.5 sm:h-2.5 border-r-2 border-b-2 border-foreground rotate-45 pointer-events-none" />
                     </div>
                   </div>
-                  <button
+                  <ProductPurchaseButton showBenefits
                     onClick={() => handleAddToCart(idx)}
                     disabled={loadingIdx === idx}
-                    className="bg-[#049006] text-white hover:bg-[#037504] w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl font-bold text-[12px] sm:text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.12)] sm:shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
+                    className=" w-full h-[40px] sm:h-[52px] rounded-xl sm:rounded-2xl font-bold text-[12px] sm:text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(0,0,0,0.12)] sm:shadow-[0_16px_35px_rgba(0,0,0,0.16)]"
                   >
                     {loadingIdx === idx ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                       "Add To Cart"
                     )}
-                  </button>
+                  </ProductPurchaseButton>
                   <LowStockBadge productKey={product.handle} />
                   <Link
                     to={`/nike-mind-001/product/${product.handle}`}

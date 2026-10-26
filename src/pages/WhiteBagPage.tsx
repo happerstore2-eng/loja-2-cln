@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Check, Lock, RotateCcw, ShieldCheck, ShoppingBag, Star, Truck } from "lucide-react";
@@ -96,14 +97,13 @@ const WhiteBagPage = () => {
             </ul>
 
             <div className="space-y-3">
-              <button
+              <ProductPurchaseButton showBenefits
                 onClick={checkout}
                 disabled={loading}
-                style={{ backgroundColor: "#049006" }}
                 className="w-full text-white text-[12px] uppercase tracking-[0.25em] py-4 rounded-full hover:opacity-90 transition disabled:opacity-60"
               >
                 {loading ? "Loading…" : `Secure Checkout`}
-              </button>
+              </ProductPurchaseButton>
               <button
                 onClick={() =>
                   addItem({

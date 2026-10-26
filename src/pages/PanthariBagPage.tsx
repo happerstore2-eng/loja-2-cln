@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { ShoppingBag, ShieldCheck, Truck, Lock, Check, Star, X } from "lucide-react";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
@@ -181,7 +182,7 @@ const PanthariBagPage = () => {
                 ))}
               </ul>
 
-              <button
+              <ProductPurchaseButton showBenefits
                 onClick={handleAdd}
                 className={`w-full md:w-auto inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] px-8 py-4 transition ${
                   added
@@ -197,7 +198,7 @@ const PanthariBagPage = () => {
                     Add to Cart
                   </>
                 )}
-              </button>
+              </ProductPurchaseButton>
 
               <div className="flex flex-wrap items-center gap-4 mt-6 text-[10px] uppercase tracking-[0.15em] text-neutral-500">
                 {TRUST.map((t) => (
@@ -262,13 +263,13 @@ const PanthariBagPage = () => {
           <h2 className="font-serif text-2xl md:text-4xl tracking-tight mb-6">
             Panthari Bag
           </h2>
-          <button
+          <ProductPurchaseButton
             onClick={handleAdd}
             className="inline-flex items-center justify-center gap-2 bg-neutral-900 text-white text-[11px] uppercase tracking-[0.2em] px-10 py-4 hover:bg-neutral-700 transition"
           >
             <ShoppingBag className="w-4 h-4" />
             Add to Cart
-          </button>
+          </ProductPurchaseButton>
         </section>
       </main>
 

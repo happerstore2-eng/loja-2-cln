@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -220,10 +221,10 @@ const LuxeBagPage = () => {
             </div>
           </div>
 
-          <button onClick={openOrder}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg">
+          <ProductPurchaseButton showBenefits onClick={openOrder}
+            className=" mt-6 w-full py-4 rounded-full uppercase tracking-[0.18em] text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg">
             <CreditCard className="w-4 h-4" /> Buy Now — {formatUSD(total)}
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> 256-bit SSL secure checkout
@@ -331,10 +332,10 @@ const LuxeBagPage = () => {
         <div className="container mx-auto px-4 max-w-2xl text-center">
           <h3 className="font-display font-bold text-2xl sm:text-3xl">Get yours before it sells out</h3>
           <p className="mt-2 text-sm opacity-80">Limited stock at this price. Free shipping & 30-day returns.</p>
-          <button onClick={openOrder}
+          <ProductPurchaseButton onClick={openOrder}
             className="mt-5 inline-flex items-center gap-2 bg-background text-foreground py-3.5 px-8 rounded-full uppercase tracking-[0.18em] text-sm font-bold hover:opacity-90 transition">
             <CreditCard className="w-4 h-4" /> Order Now — {formatUSD(PRICE)}
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 
