@@ -303,7 +303,7 @@ export const LuxuryCartDrawer = () => {
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
                         }
                         aria-label={`Add ${b.name} to cart`}
-                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-checkout text-checkout-foreground text-[10px] tracking-wide uppercase font-bold rounded-full px-3 py-2 hover:bg-checkout/90 transition"
+                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-checkout-soft text-checkout-soft-foreground font-sans text-[10px] tracking-[0.15em] uppercase font-semibold rounded-full px-3 py-2 hover:bg-checkout-soft/90 transition"
                       >
                         <PlusIcon className="w-3 h-3" /> {inCartKeys.has(b.key) ? 'Add another' : 'Add'}
                       </Button>
@@ -343,10 +343,10 @@ export const LuxuryCartDrawer = () => {
             <Button
               onClick={handleCheckout}
               disabled={loading}
-              className="bg-checkout text-checkout-foreground hover:bg-checkout/90 w-full h-12 rounded-full uppercase tracking-wide text-sm font-bold gap-2 disabled:opacity-60"
+              className="bg-checkout-soft text-checkout-soft-foreground hover:bg-checkout-soft/90 font-sans w-full h-12 rounded-full uppercase tracking-[0.15em] text-sm font-semibold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Complete Purchase
+              Proceed to Checkout
             </Button>
 
             <TrustpilotStrip size="sm" />
