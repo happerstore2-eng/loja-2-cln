@@ -265,3 +265,22 @@
 @media (prefers-reduced-motion: reduce) {
   .campaign-marquee { animation: none; }
 }
+
+/* Product purchase controls only; never affects menus or cart controls. */
+.product-purchase-cta {
+  background: hsl(var(--checkout-soft)) !important;
+  color: hsl(var(--checkout-soft-foreground)) !important;
+  letter-spacing: 0 !important;
+  animation: product-purchase-pulse 3s ease-in-out infinite;
+}
+.product-purchase-cta:hover {
+  background: hsl(var(--checkout-soft) / .9) !important;
+}
+.product-purchase-cta:disabled { animation: none; }
+@keyframes product-purchase-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--checkout-soft) / .16); }
+  50% { box-shadow: 0 0 0 5px hsl(var(--checkout-soft) / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-purchase-cta { animation: none; }
+}
