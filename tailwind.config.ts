@@ -72,7 +72,7 @@ export default {
           DEFAULT: "hsl(var(--checkout))",
           foreground: "hsl(var(--checkout-foreground))",
           soft: "hsl(var(--checkout-soft))",
-          softForeground: "hsl(var(--checkout-soft-foreground))",
+          "soft-foreground": "hsl(var(--checkout-soft-foreground))",
         },
         header: {
           DEFAULT: "hsl(var(--header))",
