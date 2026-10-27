@@ -12,7 +12,6 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 import imgMain from "@/assets/dyson-airwrap/main.png";
-import imgBeforeAfter from "@/assets/dyson-airwrap/before-after.jpg";
 import imgModelDiffuser from "@/assets/dyson-airwrap/model-diffuser.jpg";
 import imgInHand from "@/assets/dyson-airwrap/in-hand.jpg";
 import imgModelCurl from "@/assets/dyson-airwrap/model-curl.jpg";
