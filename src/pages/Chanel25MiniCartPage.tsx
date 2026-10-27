@@ -5,6 +5,7 @@ import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { currencies, type CurrencyCode } from "@/lib/currency";
+import { stockWarningFor } from "@/lib/bagStats";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import bag1 from "@/assets/chanel25black/bag-1.png";
@@ -209,7 +210,7 @@ const Chanel25MiniCartPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Only 4 Units In Stock
+              {stockWarningFor("chanel-25-mini") ?? "Limited Stock — Selling Fast"}
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">

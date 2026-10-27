@@ -12,11 +12,11 @@ export interface BagStat {
 }
 
 export const BAG_STATS: Record<string, BagStat> = {
-  'chanel-25-mini': { reviews: 6341, units: 4 },
+  'chanel-25-mini': { reviews: 6341, units: 12 },
   'chanel-25-mini-white': { reviews: 6127, units: 4 },
   'chanel-25-mini-silver': { reviews: 4586, units: 8 },
   'chanel-25-mini-burgundy': { reviews: 5392, units: 5 },
-  'chanel-25-mini-kit': { reviews: 6341, units: 4 },
+  'chanel-25-mini-kit': { reviews: 6341, units: 12 },
   'chanel-25-mini-white-kit': { reviews: 6127, units: 4 },
   'chanel-25-mini-silver-kit': { reviews: 4586, units: 8 },
   'chanel-25-mini-burgundy-kit': { reviews: 5392, units: 5 },

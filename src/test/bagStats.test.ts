@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { BAG_STATS, bagStatFor, formatCount, stockWarningFor } from '@/lib/bagStats';
 
 describe('per-product review and stock numbers (owner-supplied table)', () => {
-  it('Chanel 25 Mini Black shows 6,341 reviews and 4 units', () => {
-    expect(bagStatFor('chanel-25-mini')).toEqual({ reviews: 6341, units: 4 });
+  it('Chanel 25 Mini Black shows 6,341 reviews and 12 units', () => {
+    expect(bagStatFor('chanel-25-mini')).toEqual({ reviews: 6341, units: 12 });
   });
 
   it('every catalog entry carries a review count and 4-18 remaining units', () => {
@@ -19,7 +19,7 @@ describe('per-product review and stock numbers (owner-supplied table)', () => {
   });
 
   it('stock warning uses the exact unit count', () => {
-    expect(stockWarningFor('chanel-25-mini')).toBe('Limited Stock — Only 4 Units In Stock');
+    expect(stockWarningFor('chanel-25-mini')).toBe('Limited Stock — Only 12 Units In Stock');
   });
 
   it('matches the owner table for representative products', () => {
