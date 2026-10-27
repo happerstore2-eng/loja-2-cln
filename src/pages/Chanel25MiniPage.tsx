@@ -11,6 +11,7 @@ import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lu
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
+import { stockWarningFor } from "@/lib/bagStats";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
@@ -279,7 +280,7 @@ const Chanel25MiniPage = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Only 12 Units In Stock
+              {stockWarningFor("chanel-25-mini") ?? "Limited Stock — Selling Fast"}
             </div>
           </div>
 
