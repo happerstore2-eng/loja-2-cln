@@ -85,6 +85,7 @@ import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
 import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
 import WatchD2Page from "@/pages/WatchD2Page.tsx";
+import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
