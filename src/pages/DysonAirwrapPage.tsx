@@ -8,7 +8,7 @@ import {
   configuredVariantId,
   getActiveLuxuryConfig,
 } from "@/lib/luxuryCheckout";
-import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 import imgMain from "@/assets/dyson-airwrap/main.png";
