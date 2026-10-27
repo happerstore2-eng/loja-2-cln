@@ -129,7 +129,7 @@ const DysonAirwrapPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <MaisonHeader dark topBarMessage="Special Edition · Free Local Shipping · UK" />
+      <MaisonHeader dark hideNav topBarMessage="Special Edition · Free Local Shipping · UK" />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-10 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -411,7 +411,7 @@ const DysonAirwrapPage = () => {
           </div>
         </div>
       )}
-      <MaisonFooter />
+      <MaisonFooter staticNav />
     </div>
   );
 };
