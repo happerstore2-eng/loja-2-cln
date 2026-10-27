@@ -72,12 +72,12 @@ const faqs = [
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
   return (
-    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+    <button onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-3">
       <div className="flex justify-between items-center gap-4">
-        <span className="text-sm font-medium">{q}</span>
+        <span className="text-xs sm:text-sm font-medium">{q}</span>
         <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
       </div>
-      {open && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>}
+      {open && <p className="mt-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">{a}</p>}
     </button>
   );
 };
@@ -208,7 +208,7 @@ const DysonAirwrapPage = () => {
       </section>
 
       {/* Stock notice + intro */}
-      <section className="py-8 lg:py-12">
+      <section className="py-6 lg:py-10">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
             <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
@@ -219,53 +219,53 @@ const DysonAirwrapPage = () => {
               Limited Stock — Selling Fast
             </div>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground leading-relaxed">
-            The most powerful Dyson Airwrap™ multi-styler for supercharged styling — 2x the air pressure from the Dyson Hyperdymium™ 2 motor. Better curling. Faster drying. Straighter styles. No heat damage. Availability is limited and this offer ends once the remaining inventory is sold out.
+          <p className="mt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            The most powerful Airwrap™ yet — 2x the air pressure from the Hyperdymium™ 2 motor. Better curling, faster drying, straighter styles, no heat damage. Once the remaining stock is gone, the offer ends.
           </p>
         </div>
       </section>
 
       {/* Editorial — copy interleaved with images */}
-      <section className="py-10 lg:py-16">
+      <section className="py-8 lg:py-14">
         <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-            <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">The Next-Level Multi-Styler</h3>
-            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Stronger Coanda airflow, 30% more powerful, with 2x the air pressure from the Dyson Hyperdymium™ 2 motor. The Advanced i.d. curl™ sequence senses movement to automatically wrap hair and adapt heat, airflow and timings to your hair type.
+            <h3 className="font-serif text-2xl sm:text-4xl mt-2 leading-[1.1]">The Next-Level Multi-Styler</h3>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+              30% more powerful Coanda airflow with 2x the pressure of the Hyperdymium™ 2 motor. The Advanced i.d. curl™ sequence senses movement, wraps hair automatically and adapts heat and airflow to your hair type.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-8">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-6">
             <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgModelCurl} alt="Curling with the Airwrap Co-anda2x" className="w-full h-full object-cover" loading="lazy" /></div>
             <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgModelDiffuser} alt="Wave+Curl diffuser 2x" className="w-full h-full object-cover" loading="lazy" /></div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-6 items-center mt-10">
-            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgSixInOne} alt="6-in-1 versatility" className="w-full object-cover" loading="lazy" /></div>
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 items-center mt-6">
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgSixInOne} alt="6-in-1 versatility" className="w-full max-h-56 sm:max-h-none object-cover" loading="lazy" /></div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Why You'll Love It</p>
-              <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground">
-                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> 6-in-1 versatility — dry, curl, wave, stretch, diffuse and volumize</li>
-                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Intelligent attachments adapt heat and airflow — and remember your preferences</li>
-                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Bluetooth® with the MyDyson™ app for a personalised styling sequence</li>
-                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Tension comb 2x dries fast while stretching and smoothing curly and coily hair</li>
-                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> No heat damage — styles with air, not extreme heat</li>
+              <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-muted-foreground">
+                <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> 6-in-1: dry, curl, wave, stretch, diffuse, volumize</li>
+                <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Intelligent attachments adapt heat and airflow — and remember them</li>
+                <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Bluetooth® with the MyDyson™ app for personalised styling</li>
+                <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Tension comb 2x dries fast while stretching and smoothing</li>
+                <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> No heat damage — styles with air, not extreme heat</li>
               </ul>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-8">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-6">
             <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgApp} alt="MyDyson app" className="w-full h-full object-cover" loading="lazy" /></div>
             <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgAttachment} alt="Intelligent attachment" className="w-full h-full object-cover" loading="lazy" /></div>
             <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgInHand} alt="Airwrap Co-anda2x in hand" className="w-full h-full object-cover" loading="lazy" /></div>
           </div>
 
           {/* Specs */}
-          <div className="text-center mt-10">
+          <div className="text-center mt-8">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Specifications</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mt-3">
             {[
               ["Air Flow", "14 l/s"],
               ["Weight", "2.14 lb"],
@@ -274,9 +274,9 @@ const DysonAirwrapPage = () => {
               ["Wattage", "1,700 W"],
               ["Height", "10.3 in"],
             ].map(([k, v]) => (
-              <div key={k} className="bg-secondary/40 rounded-xl p-3">
+              <div key={k} className="bg-secondary/40 rounded-xl p-2.5">
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{k}</p>
-                <p className="text-sm font-semibold mt-0.5">{v}</p>
+                <p className="text-xs sm:text-sm font-semibold mt-0.5">{v}</p>
               </div>
             ))}
           </div>
@@ -284,12 +284,12 @@ const DysonAirwrapPage = () => {
       </section>
 
       {/* Photo Reviews */}
-      <section className="bg-secondary/40 py-12 lg:py-20">
+      <section className="bg-secondary/40 py-8 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Results</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
-            <div className="flex items-center justify-center gap-2 mt-3">
+            <h2 className="font-serif text-2xl sm:text-4xl mt-2 leading-[1.05]">Loved by thousands</h2>
+            <div className="flex items-center justify-center gap-2 mt-2">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
@@ -299,25 +299,25 @@ const DysonAirwrapPage = () => {
             </div>
           </div>
 
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
+          <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-6" style={{ scrollbarWidth: "none" }}>
             {REVIEWS.map((r, i) => (
-              <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
+              <div key={i} className="snap-start shrink-0 w-[58%] sm:w-[46%] bg-background rounded-2xl border border-border overflow-hidden shadow-sm">
                 <img
                   src={r.image}
                   alt={`${r.name} with Dyson Airwrap Co-anda2x`}
                   loading="lazy"
-                  className="w-full aspect-[4/5] object-cover"
+                  className="w-full aspect-square sm:aspect-[4/5] object-cover"
                 />
-                <div className="p-5">
+                <div className="p-3 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-base font-bold">{r.name}</p>
-                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
+                    <p className="text-xs sm:text-base font-bold">{r.name}</p>
+                    <span className="text-[10px] sm:text-[11px] text-muted-foreground shrink-0">{r.time}</span>
                   </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
-                    <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
+                    <p className="text-amber-500 text-xs sm:text-sm tracking-tight">★★★★★</p>
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
                   </div>
-                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">
+                  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mt-1.5">
                     "{r.text}"
                   </p>
                 </div>
@@ -326,21 +326,21 @@ const DysonAirwrapPage = () => {
           </div>
 
           {/* Text-only reviews */}
-          <div className="mt-12">
+          <div className="mt-8">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
-            <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
-            <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-6" style={{ scrollbarWidth: "none" }}>
+            <h3 className="font-serif text-xl sm:text-3xl text-center mt-1">Thousands more love it too</h3>
+            <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-5" style={{ scrollbarWidth: "none" }}>
               {TEXT_REVIEWS.map((r, i) => (
-                <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
+                <div key={i} className="snap-start shrink-0 w-[58%] sm:w-[40%] bg-background rounded-2xl border border-border p-3 sm:p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold">{r.name}</p>
+                    <p className="text-xs sm:text-sm font-bold">{r.name}</p>
                     <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
                   </div>
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
                     <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
                     <span className="text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
+                  <p className="text-[11px] sm:text-sm text-muted-foreground leading-relaxed mt-1.5">"{r.text}"</p>
                 </div>
               ))}
             </div>
@@ -350,34 +350,34 @@ const DysonAirwrapPage = () => {
       </section>
 
       {/* Shipping & guarantee */}
-      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
-        <div className="grid sm:grid-cols-3 gap-3">
+      <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 max-w-3xl">
+        <div className="grid sm:grid-cols-3 gap-2.5">
           {[
             { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every unit inspected before shipping." },
           ].map((b, i) => (
-            <div key={i} className="bg-secondary/40 rounded-2xl p-4 text-center">
-              <b.icon className="w-5 h-5 mx-auto mb-2" />
-              <p className="text-sm font-semibold">{b.t}</p>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
+            <div key={i} className="bg-secondary/40 rounded-2xl p-3 sm:p-4 text-center">
+              <b.icon className="w-5 h-5 mx-auto mb-1.5" />
+              <p className="text-xs sm:text-sm font-semibold">{b.t}</p>
+              <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-relaxed">{b.d}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
+      <section className="container mx-auto px-4 lg:px-8 pb-10 max-w-2xl">
+        <h2 className="font-serif text-2xl sm:text-4xl text-center mb-4 leading-tight">Frequently Asked</h2>
         {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
 
       {/* Final CTA */}
-      <section className="bg-foreground text-background py-12">
+      <section className="bg-foreground text-background py-10">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {PRICE_LABEL}</h2>
-          <p className="mt-3 text-base sm:text-lg opacity-80">Special edition Amber silk with Presentation case and Detangling comb, while supplies last.</p>
+          <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl mt-2 leading-[1.05]">Make It Yours<br/>— {PRICE_LABEL}</h2>
+          <p className="mt-2 text-sm sm:text-base opacity-80">Amber silk with Presentation case and Detangling comb, while supplies last.</p>
           <ProductPurchaseButton
             onClick={handleBuy}
             disabled={redirecting || checkoutReady === false}
