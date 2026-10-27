@@ -12,51 +12,53 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 import imgMain from "@/assets/dyson-airwrap/main.png";
-import imgBeforeAfter from "@/assets/dyson-airwrap/before-after.jpg";
 import imgModelDiffuser from "@/assets/dyson-airwrap/model-diffuser.jpg";
 import imgInHand from "@/assets/dyson-airwrap/in-hand.jpg";
-import imgComparison from "@/assets/dyson-airwrap/comparison.jpg";
 import imgModelCurl from "@/assets/dyson-airwrap/model-curl.jpg";
 import imgSixInOne from "@/assets/dyson-airwrap/six-in-one.jpg";
 import imgApp from "@/assets/dyson-airwrap/app.jpg";
 import imgAttachment from "@/assets/dyson-airwrap/attachment.jpg";
 
+import review1 from "@/assets/dyson-airwrap/reviews/review-1.png.asset.json";
+import review2 from "@/assets/dyson-airwrap/reviews/review-2.png.asset.json";
+import review3 from "@/assets/dyson-airwrap/reviews/review-3.png.asset.json";
+import review4 from "@/assets/dyson-airwrap/reviews/review-4.png.asset.json";
+import review5 from "@/assets/dyson-airwrap/reviews/review-5.png.asset.json";
+import review6 from "@/assets/dyson-airwrap/reviews/review-6.png.asset.json";
+import review7 from "@/assets/dyson-airwrap/reviews/review-7.png.asset.json";
+import review8 from "@/assets/dyson-airwrap/reviews/review-8.png.asset.json";
+import review9 from "@/assets/dyson-airwrap/reviews/review-9.png.asset.json";
+import review10 from "@/assets/dyson-airwrap/reviews/review-10.png.asset.json";
+
 const PRODUCT_KEY = "dyson-airwrap-coanda2x";
 const PRICE_LABEL = "£129";
-const COMPARE_LABEL = "£479";
+const COMPARE_LABEL = "£679";
 const REVIEW_COUNT = "11,869";
 
-const IMAGES = [
-  imgMain,
-  imgBeforeAfter,
-  imgModelDiffuser,
-  imgInHand,
-  imgModelCurl,
-  imgSixInOne,
-  imgApp,
-  imgAttachment,
-];
-
 const REVIEWS = [
-  { name: "Sophie H.", time: "2 days ago", image: imgModelCurl, text: "My curls have never looked this defined. The i.d. curl sequence does everything for you — I just hold it and it wraps my hair perfectly every time." },
-  { name: "Emma W.", time: "4 days ago", image: imgModelDiffuser, text: "I have coily hair and the Tension comb 2x stretched and smoothed it in minutes. Drying time cut in half and zero heat damage." },
-  { name: "Olivia R.", time: "1 week ago", image: imgInHand, text: "So much lighter than my old Airwrap. The Amber silk colour with the presentation case feels incredibly premium — worth every penny." },
-  { name: "Charlotte M.", time: "1 week ago", image: imgBeforeAfter, text: "The before and after speaks for itself. Salon blowout at home in 15 minutes. My hairdresser asked what I'd done differently." },
-  { name: "Amelia T.", time: "2 weeks ago", image: imgSixInOne, text: "Six attachments in one tool — I dried, curled and volumised with the same device. My bathroom shelf finally has space again." },
-  { name: "Isla P.", time: "3 weeks ago", image: imgApp, text: "The MyDyson app set up my curl sequence after six questions. It remembers my settings and every attachment adjusts itself. Genius." },
+  { name: "Sophie H.", time: "2 days ago", image: review1.url, text: "My hair has never been this sleek. The Tension comb 2x stretched and smoothed it in minutes — zero heat damage and the shine is unreal." },
+  { name: "Emma W.", time: "4 days ago", image: review2.url, text: "Salon blowout at home in 15 minutes. The curls hold all day and my hairdresser asked what I'd done differently." },
+  { name: "Olivia R.", time: "1 week ago", image: review3.url, text: "I have thick coily hair and this dried and straightened it faster than anything I've owned. The brush attachment is my favourite." },
+  { name: "Charlotte M.", time: "1 week ago", image: review4.url, text: "The volume is incredible. My waves look effortless and my hair feels healthier after two weeks of daily styling." },
+  { name: "Amelia T.", time: "2 weeks ago", image: review5.url, text: "The diffuser defined my curls beautifully — no frizz, no crunch. It adapts the heat and airflow all by itself." },
+  { name: "Isla P.", time: "2 weeks ago", image: review6.url, text: "The i.d. curl sequence wraps my hair perfectly every time. I just hold it there and it does the work. Genius." },
+  { name: "Grace L.", time: "3 weeks ago", image: review7.url, text: "Everything fits in the presentation case — six attachments in one tool. My bathroom shelf finally has space again." },
+  { name: "Lily B.", time: "3 weeks ago", image: review8.url, text: "Bouncy, glossy waves in under 20 minutes. I've had so many compliments and three friends have ordered one too." },
+  { name: "Hannah K.", time: "1 month ago", image: review9.url, text: "My curls have never looked this defined. Soft, shiny, and they last until the next wash. Worth every penny." },
+  { name: "Zoe D.", time: "1 month ago", image: review10.url, text: "Unboxing felt like opening jewellery — the case, the comb, the finish. And it styles even better than it looks." },
 ];
 
 const TEXT_REVIEWS = [
-  { name: "Grace L.", time: "1 day ago", text: "30% more powerful is not marketing — my hair dries noticeably faster than with my old styler. Curls last all day." },
-  { name: "Lily B.", time: "3 days ago", text: "I was nervous about the price but at £129 this was a no-brainer. Arrived fast, beautifully packaged, works flawlessly." },
-  { name: "Hannah K.", time: "5 days ago", text: "The intelligent attachments remember my heat and airflow preferences. It genuinely feels like the tool knows my hair." },
-  { name: "Zoe D.", time: "1 week ago", text: "No heat damage was the promise and it delivered. My ends look healthier after two weeks of daily styling." },
-  { name: "Mia S.", time: "1 week ago", text: "Bought one for me and one for my mum. We both have different hair types and the i.d. curl adapts to each of us." },
-  { name: "Ruby A.", time: "2 weeks ago", text: "Bluetooth setup took two minutes. The personalised styling sequence makes consistent curls effortless, even on rushed mornings." },
-  { name: "Eva N.", time: "2 weeks ago", text: "The detangling comb and presentation case included in this edition are gorgeous. Feels like unboxing jewellery." },
-  { name: "Chloe F.", time: "3 weeks ago", text: "Straighter styles using air, no plates, no scorching. My hair has never been this shiny after straightening." },
-  { name: "Freya J.", time: "3 weeks ago", text: "Customer service was brilliant when I had a delivery question. The product itself exceeded every expectation." },
-  { name: "Poppy C.", time: "1 month ago", text: "I get asked about my hair constantly now. Best beauty purchase I've made in years — I recommend it to everyone." },
+  { name: "Mia S.", time: "1 day ago", text: "30% more powerful is not marketing — my hair dries noticeably faster than with my old styler. Curls last all day." },
+  { name: "Ruby A.", time: "3 days ago", text: "I was nervous about the price but at £129 this was a no-brainer. Arrived fast, beautifully packaged, works flawlessly." },
+  { name: "Eva N.", time: "5 days ago", text: "The intelligent attachments remember my heat and airflow preferences. It genuinely feels like the tool knows my hair." },
+  { name: "Chloe F.", time: "1 week ago", text: "No heat damage was the promise and it delivered. My ends look healthier after two weeks of daily styling." },
+  { name: "Freya J.", time: "1 week ago", text: "Bought one for me and one for my mum. We both have different hair types and the i.d. curl adapts to each of us." },
+  { name: "Poppy C.", time: "2 weeks ago", text: "Bluetooth setup took two minutes. The personalised styling sequence makes consistent curls effortless, even on rushed mornings." },
+  { name: "Aria W.", time: "2 weeks ago", text: "The detangling comb and presentation case included in this edition are gorgeous. Feels like unboxing jewellery." },
+  { name: "Ella V.", time: "3 weeks ago", text: "Straighter styles using air, no plates, no scorching. My hair has never been this shiny after straightening." },
+  { name: "Ivy T.", time: "3 weeks ago", text: "Customer service was brilliant when I had a delivery question. The product itself exceeded every expectation." },
+  { name: "Nora Q.", time: "1 month ago", text: "I get asked about my hair constantly now. Best beauty purchase I've made in years — I recommend it to everyone." },
 ];
 
 const faqs = [
@@ -81,7 +83,6 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 const DysonAirwrapPage = () => {
-  const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -131,22 +132,11 @@ const DysonAirwrapPage = () => {
       <MaisonHeader dark topBarMessage="Special Edition · Free Local Shipping · UK" />
 
       {/* Hero / Product */}
-      <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
-        {/* Gallery */}
+      <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-10 grid lg:grid-cols-2 gap-6 lg:gap-16">
+        {/* Gallery — single fixed image */}
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Dyson Airwrap Co-anda2x" className="w-full h-full object-contain p-1 sm:p-3" />
-          </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
-            {IMAGES.map((src, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${active === i ? "border-foreground" : "border-transparent"}`}
-              >
-                <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
-              </button>
-            ))}
+            <img src={imgMain} alt="Dyson Airwrap Co-anda2x" className="w-full h-full object-contain p-1 sm:p-3" />
           </div>
         </div>
 
@@ -174,7 +164,7 @@ const DysonAirwrapPage = () => {
           </p>
 
           {/* Quantity */}
-          <div className="mt-6 flex items-center gap-4">
+          <div className="mt-5 flex items-center gap-4">
             <span className="text-xs uppercase tracking-wider">Quantity</span>
             <div className="flex items-center border border-border rounded-full">
               <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-9 h-9">−</button>
@@ -188,7 +178,7 @@ const DysonAirwrapPage = () => {
             trustLine="who styled their hair with it and use theirs every day."
             onClick={handleBuy}
             disabled={redirecting || checkoutReady === false}
-            className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" disabled:opacity-70 mt-4 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {ctaLabel}
@@ -200,7 +190,7 @@ const DysonAirwrapPage = () => {
           <TrustpilotStrip />
 
           {/* Trust */}
-          <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
+          <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">Local Shipping · UK</p>
@@ -217,11 +207,10 @@ const DysonAirwrapPage = () => {
         </div>
       </section>
 
-      {/* Stock notice */}
-      <section className="py-10 lg:py-16">
+      {/* Stock notice + intro */}
+      <section className="py-8 lg:py-12">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Special Edition · Promotional Price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
             <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
@@ -230,57 +219,53 @@ const DysonAirwrapPage = () => {
               Limited Stock — Selling Fast
             </div>
           </div>
-
-          <p className="mt-6 text-sm text-muted-foreground leading-relaxed">
+          <p className="mt-5 text-sm text-muted-foreground leading-relaxed">
             The most powerful Dyson Airwrap™ multi-styler for supercharged styling — 2x the air pressure from the Dyson Hyperdymium™ 2 motor. Better curling. Faster drying. Straighter styles. No heat damage. Availability is limited and this offer ends once the remaining inventory is sold out.
           </p>
         </div>
       </section>
 
-      {/* Lifestyle gallery */}
-      <section className="container mx-auto px-4 lg:px-8 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {[imgBeforeAfter, imgModelDiffuser, imgInHand, imgModelCurl].map((src, i) => (
-            <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* The Detail */}
-      <section className="py-12 lg:py-20">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">The Next-Level Multi-Styler</h3>
-          <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            The most powerful Dyson Airwrap™ multi-styler for supercharged styling with stronger Coanda airflow. 30% more powerful, with 2x the air pressure from the Dyson Hyperdymium™ 2 motor.
-          </p>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            The Advanced i.d. curl™ sequence senses movement to automatically wrap hair and adapt heat, airflow and timings to your hair type — for a faster, easier way to achieve more consistent curls.
-          </p>
-
-          <div className="mt-8 rounded-2xl overflow-hidden bg-neutral-100">
-            <img src={imgSixInOne} alt="6-in-1 versatility" className="w-full object-cover" />
+      {/* Editorial — copy interleaved with images */}
+      <section className="py-10 lg:py-16">
+        <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
+          <div className="text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
+            <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">The Next-Level Multi-Styler</h3>
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+              Stronger Coanda airflow, 30% more powerful, with 2x the air pressure from the Dyson Hyperdymium™ 2 motor. The Advanced i.d. curl™ sequence senses movement to automatically wrap hair and adapt heat, airflow and timings to your hair type.
+            </p>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Why You'll Love It</p>
-          <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground text-left inline-block">
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> 6-in-1 versatility — dry, curl, wave, stretch, diffuse and volumize</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Intelligent attachments adapt heat and airflow — and remember your preferences</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Bluetooth® with the MyDyson™ app for a personalised styling sequence</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Tension comb 2x dries fast while stretching and smoothing curly and coily hair</li>
-            <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> No heat damage — styles with air, not extreme heat</li>
-          </ul>
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-8">
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgModelCurl} alt="Curling with the Airwrap Co-anda2x" className="w-full h-full object-cover" loading="lazy" /></div>
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgModelDiffuser} alt="Wave+Curl diffuser 2x" className="w-full h-full object-cover" loading="lazy" /></div>
+          </div>
 
-          <div className="grid sm:grid-cols-2 gap-3 mt-8">
-            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgApp} alt="MyDyson app" className="w-full object-cover" /></div>
-            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgAttachment} alt="Intelligent attachment" className="w-full object-cover" /></div>
+          <div className="grid sm:grid-cols-2 gap-6 items-center mt-10">
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgSixInOne} alt="6-in-1 versatility" className="w-full object-cover" loading="lazy" /></div>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Why You'll Love It</p>
+              <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-muted-foreground">
+                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> 6-in-1 versatility — dry, curl, wave, stretch, diffuse and volumize</li>
+                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Intelligent attachments adapt heat and airflow — and remember your preferences</li>
+                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Bluetooth® with the MyDyson™ app for a personalised styling sequence</li>
+                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Tension comb 2x dries fast while stretching and smoothing curly and coily hair</li>
+                <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> No heat damage — styles with air, not extreme heat</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-8">
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgApp} alt="MyDyson app" className="w-full h-full object-cover" loading="lazy" /></div>
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgAttachment} alt="Intelligent attachment" className="w-full h-full object-cover" loading="lazy" /></div>
+            <div className="rounded-2xl overflow-hidden bg-neutral-100"><img src={imgInHand} alt="Airwrap Co-anda2x in hand" className="w-full h-full object-cover" loading="lazy" /></div>
           </div>
 
           {/* Specs */}
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Specifications</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4 text-left">
+          <div className="text-center mt-10">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Specifications</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
             {[
               ["Air Flow", "14 l/s"],
               ["Weight", "2.14 lb"],
