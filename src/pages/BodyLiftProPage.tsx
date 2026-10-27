@@ -132,7 +132,7 @@ const BodyLiftProPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar */}
-      <div className="sticky top-0 z-50">
+      <div className="relative z-50">
       <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase bg-foreground text-background">
         🔥 LAUNCH SALE — 44% OFF · FREE LOCAL SHIPPING
       </div>

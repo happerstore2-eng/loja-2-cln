@@ -145,7 +145,7 @@ const LuxeBagPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Minimal white-label header */}
-      <div className="sticky top-0 z-40">
+      <div className="relative z-40">
       <header className="border-b border-border bg-background">
         <div className="container mx-auto px-4 lg:px-8 h-14 flex items-center justify-between">
           <Link to="#" className="bg-[#049006] text-white hover:bg-[#037504] font-display font-bold tracking-tight text-lg">LUXE&nbsp;BAG</Link>

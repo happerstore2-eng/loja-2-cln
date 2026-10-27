@@ -143,7 +143,7 @@ const WatchD2Page = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="sticky top-0 z-40">
+      <div className="relative z-40">
       <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 py-2.5 overflow-hidden">
         <div className="campaign-marquee flex text-xs font-semibold uppercase whitespace-nowrap">
           {[0, 1].map((half) => (

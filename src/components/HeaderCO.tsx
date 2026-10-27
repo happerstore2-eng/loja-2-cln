@@ -14,7 +14,7 @@ export const HeaderCO = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-header text-header-foreground transition-shadow duration-300 ${
+      className={`relative z-50 bg-header text-header-foreground transition-shadow duration-300 ${
         scrolled ? "shadow-lg" : ""
       }`}
     >

@@ -143,7 +143,7 @@ const CelluLiftPage = () => {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Sticky top bar */}
-      <div className="sticky top-0 z-50">
+      <div className="relative z-50">
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest uppercase text-white">
         🔥 FLASH SALE% OFF · FREE LOCAL SHIPPING
       </div>
