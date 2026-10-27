@@ -185,6 +185,7 @@ const DysonAirwrapPage = () => {
 
           {/* CTA */}
           <ProductPurchaseButton showBenefits
+            trustLine="who styled their hair with it and use theirs every day."
             onClick={handleBuy}
             disabled={redirecting || checkoutReady === false}
             className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
