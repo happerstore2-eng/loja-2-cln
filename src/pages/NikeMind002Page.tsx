@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
@@ -186,13 +187,13 @@ const NikeMind002Page = () => {
                       </select>
                       <div className="absolute right-3 top-1/2 -translate-y-[65%] w-2 h-2 border-r-[1.5px] border-b-[1.5px] border-foreground/50 rotate-45 pointer-events-none" />
                     </div>
-                    <button
+                    <ProductPurchaseButton showBenefits
                       onClick={() => handleAddToCart(idx)}
                       disabled={!selectedVariants[idx] || loadingIdx === idx}
-                      className="bg-[#049006] text-white hover:bg-[#037504] w-full h-11 font-bold text-[13px] uppercase tracking-[0.12em] transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className=" w-full h-11 font-bold text-[13px] uppercase tracking-[0.12em] transition-all hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {loadingIdx === idx ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add To Cart"}
-                    </button>
+                    </ProductPurchaseButton>
                     <LowStockBadge seed1={idx + 10} seed2={selectedVariants[idx] || product.variants[0].id} />
                   </div>
                 </div>

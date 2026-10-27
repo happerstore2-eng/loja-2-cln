@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useRef } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -231,13 +232,13 @@ const ChanelSneakersPage = () => {
             </div>
           </div>
 
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={handleAddToCart}
             disabled={loading}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
+            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : `Add to Cart`}
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
@@ -347,13 +348,13 @@ const ChanelSneakersPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Edition</p>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today</h2>
           <p className="mt-2 text-sm opacity-80">Limited pairs available at this promotional price.</p>
-          <button
+          <ProductPurchaseButton
             onClick={handleAddToCart}
             disabled={loading}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
+            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2 disabled:opacity-60"
           >
             <ShoppingBag className="w-4 h-4" /> {loading ? "Adding..." : "Add to Cart"}
-          </button>
+          </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>

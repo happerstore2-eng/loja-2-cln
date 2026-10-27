@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
@@ -177,14 +178,14 @@ const Chanel25MiniDePage = () => {
             </div>
           </div>
 
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Weiterleitung..." : `Sicher bezahlen — ${totalLabel}`}
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Verschlüsselte Zahlung · SSL-geschützt
@@ -349,14 +350,14 @@ const Chanel25MiniDePage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limitierte Edition</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Heute für<br/>{priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Gratis CC Kristall-Ohrringe zu jeder Bestellung, solange der Vorrat reicht.</p>
-          <button
+          <ProductPurchaseButton
             onClick={handleBuy}
             disabled={redirecting}
-            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            className=" disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {redirecting ? "Weiterleitung..." : "Sicher bezahlen"}
-          </button>
+          </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Sichere, verschlüsselte Kasse
           </div>
@@ -370,14 +371,14 @@ const Chanel25MiniDePage = () => {
               <p className="text-xs font-semibold">CHANEL 25 Mini Tasche</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
-            <button
+            <ProductPurchaseButton
               onClick={handleBuy}
               disabled={redirecting}
-              className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
               {redirecting ? "Weiterleitung..." : `Kasse — ${totalLabel}`}
-            </button>
+            </ProductPurchaseButton>
           </div>
         </div>
       )}

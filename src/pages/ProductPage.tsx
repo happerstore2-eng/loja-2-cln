@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY } from "@/lib/shopify";
@@ -218,20 +219,20 @@ const ProductPage = () => {
 
               {/* Buttons */}
               <div className="space-y-3 mb-4">
-                <button
+                <ProductPurchaseButton showBenefits
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant?.availableForSale}
-                  className="bg-[#049006] text-white hover:bg-[#037504] btn-primary w-full flex items-center justify-center gap-2"
+                  className=" btn-primary w-full flex items-center justify-center gap-2"
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
-                </button>
-                <button
+                </ProductPurchaseButton>
+                <ProductPurchaseButton
                   onClick={handleBuyNow}
                   disabled={isCartLoading || !selectedVariant?.availableForSale}
                   className="btn-outline w-full"
                 >
                   BUY NOW
-                </button>
+                </ProductPurchaseButton>
               </div>
 
               {/* Stock status */}

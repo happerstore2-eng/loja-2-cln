@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -240,12 +241,12 @@ const VomeroPage = () => {
             </div>
           </div>
 
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
+            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(22,163,74,0.5)]"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
@@ -332,12 +333,12 @@ const VomeroPage = () => {
         </div>
 
         <div className="container mx-auto px-4 lg:px-8 max-w-5xl mt-10 text-center">
-          <button
+          <ProductPurchaseButton
             onClick={handleBuy}
             className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs font-semibold hover:bg-green-700 transition"
           >
             <ShoppingBag className="w-4 h-4" /> Get Yours
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 
@@ -420,12 +421,12 @@ const VomeroPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Drop</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl mt-2">Yours Today</h2>
           <p className="mt-2 text-sm opacity-80">Free local shipping, ships in 24 hours.</p>
-          <button
+          <ProductPurchaseButton
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
             <ShoppingBag className="w-4 h-4" /> Add to Cart
-          </button>
+          </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>

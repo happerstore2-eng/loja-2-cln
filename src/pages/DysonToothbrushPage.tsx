@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useRef } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Sparkles, Check } from "lucide-react";
@@ -470,14 +471,14 @@ export default function DysonToothbrushPage() {
 
 
           {/* CTA */}
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={checkout}
             disabled={loading}
-            className="bg-[#049006] text-white hover:bg-[#037504] disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
             {loading ? "Redirecting..." : `Secure Checkout`}
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
@@ -626,13 +627,13 @@ export default function DysonToothbrushPage() {
           <p className="text-sm opacity-70 mb-6">
             One launch price of ${PRICE}, +2 exclusive gifts and free express shipping.
           </p>
-          <button
+          <ProductPurchaseButton
             onClick={checkout}
             disabled={loading}
             className="bg-[#049006] text-white uppercase tracking-[0.15em] font-semibold text-sm px-10 py-4 rounded-full hover:bg-[#037504] transition-colors disabled:opacity-60"
           >
             {loading ? "Redirecting..." : `Claim mine`}
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 
@@ -645,13 +646,13 @@ export default function DysonToothbrushPage() {
               <span className="line-through">${COMPARE}</span> ${PRICE}
             </p>
           </div>
-          <button
+          <ProductPurchaseButton
             onClick={checkout}
             disabled={loading}
             className="bg-[#049006] text-white rounded-full px-6 py-3 text-xs uppercase tracking-[0.15em] font-semibold disabled:opacity-60"
           >
             {loading ? "..." : `Buy`}
-          </button>
+          </ProductPurchaseButton>
         </div>
       )}
 

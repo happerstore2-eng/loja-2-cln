@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -203,12 +204,12 @@ const YslHeelsBagPage = () => {
           </div>
 
           {/* CTA */}
-          <button
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> Secure Checkout
-          </button>
+          </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
@@ -355,12 +356,12 @@ const YslHeelsBagPage = () => {
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Limited Bundle</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Step up in style<br />— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">YSL Handbag 5 à 7 Black included with every pair, while supplies last.</p>
-          <button
+          <ProductPurchaseButton
             onClick={handleBuy}
-            className="bg-[#049006] text-white hover:bg-[#037504] mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
+            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" /> Secure Checkout
-          </button>
+          </ProductPurchaseButton>
         </div>
       </section>
 
@@ -372,12 +373,12 @@ const YslHeelsBagPage = () => {
               <p className="text-xs font-semibold">Signature Heels + Handbag</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
-            <button
+            <ProductPurchaseButton
               onClick={handleBuy}
-              className="bg-[#049006] text-white hover:bg-[#037504] flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" /> Secure Checkout
-            </button>
+            </ProductPurchaseButton>
           </div>
         </div>
       )}

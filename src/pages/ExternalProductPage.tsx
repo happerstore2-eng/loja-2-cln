@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useCartStore } from "@/stores/cartStore";
@@ -162,13 +163,13 @@ const ExternalProductPage = () => {
 
               {/* Button */}
               <div className="space-y-3 mb-4">
-                <button
+                <ProductPurchaseButton showBenefits
                   onClick={handleAddToCart}
                   disabled={isCartLoading || !selectedVariant}
-                  className="bg-[#049006] text-white hover:bg-[#037504] btn-primary w-full flex items-center justify-center gap-2"
+                  className=" btn-primary w-full flex items-center justify-center gap-2"
                 >
                   {isCartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD TO CART"}
-                </button>
+                </ProductPurchaseButton>
                 {selectedVariant && (
                   <LowStockBadge seed1={product.variants.indexOf(selectedVariant)} seed2={selectedVariant.id} />
                 )}

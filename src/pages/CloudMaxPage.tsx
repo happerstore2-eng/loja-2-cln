@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { Loader2, Star, Check, ChevronLeft, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
@@ -464,10 +465,10 @@ const CloudMaxPage = () => {
                   </div>
                 </div>
 
-                <button
+                <ProductPurchaseButton showBenefits
                   onClick={handleCheckout}
                   disabled={loading}
-                  className="bg-green-600 text-white hover:bg-green-700 w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
+                  className=" w-full h-[56px] rounded-2xl font-bold text-[15px] tracking-wide transition-all hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] disabled:opacity-65 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-[0_16px_35px_rgba(0,0,0,0.15)]"
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
@@ -475,7 +476,7 @@ const CloudMaxPage = () => {
                       Buy Now — {fmt(total)}
                     </>
                   )}
-                </button>
+                </ProductPurchaseButton>
                 <p className="text-[11px] text-muted-foreground flex items-center justify-center gap-1.5">
                   <Lock className="w-3 h-3" /> Secure checkout in GBP · UK delivery
                 </p>

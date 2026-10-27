@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Check, ArrowRight, Flame } from "lucide-react";
@@ -240,13 +241,12 @@ const CelluLiftJPPage = () => {
             </div>
 
             {/* CTA */}
-            <button
+            <ProductPurchaseButton showBenefits
               onClick={handleAddToCart}
-              style={{ backgroundColor: ACCENT, boxShadow: `0 10px 30px -10px ${ACCENT}80` }}
               className="w-full py-4 rounded-xl font-bold text-sm tracking-widest text-white hover:opacity-90 transition-opacity"
             >
               カートに追加 — {fp.price}
-            </button>
+            </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-neutral-500 tracking-wider">
               ⚡ 1,247人が閲覧中 · 過去1時間に89点購入

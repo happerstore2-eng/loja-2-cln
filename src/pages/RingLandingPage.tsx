@@ -1,3 +1,4 @@
+import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Instagram, ShoppingCart } from "lucide-react";
@@ -299,7 +300,7 @@ const RingLandingPage = () => {
 
 
             {/* CTA */}
-            <button
+            <ProductPurchaseButton showBenefits
               onClick={async () => {
                 const mainColor = colorVariants[selectedColor].name;
                 const mainId = RING_VARIANTS[mainColor]?.[selectedSize];
@@ -335,10 +336,9 @@ const RingLandingPage = () => {
                 }
               }}
               className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
-              style={{ background: "linear-gradient(135deg, #B8860B, #D4A843)", color: "#fff" }}
             >
               ADD TO CART
-            </button>
+            </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
               ⚡ 2,847 people are viewing this right now · 127 sold in the last hour
