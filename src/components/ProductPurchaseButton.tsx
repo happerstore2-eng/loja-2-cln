@@ -33,7 +33,7 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
           Local Shipping{country ? ` · ${country}` : ""}
         </span>
       </div>
-      <div className="flex items-center gap-3 rounded-2xl bg-trust-soft px-3 py-3 text-left">
+      <div className="flex items-center gap-3 rounded-xl border border-border bg-secondary px-3 py-3 text-left">
         <div className="flex shrink-0 items-center">
           {TRUST_AVATARS.map((src, i) => (
             <img
@@ -52,14 +52,14 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="text-sm font-bold leading-tight text-trust-foreground">Trusted by 100K+ customers</p>
+            <p className="text-sm font-bold leading-tight text-foreground">Trusted by 100K+ customers</p>
             <span className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3 w-3 fill-amber-500 text-amber-500" />
               ))}
             </span>
           </div>
-          <p className="mt-1 text-xs leading-snug text-trust-foreground/70">
+          <p className="mt-1 text-xs leading-snug text-muted-foreground">
             {trustLine}
           </p>
         </div>
