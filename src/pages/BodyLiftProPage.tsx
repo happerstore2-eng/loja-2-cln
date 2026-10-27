@@ -148,6 +148,7 @@ const BodyLiftProPage = () => {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Hero Product Section */}
       <section id="buy-section" className="container mx-auto px-4 py-8 lg:py-16">

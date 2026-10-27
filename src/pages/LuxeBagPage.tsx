@@ -157,6 +157,7 @@ const LuxeBagPage = () => {
       <div className="bg-black text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
         ✨ Free Local Shipping · 30-Day Returns · Limited Stock
       </div>
+      </div>
 
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
         <div>

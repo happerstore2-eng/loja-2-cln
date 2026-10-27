@@ -186,6 +186,7 @@ const RingLandingPage = () => {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Hero Product Section */}
       <section className="container mx-auto px-4 py-8 lg:py-16">
