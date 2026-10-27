@@ -180,6 +180,7 @@ const AppContent = () => {
         <Route path="/earrings-kit" element={<EarringsKitPage />} />
         <Route path="/jbl-boombox" element={<JblBoomboxPage />} />
         <Route path="/watch-d2" element={<WatchD2Page />} />
+        <Route path="/dyson-airwrap" element={<DysonAirwrapPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />
