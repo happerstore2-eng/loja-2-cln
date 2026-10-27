@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Aplicar envio em dois dias, frete local geolocalizado e clientes satisfeitos abaixo da compra, com pulsação verde discreta em todas as páginas de produtos.
+- [x] Aplicar envio em dois dias, frete local geolocalizado e clientes satisfeitos abaixo da compra, com pulsação verde discreta em todas as páginas de produtos.
 
 - [x] Ajustar apresentação das ofertas Smartwatch D2: each somente na opção 2, brindes lado a lado, cores e seleção claras, sem texto abaixo do título; aviso vermelho de 15 unidades em /watch-d2 e /ch-25.
 
