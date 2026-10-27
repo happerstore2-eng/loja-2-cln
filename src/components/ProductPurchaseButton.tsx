@@ -52,7 +52,7 @@ function PurchaseBenefits() {
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="text-sm font-bold leading-tight text-trust-foreground">Trusted by 100K+ women</p>
+            <p className="text-sm font-bold leading-tight text-trust-foreground">Trusted by 100K+ customers</p>
             <span className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3 w-3 fill-amber-500 text-amber-500" />
