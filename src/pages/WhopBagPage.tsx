@@ -43,7 +43,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const WhopBagPage = () => {
   const { slug } = useParams();
   const bag = getWhopBag(slug);
-  const stats = bagStatFor(bag.catalogKey);
+  const stats = bagStatFor(bag?.catalogKey);
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
