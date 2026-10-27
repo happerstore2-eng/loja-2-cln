@@ -32,7 +32,7 @@ export const MindHeader = () => {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 bg-header text-header-foreground transition-shadow duration-300 ${scrolled ? "shadow-lg" : ""}`}>
+    <header className={`relative z-50 bg-header text-header-foreground transition-shadow duration-300 ${scrolled ? "shadow-lg" : ""}`}>
       <div className="container mx-auto flex items-center justify-between py-4 px-4 lg:px-8">
         <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Menu">
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

@@ -94,7 +94,7 @@ const fmt = (amount: number) => `£${amount.toFixed(2)}`;
 
 /* Minimal landing header — logo only, no navigation to other collections */
 const LandingHeader = () => (
-  <header className="bg-white text-black border-b border-black/5 sticky top-0 z-40">
+  <header className="bg-white text-black border-b border-black/5 relative z-40">
     <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
       <img src={logoBlack} alt="Panthari" className="h-8 lg:h-10 w-auto object-contain max-w-[200px]" />
     </div>

@@ -99,7 +99,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
   // Isolated landing pages: top bar + centered logo only, no store navigation.
   if (hideNav) {
     return (
-      <header className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} sticky top-0 z-40`}>
+      <header className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} relative z-40`}>
         {!hideTopBar && <TopBar message={topBarMessage} />}
         <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
           <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-10 w-auto object-contain" />
@@ -109,7 +109,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
   }
 
   return (
-    <header onClickCapture={guard} className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} sticky top-0 z-40`}>
+    <header onClickCapture={guard} className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} relative z-40`}>
       {!hideTopBar && <TopBar message={topBarMessage} />}
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
