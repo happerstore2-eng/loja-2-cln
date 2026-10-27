@@ -406,11 +406,12 @@ const DysonAirwrapPage = () => {
               className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {redirecting ? "Redirecting" : "Checkout Now"}
+              {redirecting ? "Redirecting" : checkoutReady === false ? "Checkout Unavailable" : "Checkout Now"}
             </ProductPurchaseButton>
           </div>
         </div>
       )}
+      {showStickyCta && <div className="h-16" aria-hidden />}
       <MaisonFooter staticNav />
     </div>
   );
