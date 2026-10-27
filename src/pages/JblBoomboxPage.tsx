@@ -128,6 +128,7 @@ const JblBoomboxPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <div className="sticky top-0 z-40">
       <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 px-4 py-2.5">
         <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold uppercase text-center">
           <span>Limited Stock</span>
@@ -142,6 +143,7 @@ const JblBoomboxPage = () => {
           </a>
         </div>
       </header>
+      </div>
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">

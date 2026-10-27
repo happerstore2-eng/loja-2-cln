@@ -115,7 +115,7 @@ const PanthariBagPage = () => {
   return (
     <div className="min-h-screen bg-white text-neutral-900" data-no-translate>
       {/* Minimal header — no logo, no external navigation */}
-      <header className="border-b border-neutral-100">
+      <header className="border-b border-neutral-100 bg-white sticky top-0 z-40">
         <div className="container mx-auto px-5 py-4 flex items-center justify-center">
           <span className="text-sm tracking-[0.35em] uppercase font-medium">
             Panthari

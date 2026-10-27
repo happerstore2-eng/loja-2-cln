@@ -132,7 +132,8 @@ const BodyLiftProPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Sticky top bar */}
-      <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase sticky top-0 z-50 bg-foreground text-background">
+      <div className="sticky top-0 z-50">
+      <div className="text-center py-2.5 text-xs font-bold tracking-widest uppercase bg-foreground text-background">
         🔥 LAUNCH SALE — 44% OFF · FREE LOCAL SHIPPING
       </div>
 
@@ -148,6 +149,7 @@ const BodyLiftProPage = () => {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Hero Product Section */}
       <section id="buy-section" className="container mx-auto px-4 py-8 lg:py-16">

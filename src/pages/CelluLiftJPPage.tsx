@@ -138,7 +138,8 @@ const CelluLiftJPPage = () => {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* Sticky top bar */}
-      <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest sticky top-0 z-50 text-white">
+      <div className="sticky top-0 z-50">
+      <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest text-white">
         🔥 フラッシュセール — {SAVINGS_PCT}%OFF · 全国送料無料
       </div>
 
@@ -154,6 +155,7 @@ const CelluLiftJPPage = () => {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Hero Product Section */}
       <section id="buy-section" className="container mx-auto px-4 py-8 lg:py-16">

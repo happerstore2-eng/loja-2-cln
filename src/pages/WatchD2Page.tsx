@@ -143,6 +143,7 @@ const WatchD2Page = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <div className="sticky top-0 z-40">
       <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 py-2.5 overflow-hidden">
         <div className="campaign-marquee flex text-xs font-semibold uppercase whitespace-nowrap">
           {[0, 1].map((half) => (
@@ -168,6 +169,7 @@ const WatchD2Page = () => {
           </a>
         </div>
       </header>
+      </div>
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">

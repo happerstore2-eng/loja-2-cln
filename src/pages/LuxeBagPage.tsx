@@ -145,7 +145,8 @@ const LuxeBagPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Minimal white-label header */}
-      <header className="border-b border-border">
+      <div className="sticky top-0 z-40">
+      <header className="border-b border-border bg-background">
         <div className="container mx-auto px-4 lg:px-8 h-14 flex items-center justify-between">
           <Link to="#" className="bg-[#049006] text-white hover:bg-[#037504] font-display font-bold tracking-tight text-lg">LUXE&nbsp;BAG</Link>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -156,6 +157,7 @@ const LuxeBagPage = () => {
 
       <div className="bg-black text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
         ✨ Free Local Shipping · 30-Day Returns · Limited Stock
+      </div>
       </div>
 
       <section className="container mx-auto px-4 lg:px-8 py-6 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-12">
