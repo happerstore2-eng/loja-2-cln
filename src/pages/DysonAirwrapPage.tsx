@@ -144,7 +144,7 @@ const DysonAirwrapPage = () => {
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">DYSON · SPECIAL EDITION</p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Airwrap Co-anda2x™</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Multi-styler and dryer · Curly+Coily · Amber silk — 2025 edition, with Presentation case and Detangling comb.</p>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Multi-styler and dryer · Curly+Coily · Amber silk, with Presentation case and Detangling comb.</p>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">
