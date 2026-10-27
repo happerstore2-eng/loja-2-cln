@@ -43,7 +43,7 @@ const REVIEWS = [
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 
-const PRICE_USD = 459;
+const PRICE_USD = 379;
 
 
 const TEXT_REVIEWS = [
@@ -441,7 +441,7 @@ const Chanel25MiniPage = () => {
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div className="hidden sm:block">
-              <p className="text-xs font-semibold">CHANEL 25 Bag</p>
+              <p className="text-xs font-semibold">CHANEL 25 Mini Bag</p>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
             </div>
             <ProductPurchaseButton
