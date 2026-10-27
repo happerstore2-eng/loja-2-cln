@@ -53,6 +53,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/earrings-kit", label: "Chanel + Gucci Earrings Kit" },
   { path: "/jbl-boombox", label: "JBL Boombox 4 (Landing)" },
   { path: "/watch-d2", label: "Watch D2 (Landing)" },
+  { path: "/dyson-airwrap", label: "Dyson Airwrap Co-anda2x (Landing · UK £129)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },

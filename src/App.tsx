@@ -85,6 +85,7 @@ import ShopProductPage from "@/pages/ShopProductPage.tsx";
 import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
 import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
 import WatchD2Page from "@/pages/WatchD2Page.tsx";
+import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
@@ -180,6 +181,7 @@ const AppContent = () => {
         <Route path="/earrings-kit" element={<EarringsKitPage />} />
         <Route path="/jbl-boombox" element={<JblBoomboxPage />} />
         <Route path="/watch-d2" element={<WatchD2Page />} />
+        <Route path="/dyson-airwrap" element={<DysonAirwrapPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />

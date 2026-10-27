@@ -11,7 +11,7 @@ import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
 /** Owner requirement: female customer photos only. */
 const TRUST_AVATARS = [avatar1, avatar3, avatar5];
 
-function PurchaseBenefits() {
+function PurchaseBenefits({ trustLine = "who ordered their bag here and wear theirs every day." }: { trustLine?: string }) {
   const country = useShippingCountryCode();
   const [today, setToday] = useState(() => new Date());
   useEffect(() => {
@@ -60,7 +60,7 @@ function PurchaseBenefits() {
             </span>
           </div>
           <p className="mt-1 text-xs leading-snug text-trust-foreground/70">
-            who ordered their bag here and wear theirs every day.
+            {trustLine}
           </p>
         </div>
       </div>
@@ -69,11 +69,11 @@ function PurchaseBenefits() {
 }
 
 /** Main product CTA shows benefits; secondary/sticky CTAs only pulse. */
-export function ProductPurchaseButton({ showBenefits = false, className, ...props }: ButtonProps & { showBenefits?: boolean }) {
+export function ProductPurchaseButton({ showBenefits = false, trustLine, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string }) {
   return (
     <>
       <Button {...props} className={cn("product-purchase-cta h-auto whitespace-normal font-sans", className)} />
-      {showBenefits && <PurchaseBenefits />}
+      {showBenefits && <PurchaseBenefits trustLine={trustLine} />}
     </>
   );
 }
