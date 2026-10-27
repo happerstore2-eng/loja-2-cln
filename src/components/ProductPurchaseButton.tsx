@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { Heart, Star, Truck } from "lucide-react";
+import { Star, Truck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { productDispatchDate } from "@/lib/productDispatch";
 import { cn } from "@/lib/utils";
 import avatar1 from "@/assets/trust-avatars/avatar-1.jpg";
-import avatar2 from "@/assets/trust-avatars/avatar-2.jpg";
 import avatar3 from "@/assets/trust-avatars/avatar-3.jpg";
-import avatar4 from "@/assets/trust-avatars/avatar-4.jpg";
+import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
 
-const TRUST_AVATARS = [avatar1, avatar2, avatar3, avatar4];
+/** Owner requirement: female customer photos only. */
+const TRUST_AVATARS = [avatar1, avatar3, avatar5];
 
 function PurchaseBenefits() {
   const country = useShippingCountryCode();
@@ -33,11 +33,8 @@ function PurchaseBenefits() {
           Local Shipping{country ? ` · ${country}` : ""}
         </span>
       </div>
-      <div className="flex items-center justify-center gap-2 rounded-xl bg-offer-soft px-3 py-3 text-sm font-semibold text-offer-foreground">
-        <Heart className="h-4 w-4 shrink-0" /> Satisfied customers
-      </div>
-      <div className="flex items-center justify-center gap-2 pt-1">
-        <div className="flex items-center">
+      <div className="flex items-center gap-3 rounded-2xl bg-trust-soft px-3 py-3 text-left">
+        <div className="flex shrink-0 items-center">
           {TRUST_AVATARS.map((src, i) => (
             <img
               key={src}
@@ -46,16 +43,26 @@ function PurchaseBenefits() {
               loading="lazy"
               width={56}
               height={56}
-              className={cn("h-7 w-7 rounded-full border-2 border-background object-cover", i > 0 && "-ml-2")}
+              className={cn(
+                "h-9 w-9 rounded-full border-2 border-background object-cover",
+                i > 0 && "-ml-3",
+              )}
             />
           ))}
         </div>
-        <div className="flex items-center gap-1">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-          ))}
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-sm font-bold leading-tight text-trust-foreground">Trusted by 100K+ women</p>
+            <span className="flex items-center gap-0.5">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-3 w-3 fill-amber-500 text-amber-500" />
+              ))}
+            </span>
+          </div>
+          <p className="mt-1 text-xs leading-snug text-trust-foreground/70">
+            who ordered their bag here and wear theirs every day.
+          </p>
         </div>
-        <span className="text-xs font-semibold text-foreground">Trusted by 100k+ customers</span>
       </div>
     </div>
   );

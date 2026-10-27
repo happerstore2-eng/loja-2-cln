@@ -48,6 +48,9 @@
     --offer-soft: 162 45% 95%;
     --offer-foreground: 166 65% 19%;
 
+    --trust-soft: 350 67% 97%;
+    --trust-foreground: 330 32% 10%;
+
     --campaign: 0 0% 9%;
     --campaign-foreground: 0 0% 100%;
     --campaign-accent: 0 0% 0%;

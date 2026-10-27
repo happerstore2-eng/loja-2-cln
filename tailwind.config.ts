@@ -24,6 +24,10 @@ export default {
           soft: "hsl(var(--offer-soft))",
           foreground: "hsl(var(--offer-foreground))",
         },
+        trust: {
+          soft: "hsl(var(--trust-soft))",
+          foreground: "hsl(var(--trust-foreground))",
+        },
         campaign: {
           DEFAULT: "hsl(var(--campaign))",
           foreground: "hsl(var(--campaign-foreground))",
