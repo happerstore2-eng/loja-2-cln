@@ -43,7 +43,7 @@ const REVIEWS = [
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 
-const PRICE_USD = 449;
+const PRICE_USD = 389;
 
 
 const TEXT_REVIEWS = [

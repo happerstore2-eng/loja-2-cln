@@ -53,7 +53,7 @@ const SHOPIFY_MARKETS: Record<string, { currency: string; rate: number }> = {
 
 // Product prices sold on the site (USD, from PRICE_USD constants).
 const CATALOG_USD = [
-  { key: 'chanel-25-mini', usd: 449 },
+  { key: 'chanel-25-mini', usd: 389 },
   { key: 'lv-neverfull-gm', usd: 330 },
   { key: 'lv-neverfull-mm', usd: 400 },
   { key: 'lv-boulogne', usd: 310 },
