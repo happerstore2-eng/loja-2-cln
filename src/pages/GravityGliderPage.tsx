@@ -6,7 +6,7 @@ import { FreeLocalShipping, LocalShippingLabel } from '@/components/LocalShippin
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import logoWhite from '@/assets/logo-white.png';
 import { GLIDER_COLORS, GLIDER_OFFERS, GLIDER_BATTERY_PRICE, gliderOfferKey, gliderCheckoutLines, type GliderColor, type GliderPack } from '@/lib/gravityGliderOffers';
-import { getActiveLuxuryConfig, rotateVariantId, resolveCheckoutLocale } from '@/lib/luxuryCheckout';
+import { getActiveLuxuryConfig, rotateVariantId } from '@/lib/luxuryCheckout';
 import { useLocaleStore } from '@/stores/localeStore';
 import { currencies, formatPrice } from '@/lib/currency';
 import { productDispatchDate } from '@/lib/productDispatch';
@@ -37,7 +37,6 @@ export default function GravityGliderPage() {
   const [faq, setFaq] = useState<number | null>(null);
   const [sticky, setSticky] = useState(false);
   const currency = useLocaleStore((s) => s.currency);
-  const country = useLocaleStore((s) => s.country);
   const ratesVersion = useLocaleStore((s) => s.ratesVersion);
   void ratesVersion;
   // Offer prices are set in GBP; convert from pounds into the visitor's currency.
