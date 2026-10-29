@@ -176,7 +176,7 @@ const Chanel25MiniCartPage = () => {
             className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting..." : "Checkout Now"}
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -281,7 +281,7 @@ const Chanel25MiniCartPage = () => {
             className=" disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting..." : "Checkout Now"}
+            {redirecting ? "Redirecting..." : "Secure Checkout"}
           </ProductPurchaseButton>
         </div>
       </section>

@@ -124,7 +124,7 @@ const DysonAirwrapPage = () => {
     ? "Redirecting to checkout"
     : checkoutReady === false
       ? "Checkout Unavailable"
-      : "Checkout Now";
+      : "Secure Checkout";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -406,7 +406,7 @@ const DysonAirwrapPage = () => {
               className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {redirecting ? "Redirecting" : checkoutReady === false ? "Checkout Unavailable" : "Checkout Now"}
+              {redirecting ? "Redirecting" : checkoutReady === false ? "Checkout Unavailable" : "Secure Checkout"}
             </ProductPurchaseButton>
           </div>
         </div>
