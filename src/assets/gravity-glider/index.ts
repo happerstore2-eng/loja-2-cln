@@ -1,0 +1,18 @@
+import main from './gallery-0.webp.asset.json';
+import blueFlight from './gallery-1.webp.asset.json';
+import yellowFlight from './gallery-2.webp.asset.json';
+import box from './gallery-3.png.asset.json';
+import blue from './gallery-4.webp.asset.json';
+import red from './gallery-5.webp.asset.json';
+import yellow from './gallery-6.webp.asset.json';
+import hand from './hand-glider.png.asset.json';
+import orbb from './fly-orbb.jpg.asset.json';
+import sonja from './review-sonja.webp.asset.json';
+import campbell from './review-campbell.webp.asset.json';
+import alex from './review-alex.webp.asset.json';
+import ian from './review-ian.webp.asset.json';
+import crash from './flight-0.mp4.asset.json';
+import park from './flight-1.mp4.asset.json';
+import family from './flight-2.mp4.asset.json';
+export const gliderGallery = [main.url, blueFlight.url, yellowFlight.url, box.url, blue.url, red.url, yellow.url];
+export const gliderAssets = { hand: hand.url, orbb: orbb.url, reviews: [sonja.url, campbell.url, alex.url, ian.url], videos: [crash.url, park.url, family.url] };

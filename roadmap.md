@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Criar /gravity-glider isolada no estilo da referência, com galeria, kits, cores, brindes e bateria adicional.
-- [ ] Registrar produtos e kits de Gravity Glider em Checkouts e testar preços, brindes e seleção sem substituição.
-- [ ] Vincular variantes reais Gravity Glider para liberar pagamentos — depende do acesso à loja ou IDs reais.
+- [x] Criar /gravity-glider isolada no estilo da referência, com galeria, kits, cores, brindes e bateria adicional.
+- [x] Registrar produtos e kits de Gravity Glider somente em Checkouts para o proprietário vincular IDs; testar preços, brindes e seleção sem substituição. Não criar produtos na Shopify.
+- [ ] Vincular variantes reais Gravity Glider para liberar pagamentos — proprietário vinculará IDs reais dos kits por combinação de cores e da bateria em Checkouts; pagamento real ainda não verificável sem esses IDs.
 
 - [x] Aplicar envio em dois dias, frete local geolocalizado e clientes satisfeitos abaixo da compra, com pulsação verde discreta em todas as páginas de produtos.
 
