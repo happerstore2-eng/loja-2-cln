@@ -66,12 +66,13 @@ export default function GravityGliderPage() {
       const lines = gliderCheckoutLines(cfg, pack, colors, battery);
       if (!lines) throw new Error('This colour combination is not currently available for checkout.');
       const ids = lines.map((line) => rotateVariantId(line.rawId));
+      const qtys = lines.map((line) => line.qty);
       if (ids.some((id) => !id)) throw new Error('Checkout is currently unavailable.');
       const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (!domain || domain.includes('/')) throw new Error('Checkout is currently unavailable.');
       const locale = resolveCheckoutLocale(country, currency);
       const params = new URLSearchParams({ currency: locale.currency, country: locale.country, 'checkout[shipping_address][country_code]': locale.country });
-      navigateSameTab(`https://${domain}/cart/${ids.map((id) => `${id}:1`).join(',')}?checkout&${params}`);
+      navigateSameTab(`https://${domain}/cart/${ids.map((id, i) => `${id}:${qtys[i]}`).join(',')}?checkout&${params}`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Please try again.'); } finally { setBusy(false); }
   };
   const cta = busy ? 'Preparing checkout…' : ready ? 'SECURE CHECKOUT' : 'Checkout Unavailable';

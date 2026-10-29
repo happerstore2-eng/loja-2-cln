@@ -1,33 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { GLIDER_CHECKOUT_PRODUCTS, GLIDER_OFFERS, gliderOfferKey, gliderCheckoutLines } from '@/lib/gravityGliderOffers';
+import { GLIDER_CHECKOUT_PRODUCTS, GLIDER_OFFERS, gliderCheckoutLines } from '@/lib/gravityGliderOffers';
 
-describe('Gravity Glider approved offers', () => {
+const all = { 'gravity-glider-blue': '1', 'gravity-glider-red': '2', 'gravity-glider-yellow': '3', 'gravity-glider-hand-glider': '4', 'gravity-glider-fly-orbb': '5', 'gravity-glider-battery': '6' };
+describe('Gravity Glider offers', () => {
   it.each([[1, 59.99, 59.99], [2, 107.98, 53.99], [3, 143.97, 47.99]] as const)('prices pack %i correctly', (pack, total, each) => {
     expect(GLIDER_OFFERS[pack].total).toBe(total);
     expect(GLIDER_OFFERS[pack].each).toBe(each);
   });
-  it.each([[1, 1, false], [2, 1, true], [3, 3, true]] as const)('includes the approved gifts for pack %i', (pack, hands, orb) => {
-    expect(GLIDER_OFFERS[pack].handGliders).toBe(hands);
-    expect(GLIDER_OFFERS[pack].flyOrbb).toBe(orb);
+  it('registers only one variant per colour', () => {
+    expect(GLIDER_CHECKOUT_PRODUCTS.map((p) => p.key).filter((k) => /blue|red|yellow/.test(k))).toEqual(['gravity-glider-blue', 'gravity-glider-red', 'gravity-glider-yellow']);
   });
-  it('registers every mixed-color offer exactly once', () => {
-    const packs = GLIDER_CHECKOUT_PRODUCTS.filter((p) => p.key.includes('pack-'));
-    expect(packs).toHaveLength(19);
-    expect(new Set(packs.map((p) => p.key)).size).toBe(19);
-    expect(gliderOfferKey(3, ['yellow', 'blue', 'red'])).toBe('gravity-glider-3pack-blue-red-yellow');
-  });
-  it('uses one bundle line and one optional battery line, never full-price single units', () => {
-    expect(gliderCheckoutLines({ id: 'active', variants: { 'gravity-glider-2pack-blue-red': '123', 'gravity-glider-battery': '456' } }, 2, ['red', 'blue'], true)).toEqual([
-      { key: 'gravity-glider-2pack-blue-red', rawId: '123', qty: 1 }, { key: 'gravity-glider-battery', rawId: '456', qty: 1 },
+  it('combines colours with quantities, gifts and battery in one checkout', () => {
+    expect(gliderCheckoutLines({ id: 'a', variants: all }, 3, ['red', 'blue', 'red'], true)).toEqual([
+      { key: 'gravity-glider-blue', rawId: '1', qty: 1 }, { key: 'gravity-glider-red', rawId: '2', qty: 2 },
+      { key: 'gravity-glider-hand-glider', rawId: '4', qty: 3 }, { key: 'gravity-glider-fly-orbb', rawId: '5', qty: 1 }, { key: 'gravity-glider-battery', rawId: '6', qty: 1 },
     ]);
   });
-  it('blocks when the exact mixed-color bundle is absent', () => {
-    expect(gliderCheckoutLines({ id: 'active', variants: { 'gravity-glider-1pack-blue': '123' } }, 2, ['blue', 'red'], false)).toBeNull();
+  it('1 pack has hand glider but no Fly Orbb', () => {
+    expect(gliderCheckoutLines({ id: 'a', variants: all }, 1, ['yellow'], false)?.map((l) => l.key)).toEqual(['gravity-glider-yellow', 'gravity-glider-hand-glider']);
   });
-  it('never silently drops a selected battery', () => {
-    expect(gliderCheckoutLines({ id: 'active', variants: { 'gravity-glider-1pack-blue': '123' } }, 1, ['blue'], true)).toBeNull();
+  it('blocks when a selected colour has no ID', () => {
+    expect(gliderCheckoutLines({ id: 'a', variants: { ...all, 'gravity-glider-red': '' } }, 2, ['blue', 'red'], false)).toBeNull();
   });
-  it('rejects fallback checkout configuration', () => {
-    expect(gliderCheckoutLines({ id: 'fallback', variants: { 'gravity-glider-1pack-blue': '123' } }, 1, ['blue'], false)).toBeNull();
+  it('rejects fallback configuration', () => {
+    expect(gliderCheckoutLines({ id: 'fallback', variants: all }, 1, ['blue'], false)).toBeNull();
   });
 });
