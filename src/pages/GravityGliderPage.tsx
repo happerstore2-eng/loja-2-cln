@@ -6,9 +6,9 @@ import { FreeLocalShipping, LocalShippingLabel } from '@/components/LocalShippin
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import logoWhite from '@/assets/logo-white.png';
 import { GLIDER_COLORS, GLIDER_OFFERS, GLIDER_BATTERY_PRICE, gliderOfferKey, gliderCheckoutLines, type GliderColor, type GliderPack } from '@/lib/gravityGliderOffers';
-import { getActiveLuxuryConfig, rotateVariantId, resolveCheckoutLocale } from '@/lib/luxuryCheckout';
+import { getActiveLuxuryConfig, rotateVariantId } from '@/lib/luxuryCheckout';
 import { useLocaleStore } from '@/stores/localeStore';
-import { formatPrice } from '@/lib/currency';
+import { currencies, formatPrice } from '@/lib/currency';
 import { productDispatchDate } from '@/lib/productDispatch';
 import { navigateSameTab } from '@/lib/navigateSameTab';
 
@@ -37,10 +37,10 @@ export default function GravityGliderPage() {
   const [faq, setFaq] = useState<number | null>(null);
   const [sticky, setSticky] = useState(false);
   const currency = useLocaleStore((s) => s.currency);
-  const country = useLocaleStore((s) => s.country);
   const ratesVersion = useLocaleStore((s) => s.ratesVersion);
   void ratesVersion;
-  const money = (value: number) => formatPrice(value, currency);
+  // Offer prices are set in GBP; convert from pounds into the visitor's currency.
+  const money = (value: number) => formatPrice(value / currencies.GBP.rate, currency);
   const offer = GLIDER_OFFERS[pack];
   const total = Math.round((offer.total + (battery ? GLIDER_BATTERY_PRICE : 0)) * 100) / 100;
   const ready = config ? !!gliderCheckoutLines(config, pack, colors, battery) : false;
@@ -70,8 +70,8 @@ export default function GravityGliderPage() {
       if (ids.some((id) => !id)) throw new Error('Checkout is currently unavailable.');
       const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (!domain || domain.includes('/')) throw new Error('Checkout is currently unavailable.');
-      const locale = resolveCheckoutLocale(country, currency);
-      const params = new URLSearchParams({ currency: locale.currency, country: locale.country, 'checkout[shipping_address][country_code]': locale.country });
+      // Prices are in GBP: force the UK market so the checkout charges pounds.
+      const params = new URLSearchParams({ currency: 'GBP', country: 'GB', 'checkout[shipping_address][country_code]': 'GB' });
       navigateSameTab(`https://${domain}/cart/${ids.map((id, i) => `${id}:${qtys[i]}`).join(',')}?checkout&${params}`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Please try again.'); } finally { setBusy(false); }
   };
