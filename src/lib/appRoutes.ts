@@ -78,6 +78,7 @@ import EarringsKitPage from "@/pages/EarringsKitPage.tsx";
 import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
 import WatchD2Page from "@/pages/WatchD2Page.tsx";
 import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
+import GravityGliderPage from "@/pages/GravityGliderPage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -124,6 +125,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/jbl-boombox": JblBoomboxPage,
   "/watch-d2": WatchD2Page,
   "/dyson-airwrap": DysonAirwrapPage,
+  "/gravity-glider": GravityGliderPage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,
