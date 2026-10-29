@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { checkoutCurrencyForCountry } from './checkoutMarkets';
 import { useLocaleStore } from '@/stores/localeStore';
+import { GLIDER_CHECKOUT_PRODUCTS } from './gravityGliderOffers';
 
 /**
  * Country + currency the checkout must open with.
@@ -48,6 +49,7 @@ export const WATCH_D2_COLOR_PRODUCT_KEYS = {
 } as const;
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
+  ...GLIDER_CHECKOUT_PRODUCTS.map(({ key, label, price }) => ({ key, label: `${label} ($${price.toFixed(2)})` })),
   { key: 'lv-neverfull-gm', label: 'LV Neverfull GM' },
   { key: 'lv-neverfull-noir', label: 'LV Neverfull MM Noir' },
   { key: 'lv-boulogne', label: 'LV Monogram Boulogne' },

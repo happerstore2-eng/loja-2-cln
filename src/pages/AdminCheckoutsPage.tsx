@@ -7,6 +7,8 @@ import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
+import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
+import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import jblBluePhoto from '@/assets/jbl/blue-1.jpg';
 import jblBlackPhoto from '@/assets/jbl/black-1.jpg';
@@ -32,6 +34,8 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
+  if (glider) return glider.accessory ? gliderAssets[glider.accessory] : gliderGallery[glider.imageIndex ?? 0];
   if (key === 'chanel-gucci-earrings-kit') return earringsKitPhoto.url;
   if (key === 'jbl-boombox-4') return jblBluePhoto;
   if (key === 'jbl-boombox-4-black') return jblBlackPhoto;
@@ -51,6 +55,8 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
+  if (glider) return glider.price;
   if (key === 'chanel-gucci-earrings-kit') return 99;
   if (['jbl-boombox-4', 'jbl-boombox-4-black', 'jbl-boombox-4-white'].includes(key)) return 189;
   if (key === 'watch-d2-black' || key === 'watch-d2-white') return 149;
