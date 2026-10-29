@@ -70,8 +70,8 @@
 .gravity-gifts strong { font-size: 12px; display: block; }
 .gravity-gifts small { font-size: 9px; color: hsl(var(--muted-foreground)); display: block; line-height: 1.4; }
 .gravity-gifts b { color: hsl(var(--offer)); }
-.gravity-page .gravity-cta { background: hsl(var(--sale)) !important; color: hsl(var(--sale-foreground)) !important; box-shadow: var(--gravity-shadow); border-radius: 10px; padding: 15px 16px; font-size: 14px; font-weight: 750; animation: none; }
-.gravity-page .gravity-cta:disabled { opacity: .65; }
+.gravity-page .gravity-cta { background: hsl(var(--checkout-soft)) !important; color: hsl(var(--checkout-soft-foreground)) !important; border-radius: 10px; padding: 15px 16px; font-size: 14px; font-weight: 750; }
+.gravity-page .gravity-cta:hover, .gravity-page .gravity-cta:active, .gravity-page .gravity-cta:disabled { background: hsl(var(--checkout-soft)) !important; opacity: 1; }
 .gravity-order-total { text-align: center; font-size: 12px; margin: 12px 0; color: hsl(var(--muted-foreground)); }
 .gravity-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gravity-benefits span { display: flex; align-items: center; gap: 7px; padding: 9px; background: hsl(var(--secondary)); border-radius: 6px; font-size: 11px; font-weight: 650; }

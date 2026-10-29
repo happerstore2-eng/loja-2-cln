@@ -31,7 +31,6 @@ export default function GravityGliderPage() {
   const [colors, setColors] = useState<GliderColor[]>(['blue', 'blue', 'blue']);
   const [gallery, setGallery] = useState(0);
   const [battery, setBattery] = useState(false);
-  const [config, setConfig] = useState<Awaited<ReturnType<typeof getActiveLuxuryConfig>> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [faq, setFaq] = useState<number | null>(null);
@@ -43,13 +42,7 @@ export default function GravityGliderPage() {
   const money = (value: number) => formatPrice(value / currencies.GBP.rate, currency);
   const offer = GLIDER_OFFERS[pack];
   const total = Math.round((offer.total + (battery ? GLIDER_BATTERY_PRICE : 0)) * 100) / 100;
-  const ready = config ? !!gliderCheckoutLines(config, pack, colors, battery) : false;
   const dispatch = productDispatchDate(new Date()).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  useEffect(() => {
-    let active = true;
-    getActiveLuxuryConfig().then((cfg) => { if (active) setConfig(cfg); }).catch(() => { if (active) setError('Checkout is currently unavailable.'); });
-    return () => { active = false; };
-  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSticky(!entry.isIntersecting && entry.boundingClientRect.top < 0));
     const buy = document.getElementById('glider-buy');
@@ -59,7 +52,7 @@ export default function GravityGliderPage() {
   const selectColor = (index: number, color: GliderColor) => setColors((old) => old.map((value, i) => i === index ? color : value));
   const choosePack = (value: GliderPack) => { setPack(value); document.getElementById('glider-buy')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const buy = async () => {
-    if (busy || !ready) return;
+    if (busy) return;
     setBusy(true); setError('');
     try {
       const cfg = await getActiveLuxuryConfig();
@@ -75,7 +68,7 @@ export default function GravityGliderPage() {
       navigateSameTab(`https://${domain}/cart/${ids.map((id, i) => `${id}:${qtys[i]}`).join(',')}?checkout&${params}`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Please try again.'); } finally { setBusy(false); }
   };
-  const cta = busy ? 'Preparing checkout…' : ready ? 'SECURE CHECKOUT' : 'Checkout Unavailable';
+  const cta = busy ? 'Preparing checkout…' : 'SECURE CHECKOUT';
   return <main className="gravity-page bg-background text-foreground min-h-screen pb-20">
     <header className="gravity-announcement"><strong>Free Hand Glider</strong><span> + </span><FreeLocalShipping /><span> with Every Order</span></header>
     <header className="bg-header text-header-foreground">
@@ -106,7 +99,7 @@ export default function GravityGliderPage() {
         </div>
         <label className="gravity-battery"><input type="checkbox" checked={battery} onChange={(e) => setBattery(e.target.checked)} /><span><strong>Add a spare battery</strong> · keep the adventure going</span><strong data-no-translate>+{money(GLIDER_BATTERY_PRICE)}</strong></label>
         <div className="gravity-gifts"><div><img src={gliderAssets.hand} alt="Hand Glider" /><div><strong>Hand Glider{pack === 3 ? ' × 3' : ''}</strong><small><del data-no-translate>{money(15.99)}</del> <b>FREE</b> · every pack</small></div></div><div><img src={gliderAssets.orbb} alt="The Fly Orbb" /><div><strong>The Fly Orbb</strong><small><del data-no-translate>{money(27.99)}</del> {offer.flyOrbb ? <b>FREE · in your pack</b> : 'Free with 2+ gliders'}</small></div></div></div>
-        <ProductPurchaseButton disabled={!ready || busy} onClick={buy} className="gravity-cta w-full"><Lock />{cta}</ProductPurchaseButton>
+        <ProductPurchaseButton disabled={busy} onClick={buy} className="gravity-cta w-full"><Lock />{cta}</ProductPurchaseButton>
         <p className="gravity-order-total" data-no-translate>{pack} Pack · Total <strong>{money(total)}</strong></p>
         {error && <p role="alert" className="text-destructive text-sm mt-2">{error}</p>}
         <div className="gravity-benefits"><span><Gift />Free Hand Glider</span><span><Truck /><LocalShippingLabel /></span><span><BatteryCharging />Rechargeable</span><span><Lock />Secure payment</span></div>
@@ -125,6 +118,6 @@ export default function GravityGliderPage() {
     <section className="gravity-section gravity-container gravity-faq"><div className="gravity-section-heading"><h2>Before you take off</h2></div>{faqs.map(([q, a], i) => <div key={q}><Button variant="ghost" className="gravity-faq-toggle" aria-expanded={faq === i} onClick={() => setFaq(faq === i ? null : i)}>{q}<ChevronDown className={faq === i ? 'rotate-180' : ''} /></Button>{faq === i && <p>{a}</p>}</div>)}</section>
     <section className="gravity-final"><Plane /><h2>Your first flight<br />is minutes away</h2><p>Choose your colours. Pick your pack. Let the adventure begin.</p><Button className="gravity-action" onClick={() => choosePack(pack)}>Choose my pack <Plane /></Button></section>
     <footer className="gravity-footer"><strong>GRAVITY GLIDER</strong><span>© {new Date().getFullYear()} Panthari. All rights reserved.</span></footer>
-    {sticky && <div className="gravity-sticky"><div data-no-translate><strong>{money(offer.each)} each</strong><small>{pack} Pack · {money(total)} total</small></div><ProductPurchaseButton disabled={!ready || busy} onClick={buy} className="gravity-cta"><Lock />{cta}</ProductPurchaseButton></div>}
+    {sticky && <div className="gravity-sticky"><div data-no-translate><strong>{money(offer.each)} each</strong><small>{pack} Pack · {money(total)} total</small></div><ProductPurchaseButton disabled={busy} onClick={buy} className="gravity-cta"><Lock />{cta}</ProductPurchaseButton></div>}
   </main>;
 }
