@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { FreeLocalShipping, LocalShippingLabel } from '@/components/LocalShippingLabel';
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
+import logoWhite from '@/assets/logo-white.png';
 import { GLIDER_COLORS, GLIDER_OFFERS, GLIDER_BATTERY_PRICE, gliderOfferKey, gliderCheckoutLines, type GliderColor, type GliderPack } from '@/lib/gravityGliderOffers';
 import { getActiveLuxuryConfig, rotateVariantId, resolveCheckoutLocale } from '@/lib/luxuryCheckout';
 import { useLocaleStore } from '@/stores/localeStore';
@@ -76,6 +77,13 @@ export default function GravityGliderPage() {
   const cta = busy ? 'Preparing checkout…' : ready ? 'SECURE CHECKOUT' : 'Checkout Unavailable';
   return <main className="gravity-page bg-background text-foreground min-h-screen pb-20">
     <header className="gravity-announcement"><strong>Free Hand Glider</strong><span> + </span><FreeLocalShipping /><span> with Every Order</span></header>
+    <header className="bg-header text-header-foreground">
+      <div className="container mx-auto px-4 py-4 flex items-center justify-center">
+        <a href="/" aria-label="Panthari home">
+          <img src={logoWhite} alt="Panthari" className="h-10 w-auto object-contain max-w-[220px]" />
+        </a>
+      </div>
+    </header>
     <section id="glider-buy" className="gravity-buy gravity-container">
       <div className="gravity-gallery">
         <div className="gravity-main-image"><img src={gliderGallery[gallery]} alt={`Gravity Glider ${gallery === 0 ? 'three colour collection' : 'product view ' + (gallery + 1)}`} fetchPriority="high" /><span className="gravity-sale">Pack offers · Free gifts included</span></div>
