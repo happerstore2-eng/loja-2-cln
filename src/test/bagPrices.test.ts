@@ -31,11 +31,11 @@ describe('one-time handbag price increase', () => {
     }
   });
 
-  it('keeps Chanel 25 Mini and its kits unchanged at 389 USD', () => {
+  it('keeps Chanel 25 Mini and its kits unchanged at 289 USD', () => {
     const chanel = [...LUXURY_BAGS.filter(b => b.key.startsWith('chanel-25')),
       ...WHOP_BAGS.filter(b => b.catalogKey.startsWith('chanel-25'))];
     expect(chanel).toHaveLength(8);
-    for (const bag of chanel) expect(bag.price).toBe(389);
+    for (const bag of chanel) expect(bag.price).toBe(289);
     // Legacy white-label aliases retain their pre-existing exempt prices.
     expect(WHITE_BAGS.filter(b => b.checkoutKey.startsWith('chanel-25')).map(b => b.price)).toEqual([249, 249]);
   });
