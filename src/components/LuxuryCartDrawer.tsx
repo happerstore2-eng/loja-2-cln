@@ -346,7 +346,7 @@ export const LuxuryCartDrawer = () => {
               className="bg-checkout-soft text-checkout-soft-foreground hover:bg-checkout-soft/90 font-sans w-full h-12 rounded-full uppercase tracking-[0.15em] text-sm font-semibold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
-              Proceed to Checkout
+              Secure Checkout
             </Button>
 
             <TrustpilotStrip size="sm" />
