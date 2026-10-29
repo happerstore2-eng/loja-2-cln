@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Criar /gravity-glider isolada no estilo da referência, com galeria, kits, cores, brindes e bateria adicional.
+- [ ] Registrar produtos e kits de Gravity Glider em Checkouts e testar preços, brindes e seleção sem substituição.
+- [ ] Vincular variantes reais Gravity Glider para liberar pagamentos — depende do acesso à loja ou IDs reais.
+
 - [x] Aplicar envio em dois dias, frete local geolocalizado e clientes satisfeitos abaixo da compra, com pulsação verde discreta em todas as páginas de produtos.
 
 - [x] Ajustar apresentação das ofertas Smartwatch D2: each somente na opção 2, brindes lado a lado, cores e seleção claras, sem texto abaixo do título; aviso vermelho de 15 unidades em /watch-d2 e /ch-25.
