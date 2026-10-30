@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -84,7 +85,7 @@ export const WhopBagsCarousel = ({
               {bagDisplayName(b)}
             </p>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-sm font-semibold">{formatPrice(b.price, currency)}</span>
+              <span className="text-sm font-semibold">{formatProductMarketPrice(bagCheckoutKey(b), b.price, currency)}</span>
               <span className="text-xs text-neutral-400 line-through">{formatPrice(b.compare, currency)}</span>
             </div>
           </Link>

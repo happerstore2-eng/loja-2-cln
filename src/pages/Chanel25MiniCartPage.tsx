@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -103,8 +104,8 @@ const Chanel25MiniCartPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const priceLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency);
+  const totalLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency, qty);
 
   const handleBuy = async () => {
     setRedirecting(true);

@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from "@/lib/luxuryBagsCatalog";
@@ -73,7 +74,7 @@ export const YouMayAlsoLikeCarousel = ({
               {b.name}
             </p>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-sm font-semibold">{formatPrice(b.price, currency)}</span>
+              <span className="text-sm font-semibold">{formatProductMarketPrice(b.key, b.price, currency)}</span>
               <span className="text-xs text-neutral-400 line-through">{formatPrice(b.compare, currency)}</span>
             </div>
           </Link>

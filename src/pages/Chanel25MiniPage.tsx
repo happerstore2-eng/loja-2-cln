@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
@@ -72,6 +73,7 @@ const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
 // Currencies routed to the localized checkout (Canada, Europe, Oceania).
 // All other regions stay on the default USD checkout.
 const CHECKOUT_CURRENCIES: CurrencyCode[] = [
+  'GBP', // United Kingdom
   'CAD', // Canada
   'EUR', // Europe
   'AUD', 'NZD', // Oceania
@@ -132,8 +134,8 @@ const Chanel25MiniPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const priceLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency);
+  const totalLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency, qty);
 
   // This page always ships with the free CC earrings → use the KIT variant ids.
   const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;

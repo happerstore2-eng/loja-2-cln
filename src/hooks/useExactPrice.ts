@@ -1,3 +1,4 @@
+import { fixedProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from 'react';
 import { useLocaleStore } from '@/stores/localeStore';
 import { formatPrice, type CurrencyCode } from '@/lib/currency';
@@ -31,6 +32,16 @@ export function useExactPrices(
   }, [country]);
 
   void ratesVersion;
+
+  const fixed = fixedProductMarketPrice(productKey, currency);
+  if (fixed !== null) {
+    return {
+      price: formatPrice(fixed, currency, { alreadyConverted: true }),
+      compare: usdCompare ? formatPrice(usdCompare, currency) : undefined,
+      amount: fixed,
+      exact: false as const,
+    };
+  }
 
   const exact = productKey ? checkoutPriceForKey(productKey) : null;
   if (exact && exact.currency === currency && usdPrice > 0) {

@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Lock, Gift, ArrowRight, ShoppingBag } from "lucide-react";
@@ -101,7 +102,7 @@ const BagsCollectionPage = () => {
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
-                    <span className="font-medium">{fmt(b.price)}</span>
+                    <span className="font-medium">{formatProductMarketPrice(b.key, b.price, currency)}</span>
                     <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
                   </div>
                 </Link>
