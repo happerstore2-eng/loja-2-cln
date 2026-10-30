@@ -1,3 +1,4 @@
+import { CHANEL_25_UK_PRICE } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -22,7 +23,7 @@ import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Fixed price for this page (United Kingdom · GBP). */
-const PRICE_EUR = 229;
+const PRICE_EUR = CHANEL_25_UK_PRICE;
 const COMPARE_EUR = 6900;
 const CHECKOUT_KEY = "chanel-25-mini-uk-gbp";
 

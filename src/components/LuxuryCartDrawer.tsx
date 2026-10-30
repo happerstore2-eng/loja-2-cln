@@ -1,3 +1,4 @@
+import { formatProductMarketPrice, productMarketAmount } from "@/lib/productMarketPrices";
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -51,7 +52,7 @@ export const LuxuryCartDrawer = () => {
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
   const compareTotal = items.reduce((s, i) => s + i.compare * i.qty, 0);
   const savings = Math.max(0, compareTotal - subtotal);
-  const subtotalLocal = convertPrice(subtotal, currency);
+  const subtotalLocal = items.reduce((sum, item) => sum + productMarketAmount(item.key, item.price, currency, item.qty), 0);
   const compareTotalLocal = convertPrice(compareTotal, currency);
 
   const inCartKeys = new Set(items.map((i) => i.key));
@@ -191,7 +192,7 @@ export const LuxuryCartDrawer = () => {
                       </div>
 
                       <div className="flex items-baseline gap-2 mb-3 mt-1.5">
-                        <span className="text-sm font-semibold">{fmt(i.price)}</span>
+                        <span className="text-sm font-semibold">{formatProductMarketPrice(i.key, i.price, currency)}</span>
                         {i.compare > i.price && (
                           <span className="text-xs text-muted-foreground line-through">{fmt(i.compare)}</span>
                         )}
@@ -294,7 +295,7 @@ export const LuxuryCartDrawer = () => {
                       </div>
                       <p className="font-serif text-xs leading-tight line-clamp-2 min-h-[2rem]">{b.name}</p>
                       <div className="flex items-baseline gap-1.5 mt-1 mb-2">
-                        <span className="text-xs font-semibold">{fmt(b.price)}</span>
+                        <span className="text-xs font-semibold">{formatProductMarketPrice(b.key, b.price, currency)}</span>
                         <span className="text-[10px] text-muted-foreground line-through">{fmt(b.compare)}</span>
                       </div>
 

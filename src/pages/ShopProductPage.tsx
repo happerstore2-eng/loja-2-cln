@@ -1,3 +1,4 @@
+import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -128,8 +129,8 @@ export default function ShopProductPage() {
   }
 
   const images = product.images.length ? product.images : [""];
-  const priceLabel = fmt(product.price);
-  const totalLabel = fmt(product.price * qty);
+  const priceLabel = formatProductMarketPrice(product.handle, product.price, currency);
+  const totalLabel = formatProductMarketPrice(product.handle, product.price, currency, qty);
   const compareLabel =
     product.compare_at && product.compare_at > product.price ? fmt(product.compare_at) : null;
 
