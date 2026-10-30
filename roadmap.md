@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Fixar o preço exibido da Chanel 25 Mini no Reino Unido em £220, preservando a base de US$289 e os totais por quantidade.
+- [ ] Confirmar cobrança CH-25 de £220 na loja de checkout — depende de acesso administrativo à loja e preço de mercado britânico configurado.
+
 - [x] Criar /gravity-glider isolada no estilo da referência, com galeria, kits, cores, brindes e bateria adicional.
 - [x] Registrar produtos e kits de Gravity Glider somente em Checkouts para o proprietário vincular IDs; testar preços, brindes e seleção sem substituição. Não criar produtos na Shopify.
 - [ ] Vincular variantes reais Gravity Glider para liberar pagamentos — proprietário vinculará IDs reais dos kits por combinação de cores e da bateria em Checkouts; pagamento real ainda não verificável sem esses IDs.
