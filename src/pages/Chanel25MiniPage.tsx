@@ -1,7 +1,5 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
-import { ChanelCheckoutUpsells } from "@/components/ChanelCheckoutUpsells";
-import { chanelUpsellLines, configuredChanelLines } from "@/lib/chanelCheckoutUpsells";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
@@ -13,7 +11,7 @@ import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl, getActiveLuxuryConfig, configuredVariantId, resolveCheckoutLocale } from "@/lib/luxuryCheckout";
+import { buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { stockWarningFor } from "@/lib/bagStats";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
