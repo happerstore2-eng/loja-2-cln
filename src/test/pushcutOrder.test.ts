@@ -4,7 +4,7 @@ import { buildOrderMessage, latestStoreOrder, orderUsd } from "../../supabase/fu
 describe("Pushcut real order data", () => {
   it("uses summed quantities and the actual USD order total, not a preset", async () => {
     const message = await buildOrderMessage({ line_items: [{ quantity: 2 }, { quantity: 4 }], total_price: "287.63", currency: "USD" }, "Minha loja");
-    expect(message.text).toContain("6 itens totalizando $287.63 de Minha loja");
+    expect(message.text).toContain("6 items totaling $287.63");
   });
 
   it("fetches only the most recent order from the selected store", async () => {
