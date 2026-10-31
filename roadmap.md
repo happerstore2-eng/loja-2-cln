@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] /ch-25: upsells lado a lado com imagens enviadas e nome Luxury Mystery Box; preservar preços e seleção.
+- [x] Contabilidade: API real confirma 0 pedidos em 31/10 e 6 em 30/10 no GMT−3; não alterar cálculo correto. Adicionar teste da virada de data com horário real do último pedido.
+
 - [x] /ch-25: adicionar seleção em um clique de Luxury Surprise Gift ($199 → $49) e 2-Year Warranty ($49) abaixo da compra, registrar opções em Checkouts; 13 testes passaram e compra conjunta verificada no navegador com IDs de teste.
 - [ ] /ch-25 upsells: vincular IDs reais e confirmar cobrança dos dois adicionais a $49 na loja — depende dos IDs e preços cadastrados pelo proprietário em Checkouts; pagamento real não foi verificado.
 
