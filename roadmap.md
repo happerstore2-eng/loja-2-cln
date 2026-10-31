@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Pushcut: substituir dados fixos do teste pelo último pedido real da loja, compartilhar cálculo de quantidade/total com notificações automáticas e validar.
+- [x] Pushcut: substituir dados fixos do teste pelo último pedido real da loja, compartilhar cálculo de quantidade/total com notificações automáticas; cinco testes passaram e funções atualizadas.
+- [ ] Pushcut: confirmar recebimento real no app — depende de um teste autorizado no painel protegido da loja; envio real não foi executado nesta sessão.
 
 - [x] Fixar o preço exibido da Chanel 25 Mini no Reino Unido em £220, preservando a base de US$289 e os totais por quantidade.
 - [ ] Confirmar cobrança CH-25 de £220 na loja de checkout — depende de acesso administrativo à loja e preço de mercado britânico configurado.
