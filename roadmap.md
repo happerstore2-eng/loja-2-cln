@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Contabilidade: editar e salvar custo unitário diretamente ao lado dos produtos no ranking; salvamento real e persistência após recarregar confirmados sem alterar o valor existente.
+
 - [x] /ch-25: upsells lado a lado com imagens enviadas e nome Luxury Mystery Box; preservar preços e seleção.
 - [x] Contabilidade: API real confirma 0 pedidos em 31/10 e 6 em 30/10 no GMT−3; não alterar cálculo correto. Adicionar teste da virada de data com horário real do último pedido.
 
