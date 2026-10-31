@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] /ch-25: adicionar seleção em um clique de Luxury Surprise Gift ($199 → $49) e 2-Year Warranty ($49) abaixo da compra, registrar IDs em Checkouts e testar compra conjunta.
+
 - [x] Pushcut: substituir dados fixos do teste pelo último pedido real da loja, compartilhar cálculo de quantidade/total com notificações automáticas; cinco testes passaram e funções atualizadas.
 - [ ] Pushcut: confirmar recebimento real no app — depende de um teste autorizado no painel protegido da loja; envio real não foi executado nesta sessão.
 

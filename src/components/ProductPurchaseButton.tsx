@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Star, Truck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
@@ -69,10 +69,11 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
 }
 
 /** Main product CTA shows benefits; secondary/sticky CTAs only pulse. */
-export function ProductPurchaseButton({ showBenefits = false, trustLine, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string }) {
+export function ProductPurchaseButton({ showBenefits = false, trustLine, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; belowButton?: ReactNode }) {
   return (
     <>
       <Button {...props} className={cn("product-purchase-cta h-auto whitespace-normal font-sans", className)} />
+      {belowButton}
       {showBenefits && <PurchaseBenefits trustLine={trustLine} />}
     </>
   );
