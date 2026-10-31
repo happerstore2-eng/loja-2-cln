@@ -37,8 +37,8 @@ export async function orderUsd(order: PushcutOrder, request: typeof fetch = fetc
 export function buildMessage(items: number, usd: number, name: string) {
   if (!Number.isFinite(usd)) throw new Error("Valor do pedido inválido.");
   return {
-    title: "Nova Venda",
-    text: `Você tem um novo pedido de ${items} ${items === 1 ? "item" : "itens"} totalizando $${usd.toFixed(2)} de ${name}.`,
+    title: "New order",
+    text: `[${name}] You have a new order for ${items} ${items === 1 ? "item" : "items"} totaling $${usd.toFixed(2)}.`,
   };
 }
 
