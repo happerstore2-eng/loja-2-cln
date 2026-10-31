@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { CHANEL_CHECKOUT_UPSELLS, chanelUpsellLines, configuredChanelLines } from '../lib/chanelCheckoutUpsells';
 
 describe('Chanel optional add-ons', () => {
-  it('prices the luxury surprise gift at $49 instead of $199', () => {
-    expect(CHANEL_CHECKOUT_UPSELLS[0].price).toBe(49);
-    expect(CHANEL_CHECKOUT_UPSELLS[0].compareAt).toBe(199);
+  it('prices the luxury mystery bag at $99 instead of $299', () => {
+    expect(CHANEL_CHECKOUT_UPSELLS[0].price).toBe(99);
+    expect(CHANEL_CHECKOUT_UPSELLS[0].compareAt).toBe(299);
   });
   it('prices the two-year warranty at $49', () => {
     expect(CHANEL_CHECKOUT_UPSELLS[1].price).toBe(49);
