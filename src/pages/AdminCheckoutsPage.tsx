@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
+import { CHANEL_CHECKOUT_UPSELLS } from '@/lib/chanelCheckoutUpsells';
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import jblBluePhoto from '@/assets/jbl/blue-1.jpg';
@@ -55,6 +56,8 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
+  if (chanelUpsell) return chanelUpsell.price;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.price;
   if (key === 'chanel-gucci-earrings-kit') return 99;
