@@ -3,7 +3,7 @@ import warranty from '@/assets/chanel-upsells/two-year-warranty.asset.json';
 
 export const CHANEL_CHECKOUT_UPSELLS = [
   { key: 'chanel-luxury-surprise-gift', title: 'Luxury Mystery Bag', description: 'Chanel, Louis Vuitton, Gucci & more. We select a surprise designer bag from the latest collection in stock.', price: 99, compareAt: 299, image: mysteryBox.url },
-  { key: 'chanel-two-year-warranty', title: '2-Year Warranty', description: '', price: 49, compareAt: null, image: warranty.url },
+  { key: 'chanel-two-year-warranty', title: '2-Year Warranty', description: 'Add two years of warranty for extra peace of mind with your new bag.', price: 49, compareAt: null, image: warranty.url },
 ] as const;
 
 export function chanelUpsellLines(selected: string[]) {
