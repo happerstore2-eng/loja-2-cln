@@ -1,7 +1,5 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
-import { ChanelCheckoutUpsells } from "@/components/ChanelCheckoutUpsells";
-import { chanelUpsellLines, configuredChanelLines } from "@/lib/chanelCheckoutUpsells";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
@@ -13,7 +11,7 @@ import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl, buildLuxuryMultiCheckoutUrl, getActiveLuxuryConfig, configuredVariantId, resolveCheckoutLocale } from "@/lib/luxuryCheckout";
+import { buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode } from "@/lib/currency";
 import { stockWarningFor } from "@/lib/bagStats";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -117,8 +115,6 @@ const Chanel25MiniPage = () => {
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
-  const [selectedUpsells, setSelectedUpsells] = useState<string[]>([]);
-  const toggleUpsell = (key: string) => setSelectedUpsells((selected) => selected.includes(key) ? selected.filter((item) => item !== key) : [...selected, key]);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const localeCurrency = useLocaleStore((s) => s.currency);
@@ -152,15 +148,6 @@ const Chanel25MiniPage = () => {
       // Always check out with the KIT variant (bag + free CC earrings), for every colorway.
       const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
       const items = keys.map((k) => ({ key: productKey(k), qty: 1 }));
-      if (selectedUpsells.length) {
-        const cfg = await getActiveLuxuryConfig();
-        const lines = configuredChanelLines([...items, ...chanelUpsellLines(selectedUpsells)], (key) => configuredVariantId(cfg, key));
-        const loc = resolveCheckoutLocale(localeCountry, useLocalized ? localeCurrency : undefined);
-        const domain = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        const params = new URLSearchParams({ currency: loc.currency, country: loc.country, 'checkout[shipping_address][country_code]': loc.country });
-        navigateSameTab(`https://${domain}/cart/${lines}?checkout&${params}`);
-        return;
-      }
       const url = await buildLuxuryMultiCheckoutUrl(
         items,
         useLocalized ? localeCurrency : undefined,
@@ -256,7 +243,6 @@ const Chanel25MiniPage = () => {
 
           {/* CTA */}
           <ProductPurchaseButton showBenefits
-            belowButton={<ChanelCheckoutUpsells selected={selectedUpsells} onToggle={toggleUpsell} />}
             onClick={handleBuy}
             disabled={redirecting}
             className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
