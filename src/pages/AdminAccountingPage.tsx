@@ -14,7 +14,7 @@ import {
 import {
   Loader2, RefreshCw, TrendingUp, TrendingDown, DollarSign, ShoppingBag, Target,
   Percent, Trash2, Plus, Store as StoreIcon, ArrowUpRight, ArrowDownRight,
-  Receipt, Megaphone, Activity, Calendar, ListOrdered,
+  Receipt, Megaphone, Activity, Calendar, ListOrdered, Save,
 } from "lucide-react";
 import AdAccountsPanel from "@/components/admin/AdAccountsPanel";
 
@@ -93,6 +93,7 @@ export default function AdminAccountingPage() {
   const [costForm, setCostForm] = useState({ product_id: "", product_title: "", cost: "" });
   const [adForm, setAdForm] = useState({ start_date: today, end_date: today, store_id: "", platform: "facebook", amount: "" });
   const [inlineCostEdits, setInlineCostEdits] = useState<Record<string, string>>({});
+  const [savingCosts, setSavingCosts] = useState<Record<string, boolean>>({});
 
   // Currency display toggle (USD source → optional BRL conversion)
   const [displayCurrency, setDisplayCurrency] = useState<"USD" | "BRL">(__displayCurrency);
@@ -165,12 +166,15 @@ export default function AdminAccountingPage() {
   const saveInlineCost = async (product_id: string, product_title: string) => {
     const val = inlineCostEdits[product_id];
     if (val == null || val === "") return;
+    if (!Number.isFinite(Number(val)) || Number(val) < 0) return toast.error("Informe um custo válido");
+    setSavingCosts((s) => ({ ...s, [product_id]: true }));
     try {
       await call(pwd, { action: "upsert_cost", product_id, product_title, cost: Number(val) });
       toast.success("Custo salvo");
       setInlineCostEdits((s) => { const n = { ...s }; delete n[product_id]; return n; });
-      refresh();
+      await refresh();
     } catch (e: any) { toast.error(e.message); }
+    finally { setSavingCosts((s) => ({ ...s, [product_id]: false })); }
   };
   const syncCostsFromOrders = async () => {
     if (!confirm("Buscar todos os produtos dos pedidos (últimos 90 dias) e adicionar à tabela de custos?")) return;
@@ -235,6 +239,29 @@ export default function AdminAccountingPage() {
   const series = summary?.series || [];
   const storesSum = summary?.stores || [];
   const topProducts = summary?.top_products || [];
+
+  const costEditor = (p: any) => {
+    if (!p.product_id) return <span className="text-xs text-muted-foreground">Sem ID de produto</span>;
+    const current = inlineCostEdits[p.product_id];
+    const stored = costs.find((c: any) => c.product_id === p.product_id);
+    const value = current ?? (stored ? Number(stored.cost).toFixed(2) : p.qty > 0 ? (p.cost / p.qty).toFixed(2) : "");
+    const saving = savingCosts[p.product_id] === true;
+    return (
+      <div className="flex shrink-0 items-center gap-1.5">
+        <div className="space-y-1">
+          <Label htmlFor={`rank-cost-${p.product_id}`} className="block text-[10px] text-muted-foreground">Custo unit. (USD)</Label>
+          <Input id={`rank-cost-${p.product_id}`} aria-label={`Custo unitário de ${p.title}`} type="number" min="0" step="0.01" inputMode="decimal"
+            value={value} disabled={saving} onChange={(e) => setInlineCostEdits((s) => ({ ...s, [p.product_id]: e.target.value }))}
+            onKeyDown={(e) => { if (e.key === "Enter") saveInlineCost(p.product_id, p.title); }}
+            placeholder="0.00" className="h-8 w-24 bg-background text-right text-xs font-mono" />
+        </div>
+        <Button variant="outline" size="icon" aria-label={`Salvar custo de ${p.title}`} title="Salvar custo" className="mt-4 h-8 w-8 text-primary"
+          disabled={saving || current == null || current === ""} onClick={() => saveInlineCost(p.product_id, p.title)}>
+          {saving ? <Loader2 className="animate-spin" /> : <Save />}
+        </Button>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen text-foreground">
@@ -404,13 +431,14 @@ export default function AdminAccountingPage() {
               <div className="space-y-2.5">
                 {topProducts.slice(0, 5).map((p: any, i: number) => (
                   <div key={p.product_id || p.title || i} className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-emerald-400 w-7">#{i + 1}</span>
+                    <span className="text-xs font-bold text-primary w-7 shrink-0">#{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <div className="text-xs truncate">{p.title || p.product_title || p.name}</div>
                       <div className="text-[11px] text-muted-foreground font-mono">
-                        {fmtBRL(p.revenue || 0)} ({p.units || p.quantity || 0})
+                        {fmtBRL(p.revenue || 0)} ({p.qty || p.units || p.quantity || 0})
                       </div>
                     </div>
+                    {costEditor(p)}
                   </div>
                 ))}
                 {topProducts.length === 0 && (
@@ -570,22 +598,7 @@ export default function AdminAccountingPage() {
                 ) },
                 { h: "Qtd", align: "right", cell: (p) => <span className="font-mono">{p.qty}</span> },
                 { h: "Faturamento", align: "right", cell: (p) => <span className="text-emerald-400 font-mono">{fmtBRL(p.revenue)}</span> },
-                { h: "Custo unit.", align: "right", cell: (p) => {
-                  if (!p.product_id) return <span className="text-zinc-600 text-xs">sem product_id</span>;
-                  const current = inlineCostEdits[p.product_id];
-                  const cur = current != null ? current : (p.qty > 0 ? (p.cost / p.qty).toFixed(2) : "");
-                  return (
-                    <div className="flex items-center gap-1 justify-end">
-                      <Input type="number" step="0.01" value={cur}
-                        onChange={(e) => setInlineCostEdits((s) => ({ ...s, [p.product_id]: e.target.value }))}
-                        placeholder="0.00" className="bg-black border-zinc-800 text-amber-300 h-7 w-20 text-xs font-mono text-right" />
-                      {current != null && current !== "" && (
-                        <button onClick={() => saveInlineCost(p.product_id, p.title)}
-                          className="text-emerald-400 hover:text-emerald-300 text-xs font-semibold px-1.5">✓</button>
-                      )}
-                    </div>
-                  );
-                } },
+                { h: "Custo unit.", align: "right", cell: costEditor },
                 { h: "Custo total", align: "right", cell: (p) => <span className="text-amber-400 font-mono">{fmtBRL(p.cost)}</span> },
                 { h: "Lucro", align: "right", cell: (p) => <span className={`font-mono ${p.profit >= 0 ? "text-emerald-400" : "text-rose-500"}`}>{fmtBRL(p.profit)}</span> },
               ]} />
