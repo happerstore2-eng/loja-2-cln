@@ -269,7 +269,7 @@ export default function AdminStoresPage() {
             {dbStores.map((s) => <PushcutRow key={s.id} store={s} onSaved={load} />)}
           </div>
           <p className="px-4 py-2 text-[10px] text-muted-foreground border-t">
-            Cole o link do webhook da notificação no app Pushcut. Mensagem: “Nova Venda — Você tem um novo pedido de 3 itens totalizando $485.94 de [nome]”. Só pedidos feitos depois de salvar o link são notificados.
+            Cole o link do webhook da notificação no app Pushcut. Cada notificação usa a quantidade real de itens, o total do pedido convertido para dólar e o nome da loja. O teste usa o último pedido dessa loja. Só pedidos feitos depois de salvar o link são notificados automaticamente.
           </p>
         </Card>
       )}

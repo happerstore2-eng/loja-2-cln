@@ -2,36 +2,11 @@
 // Triggered every minute by pg_cron. Amounts are always shown in USD.
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { buildOrderMessage } from "../_shared/pushcut-order.ts";
 
 const API_VERSION = "2024-10";
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-
-let ratesCache: { at: number; rates: Record<string, number> } | null = null;
-async function toUsd(amount: number, currency: string): Promise<number> {
-  if (!currency || currency === "USD") return amount;
-  if (!ratesCache || Date.now() - ratesCache.at > 3600_000) {
-    const r = await fetch("https://open.er-api.com/v6/latest/USD").then((x) => x.json()).catch(() => null);
-    if (r?.rates) ratesCache = { at: Date.now(), rates: r.rates };
-  }
-  const rate = ratesCache?.rates?.[currency];
-  return rate ? amount / rate : amount;
-}
-
-export function buildMessage(items: number, usd: number, name: string) {
-  return {
-    title: "Nova Venda",
-    text: `Você tem um novo pedido de ${items} ${items === 1 ? "item" : "itens"} totalizando $${usd.toFixed(2)} de ${name}.`,
-  };
-}
-
-async function orderUsd(o: any): Promise<number> {
-  const shop = o.current_total_price_set?.shop_money || o.total_price_set?.shop_money;
-  const pres = o.current_total_price_set?.presentment_money || o.total_price_set?.presentment_money;
-  if (shop?.currency_code === "USD") return Number(shop.amount);
-  if (pres?.currency_code === "USD") return Number(pres.amount);
-  return toUsd(Number(shop?.amount ?? o.total_price ?? 0), shop?.currency_code || o.currency);
-}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -54,8 +29,13 @@ Deno.serve(async (req) => {
       const key = `${s.id}:${o.id}`;
       const { error: dup } = await supabase.from("pushcut_sent").insert({ order_key: key });
       if (dup) continue; // already notified
-      const items = (o.line_items || []).reduce((n: number, li: any) => n + Number(li.quantity || 0), 0);
-      const msg = buildMessage(items, await orderUsd(o), s.pushcut_name || s.label);
+      let msg;
+      try {
+        msg = await buildOrderMessage(o, s.pushcut_name || s.label);
+      } catch {
+        await supabase.from("pushcut_sent").delete().eq("order_key", key);
+        continue;
+      }
       const r = await fetch(s.pushcut_url, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg),
       }).catch(() => null);
