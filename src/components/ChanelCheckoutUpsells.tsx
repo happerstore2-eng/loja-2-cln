@@ -23,6 +23,7 @@ export function ChanelCheckoutUpsells({ selected, onToggle }: { selected: string
                 {offer.compareAt && <del className="text-muted-foreground">{formatPrice(offer.compareAt, currency)}</del>}
                 <strong className="text-xs text-foreground">{formatPrice(offer.price, currency)}</strong>
               </span>
+              {offer.description && <span className="mt-1 block text-[10px] font-normal leading-3.5 text-muted-foreground">{offer.description}</span>}
             </span>
             <span className={cn('absolute right-1.5 top-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground', added && 'bg-checkout-soft text-primary-foreground border-checkout-soft')}>
               {added ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
