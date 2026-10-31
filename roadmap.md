@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Pushcut: substituir dados fixos do teste pelo último pedido real da loja, compartilhar cálculo de quantidade/total com notificações automáticas e validar.
+
 - [x] Fixar o preço exibido da Chanel 25 Mini no Reino Unido em £220, preservando a base de US$289 e os totais por quantidade.
 - [ ] Confirmar cobrança CH-25 de £220 na loja de checkout — depende de acesso administrativo à loja e preço de mercado britânico configurado.
 

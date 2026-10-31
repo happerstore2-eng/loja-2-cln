@@ -2,6 +2,7 @@
 // Protegido pela senha admin (CHECKOUT_ADMIN_PASSWORD) via header x-admin-password.
 import { corsHeaders as baseCors } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { buildOrderMessage, latestStoreOrder } from "../_shared/pushcut-order.ts";
 
 const corsHeaders = {
   ...baseCors,
@@ -127,8 +128,13 @@ Deno.serve(async (req) => {
       const { error } = await supabase.from("shopify_stores").update(update).eq("id", id);
       if (error) return json({ error: error.message }, 500);
       if (body.test && url) {
+        const { data: store, error: storeError } = await supabase.from("shopify_stores")
+          .select("domain,access_token,label").eq("id", id).single();
+        if (storeError || !store) return json({ error: "Loja não encontrada." }, 404);
+        const order = await latestStoreOrder(store.domain, store.access_token);
+        const message = await buildOrderMessage(order, name || store.label);
         const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ title: "Nova Venda", text: `Você tem um novo pedido de 3 itens totalizando $485.94 de ${name || "Loja"}.` }) });
+          body: JSON.stringify(message) });
         if (!r.ok) return json({ error: `Pushcut respondeu HTTP ${r.status}` }, 400);
       }
       return json({ ok: true });
