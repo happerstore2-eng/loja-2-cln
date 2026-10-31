@@ -1,6 +1,9 @@
+import mysteryBox from '@/assets/chanel-upsells/luxury-mystery-box.asset.json';
+import warranty from '@/assets/chanel-upsells/two-year-warranty.asset.json';
+
 export const CHANEL_CHECKOUT_UPSELLS = [
-  { key: 'chanel-luxury-surprise-gift', title: 'Luxury Surprise Gift', price: 49, compareAt: 199, icon: 'gift' },
-  { key: 'chanel-two-year-warranty', title: '2-Year Warranty', price: 49, compareAt: null, icon: 'shield' },
+  { key: 'chanel-luxury-surprise-gift', title: 'Luxury Mystery Box', price: 49, compareAt: 199, image: mysteryBox.url },
+  { key: 'chanel-two-year-warranty', title: '2-Year Warranty', price: 49, compareAt: null, image: warranty.url },
 ] as const;
 
 export function chanelUpsellLines(selected: string[]) {

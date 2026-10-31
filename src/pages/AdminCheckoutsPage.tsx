@@ -35,6 +35,8 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
+  if (chanelUpsell) return chanelUpsell.image;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.accessory ? gliderAssets[glider.accessory] : gliderGallery[glider.imageIndex ?? 0];
   if (key === 'chanel-gucci-earrings-kit') return earringsKitPhoto.url;
