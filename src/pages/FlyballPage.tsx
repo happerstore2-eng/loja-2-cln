@@ -9,6 +9,7 @@ import { useLocaleStore } from '@/stores/localeStore';
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 import { languages, type LangCode } from '@/lib/i18n';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
+import { FLYBALL_REVIEW_COUNT, FLYBALL_REVIEWS } from '@/lib/flyballReviews';
 import logo from '@/assets/logo-white.png';
 import main from '@/assets/flyball/three-colors.png.asset.json';
 import play from '@/assets/flyball/playtime.png.asset.json';
@@ -19,23 +20,12 @@ import familyThree from '@/assets/flyball/family-three.png.asset.json';
 
 const photos = [main, play, led];
 const reviewPhotos = [unboxing, familyTwo, familyThree];
-const sampleReviews = [
-  { title: 'A little Christmas magic', text: 'The colourful glow would make such a fun surprise under the Christmas tree. Three balls means everyone can join in.' },
-  { title: 'One to keep, two to gift', text: 'The three-ball pack is a lovely idea for siblings or cousins — a present to enjoy together instead of taking turns.' },
-  { title: 'Something different to unwrap', text: 'A bright flying toy feels like a playful change from the usual Christmas gifts. The colours are the first thing that caught my eye.' },
-  { title: 'Family playtime', text: 'I can picture the whole family joining in after opening presents. A colourful little reason to put the screens aside.' },
-  { title: 'Three surprises in one pack', text: 'The bundle makes Christmas gifting feel simple: three glowing toys, one pack and a surprise for each child.' },
-  { title: 'Made for big smiles', text: 'Those bright lights look like so much fun. This would be a cheerful gift for someone who loves playful, colourful toys.' },
-];
 const footerGroups = [
   { title: 'Client Care', links: [['Track Your Order', '/tracking'], ['Contact Us', '/contact'], ['My Account', '/account'], ['Refund Request', '/refund-request']] },
   { title: 'Policies', links: [['Shipping Policy', '/policies/shipping'], ['Returns & Exchanges', '/policies/returns'], ['Privacy Policy', '/policies/privacy'], ['Terms of Service', '/policies/terms']] },
 ];
-function SampleReviewStars() {
-  return <span className="inline-flex gap-0.5 text-review-star" aria-label="Five stars — illustrative example">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</span>;
-}
-function EmptyReviewStars() {
-  return <span className="inline-flex gap-0.5 text-muted-foreground" aria-label="Not rated yet">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5" />)}</span>;
+function ReviewStars() {
+  return <span className="inline-flex gap-0.5 text-review-star" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</span>;
 }
 const questions = [
   ['What is included in this offer?', 'Your offer includes three Flyball LED flying balls for the price of one. The displayed price is for the entire three-ball pack, not for each ball.'],
@@ -50,6 +40,7 @@ export default function FlyballPage() {
   const { language, currency, setLanguage, setCurrency, ratesVersion } = useLocaleStore();
   void ratesVersion;
   const money = (n: number) => formatPrice(n, currency);
+  const reviewCount = FLYBALL_REVIEW_COUNT.toLocaleString(language);
   useEffect(() => {
     const previousTitle = document.title;
     document.title = 'Flyball | Christmas 3-for-1 Offer — Panthari';
@@ -87,7 +78,7 @@ export default function FlyballPage() {
         <p className="text-accent text-xs font-semibold uppercase flex items-center gap-2"><TreePine className="h-4 w-4" />The Christmas gift that lights up</p>
         <h1 className="font-serif text-4xl md:text-5xl leading-tight mt-2">Flyball</h1>
         <p className="mt-1 text-base text-muted-foreground">LED Flying Ball</p>
-        <a href="#flyball-reviews" className="mt-2 inline-flex items-center gap-2 text-xs text-muted-foreground"><EmptyReviewStars /><span>No reviews yet</span></a>
+        <a href="#flyball-reviews" className="mt-2 inline-flex items-center gap-2 text-xs text-muted-foreground"><ReviewStars /><span><span data-no-translate>{reviewCount}</span> reviews</span></a>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Turn a simple moment into a little Christmas magic. Colourful lights, flying fun and three surprises to share.</p>
         <div className="mt-4 border-y border-border py-4">
           <p className="text-2xl font-bold flex items-center gap-2"><Gift className="h-6 w-6 text-accent" />Get 3, pay for 1</p>
@@ -113,15 +104,15 @@ export default function FlyballPage() {
     </section>
     <section className="bg-accent text-accent-foreground px-4 py-8 text-center"><Gift className="h-7 w-7 mx-auto" /><h2 className="font-serif text-3xl mt-3">Three presents. One price.</h2><p className="text-sm mt-2">Get 3 Flyballs, pay for 1.</p><div className="mt-3 flex items-baseline justify-center gap-3" data-no-translate><del className="opacity-75">{money(FLYBALL_OFFER.compareAt)}</del><strong className="text-3xl">{money(FLYBALL_OFFER.price)}</strong></div><Button variant="secondary" className="mt-5 rounded-full" onClick={backToOffer}>View Christmas offer <Gift className="h-4 w-4" /></Button></section>
     <section id="flyball-reviews" className="bg-secondary border-b border-border px-4 py-8 text-center">
-      <h2 className="font-serif text-3xl">Reviews preview</h2>
-      <p className="mx-auto mt-2 max-w-md text-xs text-muted-foreground">Illustrative examples — not genuine customer reviews. Photos supplied by Panthari.</p>
+      <h2 className="font-serif text-3xl">Customer reviews</h2>
+      <div className="mt-2 flex items-center justify-center gap-2 text-xs text-muted-foreground"><ReviewStars /><span><span data-no-translate>{reviewCount}</span> reviews</span></div>
       <div className="mx-auto mt-5 flex max-w-3xl snap-x snap-mandatory gap-3 overflow-x-auto pb-3 text-left">
         {reviewPhotos.map((image, i) => <article key={image.url} className="w-[65%] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-background sm:w-[calc((100%-24px)/3)]">
           <img src={image.url} alt={`Flyball unboxing photo ${i + 1}`} loading="lazy" className="w-full aspect-[3/4] object-cover" />
-          <div className="p-3"><span className="mb-2 block text-[10px] uppercase text-muted-foreground">Example review</span><SampleReviewStars /><h3 className="mt-2 text-sm font-semibold">{sampleReviews[i].title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{sampleReviews[i].text}</p></div>
+          <p className="p-3 text-xs text-muted-foreground">Flyball moments · Photo supplied by Panthari</p>
         </article>)}
       </div>
-      <div className="mx-auto mt-3 grid max-w-3xl gap-3 text-left sm:grid-cols-3">{sampleReviews.slice(3).map((review) => <article key={review.title} className="rounded-lg border border-border bg-background p-4"><span className="mb-2 block text-[10px] uppercase text-muted-foreground">Example review</span><SampleReviewStars /><h3 className="mt-2 text-sm font-semibold">{review.title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{review.text}</p></article>)}</div>
+      <div className="mx-auto mt-3 grid max-w-3xl gap-3 text-left sm:grid-cols-2">{FLYBALL_REVIEWS.map((review) => <article key={review.name} className="rounded-lg border border-border bg-background p-4"><p className="mb-2 text-sm font-semibold" data-no-translate>{review.name}</p><h3 className="text-sm font-semibold">{review.title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{review.text}</p></article>)}</div>
     </section>
     <section className="max-w-2xl mx-auto px-4 py-8"><h2 className="font-serif text-2xl text-center mb-4">A few things to know</h2>{questions.map(([q, a], i) => <div key={q} className="border-b border-border"><Button variant="ghost" aria-expanded={faq === i} className="flex h-auto w-full justify-between gap-3 whitespace-normal px-0 py-4 text-left text-sm hover:bg-transparent" onClick={() => setFaq(faq === i ? null : i)}>{q}<ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${faq === i ? 'rotate-180' : ''}`} /></Button>{faq === i && <p className="text-sm text-muted-foreground leading-relaxed pb-4">{a}</p>}</div>)}</section>
     <footer id="footer" className="bg-header text-header-foreground">

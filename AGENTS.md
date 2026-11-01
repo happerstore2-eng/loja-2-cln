@@ -1,6 +1,7 @@
 Register every new public page in `src/lib/routeMeta.ts`, `src/lib/appRoutes.ts`, and the explicit `src/App.tsx` route list; the app router and page-level cloak/pixel selectors currently use both registries.
 Keep Flyball's isolated offer in one shared module and register its three-ball bundle as one product in Checkouts; do not enable purchase until the real bundle and authenticated payment integration are available.
 Keep Flyball's footer product-neutral and separate from MaisonFooter because bag-specific merchandising and guarantees do not apply to the toy offer.
+Keep owner-supplied Flyball testimonials and review totals in flyballReviews, separate from photos, because photos must not be attributed to named customers without an explicit match.
 For products using the legacy luxury-cart checkout, only enable purchase after a real variant ID is present in the active checkout configuration; the cart resolves IDs at checkout and must not silently substitute another product.
 Keep campaign query strings on entry redirects solely for attribution; public product rendering must not depend on an unlock hook or secret parameter, so direct and campaign visits share the same content.
 Use a shared seasonal hero and semantic campaign tokens for the storefront campaign; presentation changes must preserve configured product prices, checkout behavior and gift eligibility.

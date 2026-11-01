@@ -3,7 +3,8 @@
 - [x] Flyball: seis avaliações ilustrativas com estrelas douradas e rodapé completo com logo, suporte e políticas; links e layout verificados no celular.
 
 - [x] Flyball: visual aproximado da ch-25, logo central e idioma/moeda abreviados no canto, três fotos no carrossel de reviews e benefícios abaixo da compra; verificado no celular sem sobreposição.
-- [ ] Flyball: preencher depoimentos/notas e escassez — depende de avaliações reais e quantidade de estoque informadas pelo proprietário.
+- [x] Flyball: substituir exemplos pelos 20 depoimentos enviados e total informado de 6.404 reviews, sem inventar nota média ou associar fotos a nomes.
+- [ ] Flyball: escassez — depende da quantidade de estoque informada pelo proprietário.
 
 - [x] Flyball: produto com foto/preço registrado em Checkouts e imagem enviada na seção de depoimentos, sem inventar avaliações.
 
