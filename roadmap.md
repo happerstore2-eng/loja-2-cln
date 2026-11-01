@@ -9,7 +9,8 @@
 - [x] Flyball: produto com foto/preço registrado em Checkouts e imagem enviada na seção de depoimentos, sem inventar avaliações.
 
 - [x] Criar /flyball isolada: Natal, segunda foto principal, três bolas por US$79 de US$199, idiomas/moedas locais e sem outros produtos.
-- [ ] Flyball: liberar pagamento do kit real de três bolas por US$79 — depende de reconectar a conta Shopify e cadastrar a variante real; compra não pode ser verificada sem isso.
+- [x] Flyball: botão ligado à variante real cadastrada; cartCreate confirmado com kit de três bolas por US$79 e abertura do checkout real.
+- [ ] Flyball: finalizar compra — checkout real informa SOLD OUT para a variante 67936619888925; proprietário precisa disponibilizar estoque na loja de pagamento. Nenhum pedido foi concluído.
 
 - [x] Contabilidade: editar e salvar custo unitário diretamente ao lado dos produtos no ranking; salvamento real e persistência após recarregar confirmados sem alterar o valor existente.
 
