@@ -87,6 +87,7 @@ import JblBoomboxPage from "@/pages/JblBoomboxPage.tsx";
 import WatchD2Page from "@/pages/WatchD2Page.tsx";
 import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import GravityGliderPage from "@/pages/GravityGliderPage.tsx";
+import FlyballPage from "@/pages/FlyballPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
@@ -184,6 +185,7 @@ const AppContent = () => {
         <Route path="/watch-d2" element={<WatchD2Page />} />
         <Route path="/dyson-airwrap" element={<DysonAirwrapPage />} />
         <Route path="/gravity-glider" element={<GravityGliderPage />} />
+        <Route path="/flyball" element={<FlyballPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />

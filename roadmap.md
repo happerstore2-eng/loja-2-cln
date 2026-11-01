@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Criar /flyball isolada: Natal, segunda foto principal, três bolas por US$79 de US$199, idiomas/moedas locais e sem outros produtos.
+- [ ] Flyball: liberar pagamento do kit real de três bolas por US$79 — depende de reconectar a conta Shopify e cadastrar a variante real; compra não pode ser verificada sem isso.
+
 - [x] Contabilidade: editar e salvar custo unitário diretamente ao lado dos produtos no ranking; salvamento real e persistência após recarregar confirmados sem alterar o valor existente.
 
 - [x] /ch-25: upsells lado a lado com imagens enviadas e nome Luxury Mystery Box; preservar preços e seleção.
