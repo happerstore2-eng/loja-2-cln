@@ -12,6 +12,7 @@ import logo from '@/assets/logo-white.png';
 import main from '@/assets/flyball/three-colors.png.asset.json';
 import play from '@/assets/flyball/playtime.png.asset.json';
 import led from '@/assets/flyball/led.png.asset.json';
+import unboxing from '@/assets/flyball/unboxing.png.asset.json';
 
 const photos = [main, play, led];
 const questions = [
@@ -89,6 +90,13 @@ export default function FlyballPage() {
       <img src={led.url} alt="Blue Flyball with colourful LED lights" loading="lazy" className="w-full aspect-square object-cover rounded-xl mt-5 max-w-md mx-auto" />
     </section>
     <section className="bg-accent text-accent-foreground px-4 py-8 text-center"><Gift className="h-7 w-7 mx-auto" /><h2 className="font-serif text-3xl mt-3">Three presents. One price.</h2><p className="text-sm mt-2">Get 3 Flyballs, pay for 1.</p><div className="mt-3 flex items-baseline justify-center gap-3" data-no-translate><del className="opacity-75">{money(FLYBALL_OFFER.compareAt)}</del><strong className="text-3xl">{money(FLYBALL_OFFER.price)}</strong></div><Button variant="secondary" className="mt-5 rounded-full" onClick={backToOffer}>View Christmas offer <Gift className="h-4 w-4" /></Button></section>
+    <section className="bg-secondary border-b border-border px-4 py-8 text-center">
+      <h2 className="font-serif text-3xl">Customer reviews</h2>
+      <figure className="mx-auto mt-5 max-w-sm overflow-hidden rounded-lg">
+        <img src={unboxing.url} alt="Children unboxing a blue Flyball together" loading="lazy" className="w-full aspect-[3/4] object-cover" />
+      </figure>
+      <p className="mt-4 text-sm text-muted-foreground">No reviews yet.</p>
+    </section>
     <section className="max-w-2xl mx-auto px-4 py-8"><h2 className="font-serif text-2xl text-center mb-4">A few things to know</h2>{questions.map(([q, a], i) => <div key={q} className="border-b border-border"><Button variant="ghost" aria-expanded={faq === i} className="flex h-auto w-full justify-between gap-3 whitespace-normal px-0 py-4 text-left text-sm hover:bg-transparent" onClick={() => setFaq(faq === i ? null : i)}>{q}<ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${faq === i ? 'rotate-180' : ''}`} /></Button>{faq === i && <p className="text-sm text-muted-foreground leading-relaxed pb-4">{a}</p>}</div>)}</section>
     <footer className="bg-header text-header-foreground text-center px-4 py-6"><img src={logo} alt="Panthari" className="h-7 w-auto mx-auto" /><p className="text-xs opacity-70 mt-3">© {new Date().getFullYear()} Panthari. All rights reserved.</p></footer>
   </main>;

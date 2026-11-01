@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Flyball: produto com foto/preço registrado em Checkouts e imagem enviada na seção de depoimentos, sem inventar avaliações.
+
 - [x] Criar /flyball isolada: Natal, segunda foto principal, três bolas por US$79 de US$199, idiomas/moedas locais e sem outros produtos.
 - [ ] Flyball: liberar pagamento do kit real de três bolas por US$79 — depende de reconectar a conta Shopify e cadastrar a variante real; compra não pode ser verificada sem isso.
 
