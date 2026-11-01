@@ -9,7 +9,6 @@ import { useLocaleStore } from '@/stores/localeStore';
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 import { languages, type LangCode } from '@/lib/i18n';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
-import { productDispatchDate } from '@/lib/productDispatch';
 import logo from '@/assets/logo-white.png';
 import main from '@/assets/flyball/three-colors.png.asset.json';
 import play from '@/assets/flyball/playtime.png.asset.json';
@@ -51,7 +50,6 @@ export default function FlyballPage() {
   const { language, currency, setLanguage, setCurrency, ratesVersion } = useLocaleStore();
   void ratesVersion;
   const money = (n: number) => formatPrice(n, currency);
-  const dispatch = productDispatchDate(new Date()).toLocaleDateString(language, { weekday: 'short', month: 'short', day: 'numeric' });
   useEffect(() => {
     const previousTitle = document.title;
     document.title = 'Flyball | Christmas 3-for-1 Offer — Panthari';
@@ -97,12 +95,7 @@ export default function FlyballPage() {
           <p className="mt-1 text-xs text-muted-foreground">Total for all three balls</p>
           <ul className="mt-3 space-y-2 text-sm">{['3 LED flying balls in one pack', 'Keep one, gift two — or share all three', 'One Christmas offer. Three times the fun.'].map((text) => <li key={text} className="flex gap-2 items-start"><Check className="h-4 w-4 mt-0.5 shrink-0 text-checkout-soft" />{text}</li>)}</ul>
         </div>
-        <ProductPurchaseButton disabled className="w-full mt-4 rounded-full py-4 text-sm uppercase"><Lock className="h-4 w-4" />Secure Checkout</ProductPurchaseButton>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-3 py-3 text-xs">
-          <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-checkout-soft" /><span>Ships by <strong data-no-translate>{dispatch}</strong></span></span>
-          <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-checkout-soft" /><LocalShippingLabel /></span>
-        </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-muted-foreground"><span className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary px-2 py-3"><Lock className="h-4 w-4 shrink-0 text-checkout-soft" />Secure payment</span><span className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary px-2 py-3"><Gift className="h-4 w-4 shrink-0 text-checkout-soft" />3 balls included</span></div>
+        <ProductPurchaseButton disabled showBenefits trustLine="across Panthari — bringing a little joy to every occasion." className="w-full mt-4 rounded-full py-4 text-sm uppercase"><Lock className="h-4 w-4" />Secure Checkout</ProductPurchaseButton>
         <p className="mt-2 text-center text-xs text-muted-foreground" role="status">Checkout is temporarily unavailable.</p>
         <p className="mt-4 rounded-xl border border-accent/20 bg-accent/5 px-3 py-3 text-center text-xs font-semibold text-accent">Christmas 3-for-1 offer</p>
       </div>
