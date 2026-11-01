@@ -57,9 +57,9 @@ export default function FlyballPage() {
   return <main className="flyball-page min-h-screen bg-background text-foreground">
     <div className="bg-accent text-accent-foreground flex items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold"><TreePine className="h-4 w-4 shrink-0" />Christmas offer · Get 3, pay for 1</div>
     <header className="bg-header text-header-foreground">
-      <div className="relative mx-auto flex h-[84px] max-w-5xl items-end justify-center px-4 pb-3 sm:h-20 sm:items-center sm:pb-0">
+      <div className="relative mx-auto flex h-[84px] max-w-5xl items-start justify-center px-4 pt-3 sm:h-20">
         <img src={logo} alt="Panthari" className="h-9 w-auto max-w-[145px] object-contain" />
-        <div className="absolute right-3 top-1 flex items-center gap-1 sm:top-3" data-no-translate>
+        <div className="absolute right-3 bottom-1 flex items-center gap-1" data-no-translate>
           <Select value={language} onValueChange={(v) => setLanguage(v as LangCode)}><SelectTrigger aria-label="Language" className="h-6 w-[48px] border-0 bg-header px-1 text-header-foreground text-[10px] shadow-none"><span>{language.toUpperCase()}</span></SelectTrigger><SelectContent>{languages.map((l) => <SelectItem key={l.code} value={l.code}>{l.label}</SelectItem>)}</SelectContent></Select>
           <Select value={currency} onValueChange={(v) => setCurrency(v as CurrencyCode)}><SelectTrigger aria-label="Currency" className="h-6 w-[57px] border-0 bg-header px-1 text-header-foreground text-[10px] shadow-none"><span>{currency}</span></SelectTrigger><SelectContent>{Object.keys(currencies).map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select>
         </div>
@@ -70,7 +70,7 @@ export default function FlyballPage() {
       <div>
         <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary">
           <img src={photos[photo].url} alt={photo === 0 ? 'Three Flyball LED flying balls in blue, purple and red' : photo === 1 ? 'Flyball lighting up playtime' : 'Close-up of Flyball LED lights'} className="h-full w-full object-cover" fetchPriority="high" />
-          <span className="absolute left-3 top-3 bg-accent text-accent-foreground rounded-full px-3 py-1.5 text-xs font-bold flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" />3 FOR 1</span>
+          <span className="absolute left-3 top-3 bg-accent text-accent-foreground rounded-full px-3 py-1.5 text-xs font-bold flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" />Leve 3 Pague 1</span>
         </div>
         <div className="mt-2 flex gap-2">{photos.map((p, i) => <Button key={p.url} variant="ghost" onClick={() => setPhoto(i)} aria-label={`Product photo ${i + 1}`} aria-pressed={photo === i} className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 p-0 ${photo === i ? 'border-accent' : 'border-border'}`}><img src={p.url} alt="" className="h-full w-full object-cover" /></Button>)}</div>
       </div>
