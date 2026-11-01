@@ -59,15 +59,13 @@ export default function FlyballPage() {
     if (buying || !checkoutReady) return;
     setBuying(true);
     setCheckoutError('');
-    const tab = window.open('about:blank', '_blank');
     try {
       const url = await createFlyballCheckout(country || 'US');
-      if (tab) { tab.opener = null; tab.location.href = url; }
-      else window.location.assign(url);
+      window.location.assign(url);
     } catch (error) {
-      tab?.close();
       setCheckoutError(error instanceof Error ? error.message : 'Unable to open checkout.');
-    } finally { setBuying(false); }
+      setBuying(false);
+    }
   };
   const { language, currency, setLanguage, setCurrency, ratesVersion } = useLocaleStore();
   void ratesVersion;
