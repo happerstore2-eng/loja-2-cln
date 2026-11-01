@@ -19,6 +19,7 @@ export default {
         display: ["Segoe UI", "system-ui", "sans-serif"],
       },
       colors: {
+        "review-star": "hsl(var(--review-star))",
         offer: {
           DEFAULT: "hsl(var(--offer))",
           soft: "hsl(var(--offer-soft))",
