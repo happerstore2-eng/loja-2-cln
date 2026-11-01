@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Flyball: visual aproximado da ch-25, logo central e idioma/moeda abreviados no canto, três fotos no carrossel de reviews e benefícios abaixo da compra; verificado no celular sem sobreposição.
+- [ ] Flyball: preencher depoimentos/notas e escassez — depende de avaliações reais e quantidade de estoque informadas pelo proprietário.
+
 - [x] Flyball: produto com foto/preço registrado em Checkouts e imagem enviada na seção de depoimentos, sem inventar avaliações.
 
 - [x] Criar /flyball isolada: Natal, segunda foto principal, três bolas por US$79 de US$199, idiomas/moedas locais e sem outros produtos.

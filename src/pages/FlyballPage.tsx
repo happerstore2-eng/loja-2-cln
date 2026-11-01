@@ -1,20 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Gift, Globe, Lock, Sparkles, TreePine, Truck } from 'lucide-react';
+import { Check, ChevronDown, Gift, Lock, Sparkles, Star, TreePine, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { LocalShippingLabel } from '@/components/LocalShippingLabel';
 import { useLocaleStore } from '@/stores/localeStore';
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 import { languages, type LangCode } from '@/lib/i18n';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
+import { productDispatchDate } from '@/lib/productDispatch';
 import logo from '@/assets/logo-white.png';
 import main from '@/assets/flyball/three-colors.png.asset.json';
 import play from '@/assets/flyball/playtime.png.asset.json';
 import led from '@/assets/flyball/led.png.asset.json';
 import unboxing from '@/assets/flyball/unboxing.png.asset.json';
+import familyTwo from '@/assets/flyball/family-two.png.asset.json';
+import familyThree from '@/assets/flyball/family-three.png.asset.json';
 
 const photos = [main, play, led];
+const reviewPhotos = [unboxing, familyTwo, familyThree];
+function EmptyReviewStars() {
+  return <span className="inline-flex gap-0.5 text-muted-foreground" aria-label="Not rated yet">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5" />)}</span>;
+}
 const questions = [
   ['What is included in this offer?', 'Your offer includes three Flyball LED flying balls for the price of one. The displayed price is for the entire three-ball pack, not for each ball.'],
   ['Is this a Christmas offer?', 'Yes. This three-for-one pack brings three presents together in one Christmas offer.'],
@@ -28,6 +35,7 @@ export default function FlyballPage() {
   const { language, currency, setLanguage, setCurrency, ratesVersion } = useLocaleStore();
   void ratesVersion;
   const money = (n: number) => formatPrice(n, currency);
+  const dispatch = productDispatchDate(new Date()).toLocaleDateString(language, { weekday: 'short', month: 'short', day: 'numeric' });
   useEffect(() => {
     const previousTitle = document.title;
     document.title = 'Flyball | Christmas 3-for-1 Offer — Panthari';
@@ -44,12 +52,11 @@ export default function FlyballPage() {
   return <main className="flyball-page min-h-screen bg-background text-foreground">
     <div className="bg-accent text-accent-foreground flex items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold"><TreePine className="h-4 w-4 shrink-0" />Christmas offer · Get 3, pay for 1</div>
     <header className="bg-header text-header-foreground">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <img src={logo} alt="Panthari" className="h-8 w-auto max-w-[150px] object-contain" />
-        <div className="flex items-center gap-2" data-no-translate>
-          <Globe className="h-4 w-4 hidden sm:block" />
-          <Select value={language} onValueChange={(v) => setLanguage(v as LangCode)}><SelectTrigger aria-label="Language" className="h-8 w-[110px] border-header-foreground/30 bg-header text-header-foreground text-xs"><SelectValue /></SelectTrigger><SelectContent>{languages.map((l) => <SelectItem key={l.code} value={l.code}>{l.label}</SelectItem>)}</SelectContent></Select>
-          <Select value={currency} onValueChange={(v) => setCurrency(v as CurrencyCode)}><SelectTrigger aria-label="Currency" className="h-8 w-[80px] border-header-foreground/30 bg-header text-header-foreground text-xs"><SelectValue /></SelectTrigger><SelectContent>{Object.keys(currencies).map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select>
+      <div className="relative mx-auto flex h-[84px] max-w-5xl items-end justify-center px-4 pb-3 sm:h-20 sm:items-center sm:pb-0">
+        <img src={logo} alt="Panthari" className="h-9 w-auto max-w-[145px] object-contain" />
+        <div className="absolute right-3 top-1 flex items-center gap-1 sm:top-3" data-no-translate>
+          <Select value={language} onValueChange={(v) => setLanguage(v as LangCode)}><SelectTrigger aria-label="Language" className="h-6 w-[48px] border-0 bg-header px-1 text-header-foreground text-[10px] shadow-none"><span>{language.toUpperCase()}</span></SelectTrigger><SelectContent>{languages.map((l) => <SelectItem key={l.code} value={l.code}>{l.label}</SelectItem>)}</SelectContent></Select>
+          <Select value={currency} onValueChange={(v) => setCurrency(v as CurrencyCode)}><SelectTrigger aria-label="Currency" className="h-6 w-[57px] border-0 bg-header px-1 text-header-foreground text-[10px] shadow-none"><span>{currency}</span></SelectTrigger><SelectContent>{Object.keys(currencies).map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select>
         </div>
       </div>
     </header>
@@ -66,6 +73,7 @@ export default function FlyballPage() {
         <p className="text-accent text-xs font-semibold uppercase flex items-center gap-2"><TreePine className="h-4 w-4" />The Christmas gift that lights up</p>
         <h1 className="font-serif text-4xl md:text-5xl leading-tight mt-2">Flyball</h1>
         <p className="mt-1 text-base text-muted-foreground">LED Flying Ball</p>
+        <a href="#flyball-reviews" className="mt-2 inline-flex items-center gap-2 text-xs text-muted-foreground"><EmptyReviewStars /><span>No reviews yet</span></a>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Turn a simple moment into a little Christmas magic. Colourful lights, flying fun and three surprises to share.</p>
         <div className="mt-4 border-y border-border py-4">
           <p className="text-2xl font-bold flex items-center gap-2"><Gift className="h-6 w-6 text-accent" />Get 3, pay for 1</p>
@@ -74,8 +82,13 @@ export default function FlyballPage() {
           <ul className="mt-3 space-y-2 text-sm">{['3 LED flying balls in one pack', 'Keep one, gift two — or share all three', 'One Christmas offer. Three times the fun.'].map((text) => <li key={text} className="flex gap-2 items-start"><Check className="h-4 w-4 mt-0.5 shrink-0 text-checkout-soft" />{text}</li>)}</ul>
         </div>
         <ProductPurchaseButton disabled className="w-full mt-4 rounded-full py-4 text-sm uppercase"><Lock className="h-4 w-4" />Secure Checkout</ProductPurchaseButton>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-3 py-3 text-xs">
+          <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-checkout-soft" /><span>Ships by <strong data-no-translate>{dispatch}</strong></span></span>
+          <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-checkout-soft" /><LocalShippingLabel /></span>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-muted-foreground"><span className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary px-2 py-3"><Lock className="h-4 w-4 shrink-0 text-checkout-soft" />Secure payment</span><span className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary px-2 py-3"><Gift className="h-4 w-4 shrink-0 text-checkout-soft" />3 balls included</span></div>
         <p className="mt-2 text-center text-xs text-muted-foreground" role="status">Checkout is temporarily unavailable.</p>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-xs text-muted-foreground"><span className="inline-flex items-center gap-1.5"><Truck className="h-4 w-4" /><LocalShippingLabel /></span><span className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4" />Secure payment</span></div>
+        <p className="mt-4 rounded-xl border border-accent/20 bg-accent/5 px-3 py-3 text-center text-xs font-semibold text-accent">Christmas 3-for-1 offer</p>
       </div>
     </section>
 
@@ -90,12 +103,15 @@ export default function FlyballPage() {
       <img src={led.url} alt="Blue Flyball with colourful LED lights" loading="lazy" className="w-full aspect-square object-cover rounded-xl mt-5 max-w-md mx-auto" />
     </section>
     <section className="bg-accent text-accent-foreground px-4 py-8 text-center"><Gift className="h-7 w-7 mx-auto" /><h2 className="font-serif text-3xl mt-3">Three presents. One price.</h2><p className="text-sm mt-2">Get 3 Flyballs, pay for 1.</p><div className="mt-3 flex items-baseline justify-center gap-3" data-no-translate><del className="opacity-75">{money(FLYBALL_OFFER.compareAt)}</del><strong className="text-3xl">{money(FLYBALL_OFFER.price)}</strong></div><Button variant="secondary" className="mt-5 rounded-full" onClick={backToOffer}>View Christmas offer <Gift className="h-4 w-4" /></Button></section>
-    <section className="bg-secondary border-b border-border px-4 py-8 text-center">
+    <section id="flyball-reviews" className="bg-secondary border-b border-border px-4 py-8 text-center">
       <h2 className="font-serif text-3xl">Customer reviews</h2>
-      <figure className="mx-auto mt-5 max-w-sm overflow-hidden rounded-lg">
-        <img src={unboxing.url} alt="Children unboxing a blue Flyball together" loading="lazy" className="w-full aspect-[3/4] object-cover" />
-      </figure>
-      <p className="mt-4 text-sm text-muted-foreground">No reviews yet.</p>
+      <div className="mt-2 flex items-center justify-center gap-2 text-xs text-muted-foreground"><EmptyReviewStars /><span>No reviews yet</span></div>
+      <div className="mx-auto mt-5 flex max-w-3xl snap-x snap-mandatory gap-3 overflow-x-auto pb-3 text-left">
+        {reviewPhotos.map((image, i) => <article key={image.url} className="w-[65%] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-background sm:w-[calc((100%-24px)/3)]">
+          <img src={image.url} alt={`Flyball unboxing photo ${i + 1}`} loading="lazy" className="w-full aspect-[3/4] object-cover" />
+          <div className="p-3"><EmptyReviewStars /><p className="mt-2 text-xs text-muted-foreground">No written review yet.</p></div>
+        </article>)}
+      </div>
     </section>
     <section className="max-w-2xl mx-auto px-4 py-8"><h2 className="font-serif text-2xl text-center mb-4">A few things to know</h2>{questions.map(([q, a], i) => <div key={q} className="border-b border-border"><Button variant="ghost" aria-expanded={faq === i} className="flex h-auto w-full justify-between gap-3 whitespace-normal px-0 py-4 text-left text-sm hover:bg-transparent" onClick={() => setFaq(faq === i ? null : i)}>{q}<ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${faq === i ? 'rotate-180' : ''}`} /></Button>{faq === i && <p className="text-sm text-muted-foreground leading-relaxed pb-4">{a}</p>}</div>)}</section>
     <footer className="bg-header text-header-foreground text-center px-4 py-6"><img src={logo} alt="Panthari" className="h-7 w-auto mx-auto" /><p className="text-xs opacity-70 mt-3">© {new Date().getFullYear()} Panthari. All rights reserved.</p></footer>
