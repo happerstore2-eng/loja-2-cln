@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Flyball: seis avaliações ilustrativas com estrelas douradas e rodapé completo com logo, suporte e políticas; links e layout verificados no celular.
+
 - [x] Flyball: visual aproximado da ch-25, logo central e idioma/moeda abreviados no canto, três fotos no carrossel de reviews e benefícios abaixo da compra; verificado no celular sem sobreposição.
 - [ ] Flyball: preencher depoimentos/notas e escassez — depende de avaliações reais e quantidade de estoque informadas pelo proprietário.
 

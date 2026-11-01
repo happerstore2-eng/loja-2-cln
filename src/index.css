@@ -5,6 +5,7 @@
 @tailwind utilities;
 
 .flyball-page {
+  --review-star: 42 92% 48%;
   --background: 0 0% 100%;
   --foreground: 0 0% 7%;
   --secondary: 150 20% 97%;
