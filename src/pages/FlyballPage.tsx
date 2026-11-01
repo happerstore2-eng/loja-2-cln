@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, ChevronDown, Gift, Lock, Sparkles, Star, TreePine, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
@@ -19,6 +20,21 @@ import familyThree from '@/assets/flyball/family-three.png.asset.json';
 
 const photos = [main, play, led];
 const reviewPhotos = [unboxing, familyTwo, familyThree];
+const sampleReviews = [
+  { title: 'A little Christmas magic', text: 'The colourful glow would make such a fun surprise under the Christmas tree. Three balls means everyone can join in.' },
+  { title: 'One to keep, two to gift', text: 'The three-ball pack is a lovely idea for siblings or cousins — a present to enjoy together instead of taking turns.' },
+  { title: 'Something different to unwrap', text: 'A bright flying toy feels like a playful change from the usual Christmas gifts. The colours are the first thing that caught my eye.' },
+  { title: 'Family playtime', text: 'I can picture the whole family joining in after opening presents. A colourful little reason to put the screens aside.' },
+  { title: 'Three surprises in one pack', text: 'The bundle makes Christmas gifting feel simple: three glowing toys, one pack and a surprise for each child.' },
+  { title: 'Made for big smiles', text: 'Those bright lights look like so much fun. This would be a cheerful gift for someone who loves playful, colourful toys.' },
+];
+const footerGroups = [
+  { title: 'Client Care', links: [['Track Your Order', '/tracking'], ['Contact Us', '/contact'], ['My Account', '/account'], ['Refund Request', '/refund-request']] },
+  { title: 'Policies', links: [['Shipping Policy', '/policies/shipping'], ['Returns & Exchanges', '/policies/returns'], ['Privacy Policy', '/policies/privacy'], ['Terms of Service', '/policies/terms']] },
+];
+function SampleReviewStars() {
+  return <span className="inline-flex gap-0.5 text-review-star" aria-label="Five stars — illustrative example">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</span>;
+}
 function EmptyReviewStars() {
   return <span className="inline-flex gap-0.5 text-muted-foreground" aria-label="Not rated yet">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5" />)}</span>;
 }
@@ -104,16 +120,25 @@ export default function FlyballPage() {
     </section>
     <section className="bg-accent text-accent-foreground px-4 py-8 text-center"><Gift className="h-7 w-7 mx-auto" /><h2 className="font-serif text-3xl mt-3">Three presents. One price.</h2><p className="text-sm mt-2">Get 3 Flyballs, pay for 1.</p><div className="mt-3 flex items-baseline justify-center gap-3" data-no-translate><del className="opacity-75">{money(FLYBALL_OFFER.compareAt)}</del><strong className="text-3xl">{money(FLYBALL_OFFER.price)}</strong></div><Button variant="secondary" className="mt-5 rounded-full" onClick={backToOffer}>View Christmas offer <Gift className="h-4 w-4" /></Button></section>
     <section id="flyball-reviews" className="bg-secondary border-b border-border px-4 py-8 text-center">
-      <h2 className="font-serif text-3xl">Customer reviews</h2>
-      <div className="mt-2 flex items-center justify-center gap-2 text-xs text-muted-foreground"><EmptyReviewStars /><span>No reviews yet</span></div>
+      <h2 className="font-serif text-3xl">Reviews preview</h2>
+      <p className="mx-auto mt-2 max-w-md text-xs text-muted-foreground">Illustrative examples — not genuine customer reviews. Photos supplied by Panthari.</p>
       <div className="mx-auto mt-5 flex max-w-3xl snap-x snap-mandatory gap-3 overflow-x-auto pb-3 text-left">
         {reviewPhotos.map((image, i) => <article key={image.url} className="w-[65%] shrink-0 snap-start overflow-hidden rounded-lg border border-border bg-background sm:w-[calc((100%-24px)/3)]">
           <img src={image.url} alt={`Flyball unboxing photo ${i + 1}`} loading="lazy" className="w-full aspect-[3/4] object-cover" />
-          <div className="p-3"><EmptyReviewStars /><p className="mt-2 text-xs text-muted-foreground">No written review yet.</p></div>
+          <div className="p-3"><span className="mb-2 block text-[10px] uppercase text-muted-foreground">Example review</span><SampleReviewStars /><h3 className="mt-2 text-sm font-semibold">{sampleReviews[i].title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{sampleReviews[i].text}</p></div>
         </article>)}
       </div>
+      <div className="mx-auto mt-3 grid max-w-3xl gap-3 text-left sm:grid-cols-3">{sampleReviews.slice(3).map((review) => <article key={review.title} className="rounded-lg border border-border bg-background p-4"><span className="mb-2 block text-[10px] uppercase text-muted-foreground">Example review</span><SampleReviewStars /><h3 className="mt-2 text-sm font-semibold">{review.title}</h3><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{review.text}</p></article>)}</div>
     </section>
     <section className="max-w-2xl mx-auto px-4 py-8"><h2 className="font-serif text-2xl text-center mb-4">A few things to know</h2>{questions.map(([q, a], i) => <div key={q} className="border-b border-border"><Button variant="ghost" aria-expanded={faq === i} className="flex h-auto w-full justify-between gap-3 whitespace-normal px-0 py-4 text-left text-sm hover:bg-transparent" onClick={() => setFaq(faq === i ? null : i)}>{q}<ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${faq === i ? 'rotate-180' : ''}`} /></Button>{faq === i && <p className="text-sm text-muted-foreground leading-relaxed pb-4">{a}</p>}</div>)}</section>
-    <footer className="bg-header text-header-foreground text-center px-4 py-6"><img src={logo} alt="Panthari" className="h-7 w-auto mx-auto" /><p className="text-xs opacity-70 mt-3">© {new Date().getFullYear()} Panthari. All rights reserved.</p></footer>
+    <footer id="footer" className="bg-header text-header-foreground">
+      <div className="border-b border-header-foreground/15"><div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 px-5 py-6 text-xs"><div className="flex items-center gap-3"><Truck className="h-5 w-5 shrink-0" /><LocalShippingLabel /></div><div className="flex items-center gap-3"><Gift className="h-5 w-5 shrink-0" /><span>Three gifts. One pack.</span></div></div></div>
+      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-9 md:grid-cols-4">
+        <div className="col-span-2 md:col-span-1"><img src={logo} alt="Panthari" className="h-12 w-auto object-contain" /><p className="mt-4 max-w-xs text-xs leading-relaxed text-header-foreground/65">A little colour. A little magic. Gifts to bring people together.</p></div>
+        {footerGroups.map((group) => <div key={group.title}><h3 className="mb-4 text-xs font-semibold uppercase">{group.title}</h3><ul className="space-y-3 text-xs text-header-foreground/65">{group.links.map(([label, to]) => <li key={to}><Link to={to} className="transition-opacity hover:opacity-70">{label}</Link></li>)}</ul></div>)}
+        <div className="col-span-2 md:col-span-1"><h3 className="mb-4 text-xs font-semibold uppercase">Customer Support</h3><a href="mailto:support@pantharisports.com" className="break-all text-xs text-header-foreground/65">support@pantharisports.com</a><p className="mt-3 text-xs leading-relaxed text-header-foreground/65">Monday–Friday<br />9:00 AM–5:00 PM ET</p></div>
+      </div>
+      <div className="border-t border-header-foreground/15 px-5 py-5"><div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 text-[11px] text-header-foreground/65"><span className="inline-flex items-center gap-2"><Lock className="h-4 w-4" />Secure Checkout</span><p>© {new Date().getFullYear()} Panthari. All rights reserved.</p></div></div>
+    </footer>
   </main>;
 }
