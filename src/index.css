@@ -4,6 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
+.flyball-page {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 7%;
+  --secondary: 150 20% 97%;
+  --accent: 350 68% 37%;
+  --accent-foreground: 0 0% 100%;
+  --border: 150 10% 88%;
+  letter-spacing: 0;
+}
+
 .gravity-page {
   --background: 205 100% 98%;
   --foreground: 216 58% 16%;

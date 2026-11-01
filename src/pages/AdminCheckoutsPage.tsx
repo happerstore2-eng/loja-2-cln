@@ -9,6 +9,8 @@ import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, ro
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
 import { CHANEL_CHECKOUT_UPSELLS } from '@/lib/chanelCheckoutUpsells';
+import { FLYBALL_OFFER } from '@/lib/flyballOffer';
+import flyballPhoto from '@/assets/flyball/three-colors.png.asset.json';
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import jblBluePhoto from '@/assets/jbl/blue-1.jpg';
@@ -35,6 +37,7 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
@@ -58,6 +61,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
