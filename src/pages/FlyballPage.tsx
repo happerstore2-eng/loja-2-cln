@@ -9,6 +9,9 @@ import { useLocaleStore } from '@/stores/localeStore';
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 import { languages, type LangCode } from '@/lib/i18n';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
+import { createFlyballCheckout } from '@/lib/flyballCheckout';
+import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
+import { useShippingCountryCode } from '@/components/LocalShippingLabel';
 import { FLYBALL_REVIEW_COUNT, FLYBALL_REVIEWS } from '@/lib/flyballReviews';
 import logo from '@/assets/logo-white.png';
 import main from '@/assets/flyball/three-colors.png.asset.json';
@@ -37,6 +40,35 @@ const questions = [
 export default function FlyballPage() {
   const [photo, setPhoto] = useState(0);
   const [faq, setFaq] = useState<number | null>(null);
+  const [checkoutReady, setCheckoutReady] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const country = useShippingCountryCode();
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = async () => {
+      invalidateLuxuryCheckoutCache();
+      const config = await getActiveLuxuryConfig();
+      if (!cancelled) setCheckoutReady(Boolean(config.domain && configuredVariantId(config, FLYBALL_OFFER.key)));
+    };
+    void refresh();
+    window.addEventListener('focus', refresh);
+    return () => { cancelled = true; window.removeEventListener('focus', refresh); };
+  }, []);
+  const buy = async () => {
+    if (buying || !checkoutReady) return;
+    setBuying(true);
+    setCheckoutError('');
+    const tab = window.open('about:blank', '_blank');
+    try {
+      const url = await createFlyballCheckout(country || 'US');
+      if (tab) { tab.opener = null; tab.location.href = url; }
+      else window.location.assign(url);
+    } catch (error) {
+      tab?.close();
+      setCheckoutError(error instanceof Error ? error.message : 'Unable to open checkout.');
+    } finally { setBuying(false); }
+  };
   const { language, currency, setLanguage, setCurrency, ratesVersion } = useLocaleStore();
   void ratesVersion;
   const money = (n: number) => formatPrice(n, currency);
@@ -86,8 +118,8 @@ export default function FlyballPage() {
           <p className="mt-1 text-xs text-muted-foreground">Total for all three balls</p>
           <ul className="mt-3 space-y-2 text-sm">{['3 LED flying balls in one pack', 'Keep one, gift two — or share all three', 'One Christmas offer. Three times the fun.'].map((text) => <li key={text} className="flex gap-2 items-start"><Check className="h-4 w-4 mt-0.5 shrink-0 text-checkout-soft" />{text}</li>)}</ul>
         </div>
-        <ProductPurchaseButton disabled showBenefits trustLine="across Panthari — bringing a little joy to every occasion." className="w-full mt-4 rounded-full py-4 text-sm uppercase"><Lock className="h-4 w-4" />Secure Checkout</ProductPurchaseButton>
-        <p className="mt-2 text-center text-xs text-muted-foreground" role="status">Checkout is temporarily unavailable.</p>
+        <ProductPurchaseButton disabled={!checkoutReady || buying} onClick={buy} showBenefits trustLine="across Panthari — bringing a little joy to every occasion." className="w-full mt-4 rounded-full py-4 text-sm uppercase"><Lock className="h-4 w-4" />{buying ? 'Opening checkout…' : 'Secure Checkout'}</ProductPurchaseButton>
+        {(!checkoutReady || checkoutError) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{checkoutError || 'Checkout is temporarily unavailable.'}</p>}
         <p className="mt-4 rounded-xl border border-accent/20 bg-accent/5 px-3 py-3 text-center text-xs font-semibold text-accent">Christmas 3-for-1 offer</p>
       </div>
     </section>
