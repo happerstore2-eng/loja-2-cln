@@ -115,7 +115,7 @@ const Chanel25MiniJPPage = () => {
   };
 
   return (
-    <div lang="ja" translate="no" data-no-translate className="min-h-screen bg-background text-foreground">
+    <div lang="ja" translate="no" data-no-translate className="chanel-japan-page min-h-screen bg-background text-foreground">
 
       <ChanelJapanHeader />
 
