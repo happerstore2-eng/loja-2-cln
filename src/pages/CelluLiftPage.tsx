@@ -18,7 +18,6 @@ import review4 from "@/assets/cellulift/review-4.png";
 import review5 from "@/assets/cellulift/review-5.png";
 import review6 from "@/assets/cellulift/review-6.png";
 import logoWhite from "@/assets/logo-white.png";
-import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
