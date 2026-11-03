@@ -1,6 +1,7 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Check, ArrowRight, Flame } from "lucide-react";
 import productMain from "@/assets/cellulift/product-main.png";
 import heroFeatures from "@/assets/cellulift/hero-features.png";
@@ -17,20 +18,19 @@ import review4 from "@/assets/cellulift/review-4.png";
 import review5 from "@/assets/cellulift/review-5.png";
 import review6 from "@/assets/cellulift/review-6.png";
 import logoWhite from "@/assets/logo-white.png";
-import { useCartStore } from "@/stores/cartStore";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
-// Second image as main, then the rest
-const productImages = [heroFeatures, productMain, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
+// Clean product shot (image 2) as main, then the rest
+const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
 
 const PRODUCT_PRICE_USD = 89;
 const COMPARE_PRICE_USD = 159;
 const SAVINGS_PCT = Math.round(((COMPARE_PRICE_USD - PRODUCT_PRICE_USD) / COMPARE_PRICE_USD) * 100);
 
-const ACCENT = "#d11a3a"; // refined deep red, works on white
+const ACCENT = "#111111"; // black, works on white
 
 const features = [
   { icon: Flame, title: "Red & Blue LED Therapy", desc: "Clinically inspired light targets stubborn cellulite at the source." },
@@ -112,32 +112,17 @@ const CelluLiftPage = () => {
     document.getElementById("buy-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleAddToCart = async () => {
-    const { addItem } = useCartStore.getState();
-    await addItem({
-      product: {
-        node: {
-          id: "cellulift-pro-1",
-          title: "CelluLift™ Pro",
-          description: "Smooth & Firm Skin — Anti-Cellulite Therapy Device",
-          handle: "cellulift-pro",
-          vendor: "Panthari",
-          productType: "Beauty Device",
-          tags: ["beauty", "cellulite", "cellulift"],
-          images: { edges: [{ node: { url: heroFeatures, altText: "CelluLift Pro" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43282144690266", title: "Default", price: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" }, compareAtPrice: { amount: String(COMPARE_PRICE_USD), currencyCode: "USD" }, selectedOptions: [{ name: "Style", value: "Pearl White" }] } }] },
-          options: [{ name: "Style", values: ["Pearl White"] }],
-          priceRange: { minVariantPrice: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" } },
-        }
-      } as any,
-      variantId: "gid://shopify/ProductVariant/43282144690266",
-      checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
-      variantTitle: "Pearl White",
-      price: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" },
-      quantity,
-      selectedOptions: [{ name: "Style", value: "Pearl White" }],
-      isExternalProduct: true,
-    });
+  const handleCheckout = () => {
+    const url = buildCheckoutPermalink(
+      [{
+        checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
+        quantity,
+        handle: "cellulift-pro",
+        isExternalProduct: true,
+      }],
+      { currency: currency === "EUR" ? "EUR" : undefined }
+    );
+    window.location.assign(url);
   };
 
   return (
@@ -145,7 +130,7 @@ const CelluLiftPage = () => {
       {/* Sticky top bar */}
       <div className="relative z-50">
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest uppercase text-white">
-        🔥 FLASH SALE% OFF · FREE LOCAL SHIPPING
+        🔥 FLASH SALE {SAVINGS_PCT}% OFF · FREE LOCAL SHIPPING
       </div>
 
       {/* Header */}
@@ -249,10 +234,10 @@ const CelluLiftPage = () => {
 
             {/* CTA */}
             <ProductPurchaseButton showBenefits
-              onClick={handleAddToCart}
+              onClick={handleCheckout}
               className=" w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
-              ADD TO CART
+              CHECKOUT NOW
             </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-neutral-500 uppercase tracking-wider">
@@ -593,7 +578,7 @@ const CelluLiftPage = () => {
       </section>
 
       {/* Final CTA */}
-      <section style={{ background: `linear-gradient(135deg, ${ACCENT}, #8a0d24)` }} className="text-white py-20">
+      <section style={{ background: `linear-gradient(135deg, ${ACCENT}, #000000)` }} className="text-white py-20">
         <div className="container mx-auto px-4 text-center space-y-6 max-w-2xl">
           <p className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-80">LIMITED FLASH SALE</p>
           <h2 className="font-display text-4xl sm:text-6xl tracking-tight leading-[0.95]">
@@ -607,7 +592,7 @@ const CelluLiftPage = () => {
             onClick={scrollToBuy}
             className="inline-block px-12 py-5 rounded-xl font-bold text-sm uppercase tracking-widest bg-white text-neutral-900 hover:bg-neutral-100 transition-colors"
           >
-            CLAIM YOURS% OFF
+            {SAVINGS_PCT}% OFF — CLAIM YOURS
           </button>
           <p className="text-[10px] uppercase tracking-wider opacity-80">
             Free local shipping · 30-day money-back guarantee
