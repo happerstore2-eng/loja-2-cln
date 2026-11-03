@@ -113,32 +113,17 @@ const CelluLiftPage = () => {
     document.getElementById("buy-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleAddToCart = async () => {
-    const { addItem } = useCartStore.getState();
-    await addItem({
-      product: {
-        node: {
-          id: "cellulift-pro-1",
-          title: "CelluLift™ Pro",
-          description: "Smooth & Firm Skin — Anti-Cellulite Therapy Device",
-          handle: "cellulift-pro",
-          vendor: "Panthari",
-          productType: "Beauty Device",
-          tags: ["beauty", "cellulite", "cellulift"],
-          images: { edges: [{ node: { url: heroFeatures, altText: "CelluLift Pro" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43282144690266", title: "Default", price: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" }, compareAtPrice: { amount: String(COMPARE_PRICE_USD), currencyCode: "USD" }, selectedOptions: [{ name: "Style", value: "Pearl White" }] } }] },
-          options: [{ name: "Style", values: ["Pearl White"] }],
-          priceRange: { minVariantPrice: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" } },
-        }
-      } as any,
-      variantId: "gid://shopify/ProductVariant/43282144690266",
-      checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
-      variantTitle: "Pearl White",
-      price: { amount: String(PRODUCT_PRICE_USD), currencyCode: "USD" },
-      quantity,
-      selectedOptions: [{ name: "Style", value: "Pearl White" }],
-      isExternalProduct: true,
-    });
+  const handleCheckout = () => {
+    const url = buildCheckoutPermalink(
+      [{
+        checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
+        quantity,
+        handle: "cellulift-pro",
+        isExternalProduct: true,
+      }],
+      { currency: currency === "EUR" ? "EUR" : undefined }
+    );
+    window.location.assign(url);
   };
 
   return (
