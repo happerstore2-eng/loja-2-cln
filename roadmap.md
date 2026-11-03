@@ -1,9 +1,8 @@
 # Roadmap
 
-- [x] Cadastrar CelluLift Pro Japão separadamente em Checkouts com foto e preço em ienes, sem alterar a página japonesa ou seu fluxo de compra.
-- [x] /cellulift: foto limpa do produto como imagem principal, botão direto ao checkout (permalink, mesma aba) e acento vermelho trocado por preto em toda a página.
-- [x] /cellulift: produto CelluLift Pro ($89) registrado em Checkouts; o botão resolve a variante da configuração ativa em vez do ID fixo antigo e só compra com ID real cadastrado.
-- [ ] /cellulift: liberar pagamento — o proprietário precisa cadastrar a variante real do CelluLift Pro em Checkouts; enquanto isso o botão fica desativado.
+- [x] Corrigir destino das mudanças CelluLift: aplicar imagem 2 principal, preto e checkout direto na mesma aba somente em /cellulift-jp; restaurar galeria, vermelho e carrinho internacionais.
+- [x] Manter CelluLift Japão separado em Checkouts, resolvendo exclusivamente a variante japonesa com JP/JPY.
+- [ ] CelluLift Japão: alinhar preço na loja de pagamento — checkout real abriu em japonês na mesma aba, mas cobra ¥12.100 enquanto a página mostra ¥12.500; depende do ajuste pelo proprietário.
 - [x] Corrigir Bad Request do checkout CH-25 Japão: preservar flag checkout sem sinal de igual; cinco testes passaram e checkout real abriu em japonês na mesma guia com HTTP 200.
 - [x] CH-25 Japão: /ch-25-jp e páginas de apoio isoladas em japonês, ¥34.900 de ¥1.168.000, produto separado em Checkouts; testes e navegador confirmam preços, FAQ e navegação sem substituição.
 - [ ] CH-25 Japão: alinhar preço cobrado — variante japonesa 67946715218205 abre o checkout, mas cobra ¥34.500; proprietário precisa ajustar para ¥34.900 na loja de pagamento. Nenhum pedido foi concluído.

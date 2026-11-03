@@ -1,6 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+vi.mock('@/lib/luxuryCheckout', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/lib/luxuryCheckout')>();
+  return { ...original, buildConfiguredLuxuryCheckoutUrl: vi.fn() };
+});
 import { LUXURY_PRODUCT_KEYS, configuredVariantId } from '@/lib/luxuryCheckout';
+import { buildConfiguredLuxuryCheckoutUrl } from '@/lib/luxuryCheckout';
+import { buildCelluliftJapanCheckoutUrl } from '@/lib/celluliftJapanCheckout';
 
 describe('CelluLift Pro checkout registration', () => {
   it('keeps the Japanese CelluLift variant separate from the international variant', () => {
@@ -39,10 +44,14 @@ describe('CelluLift Pro checkout registration', () => {
     )).toBeUndefined();
   });
 
-  it('/cellulift checks out through the configured variant, not a legacy permalink', () => {
-    const src = readFileSync('src/pages/CelluLiftPage.tsx', 'utf8');
-    expect(src).toContain('buildConfiguredLuxuryCheckoutUrl');
-    expect(src).not.toContain('buildCheckoutPermalink');
-    expect(src).not.toContain('43282144690266');
+  it('checks out the Japanese product directly with Japan and yen while preserving the bare checkout flag', async () => {
+    vi.mocked(buildConfiguredLuxuryCheckoutUrl).mockResolvedValue('https://checkout.example/cart/123002:2?checkout&currency=JPY&country=JP');
+    expect(await buildCelluliftJapanCheckoutUrl(2)).toBe('https://checkout.example/cart/123002:2?checkout&currency=JPY&country=JP&locale=ja');
+    expect(buildConfiguredLuxuryCheckoutUrl).toHaveBeenLastCalledWith('cellulift-pro-jp', 2, 'JPY', 'JP');
+  });
+
+  it('does not substitute an international checkout when the Japanese variant is missing', async () => {
+    vi.mocked(buildConfiguredLuxuryCheckoutUrl).mockResolvedValue(null);
+    expect(await buildCelluliftJapanCheckoutUrl(1)).toBeNull();
   });
 });

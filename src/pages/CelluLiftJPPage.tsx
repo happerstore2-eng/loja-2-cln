@@ -17,7 +17,8 @@ import review4 from "@/assets/cellulift/review-4.png";
 import review5 from "@/assets/cellulift/review-5.png";
 import review6 from "@/assets/cellulift/review-6.png";
 import logoWhite from "@/assets/logo-white.png";
-import { useCartStore } from "@/stores/cartStore";
+import { buildCelluliftJapanCheckoutUrl } from "@/lib/celluliftJapanCheckout";
+import { configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 import { CartDrawerJP } from "@/components/jp/CartDrawerJP";
 
 // Second image as main, then the rest
@@ -27,7 +28,7 @@ const PRICE_JPY = 12500;
 const COMPARE_JPY = 20500;
 const SAVINGS_PCT = Math.round(((COMPARE_JPY - PRICE_JPY) / COMPARE_JPY) * 100);
 
-const ACCENT = "#d11a3a";
+const ACCENT = "var(--cellulift-accent)";
 
 const formatJPY = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
 
@@ -96,6 +97,17 @@ const CelluLiftJPPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutReady, setCheckoutReady] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    getActiveLuxuryConfig().then(cfg => {
+      if (!cancelled) setCheckoutReady(Boolean(configuredVariantId(cfg, "cellulift-pro-jp")));
+    }).catch(() => { if (!cancelled) setCheckoutReady(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   const fp = useMemo(() => ({
     price: formatJPY(PRICE_JPY),
@@ -107,36 +119,23 @@ const CelluLiftJPPage = () => {
     document.getElementById("buy-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleAddToCart = async () => {
-    const { addItem } = useCartStore.getState();
-    await addItem({
-      product: {
-        node: {
-          id: "cellulift-pro-jp-1",
-          title: "セルリフト™ プロ",
-          description: "なめらかで引き締まった肌へ — セルライト撃退デバイス",
-          handle: "cellulift-pro-jp",
-          vendor: "Panthari",
-          productType: "ビューティーデバイス",
-          tags: ["beauty", "cellulite", "cellulift", "jp"],
-          images: { edges: [{ node: { url: heroFeatures, altText: "セルリフト プロ" } }] },
-          variants: { edges: [{ node: { id: "gid://shopify/ProductVariant/43282144690266", title: "Pearl White", price: { amount: String(PRICE_JPY), currencyCode: "JPY" }, compareAtPrice: { amount: String(COMPARE_JPY), currencyCode: "JPY" }, selectedOptions: [{ name: "スタイル", value: "Pearl White" }] } }] },
-          options: [{ name: "スタイル", values: ["Pearl White"] }],
-          priceRange: { minVariantPrice: { amount: String(PRICE_JPY), currencyCode: "JPY" } },
-        }
-      } as any,
-      variantId: "gid://shopify/ProductVariant/43282144690266",
-      checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
-      variantTitle: "Pearl White",
-      price: { amount: String(PRICE_JPY), currencyCode: "JPY" },
-      quantity,
-      selectedOptions: [{ name: "スタイル", value: "Pearl White" }],
-      isExternalProduct: true,
-    });
+  const handleCheckout = async () => {
+    if (redirecting || !checkoutReady) return;
+    setRedirecting(true);
+    setCheckoutError("");
+    try {
+      const url = await buildCelluliftJapanCheckoutUrl(quantity);
+      if (url) window.location.assign(url);
+      else setCheckoutError("現在、お支払いをご利用いただけません。しばらくしてから再度お試しください。");
+    } catch {
+      setCheckoutError("お支払いページを開けませんでした。もう一度お試しください。");
+    } finally {
+      setRedirecting(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <div className="cellulift-jp-page min-h-screen bg-white text-neutral-900" data-no-translate lang="ja">
       {/* Sticky top bar */}
       <div className="relative z-50">
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest text-white">
@@ -199,7 +198,7 @@ const CelluLiftJPPage = () => {
             </div>
 
             {/* Price */}
-            <div style={{ borderColor: `${ACCENT}40`, backgroundColor: `${ACCENT}08` }} className="rounded-2xl border p-6 space-y-3">
+            <div style={{ borderColor: "color-mix(in srgb, var(--cellulift-accent) 25%, transparent)", backgroundColor: "color-mix(in srgb, var(--cellulift-accent) 3%, transparent)" }} className="rounded-2xl border p-6 space-y-3">
               <div className="flex items-baseline gap-3 flex-wrap">
                 <span className="font-display text-4xl sm:text-5xl text-neutral-900">{fp.price}</span>
                 <span className="text-neutral-400 line-through text-lg">{fp.compareAt}</span>
@@ -244,11 +243,15 @@ const CelluLiftJPPage = () => {
 
             {/* CTA */}
             <ProductPurchaseButton showBenefits
-              onClick={handleAddToCart}
-              className="w-full py-4 rounded-xl font-bold text-sm tracking-widest text-white hover:opacity-90 transition-opacity"
+              onClick={handleCheckout}
+              disabled={!checkoutReady || redirecting}
+              benefitsLanguage="ja"
+              className="cellulift-jp-checkout w-full py-4 rounded-xl font-bold text-sm tracking-widest hover:opacity-90 transition-opacity"
             >
-              カートに追加 — {fp.price}
+              {redirecting ? "お支払いページへ移動中…" : `今すぐ購入 — ${fp.price}`}
             </ProductPurchaseButton>
+
+            {checkoutError && <p role="alert" className="text-sm text-foreground">{checkoutError}</p>}
 
             <p className="text-center text-[10px] text-neutral-500 tracking-wider">
               ⚡ 1,247人が閲覧中 · 過去1時間に89点購入
@@ -360,7 +363,7 @@ const CelluLiftJPPage = () => {
                   { step: "2", title: "5分間マッサージ", desc: "強度を選び、ゆっくり円を描き、温感の効果を感じてください。" },
                 ].map((s, i) => (
                   <div key={i} className="flex gap-4 items-start">
-                    <div style={{ backgroundColor: ACCENT, boxShadow: `0 10px 25px -8px ${ACCENT}66` }} className="w-12 h-12 rounded-full text-white flex items-center justify-center shrink-0">
+                    <div style={{ backgroundColor: ACCENT, boxShadow: "var(--cellulift-step-shadow)" }} className="w-12 h-12 rounded-full text-white flex items-center justify-center shrink-0">
                       <span className="font-display text-xl">{s.step}</span>
                     </div>
                     <div>
@@ -443,7 +446,7 @@ const CelluLiftJPPage = () => {
               </p>
               <div className="flex flex-wrap gap-2">
                 {["お腹", "太もも", "お尻", "二の腕", "ヒップ", "背中"].map(area => (
-                  <span key={area} style={{ backgroundColor: `${ACCENT}12`, borderColor: `${ACCENT}33`, color: ACCENT }} className="text-[10px] font-bold tracking-wider border px-3 py-1.5 rounded-full">{area}</span>
+                  <span key={area} style={{ backgroundColor: "color-mix(in srgb, var(--cellulift-accent) 7%, transparent)", borderColor: "color-mix(in srgb, var(--cellulift-accent) 20%, transparent)", color: ACCENT }} className="text-[10px] font-bold tracking-wider border px-3 py-1.5 rounded-full">{area}</span>
                 ))}
               </div>
               <button onClick={scrollToBuy} style={{ backgroundColor: ACCENT }} className="inline-flex items-center gap-2 text-white px-6 py-3 rounded-xl text-xs font-bold tracking-widest hover:opacity-90 transition-opacity">
@@ -464,7 +467,7 @@ const CelluLiftJPPage = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {features.map((f, i) => (
               <div key={i} className="p-6 rounded-2xl border border-neutral-200 bg-white hover:shadow-lg transition-shadow space-y-3">
-                <div style={{ backgroundColor: `${ACCENT}15` }} className="w-12 h-12 rounded-xl flex items-center justify-center">
+                <div style={{ backgroundColor: "color-mix(in srgb, var(--cellulift-accent) 8%, transparent)" }} className="w-12 h-12 rounded-xl flex items-center justify-center">
                   <f.icon style={{ color: ACCENT }} className="w-6 h-6" />
                 </div>
                 <h3 className="font-bold text-sm tracking-wider">{f.title}</h3>
@@ -515,7 +518,7 @@ const CelluLiftJPPage = () => {
                         <Star key={j} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
                       ))}
                     </div>
-                    {r.verified && <span style={{ backgroundColor: `${ACCENT}15`, color: ACCENT }} className="text-[9px] px-2 py-0.5 rounded-full font-semibold">認証済み</span>}
+                    {r.verified && <span style={{ backgroundColor: "color-mix(in srgb, var(--cellulift-accent) 8%, transparent)", color: ACCENT }} className="text-[9px] px-2 py-0.5 rounded-full font-semibold">認証済み</span>}
                   </div>
                   <p className="text-sm text-neutral-700 leading-relaxed flex-1">「{r.text}」</p>
                   <div className="flex items-center justify-between pt-2 border-t border-neutral-100">
@@ -588,7 +591,7 @@ const CelluLiftJPPage = () => {
       </section>
 
       {/* Final CTA */}
-      <section style={{ background: `linear-gradient(135deg, ${ACCENT}, #8a0d24)` }} className="text-white py-20">
+      <section style={{ background: ACCENT }} className="text-white py-20">
         <div className="container mx-auto px-4 text-center space-y-6 max-w-2xl">
           <p className="text-[10px] tracking-[0.3em] font-bold opacity-80">期間限定フラッシュセール</p>
           <h2 className="font-display text-4xl sm:text-6xl tracking-tight leading-[0.95]">
