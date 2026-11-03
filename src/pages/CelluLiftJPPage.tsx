@@ -22,7 +22,7 @@ import { configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout
 import { CartDrawerJP } from "@/components/jp/CartDrawerJP";
 
 // Second image as main, then the rest
-const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
+const productImages = [heroFeatures, productMain, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
 
 const PRICE_JPY = 12500;
 const COMPARE_JPY = 20500;
