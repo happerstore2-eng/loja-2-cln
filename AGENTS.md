@@ -19,3 +19,4 @@ Keep Gravity Glider offers in a dedicated shared offer module with one Checkouts
 Resolve product-specific market price overrides through the shared productMarketPrices module across product pages, catalog and cart; never alter measured checkout prices to simulate a store price change.
 Use the shared Pushcut order formatter for both automatic notifications and the latest-order test; this keeps item quantities and USD conversion consistent without hardcoded examples.
 Keep Chanel optional checkout add-ons in a shared offer module and resolve all selected lines from the same active checkout configuration; missing add-on IDs must report an error rather than omit or substitute products.
+Keep the isolated Japanese Chanel offer in chanelJapanOffer with a dedicated configured checkout key and Japanese-only supporting pages; fixed regional offers must never reuse international variants or mutate the global locale.

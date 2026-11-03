@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] CH-25 Japão: /ch-25-jp e páginas de apoio isoladas em japonês, ¥24.900 de ¥1.168.000, produto separado em Checkouts; testes e navegador confirmam preços, FAQ e navegação sem substituição.
+- [ ] CH-25 Japão: liberar pagamento — depende da variante japonesa real de ¥24.900 cadastrada no checkout ativo; não reutilizar a variante internacional.
+
 - [x] Flyball: seis avaliações ilustrativas com estrelas douradas e rodapé completo com logo, suporte e políticas; links e layout verificados no celular.
 
 - [x] Flyball: visual aproximado da ch-25, logo central e idioma/moeda abreviados no canto, três fotos no carrossel de reviews e benefícios abaixo da compra; verificado no celular sem sobreposição.

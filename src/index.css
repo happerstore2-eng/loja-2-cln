@@ -4,6 +4,8 @@
 @tailwind components;
 @tailwind utilities;
 
+.chanel-japan-page { --review-star: 42 92% 48%; letter-spacing: 0; }
+
 .flyball-page {
   --review-star: 42 92% 48%;
   --background: 0 0% 100%;

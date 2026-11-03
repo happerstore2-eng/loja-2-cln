@@ -6,7 +6,7 @@ import Index from "@/pages/Index";
 
 // Bypass on admin pages so the user can always disable the cloaker.
 // Standalone landing pages are also bypassed so they remain accessible on desktop.
-const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag", "/pb", "/w/", "/flyball"];
+const BYPASS_PREFIXES = ["/admin", "/access-denied", "/wht-bags", "/panthari-bag", "/pb", "/w/", "/flyball", "/ch-25-jp"];
 
 // Bag pages: on desktop with the cloaker on, these render the /home page
 // instead of the real product page (URL stays the same, no product elements).

@@ -28,6 +28,8 @@ import CelluLiftPage from "@/pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
+import Chanel25MiniJPPage from "@/pages/Chanel25MiniJPPage";
+import ChanelJapanInfoPage from "@/pages/ChanelJapanInfoPage";
 import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniCartPage from "@/pages/Chanel25MiniCartPage.tsx";
 import Chanel25MiniWhopPage from "@/pages/Chanel25MiniWhopPage.tsx";
@@ -173,6 +175,12 @@ const AppContent = () => {
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
         <Route path="/ch-25" element={<Chanel25MiniPage />} />
+        <Route path="/ch-25-jp" element={<Chanel25MiniJPPage />} />
+        <Route path="/ch-25-jp/shipping" element={<ChanelJapanInfoPage />} />
+        <Route path="/ch-25-jp/returns" element={<ChanelJapanInfoPage />} />
+        <Route path="/ch-25-jp/privacy" element={<ChanelJapanInfoPage />} />
+        <Route path="/ch-25-jp/terms" element={<ChanelJapanInfoPage />} />
+        <Route path="/ch-25-jp/contact" element={<ChanelJapanInfoPage />} />
         <Route path="/ch-25-g" element={<Chanel25MiniGPage />} />
         <Route path="/ch-25-de" element={<Chanel25MiniDePage />} />
         <Route path="/ch-25-uk" element={<Chanel25MiniUkPage />} />

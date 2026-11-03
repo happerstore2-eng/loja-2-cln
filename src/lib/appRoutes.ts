@@ -29,6 +29,8 @@ import CelluLiftPage from "@/pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
+import Chanel25MiniJPPage from "@/pages/Chanel25MiniJPPage";
+import ChanelJapanInfoPage from "@/pages/ChanelJapanInfoPage";
 import Chanel25MiniGPage from "@/pages/Chanel25MiniGPage.tsx";
 import Chanel25MiniDePage from "@/pages/Chanel25MiniDePage.tsx";
 import Chanel25MiniUkPage from "@/pages/Chanel25MiniUkPage.tsx";
@@ -115,6 +117,12 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/cellulift-jp": CelluLiftJPPage,
   "/bags": BagsCollectionPage,
   "/ch-25": Chanel25MiniPage,
+  "/ch-25-jp": Chanel25MiniJPPage,
+  "/ch-25-jp/shipping": ChanelJapanInfoPage,
+  "/ch-25-jp/returns": ChanelJapanInfoPage,
+  "/ch-25-jp/privacy": ChanelJapanInfoPage,
+  "/ch-25-jp/terms": ChanelJapanInfoPage,
+  "/ch-25-jp/contact": ChanelJapanInfoPage,
   "/ch-25-g": Chanel25MiniGPage,
   "/ch-25-de": Chanel25MiniDePage,
   "/ch-25-uk": Chanel25MiniUkPage,
