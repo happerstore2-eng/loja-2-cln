@@ -11,14 +11,15 @@ import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
 /** Owner requirement: female customer photos only. */
 const TRUST_AVATARS = [avatar1, avatar3, avatar5];
 
-function PurchaseBenefits({ trustLine = "who ordered their bag here and wear theirs every day." }: { trustLine?: string }) {
+function PurchaseBenefits({ trustLine, language = "en" }: { trustLine?: string; language?: "en" | "ja" }) {
+  const japanese = language === "ja";
   const country = useShippingCountryCode();
   const [today, setToday] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setToday(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
-  const date = productDispatchDate(today).toLocaleDateString("en-US", {
+  const date = productDispatchDate(today).toLocaleDateString(japanese ? "ja-JP" : "en-US", {
     weekday: "short", month: "short", day: "numeric",
   });
   return (
@@ -26,11 +27,11 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-secondary px-3 py-3 text-xs leading-relaxed">
         <span className="inline-flex items-center gap-2">
           <span className="h-2 w-2 shrink-0 rounded-full bg-checkout-soft" />
-          <span>Ships by <strong>{date}</strong></span>
+          <span>{japanese ? "発送予定：" : "Ships by "}<strong>{date}</strong></span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Truck className="h-3.5 w-3.5 shrink-0 text-checkout-soft" />
-          Local Shipping{country ? ` · ${country}` : ""}
+          {japanese ? "国内配送 · 日本" : `Local Shipping${country ? ` · ${country}` : ""}`}
         </span>
       </div>
       <div className="flex items-center gap-3 rounded-xl border border-border bg-secondary px-3 py-3 text-left">
@@ -52,7 +53,7 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <p className="text-sm font-bold leading-tight text-foreground">Trusted by 100K+ customers</p>
+            <p className="text-sm font-bold leading-tight text-foreground">{japanese ? "10万人以上のお客様に選ばれています" : "Trusted by 100K+ customers"}</p>
             <span className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3 w-3 fill-amber-500 text-amber-500" />
@@ -60,7 +61,7 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
             </span>
           </div>
           <p className="mt-1 text-xs leading-snug text-muted-foreground">
-            {trustLine}
+            {trustLine ?? (japanese ? "Panthariでお気に入りのバッグを見つけたお客様。" : "who ordered their bag here and wear theirs every day.")}
           </p>
         </div>
       </div>
@@ -69,12 +70,12 @@ function PurchaseBenefits({ trustLine = "who ordered their bag here and wear the
 }
 
 /** Main product CTA shows benefits; secondary/sticky CTAs only pulse. */
-export function ProductPurchaseButton({ showBenefits = false, trustLine, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; belowButton?: ReactNode }) {
+export function ProductPurchaseButton({ showBenefits = false, trustLine, benefitsLanguage, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; benefitsLanguage?: "en" | "ja"; belowButton?: ReactNode }) {
   return (
     <>
       <Button {...props} className={cn("product-purchase-cta h-auto whitespace-normal font-sans", className)} />
       {belowButton}
-      {showBenefits && <PurchaseBenefits trustLine={trustLine} />}
+      {showBenefits && <PurchaseBenefits trustLine={trustLine} language={benefitsLanguage} />}
     </>
   );
 }
