@@ -52,7 +52,7 @@ export const WATCH_D2_COLOR_PRODUCT_KEYS = {
 } as const;
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
-  { key: CHANEL_JAPAN_OFFER.key, label: 'CHANEL 25 Mini · Japão (日本語 · ¥24,900)' },
+  { key: CHANEL_JAPAN_OFFER.key, label: `CHANEL 25 Mini · Japão (日本語 · ¥${CHANEL_JAPAN_OFFER.price.toLocaleString('ja-JP')})` },
   { key: FLYBALL_OFFER.key, label: `Flyball · 3-ball Christmas pack ($${FLYBALL_OFFER.price})` },
   ...CHANEL_CHECKOUT_UPSELLS.map(({ key, title, price }) => ({ key, label: `${title} ($${price})` })),
   ...GLIDER_CHECKOUT_PRODUCTS.map(({ key, label, price }) => ({ key, label: `${label} ($${price.toFixed(2)})` })),

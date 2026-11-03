@@ -1,6 +1,6 @@
 export const CHANEL_JAPAN_OFFER = {
   key: 'chanel-25-jp',
-  price: 24900,
+  price: 34900,
   compareAt: 1168000,
   currency: 'JPY',
   country: 'JP',
