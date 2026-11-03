@@ -1,7 +1,7 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
+import { buildConfiguredLuxuryCheckoutUrl, configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Check, ArrowRight, Flame } from "lucide-react";
 import productMain from "@/assets/cellulift/product-main.png";
 import heroFeatures from "@/assets/cellulift/hero-features.png";
@@ -93,10 +93,14 @@ const CountdownTimer = () => {
   );
 };
 
+const CELLULIFT_CHECKOUT_KEY = "cellulift-pro";
+
 const CelluLiftPage = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutReady, setCheckoutReady] = useState<boolean | null>(null);
 
   const currency = useLiveCurrency();
   const detectLocale = useLocaleStore((s) => s.detectLocale);
