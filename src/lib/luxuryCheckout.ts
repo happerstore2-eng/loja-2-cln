@@ -77,6 +77,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: 'ysl-heels', label: 'YSL Heels (shoes only)' },
   { key: 'dyson-ai-toothbrush', label: 'Dyson CameraJet ($149)' },
   { key: 'cellulift-pro', label: 'CelluLift Pro ($89)' },
+  { key: 'cellulift-pro-jp', label: 'CelluLift Pro · Japão (日本語 · ¥12,500)' },
   { key: 'chanel-gucci-earrings-kit', label: 'Chanel + Gucci Earrings Kit ($99)' },
   { key: 'jbl-boombox-4', label: 'JBL Boombox 4 · Blue ($189)' },
   { key: JBL_COLOR_PRODUCT_KEYS.black, label: 'JBL Boombox 4 · Black ($189)' },

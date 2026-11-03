@@ -3,6 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { LUXURY_PRODUCT_KEYS, configuredVariantId } from '@/lib/luxuryCheckout';
 
 describe('CelluLift Pro checkout registration', () => {
+  it('keeps the Japanese CelluLift variant separate from the international variant', () => {
+    expect(LUXURY_PRODUCT_KEYS.some((p) => p.key === 'cellulift-pro-jp')).toBe(true);
+    expect(configuredVariantId(
+      { id: 'active-checkout', variants: { 'cellulift-pro': '123001', 'cellulift-pro-jp': '123002' } },
+      'cellulift-pro-jp',
+    )).toBe('123002');
+    expect(configuredVariantId(
+      { id: 'active-checkout', variants: { 'cellulift-pro': '123001' } },
+      'cellulift-pro-jp',
+    )).toBeUndefined();
+  });
+
   it('registers the cellulift-pro key in Checkouts with the $89 price', () => {
     const entry = LUXURY_PRODUCT_KEYS.find((p) => p.key === 'cellulift-pro');
     expect(entry?.label).toContain('CelluLift Pro');

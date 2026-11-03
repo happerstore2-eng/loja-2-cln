@@ -44,7 +44,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
-  if (key === 'cellulift-pro') return celluliftPhoto;
+  if (key === 'cellulift-pro' || key === 'cellulift-pro-jp') return celluliftPhoto;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.accessory ? gliderAssets[glider.accessory] : gliderGallery[glider.imageIndex ?? 0];
   if (key === 'chanel-gucci-earrings-kit') return earringsKitPhoto.url;
@@ -71,6 +71,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
   if (key === 'cellulift-pro') return 89;
+  if (key === 'cellulift-pro-jp') return 12500;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.price;
   if (key === 'chanel-gucci-earrings-kit') return 99;
@@ -91,7 +92,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
 
 function PriceTag({ price, productKey }: { price?: number; productKey?: string }) {
   if (price == null || !Number.isFinite(price)) return null;
-  if (productKey === CHANEL_JAPAN_OFFER.key) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatChanelYen(price)}</span>;
+  if (productKey === CHANEL_JAPAN_OFFER.key || productKey === 'cellulift-pro-jp') return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatChanelYen(price)}</span>;
   return <span className="text-xs font-semibold text-primary whitespace-nowrap">${price.toFixed(2).replace(/\.00$/, '')}</span>;
 }
 
