@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Cadastrar CelluLift Pro Japão separadamente em Checkouts com foto e preço em ienes, sem alterar a página japonesa ou seu fluxo de compra.
 - [x] /cellulift: foto limpa do produto como imagem principal, botão direto ao checkout (permalink, mesma aba) e acento vermelho trocado por preto em toda a página.
 - [x] /cellulift: produto CelluLift Pro ($89) registrado em Checkouts; o botão resolve a variante da configuração ativa em vez do ID fixo antigo e só compra com ID real cadastrado.
 - [ ] /cellulift: liberar pagamento — o proprietário precisa cadastrar a variante real do CelluLift Pro em Checkouts; enquanto isso o botão fica desativado.
