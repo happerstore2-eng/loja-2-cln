@@ -106,6 +106,14 @@ const CelluLiftPage = () => {
   const detectLocale = useLocaleStore((s) => s.detectLocale);
   useEffect(() => { detectLocale(); }, [detectLocale]);
 
+  useEffect(() => {
+    let cancelled = false;
+    getActiveLuxuryConfig()
+      .then((cfg) => { if (!cancelled) setCheckoutReady(!!configuredVariantId(cfg, CELLULIFT_CHECKOUT_KEY)); })
+      .catch(() => { if (!cancelled) setCheckoutReady(false); });
+    return () => { cancelled = true; };
+  }, []);
+
   const fp = useMemo(() => ({
     price: formatPrice(PRODUCT_PRICE_USD, currency),
     compareAt: formatPrice(COMPARE_PRICE_USD, currency),
@@ -116,17 +124,19 @@ const CelluLiftPage = () => {
     document.getElementById("buy-section")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleCheckout = () => {
-    const url = buildCheckoutPermalink(
-      [{
-        checkoutVariantId: "gid://shopify/ProductVariant/43282144690266",
+  const handleCheckout = async () => {
+    if (redirecting || checkoutReady !== true) return;
+    setRedirecting(true);
+    try {
+      const url = await buildConfiguredLuxuryCheckoutUrl(
+        CELLULIFT_CHECKOUT_KEY,
         quantity,
-        handle: "cellulift-pro",
-        isExternalProduct: true,
-      }],
-      { currency: currency === "EUR" ? "EUR" : undefined }
-    );
-    window.location.assign(url);
+        currency === "EUR" ? "EUR" : undefined
+      );
+      if (url) window.location.assign(url);
+    } finally {
+      setRedirecting(false);
+    }
   };
 
   return (
@@ -239,9 +249,10 @@ const CelluLiftPage = () => {
             {/* CTA */}
             <ProductPurchaseButton showBenefits
               onClick={handleCheckout}
+              disabled={checkoutReady !== true || redirecting}
               className=" w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
-              CHECKOUT NOW
+              {redirecting ? "REDIRECTING…" : "CHECKOUT NOW"}
             </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-neutral-500 uppercase tracking-wider">
