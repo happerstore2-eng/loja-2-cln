@@ -8,7 +8,8 @@ import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
-import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, configuredVariantId } from "@/lib/luxuryCheckout";
+import { getActiveLuxuryConfig, configuredVariantId } from "@/lib/luxuryCheckout";
+import { buildChanelJapanCheckoutUrl } from "@/lib/chanelJapanCheckout";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -105,11 +106,9 @@ const Chanel25MiniJPPage = () => {
     if (redirecting || !configured) return;
     setRedirecting(true);
     try {
-      const url = await buildConfiguredLuxuryCheckoutUrl(CHANEL_JAPAN_OFFER.key, qty, 'JPY', 'JP');
+      const url = await buildChanelJapanCheckoutUrl(qty);
       if (!url) throw new Error('現在お支払いをご利用いただけません。');
-      const localized = new URL(url);
-      localized.searchParams.set('locale', 'ja');
-      navigateSameTab(localized.toString());
+      navigateSameTab(url);
     } catch { toast.error('お支払い画面を開けませんでした。もう一度お試しください。'); }
     finally { setRedirecting(false); }
   };

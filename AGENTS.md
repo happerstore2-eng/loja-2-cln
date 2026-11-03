@@ -20,3 +20,4 @@ Resolve product-specific market price overrides through the shared productMarket
 Use the shared Pushcut order formatter for both automatic notifications and the latest-order test; this keeps item quantities and USD conversion consistent without hardcoded examples.
 Keep Chanel optional checkout add-ons in a shared offer module and resolve all selected lines from the same active checkout configuration; missing add-on IDs must report an error rather than omit or substitute products.
 Keep the isolated Japanese Chanel offer in chanelJapanOffer with a dedicated configured checkout key and Japanese-only supporting pages; fixed regional offers must never reuse international variants or mutate the global locale.
+Build the Japanese Chanel redirect through chanelJapanCheckout without reserializing the shared cart URL; preserving Shopify's bare checkout flag prevents Bad Request while keeping Japanese localization.
