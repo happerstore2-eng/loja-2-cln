@@ -4,19 +4,11 @@ import { ChanelJapanHeader, ChanelJapanFooter } from "@/components/ChanelJapanLa
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
-import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
-import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ChanelUnitColors } from "@/components/ChanelUnitColors";
-import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
+import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
-import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, configuredVariantId } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode } from "@/lib/currency";
-import { stockWarningFor } from "@/lib/bagStats";
-import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
 import review2 from "@/assets/chanel25black/review-2.png";
@@ -47,7 +39,6 @@ const REVIEWS = [
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 
-const PRICE_USD = 289;
 
 
 const TEXT_REVIEWS = [
@@ -76,7 +67,7 @@ const faqs = [
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
   const [open, setOpen] = useState(false);
   return (
-    <Button variant="ghost" onClick={() => setOpen(!open)} className="w-full text-left border-b border-border py-4">
+    <Button variant="ghost" onClick={() => setOpen(!open)} className="h-auto block whitespace-normal w-full text-left border-b border-border py-4">
       <div className="flex justify-between items-center gap-4">
         <span className="text-sm font-medium">{q}</span>
         <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -88,12 +79,9 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 
 const Chanel25MiniJPPage = () => {
   const [active, setActive] = useState(0);
-  const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = color === "chanel-25-mini" ? CHANEL_25_MAIN_GALLERY : CHANEL_25_IMAGES[color];
-  const selectColor = (key: string) => { setColor(key); setActive(0); };
+  const IMAGES = CHANEL_25_IMAGES["chanel-25-mini"];
   const [qty, setQty] = useState(1);
-  const [extraColors, setExtraColors] = useState<string[]>([]);
-  const [redirecting, set移動中…] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const reviewPhotos = useReviewOverrides("chanel-25-mini", REVIEWS.map((r) => r.image));
   const [configured, setConfigured] = useState(false);
@@ -115,7 +103,7 @@ const Chanel25MiniJPPage = () => {
   const priceLabel = formatChanelYen(CHANEL_JAPAN_OFFER.price);
   const handleBuy = async () => {
     if (redirecting || !configured) return;
-    set移動中…(true);
+    setRedirecting(true);
     try {
       const url = await buildConfiguredLuxuryCheckoutUrl(CHANEL_JAPAN_OFFER.key, qty, 'JPY', 'JP');
       if (!url) throw new Error('現在お支払いをご利用いただけません。');
@@ -123,7 +111,7 @@ const Chanel25MiniJPPage = () => {
       localized.searchParams.set('locale', 'ja');
       navigateSameTab(localized.toString());
     } catch { toast.error('お支払い画面を開けませんでした。もう一度お試しください。'); }
-    finally { set移動中…(false); }
+    finally { setRedirecting(false); }
   };
 
   return (
@@ -143,7 +131,8 @@ const Chanel25MiniJPPage = () => {
               <Button variant="ghost"
                 key={i}
                 onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-muted ${active === i ? "border-foreground" : "border-transparent"}`}
+                aria-label={`商品画像 ${i + 1}`}
+                className={`h-auto p-0 aspect-square rounded-lg overflow-hidden border-2 bg-muted ${active === i ? "border-foreground" : "border-transparent"}`}
               >
                 <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
               </Button>
