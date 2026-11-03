@@ -131,7 +131,7 @@ const CelluLiftPage = () => {
       {/* Sticky top bar */}
       <div className="relative z-50">
       <div style={{ backgroundColor: ACCENT }} className="text-center py-2.5 text-xs font-bold tracking-widest uppercase text-white">
-        🔥 FLASH SALE% OFF · FREE LOCAL SHIPPING
+        🔥 FLASH SALE {SAVINGS_PCT}% OFF · FREE LOCAL SHIPPING
       </div>
 
       {/* Header */}
@@ -235,10 +235,10 @@ const CelluLiftPage = () => {
 
             {/* CTA */}
             <ProductPurchaseButton showBenefits
-              onClick={handleAddToCart}
+              onClick={handleCheckout}
               className=" w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
-              ADD TO CART
+              CHECKOUT NOW
             </ProductPurchaseButton>
 
             <p className="text-center text-[10px] text-neutral-500 uppercase tracking-wider">
@@ -579,7 +579,7 @@ const CelluLiftPage = () => {
       </section>
 
       {/* Final CTA */}
-      <section style={{ background: `linear-gradient(135deg, ${ACCENT}, #8a0d24)` }} className="text-white py-20">
+      <section style={{ background: `linear-gradient(135deg, ${ACCENT}, #000000)` }} className="text-white py-20">
         <div className="container mx-auto px-4 text-center space-y-6 max-w-2xl">
           <p className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-80">LIMITED FLASH SALE</p>
           <h2 className="font-display text-4xl sm:text-6xl tracking-tight leading-[0.95]">
@@ -593,7 +593,7 @@ const CelluLiftPage = () => {
             onClick={scrollToBuy}
             className="inline-block px-12 py-5 rounded-xl font-bold text-sm uppercase tracking-widest bg-white text-neutral-900 hover:bg-neutral-100 transition-colors"
           >
-            CLAIM YOURS% OFF
+            {SAVINGS_PCT}% OFF — CLAIM YOURS
           </button>
           <p className="text-[10px] uppercase tracking-wider opacity-80">
             Free local shipping · 30-day money-back guarantee
