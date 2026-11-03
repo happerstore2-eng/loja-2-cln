@@ -16,6 +16,7 @@ import flyballPhoto from '@/assets/flyball/three-colors.png.asset.json';
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
 import earringsKitPhoto from '@/assets/earrings-kit/open.png.asset.json';
 import jblBluePhoto from '@/assets/jbl/blue-1.jpg';
+import celluliftPhoto from '@/assets/cellulift/product-main.png';
 import jblBlackPhoto from '@/assets/jbl/black-1.jpg';
 import jblWhitePhoto from '@/assets/jbl/white-1.jpg';
 import watchBlackPhoto from '@/assets/watch-d2/black-front.jpg';
@@ -43,6 +44,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
+  if (key === 'cellulift-pro') return celluliftPhoto;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.accessory ? gliderAssets[glider.accessory] : gliderGallery[glider.imageIndex ?? 0];
   if (key === 'chanel-gucci-earrings-kit') return earringsKitPhoto.url;
@@ -68,6 +70,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
+  if (key === 'cellulift-pro') return 89;
   const glider = GLIDER_CHECKOUT_PRODUCTS.find((p) => p.key === key);
   if (glider) return glider.price;
   if (key === 'chanel-gucci-earrings-kit') return 99;
