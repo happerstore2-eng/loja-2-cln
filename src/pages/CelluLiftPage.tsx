@@ -1,6 +1,7 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { buildCheckoutPermalink } from "@/lib/checkoutMapping";
 import { ShieldCheck, Truck, RotateCcw, Star, Clock, ChevronDown, Zap, Battery, Sparkles, Target, Waves, Check, ArrowRight, Flame } from "lucide-react";
 import productMain from "@/assets/cellulift/product-main.png";
 import heroFeatures from "@/assets/cellulift/hero-features.png";
@@ -23,14 +24,14 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 
-// Second image as main, then the rest
-const productImages = [heroFeatures, productMain, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
+// Clean product shot (image 2) as main, then the rest
+const productImages = [productMain, heroFeatures, standardFeatures, targetCellulite, whyItWorks, beforeAfter];
 
 const PRODUCT_PRICE_USD = 89;
 const COMPARE_PRICE_USD = 159;
 const SAVINGS_PCT = Math.round(((COMPARE_PRICE_USD - PRODUCT_PRICE_USD) / COMPARE_PRICE_USD) * 100);
 
-const ACCENT = "#d11a3a"; // refined deep red, works on white
+const ACCENT = "#111111"; // black, works on white
 
 const features = [
   { icon: Flame, title: "Red & Blue LED Therapy", desc: "Clinically inspired light targets stubborn cellulite at the source." },
