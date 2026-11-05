@@ -476,6 +476,13 @@
 }
 
 /* Product purchase controls only; never affects menus or cart controls. */
+.chanel-studio-page {
+  --checkout-soft: 0 0% 0%;
+  --checkout-soft-foreground: 0 0% 100%;
+}
+.chanel-studio-page .product-purchase-cta { animation: none; }
+.chanel-studio-page .studio-reviews .flex.items-center.gap-2 { flex-wrap: wrap; }
+
 .product-purchase-cta {
   background: hsl(var(--checkout-soft)) !important;
   color: hsl(var(--checkout-soft-foreground)) !important;
