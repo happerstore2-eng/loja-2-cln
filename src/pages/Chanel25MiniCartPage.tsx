@@ -40,7 +40,7 @@ const REVIEWS = [
 ];
 
 const PRESS_PHOTOS = [review2, review8, review10, review4];
-const PRICE_USD = 289;
+const PRICE_USD = 389;
 const COMPARE_USD = 6900;
 
 const TEXT_REVIEWS = [
@@ -52,7 +52,7 @@ const TEXT_REVIEWS = [
   { name: "Zoe C.", time: "1 week ago", text: "Packaging was so luxurious — felt like a real boutique experience." },
 ];
 
-const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = { CAD: 289, EUR: 179, AUD: 289, NZD: 289 };
+const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = { CAD: 389, EUR: 179, AUD: 389, NZD: 389 };
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];

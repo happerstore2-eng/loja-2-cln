@@ -42,7 +42,7 @@ const REVIEWS = [
 const PRESS_PHOTOS = [review2, review8, review10, review4];
 
 
-const PRICE_USD = 289;
+const PRICE_USD = 389;
 
 
 const TEXT_REVIEWS = [
@@ -62,10 +62,10 @@ const TEXT_REVIEWS = [
 
 // Fixed regional prices — override conversion rates for these currencies
 const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
-  CAD: 289,   // Canada
+  CAD: 389,   // Canada
   EUR: 179,   // Europe
-  AUD: 289,   // Oceania
-  NZD: 289,   // Oceania
+  AUD: 389,   // Oceania
+  NZD: 389,   // Oceania
 };
 
 // Currencies routed to the localized checkout (Canada, Europe, Oceania).
