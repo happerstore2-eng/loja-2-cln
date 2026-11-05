@@ -15,6 +15,7 @@ export default function Chanel25MiniStudioPage() {
       headerLogo={headerLogo.url}
       footerLogo={footerLogo.url}
       brandName="CHANEL"
+      simplified
     />
   );
 }

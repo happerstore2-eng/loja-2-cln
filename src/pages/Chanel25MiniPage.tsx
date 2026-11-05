@@ -112,9 +112,10 @@ type Chanel25MiniPresentation = {
   headerLogo?: string;
   footerLogo?: string;
   brandName?: string;
+  simplified?: boolean;
 };
 
-const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel25MiniPresentation = {}) => {
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false }: Chanel25MiniPresentation = {}) => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
@@ -169,9 +170,9 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className={`min-h-screen bg-background text-foreground ${simplified ? "chanel-studio-page" : ""}`}>
 
-      <MaisonHeader dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
+      <MaisonHeader hideNav={simplified} dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -212,9 +213,9 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(6900, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+          {!simplified && <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
             <Truck className="w-3 h-3" /> Local Shipping · US
-          </p>
+          </p>}
 
           <ChanelColorSelector active={color} onSelect={selectColor} />
 
@@ -249,16 +250,16 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
           </div>
 
           {/* CTA */}
-          <ProductPurchaseButton showBenefits
+          <ProductPurchaseButton showBenefits={!simplified}
             onClick={handleBuy}
             disabled={redirecting}
             className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
+            <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting to checkout" : simplified ? "Finalizar compra" : "Secure Checkout"}</span>
           </ProductPurchaseButton>
 
-          <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
+          {!simplified && <><div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
           </div>
           <TrustpilotStrip />
@@ -277,7 +278,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
               <ShieldCheck className="w-4 h-4 mx-auto mb-1" />
               <p className="text-[10px] uppercase tracking-wider">Secure Checkout</p>
             </div>
-          </div>
+          </div></>}
         </div>
       </section>
 
@@ -286,11 +287,11 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+          <div className={simplified ? "mt-2" : "bg-red-50 border border-red-200 rounded-2xl p-4 mt-2"}>
+            <div className={`flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider ${simplified ? "text-destructive" : "text-red-600"}`}>
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${simplified ? "bg-destructive" : "bg-red-400"}`}></span>
+                <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${simplified ? "bg-destructive" : "bg-red-500"}`}></span>
               </span>
               {stockWarningFor("chanel-25-mini") ?? "Limited Stock — Selling Fast"}
             </div>
@@ -340,7 +341,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
       </section>
 
       {/* Photo Reviews — big image style */}
-      <section className="bg-secondary/40 py-12 lg:py-20">
+      <section className={`bg-secondary/40 lg:py-20 ${simplified ? "studio-reviews py-8" : "py-12"}`}>
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
@@ -357,23 +358,23 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
 
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
             {REVIEWS.map((r, i) => (
-              <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
+              <div key={i} className={`snap-start shrink-0 sm:w-[46%] bg-background border border-border overflow-hidden shadow-sm ${simplified ? "w-[62%] rounded-lg" : "w-[78%] rounded-3xl"}`}>
                 <img
                   src={reviewPhotos[i] || r.image}
                   alt={`${r.name} with CHANEL 25 Mini`}
                   loading="lazy"
-                  className="w-full aspect-[4/5] object-cover"
+                  className={`w-full object-cover ${simplified ? "aspect-square sm:aspect-[4/5]" : "aspect-[4/5]"}`}
                 />
-                <div className="p-5">
+                <div className={simplified ? "p-3" : "p-5"}>
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-base font-bold">{r.name}</p>
-                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
+                    <p className={simplified ? "text-xs sm:text-base font-bold" : "text-base font-bold"}>{r.name}</p>
+                    <span className={`${simplified ? "text-[9px] sm:text-[11px]" : "text-[11px]"} text-muted-foreground shrink-0`}>{r.time}</span>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
                     <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
                     <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
                   </div>
-                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">
+                  <p className={`${simplified ? "text-xs" : "text-sm"} sm:text-base text-foreground/80 leading-relaxed mt-2`}>
                     "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
                   </p>
                 </div>
@@ -382,13 +383,13 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
           </div>
 
           {/* Text-only reviews */}
-          <div className="mt-12">
+          <div className={simplified ? "mt-6" : "mt-12"}>
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
             <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
             <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-6" style={{ scrollbarWidth: "none" }}>
               {TEXT_REVIEWS.map((r, i) => (
-                <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
-                  <div className="flex items-center justify-between gap-2">
+                <div key={i} className={`snap-start shrink-0 sm:w-[40%] bg-background border border-border ${simplified ? "w-[62%] rounded-lg p-3" : "w-[75%] rounded-2xl p-4"}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-bold">{r.name}</p>
                     <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
                   </div>
@@ -406,7 +407,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
       </section>
 
       {/* Shipping & guarantee */}
-      <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
+      {!simplified && <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
             { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
@@ -420,16 +421,16 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* FAQ */}
-      <section className="container mx-auto px-4 lg:px-8 pb-12 max-w-2xl">
+      <section className={`container mx-auto px-4 lg:px-8 pb-12 max-w-2xl ${simplified ? "pt-8" : ""}`}>
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
         {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
 
       {/* Final CTA */}
-      <section className="bg-foreground text-background py-12">
+      {!simplified && <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
           <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">{brandName ?? "Panthari"}</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {priceLabel}</h2>
@@ -446,7 +447,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
             <Lock className="w-3 h-3" /> Secure encrypted checkout
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Sticky bottom CTA */}
       {showStickyCta && (
@@ -462,14 +463,14 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel
               className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              {redirecting ? "Redirecting" : "Secure Checkout"}
+              <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting" : simplified ? "Finalizar compra" : "Secure Checkout"}</span>
             </ProductPurchaseButton>
           </div>
         </div>
       )}
-      <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-kit" />
-      <LuxuryInstagramSection />
-      <MaisonFooter logoSrc={footerLogo} brandName={brandName} />
+      {!simplified && <><YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-kit" />
+      <LuxuryInstagramSection /></>}
+      <MaisonFooter simplified={simplified} logoSrc={footerLogo} brandName={brandName} />
     </div>
   );
 };

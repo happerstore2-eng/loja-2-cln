@@ -177,10 +177,40 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName = "Panthari" }: { staticNav?: boolean; white?: boolean; logoSrc?: string; brandName?: string } = {}) => {
+export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName = "Panthari", simplified = false }: { staticNav?: boolean; white?: boolean; logoSrc?: string; brandName?: string; simplified?: boolean } = {}) => {
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
   const P = (branded: string, whiteHref: string) => (white ? whiteHref : branded);
+  if (simplified) {
+    const columns = [
+      { title: "Client Care", items: ["Track Your Order", "Shipping", "Returns & Exchanges", "Refund Request", "Contact Us", "My Account"] },
+      { title: brandName, items: ["Our Story", "Craftsmanship", "Journal", "All Bags", "Contact"] },
+      { title: "Shop", items: ["Mini Bag 25", "All Bags", "Featured Bags", "New In", "My Orders"] },
+      { title: "Legal", items: ["Privacy Policy", "Terms of Service", "Shipping Policy", "Return Policy", "Cookies"] },
+    ];
+    return (
+      <footer id="footer" className="bg-primary text-primary-foreground">
+        <div className="container mx-auto px-6 lg:px-10 py-10 grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div className="col-span-2 md:col-span-1">
+            <img src={logoSrc ?? logoWhite} alt={brandName} className="h-7 w-auto max-w-[180px] object-contain" />
+            <p className="text-xs text-primary-foreground/60 mt-5 leading-relaxed">Timeless leather goods designed with intention. A quiet approach to luxury.</p>
+            <div className="flex flex-wrap items-center gap-2 mt-5">
+              <div className="flex">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="w-3 h-3 fill-primary-foreground text-primary-foreground" />)}</div>
+              <span className="text-[10px] uppercase text-primary-foreground/60">4.9 · 12,431 reviews</span>
+            </div>
+          </div>
+          {columns.map(({ title, items }) => (
+            <div key={title}>
+              <h4 className="text-[10px] uppercase text-primary-foreground mb-4">{title}</h4>
+              <ul className="space-y-2.5 text-xs text-primary-foreground/60">
+                {items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </footer>
+    );
+  }
   return (
   <footer
     id="footer"
