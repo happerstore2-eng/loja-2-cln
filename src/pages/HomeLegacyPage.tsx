@@ -49,19 +49,19 @@ import yslHero from "@/assets/ysl-heels-bag/hero.png.asset.json";
 
 /* ============================ CATEGORY TILES ============================ */
 const CATEGORIES: { name: string; productName: string; image: string; href: string; key: LuxuryProductKey; price: number; compare: number }[] = [
-  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 289, compare: 6900 },
+  { name: "Handbags", productName: "Chanel 25 Mini", image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 389, compare: 6900 },
   { name: "Totes", productName: "Louis Vuitton Neverfull GM · Beige", image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", price: 330, compare: 1100 },
   { name: "Shoulder", productName: "Louis Vuitton Monogram Boulogne", image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", price: 310, compare: 1875 },
-  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 289, compare: 6900 },
+  { name: "Clutches", productName: "Chanel 25 Mini", image: bagBlack, href: "/ch-25-cart", key: "chanel-25-mini-kit", price: 389, compare: 6900 },
 
 ];
 
 /* ============================ FEATURED BAGS ============================ */
 const BAGS: { name: string; brand: string; tag: string; price: number; compare: number; image: string; href: string; key: LuxuryProductKey; contain?: boolean; imageClass?: string }[] = [
-  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 289, compare: 6900, image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 289, compare: 6900, image: chanelWhiteBag.url, href: "/ch-25-wht", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 289, compare: 6900, image: chanelSilverBag.url, href: "/ch-25-slv", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
-  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 289, compare: 6900, image: chanelBurgundyBag.url, href: "/ch-25-brg", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini - Black", brand: "Chanel", tag: "New In", price: 389, compare: 6900, image: chanelBag.url, href: "/ch-25-cart", key: "chanel-25-mini-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · White", brand: "Chanel", tag: "New In", price: 389, compare: 6900, image: chanelWhiteBag.url, href: "/ch-25-wht", key: "chanel-25-mini-white-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Silver", brand: "Chanel", tag: "New In", price: 389, compare: 6900, image: chanelSilverBag.url, href: "/ch-25-slv", key: "chanel-25-mini-silver-kit", contain: true, imageClass: CHANEL_ZOOM },
+  { name: "Chanel 25 Mini · Burgundy", brand: "Chanel", tag: "New In", price: 389, compare: 6900, image: chanelBurgundyBag.url, href: "/ch-25-brg", key: "chanel-25-mini-burgundy-kit", contain: true, imageClass: CHANEL_ZOOM },
   { name: "Louis Vuitton Neverfull GM · Beige", brand: "Louis Vuitton", tag: "New In", price: 330, compare: 1100, image: lvBag.url, href: "/lv-nf-gm", key: "lv-neverfull-gm", contain: true },
   { name: "Louis Vuitton Neverfull MM · Noir Empreinte", brand: "Louis Vuitton", tag: "New In", price: 400, compare: 3800, image: lvNoirBag.url, href: "/lv-nf-nr", key: "lv-neverfull-noir", contain: true },
   { name: "Louis Vuitton Monogram Boulogne", brand: "Louis Vuitton", tag: "New In", price: 310, compare: 1875, image: lvBoulogneBag.url, href: "/lv-blg", key: "lv-boulogne", contain: true, imageClass: LV_BOULOGNE_ZOOM },
@@ -312,12 +312,12 @@ const Index = () => {
                 <span>Earrings included free with this kit.</span>
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", 289, currency)}</span>
+                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", 389, currency)}</span>
                 <span className="text-neutral-400 line-through text-sm">{fmt(6900)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <AddToCartButton
-                  bag={{ key: "chanel-25-mini-kit" as LuxuryProductKey, name: "Chanel 25 Mini · Black + Earrings (Kit)", image: chanelKitBag.url, price: 289, compare: 6900 }}
+                  bag={{ key: "chanel-25-mini-kit" as LuxuryProductKey, name: "Chanel 25 Mini · Black + Earrings (Kit)", image: chanelKitBag.url, price: 389, compare: 6900 }}
                   className="sm:w-auto px-8"
                 />
                 <Link
