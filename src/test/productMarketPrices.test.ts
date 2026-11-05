@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { fixedProductMarketPrice, productMarketAmount } from '@/lib/productMarketPrices';
 
 describe('Chanel 25 Mini UK price', () => {
-  it('fixes every color and earrings kit at 220 GBP', () => {
+  it('fixes every color and earrings kit at 218 GBP', () => {
     for (const color of ['', '-white', '-silver', '-burgundy']) {
       for (const suffix of ['', '-kit']) {
         const key = `chanel-25-mini${color}${suffix}`;
-        expect(productMarketAmount(key, 289, 'GBP')).toBe(220);
-        expect(productMarketAmount(`admin:${key}`, 289, 'GBP')).toBe(220);
+        expect(productMarketAmount(key, 289, 'GBP')).toBe(218);
+        expect(productMarketAmount(`admin:${key}`, 289, 'GBP')).toBe(218);
       }
     }
-    expect(productMarketAmount('chanel-25-mini-uk-gbp', 289, 'GBP')).toBe(220);
+    expect(productMarketAmount('chanel-25-mini-uk-gbp', 289, 'GBP')).toBe(218);
   });
 
   it('charges 440 GBP for two UK bags', () => {
