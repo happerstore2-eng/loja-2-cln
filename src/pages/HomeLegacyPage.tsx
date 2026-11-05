@@ -312,7 +312,7 @@ const Index = () => {
                 <span>Earrings included free with this kit.</span>
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", 289, currency)}</span>
+                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", 389, currency)}</span>
                 <span className="text-neutral-400 line-through text-sm">{fmt(6900)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
