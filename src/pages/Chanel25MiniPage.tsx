@@ -172,7 +172,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   return (
     <div className={`min-h-screen bg-background text-foreground ${simplified ? "chanel-studio-page" : ""}`}>
 
-      <MaisonHeader hideNav={simplified} dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
+      <MaisonHeader hideTopBar={simplified} hideNav={simplified} dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
