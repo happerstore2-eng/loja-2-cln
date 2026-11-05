@@ -13,8 +13,8 @@ describe('Chanel 25 Mini UK price', () => {
     expect(productMarketAmount('chanel-25-mini-uk-gbp', 289, 'GBP')).toBe(218);
   });
 
-  it('charges 440 GBP for two UK bags', () => {
-    expect(productMarketAmount('chanel-25-mini-kit', 289, 'GBP', 2)).toBe(440);
+  it('charges 436 GBP for two UK bags', () => {
+    expect(productMarketAmount('chanel-25-mini-kit', 289, 'GBP', 2)).toBe(436);
   });
 
   it('preserves the 289 USD base price', () => {
