@@ -1,7 +1,7 @@
 import { convertPrice, formatPrice, type CurrencyCode } from './currency';
 
 /** Product-specific market prices are independent of exchange-rate refreshes. */
-export const CHANEL_25_UK_PRICE = 220;
+export const CHANEL_25_UK_PRICE = 218;
 
 export function fixedProductMarketPrice(key: string | null | undefined, currency: CurrencyCode): number | null {
   const normalized = key?.replace(/^admin:/, '');
