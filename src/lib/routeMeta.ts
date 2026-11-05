@@ -43,6 +43,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/cellulift-jp", label: "CelluLift JP" },
   { path: "/bags", label: "All Bags Collection" },
   { path: "/ch-25", label: "Chanel 25 Mini" },
+  { path: "/ch-25-mini", label: "CHANEL 25 Mini · White-background photos" },
   { path: "/ch-25-jp", label: "CHANEL 25 Mini · Japão ¥34,900" },
   { path: "/ch-25-jp/shipping", label: "CH-25 Japão · 配送" },
   { path: "/ch-25-jp/returns", label: "CH-25 Japão · 返品" },

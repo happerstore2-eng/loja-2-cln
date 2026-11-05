@@ -1,4 +1,5 @@
 Register every new public page in `src/lib/routeMeta.ts`, `src/lib/appRoutes.ts`, and the explicit `src/App.tsx` route list; the app router and page-level cloak/pixel selectors currently use both registries.
+Use presentation props on Chanel25MiniPage for the isolated studio-photo page; shared offer and checkout logic prevent divergence from CH-25 while leaving its default appearance unchanged.
 Keep Flyball's isolated offer in one shared module and register its three-ball bundle as one product in Checkouts; do not enable purchase until the real bundle and authenticated payment integration are available.
 Keep Flyball's footer product-neutral and separate from MaisonFooter because bag-specific merchandising and guarantees do not apply to the toy offer.
 Keep owner-supplied Flyball testimonials and review totals in flyballReviews, separate from photos, because photos must not be attributed to named customers without an explicit match.
