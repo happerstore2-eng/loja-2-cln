@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Simplificar somente /ch-25-mini: logo sem menu/carrinho, botão preto Finalizar compra, sem comunidade/gatilhos de confiança, alerta vermelho sem fundo, reviews compactas, FAQ seguida de rodapé com textos sem links e sem cartões/linha inferior.
+- [x] Simplificar somente /ch-25-mini: logo sem menu/carrinho, botão preto Finalizar compra, sem comunidade/gatilhos de confiança, alerta vermelho sem fundo, reviews compactas, FAQ seguida de rodapé com textos sem links e sem cartões/linha inferior. Conferido no celular e desktop; /ch-25 original preservada, cinco testes passaram.
 
 - [x] Criar /ch-25-mini isolada com logos fornecidas, cabeçalho branco, rodapé preto e galeria de fundo branco; preservar oferta, brinco, gatilhos e checkout da /ch-25. Conferida em celular e desktop com imagens servidas pelo serviço de arquivos; 10 testes existentes passaram.
 
