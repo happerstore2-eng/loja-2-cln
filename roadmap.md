@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Criar /ch-25-mini isolada com logos fornecidas, cabeçalho branco, rodapé preto e galeria de fundo branco; preservar oferta, brinco, gatilhos e checkout da /ch-25. Conferida em celular e desktop com imagens servidas pelo serviço de arquivos; 10 testes existentes passaram.
+
 - [x] Corrigir destino das mudanças CelluLift: aplicar imagem 2 principal, preto e checkout direto na mesma aba somente em /cellulift-jp; restaurar galeria, vermelho e carrinho internacionais.
 - [x] Manter CelluLift Japão separado em Checkouts, resolvendo exclusivamente a variante japonesa com JP/JPY.
 - [ ] CelluLift Japão: alinhar preço na loja de pagamento — checkout real abriu em japonês na mesma aba, mas cobra ¥12.100 enquanto a página mostra ¥12.500; depende do ajuste pelo proprietário.

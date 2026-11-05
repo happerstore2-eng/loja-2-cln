@@ -79,7 +79,7 @@ const WHITE_NAV: { l: string; h: string; to?: string }[] = [
   { l: "Contact", h: "/support", to: "/support" },
 ];
 
-export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp, dark = true, topBarMessage }: { staticNav?: boolean; hideTopBar?: boolean; hideNav?: boolean; white?: boolean; dark?: boolean; topBarMessage?: string } = {}) => {
+export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp, dark = true, topBarMessage, logoSrc, brandName = "Panthari" }: { staticNav?: boolean; hideTopBar?: boolean; hideNav?: boolean; white?: boolean; dark?: boolean; topBarMessage?: string; logoSrc?: string; brandName?: string } = {}) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
@@ -102,7 +102,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
       <header className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} relative z-40`}>
         {!hideTopBar && <TopBar message={topBarMessage} />}
         <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
-          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-10 w-auto object-contain" />
+          <img src={logoSrc ?? (dark ? logoWhite : logoBlack)} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
         </div>
       </header>
     );
@@ -121,7 +121,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
         </div>
 
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={dark ? logoWhite : logoBlack} alt="Panthari" className="h-10 w-auto object-contain" />
+          <img src={logoSrc ?? (dark ? logoWhite : logoBlack)} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
         </Link>
 
         <div className="flex items-center gap-5">
@@ -177,7 +177,7 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: boolean; white?: boolean } = {}) => {
+export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName = "Panthari" }: { staticNav?: boolean; white?: boolean; logoSrc?: string; brandName?: string } = {}) => {
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
   const P = (branded: string, whiteHref: string) => (white ? whiteHref : branded);
@@ -192,7 +192,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
           }
         : undefined
     }
-    className="bg-neutral-950 text-neutral-300"
+    className={logoSrc ? "bg-primary text-primary-foreground" : "bg-neutral-950 text-neutral-300"}
   >
     {/* Trust strip */}
     <div className="border-b border-white/10">
@@ -213,7 +213,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
     <div className="border-b border-white/10">
       <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent-foreground/70 mb-3">Panthari</p>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent-foreground/70 mb-3">{brandName}</p>
           <h3 className="font-serif text-2xl lg:text-3xl text-campaign-foreground leading-tight">Stay in the know.</h3>
           <p className="text-sm text-campaign-foreground/70 mt-3 max-w-md">Discover timeless bags to give, or keep.</p>
         </div>
@@ -227,7 +227,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
     {/* Columns */}
     <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
       <div className="col-span-2 md:col-span-1">
-        <img src={logoWhite} alt="Panthari" className="h-10 w-auto object-contain" />
+        <img src={logoSrc ?? logoWhite} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
         <p className="text-xs text-neutral-400 mt-5 leading-relaxed">
           Timeless leather goods designed with intention. A quiet approach to luxury.
         </p>
@@ -250,7 +250,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
       </div>
 
       <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">Panthari</h4>
+        <h4 className="text-[10px] uppercase tracking-[0.3em] text-white mb-4">{brandName}</h4>
         <ul className="space-y-2.5 text-xs text-neutral-400">
           {white ? (
             <>
@@ -328,7 +328,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp }: { staticNav?: bool
     {/* Copyright */}
     <div className="border-t border-white/10">
       <div className="container mx-auto px-6 lg:px-10 py-5 text-center space-y-2">
-        <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© 2026 Panthari. All rights reserved.</p>
+        <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">© 2026 {brandName}. All rights reserved.</p>
       </div>
     </div>
   </footer>

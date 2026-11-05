@@ -107,10 +107,17 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const Chanel25MiniPage = () => {
+type Chanel25MiniPresentation = {
+  gallery?: string[];
+  headerLogo?: string;
+  footerLogo?: string;
+  brandName?: string;
+};
+
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName }: Chanel25MiniPresentation = {}) => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = color === "chanel-25-mini" ? CHANEL_25_MAIN_GALLERY : CHANEL_25_IMAGES[color];
+  const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
@@ -164,7 +171,7 @@ const Chanel25MiniPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <MaisonHeader dark topBarMessage="Stock Change · Free Local Shipping · US" />
+      <MaisonHeader dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -299,7 +306,7 @@ const Chanel25MiniPage = () => {
       {/* Lifestyle gallery */}
       <section className="container mx-auto px-4 lg:px-8 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {PRESS_PHOTOS.map((src, i) => (
+          {(gallery ?? PRESS_PHOTOS).map((src, i) => (
             <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
               <img src={src} alt="" className="w-full h-full object-cover" />
             </div>
@@ -424,7 +431,7 @@ const Chanel25MiniPage = () => {
       {/* Final CTA */}
       <section className="bg-foreground text-background py-12">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">{brandName ?? "Panthari"}</p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-3 leading-[1.05]">Make It Yours<br/>— {priceLabel}</h2>
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <ProductPurchaseButton
@@ -462,7 +469,7 @@ const Chanel25MiniPage = () => {
       )}
       <YouMayAlsoLikeCarousel excludeKey="chanel-25-mini-kit" />
       <LuxuryInstagramSection />
-      <MaisonFooter />
+      <MaisonFooter logoSrc={footerLogo} brandName={brandName} />
     </div>
   );
 };
