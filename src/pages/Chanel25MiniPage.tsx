@@ -113,9 +113,12 @@ type Chanel25MiniPresentation = {
   footerLogo?: string;
   brandName?: string;
   simplified?: boolean;
+  priceUsd?: number;
+  hideColors?: boolean;
+  hideGift?: boolean;
 };
 
-const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false }: Chanel25MiniPresentation = {}) => {
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false }: Chanel25MiniPresentation = {}) => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
@@ -143,8 +146,8 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency);
-  const totalLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency, qty);
+  const priceLabel = formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency);
+  const totalLabel = formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency, qty);
 
   // This page always ships with the free CC earrings → use the KIT variant ids.
   const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
@@ -179,7 +182,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
         {/* Gallery */}
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className="w-full h-full object-contain p-1 sm:p-3" />
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? "scale-[1.65] translate-x-[5%] -translate-y-[3%]" : "scale-125 object-center" : "p-1 sm:p-3"}`} />
           </div>
           <div className="grid grid-cols-4 gap-2 mt-2">
             {IMAGES.map((src, i) => (
@@ -217,7 +220,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
             <Truck className="w-3 h-3" /> Local Shipping · US
           </p>}
 
-          <ChanelColorSelector active={color} onSelect={selectColor} />
+          {!hideColors && <ChanelColorSelector active={color} onSelect={selectColor} />}
 
 
           {/* Quantity */}
@@ -230,10 +233,10 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
             </div>
           </div>
 
-          <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} setMainColor={selectColor} />
+          {!hideColors && <ChanelUnitColors qty={qty} mainColor={color} extras={extraColors} setExtras={setExtraColors} setMainColor={selectColor} />}
 
           {/* Free gift block */}
-          <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
+          {!hideGift && <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
             <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
               <img src={earrings} alt="Free CHANEL CC Earrings" className="w-full h-full object-cover" />
             </div>
@@ -247,7 +250,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
                 Complimentary with every bag · The gift edit.
               </p>
             </div>
-          </div>
+          </div>}
 
           {/* CTA */}
           <ProductPurchaseButton showBenefits={!simplified}
@@ -426,7 +429,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
       {/* FAQ */}
       <section className={`container mx-auto px-4 lg:px-8 pb-12 max-w-2xl ${simplified ? "pt-8" : ""}`}>
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>
-        {faqs.map((f) => <FAQItem key={f.q} {...f} />)}
+        {faqs.filter((f) => !hideGift || f.q !== "Is the free gift really included?").map((f) => <FAQItem key={f.q} {...f} />)}
       </section>
 
       {/* Final CTA */}

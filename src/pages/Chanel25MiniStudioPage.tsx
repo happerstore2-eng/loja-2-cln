@@ -1,4 +1,5 @@
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage";
+import { CHANEL_STUDIO_PRICE_USD } from "@/lib/chanelStudioOffer";
 import headerLogo from "@/assets/chanel-mini-white/logo-dark.png.asset.json";
 import footerLogo from "@/assets/chanel-mini-white/logo-light.png.asset.json";
 import detail from "@/assets/chanel-mini-white/bag-303.png.asset.json";
@@ -15,6 +16,9 @@ export default function Chanel25MiniStudioPage() {
       headerLogo={headerLogo.url}
       footerLogo={footerLogo.url}
       brandName="CHANEL"
+      priceUsd={CHANEL_STUDIO_PRICE_USD}
+      hideColors
+      hideGift
       simplified
     />
   );
