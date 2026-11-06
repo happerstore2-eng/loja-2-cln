@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] /ch-25-mini: retirar seletores de cores e promoção de brinco, centralizar/ampliar fotos e mostrar US$289 somente na página isolada; preservar preço UK e checkout configurado.
+- [x] /ch-25-mini: seletores de cores e promoção de brinco removidos, fotos ampliadas/centralizadas e US$289 somente na página isolada; seis testes e conferência visual no celular passaram. UK e checkout configurado preservados; /ch-25 mantém US$389 e brinde.
 
 - [x] Simplificar somente /ch-25-mini: logo sem menu/carrinho, botão preto Finalizar compra, sem comunidade/gatilhos de confiança, alerta vermelho sem fundo, reviews compactas, FAQ seguida de rodapé com textos sem links e sem cartões/linha inferior. Conferido no celular e desktop; /ch-25 original preservada, cinco testes passaram.
 
