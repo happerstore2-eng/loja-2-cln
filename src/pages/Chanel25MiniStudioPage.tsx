@@ -1,7 +1,7 @@
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage";
 import { CHANEL_STUDIO_PRICE_USD } from "@/lib/chanelStudioOffer";
-import headerLogo from "@/assets/chanel-mini-white/logo-dark.png.asset.json";
-import footerLogo from "@/assets/chanel-mini-white/logo-light.png.asset.json";
+import headerLogo from "@/assets/chanel-mini-white/farfetch-logo-dark.png.asset.json";
+import footerLogo from "@/assets/chanel-mini-white/farfetch-logo-light.png.asset.json";
 import detail from "@/assets/chanel-mini-white/bag-303.png.asset.json";
 import interior from "@/assets/chanel-mini-white/bag-304.png.asset.json";
 import side from "@/assets/chanel-mini-white/bag-305.png.asset.json";
@@ -15,7 +15,7 @@ export default function Chanel25MiniStudioPage() {
       gallery={gallery}
       headerLogo={headerLogo.url}
       footerLogo={footerLogo.url}
-      brandName="CHANEL"
+      brandName="FARFETCH"
       priceUsd={CHANEL_STUDIO_PRICE_USD}
       hideColors
       hideGift
