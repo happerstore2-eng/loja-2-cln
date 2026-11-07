@@ -18,7 +18,6 @@ export default function Chanel25MiniStudioPage() {
       brandName="FARFETCH"
       priceUsd={CHANEL_STUDIO_PRICE_USD}
       hideColors
-      hideGift
       simplified
     />
   );
