@@ -54,7 +54,16 @@ const MARKUP_ALREADY_CHARGED_RATIO = 1 + INTERNATIONAL_MARKUP * 0.6;
 
 // Plain exchange rates (never overwritten by checkout measurements), used only
 // to detect whether the checkout already charges the markup.
-const fxReference: Partial<Record<CurrencyCode, number>> = {};
+const fxReference: Partial<Record<CurrencyCode, number>> = Object.fromEntries(
+  Object.values(currencies).map((c) => [c.code, c.rate]),
+);
+
+function setFxReference(rates: Partial<Record<CurrencyCode, number>>) {
+  for (const code of Object.keys(rates) as CurrencyCode[]) {
+    const r = rates[code];
+    if (typeof r === 'number' && r > 0 && currencies[code]) fxReference[code] = r;
+  }
+}
 
 /**
  * Multiplier applied to a converted price. `rate` is the USD → local rate the
