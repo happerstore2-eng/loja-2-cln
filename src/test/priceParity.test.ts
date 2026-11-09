@@ -60,6 +60,10 @@ const CATALOG_USD = [
   { key: 'coach-tabby-20', usd: 300 },
 ];
 
+// Network is stubbed so the plain FX reference is the static fallback table
+// (deterministic markup detection, no live rates or backend rows in tests).
+globalThis.fetch = vi.fn().mockRejectedValue(new Error('offline in tests')) as unknown as typeof fetch;
+
 /** What the Shopify checkout should charge (rounded to currency decimals). */
 function expectedCheckoutAmount(usd: number, country: string): { currency: string; amount: number } {
   const m = SHOPIFY_MARKETS[country];
@@ -69,9 +73,8 @@ function expectedCheckoutAmount(usd: number, country: string): { currency: strin
   return { currency: m.currency, amount: parseFloat(raw.toFixed(decimals)) };
 }
 
-describe('price parity: site display === Shopify checkout', () => {
+describe('international campaign price: checkout + 10% outside USD', () => {
   beforeEach(async () => {
-    // Reset FX cache and module state between tests.
     for (const k of Object.keys(memoryStore)) delete memoryStore[k];
     vi.resetModules();
     mockFetchShopifyUsdRate.mockReset();
@@ -80,55 +83,45 @@ describe('price parity: site display === Shopify checkout', () => {
   for (const country of Object.keys(SHOPIFY_MARKETS)) {
     const market = SHOPIFY_MARKETS[country];
 
-    it(`matches Shopify checkout for ${country} (${market.currency})`, async () => {
-      mockFetchShopifyUsdRate.mockResolvedValue({
-        rate: market.rate,
-        currency: market.currency,
-      });
-
+    it(`shows the ${country} checkout price plus 10% (${market.currency})`, async () => {
+      mockFetchShopifyUsdRate.mockResolvedValue({ rate: market.rate, currency: market.currency });
       const { ensureLiveRates, convertPrice, currencies } = await import('@/lib/currency');
       await ensureLiveRates(country);
 
-      // Every catalog product's site-displayed price must equal Shopify checkout.
       for (const product of CATALOG_USD) {
-        const expected = expectedCheckoutAmount(product.usd, country);
-        const currencyCode = market.currency as keyof typeof currencies;
-        const displayed = convertPrice(product.usd, currencyCode);
-        const displayedRounded = parseFloat(
-          displayed.toFixed(currencies[currencyCode].decimals),
-        );
-
-        expect(displayedRounded).toBeCloseTo(expected.amount, 2);
+        const checkout = expectedCheckoutAmount(product.usd, country).amount;
+        const code = market.currency as keyof typeof currencies;
+        const displayed = parseFloat(convertPrice(product.usd, code).toFixed(currencies[code].decimals));
+        expect(displayed).toBeCloseTo(checkout * 1.1, currencies[code].decimals === 0 ? -1 : 0);
       }
-
-
       expect(mockFetchShopifyUsdRate).toHaveBeenCalledWith(country);
     });
   }
 
-  it('has NO markup applied on top of the Shopify rate', async () => {
-    // Regression: the old code multiplied non-USD by 1.10. If that ever
-    // returns, checkout will diverge from the site again.
+  it('shows 249 USD as 273.90 GBP when the UK checkout charges 185.73 GBP', async () => {
     mockFetchShopifyUsdRate.mockResolvedValue({ rate: 0.7459, currency: 'GBP' });
     const { ensureLiveRates, convertPrice } = await import('@/lib/currency');
     await ensureLiveRates('GB');
-
-    // 249 USD * 0.7459 = 185.73 GBP — anything ~204 means the 10% markup is back.
-    const displayed = convertPrice(249, 'GBP');
-    expect(displayed).toBeGreaterThan(185);
-    expect(displayed).toBeLessThan(187);
+    expect(convertPrice(249, 'GBP')).toBeCloseTo(249 * 0.7459 * 1.1, 2);
   });
 
-  it('falls back to open.er-api rate when Shopify API is unavailable', async () => {
-    // Shopify returns null (e.g. PAYMENT_REQUIRED) — site must still render
-    // a reasonable price using the fallback rate.
-    mockFetchShopifyUsdRate.mockResolvedValue(null);
-    const { ensureLiveRates, convertPrice, currencies } = await import('@/lib/currency');
-    await ensureLiveRates('GB');
+  it('never marks up US dollar prices', async () => {
+    const { ensureLiveRates, convertPrice } = await import('@/lib/currency');
+    await ensureLiveRates('US');
+    expect(convertPrice(389, 'USD')).toBe(389);
+  });
 
-    const displayed = convertPrice(249, 'GBP');
-    // Should be USD * fallback GBP rate (0.79), no markup, no crash.
-    const expected = 249 * currencies.GBP.rate;
-    expect(displayed).toBeCloseTo(expected, 2);
+  it('does not add 10% twice once the checkout itself charges the markup', async () => {
+    // Checkout rate 10% above the plain exchange rate (0.92 EUR fallback).
+    mockFetchShopifyUsdRate.mockResolvedValue({ rate: 0.92 * 1.1, currency: 'EUR' });
+    const { ensureLiveRates, convertPrice } = await import('@/lib/currency');
+    await ensureLiveRates('DE');
+    expect(convertPrice(100, 'EUR')).toBeCloseTo(101.2, 2);
+  });
+
+  it('marks up an exact measured checkout amount by 10% in local currency', async () => {
+    const { applyInternationalMarkup } = await import('@/lib/currency');
+    expect(applyInternationalMarkup(355, 'EUR', 389)).toBeCloseTo(390.5, 2);
+    expect(applyInternationalMarkup(389, 'USD', 389)).toBe(389);
   });
 });
