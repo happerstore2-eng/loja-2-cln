@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Campanha mundial: preços convertidos (não-USD) +10% sobre o checkout em páginas, catálogo e carrinho; EUA inalterado; idioma/moeda automáticos pelo país; checkout na mesma aba com país pré-selecionado. Testes e navegador (DE €390,56 / US $389) conferidos.
+- [ ] Cobrança +10% no checkout fora dos EUA — depende do proprietário adicionar ajuste de preço +10% em cada mercado na Shopify (Markets); até lá o checkout cobra ~10% menos que o site.
+
 - [x] /ch-25-mini: seletores de cores e promoção de brinco removidos, fotos ampliadas/centralizadas e US$289 somente na página isolada; seis testes e conferência visual no celular passaram. UK e checkout configurado preservados; /ch-25 mantém US$389 e brinde.
 - [x] /ch-25-mini: preço exibido voltou a US$389 e o brinde do brinco voltou a aparecer (cores continuam ocultas).
 
