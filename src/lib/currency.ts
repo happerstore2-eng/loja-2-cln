@@ -36,8 +36,37 @@ export const currencies: Record<CurrencyCode, CurrencyInfo> = {
   ISK: { code: 'ISK', symbol: 'kr', rate: 138, decimals: 0 },
 };
 
-// Markup applied on top of FX conversion for non-USD currencies
-export const NON_USD_MARKUP = 0.10;
+/**
+ * International campaign markup: every converted (non-USD) price is shown 10%
+ * above what the checkout currently charges for that market. The US price is
+ * never touched.
+ *
+ * When the checkout store itself already adds this markup (Shopify Markets
+ * price adjustment), the measured checkout rate sits well above the plain
+ * exchange rate; in that case the measured price is shown as-is so the markup
+ * is never applied twice and page and checkout match again.
+ */
+export const INTERNATIONAL_MARKUP = 0.10;
+/** @deprecated kept for older imports — same value as INTERNATIONAL_MARKUP. */
+export const NON_USD_MARKUP = INTERNATIONAL_MARKUP;
+/** Checkout/FX ratio above which the checkout is considered to already include the markup. */
+const MARKUP_ALREADY_CHARGED_RATIO = 1 + INTERNATIONAL_MARKUP * 0.6;
+
+// Plain exchange rates (never overwritten by checkout measurements), used only
+// to detect whether the checkout already charges the markup.
+const fxReference: Partial<Record<CurrencyCode, number>> = {};
+
+/**
+ * Multiplier applied to a converted price. `rate` is the USD → local rate the
+ * amount was converted with (measured checkout rate or FX fallback).
+ */
+export function internationalMarkupFactor(currency: CurrencyCode, rate?: number): number {
+  if (currency === 'USD') return 1;
+  const fx = fxReference[currency] ?? currencies[currency]?.rate;
+  const used = rate ?? currencies[currency]?.rate;
+  if (fx && used && used / fx >= MARKUP_ALREADY_CHARGED_RATIO) return 1;
+  return 1 + INTERNATIONAL_MARKUP;
+}
 
 // ============================================================
 // Live FX rates — refreshed once every 24h, cached in localStorage.
