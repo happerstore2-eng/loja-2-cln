@@ -5,7 +5,7 @@ import logoWhite from "@/assets/logo-white.png";
 import { Button } from "@/components/ui/button";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildConfiguredLuxuryCheckoutUrl, JBL_COLOR_PRODUCT_KEYS } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode } from "@/lib/currency";
+import { currencies, convertPrice, type CurrencyCode } from "@/lib/currency";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import blue1 from "@/assets/jbl/blue-1.jpg";

@@ -7,7 +7,7 @@ import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
+import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import heroAsset from "@/assets/ysl-heels-bag/hero.png.asset.json";
 import review1 from "@/assets/ysl-heels-bag/reviews/review-1.png.asset.json";

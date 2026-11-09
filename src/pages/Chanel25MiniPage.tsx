@@ -12,7 +12,7 @@ import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
+import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { stockWarningFor } from "@/lib/bagStats";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";

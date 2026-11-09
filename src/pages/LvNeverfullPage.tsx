@@ -7,7 +7,7 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
-import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
+import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";

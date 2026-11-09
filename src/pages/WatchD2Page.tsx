@@ -8,7 +8,7 @@ import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, configuredVari
 import { watchD2Offer, type WatchD2Quantity } from "@/lib/watchD2Offers";
 import oximeter from "@/assets/watch-d2/oximeter.png.asset.json";
 import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
-import { currencies, type CurrencyCode } from "@/lib/currency";
+import { currencies, convertPrice, type CurrencyCode } from "@/lib/currency";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import beWarned from "@/assets/watch-d2/be-warned.png.asset.json";

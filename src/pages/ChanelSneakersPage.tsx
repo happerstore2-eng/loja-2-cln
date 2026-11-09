@@ -4,7 +4,7 @@ import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, ShoppingBag, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
-import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
+import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { Header } from "@/components/Header";

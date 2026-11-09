@@ -5,7 +5,7 @@ import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
+import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { stockWarningFor } from "@/lib/bagStats";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
