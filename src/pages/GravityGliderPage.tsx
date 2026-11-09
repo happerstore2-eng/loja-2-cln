@@ -39,7 +39,11 @@ export default function GravityGliderPage() {
   const ratesVersion = useLocaleStore((s) => s.ratesVersion);
   void ratesVersion;
   // Offer prices are set in GBP; convert from pounds into the visitor's currency.
-  const money = (value: number) => formatPrice(value / currencies.GBP.rate, currency);
+  // UK visitors see the owner-set pound prices exactly; other markets convert.
+  const money = (value: number) =>
+    currency === 'GBP'
+      ? formatPrice(value, 'GBP', { alreadyConverted: true })
+      : formatPrice(value / currencies.GBP.rate, currency);
   const offer = GLIDER_OFFERS[pack];
   const total = Math.round((offer.total + (battery ? GLIDER_BATTERY_PRICE : 0)) * 100) / 100;
   const dispatch = productDispatchDate(new Date()).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });

@@ -1,7 +1,7 @@
 import { fixedProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from 'react';
 import { useLocaleStore } from '@/stores/localeStore';
-import { formatPrice, type CurrencyCode } from '@/lib/currency';
+import { applyInternationalMarkup, formatPrice, type CurrencyCode } from '@/lib/currency';
 import {
   checkoutPriceForKey,
   loadCheckoutPrices,
@@ -45,14 +45,16 @@ export function useExactPrices(
 
   const exact = productKey ? checkoutPriceForKey(productKey) : null;
   if (exact && exact.currency === currency && usdPrice > 0) {
-    const factor = exact.amount / usdPrice;
+    // International campaign: converted prices show +10% (never in USD).
+    const amount = applyInternationalMarkup(exact.amount, currency, usdPrice);
+    const factor = amount / usdPrice;
     return {
-      price: formatPrice(exact.amount, currency, { alreadyConverted: true }),
+      price: formatPrice(amount, currency, { alreadyConverted: true }),
       compare: usdCompare
         ? formatPrice(usdCompare * factor, currency, { alreadyConverted: true })
         : undefined,
-      amount: exact.amount,
-      exact: true as const,
+      amount,
+      exact: amount === exact.amount,
     };
   }
 

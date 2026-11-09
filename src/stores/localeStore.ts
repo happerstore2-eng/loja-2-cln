@@ -71,6 +71,8 @@ interface LocaleStore {
   currency: CurrencyCode;
   country: string | null;
   detected: boolean;
+  /** True once the visitor picks a currency by hand; otherwise it follows their country. */
+  currencyManual: boolean;
   /** Bumped whenever FX rates (esp. the Shopify presentment rate) update, so
    *  price-displaying components re-render even when currency itself didn't change. */
   ratesVersion: number;
@@ -87,11 +89,12 @@ export const useLocaleStore = create<LocaleStore>()(
       currency: 'USD',
       country: null,
       detected: false,
+      currencyManual: false,
       ratesVersion: 0,
 
       setLanguage: (language) => set({ language }),
       setCurrency: (currency) => {
-        set({ currency });
+        set({ currency, currencyManual: true });
         // Pull the Shopify presentment rate for whichever currency the buyer
         // just picked, so manual overrides also match checkout exactly.
         const country = currencyCountry[currency];
@@ -108,6 +111,17 @@ export const useLocaleStore = create<LocaleStore>()(
         // pinned to USD or to an old rate.
         if (state.detected && state.country) {
           ensureLiveRates(state.country);
+          // Follow the checkout market automatically (e.g. a country that now
+          // checks out in its own currency) unless the visitor chose one by hand.
+          if (!state.currencyManual) {
+            const country = state.country;
+            const sync = () => {
+              const next = checkoutCurrencyForCountry(country);
+              if (!get().currencyManual && next !== get().currency) set({ currency: next });
+            };
+            sync();
+            import('@/lib/checkoutRates').then((m) => m.loadCheckoutRates()).then(sync).catch(() => {});
+          }
           return;
         }
 
@@ -181,6 +195,7 @@ export const useLocaleStore = create<LocaleStore>()(
         currency: state.currency,
         country: state.country,
         detected: state.detected,
+        currencyManual: state.currencyManual,
       }),
     }
   )

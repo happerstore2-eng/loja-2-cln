@@ -8,7 +8,7 @@ import { buildConfiguredLuxuryCheckoutUrl, getActiveLuxuryConfig, configuredVari
 import { watchD2Offer, type WatchD2Quantity } from "@/lib/watchD2Offers";
 import oximeter from "@/assets/watch-d2/oximeter.png.asset.json";
 import glucoseMeter from "@/assets/watch-d2/glucose-meter.png.asset.json";
-import { currencies, type CurrencyCode } from "@/lib/currency";
+import { currencies, convertPrice, type CurrencyCode } from "@/lib/currency";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import beWarned from "@/assets/watch-d2/be-warned.png.asset.json";
@@ -114,7 +114,7 @@ const WatchD2Page = () => {
 
   const fmt = (usd: number) => {
     const info = currencies[displayCurrency];
-    return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
+    return `${info.symbol}${convertPrice(usd, displayCurrency).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(offer.totalUsd);
   const shippingCode = useShippingCountryCode();

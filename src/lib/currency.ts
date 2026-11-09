@@ -36,8 +36,46 @@ export const currencies: Record<CurrencyCode, CurrencyInfo> = {
   ISK: { code: 'ISK', symbol: 'kr', rate: 138, decimals: 0 },
 };
 
-// Markup applied on top of FX conversion for non-USD currencies
-export const NON_USD_MARKUP = 0.10;
+/**
+ * International campaign markup: every converted (non-USD) price is shown 10%
+ * above what the checkout currently charges for that market. The US price is
+ * never touched.
+ *
+ * When the checkout store itself already adds this markup (Shopify Markets
+ * price adjustment), the measured checkout rate sits well above the plain
+ * exchange rate; in that case the measured price is shown as-is so the markup
+ * is never applied twice and page and checkout match again.
+ */
+export const INTERNATIONAL_MARKUP = 0.10;
+/** @deprecated kept for older imports — same value as INTERNATIONAL_MARKUP. */
+export const NON_USD_MARKUP = INTERNATIONAL_MARKUP;
+/** Checkout/FX ratio above which the checkout is considered to already include the markup. */
+const MARKUP_ALREADY_CHARGED_RATIO = 1 + INTERNATIONAL_MARKUP * 0.6;
+
+// Plain exchange rates (never overwritten by checkout measurements), used only
+// to detect whether the checkout already charges the markup.
+const fxReference: Partial<Record<CurrencyCode, number>> = Object.fromEntries(
+  Object.values(currencies).map((c) => [c.code, c.rate]),
+);
+
+function setFxReference(rates: Partial<Record<CurrencyCode, number>>) {
+  for (const code of Object.keys(rates) as CurrencyCode[]) {
+    const r = rates[code];
+    if (typeof r === 'number' && r > 0 && currencies[code]) fxReference[code] = r;
+  }
+}
+
+/**
+ * Multiplier applied to a converted price. `rate` is the USD → local rate the
+ * amount was converted with (measured checkout rate or FX fallback).
+ */
+export function internationalMarkupFactor(currency: CurrencyCode, rate?: number): number {
+  if (currency === 'USD') return 1;
+  const fx = fxReference[currency] ?? currencies[currency]?.rate;
+  const used = rate ?? currencies[currency]?.rate;
+  if (fx && used && used / fx >= MARKUP_ALREADY_CHARGED_RATIO) return 1;
+  return 1 + INTERNATIONAL_MARKUP;
+}
 
 // ============================================================
 // Live FX rates — refreshed once every 24h, cached in localStorage.
@@ -50,6 +88,8 @@ const RATES_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 interface RatesCache {
   fetchedAt: number;
   rates: Partial<Record<CurrencyCode, number>>;
+  /** Plain exchange rates from the FX feed (no checkout measurements mixed in). */
+  fx?: Partial<Record<CurrencyCode, number>>;
 }
 
 let liveRates: Partial<Record<CurrencyCode, number>> = {};
@@ -119,8 +159,9 @@ async function fetchLiveRates(): Promise<void> {
       const r = data.rates[code];
       if (typeof r === 'number' && r > 0) rates[code] = r;
     }
+    setFxReference(rates);
     applyRates(rates);
-    saveCache({ fetchedAt: Date.now(), rates });
+    saveCache({ fetchedAt: Date.now(), rates, fx: rates });
   } catch {
     // Silent fail — fallback rates remain in effect.
   }
@@ -144,7 +185,7 @@ async function fetchShopifyRateForCountry(country: string): Promise<void> {
     liveRates[code] = res.rate;
     const cached = loadCache();
     const merged = { ...(cached?.rates ?? {}), [code]: res.rate };
-    saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged });
+    saveCache({ fetchedAt: cached?.fetchedAt ?? Date.now(), rates: merged, fx: cached?.fx });
     if (changed) notifyRatesChanged();
   } catch {
     // silent fail — open.er-api rate remains in effect
@@ -162,9 +203,11 @@ export function ensureLiveRates(country?: string): Promise<void> {
 
   // Hydrate synchronously from cache first so first paint uses fresh-ish rates.
   const cached = loadCache();
+  if (cached?.fx) setFxReference(cached.fx);
   if (cached?.rates) applyRates(cached.rates);
 
-  const fresh = cached && Date.now() - cached.fetchedAt < RATES_TTL_MS;
+  // Older caches have no plain FX snapshot: refetch so the markup check is reliable.
+  const fresh = cached?.fx && Date.now() - cached.fetchedAt < RATES_TTL_MS;
   if (fresh) {
     // Still refresh the buyer's Shopify rate in background so it tracks presentment.
     if (country) fetchShopifyRateForCountry(country);
@@ -195,7 +238,14 @@ if (typeof window !== 'undefined') {
 export function convertPrice(amountUsd: number, currency: CurrencyCode): number {
   // `currencies` is updated with Shopify's live presentment rate by
   // ensureLiveRates(); until it arrives, use the current FX fallback.
-  return amountUsd * currencies[currency].rate;
+  const rate = currencies[currency].rate;
+  return amountUsd * rate * internationalMarkupFactor(currency, rate);
+}
+
+/** Applies the international markup to an amount already in the local currency. */
+export function applyInternationalMarkup(localAmount: number, currency: CurrencyCode, usdAmount?: number): number {
+  const rate = usdAmount && usdAmount > 0 ? localAmount / usdAmount : undefined;
+  return localAmount * internationalMarkupFactor(currency, rate);
 }
 
 export function formatPrice(
