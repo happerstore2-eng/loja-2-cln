@@ -114,7 +114,7 @@ const WatchD2Page = () => {
 
   const fmt = (usd: number) => {
     const info = currencies[displayCurrency];
-    return `${info.symbol}${(usd * info.rate).toFixed(info.decimals)}`;
+    return `${info.symbol}${convertPrice(usd, displayCurrency).toFixed(info.decimals)}`;
   };
   const priceLabel = fmt(offer.totalUsd);
   const shippingCode = useShippingCountryCode();

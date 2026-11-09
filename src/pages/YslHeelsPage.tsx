@@ -7,7 +7,7 @@ import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode } from "@/lib/currency";
+import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import ysl1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import ysl2 from "@/assets/ysl-heels/img-236.png.asset.json";
@@ -53,7 +53,7 @@ const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const converted = REGIONAL_PRICES[code] ? REGIONAL_PRICES[code]! * (amountUsd / PRICE_USD) : amountUsd * info.rate;
+  const converted = REGIONAL_PRICES[code] ? REGIONAL_PRICES[code]! * (amountUsd / PRICE_USD) : convertPrice(amountUsd, code);
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 

@@ -10,7 +10,7 @@ import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode } from "@/lib/currency";
+import { currencies, type CurrencyCode , convertPrice } from "@/lib/currency";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import earrings from "@/assets/chanel25black/earrings.png";
 import review1 from "@/assets/chanel25black/review-1.png";
@@ -79,7 +79,7 @@ const CHECKOUT_CURRENCIES: CurrencyCode[] = [
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];
-  const converted = amountUsd * info.rate;
+  const converted = convertPrice(amountUsd, code);
   return `${info.symbol}${converted.toFixed(info.decimals)}`;
 };
 
