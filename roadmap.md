@@ -86,3 +86,4 @@
 - [x] /jbl-boombox: fotos reais do site da Vivo (azul) + seletor de cores Blue/Black/White com variantes geradas da foto real
 - [x] /jbl-boombox: 3 fotos lifestyle reais (piscina/praia/noite) + seção de brinde Galaxy Watch Ultra ($450 → FREE, hoje, últimas 10 unidades)
 - [ ] /ch-25-mini-uk (FARFETCH UK £149): cadastrar o ID real da variante em Checkouts no campo "CHANEL 25 Mini · FARFETCH UK + Earrings (£149)" — botão fica desativado até lá; a variante deve cobrar £149 no mercado UK.
+- [x] /ch-25-mini-uk: foto do kit (bolsa + brinco + caixa) como imagem principal, sem o corte aproximado, e preço comparativo removido só dessa página; seis testes passaram e o celular conferiu £149 sem valor riscado, /ch-25-mini e /ch-25 inalteradas.
