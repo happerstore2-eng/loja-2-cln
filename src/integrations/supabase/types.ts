@@ -916,6 +916,22 @@ export type Database = {
           variants: Json
         }[]
       }
+      get_checkout_prices: {
+        Args: { _country: string }
+        Returns: {
+          amount: number
+          currency: string
+          variant_id: string
+        }[]
+      }
+      get_checkout_rates: {
+        Args: never
+        Returns: {
+          country: string
+          currency: string
+          rate: number
+        }[]
+      }
       get_my_whop_orders: {
         Args: never
         Returns: {
