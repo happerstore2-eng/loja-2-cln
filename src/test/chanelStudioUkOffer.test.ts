@@ -4,7 +4,8 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: vi.fn() } })
 
 import { supabase } from '@/integrations/supabase/client';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
-import { CHANEL_STUDIO_UK_OFFER, buildChanelStudioUkCheckoutUrl, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
+import { CHANEL_STUDIO_UK_GALLERY, CHANEL_STUDIO_UK_OFFER, buildChanelStudioUkCheckoutUrl, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
+import kitHero from '@/assets/chanel25black/bag-hero-new.png.asset.json';
 
 const mockConfig = (variants: Record<string, string>) =>
   vi.mocked(supabase.rpc).mockResolvedValue({ data: [{
@@ -17,6 +18,14 @@ describe('FARFETCH UK CHANEL 25 offer', () => {
   it('sells for £149 with 15 units in stock', () => {
     expect(formatStudioUkPounds(CHANEL_STUDIO_UK_OFFER.price)).toBe('£149');
     expect(CHANEL_STUDIO_UK_OFFER.units).toBe(15);
+  });
+
+  it('leads with the kit photo: bag, earrings and box together', () => {
+    expect(CHANEL_STUDIO_UK_GALLERY[0]).toBe(kitHero.url);
+  });
+
+  it('carries no comparative price', () => {
+    expect(CHANEL_STUDIO_UK_OFFER).not.toHaveProperty('compareAt');
   });
 
   it('has its own product in Checkouts', () => {

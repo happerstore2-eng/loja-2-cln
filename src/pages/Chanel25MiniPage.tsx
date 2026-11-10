@@ -116,8 +116,10 @@ type Chanel25MiniPresentation = {
   priceUsd?: number;
   hideColors?: boolean;
   hideGift?: boolean;
-  /** Fixed regional price labels that bypass currency conversion. */
-  fixedPrice?: { label: string; compareAtLabel: string };
+  /** Fixed regional price labels that bypass currency conversion. Omit compareAtLabel to hide it. */
+  fixedPrice?: { label: string; compareAtLabel?: string };
+  /** Class for the first gallery photo; defaults to the close-up crop. */
+  heroImageClass?: string;
   /** Overrides the shared stock count shown in the warning. */
   stockUnits?: number;
   ctaLabel?: string;
@@ -126,7 +128,7 @@ type Chanel25MiniPresentation = {
   checkoutReady?: boolean;
 };
 
-const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false, fixedPrice, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
@@ -155,7 +157,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   }, []);
 
   const priceLabel = fixedPrice?.label ?? formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency);
-  const compareAtLabel = fixedPrice?.compareAtLabel ?? formatLocalized(6900, displayCurrency);
+  const compareAtLabel = fixedPrice ? fixedPrice.compareAtLabel : formatLocalized(6900, displayCurrency);
   const buyLabel = ctaLabel ?? (simplified ? "Finalizar compra" : "Secure Checkout");
   const buyDisabled = redirecting || !checkoutReady;
 
@@ -204,7 +206,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
         {/* Gallery */}
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? "scale-[1.65] translate-x-[5%] -translate-y-[3%]" : "scale-125 object-center" : "p-1 sm:p-3"}`} />
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
           </div>
           <div className="grid grid-cols-4 gap-2 mt-2">
             {IMAGES.map((src, i) => (
@@ -235,7 +237,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareAtLabel}</span>
+            {compareAtLabel && <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareAtLabel}</span>}
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           {!simplified && <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
