@@ -235,7 +235,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(6900, displayCurrency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareAtLabel}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           {!simplified && <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
@@ -277,11 +277,11 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           {/* CTA */}
           <ProductPurchaseButton showBenefits={!simplified}
             onClick={handleBuy}
-            disabled={redirecting}
+            disabled={buyDisabled}
             className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
-            <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting to checkout" : simplified ? "Finalizar compra" : "Secure Checkout"}</span>
+            <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting to checkout" : buyLabel}</span>
           </ProductPurchaseButton>
 
           {!simplified && <><div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
@@ -318,7 +318,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
                 <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${simplified ? "bg-destructive" : "bg-red-400"}`}></span>
                 <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${simplified ? "bg-destructive" : "bg-red-500"}`}></span>
               </span>
-              {stockWarningFor("chanel-25-mini") ?? "Limited Stock — Selling Fast"}
+              {stockUnits != null ? `Limited Stock — Only ${stockUnits} Units In Stock` : stockWarningFor("chanel-25-mini") ?? "Limited Stock — Selling Fast"}
             </div>
           </div>
 
@@ -462,7 +462,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           <p className="mt-3 text-base sm:text-lg opacity-80">Free CC Crystal Earrings with every order, while supplies last.</p>
           <ProductPurchaseButton
             onClick={handleBuy}
-            disabled={redirecting}
+            disabled={buyDisabled}
             className=" disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
             <Lock className="w-4 h-4" />
@@ -484,11 +484,11 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
             </div>
             <ProductPurchaseButton
               onClick={handleBuy}
-              disabled={redirecting}
+              disabled={buyDisabled}
               className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4" />
-              <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting" : simplified ? "Finalizar compra" : "Secure Checkout"}</span>
+              <span data-no-translate={simplified || undefined}>{redirecting ? "Redirecting" : buyLabel}</span>
             </ProductPurchaseButton>
           </div>
         </div>
