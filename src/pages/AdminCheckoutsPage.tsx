@@ -11,6 +11,8 @@ import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
 import { CHANEL_CHECKOUT_UPSELLS } from '@/lib/chanelCheckoutUpsells';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';
+import { CHANEL_STUDIO_UK_OFFER, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
+import chanelStudioUkPhoto from '@/assets/chanel-mini-white/bag-306.png.asset.json';
 import chanelJapanPhoto from '@/assets/chanel25black/bag-main.png.asset.json';
 import flyballPhoto from '@/assets/flyball/three-colors.png.asset.json';
 import { gliderAssets, gliderGallery } from '@/assets/gravity-glider';
@@ -40,6 +42,7 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (key === CHANEL_STUDIO_UK_OFFER.key) return chanelStudioUkPhoto.url;
   if (key === CHANEL_JAPAN_OFFER.key) return chanelJapanPhoto.url;
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
@@ -66,6 +69,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  if (key === CHANEL_STUDIO_UK_OFFER.key) return CHANEL_STUDIO_UK_OFFER.price;
   if (key === CHANEL_JAPAN_OFFER.key) return CHANEL_JAPAN_OFFER.price;
   if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
@@ -92,6 +96,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
 
 function PriceTag({ price, productKey }: { price?: number; productKey?: string }) {
   if (price == null || !Number.isFinite(price)) return null;
+  if (productKey === CHANEL_STUDIO_UK_OFFER.key) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatStudioUkPounds(price)}</span>;
   if (productKey === CHANEL_JAPAN_OFFER.key || productKey === 'cellulift-pro-jp') return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatChanelYen(price)}</span>;
   return <span className="text-xs font-semibold text-primary whitespace-nowrap">${price.toFixed(2).replace(/\.00$/, '')}</span>;
 }
