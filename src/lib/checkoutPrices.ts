@@ -65,10 +65,7 @@ export function loadCheckoutPrices(country?: string | null): Promise<void> {
   const task = (async () => {
     try {
       // Rows already measured server-side are the fastest path.
-      const { data } = await supabase
-        .from('checkout_prices')
-        .select('variant_id, currency, amount')
-        .eq('country', cc);
+      const { data } = await supabase.rpc('get_checkout_prices', { _country: cc });
 
       let map: PriceMap = {};
       for (const r of data ?? []) {

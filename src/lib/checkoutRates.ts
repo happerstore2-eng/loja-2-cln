@@ -59,9 +59,7 @@ export function loadCheckoutRates(): Promise<void> {
 
   inflight = (async () => {
     try {
-      const { data, error } = await supabase
-        .from('checkout_rates')
-        .select('country, currency, rate');
+      const { data, error } = await supabase.rpc('get_checkout_rates');
       if (error || !data?.length) return;
       const rows: Record<string, MeasuredRate> = {};
       for (const r of data) {
