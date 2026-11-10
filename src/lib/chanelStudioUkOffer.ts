@@ -4,8 +4,6 @@ import { buildConfiguredLuxuryCheckoutUrl } from './luxuryCheckout';
 export const CHANEL_STUDIO_UK_OFFER = {
   key: 'chanel-25-mini-farfetch-uk',
   price: 149,
-  /** Roughly the $6,900 reference price in pounds. */
-  compareAt: 5450,
   currency: 'GBP',
   country: 'GB',
   units: 15,
