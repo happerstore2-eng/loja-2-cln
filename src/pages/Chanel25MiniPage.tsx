@@ -116,9 +116,17 @@ type Chanel25MiniPresentation = {
   priceUsd?: number;
   hideColors?: boolean;
   hideGift?: boolean;
+  /** Fixed regional price labels that bypass currency conversion. */
+  fixedPrice?: { label: string; compareAtLabel: string };
+  /** Overrides the shared stock count shown in the warning. */
+  stockUnits?: number;
+  ctaLabel?: string;
+  /** Dedicated checkout resolver; null means the variant is not configured. */
+  buildCheckoutUrl?: (qty: number) => Promise<string | null>;
+  checkoutReady?: boolean;
 };
 
-const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false }: Chanel25MiniPresentation = {}) => {
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false, fixedPrice, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
@@ -146,8 +154,10 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency);
-  const totalLabel = formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency, qty);
+  const priceLabel = fixedPrice?.label ?? formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency);
+  const compareAtLabel = fixedPrice?.compareAtLabel ?? formatLocalized(6900, displayCurrency);
+  const buyLabel = ctaLabel ?? (simplified ? "Finalizar compra" : "Secure Checkout");
+  const buyDisabled = redirecting || !checkoutReady;
 
   // This page always ships with the free CC earrings → use the KIT variant ids.
   const productKey = (k: string) => CHANEL_25_KIT_KEYS[k] ?? k;
@@ -155,6 +165,18 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   const handleBuy = async () => {
     if (redirecting) return;
     setRedirecting(true);
+    if (buildCheckoutUrl) {
+      try {
+        const url = await buildCheckoutUrl(qty);
+        if (!url) throw new Error("Checkout is not configured for this offer yet.");
+        navigateSameTab(url);
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Unable to open checkout. Please try again.");
+      } finally {
+        setRedirecting(false);
+      }
+      return;
+    }
     try {
       // Always check out with the KIT variant (bag + free CC earrings), for every colorway.
       const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
