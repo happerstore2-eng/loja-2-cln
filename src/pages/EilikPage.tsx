@@ -288,8 +288,8 @@ export default function EilikPage() {
           <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl">Happy Reviews</h2>
         </div>
         <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
-          {EILIK_TESTIMONIALS.map((t) => <article key={t.handle} className="w-[70%] shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-background sm:w-[31%]">
-            <img src={t.image} alt={`Eilik shared by ${t.handle}`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          {EILIK_TESTIMONIALS.map((t) => <article key={t.handle} className="w-[62%] shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-background sm:w-[31%]">
+            <img src={t.image} alt={`Eilik shared by ${t.handle}`} loading="lazy" className="aspect-square w-full object-cover" />
             <div className="p-4">
               <p className="text-base font-bold">{t.handle}</p>
               <div className="mt-1 flex text-review-star">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</div>
