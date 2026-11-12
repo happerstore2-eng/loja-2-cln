@@ -956,6 +956,13 @@ export type Database = {
           status: string
         }[]
       }
+      get_review_overrides: {
+        Args: { _product_key: string }
+        Returns: {
+          image_url: string
+          slot_index: number
+        }[]
+      }
       get_setting: { Args: { _key: string }; Returns: Json }
       get_whop_tracking: {
         Args: { code: string }
@@ -991,6 +998,24 @@ export type Database = {
           pixel_id: string
           platform: string
           updated_at: string
+        }[]
+      }
+      list_public_admin_products: {
+        Args: never
+        Returns: {
+          compare_at: number
+          created_at: string
+          description: string
+          handle: string
+          id: string
+          images: Json
+          price: number
+          review_slot_key: string
+          show_on_home: boolean
+          sort_order: number
+          title: string
+          updated_at: string
+          vendor: string
         }[]
       }
       next_order_number: { Args: never; Returns: string }
