@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] /eilik isolada no layout da referência: £99 de £299, cores Blue/Pink, checkout UK na mesma janela; 6 testes e conferência no celular.
+- [ ] /eilik: liberar compra — proprietário cadastra IDs reais de "Eilik Blue · UK (£99)" e "Eilik Pink · UK (£99)" em Checkouts, com preço £99 no mercado UK.
+- [ ] /eilik: avaliações — aguardando avaliações reais do proprietário (as da loja de referência não foram copiadas).
+
 - [x] Campanha mundial: preços convertidos (não-USD) +10% sobre o checkout em páginas, catálogo e carrinho; EUA inalterado; idioma/moeda automáticos pelo país; checkout na mesma aba com país pré-selecionado. Testes e navegador (DE €390,56 / US $389) conferidos.
 - [ ] Cobrança +10% no checkout fora dos EUA — depende do proprietário adicionar ajuste de preço +10% em cada mercado na Shopify (Markets); até lá o checkout cobra ~10% menos que o site.
 

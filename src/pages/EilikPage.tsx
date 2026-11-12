@@ -206,7 +206,7 @@ export default function EilikPage() {
         </div>
         {(!checkoutReady || error) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{error || 'Checkout for this colour is temporarily unavailable.'}</p>}
 
-        <div className="mt-5 flex flex-wrap justify-center gap-2">{payments.map((p) => <span key={p} className="rounded-md border border-border px-2.5 py-1.5 text-xs font-bold">{p}</span>)}</div>
+        <div className="mt-5 flex flex-nowrap justify-center gap-1.5">{payments.map((p) => <span key={p} className="whitespace-nowrap rounded-md border border-border px-2 py-1 text-[11px] font-bold">{p}</span>)}</div>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {['Money Guarantee', 'Flexible Payment', 'Return within 14 days'].map((t) => <span key={t} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-3 py-2 text-sm"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary"><Check className="h-3.5 w-3.5" /></span>{t}</span>)}
         </div>
