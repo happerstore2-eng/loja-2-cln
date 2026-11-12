@@ -28,3 +28,4 @@ Keep the FARFETCH UK CHANEL offer in chanelStudioUkOffer with its own Checkouts 
 - Keep the isolated Eilik UK offer in eilikOffer/eilikCheckout with one Checkouts key per colour and a GB Storefront cartCreate; colours must never fall back to each other or to the display store.
 
 - Storefront reads of admin-managed tables (admin products, review image overrides, checkout prices/rates) go through narrow SECURITY DEFINER RPCs, never direct table SELECT; this keeps internal fields like product cost off the public client.
+- Keep owner-supplied Eilik reviews and rating totals in eilikReviews with photos as project assets loaded by glob; review text stays as written, with translations labelled.
