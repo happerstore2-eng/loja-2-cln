@@ -36,6 +36,7 @@
   --sale-foreground: 0 0% 100%;
   --eilik-blue: 176 52% 58%;
   --eilik-pink: 350 62% 74%;
+  --review-star: 42 92% 48%;
   letter-spacing: 0;
 }
 .eilik-page .purchase-benefits .h-2.w-2 { animation: eilik-ship-dot 1.6s ease-out infinite; }
