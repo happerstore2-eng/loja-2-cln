@@ -34,14 +34,11 @@
   --secondary: 0 0% 93%;
   --sale: 189 94% 43%;
   --sale-foreground: 0 0% 100%;
-  --checkout-soft: 252 89% 57%;
+  --checkout-soft: 0 0% 7%;
   --checkout-soft-foreground: 0 0% 100%;
-  --eilik-footer-from: 262 80% 97%;
-  --eilik-footer-to: 199 90% 88%;
+  --eilik-blue: 176 52% 58%;
+  --eilik-pink: 350 62% 74%;
   letter-spacing: 0;
-}
-.eilik-page .eilik-footer {
-  background: linear-gradient(160deg, hsl(var(--eilik-footer-from)), hsl(var(--background)) 45%, hsl(var(--eilik-footer-to)));
 }
 
 .gravity-page {

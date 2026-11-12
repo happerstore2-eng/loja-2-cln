@@ -69,6 +69,8 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "eilik-blue": "hsl(var(--eilik-blue))",
+        "eilik-pink": "hsl(var(--eilik-pink))",
         sale: {
           DEFAULT: "hsl(var(--sale))",
           foreground: "hsl(var(--sale-foreground))",
