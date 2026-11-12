@@ -64,7 +64,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/dyson-airwrap", label: "Dyson Airwrap Co-anda2x (Landing · UK £129)" },
   { path: "/gravity-glider", label: "Gravity Glider (Isolated Landing)" },
   { path: "/flyball", label: "Flyball (Christmas · 3 for 1 · Worldwide)" },
-  { path: "/eilik", label: "Eilik Desk Robot (UK · £99)" },
+  { path: "/eilik", label: "Eilik Desk Robot (UK · £79)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },

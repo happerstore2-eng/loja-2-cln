@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { EILIK_COLORS, EILIK_OFFER, eilikCartInput, formatEilikPounds } from '@/lib/eilikOffer';
 
 describe('Eilik UK offer', () => {
-  it('sells for £99', () => {
-    expect(formatEilikPounds(EILIK_OFFER.price)).toBe('£99.00');
+  it('sells for £79', () => {
+    expect(formatEilikPounds(EILIK_OFFER.price)).toBe('£79.00');
   });
   it('compares against £299', () => {
     expect(formatEilikPounds(EILIK_OFFER.compareAt)).toBe('£299.00');

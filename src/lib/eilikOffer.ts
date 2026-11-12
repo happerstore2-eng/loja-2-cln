@@ -1,6 +1,6 @@
 /** Isolated UK Eilik offer: one robot per unit at a fixed GBP price, one Checkouts variant per colour. */
 export const EILIK_OFFER = {
-  price: 99,
+  price: 79,
   compareAt: 299,
   currency: 'GBP',
   country: 'GB',
