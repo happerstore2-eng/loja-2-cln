@@ -133,10 +133,10 @@ export default function EilikPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Eilik Desk Robot Companion — £99 | Panthari';
+    document.title = 'Eilik Desk Robot Companion — £79 | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £99, was £299, with UK delivery.');
+    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £79, was £299, with UK delivery.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -193,7 +193,7 @@ export default function EilikPage() {
         <div className="mt-4 flex flex-wrap items-baseline gap-3">
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
           <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
-          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-67%</span>
+          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - EILIK_OFFER.price / EILIK_OFFER.compareAt) * 100)}%</span>
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />Local Shipping · UK</p>
 
