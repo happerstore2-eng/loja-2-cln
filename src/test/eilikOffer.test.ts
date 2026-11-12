@@ -17,6 +17,9 @@ describe('Eilik UK offer', () => {
   it('buys the chosen quantity of the selected variant only', () => {
     expect(eilikCartInput('123', 2).lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/123', quantity: 2 }]);
   });
+  it('includes a free Flyball worth £59', () => {
+    expect(formatEilikPounds(EILIK_OFFER.gift.worth)).toBe('£59.00');
+  });
   it('rejects missing IDs instead of substituting another product', () => {
     expect(() => eilikCartInput('missing', 1)).toThrow();
   });

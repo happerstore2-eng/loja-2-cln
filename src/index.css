@@ -34,12 +34,17 @@
   --secondary: 0 0% 93%;
   --sale: 189 94% 43%;
   --sale-foreground: 0 0% 100%;
-  --checkout-soft: 0 0% 7%;
-  --checkout-soft-foreground: 0 0% 100%;
   --eilik-blue: 176 52% 58%;
   --eilik-pink: 350 62% 74%;
+  --review-star: 42 92% 48%;
   letter-spacing: 0;
 }
+.eilik-page .purchase-benefits .h-2.w-2 { animation: eilik-ship-dot 1.6s ease-out infinite; }
+@keyframes eilik-ship-dot {
+  0% { box-shadow: 0 0 0 0 hsl(var(--checkout-soft) / .55); }
+  100% { box-shadow: 0 0 0 7px hsl(var(--checkout-soft) / 0); }
+}
+@media (prefers-reduced-motion: reduce) { .eilik-page .purchase-benefits .h-2.w-2 { animation: none; } }
 
 .gravity-page {
   --background: 205 100% 98%;

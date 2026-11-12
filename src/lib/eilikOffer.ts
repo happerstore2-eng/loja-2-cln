@@ -4,6 +4,8 @@ export const EILIK_OFFER = {
   compareAt: 299,
   currency: 'GBP',
   country: 'GB',
+  /** Every Eilik ships with a free Flyball; the configured colour variant must include it. */
+  gift: { name: 'Flyball LED Flying Ball', worth: 59 },
 } as const;
 
 export const EILIK_COLORS = [

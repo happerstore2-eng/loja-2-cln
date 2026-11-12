@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, Gift, Lock, Minus, Plus, RotateCcw, ShieldCheck, Sparkles, Truck, Wifi, BatteryCharging, Smile } from 'lucide-react';
+import { ChevronDown, Gift, Star, Lock, Minus, Plus, RotateCcw, ShieldCheck, Sparkles, Truck, Wifi, BatteryCharging, Smile } from 'lucide-react';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
@@ -30,6 +30,18 @@ import pc3 from '@/assets/eilik/pink-pc3.jpg.asset.json';
 import pc4 from '@/assets/eilik/pink-pc4.jpg.asset.json';
 import pc5 from '@/assets/eilik/pink-pc5.jpg.asset.json';
 import pc7 from '@/assets/eilik/pink-pc7.jpg.asset.json';
+import flyballPhoto from '@/assets/flyball/led.png.asset.json';
+import video0 from '@/assets/eilik/video-0.mp4.asset.json';
+import video1 from '@/assets/eilik/video-1.mp4.asset.json';
+import video2 from '@/assets/eilik/video-2.mp4.asset.json';
+import video3 from '@/assets/eilik/video-3.mp4.asset.json';
+import poster0 from '@/assets/eilik/poster-0.jpg.asset.json';
+import poster1 from '@/assets/eilik/poster-1.jpg.asset.json';
+import poster2 from '@/assets/eilik/poster-2.jpg.asset.json';
+import poster3 from '@/assets/eilik/poster-3.jpg.asset.json';
+import { EILIK_TESTIMONIALS } from '@/lib/eilikTestimonials';
+
+const PRODUCT_VIDEOS = [[video1.url, poster1.url], [video2.url, poster2.url], [video3.url, poster3.url]];
 
 /** Every image set follows the selected colour so Pink never shows Blue-only photos. */
 const MEDIA: Record<EilikColorId, { swatch: string; gallery: string[]; slides: string[]; idle: string; games: string; world: string }> = {
@@ -104,7 +116,7 @@ export default function EilikPage() {
   const checkoutReady = Boolean(ready[selected.key]);
   const price = formatEilikPounds(EILIK_OFFER.price);
   const compareAt = formatEilikPounds(EILIK_OFFER.compareAt);
-  const savings = formatEilikPounds(EILIK_OFFER.compareAt - EILIK_OFFER.price);
+  const giftWorth = formatEilikPounds(EILIK_OFFER.gift.worth);
 
   useEffect(() => {
     let cancelled = false;
@@ -158,13 +170,13 @@ export default function EilikPage() {
   const unavailable = (!checkoutReady || error) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{error || `Checkout for ${selected.name} is temporarily unavailable.`}</p>;
 
   return <div className="eilik-page min-h-screen bg-background pb-20 text-foreground" data-no-translate>
-    <EilikHeader message={`Eilik Sale · Now ${price} · Was ${compareAt} · Local Shipping UK`} />
+    <EilikHeader message={`Eilik Sale · Now ${price} · Free Flyball Gift Worth ${giftWorth} · Local Shipping UK`} />
 
     <section id="eilik-buy" className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12">
       <div>
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-secondary">
           <img src={media.gallery[active]} alt={active === 0 ? selected.name : `${selected.name} lifestyle photo ${active}`} fetchPriority="high" className={`h-full w-full ${active === 0 ? 'object-contain' : 'object-cover'}`} />
-          <span className="absolute left-3 top-3 rounded-full bg-sale px-3 py-1.5 text-xs font-bold text-sale-foreground">Save {savings}</span>
+          <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-sale px-3 py-1.5 text-xs font-bold text-sale-foreground"><Gift className="h-3.5 w-3.5" />Free Flyball Gift</span>
         </div>
         <div className="mt-2 grid grid-cols-7 gap-1.5">
           {media.gallery.map((src, i) => <button key={src} type="button" onClick={() => setActive(i)} aria-label={`Photo ${i + 1}`} aria-pressed={active === i} className={`aspect-square overflow-hidden rounded-lg border-2 bg-secondary ${active === i ? 'border-foreground' : 'border-transparent'}`}><img src={src} alt="" loading="lazy" className={`h-full w-full ${i === 0 ? 'object-contain' : 'object-cover'}`} /></button>)}
@@ -204,11 +216,11 @@ export default function EilikPage() {
         </div>
 
         <div className="mt-5 flex items-center gap-3 rounded-2xl border-2 border-foreground bg-secondary p-3">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-background"><Sparkles className="h-6 w-6" /></div>
-          <div className="min-w-0">
-            <p className="text-[9px] font-bold uppercase tracking-[0.25em]">Special UK Price</p>
-            <p className="mt-0.5 font-serif text-base leading-tight">Save {savings} today</p>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">Was {compareAt} · Now {price} per Eilik.</p>
+          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-background"><img src={flyballPhoto.url} alt="Free Flyball LED Flying Ball" className="h-full w-full object-cover" /></div>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.25em]"><Gift className="h-3.5 w-3.5" />Free Gift Included</p>
+            <p className="mt-0.5 font-serif text-base leading-tight">{EILIK_OFFER.gift.name}</p>
+            <p className="mt-0.5 text-[11px] leading-snug"><span className="text-muted-foreground line-through">{giftWorth}</span> <strong className="text-checkout-soft">FREE</strong> <span className="text-muted-foreground">with every Eilik</span></p>
           </div>
         </div>
 
@@ -255,16 +267,51 @@ export default function EilikPage() {
       </div>
     </section>
 
-    {FEATURES.map((f, i) => <section key={f.key} className="mx-auto max-w-5xl px-4 py-10 lg:py-14">
-      <div className={`grid items-center gap-6 md:grid-cols-2 md:gap-12 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-        <img src={media[f.key]} alt={f.title} loading="lazy" className="aspect-[1000/410] w-full rounded-3xl object-cover md:aspect-[4/3]" />
-        <div className="text-center md:text-left">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{f.eyebrow}</p>
-          <h2 className="mt-3 font-serif text-3xl leading-[1.1] sm:text-4xl">{f.title}</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{f.text}</p>
+    {FEATURES.map((f, i) => <div key={f.key}>
+      {i === 2 && <section className="mx-auto max-w-5xl px-4 pt-4"><video src={video0.url} poster={poster0.url} autoPlay muted loop playsInline preload="metadata" aria-label="Eilik playing mini games" className="aspect-[1170/480] w-full rounded-3xl bg-secondary object-cover" /></section>}
+      <section className="mx-auto max-w-5xl px-4 py-10 lg:py-14">
+        <div className={`grid items-center gap-6 md:grid-cols-2 md:gap-12 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
+          <img src={media[f.key]} alt={f.title} loading="lazy" className="aspect-[1000/410] w-full rounded-3xl object-cover md:aspect-[4/3]" />
+          <div className="text-center md:text-left">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{f.eyebrow}</p>
+            <h2 className="mt-3 font-serif text-3xl leading-[1.1] sm:text-4xl">{f.title}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{f.text}</p>
+          </div>
+        </div>
+      </section>
+    </div>)}
+
+    <section className="bg-secondary py-12 lg:py-16">
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Shared by Eilik owners</p>
+          <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl">Happy Reviews</h2>
+        </div>
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
+          {EILIK_TESTIMONIALS.map((t) => <article key={t.handle} className="w-[62%] shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-background sm:w-[31%]">
+            <img src={t.image} alt={`Eilik shared by ${t.handle}`} loading="lazy" className="aspect-square w-full object-cover" />
+            <div className="p-4">
+              <p className="text-base font-bold">{t.handle}</p>
+              <div className="mt-1 flex text-review-star">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</div>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/80">{t.text}</p>
+              {t.note && <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{t.note}</p>}
+            </div>
+          </article>)}
         </div>
       </div>
-    </section>)}
+    </section>
+
+    <section className="py-12 lg:py-16">
+      <div className="mx-auto max-w-5xl px-4">
+        <div className="text-center">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">See Eilik in action</p>
+          <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl">Product Videos</h2>
+        </div>
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
+          {PRODUCT_VIDEOS.map(([src, poster], i) => <video key={src} src={src} poster={poster} controls playsInline preload="none" aria-label={`Eilik product video ${i + 1}`} className="aspect-[9/16] w-[62%] shrink-0 snap-start rounded-3xl bg-secondary object-cover sm:w-[31%]" />)}
+        </div>
+      </div>
+    </section>
 
     <section className="mx-auto max-w-3xl px-4 py-10 lg:py-16">
       <div className="grid gap-3 sm:grid-cols-3">
@@ -289,7 +336,7 @@ export default function EilikPage() {
       <div className="mx-auto max-w-xl px-4 text-center">
         <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
         <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl lg:text-6xl">Make Eilik Yours<br />— {price}</h2>
-        <p className="mt-3 text-base opacity-80"><span className="line-through">{compareAt}</span> · Special UK price on {selected.name}.</p>
+        <p className="mt-3 text-base opacity-80"><span className="line-through">{compareAt}</span> · Free Flyball (worth {giftWorth}) with every Eilik.</p>
         <ProductPurchaseButton onClick={buy} disabled={!checkoutReady || buying} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:w-auto sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] opacity-70"><Lock className="h-3 w-3" />Secure encrypted checkout</p>
       </div>
