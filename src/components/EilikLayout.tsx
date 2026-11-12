@@ -16,7 +16,7 @@ export function EilikHeader({ message }: { message: string }) {
     <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
       <button type="button" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="hover:opacity-70">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       <img src={logoWhite} alt="Panthari" className="absolute left-1/2 h-10 w-auto -translate-x-1/2 object-contain" />
-      <span className="flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] opacity-80"><Lock className="h-3.5 w-3.5" />Secure</span>
+      <span className="w-5" aria-hidden="true" />
     </div>
     {open && <nav className="space-y-4 border-t border-background/10 px-6 py-6">
       {HELP_LINKS.map(([l, to]) => <Link key={to} to={to} onClick={() => setOpen(false)} className="block text-sm uppercase tracking-[0.16em] hover:opacity-60">{l}</Link>)}
