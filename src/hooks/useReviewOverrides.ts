@@ -12,10 +12,9 @@ export function useReviewOverrides(productKey: string, defaults: string[] = []):
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from("review_image_overrides")
-        .select("slot_index, image_url")
-        .eq("product_key", productKey);
+      const { data } = await supabase.rpc("get_review_overrides", {
+        _product_key: productKey,
+      });
       if (cancelled) return;
       const map = new Map<number, string>();
       (data || []).forEach((r: any) => map.set(r.slot_index, r.image_url));
