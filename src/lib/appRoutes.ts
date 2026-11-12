@@ -84,6 +84,7 @@ import WatchD2Page from "@/pages/WatchD2Page.tsx";
 import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import GravityGliderPage from "@/pages/GravityGliderPage.tsx";
 import FlyballPage from "@/pages/FlyballPage.tsx";
+import EilikPage from "@/pages/EilikPage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -140,6 +141,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/dyson-airwrap": DysonAirwrapPage,
   "/gravity-glider": GravityGliderPage,
   "/flyball": FlyballPage,
+  "/eilik": EilikPage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,
