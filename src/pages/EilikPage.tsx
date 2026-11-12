@@ -40,6 +40,7 @@ import poster1 from '@/assets/eilik/poster-1.jpg.asset.json';
 import poster2 from '@/assets/eilik/poster-2.jpg.asset.json';
 import poster3 from '@/assets/eilik/poster-3.jpg.asset.json';
 import { EILIK_TESTIMONIALS } from '@/lib/eilikTestimonials';
+import { EilikRatingLine, EilikReviewsSection } from '@/components/EilikReviews';
 
 const PRODUCT_VIDEOS = [[video1.url, poster1.url], [video2.url, poster2.url], [video3.url, poster3.url]];
 
@@ -186,6 +187,7 @@ export default function EilikPage() {
       <div className="flex flex-col">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Desk Robot Companion</p>
         <h1 className="mt-2 font-serif text-4xl leading-[1.05] lg:text-6xl">{selected.name}</h1>
+        <EilikRatingLine />
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Your little robot friend with personality. Expressive, playful and ready out of the box.</p>
 
         <div className="mt-4 flex flex-wrap items-baseline gap-3">
@@ -312,6 +314,8 @@ export default function EilikPage() {
         </div>
       </div>
     </section>
+
+    <EilikReviewsSection />
 
     <section className="mx-auto max-w-3xl px-4 py-10 lg:py-16">
       <div className="grid gap-3 sm:grid-cols-3">
