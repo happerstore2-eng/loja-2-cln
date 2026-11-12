@@ -157,7 +157,7 @@ export default function EilikPage() {
   const label = buying ? 'Opening checkout…' : 'Secure Checkout';
   const unavailable = (!checkoutReady || error) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{error || `Checkout for ${selected.name} is temporarily unavailable.`}</p>;
 
-  return <div className="eilik-page min-h-screen bg-background text-foreground" data-no-translate>
+  return <div className="eilik-page min-h-screen bg-background pb-20 text-foreground" data-no-translate>
     <EilikHeader message={`Eilik Sale · Now ${price} · Was ${compareAt} · Local Shipping UK`} />
 
     <section id="eilik-buy" className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12">
@@ -212,8 +212,7 @@ export default function EilikPage() {
           </div>
         </div>
 
-        <ProductPurchaseButton showBenefits trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
-        {unavailable}
+        <ProductPurchaseButton showBenefits belowButton={unavailable} trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground"><Lock className="h-3 w-3" />Encrypted payment · SSL protected</p>
 
         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5 text-center">
