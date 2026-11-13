@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { NINJA_ORDER_COUNT, NINJA_REVIEWS, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
+import { NINJA_REVIEW_TOTAL, NINJA_REVIEWS, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
 
 describe('Ninja PossibleCooker reviews', () => {
-  it('counts only the real reviews, separate from the 10,492 orders', () => {
-    expect(NINJA_ORDER_COUNT).toBe(10492);
+  it('shows the owner-reported total of 10,492 reviews', () => {
+    expect(NINJA_REVIEW_TOTAL).toBe(10492);
     expect(ninjaReviewSummary().total).toBe(20);
   });
   it('averages the supplied star ratings', () => {
