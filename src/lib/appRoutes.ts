@@ -85,6 +85,7 @@ import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import GravityGliderPage from "@/pages/GravityGliderPage.tsx";
 import FlyballPage from "@/pages/FlyballPage.tsx";
 import EilikPage from "@/pages/EilikPage.tsx";
+import NinjaCookerPage from "@/pages/NinjaCookerPage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -142,6 +143,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/gravity-glider": GravityGliderPage,
   "/flyball": FlyballPage,
   "/eilik": EilikPage,
+  "/ninja-cooker": NinjaCookerPage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,

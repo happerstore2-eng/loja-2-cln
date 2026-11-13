@@ -7,6 +7,7 @@ import { FLYBALL_OFFER } from './flyballOffer';
 import { CHANEL_JAPAN_OFFER } from './chanelJapanOffer';
 import { CHANEL_STUDIO_UK_OFFER } from './chanelStudioUkOffer';
 import { EILIK_COLORS, EILIK_OFFER } from './eilikOffer';
+import { NINJA_COOKER_OFFER } from './ninjaCookerOffer';
 
 /**
  * Country + currency the checkout must open with.
@@ -57,6 +58,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: CHANEL_STUDIO_UK_OFFER.key, label: `CHANEL 25 Mini · FARFETCH UK + Earrings (£${CHANEL_STUDIO_UK_OFFER.price})` },
   { key: CHANEL_JAPAN_OFFER.key, label: `CHANEL 25 Mini · Japão (日本語 · ¥${CHANEL_JAPAN_OFFER.price.toLocaleString('ja-JP')})` },
   ...EILIK_COLORS.map(({ key, name }) => ({ key, label: `${name} + Free Flyball · US$${EILIK_OFFER.price}` })),
+  { key: NINJA_COOKER_OFFER.key, label: `Ninja PossibleCooker + Free 5-Piece Knife Set · US$${NINJA_COOKER_OFFER.price}` },
   { key: FLYBALL_OFFER.key, label: `Flyball · 3-ball Christmas pack ($${FLYBALL_OFFER.price})` },
   ...CHANEL_CHECKOUT_UPSELLS.map(({ key, title, price }) => ({ key, label: `${title} ($${price})` })),
   ...GLIDER_CHECKOUT_PRODUCTS.map(({ key, label, price }) => ({ key, label: `${label} ($${price.toFixed(2)})` })),

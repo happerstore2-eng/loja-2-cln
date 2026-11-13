@@ -26,7 +26,7 @@ export function EilikHeader({ message }: { message: string }) {
 }
 
 /** Product-neutral footer for the Eilik offer (bag guarantees and merchandising do not apply). */
-export function EilikFooter() {
+export function EilikFooter({ tagline = 'Little companions, big personality. Gifts that bring a smile to every desk.' }: { tagline?: string } = {}) {
   const shipping = useLocalShippingLabel();
   const trust = [
     { Icon: Truck, title: shipping, text: 'Dispatched within 2 business days.' },
@@ -43,7 +43,7 @@ export function EilikFooter() {
     <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-10 md:grid-cols-4">
       <div className="col-span-2">
         <img src={logoWhite} alt="Panthari" className="h-11 w-auto object-contain" />
-        <p className="mt-5 max-w-xs text-xs leading-relaxed opacity-60">Little companions, big personality. Gifts that bring a smile to every desk.</p>
+        <p className="mt-5 max-w-xs text-xs leading-relaxed opacity-60">{tagline}</p>
         <p className="mt-6 text-[10px] uppercase tracking-[0.3em] opacity-60">Customer Support</p>
         <a href="mailto:support@pantharisports.com" className="mt-2 block text-sm hover:opacity-70">support@pantharisports.com</a>
         <p className="mt-1 text-xs opacity-60">Monday–Friday · 9:00 AM–5:00 PM</p>

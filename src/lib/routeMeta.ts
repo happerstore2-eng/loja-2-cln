@@ -65,6 +65,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/gravity-glider", label: "Gravity Glider (Isolated Landing)" },
   { path: "/flyball", label: "Flyball (Christmas · 3 for 1 · Worldwide)" },
   { path: "/eilik", label: "Eilik Desk Robot (US$79)" },
+  { path: "/ninja-cooker", label: "Ninja PossibleCooker + Free Knife Set (US$99)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },

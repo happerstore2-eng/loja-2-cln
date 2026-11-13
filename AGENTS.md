@@ -29,3 +29,4 @@ Keep the FARFETCH UK CHANEL offer in chanelStudioUkOffer with its own Checkouts 
 
 - Storefront reads of admin-managed tables (admin products, review image overrides, checkout prices/rates) go through narrow SECURITY DEFINER RPCs, never direct table SELECT; this keeps internal fields like product cost off the public client.
 - Keep owner-supplied Eilik reviews and rating totals in eilikReviews with photos as project assets loaded by glob; review text stays as written, with translations labelled.
+- Keep the isolated Ninja PossibleCooker bundle in ninjaCookerOffer/ninjaCookerCheckout with one Checkouts key whose variant includes the free knife set, cartCreate in the visitor's geolocated country (US fallback); this keeps the gift in one line and never substitutes another product.
