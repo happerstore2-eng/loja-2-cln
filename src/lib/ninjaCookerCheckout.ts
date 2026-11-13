@@ -1,0 +1,35 @@
+import { configuredVariantId, getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
+import { NINJA_COOKER_OFFER, ninjaCartInput, ninjaCheckoutCountry } from '@/lib/ninjaCookerOffer';
+
+/** Creates a Storefront cart in the visitor's country with only the configured cooker + knife set bundle. */
+export async function createNinjaCookerCheckout(quantity: number, buyerCountry?: string | null): Promise<string> {
+  const cfg = await getActiveLuxuryConfig();
+  const variant = configuredVariantId(cfg, NINJA_COOKER_OFFER.key);
+  if (!variant) throw new Error('This bundle is not available for checkout yet.');
+  const host = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  if (!host || host.includes('/')) throw new Error('Invalid checkout store.');
+  const endpoint = `https://${host}/api/2026-10/graphql.json`;
+  let available: string[] = [];
+  try {
+    const loc = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: '{ localization { availableCountries { isoCode } } }' }) });
+    available = (await loc.json()).data?.localization?.availableCountries?.map((c: { isoCode: string }) => c.isoCode) ?? [];
+  } catch { /* keep the visitor's country */ }
+  const country = ninjaCheckoutCountry(buyerCountry, available);
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: `mutation NinjaCart($input: CartInput!, $country: CountryCode!) @inContext(country: $country) { cartCreate(input: $input) { cart { checkoutUrl } userErrors { message } } }`,
+      variables: { input: ninjaCartInput(variant, quantity, country), country },
+    }),
+  });
+  if (!response.ok) throw new Error('Unable to connect to checkout. Please try again.');
+  const result = await response.json();
+  const mutation = result.data?.cartCreate;
+  const error = result.errors?.[0]?.message || mutation?.userErrors?.[0]?.message;
+  if (error) throw new Error(error);
+  if (!mutation?.cart?.checkoutUrl) throw new Error('Checkout is unavailable. Please try again.');
+  const url = new URL(mutation.cart.checkoutUrl);
+  url.searchParams.set('channel', 'online_store');
+  return url.toString();
+}
