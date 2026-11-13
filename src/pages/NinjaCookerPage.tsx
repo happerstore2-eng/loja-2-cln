@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, Gift, Lock, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, Users, Flame, ChefHat, CookingPot } from 'lucide-react';
+import { ChevronDown, Gift, Lock, Minus, Plus, RotateCcw, ShieldCheck, Truck, Users, Flame, ChefHat, CookingPot } from 'lucide-react';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
