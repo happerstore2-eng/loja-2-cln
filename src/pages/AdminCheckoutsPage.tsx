@@ -10,7 +10,7 @@ import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
 import { CHANEL_CHECKOUT_UPSELLS } from '@/lib/chanelCheckoutUpsells';
 import { FLYBALL_OFFER } from '@/lib/flyballOffer';
-import { EILIK_COLORS, EILIK_OFFER, formatEilikPounds } from '@/lib/eilikOffer';
+import { EILIK_COLORS, EILIK_OFFER, formatEilikPrice } from '@/lib/eilikOffer';
 import eilikBluePhoto from '@/assets/eilik/blue-main.png.asset.json';
 import eilikPinkPhoto from '@/assets/eilik/pink-main.png.asset.json';
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';
@@ -102,7 +102,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
 
 function PriceTag({ price, productKey }: { price?: number; productKey?: string }) {
   if (price == null || !Number.isFinite(price)) return null;
-  if (productKey && EILIK_COLORS.some((c) => c.key === productKey)) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatEilikPounds(price)}</span>;
+  if (productKey && EILIK_COLORS.some((c) => c.key === productKey)) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatEilikPrice(price, EILIK_OFFER.currency)}</span>;
   if (productKey === CHANEL_STUDIO_UK_OFFER.key) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatStudioUkPounds(price)}</span>;
   if (productKey === CHANEL_JAPAN_OFFER.key || productKey === 'cellulift-pro-jp') return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatChanelYen(price)}</span>;
   return <span className="text-xs font-semibold text-primary whitespace-nowrap">${price.toFixed(2).replace(/\.00$/, '')}</span>;

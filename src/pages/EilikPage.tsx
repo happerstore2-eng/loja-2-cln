@@ -5,6 +5,7 @@ import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { EILIK_COLORS, EILIK_OFFER, eilikColor, formatEilikPrice, type EilikColorId } from '@/lib/eilikOffer';
 import { useLocaleStore } from '@/stores/localeStore';
+import { convertPrice, currencies } from '@/lib/currency';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import { createEilikCheckout } from '@/lib/eilikCheckout';
 import blueMain from '@/assets/eilik/blue-main.png.asset.json';
@@ -199,7 +200,7 @@ export default function EilikPage() {
         <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
           <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
-          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - EILIK_OFFER.price / EILIK_OFFER.compareAt) * 100)}%</span>
+          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - convertPrice(EILIK_OFFER.price, currency) / (currency === 'GBP' ? EILIK_OFFER.compareAt : convertPrice(EILIK_OFFER.compareAt / currencies.GBP.rate, currency))) * 100)}%</span>
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />{shipping}</p>
 
