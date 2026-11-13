@@ -93,6 +93,7 @@ import DysonAirwrapPage from "@/pages/DysonAirwrapPage.tsx";
 import GravityGliderPage from "@/pages/GravityGliderPage.tsx";
 import FlyballPage from "@/pages/FlyballPage.tsx";
 import EilikPage from "@/pages/EilikPage.tsx";
+import NinjaCookerPage from "@/pages/NinjaCookerPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
