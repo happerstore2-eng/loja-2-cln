@@ -142,6 +142,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/gravity-glider": GravityGliderPage,
   "/flyball": FlyballPage,
   "/eilik": EilikPage,
+  "/ninja-cooker": NinjaCookerPage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,

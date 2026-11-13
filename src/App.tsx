@@ -200,6 +200,7 @@ const AppContent = () => {
         <Route path="/gravity-glider" element={<GravityGliderPage />} />
         <Route path="/flyball" element={<FlyballPage />} />
         <Route path="/eilik" element={<EilikPage />} />
+        <Route path="/ninja-cooker" element={<NinjaCookerPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />
