@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Star, X } from 'lucide-react';
-import { NINJA_ORDER_COUNT, NINJA_REVIEWS, ninjaReviewPhoto, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
+import { NINJA_REVIEW_TOTAL, NINJA_REVIEWS, ninjaReviewPhoto, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
 
 const PAGE = 6;
 
@@ -10,7 +10,7 @@ function Stars({ value, className = 'h-3.5 w-3.5' }: { value: number; className?
   </span>;
 }
 
-const orders = NINJA_ORDER_COUNT.toLocaleString('en-US');
+const totalReviews = NINJA_REVIEW_TOTAL.toLocaleString('en-US');
 
 /** Compact rating line used next to the product title. */
 export function NinjaRatingLine() {
@@ -18,7 +18,7 @@ export function NinjaRatingLine() {
   return <a href="#ninja-reviews" className="mt-2 inline-flex flex-wrap items-center gap-2 text-xs">
     <Stars value={average} />
     <span className="font-semibold">{average.toFixed(1)}</span>
-    <span className="text-muted-foreground underline underline-offset-2">{orders} orders</span>
+    <span className="text-muted-foreground underline underline-offset-2">{totalReviews} reviews</span>
   </a>;
 }
 
@@ -30,7 +30,7 @@ export function NinjaReviewsSection() {
   return <section id="ninja-reviews" className="scroll-mt-4 bg-secondary py-12 lg:py-16">
     <div className="mx-auto max-w-3xl px-4">
       <div className="text-center">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{orders} orders</p>
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">What customers say</p>
         <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl">Customer Reviews</h2>
       </div>
 
@@ -38,7 +38,7 @@ export function NinjaReviewsSection() {
         <div className="text-center">
           <p className="font-serif text-5xl leading-none">{average.toFixed(1)}</p>
           <div className="mt-2 flex justify-center"><Stars value={average} className="h-4 w-4" /></div>
-          <p className="mt-2 text-xs text-muted-foreground">Average rating · {orders} orders</p>
+          <p className="mt-2 text-xs text-muted-foreground">Based on {totalReviews} reviews</p>
         </div>
         <ul className="space-y-1.5">
           {percents.map((pct, i) => <li key={i} className="flex items-center gap-2 text-xs">

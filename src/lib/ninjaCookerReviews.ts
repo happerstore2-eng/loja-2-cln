@@ -1,7 +1,6 @@
 /**
  * Owner-supplied Ninja PossibleCooker reviews, text kept as written (reviewer locations removed at the
- * owner's request). The review count shown is the real number of reviews below; the owner's order total
- * is shown separately and must never be labelled as reviews. Each photo is attached to the review the owner asked for, matched by the dish described.
+ * owner's request). The total shown is the owner-reported review count; only a selection is listed. Each photo is attached to the review the owner asked for, matched by the dish described.
  */
 const photoFiles = import.meta.glob('../assets/ninja-cooker/reviews/*.png.asset.json', { eager: true, import: 'default' }) as Record<string, { url: string }>;
 
@@ -205,8 +204,8 @@ export const NINJA_REVIEWS: NinjaReview[] = [
  }
 ];
 
-/** Owner-reported order count (not a review count). */
-export const NINJA_ORDER_COUNT = 10492;
+/** Owner-reported total number of reviews (only a selection is listed on the page). */
+export const NINJA_REVIEW_TOTAL = 10492;
 
 export function ninjaReviewSummary(reviews: NinjaReview[] = NINJA_REVIEWS) {
   const total = reviews.length;
