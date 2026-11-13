@@ -5,6 +5,7 @@ import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { NINJA_COOKER_OFFER, formatNinjaPrice, ninjaDiscountPercent } from '@/lib/ninjaCookerOffer';
 import { createNinjaCookerCheckout } from '@/lib/ninjaCookerCheckout';
+import { NinjaRatingLine, NinjaReviewsSection } from '@/components/NinjaReviews';
 import { useLocaleStore } from '@/stores/localeStore';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import bundle from '@/assets/ninja-cooker/bundle.jpg.asset.json';
@@ -172,6 +173,7 @@ export default function NinjaCookerPage() {
       <div className="flex flex-col">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Ultimate Kitchen Bundle</p>
         <h1 className="mt-2 font-serif text-4xl leading-[1.05] lg:text-5xl">Ninja Foodi 8-in-1 PossibleCooker</h1>
+        <NinjaRatingLine />
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Slow Cooker & Multi-Cooker · 8 Litre. Buy the PossibleCooker and get the StaySharp 5-Piece Knife Set FREE.</p>
 
         <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
@@ -278,13 +280,7 @@ export default function NinjaCookerPage() {
       </div>
     </section>
 
-    <section id="ninja-reviews" className="bg-secondary py-12">
-      <div className="mx-auto max-w-2xl px-4 text-center">
-        <h2 className="font-serif text-3xl leading-tight sm:text-4xl">Customer Reviews</h2>
-        <div className="mt-4 flex justify-center text-muted-foreground/40">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-5 w-5" />)}</div>
-        <p className="mt-3 text-sm text-muted-foreground">No reviews yet.</p>
-      </div>
-    </section>
+    <NinjaReviewsSection />
 
     <section className="mx-auto max-w-3xl px-4 py-10 lg:py-16">
       <div className="grid gap-3 sm:grid-cols-3">
