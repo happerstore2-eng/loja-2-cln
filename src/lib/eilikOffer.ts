@@ -1,13 +1,14 @@
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 
-/** Isolated Eilik offer priced in GBP (UK base market), one Checkouts variant per colour; shown and sold in the visitor's own market. */
+/** Isolated USD-base Eilik offer; reference and gift values retain their original currencies. */
 export const EILIK_OFFER = {
   price: 79,
   compareAt: 299,
-  currency: 'GBP',
+  compareAtCurrency: 'GBP',
+  currency: 'USD',
   country: 'GB',
   /** Every Eilik ships with a free Flyball; the configured colour variant must include it. */
-  gift: { name: 'Flyball LED Flying Ball', worth: 59 },
+  gift: { name: 'Flyball LED Flying Ball', worth: 59, currency: 'GBP' },
 } as const;
 
 export const EILIK_COLORS = [
@@ -20,10 +21,10 @@ export type EilikColorId = (typeof EILIK_COLORS)[number]['id'];
 export const formatEilikPounds = (amount: number) =>
   `£${new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)}`;
 
-/** Visitor-facing price: exact pounds for GBP, otherwise converted from GBP through the shared currency rules. */
-export function formatEilikPrice(amountGbp: number, currency: CurrencyCode) {
-  if (currency === 'GBP') return formatEilikPounds(amountGbp);
-  return formatPrice(amountGbp / currencies.GBP.rate, currency);
+/** Convert the base offer through shared currency rules, preserving fixed GBP reference values. */
+export function formatEilikPrice(amount: number, currency: CurrencyCode, baseCurrency: CurrencyCode = EILIK_OFFER.currency) {
+  if (baseCurrency === 'GBP' && currency === 'GBP') return formatEilikPounds(amount);
+  return formatPrice(amount / currencies[baseCurrency].rate, currency);
 }
 
 /** Checkout market for the visitor's geolocated country; only falls back to the UK when the store does not sell there. */

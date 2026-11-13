@@ -119,10 +119,10 @@ export default function EilikPage() {
   const checkoutReady = Boolean(ready[selected.key]);
   const currency = useLocaleStore((s) => s.currency);
   useLocaleStore((s) => s.ratesVersion);
-  const money = (gbp: number) => formatEilikPrice(gbp, currency);
+  const money = (usd: number) => formatEilikPrice(usd, currency);
   const price = money(EILIK_OFFER.price);
-  const compareAt = money(EILIK_OFFER.compareAt);
-  const giftWorth = money(EILIK_OFFER.gift.worth);
+  const compareAt = formatEilikPrice(EILIK_OFFER.compareAt, currency, EILIK_OFFER.compareAtCurrency);
+  const giftWorth = formatEilikPrice(EILIK_OFFER.gift.worth, currency, EILIK_OFFER.gift.currency);
   const shipping = useLocalShippingLabel();
 
   useEffect(() => {
@@ -139,10 +139,10 @@ export default function EilikPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Eilik Desk Robot Companion — £79 | Panthari';
+    document.title = 'Eilik Desk Robot Companion — US$79 | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £79, was £299, with local delivery.');
+    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now US$79 with a free Flyball and local delivery.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 

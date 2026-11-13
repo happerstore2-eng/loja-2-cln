@@ -1,8 +1,9 @@
 # Roadmap
 
+- [ ] /eilik: alterar preço base para US$79, preservando conversão automática, preço comparativo e brinde.
 - [x] /eilik isolada no layout da referência: £79 de £299, cores Blue/Pink, checkout UK na mesma janela; 6 testes e conferência no celular.
 - [x] /eilik: estilo CH-25, fotos rosa, brinde Flyball (£59 grátis), botão verde, ponto verde pulsando, depoimentos e vídeos da referência.
-- [ ] /eilik: liberar compra — proprietário cadastra IDs reais de "Eilik Blue + Free Flyball · UK (£79)" e "Eilik Pink + Free Flyball · UK (£79)" em Checkouts (cada variante já com o Flyball), com £79 no mercado UK.
+- [ ] /eilik: liberar compra — proprietário cadastra IDs reais de Eilik Blue/Pink + Free Flyball em Checkouts (cada variante já com o Flyball), com preço base US$79 na loja de pagamento.
 
 - [x] Campanha mundial: preços convertidos (não-USD) +10% sobre o checkout em páginas, catálogo e carrinho; EUA inalterado; idioma/moeda automáticos pelo país; checkout na mesma aba com país pré-selecionado. Testes e navegador (DE €390,56 / US $389) conferidos.
 - [ ] Cobrança +10% no checkout fora dos EUA — depende do proprietário adicionar ajuste de preço +10% em cada mercado na Shopify (Markets); até lá o checkout cobra ~10% menos que o site.
