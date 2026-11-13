@@ -60,7 +60,7 @@ export default function FlyballPage() {
     setBuying(true);
     setCheckoutError('');
     try {
-      const url = await createFlyballCheckout(country || 'US');
+      const url = await createFlyballCheckout(useLocaleStore.getState().country || 'US');
       window.location.assign(url);
     } catch (error) {
       setCheckoutError(error instanceof Error ? error.message : 'Unable to open checkout.');

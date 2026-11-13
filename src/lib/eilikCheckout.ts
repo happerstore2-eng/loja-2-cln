@@ -1,19 +1,26 @@
 import { configuredVariantId, getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
-import { EILIK_OFFER, eilikCartInput, eilikColor, type EilikColorId } from '@/lib/eilikOffer';
+import { eilikCartInput, eilikCheckoutCountry, eilikColor, type EilikColorId } from '@/lib/eilikOffer';
 
-/** Creates a UK (GBP) Storefront cart with only the selected colour's configured variant. */
-export async function createEilikCheckout(color: EilikColorId, quantity: number): Promise<string> {
+/** Creates a Storefront cart in the visitor's country/currency with only the selected colour's configured variant. */
+export async function createEilikCheckout(color: EilikColorId, quantity: number, buyerCountry?: string | null): Promise<string> {
   const cfg = await getActiveLuxuryConfig();
   const variant = configuredVariantId(cfg, eilikColor(color).key);
   if (!variant) throw new Error('This colour is not available for checkout yet.');
   const host = cfg.domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
   if (!host || host.includes('/')) throw new Error('Invalid checkout store.');
-  const response = await fetch(`https://${host}/api/2026-10/graphql.json`, {
+  const endpoint = `https://${host}/api/2026-10/graphql.json`;
+  let available: string[] = [];
+  try {
+    const loc = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: '{ localization { availableCountries { isoCode } } }' }) });
+    available = (await loc.json()).data?.localization?.availableCountries?.map((c: { isoCode: string }) => c.isoCode) ?? [];
+  } catch { /* keep the visitor's country */ }
+  const country = eilikCheckoutCountry(buyerCountry, available);
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       query: `mutation EilikCart($input: CartInput!, $country: CountryCode!) @inContext(country: $country) { cartCreate(input: $input) { cart { checkoutUrl } userErrors { message } } }`,
-      variables: { input: eilikCartInput(variant, quantity), country: EILIK_OFFER.country },
+      variables: { input: eilikCartInput(variant, quantity, country), country },
     }),
   });
   if (!response.ok) throw new Error('Unable to connect to checkout. Please try again.');

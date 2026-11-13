@@ -3,7 +3,9 @@ import { ChevronDown, Gift, Star, Lock, Minus, Plus, RotateCcw, ShieldCheck, Spa
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
-import { EILIK_COLORS, EILIK_OFFER, eilikColor, formatEilikPounds, type EilikColorId } from '@/lib/eilikOffer';
+import { EILIK_COLORS, EILIK_OFFER, eilikColor, formatEilikPrice, type EilikColorId } from '@/lib/eilikOffer';
+import { useLocaleStore } from '@/stores/localeStore';
+import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import { createEilikCheckout } from '@/lib/eilikCheckout';
 import blueMain from '@/assets/eilik/blue-main.png.asset.json';
 import g1 from '@/assets/eilik/g1.jpg.asset.json';
@@ -115,9 +117,13 @@ export default function EilikPage() {
   const media = MEDIA[color];
   const selected = eilikColor(color);
   const checkoutReady = Boolean(ready[selected.key]);
-  const price = formatEilikPounds(EILIK_OFFER.price);
-  const compareAt = formatEilikPounds(EILIK_OFFER.compareAt);
-  const giftWorth = formatEilikPounds(EILIK_OFFER.gift.worth);
+  const currency = useLocaleStore((s) => s.currency);
+  useLocaleStore((s) => s.ratesVersion);
+  const money = (gbp: number) => formatEilikPrice(gbp, currency);
+  const price = money(EILIK_OFFER.price);
+  const compareAt = money(EILIK_OFFER.compareAt);
+  const giftWorth = money(EILIK_OFFER.gift.worth);
+  const shipping = useLocalShippingLabel();
 
   useEffect(() => {
     let cancelled = false;
@@ -136,7 +142,7 @@ export default function EilikPage() {
     document.title = 'Eilik Desk Robot Companion — £79 | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £79, was £299, with UK delivery.');
+    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £79, was £299, with local delivery.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -161,7 +167,7 @@ export default function EilikPage() {
     setBuying(true);
     setError('');
     try {
-      window.location.assign(await createEilikCheckout(color, qty));
+      window.location.assign(await createEilikCheckout(color, qty, useLocaleStore.getState().country));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to open checkout.');
       setBuying(false);
@@ -170,8 +176,8 @@ export default function EilikPage() {
   const label = buying ? 'Opening checkout…' : 'Secure Checkout';
   const unavailable = (!checkoutReady || error) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{error || `Checkout for ${selected.name} is temporarily unavailable.`}</p>;
 
-  return <div className="eilik-page min-h-screen bg-background pb-20 text-foreground" data-no-translate>
-    <EilikHeader message={`Eilik Sale · Now ${price} · Free Flyball Gift Worth ${giftWorth} · Local Shipping UK`} />
+  return <div className="eilik-page min-h-screen bg-background pb-20 text-foreground">
+    <EilikHeader message={`Eilik Sale · Now ${price} · Free Flyball Gift Worth ${giftWorth} · ${shipping}`} />
 
     <section id="eilik-buy" className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12">
       <div>
@@ -190,12 +196,12 @@ export default function EilikPage() {
         <EilikRatingLine />
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Your little robot friend with personality. Expressive, playful and ready out of the box.</p>
 
-        <div className="mt-4 flex flex-wrap items-baseline gap-3">
+        <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
           <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
           <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - EILIK_OFFER.price / EILIK_OFFER.compareAt) * 100)}%</span>
         </div>
-        <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />Local Shipping · UK</p>
+        <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />{shipping}</p>
 
         <div className="mt-6">
           <p className="text-xs uppercase tracking-wider">Colour: <span className="font-semibold normal-case tracking-normal">{selected.option}</span></p>
@@ -214,7 +220,7 @@ export default function EilikPage() {
             <span className="w-9 text-center text-sm" aria-live="polite">{qty}</span>
             <button type="button" aria-label="Increase quantity" onClick={() => setQty(Math.min(10, qty + 1))} className="flex h-9 w-9 items-center justify-center"><Plus className="h-3.5 w-3.5" /></button>
           </div>
-          {qty > 1 && <span className="text-xs text-muted-foreground">Total {formatEilikPounds(EILIK_OFFER.price * qty)}</span>}
+          {qty > 1 && <span className="text-xs text-muted-foreground">Total <span data-no-translate>{money(EILIK_OFFER.price * qty)}</span></span>}
         </div>
 
         <div className="mt-5 flex items-center gap-3 rounded-2xl border-2 border-foreground bg-secondary p-3">
@@ -222,15 +228,15 @@ export default function EilikPage() {
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.25em]"><Gift className="h-3.5 w-3.5" />Free Gift Included</p>
             <p className="mt-0.5 font-serif text-base leading-tight">{EILIK_OFFER.gift.name}</p>
-            <p className="mt-0.5 text-[11px] leading-snug"><span className="text-muted-foreground line-through">{giftWorth}</span> <strong className="text-checkout-soft">FREE</strong> <span className="text-muted-foreground">with every Eilik</span></p>
+            <p className="mt-0.5 text-[11px] leading-snug"><span className="text-muted-foreground line-through" data-no-translate>{giftWorth}</span> <strong className="text-checkout-soft">FREE</strong> <span className="text-muted-foreground">with every Eilik</span></p>
           </div>
         </div>
 
-        <ProductPurchaseButton showBenefits belowButton={unavailable} trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
+        <ProductPurchaseButton showBenefits benefitsTranslatable belowButton={unavailable} trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground"><Lock className="h-3 w-3" />Encrypted payment · SSL protected</p>
 
         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5 text-center">
-          {[{ Icon: Truck, t: 'Local Shipping · UK' }, { Icon: RotateCcw, t: '14-Day Returns' }, { Icon: ShieldCheck, t: '180-Day Warranty' }].map(({ Icon, t }) => <div key={t}><Icon className="mx-auto mb-1 h-4 w-4" /><p className="text-[10px] uppercase tracking-wider">{t}</p></div>)}
+          {[{ Icon: Truck, t: shipping }, { Icon: RotateCcw, t: '14-Day Returns' }, { Icon: ShieldCheck, t: '180-Day Warranty' }].map(({ Icon, t }) => <div key={t}><Icon className="mx-auto mb-1 h-4 w-4" /><p className="text-[10px] uppercase tracking-wider">{t}</p></div>)}
         </div>
       </div>
     </section>
@@ -293,7 +299,7 @@ export default function EilikPage() {
           {EILIK_TESTIMONIALS.map((t) => <article key={t.handle} className="w-[62%] shrink-0 snap-start overflow-hidden rounded-3xl border border-border bg-background sm:w-[31%]">
             <img src={t.image} alt={`Eilik shared by ${t.handle}`} loading="lazy" className="aspect-square w-full object-cover" />
             <div className="p-4">
-              <p className="text-base font-bold">{t.handle}</p>
+              <p className="text-base font-bold" data-no-translate>{t.handle}</p>
               <div className="mt-1 flex text-review-star">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</div>
               <p className="mt-2 text-sm leading-relaxed text-foreground/80">{t.text}</p>
               {t.note && <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{t.note}</p>}
@@ -320,7 +326,7 @@ export default function EilikPage() {
     <section className="mx-auto max-w-3xl px-4 py-10 lg:py-16">
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          { Icon: Truck, t: 'Local Shipping · UK', d: 'Dispatched within 2 business days with tracking.' },
+          { Icon: Truck, t: shipping, d: 'Dispatched within 2 business days with tracking.' },
           { Icon: RotateCcw, t: '14-Day Returns', d: 'Return or exchange in original condition.' },
           { Icon: ShieldCheck, t: '180-Day Warranty', d: 'Free repair or replacement for confirmed defects.' },
         ].map(({ Icon, t, d }) => <div key={t} className="rounded-2xl bg-secondary p-4 text-center"><Icon className="mx-auto mb-2 h-5 w-5" /><p className="text-sm font-semibold">{t}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{d}</p></div>)}
@@ -339,8 +345,8 @@ export default function EilikPage() {
     <section className="bg-foreground py-12 text-background">
       <div className="mx-auto max-w-xl px-4 text-center">
         <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Panthari</p>
-        <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl lg:text-6xl">Make Eilik Yours<br />— {price}</h2>
-        <p className="mt-3 text-base opacity-80"><span className="line-through">{compareAt}</span> · Free Flyball (worth {giftWorth}) with every Eilik.</p>
+        <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl lg:text-6xl">Make Eilik Yours<br />— <span data-no-translate>{price}</span></h2>
+        <p className="mt-3 text-base opacity-80"><span className="line-through" data-no-translate>{compareAt}</span> · Free Flyball (worth <span data-no-translate>{giftWorth}</span>) with every Eilik.</p>
         <ProductPurchaseButton onClick={buy} disabled={!checkoutReady || buying} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:w-auto sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] opacity-70"><Lock className="h-3 w-3" />Secure encrypted checkout</p>
       </div>
@@ -351,7 +357,7 @@ export default function EilikPage() {
     {showSticky && <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 py-3 shadow-lg">
       <div className="mx-auto flex max-w-6xl items-center gap-3">
         <img src={media.swatch} alt="" className="h-11 w-11 shrink-0 rounded-lg bg-secondary object-contain" />
-        <div className="min-w-0"><p className="truncate text-xs font-semibold">{selected.name}</p><p className="text-xs text-muted-foreground">{price}</p></div>
+        <div className="min-w-0"><p className="truncate text-xs font-semibold">{selected.name}</p><p className="text-xs text-muted-foreground" data-no-translate>{price}</p></div>
         <ProductPurchaseButton onClick={buy} disabled={!checkoutReady || buying} className="ml-auto flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:flex-none"><Lock className="h-4 w-4" />{buying ? 'Opening…' : 'Checkout'}</ProductPurchaseButton>
       </div>
     </div>}
