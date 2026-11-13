@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown, Gift, Lock, Minus, Plus, RotateCcw, ShieldCheck, Truck, Users, Flame, ChefHat, CookingPot } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, Gift, Lock, Minus, Plus, RotateCcw, ShieldCheck, Truck, Users, Flame, ChefHat, CookingPot } from 'lucide-react';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
@@ -98,6 +98,14 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export default function NinjaCookerPage() {
   const [active, setActive] = useState(0);
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+  const go = (step: number) => setActive((i) => (i + step + GALLERY.length) % GALLERY.length);
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const thumb = strip?.querySelector<HTMLElement>(`[data-thumb="${active}"]`);
+    if (strip && thumb) strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2, behavior: 'smooth' });
+  }, [active]);
   const [qty, setQty] = useState(1);
   const [ready, setReady] = useState(false);
   const [buying, setBuying] = useState(false);
@@ -160,13 +168,18 @@ export default function NinjaCookerPage() {
     <EilikHeader message={`The Ultimate Kitchen Bundle · Now ${price} · Free 5-Piece Knife Set Worth ${giftWorth} · ${shipping}`} />
 
     <section id="ninja-buy" className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12">
-      <div>
-        <div className="relative aspect-square overflow-hidden rounded-2xl bg-secondary">
-          <img src={GALLERY[active]} alt={active === 0 ? 'Ninja Foodi PossibleCooker with free 5-piece knife set' : `${NINJA_COOKER_OFFER.name} photo ${active + 1}`} fetchPriority="high" className="h-full w-full object-contain" />
-          {active !== 0 && <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-sale px-3 py-1.5 text-xs font-bold text-sale-foreground"><Gift className="h-3.5 w-3.5" />Free Knife Set</span>}
-        </div>
-        <div className="mt-2 grid grid-cols-7 gap-1.5">
-          {GALLERY.map((src, i) => <button key={src} type="button" onClick={() => setActive(i)} aria-label={`Photo ${i + 1}`} aria-pressed={active === i} className={`aspect-square overflow-hidden rounded-lg border-2 bg-secondary ${active === i ? 'border-foreground' : 'border-transparent'}`}><img src={src} alt="" loading="lazy" className="h-full w-full object-cover" /></button>)}
+      <div className="min-w-0">
+        <div className="overflow-hidden rounded-2xl bg-secondary">
+          <div className="relative aspect-square" onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
+            <img src={GALLERY[active]} alt={active === 0 ? 'Ninja Foodi PossibleCooker with free 5-piece knife set' : `${NINJA_COOKER_OFFER.name} photo ${active + 1}`} fetchPriority="high" className="h-full w-full object-contain" />
+            {active !== 0 && <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-sale px-3 py-1.5 text-xs font-bold text-sale-foreground"><Gift className="h-3.5 w-3.5" />Free Knife Set</span>}
+            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 shadow"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 shadow"><ChevronRight className="h-5 w-5" /></button>
+            <span className="absolute bottom-2 right-2 rounded-full bg-foreground/70 px-2.5 py-1 text-[11px] font-semibold text-background">{active + 1} / {GALLERY.length}</span>
+          </div>
+          <div ref={thumbsRef} className="flex snap-x gap-1.5 overflow-x-auto border-t border-border bg-background/60 p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {GALLERY.map((src, i) => <button key={src} type="button" data-thumb={i} onClick={() => setActive(i)} aria-label={`Photo ${i + 1}`} aria-pressed={active === i} className={`h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border-2 bg-secondary ${active === i ? 'border-foreground' : 'border-transparent opacity-80'}`}><img src={src} alt="" loading="lazy" className="h-full w-full object-cover" /></button>)}
+          </div>
         </div>
       </div>
 
