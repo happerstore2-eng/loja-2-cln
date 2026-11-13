@@ -232,7 +232,7 @@ export default function EilikPage() {
           </div>
         </div>
 
-        <ProductPurchaseButton showBenefits belowButton={unavailable} trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
+        <ProductPurchaseButton showBenefits benefitsTranslatable belowButton={unavailable} trustLine="who brought a little more personality to their desk." onClick={buy} disabled={!checkoutReady || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground"><Lock className="h-3 w-3" />Encrypted payment · SSL protected</p>
 
         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5 text-center">

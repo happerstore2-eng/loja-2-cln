@@ -4,6 +4,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { productDispatchDate } from "@/lib/productDispatch";
 import { cn } from "@/lib/utils";
+import { useLocaleStore } from "@/stores/localeStore";
 import avatar1 from "@/assets/trust-avatars/avatar-1.jpg";
 import avatar3 from "@/assets/trust-avatars/avatar-3.jpg";
 import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
@@ -11,23 +12,25 @@ import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
 /** Owner requirement: female customer photos only. */
 const TRUST_AVATARS = [avatar1, avatar3, avatar5];
 
-function PurchaseBenefits({ trustLine, language = "en" }: { trustLine?: string; language?: "en" | "ja" }) {
+/** `translatable` lets the page-wide auto-translator localize this block (worldwide pages); default stays fixed English/Japanese. */
+function PurchaseBenefits({ trustLine, language = "en", translatable = false }: { trustLine?: string; language?: "en" | "ja"; translatable?: boolean }) {
   const japanese = language === "ja";
+  const visitorLanguage = useLocaleStore((s) => s.language);
   const country = useShippingCountryCode();
   const [today, setToday] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setToday(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
-  const date = productDispatchDate(today).toLocaleDateString(japanese ? "ja-JP" : "en-US", {
+  const date = productDispatchDate(today).toLocaleDateString(japanese ? "ja-JP" : translatable ? visitorLanguage : "en-US", {
     weekday: "short", month: "short", day: "numeric",
   });
   return (
-    <div className="purchase-benefits mt-3 w-full space-y-2 text-foreground" data-no-translate>
+    <div className="purchase-benefits mt-3 w-full space-y-2 text-foreground" data-no-translate={translatable ? undefined : true}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-secondary px-3 py-3 text-xs leading-relaxed">
         <span className="inline-flex items-center gap-2">
           <span className="h-2 w-2 shrink-0 rounded-full bg-checkout-soft" />
-          <span>{japanese ? "発送予定：" : "Ships by "}<strong>{date}</strong></span>
+          <span>{japanese ? "発送予定：" : "Ships by "}<strong data-no-translate>{date}</strong></span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Truck className="h-3.5 w-3.5 shrink-0 text-checkout-soft" />
@@ -70,12 +73,12 @@ function PurchaseBenefits({ trustLine, language = "en" }: { trustLine?: string; 
 }
 
 /** Main product CTA shows benefits; secondary/sticky CTAs only pulse. */
-export function ProductPurchaseButton({ showBenefits = false, trustLine, benefitsLanguage, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; benefitsLanguage?: "en" | "ja"; belowButton?: ReactNode }) {
+export function ProductPurchaseButton({ showBenefits = false, trustLine, benefitsLanguage, benefitsTranslatable, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; benefitsLanguage?: "en" | "ja"; benefitsTranslatable?: boolean; belowButton?: ReactNode }) {
   return (
     <>
       <Button {...props} className={cn("product-purchase-cta h-auto whitespace-normal font-sans", className)} />
       {belowButton}
-      {showBenefits && <PurchaseBenefits trustLine={trustLine} language={benefitsLanguage} />}
+      {showBenefits && <PurchaseBenefits trustLine={trustLine} language={benefitsLanguage} translatable={benefitsTranslatable} />}
     </>
   );
 }
