@@ -168,7 +168,7 @@ export default function NinjaCookerPage() {
     <EilikHeader message={`The Ultimate Kitchen Bundle · Now ${price} · Free 5-Piece Knife Set Worth ${giftWorth} · ${shipping}`} />
 
     <section id="ninja-buy" className="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12">
-      <div>
+      <div className="min-w-0">
         <div className="overflow-hidden rounded-2xl bg-secondary">
           <div className="relative aspect-square" onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
             <img src={GALLERY[active]} alt={active === 0 ? 'Ninja Foodi PossibleCooker with free 5-piece knife set' : `${NINJA_COOKER_OFFER.name} photo ${active + 1}`} fetchPriority="high" className="h-full w-full object-contain" />
