@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] /eilik: alterar preço base para US$79, preservando conversão automática, preço comparativo e brinde.
+- [x] /eilik: preço base US$79, conversão automática, preço comparativo e brinde preservados; 14 testes passaram e página confirmou $79.00.
 - [x] /eilik isolada no layout da referência: £79 de £299, cores Blue/Pink, checkout UK na mesma janela; 6 testes e conferência no celular.
 - [x] /eilik: estilo CH-25, fotos rosa, brinde Flyball (£59 grátis), botão verde, ponto verde pulsando, depoimentos e vídeos da referência.
 - [ ] /eilik: liberar compra — proprietário cadastra IDs reais de Eilik Blue/Pink + Free Flyball em Checkouts (cada variante já com o Flyball), com preço base US$79 na loja de pagamento.
