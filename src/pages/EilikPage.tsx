@@ -5,6 +5,7 @@ import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import { EILIK_COLORS, EILIK_OFFER, eilikColor, formatEilikPrice, type EilikColorId } from '@/lib/eilikOffer';
 import { useLocaleStore } from '@/stores/localeStore';
+import { convertPrice, currencies } from '@/lib/currency';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import { createEilikCheckout } from '@/lib/eilikCheckout';
 import blueMain from '@/assets/eilik/blue-main.png.asset.json';
@@ -119,10 +120,10 @@ export default function EilikPage() {
   const checkoutReady = Boolean(ready[selected.key]);
   const currency = useLocaleStore((s) => s.currency);
   useLocaleStore((s) => s.ratesVersion);
-  const money = (gbp: number) => formatEilikPrice(gbp, currency);
+  const money = (usd: number) => formatEilikPrice(usd, currency);
   const price = money(EILIK_OFFER.price);
-  const compareAt = money(EILIK_OFFER.compareAt);
-  const giftWorth = money(EILIK_OFFER.gift.worth);
+  const compareAt = formatEilikPrice(EILIK_OFFER.compareAt, currency, EILIK_OFFER.compareAtCurrency);
+  const giftWorth = formatEilikPrice(EILIK_OFFER.gift.worth, currency, EILIK_OFFER.gift.currency);
   const shipping = useLocalShippingLabel();
 
   useEffect(() => {
@@ -139,10 +140,10 @@ export default function EilikPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Eilik Desk Robot Companion — £79 | Panthari';
+    document.title = 'Eilik Desk Robot Companion — US$79 | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now £79, was £299, with local delivery.');
+    meta?.setAttribute('content', 'Meet Eilik, the little desk robot with personality, in Blue or Pink. Now US$79 with a free Flyball and local delivery.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -199,7 +200,7 @@ export default function EilikPage() {
         <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
           <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
-          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - EILIK_OFFER.price / EILIK_OFFER.compareAt) * 100)}%</span>
+          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{Math.round((1 - convertPrice(EILIK_OFFER.price, currency) / (currency === 'GBP' ? EILIK_OFFER.compareAt : convertPrice(EILIK_OFFER.compareAt / currencies.GBP.rate, currency))) * 100)}%</span>
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />{shipping}</p>
 
