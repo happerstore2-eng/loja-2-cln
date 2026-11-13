@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] /ninja-cooker isolada: US$99 com faca grátis, textos da referência, idioma/moeda/país automáticos; 6 testes e conferência no celular.
+- [ ] /ninja-cooker: liberar compra — proprietário cadastra o ID real do kit (panela + jogo de facas) em Checkouts a US$99.
+- [ ] /ninja-cooker: avaliações — aguardando avaliações próprias do proprietário (as da SharkNinja não foram copiadas).
+
 - [x] /eilik: preço base US$79, conversão automática, preço comparativo e brinde preservados; 14 testes passaram e página confirmou $79.00.
 - [x] /eilik isolada no layout da referência: £79 de £299, cores Blue/Pink, checkout UK na mesma janela; 6 testes e conferência no celular.
 - [x] /eilik: estilo CH-25, fotos rosa, brinde Flyball (£59 grátis), botão verde, ponto verde pulsando, depoimentos e vídeos da referência.
