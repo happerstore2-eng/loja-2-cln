@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Lock, Menu, RotateCcw, ShieldCheck, Truck, X, Award } from 'lucide-react';
 import { TopBar } from '@/components/MaisonLayout';
 import logoWhite from '@/assets/logo-white.png';
+import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 
 const HELP_LINKS: [string, string][] = [['Track Your Order', '/tracking'], ['My Orders', '/account'], ['Contact Us', '/contact'], ['Refund Request', '/refund-request']];
 const LEGAL_LINKS: [string, string][] = [['Shipping Policy', '/policies/shipping'], ['Returns & Exchanges', '/policies/returns'], ['Privacy Policy', '/policies/privacy'], ['Terms of Service', '/policies/terms']];
@@ -26,8 +27,9 @@ export function EilikHeader({ message }: { message: string }) {
 
 /** Product-neutral footer for the Eilik offer (bag guarantees and merchandising do not apply). */
 export function EilikFooter() {
+  const shipping = useLocalShippingLabel();
   const trust = [
-    { Icon: Truck, title: 'Local Shipping · UK', text: 'Dispatched within 2 business days.' },
+    { Icon: Truck, title: shipping, text: 'Dispatched within 2 business days.' },
     { Icon: RotateCcw, title: '14-Day Returns', text: 'Simple returns and exchanges.' },
     { Icon: ShieldCheck, title: '180-Day Warranty', text: 'Covers hardware defects.' },
     { Icon: Lock, title: 'Secure SSL Checkout', text: '256-bit encryption.' },

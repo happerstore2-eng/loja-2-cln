@@ -68,7 +68,7 @@ export function EilikReviewsSection() {
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold">{r.name.charAt(0).toUpperCase()}</span>
               <div>
-                <p className="flex items-center gap-1.5 text-sm font-semibold">{r.name}{r.verified && <span className="flex items-center gap-0.5 text-[10px] font-medium uppercase tracking-wider text-checkout-soft"><BadgeCheck className="h-3.5 w-3.5" />Verified</span>}</p>
+                <p className="flex items-center gap-1.5 text-sm font-semibold"><span data-no-translate>{r.name}</span>{r.verified && <span className="flex items-center gap-0.5 text-[10px] font-medium uppercase tracking-wider text-checkout-soft"><BadgeCheck className="h-3.5 w-3.5" />Verified</span>}</p>
                 <Stars value={r.rating} className="h-3 w-3" />
               </div>
             </div>
