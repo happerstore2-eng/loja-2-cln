@@ -13,3 +13,10 @@ describe('Ninja PossibleCooker reviews', () => {
     expect(NINJA_REVIEWS.every((r) => !/, UK\b/.test(`${r.name} ${r.date}`))).toBe(true);
   });
 });
+
+describe('Ninja review photos', () => {
+  it('attaches each of the six photos to exactly one review', () => {
+    const ids = NINJA_REVIEWS.flatMap((r) => r.photos);
+    expect(ids.sort()).toEqual(['photo-1', 'photo-2', 'photo-3', 'photo-4', 'photo-5', 'photo-6']);
+  });
+});

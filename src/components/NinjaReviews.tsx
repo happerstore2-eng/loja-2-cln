@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Star, X } from 'lucide-react';
-import { NINJA_CUSTOMER_PHOTOS, NINJA_ORDER_COUNT, NINJA_REVIEWS, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
+import { NINJA_ORDER_COUNT, NINJA_REVIEWS, ninjaReviewPhoto, ninjaReviewSummary } from '@/lib/ninjaCookerReviews';
 
 const PAGE = 6;
 
@@ -14,19 +14,18 @@ const orders = NINJA_ORDER_COUNT.toLocaleString('en-US');
 
 /** Compact rating line used next to the product title. */
 export function NinjaRatingLine() {
-  const { average, total } = ninjaReviewSummary();
+  const { average } = ninjaReviewSummary();
   return <a href="#ninja-reviews" className="mt-2 inline-flex flex-wrap items-center gap-2 text-xs">
     <Stars value={average} />
     <span className="font-semibold">{average.toFixed(1)}</span>
-    <span className="text-muted-foreground underline underline-offset-2">{total} reviews</span>
-    <span className="text-muted-foreground">· {orders} orders</span>
+    <span className="text-muted-foreground underline underline-offset-2">{orders} orders</span>
   </a>;
 }
 
 export function NinjaReviewsSection() {
   const [shown, setShown] = useState(PAGE);
   const [zoom, setZoom] = useState<string | null>(null);
-  const { average, total, breakdown } = ninjaReviewSummary();
+  const { average, percents } = ninjaReviewSummary();
 
   return <section id="ninja-reviews" className="scroll-mt-4 bg-secondary py-12 lg:py-16">
     <div className="mx-auto max-w-3xl px-4">
@@ -39,26 +38,18 @@ export function NinjaReviewsSection() {
         <div className="text-center">
           <p className="font-serif text-5xl leading-none">{average.toFixed(1)}</p>
           <div className="mt-2 flex justify-center"><Stars value={average} className="h-4 w-4" /></div>
-          <p className="mt-2 text-xs text-muted-foreground">Based on {total} reviews</p>
+          <p className="mt-2 text-xs text-muted-foreground">Average rating · {orders} orders</p>
         </div>
         <ul className="space-y-1.5">
-          {breakdown.map((count, i) => <li key={i} className="flex items-center gap-2 text-xs">
+          {percents.map((pct, i) => <li key={i} className="flex items-center gap-2 text-xs">
             <span className="w-3 text-right font-semibold">{5 - i}</span>
             <Star className="h-3 w-3 fill-current text-review-star" />
-            <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"><span className="block h-full rounded-full bg-review-star" style={{ width: `${total ? (count / total) * 100 : 0}%` }} /></span>
-            <span className="w-6 text-right text-muted-foreground">{count}</span>
+            <span className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"><span className="block h-full rounded-full bg-review-star" style={{ width: `${pct}%` }} /></span>
+            <span className="w-9 text-right text-muted-foreground">{pct}%</span>
           </li>)}
         </ul>
       </div>
 
-      {NINJA_CUSTOMER_PHOTOS.length > 0 && <div className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wider">Customer photos</p>
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          {NINJA_CUSTOMER_PHOTOS.map((src, i) => <button key={src} type="button" onClick={() => setZoom(src)} aria-label={`Open customer photo ${i + 1}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-background">
-            <img src={src} alt={`Customer photo ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
-          </button>)}
-        </div>
-      </div>}
 
       <div className="mt-6 divide-y divide-border border-y border-border">
         {NINJA_REVIEWS.slice(0, shown).map((r) => <article key={r.id} className="py-5">
@@ -74,6 +65,11 @@ export function NinjaReviewsSection() {
           </div>
           <h3 className="mt-3 text-sm font-semibold">{r.title}</h3>
           <p className="mt-1 text-sm leading-relaxed text-foreground/80">{r.body}</p>
+          {r.photos.length > 0 && <div className="mt-3 flex gap-2">
+            {r.photos.map((id) => ninjaReviewPhoto(id)).filter(Boolean).map((src, i) => <button key={src} type="button" onClick={() => setZoom(src!)} aria-label={`Open photo ${i + 1} from ${r.name}`} className="h-24 w-24 overflow-hidden rounded-xl bg-background">
+              <img src={src} alt={`Photo shared by ${r.name}`} loading="lazy" className="h-full w-full object-cover" />
+            </button>)}
+          </div>}
         </article>)}
       </div>
 
