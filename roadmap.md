@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] CH-25: preço baixado para US$289 (de US$389) em /ch-25, todas as cores, /ch-25-cart, /ch-25-g, catálogo e capa; comparativo US$6.900 mantido; 125 testes passaram e o celular confirmou $289.00 em cada página.
+- [ ] CH-25: alinhar o preço cobrado — a variante na loja de pagamento precisa passar a custar US$289 (e +10% nos mercados fora dos EUA); até lá o checkout cobra o preço antigo.
+
 - [x] /ninja-cooker isolada: US$99 com faca grátis, textos da referência, idioma/moeda/país automáticos; 6 testes e conferência no celular.
 - [ ] /ninja-cooker: liberar compra — proprietário cadastra o ID real do kit (panela + jogo de facas) em Checkouts a US$99.
 - [ ] /ninja-cooker: avaliações — aguardando avaliações próprias do proprietário (as da SharkNinja não foram copiadas).
