@@ -6,19 +6,19 @@ describe('Chanel 25 Mini UK price', () => {
     for (const color of ['', '-white', '-silver', '-burgundy']) {
       for (const suffix of ['', '-kit']) {
         const key = `chanel-25-mini${color}${suffix}`;
-        expect(productMarketAmount(key, 389, 'GBP')).toBe(295);
-        expect(productMarketAmount(`admin:${key}`, 389, 'GBP')).toBe(295);
+        expect(productMarketAmount(key, 289, 'GBP')).toBe(295);
+        expect(productMarketAmount(`admin:${key}`, 289, 'GBP')).toBe(295);
       }
     }
-    expect(productMarketAmount('chanel-25-mini-uk-gbp', 389, 'GBP')).toBe(295);
+    expect(productMarketAmount('chanel-25-mini-uk-gbp', 289, 'GBP')).toBe(295);
   });
 
   it('charges 590 GBP for two UK bags', () => {
-    expect(productMarketAmount('chanel-25-mini-kit', 389, 'GBP', 2)).toBe(590);
+    expect(productMarketAmount('chanel-25-mini-kit', 289, 'GBP', 2)).toBe(590);
   });
 
-  it('preserves the 389 USD base price', () => {
-    expect(productMarketAmount('chanel-25-mini', 389, 'USD')).toBe(389);
+  it('preserves the 289 USD base price', () => {
+    expect(productMarketAmount('chanel-25-mini', 289, 'USD')).toBe(289);
   });
 
   it('does not override other products or markets', () => {
