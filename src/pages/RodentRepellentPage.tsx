@@ -15,14 +15,59 @@ import p5 from '@/assets/rodent-repellent/photo-5.jpg.asset.json';
 import p6 from '@/assets/rodent-repellent/photo-6.jpg.asset.json';
 
 const GALLERY = [p1, p2, p3, p4, p5, p6].map((a) => a.url);
-const DETAILS = [p2, p3, p4, p5, p6].map((a) => a.url);
 const OFFER = RODENT_REPELLENT_OFFER;
 
-const KEY_FEATURES = [
-  ['Powerful Odour Barrier', 'Advanced essential-oil formula with a strong scent that rodents and pests can’t stand.'],
-  ['Fast Action', 'Designed to drive rodents away quickly and effectively.'],
-  ['All-Weather Use', 'Durable formulation works in various indoor and sheltered outdoor environments.'],
-  ['Easy to Use', 'Simple placement for maximum coverage and monitoring.'],
+const STORY = [
+  {
+    img: p3.url,
+    eyebrow: 'Drives Them Away',
+    title: 'Pests Out. No Traps, No Poison, No Mess.',
+    text: 'Forget sticky traps, snap traps and toxic baits you have to clean up after. Each pouch releases a concentrated essential-oil scent that rodents and insects simply can’t tolerate — so they leave on their own and stay away.',
+    points: ['Rats, mice and squirrels', 'Cockroaches, spiders and ants', 'Silverfish, termites and other crawling pests'],
+  },
+  {
+    img: p6.url,
+    eyebrow: 'How It Works',
+    title: 'A Scent Barrier They Won’t Cross',
+    text: 'The natural oils slowly evaporate and fill the space around the pouch. The odour molecules overwhelm the sensitive smell receptors of pests, triggering an instinctive avoidance response — they turn around and look for somewhere else to live.',
+    points: ['Slow-release formula for steady protection', 'Up to 90 days of protection per pouch', 'Strong for pests, mild and discreet for you'],
+  },
+  {
+    img: p5.url,
+    eyebrow: 'Plant-Based Formula',
+    title: 'Powered by Essential Oils',
+    text: 'A carefully balanced blend of natural compounds inspired by mint leaves, lemon slices, cinnamon sticks, rosemary sprigs and cedar twigs — the same scents pests instinctively avoid.',
+    points: ['Peppermint & lemongrass oil', 'Cedarwood, rosemary & cinnamon oil', 'Citric acid for a fresh, clean finish'],
+  },
+  {
+    img: p2.url,
+    eyebrow: 'Family & Pet Friendly',
+    title: 'Pet Safe. Pest Gone.',
+    text: 'It works through smell alone — no poison for pests to eat, no bodies to find and no harsh sprays in the air. A smarter choice for homes with children and pets.',
+    points: ['Non-toxic, smell-based repellent', 'No sprays, plug-ins or batteries', 'Keep pouches out of reach of children and pets'],
+  },
+  {
+    img: p4.url,
+    eyebrow: 'Targeted Coverage',
+    title: '10 ft³ of Protection per Pouch',
+    text: 'Designed for enclosed spaces where pests hide, nest and breed. With 36 pouches in this bundle, you can protect every problem spot in the house at the same time — instead of chasing pests from room to room.',
+    points: ['Optimised for cupboards, corners and closed rooms', 'Use several pouches together in larger areas', 'Discreet size — tuck it away out of sight'],
+  },
+  {
+    img: p1.url,
+    eyebrow: 'Buy 1 Get 2 Free',
+    title: 'Whole-Home Protection in One Order',
+    text: 'Pests rarely stay in one room. This bundle gives you 3 boxes of 12 pouches — enough to cover the kitchen, attic, basement, garage and more, and to replace them when the time comes.',
+    points: ['3 boxes · 36 individually sealed pouches', 'Pay for 1 box, get 2 boxes free', 'Ideal for active or recurring pest problems'],
+  },
+] as const;
+
+const PLACES = ['Kitchen', 'Under Sinks', 'Cupboards', 'Attic', 'Basement', 'Garage', 'Garden Shed', 'Car & RV'];
+
+const STEPS = [
+  ['Find the hotspots', 'Look for droppings, gnaw marks, scratching sounds or insect trails.'],
+  ['Place the pouches', 'Tuck them into concealed spots: under sinks, behind appliances, in cupboards and corners.'],
+  ['Relax & replace', 'Each pouch keeps working for up to 90 days. Replace as needed for continued protection.'],
 ] as const;
 
 const HIGHLIGHTS = [
@@ -156,7 +201,10 @@ export default function RodentRepellentPage() {
       <div className="flex flex-col">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Indoor & Outdoor Pest Control</p>
         <h1 className="mt-2 font-serif text-3xl leading-[1.08] lg:text-5xl">Powerful Professional Rodent Repellent</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Fast Action for Indoor/Outdoor Control. Keep your home safe and rodent-free.</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Essential-oil pouches that drive rats, mice and insects out of your home — no traps, no poison, no mess.</p>
+        <ul className="mt-4 space-y-1.5 text-sm">
+          {['Drives away rats, mice, roaches, spiders & ants', 'Non-toxic, plant-based formula', 'Up to 90 days of protection per pouch', `${OFFER.boxes * OFFER.pouchesPerBox} pouches — protect every room`].map((t) => <li key={t} className="flex items-start gap-2"><span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-checkout-soft text-checkout-soft-foreground"><Check className="h-2.5 w-2.5" /></span>{t}</li>)}
+        </ul>
 
         <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
@@ -226,21 +274,48 @@ export default function RodentRepellentPage() {
       </div>
     </section>
 
-    <section className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
-      <h2 className="text-center font-serif text-3xl leading-[1.1] sm:text-4xl">Effective Rodent Control Solution — Quick & Powerful</h2>
-      <p className="mt-4 text-center text-base leading-relaxed text-muted-foreground">Keep your home safe and rodent-free with our professional-grade rodent repellent. Specially formulated for a strong, long-lasting scent barrier and fast action.</p>
-      <h3 className="mt-10 text-sm font-bold uppercase tracking-wider">✨ Key Features</h3>
-      <ul className="mt-4 space-y-3">
-        {KEY_FEATURES.map(([t, d]) => <li key={t} className="flex gap-3 rounded-2xl bg-secondary p-4 text-sm leading-relaxed"><Check className="mt-0.5 h-4 w-4 shrink-0" /><span><strong>{t}:</strong> <span className="text-muted-foreground">{d}</span></span></li>)}
-      </ul>
-      <h3 className="mt-10 text-sm font-bold uppercase tracking-wider">📦 Specifications</h3>
-      <dl className="mt-4 overflow-hidden rounded-2xl border border-border text-sm">
-        {SPECS.map(([k, v]) => <div key={k} className="grid grid-cols-[38%_1fr] border-b border-border last:border-0"><dt className="border-r border-border bg-secondary px-4 py-3 font-semibold">{k}</dt><dd className="px-4 py-3">{v}</dd></div>)}
-      </dl>
+    <section className="mx-auto max-w-5xl px-4 py-12 lg:py-16">
+      <p className="text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Professional-Grade Pest Control</p>
+      <h2 className="mt-3 text-center font-serif text-3xl leading-[1.1] sm:text-4xl">Take Your Home Back — The Natural Way</h2>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">Scratching in the walls, droppings in the cupboard, insects under the sink? Our professional-grade repellent creates a powerful scent barrier that makes your home the last place pests want to be.</p>
+
+      <div className="mt-10 space-y-12 lg:mt-14 lg:space-y-20">
+        {STORY.map((block, i) => <article key={block.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-12">
+          <img src={block.img} alt={block.title} loading="lazy" className={`w-full rounded-3xl bg-secondary ${i % 2 ? 'md:order-2' : ''}`} />
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">{block.eyebrow}</p>
+            <h3 className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">{block.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{block.text}</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {block.points.map((pt) => <li key={pt} className="flex items-start gap-2"><span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-checkout-soft text-checkout-soft-foreground"><Check className="h-2.5 w-2.5" /></span>{pt}</li>)}
+            </ul>
+          </div>
+        </article>)}
+      </div>
     </section>
 
-    <section className="mx-auto max-w-2xl space-y-3 px-4 pb-12">
-      {DETAILS.map((src, i) => <img key={src} src={src} alt={`Product detail ${i + 1}`} loading="lazy" className="w-full rounded-3xl bg-secondary" />)}
+    <section className="bg-secondary py-12 lg:py-16">
+      <div className="mx-auto max-w-4xl px-4">
+        <h2 className="text-center font-serif text-3xl leading-tight sm:text-4xl">Easy as 1, 2, 3</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {STEPS.map(([t, d], i) => <div key={t} className="rounded-2xl bg-background p-5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">{i + 1}</span>
+            <p className="mt-3 font-semibold">{t}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+          </div>)}
+        </div>
+        <p className="mt-10 text-center text-xs font-bold uppercase tracking-[0.25em]">Perfect For</p>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {PLACES.map((place) => <span key={place} className="rounded-full border border-border bg-background px-4 py-2 text-xs font-medium">{place}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
+      <h2 className="text-center font-serif text-3xl leading-tight sm:text-4xl">Specifications</h2>
+      <dl className="mt-6 overflow-hidden rounded-2xl border border-border text-sm">
+        {SPECS.map(([k, v]) => <div key={k} className="grid grid-cols-[38%_1fr] border-b border-border last:border-0"><dt className="border-r border-border bg-secondary px-4 py-3 font-semibold">{k}</dt><dd className="px-4 py-3">{v}</dd></div>)}
+      </dl>
     </section>
 
     <section className="bg-secondary py-12 lg:py-16">
