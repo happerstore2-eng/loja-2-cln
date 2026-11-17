@@ -26,12 +26,12 @@ export function EilikHeader({ message }: { message: string }) {
 }
 
 /** Product-neutral footer for the Eilik offer (bag guarantees and merchandising do not apply). */
-export function EilikFooter({ tagline = 'Little companions, big personality. Gifts that bring a smile to every desk.' }: { tagline?: string } = {}) {
+export function EilikFooter({ tagline = 'Little companions, big personality. Gifts that bring a smile to every desk.', guarantee = { title: '180-Day Warranty', text: 'Covers hardware defects.' } }: { tagline?: string; guarantee?: { title: string; text: string } } = {}) {
   const shipping = useLocalShippingLabel();
   const trust = [
     { Icon: Truck, title: shipping, text: 'Dispatched within 2 business days.' },
     { Icon: RotateCcw, title: '14-Day Returns', text: 'Simple returns and exchanges.' },
-    { Icon: ShieldCheck, title: '180-Day Warranty', text: 'Covers hardware defects.' },
+    { Icon: ShieldCheck, ...guarantee },
     { Icon: Lock, title: 'Secure SSL Checkout', text: '256-bit encryption.' },
   ];
   return <footer id="footer" className="bg-foreground text-background">
