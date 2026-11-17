@@ -1,13 +1,13 @@
 import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 
-/** Isolated back brace offer: one configured Checkouts variant per size, sold per unit (Buy 1 / Buy 2). */
+/** Isolated back brace offer: one configured Checkouts variant per size, sold as a single unit. */
 export const BACK_BRACE_OFFER = {
   name: 'True Joint™ Back Brace',
   price: 59,
-  compareAt: 79.99,
+  compareAt: 159,
   currency: 'USD',
   fallbackCountry: 'US',
-  maxUnits: 2,
+  maxUnits: 1,
 } as const;
 
 export const BACK_BRACE_SIZES = [

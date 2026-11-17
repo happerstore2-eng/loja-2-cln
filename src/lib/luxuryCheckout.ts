@@ -62,7 +62,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   ...EILIK_COLORS.map(({ key, name }) => ({ key, label: `${name} + Free Flyball · US$${EILIK_OFFER.price}` })),
   { key: NINJA_COOKER_OFFER.key, label: `Ninja PossibleCooker + Free 5-Piece Knife Set · US$${NINJA_COOKER_OFFER.price}` },
   { key: RODENT_REPELLENT_OFFER.key, label: `Rodent Repellent · Buy 1 Get 2 Free (3 boxes) · US$${RODENT_REPELLENT_OFFER.price}` },
-  ...BACK_BRACE_SIZES.map(({ key, label }) => ({ key, label: `True Joint Back Brace · Size ${label} · US$${BACK_BRACE_OFFER.price}` })),
+  ...BACK_BRACE_SIZES.map(({ key, label }) => ({ key, label: `True Joint Back Brace · ${label} · US$${BACK_BRACE_OFFER.price} (was US$${BACK_BRACE_OFFER.compareAt})` })),
   { key: FLYBALL_OFFER.key, label: `Flyball · 3-ball Christmas pack ($${FLYBALL_OFFER.price})` },
   ...CHANEL_CHECKOUT_UPSELLS.map(({ key, title, price }) => ({ key, label: `${title} ($${price})` })),
   ...GLIDER_CHECKOUT_PRODUCTS.map(({ key, label, price }) => ({ key, label: `${label} ($${price.toFixed(2)})` })),

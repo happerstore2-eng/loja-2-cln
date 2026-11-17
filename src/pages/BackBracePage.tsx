@@ -115,7 +115,7 @@ export default function BackBracePage() {
     if (strip && thumb) strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2, behavior: 'smooth' });
   }, [active]);
 
-  const [units, setUnits] = useState<1 | 2>(1);
+  const units = 1;
   const [sizes, setSizes] = useState<BackBraceSizeId[]>(['ONE', 'ONE']);
   const chosen = sizes.slice(0, units);
   const [configured, setConfigured] = useState<Partial<Record<BackBraceSizeId, boolean>>>({});
@@ -176,10 +176,6 @@ export default function BackBracePage() {
   const unavailable = (!ready || error) && <p className="mt-2 text-center text-xs text-muted-foreground" role="status">{error || 'Checkout for this size is temporarily unavailable.'}</p>;
   const setSize = (i: number, id: BackBraceSizeId) => setSizes((prev) => prev.map((s, k) => (k === i ? id : s)));
 
-  const bundles = [
-    { n: 1 as const, title: 'Buy 1', note: '+ Free Shipping' },
-    { n: 2 as const, title: 'Buy 2', note: '+ Free Shipping · one for home & work', badge: 'Most Popular' },
-  ];
 
   return <div className="eilik-page min-h-screen bg-background pb-20 text-foreground">
     <EilikHeader message={`${backBraceDiscountPercent()}% OFF · 30-Day Money Back Guarantee · ${shipping}`} />
@@ -216,29 +212,6 @@ export default function BackBracePage() {
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><ShieldCheck className="h-3 w-3" />30-Day Money Back Guarantee</p>
 
-        <p className="mt-6 text-center text-xs font-bold uppercase tracking-[0.25em]">Bundle & Save</p>
-        <div className="mt-3 space-y-3">
-          {bundles.map((b) => {
-            const selected = units === b.n;
-            return <div key={b.n} className={`relative rounded-2xl border-2 p-4 transition-colors ${selected ? 'border-foreground bg-secondary' : 'border-border'}`}>
-              {b.badge && <span className="absolute -top-3 right-4 rounded-full bg-foreground px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-background">{b.badge}</span>}
-              <button type="button" onClick={() => setUnits(b.n)} aria-pressed={selected} className="flex w-full items-center gap-3 text-left">
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-foreground bg-foreground text-background' : 'border-border'}`}>{selected && <Check className="h-3 w-3" />}</span>
-                <span className="min-w-0 flex-1"><span className="block text-base font-bold">{b.title}</span><span className="block text-xs text-muted-foreground">{b.note}</span></span>
-                <span className="text-right" data-no-translate><span className="block text-lg font-bold">{money(OFFER.price * b.n)}</span><span className="block text-xs text-muted-foreground line-through">{money(OFFER.compareAt * b.n)}</span></span>
-              </button>
-              {selected && BACK_BRACE_SIZES.length > 1 && <div className="mt-3 space-y-2 border-t border-border pt-3">
-                {Array.from({ length: b.n }, (_, i) => <div key={i} className="flex items-center gap-2">
-                  {b.n > 1 && <span className="w-6 text-xs font-bold text-muted-foreground">#{i + 1}</span>}
-                  <span className="text-xs uppercase tracking-wider">Size</span>
-                  <div className="ml-auto flex gap-2">
-                    {BACK_BRACE_SIZES.map((s) => <button key={s.id} type="button" onClick={() => setSize(i, s.id)} aria-pressed={sizes[i] === s.id} className={`rounded-full border px-4 py-1.5 text-xs font-semibold ${sizes[i] === s.id ? 'border-foreground bg-foreground text-background' : 'border-border bg-background'}`} data-no-translate>{s.label}</button>)}
-                  </div>
-                </div>)}
-              </div>}
-            </div>;
-          })}
-        </div>
         <a href="#brace-size" className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground underline underline-offset-2"><Ruler className="h-3.5 w-3.5" />Size guide</a>
 
         <ProductPurchaseButton showBenefits benefitsTranslatable belowButton={unavailable} trustLine="who wear it every day." onClick={buy} disabled={!ready || buying} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:text-sm"><Lock className="h-4 w-4" />{label}</ProductPurchaseButton>
@@ -369,7 +342,7 @@ export default function BackBracePage() {
     {showSticky && <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background px-4 py-3 shadow-lg">
       <div className="mx-auto flex max-w-6xl items-center gap-3">
         <img src={b1.url} alt="" className="h-11 w-11 shrink-0 rounded-lg bg-secondary object-cover" />
-        <div className="min-w-0"><p className="truncate text-xs font-semibold">{units === 2 ? 'Buy 2' : 'Back Brace'} · <span data-no-translate>{chosen.map((s) => BACK_BRACE_SIZES.find((x) => x.id === s)?.label).join(' + ')}</span></p><p className="text-xs text-muted-foreground" data-no-translate>{money(OFFER.price * units)}</p></div>
+        <div className="min-w-0"><p className="truncate text-xs font-semibold">Back Brace · <span data-no-translate>{chosen.map((s) => BACK_BRACE_SIZES.find((x) => x.id === s)?.label).join(' + ')}</span></p><p className="text-xs text-muted-foreground" data-no-translate>{money(OFFER.price * units)}</p></div>
         <ProductPurchaseButton onClick={buy} disabled={!ready || buying} className="ml-auto flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] disabled:opacity-70 sm:flex-none"><Lock className="h-4 w-4" />{buying ? 'Opening…' : 'Checkout'}</ProductPurchaseButton>
       </div>
     </div>}

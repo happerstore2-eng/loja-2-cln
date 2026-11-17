@@ -3,15 +3,15 @@ import { BACK_BRACE_OFFER, BACK_BRACE_SIZES, backBraceCartInput, backBraceChecko
 import { BACK_BRACE_REVIEW_TOTAL } from '@/lib/backBraceReviews';
 
 describe('Back brace offer', () => {
-  it('sells for US$59 compared with US$79.99', () => {
+  it('sells for US$59 compared with US$159', () => {
     expect(BACK_BRACE_OFFER.price).toBe(59);
-    expect(BACK_BRACE_OFFER.compareAt).toBe(79.99);
+    expect(BACK_BRACE_OFFER.compareAt).toBe(159);
   });
   it('has a single One Size variant', () => {
     expect(BACK_BRACE_SIZES.map((s) => s.label)).toEqual(['One Size']);
   });
-  it('Buy 2 is one line with quantity 2', () => {
-    expect(backBraceCartInput(['ONE', 'ONE'], { ONE: '222' }).lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/222', quantity: 2 }]);
+  it('has no combo: always one unit', () => {
+    expect(backBraceCartInput(['ONE', 'ONE'], { ONE: '222' }).lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/222', quantity: 1 }]);
   });
   it('fails without a configured ID', () => {
     expect(() => backBraceCartInput(['ONE'], {})).toThrow();
