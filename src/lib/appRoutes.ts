@@ -87,6 +87,7 @@ import FlyballPage from "@/pages/FlyballPage.tsx";
 import EilikPage from "@/pages/EilikPage.tsx";
 import NinjaCookerPage from "@/pages/NinjaCookerPage.tsx";
 import RodentRepellentPage from "@/pages/RodentRepellentPage.tsx";
+import BackBracePage from "@/pages/BackBracePage.tsx";
 import { APP_ROUTE_META, pathMatchesPattern, type AppRouteMeta } from "@/lib/routeMeta";
 
 export { pathMatchesPattern };
@@ -146,6 +147,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/eilik": EilikPage,
   "/ninja-cooker": NinjaCookerPage,
   "/rodent-repellent": RodentRepellentPage,
+  "/back-brace": BackBracePage,
   "/ch-whop": Chanel25MiniWhopPage,
   "/bga25": Bga25Redirect,
   "/bgc": PaidBagRedirect,

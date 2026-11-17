@@ -17,6 +17,8 @@ import { NINJA_COOKER_OFFER } from '@/lib/ninjaCookerOffer';
 import ninjaCookerPhoto from '@/assets/ninja-cooker/bundle.jpg.asset.json';
 import { RODENT_REPELLENT_OFFER } from '@/lib/rodentRepellentOffer';
 import rodentRepellentPhoto from '@/assets/rodent-repellent/photo-1.jpg.asset.json';
+import { BACK_BRACE_OFFER, BACK_BRACE_SIZES } from '@/lib/backBraceOffer';
+import backBracePhoto from '@/assets/back-brace/brace-1.jpg.asset.json';
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';
 import { CHANEL_STUDIO_UK_OFFER, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
 import chanelStudioUkPhoto from '@/assets/chanel-mini-white/bag-306.png.asset.json';
@@ -56,6 +58,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === EILIK_COLORS[1].key) return eilikPinkPhoto.url;
   if (key === NINJA_COOKER_OFFER.key) return ninjaCookerPhoto.url;
   if (key === RODENT_REPELLENT_OFFER.key) return rodentRepellentPhoto.url;
+  if (BACK_BRACE_SIZES.some((s) => s.key === key)) return backBracePhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
   if (key === 'cellulift-pro' || key === 'cellulift-pro-jp') return celluliftPhoto;
@@ -86,6 +89,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   if (EILIK_COLORS.some((c) => c.key === key)) return EILIK_OFFER.price;
   if (key === NINJA_COOKER_OFFER.key) return NINJA_COOKER_OFFER.price;
   if (key === RODENT_REPELLENT_OFFER.key) return RODENT_REPELLENT_OFFER.price;
+  if (BACK_BRACE_SIZES.some((s) => s.key === key)) return BACK_BRACE_OFFER.price;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
   if (key === 'cellulift-pro') return 89;
