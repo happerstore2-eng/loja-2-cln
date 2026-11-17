@@ -249,8 +249,8 @@ export default function RodentRepellentPage() {
         <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-background text-sm">
           <div className="grid grid-cols-[1fr_72px_72px] border-b border-border bg-foreground text-[10px] font-bold uppercase tracking-wider text-background sm:grid-cols-[1fr_110px_110px]">
             <span className="px-4 py-3" />
-            <span className="px-2 py-3 text-center">Panthari</span>
-            <span className="px-2 py-3 text-center">Generic Retailers</span>
+            <span className="px-1 py-3 text-center" data-no-translate>Panthari</span>
+            <span className="break-words px-1 py-3 text-center leading-tight [hyphens:auto]">Others</span>
           </div>
           {COMPARE.map(([t, d]) => <div key={t} className="grid grid-cols-[1fr_72px_72px] items-center border-b border-border last:border-0 sm:grid-cols-[1fr_110px_110px]">
             <div className="px-4 py-3"><p className="font-semibold">{t}</p><p className="mt-0.5 text-xs text-muted-foreground">{d}</p></div>
