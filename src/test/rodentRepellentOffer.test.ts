@@ -24,3 +24,18 @@ describe('Rodent repellent offer', () => {
     expect(() => rodentCartInput('', 1)).toThrow();
   });
 });
+
+import { RODENT_REVIEWS, RODENT_REVIEW_AVERAGE, RODENT_REVIEW_TOTAL } from '@/lib/rodentRepellentReviews';
+
+describe('rodent repellent reviews', () => {
+  it('shows the owner-reported total of 4,394 reviews', () => {
+    expect(RODENT_REVIEW_TOTAL).toBe(4394);
+  });
+  it('shows the owner-reported 4.9 average', () => {
+    expect(RODENT_REVIEW_AVERAGE).toBe(4.9);
+  });
+  it('lists the 20 owner-supplied testimonials', () => {
+    expect(RODENT_REVIEWS).toHaveLength(20);
+    expect(RODENT_REVIEWS[0]).toMatchObject({ name: 'Emily Carter', location: 'Austin, Texas' });
+  });
+});

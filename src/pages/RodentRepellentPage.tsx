@@ -6,6 +6,7 @@ import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCac
 import { RODENT_REPELLENT_OFFER, formatRodentPrice, rodentDiscountPercent } from '@/lib/rodentRepellentOffer';
 import { createRodentRepellentCheckout } from '@/lib/rodentRepellentCheckout';
 import { useLocaleStore } from '@/stores/localeStore';
+import { RodentRatingLine, RodentReviewsSection } from '@/components/RodentReviews';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import p1 from '@/assets/rodent-repellent/photo-1.jpg.asset.json';
 import p2 from '@/assets/rodent-repellent/photo-2.jpg.asset.json';
@@ -201,6 +202,7 @@ export default function RodentRepellentPage() {
       <div className="flex flex-col">
         <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Indoor & Outdoor Pest Control</p>
         <h1 className="mt-2 font-serif text-3xl leading-[1.08] lg:text-5xl">Powerful Professional Rodent Repellent</h1>
+        <RodentRatingLine />
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">Essential-oil pouches that drive rats, mice and insects out of your home — no traps, no poison, no mess.</p>
         <ul className="mt-4 space-y-1.5 text-sm">
           {['Drives away rats, mice, roaches, spiders & ants', 'Non-toxic, plant-based formula', 'Up to 90 days of protection per pouch', `${OFFER.boxes * OFFER.pouchesPerBox} pouches — protect every room`].map((t) => <li key={t} className="flex items-start gap-2"><span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-checkout-soft text-checkout-soft-foreground"><Check className="h-2.5 w-2.5" /></span>{t}</li>)}
@@ -335,6 +337,8 @@ export default function RodentRepellentPage() {
         </div>
       </div>
     </section>
+
+    <RodentReviewsSection />
 
     <section className="mx-auto max-w-2xl px-4 py-12">
       <h2 className="mb-6 text-center font-serif text-3xl leading-tight sm:text-4xl">Frequently Asked Questions</h2>
