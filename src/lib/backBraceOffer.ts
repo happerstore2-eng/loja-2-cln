@@ -3,7 +3,7 @@ import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 /** Isolated back brace offer: one configured Checkouts variant per size, sold per unit (Buy 1 / Buy 2). */
 export const BACK_BRACE_OFFER = {
   name: 'True Joint™ Back Brace',
-  price: 49.99,
+  price: 59,
   compareAt: 79.99,
   currency: 'USD',
   fallbackCountry: 'US',
@@ -11,8 +11,7 @@ export const BACK_BRACE_OFFER = {
 } as const;
 
 export const BACK_BRACE_SIZES = [
-  { id: 'SM', label: 'S/M', key: 'back-brace-sm', waist: 'Waist 66–89 cm (26"–35")', weight: 'Weight 45–85 kg' },
-  { id: 'LXL', label: 'L/XL', key: 'back-brace-lxl', waist: 'Waist 91–114 cm (36"–45")', weight: 'Weight 50–125 kg' },
+  { id: 'ONE', label: 'One Size', key: 'back-brace-one-size', waist: 'Waist 66–114 cm (26"–45")', weight: 'Weight 45–125 kg' },
 ] as const;
 
 export type BackBraceSizeId = (typeof BACK_BRACE_SIZES)[number]['id'];

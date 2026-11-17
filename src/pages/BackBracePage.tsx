@@ -116,7 +116,7 @@ export default function BackBracePage() {
   }, [active]);
 
   const [units, setUnits] = useState<1 | 2>(1);
-  const [sizes, setSizes] = useState<BackBraceSizeId[]>(['SM', 'SM']);
+  const [sizes, setSizes] = useState<BackBraceSizeId[]>(['ONE', 'ONE']);
   const chosen = sizes.slice(0, units);
   const [configured, setConfigured] = useState<Partial<Record<BackBraceSizeId, boolean>>>({});
   const [buying, setBuying] = useState(false);
@@ -147,7 +147,7 @@ export default function BackBracePage() {
     document.title = 'True Joint™ Back Brace — Lumbar Support & Posture | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'Targeted lumbar support with adjustable pulley compression and breathable all-day comfort. US$49.99.');
+    meta?.setAttribute('content', 'Targeted lumbar support with adjustable pulley compression and breathable all-day comfort. US$59.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -227,7 +227,7 @@ export default function BackBracePage() {
                 <span className="min-w-0 flex-1"><span className="block text-base font-bold">{b.title}</span><span className="block text-xs text-muted-foreground">{b.note}</span></span>
                 <span className="text-right" data-no-translate><span className="block text-lg font-bold">{money(OFFER.price * b.n)}</span><span className="block text-xs text-muted-foreground line-through">{money(OFFER.compareAt * b.n)}</span></span>
               </button>
-              {selected && <div className="mt-3 space-y-2 border-t border-border pt-3">
+              {selected && BACK_BRACE_SIZES.length > 1 && <div className="mt-3 space-y-2 border-t border-border pt-3">
                 {Array.from({ length: b.n }, (_, i) => <div key={i} className="flex items-center gap-2">
                   {b.n > 1 && <span className="w-6 text-xs font-bold text-muted-foreground">#{i + 1}</span>}
                   <span className="text-xs uppercase tracking-wider">Size</span>
@@ -315,7 +315,7 @@ export default function BackBracePage() {
 
       <div id="brace-size" className="mt-12 scroll-mt-4">
         <h3 className="text-center text-sm font-bold uppercase tracking-[0.25em]">Size Guide</h3>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-3">
           {BACK_BRACE_SIZES.map((s) => <div key={s.id} className="rounded-2xl border border-border p-4 text-center">
             <p className="text-lg font-bold" data-no-translate>{s.label}</p>
             <p className="mt-1 text-sm text-muted-foreground">{s.waist}</p>

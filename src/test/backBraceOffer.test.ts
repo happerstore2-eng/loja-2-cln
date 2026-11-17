@@ -3,24 +3,18 @@ import { BACK_BRACE_OFFER, BACK_BRACE_SIZES, backBraceCartInput, backBraceChecko
 import { BACK_BRACE_REVIEW_TOTAL } from '@/lib/backBraceReviews';
 
 describe('Back brace offer', () => {
-  it('sells for US$49.99 compared with US$79.99 (save 37%)', () => {
-    expect(BACK_BRACE_OFFER.price).toBe(49.99);
+  it('sells for US$59 compared with US$79.99', () => {
+    expect(BACK_BRACE_OFFER.price).toBe(59);
     expect(BACK_BRACE_OFFER.compareAt).toBe(79.99);
-    expect(backBraceDiscountPercent()).toBe(37);
   });
-  it('offers sizes S/M and L/XL, each with its own Checkouts key', () => {
-    expect(BACK_BRACE_SIZES.map((s) => s.label)).toEqual(['S/M', 'L/XL']);
-    expect(new Set(BACK_BRACE_SIZES.map((s) => s.key)).size).toBe(2);
+  it('has a single One Size variant', () => {
+    expect(BACK_BRACE_SIZES.map((s) => s.label)).toEqual(['One Size']);
   });
-  it('Buy 2 with two sizes creates one line per size', () => {
-    const input = backBraceCartInput(['SM', 'LXL'], { SM: '111', LXL: '222' }, 'US');
-    expect(input.lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/111', quantity: 1 }, { merchandiseId: 'gid://shopify/ProductVariant/222', quantity: 1 }]);
+  it('Buy 2 is one line with quantity 2', () => {
+    expect(backBraceCartInput(['ONE', 'ONE'], { ONE: '222' }).lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/222', quantity: 2 }]);
   });
-  it('Buy 2 of the same size is one line with quantity 2', () => {
-    expect(backBraceCartInput(['LXL', 'LXL'], { LXL: '222' }).lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/222', quantity: 2 }]);
-  });
-  it('never substitutes a missing size with the other one', () => {
-    expect(() => backBraceCartInput(['LXL'], { SM: '111' })).toThrow();
+  it('fails without a configured ID', () => {
+    expect(() => backBraceCartInput(['ONE'], {})).toThrow();
   });
   it('sends the visitor country, UK as GB, US when the store does not sell there', () => {
     expect(backBraceCheckoutCountry('uk')).toBe('GB');

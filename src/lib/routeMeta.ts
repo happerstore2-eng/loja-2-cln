@@ -67,7 +67,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/eilik", label: "Eilik Desk Robot (US$79)" },
   { path: "/ninja-cooker", label: "Ninja PossibleCooker + Free Knife Set (US$99)" },
   { path: "/rodent-repellent", label: "Rodent Repellent · Buy 1 Get 2 Free (US$39)" },
-  { path: "/back-brace", label: "True Joint Back Brace (US$49.99)" },
+  { path: "/back-brace", label: "True Joint Back Brace (US$59, One Size)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },
