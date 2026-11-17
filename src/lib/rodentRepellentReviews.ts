@@ -38,7 +38,7 @@ export const RODENT_REVIEWS: RodentReview[] = [
   {
     "name": "Michelle Roberts",
     "location": "Tampa, Florida",
-    "title": "Great Little Device",
+    "title": "Great Little Pouches",
     "body": "It's compact, easy to position, and doesn't take up much space. I like that it blends in with the room."
   },
   {
@@ -51,7 +51,7 @@ export const RODENT_REVIEWS: RodentReview[] = [
     "name": "Rebecca Collins",
     "location": "Denver, Colorado",
     "title": "No More Messy Sprays",
-    "body": "One thing I really appreciate is not having to spray products around the areas where I use this device."
+    "body": "One thing I really appreciate is not having to spray products around the areas where I use these pouches."
   },
   {
     "name": "Nicole Parker",
@@ -69,7 +69,7 @@ export const RODENT_REVIEWS: RodentReview[] = [
     "name": "Rachel Morgan",
     "location": "Atlanta, Georgia",
     "title": "A Good Addition to Our Home",
-    "body": "We're always looking for practical ways to maintain our home. This device was easy to set up."
+    "body": "We're always looking for practical ways to maintain our home. These pouches were easy to set up."
   },
   {
     "name": "Stephanie Brooks",
@@ -87,7 +87,7 @@ export const RODENT_REVIEWS: RodentReview[] = [
     "name": "Brittany Hayes",
     "location": "Indianapolis, Indiana",
     "title": "Very User-Friendly",
-    "body": "I'm not particularly good with gadgets, but this was straightforward to get started with."
+    "body": "I'm not particularly good with pest control products, but this was straightforward to get started with."
   },
   {
     "name": "Kimberly Reed",
