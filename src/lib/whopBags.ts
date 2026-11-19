@@ -1,3 +1,8 @@
+import dionysus1 from "@/assets/dionysus/dionysus-super-mini-1.png.asset.json";
+import dionysus2 from "@/assets/dionysus/dionysus-super-mini-2.png.asset.json";
+import dionysus3 from "@/assets/dionysus/dionysus-super-mini-3.png.asset.json";
+import dionysus4 from "@/assets/dionysus/dionysus-super-mini-4.png.asset.json";
+import dionysus5 from "@/assets/dionysus/dionysus-super-mini-5.png.asset.json";
 import chanelBlack from "@/assets/chanel25black/image-223.png.asset.json";
 import chanelBlack2 from "@/assets/chanel25black/bag-main.png.asset.json";
 import chanelBlack3 from "@/assets/chanel25black/bag-hero-new.png.asset.json";
@@ -283,7 +288,7 @@ export const WHOP_BAGS: WhopBag[] = [
     highlights: ["Premium materials, refined finish", "Polished hardware", "Comfortable adjustable strap", "Fully lined interior", "Ships within 72 business hours with tracking"],
     price: 330,
     compare: 3300,
-    images: ["https://bobags.com.br/assets-v2/products/bolsa-dionysus-super-mini-supreme-gc447-9394adf430dd89ba10535b4da647548fd61ca603.png?w=1600&cache=d4b44564722748239b0dcf03249071f80c913&fm=webp&s=5f5f850991f42aa43835bdf67f356d7f", "https://bobags.com.br/assets-v2/products/bolsa-dionysus-super-mini-supreme-gc447-b22e5d051593665da37cf869f0050d5631e37857.png?w=1600&cache=d4b44564722748239b0dcf03249071f80c913&fm=webp&s=3bad0d62822fbef56aadba917eaf9337", "https://bobags.com.br/assets-v2/products/bolsa-dionysus-super-mini-supreme-gc447-c70c8a1cde2b612fb465877c1b2fdb597d23bb41.png?w=1600&cache=d4b44564722748239b0dcf03249071f80c913&fm=webp&s=3ff3c901ac8646bb86159645ec003bff", "https://bobags.com.br/assets-v2/products/bolsa-dionysus-super-mini-supreme-gc447-994be4f6dd37f6aabe05651558f13906bcc24768.jpg?w=1600&cache=d4b44564722748239b0dcf03249071f80c913&fm=webp&s=7aed7d108c15a2765429f5f10cdb6709"],
+    images: [dionysus1.url, dionysus2.url, dionysus3.url, dionysus4.url, dionysus5.url],
     planId: "plan_JTZhI1FLgHd1B",
   },
   {
@@ -305,7 +310,7 @@ export const WHOP_BAGS: WhopBag[] = [
     tagline: "Structured dome-shaped handbag in coated canvas with leather trim, top handles and a removable shoulder strap.",
     description: "Structured dome-shaped handbag in coated canvas with leather trim, top handles and a removable shoulder strap. Zip closure and lined interior. Ships within 72 business hours with tracking, 30-day returns.",
     highlights: ["Premium materials, refined finish", "Polished hardware", "Comfortable adjustable strap", "Fully lined interior", "Ships within 72 business hours with tracking"],
-    price: 340,
+    price: 220,
     compare: 1900,
     images: ["https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090"],
     planId: "plan_xP6cZXUnyLyaM",

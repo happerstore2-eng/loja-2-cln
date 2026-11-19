@@ -11,7 +11,7 @@ describe('one-time handbag price increase', () => {
       'medium-le-city-bag-in-black-balenciaga': 340,
       'celine-classique-triomphe-bag-in-natural-calfskin-leather': 290,
       'gucci-dionysus-super-mini-supreme-bag': 210, 'gucci-ophidia-mini-bag': 240,
-      'louis-vuitton-alma-bb-bag': 220, 'louis-vuitton-pochette-felicie': 210,
+      'louis-vuitton-pochette-felicie': 210,
       'mini-rowan-crossbody-bag-in-signature-canvas-coach': 180,
       'mini-ysl-vanity-bag-in-lambskin-leather': 205,
       'prada-bonnie-medium-suede-handbag': 220,
@@ -38,5 +38,10 @@ describe('one-time handbag price increase', () => {
     for (const bag of chanel) expect(bag.price).toBe(289);
     // Legacy white-label aliases retain their pre-existing exempt prices.
     expect(WHITE_BAGS.filter(b => b.checkoutKey.startsWith('chanel-25')).map(b => b.price)).toEqual([249, 249]);
+  });
+});
+describe('Alma BB owner price', () => {
+  it('sells for US$220', () => {
+    expect(WHOP_BAGS.find(b => b.catalogKey === 'louis-vuitton-alma-bb-bag')?.price).toBe(220);
   });
 });
