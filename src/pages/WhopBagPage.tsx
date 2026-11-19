@@ -15,8 +15,9 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { bagStatFor, formatCount } from "@/lib/bagStats";
+import { ALMA_BB_REVIEWS, ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
 
-const TEXT_REVIEWS = [
+const TEXT_REVIEWS: { name: string; text: string; time?: string }[] = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
   { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price point, but I'm genuinely stunned. The leather is soft and the finish doesn't look cheap at all." },
   { name: "Grace M.", time: "4 days ago", text: "Got so many compliments at brunch. Three people asked where I got it. Worth every penny." },
@@ -44,6 +45,7 @@ const WhopBagPage = () => {
   const { slug } = useParams();
   const bag = getWhopBag(slug);
   const stats = bagStatFor(bag?.catalogKey);
+  const reviews = bag?.catalogKey === ALMA_BB_REVIEW_KEY ? ALMA_BB_REVIEWS : TEXT_REVIEWS;
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -246,11 +248,11 @@ const WhopBagPage = () => {
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
           </div>
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
-            {TEXT_REVIEWS.map((r) => (
+            {reviews.map((r) => (
               <div key={r.name} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
+                  <p className="text-sm font-bold" data-no-translate>{r.name}</p>
+                  {r.time && <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>}
                 </div>
                 <p className="text-amber-500 text-xs tracking-tight mt-1">★★★★★</p>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
