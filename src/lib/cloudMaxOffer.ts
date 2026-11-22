@@ -38,3 +38,16 @@ export function cloudMaxCheckoutLines(variantIds: string[]): { merchandiseId: st
     quantity,
   }));
 }
+
+/**
+ * Cart totals for Buy 1 Get 1 Free: every second pair is free, so the buyer
+ * pays for half the pairs, rounded up. Must match the checkout store's
+ * automatic Buy 1 Get 1 discount (applied once per qualifying pair).
+ */
+export function cloudMaxCartTotals(pairs: number) {
+  const count = Math.max(0, Math.floor(pairs));
+  const freePairs = Math.floor(count / 2);
+  const subtotal = count * CLOUDMAX_BOGO_PRICE;
+  const discount = freePairs * CLOUDMAX_BOGO_PRICE;
+  return { pairs: count, freePairs, subtotal, discount, total: subtotal - discount, nextPairFree: count % 2 === 1 };
+}
