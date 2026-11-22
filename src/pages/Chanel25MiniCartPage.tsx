@@ -52,7 +52,6 @@ const TEXT_REVIEWS = [
   { name: "Zoe C.", time: "1 week ago", text: "Packaging was so luxurious — felt like a real boutique experience." },
 ];
 
-const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = { CAD: 389, EUR: 179, AUD: 389, NZD: 389 };
 
 const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
   const info = currencies[code];

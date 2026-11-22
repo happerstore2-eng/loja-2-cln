@@ -63,13 +63,6 @@ const TEXT_REVIEWS = [
   { name: "Penelope J.", time: "1 month ago", text: "The mini size is perfect — fits my phone, lipstick, cards, keys. Looks tiny, carries the world." },
 ];
 
-// Fixed regional prices — override conversion rates for these currencies
-const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
-  CAD: 389,   // Canada
-  EUR: 179,   // Europe
-  AUD: 389,   // Oceania
-  NZD: 389,   // Oceania
-};
 
 // Currencies routed to the localized checkout (Canada, Europe, Oceania).
 // All other regions stay on the default USD checkout.

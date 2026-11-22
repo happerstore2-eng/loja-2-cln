@@ -1,3 +1,5 @@
+import { CHANEL_25_PRICE_USD, CHANEL_25_COMPARE_USD } from "@/lib/productMarketPrices";
+import { convertPrice, ensureLiveRates } from "@/lib/currency";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -22,9 +24,7 @@ import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
-/** Fester Preis dieser Seite (Deutschland / Eurozone). */
-const PRICE_EUR = 190;
-const COMPARE_EUR = 6900;
+
 const CHECKOUT_KEY = "chanel-25-mini-de";
 
 const formatEur = (amount: number) =>
@@ -98,6 +98,11 @@ const Chanel25MiniDePage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Follows the USD price, converted like every other market; re-renders when rates refresh.
+  useLocaleStore((s) => s.ratesVersion);
+  useEffect(() => { ensureLiveRates("DE"); }, []);
+  const PRICE_EUR = Math.round(convertPrice(CHANEL_25_PRICE_USD, "EUR") * 100) / 100;
+  const COMPARE_EUR = Math.round(convertPrice(CHANEL_25_COMPARE_USD, "EUR"));
   const priceLabel = formatEur(PRICE_EUR);
   const totalLabel = formatEur(PRICE_EUR * qty);
 

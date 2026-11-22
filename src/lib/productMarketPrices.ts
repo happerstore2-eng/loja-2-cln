@@ -1,13 +1,18 @@
 import { convertPrice, formatPrice, type CurrencyCode } from './currency';
 
-/** Product-specific market prices are independent of exchange-rate refreshes. */
-export const CHANEL_25_UK_PRICE = 295;
+/** Chanel 25 Mini USD price; every market (UK, EU, DE, CA, AU, NZ…) converts from it. */
+export const CHANEL_25_PRICE_USD = 249;
+export const CHANEL_25_COMPARE_USD = 6900;
+
+/**
+ * Product-specific fixed market prices that bypass currency conversion.
+ * Currently none: the owner asked the Chanel 25 Mini to follow the dollar in every market.
+ */
+const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {};
 
 export function fixedProductMarketPrice(key: string | null | undefined, currency: CurrencyCode): number | null {
   const normalized = key?.replace(/^admin:/, '');
-  return currency === 'GBP' && normalized && /^chanel-25-mini(?:$|-)/.test(normalized)
-    ? CHANEL_25_UK_PRICE
-    : null;
+  return (normalized && FIXED_MARKET_PRICES[normalized]?.[currency]) ?? null;
 }
 
 export function productMarketAmount(key: string | null | undefined, usdPrice: number, currency: CurrencyCode, quantity = 1): number {
