@@ -15,7 +15,7 @@ export const CLOUDMAX_COLORS = [
 ] as const;
 export type CloudMaxColorId = (typeof CLOUDMAX_COLORS)[number]['id'];
 
-export const CLOUDMAX_UK_SIZES = ['UK 4', 'UK 4.5', 'UK 5', 'UK 5.5', 'UK 6', 'UK 6.5', 'UK 7', 'UK 7.5', 'UK 8', 'UK 8.5', 'UK 9', 'UK 10'];
+export const CLOUDMAX_UK_SIZES = ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'];
 
 /** Checkouts key for one colour + UK size, e.g. `cloudmax-uk-black:UK8`. */
 export function cloudMaxVariantKey(colorId: string, size: string): string {
