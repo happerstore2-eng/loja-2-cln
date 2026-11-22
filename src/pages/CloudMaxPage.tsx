@@ -279,7 +279,7 @@ const CloudMaxPage = () => {
         {/* Collection hero */}
         <section className="grid items-center gap-4 pt-4 sm:pt-8 md:grid-cols-2 md:gap-10">
           <div className="overflow-hidden rounded-3xl bg-secondary">
-            <img src={offerBanner.url} alt="2 pairs for the price of 1" className="aspect-square w-full object-cover" />
+            <img src={offerBanner.url} alt="2 pairs for the price of 1" className="aspect-[2/1] w-full object-cover object-center sm:aspect-[5/2] md:aspect-[4/3]" />
           </div>
           <div className="flex flex-col items-center gap-2.5 text-center md:items-start md:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[10px] font-bold uppercase tracking-wider sm:text-xs">🔥 The Collection</span>
