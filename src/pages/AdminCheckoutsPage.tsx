@@ -19,6 +19,8 @@ import { RODENT_REPELLENT_OFFER } from '@/lib/rodentRepellentOffer';
 import rodentRepellentPhoto from '@/assets/rodent-repellent/photo-1.jpg.asset.json';
 import { BACK_BRACE_OFFER, BACK_BRACE_SIZES } from '@/lib/backBraceOffer';
 import backBracePhoto from '@/assets/back-brace/brace-1.jpg.asset.json';
+import { BALCONY_LIGHTS_CHECKOUT_KEYS } from '@/lib/balconyLightsOffer';
+import balconyLightsPhoto from '@/assets/balcony-lights/balcony-main.jpg.asset.json';
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';
 import { CHANEL_STUDIO_UK_OFFER, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
 import chanelStudioUkPhoto from '@/assets/chanel-mini-white/bag-306.png.asset.json';
@@ -59,6 +61,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === NINJA_COOKER_OFFER.key) return ninjaCookerPhoto.url;
   if (key === RODENT_REPELLENT_OFFER.key) return rodentRepellentPhoto.url;
   if (BACK_BRACE_SIZES.some((s) => s.key === key)) return backBracePhoto.url;
+  if (BALCONY_LIGHTS_CHECKOUT_KEYS.some((s) => s.key === key)) return balconyLightsPhoto.url;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
   if (key === 'cellulift-pro' || key === 'cellulift-pro-jp') return celluliftPhoto;
@@ -90,6 +93,8 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   if (key === NINJA_COOKER_OFFER.key) return NINJA_COOKER_OFFER.price;
   if (key === RODENT_REPELLENT_OFFER.key) return RODENT_REPELLENT_OFFER.price;
   if (BACK_BRACE_SIZES.some((s) => s.key === key)) return BACK_BRACE_OFFER.price;
+  const balcony = BALCONY_LIGHTS_CHECKOUT_KEYS.find((s) => s.key === key);
+  if (balcony) return balcony.unitPrice;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
   if (key === 'cellulift-pro') return 89;

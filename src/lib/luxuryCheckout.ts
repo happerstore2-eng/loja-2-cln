@@ -10,6 +10,7 @@ import { EILIK_COLORS, EILIK_OFFER } from './eilikOffer';
 import { NINJA_COOKER_OFFER } from './ninjaCookerOffer';
 import { RODENT_REPELLENT_OFFER } from './rodentRepellentOffer';
 import { BACK_BRACE_OFFER, BACK_BRACE_SIZES } from './backBraceOffer';
+import { BALCONY_LIGHTS_CHECKOUT_KEYS } from './balconyLightsOffer';
 
 /**
  * Country + currency the checkout must open with.
@@ -63,6 +64,7 @@ export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: NINJA_COOKER_OFFER.key, label: `Ninja PossibleCooker + Free 5-Piece Knife Set · US$${NINJA_COOKER_OFFER.price}` },
   { key: RODENT_REPELLENT_OFFER.key, label: `Rodent Repellent · Buy 1 Get 2 Free (3 boxes) · US$${RODENT_REPELLENT_OFFER.price}` },
   ...BACK_BRACE_SIZES.map(({ key, label }) => ({ key, label: `True Joint Back Brace · ${label} · US$${BACK_BRACE_OFFER.price} (was US$${BACK_BRACE_OFFER.compareAt})` })),
+  ...BALCONY_LIGHTS_CHECKOUT_KEYS.map(({ key, size, units, unitPrice }) => ({ key, label: `Balcony Lights · ${size.label} · ${units === 1 ? 'Buy 1' : `Buy ${units} combo`} · US$${unitPrice.toFixed(2)} each` })),
   { key: FLYBALL_OFFER.key, label: `Flyball · 3-ball Christmas pack ($${FLYBALL_OFFER.price})` },
   ...CHANEL_CHECKOUT_UPSELLS.map(({ key, title, price }) => ({ key, label: `${title} ($${price})` })),
   ...GLIDER_CHECKOUT_PRODUCTS.map(({ key, label, price }) => ({ key, label: `${label} ($${price.toFixed(2)})` })),

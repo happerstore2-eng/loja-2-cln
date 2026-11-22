@@ -96,6 +96,7 @@ import EilikPage from "@/pages/EilikPage.tsx";
 import NinjaCookerPage from "@/pages/NinjaCookerPage.tsx";
 import RodentRepellentPage from "@/pages/RodentRepellentPage.tsx";
 import BackBracePage from "@/pages/BackBracePage.tsx";
+import BalconyLightsPage from "@/pages/BalconyLightsPage.tsx";
 import AdminLayout from "@/components/admin/AdminLayout.tsx";
 import AccessDeniedPage from "@/pages/AccessDeniedPage.tsx";
 import DysonToothbrushPage from "@/pages/DysonToothbrushPage.tsx";
@@ -206,6 +207,7 @@ const AppContent = () => {
         <Route path="/ninja-cooker" element={<NinjaCookerPage />} />
         <Route path="/rodent-repellent" element={<RodentRepellentPage />} />
         <Route path="/back-brace" element={<BackBracePage />} />
+        <Route path="/balcony-lights" element={<BalconyLightsPage />} />
         <Route path="/ch-whop" element={<Chanel25MiniWhopPage />} />
         <Route path="/bga25" element={<Bga25Redirect />} />
         <Route path="/bgc" element={<PaidBagRedirect />} />
