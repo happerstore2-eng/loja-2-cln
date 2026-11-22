@@ -8,11 +8,11 @@
  * exchange rate moves.
  */
 import { supabase } from '@/integrations/supabase/client';
-import { setCheckoutRate, type CurrencyCode } from './currency';
+import { currencies, setCheckoutRate, type CurrencyCode } from './currency';
 
 export type MeasuredRate = { currency: CurrencyCode; rate: number };
 
-const CACHE_KEY = 'panthari-checkout-rates-v1';
+const CACHE_KEY = 'panthari-checkout-rates-v2';
 const TTL_MS = 6 * 60 * 60 * 1000; // 6h
 
 let measured: Record<string, MeasuredRate> = {};
@@ -64,7 +64,8 @@ export function loadCheckoutRates(): Promise<void> {
       const rows: Record<string, MeasuredRate> = {};
       for (const r of data) {
         const rate = typeof r.rate === 'string' ? parseFloat(r.rate) : Number(r.rate);
-        if (!r.country || !r.currency || !(rate > 0)) continue;
+        // Skip currencies the site cannot display (the country then uses its fallback).
+        if (!r.country || !r.currency || !(rate > 0) || !(r.currency in currencies)) continue;
         rows[r.country.toUpperCase()] = { currency: r.currency as CurrencyCode, rate };
       }
       apply(rows);

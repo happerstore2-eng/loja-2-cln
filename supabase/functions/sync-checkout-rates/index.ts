@@ -11,9 +11,15 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const COUNTRIES = [
   'US', 'GB', 'DE', 'FR', 'IT', 'ES', 'PT', 'NL', 'BE', 'AT', 'FI', 'IE', 'GR',
-  'DK', 'SE', 'NO', 'CH', 'PL', 'CZ', 'SK', 'SI', 'HR', 'HU', 'RO', 'IS',
-  'CA', 'AU', 'NZ', 'MC',
+  'LU', 'EE', 'LV', 'LT', 'CY', 'MT', 'MC',
+  'DK', 'SE', 'NO', 'CH', 'LI', 'PL', 'CZ', 'SK', 'SI', 'HR', 'HU', 'RO', 'BG', 'IS',
+  'CA', 'AU', 'NZ', 'JP', 'KR', 'SG', 'HK', 'MY', 'AE', 'IL', 'MX', 'BR',
 ];
+
+/** Countries refreshed per scheduled run (keeps each run under Shopify's throttle). */
+const BATCH_SIZE = 6;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1';
 
@@ -30,7 +36,19 @@ function cookieHeader(jar: Map<string, string>): string {
   return [...jar.entries()].map(([k, v]) => `${k}=${v}`).join('; ');
 }
 
+/** Shopify throttles bursts of carts, so each country is retried with a pause. */
 async function measure(domain: string, variantId: string, country: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const m = await measureOnce(domain, variantId, country);
+      if (m) return m;
+    } catch { /* retry */ }
+    await sleep(1500 * (attempt + 1));
+  }
+  return null;
+}
+
+async function measureOnce(domain: string, variantId: string, country: string) {
   const jar = new Map<string, string>();
   let url = `https://${domain}/cart/${variantId}:1?country=${country}`;
 
@@ -49,11 +67,22 @@ async function measure(domain: string, variantId: string, country: string) {
   const cartRes = await fetch(`https://${domain}/cart.js`, {
     headers: { 'User-Agent': UA, cookie: cookieHeader(jar) },
   });
-  if (!cartRes.ok) return null;
+  if (!cartRes.ok) {
+    console.log('cart.js failed', country, cartRes.status);
+    await cartRes.body?.cancel();
+    if (cartRes.status === 429) {
+      const wait = Number(cartRes.headers.get('retry-after')) || 6;
+      await sleep(Math.min(wait, 15) * 1000);
+    }
+    return null;
+  }
   const cart = await cartRes.json();
   const currency: string | undefined = cart?.currency;
   const total: number | undefined = cart?.total_price;
-  if (!currency || typeof total !== 'number' || total <= 0) return null;
+  if (!currency || typeof total !== 'number' || total <= 0) {
+    console.log('empty cart', country, currency, total, cart?.item_count);
+    return null;
+  }
   return { currency, amount: total / 100 };
 }
 
@@ -95,10 +124,33 @@ Deno.serve(async (req) => {
       });
     }
 
+    let body: { countries?: string[] } = {};
+    try { body = await req.json(); } catch { /* no body */ }
+    // Shopify throttles carts (HTTP 429) after a handful per minute, so each
+    // scheduled run only refreshes the stalest countries; the full list rotates.
+    let wanted: string[];
+    if (Array.isArray(body.countries) && body.countries.length) {
+      wanted = body.countries.map((c) => String(c).toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c));
+    } else {
+      const { data: existing } = await supabase
+        .from('checkout_rates')
+        .select('country, measured_at, domain');
+      const seen = new Map((existing ?? []).map((r) => [
+        String(r.country),
+        r.domain === domain ? new Date(String(r.measured_at)).getTime() : 0,
+      ]));
+      wanted = COUNTRIES.filter((c) => c !== 'US')
+        .sort((a, b) => (seen.get(a) ?? 0) - (seen.get(b) ?? 0))
+        .slice(0, BATCH_SIZE);
+    }
+
+    if (!wanted.includes('US')) wanted.unshift('US');
     const rows: Array<Record<string, unknown>> = [];
-    for (const country of COUNTRIES) {
+    const failed: string[] = [];
+    for (const country of wanted) {
       const m = country === 'US' ? base : await measure(domain, variantId, country);
-      if (!m) continue;
+      if (!m) { failed.push(country); continue; }
+      if (country !== 'US') await sleep(2500);
       rows.push({
         country,
         currency: m.currency,
@@ -113,7 +165,7 @@ Deno.serve(async (req) => {
       await supabase.from('checkout_rates').upsert(rows, { onConflict: 'country' });
     }
 
-    return new Response(JSON.stringify({ measured: rows.length, usd_base: base.amount, rows }), {
+    return new Response(JSON.stringify({ measured: rows.length, failed, usd_base: base.amount, rows }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {
