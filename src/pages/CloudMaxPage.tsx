@@ -2,8 +2,6 @@ import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useRef } from "react";
 import { Loader2, Star, Check, ChevronLeft, ChevronDown, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
-import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
-import { getConfigForVariant } from "@/lib/luxuryCheckout";
 
 import logoBlack from "@/assets/logo-black.png";
 import rev1 from "@/assets/cloudmax-uk/reviews/rev-1.png.asset.json";
@@ -36,7 +34,8 @@ import bw4 from "@/assets/cloudmax-uk/blackwhite-4.avif.asset.json";
 import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_BOGO_VALUE, CLOUDMAX_PAIRS, cloudMaxCheckoutLines } from "@/lib/cloudMaxOffer";
+import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_BOGO_VALUE, CLOUDMAX_PAIRS, CLOUDMAX_UK_SIZES } from "@/lib/cloudMaxOffer";
+import { createCloudMaxCheckout } from "@/lib/cloudMaxCheckout";
 
 
 
@@ -44,45 +43,28 @@ const COLORS = [
   {
     id: "white",
     name: "Pure White",
-    handle: "cloudmax-pure-white",
-    checkoutKey: "cloudmax-uk-white",
     images: [white1.url, white2.url, white3.url, white4.url, white5.url, white6.url],
   },
   {
     id: "pink",
     name: "Blush Pink",
-    handle: "cloudmax-pure-white",
-    checkoutKey: "cloudmax-uk-pink",
     images: [pink3.url, pink4.url, pink6.url, pink5.url, pink1.url, pink2.url],
   },
   {
     id: "black",
     name: "Stealth Black",
-    handle: "cloudmax-stealth-black",
-    checkoutKey: "cloudmax-uk-black",
     images: [black1.url, black2.url, black3.url, black4.url, black5.url, black6.url],
   },
   {
     id: "black-white",
     name: "Black / White",
-    handle: "cloudmax-stealth-black",
-    checkoutKey: "cloudmax-uk-black-white",
     images: [bw1.url, bw2.url, bw3.url, bw4.url, bw5.url, bw6.url],
   },
 ];
 
-/** UK sizing shown on the page. Value = UK size, mapped to US for legacy variant fallback. */
-export const CLOUDMAX_UK_SIZES = ["UK 4", "UK 4.5", "UK 5", "UK 5.5", "UK 6", "UK 6.5", "UK 7", "UK 7.5", "UK 8", "UK 8.5", "UK 9", "UK 10"];
 const SIZES = CLOUDMAX_UK_SIZES;
 
-/** UK → US conversion used only when no admin variant ID is registered yet. */
-const UK_TO_US: Record<string, string> = {
-  "4": "5", "4.5": "5.5", "5": "6", "5.5": "6.5", "6": "7", "6.5": "7.5",
-  "7": "8", "7.5": "8.5", "8": "9", "8.5": "9.5", "9": "10", "10": "11",
-};
-
 /* ===== UK landing page config ===== */
-const CHECKOUT_DOMAIN = "pantharioficialus.com";
 
 const fmt = (amount: number) => `£${amount.toFixed(2).replace(/\.00$/, "")}`;
 
@@ -366,36 +348,14 @@ const CloudMaxPage = () => {
     if (patch.color) setGalleryColor(patch.color);
   };
 
-  /** Resolves the Shopify variant ID for a colorway + UK size. */
-  const resolveVariant = async (c: typeof COLORS[number], ukSize: string) => {
-    const adminKey = `${c.checkoutKey}:UK${ukSize}`;
-    const cfg = await getConfigForVariant(adminKey);
-    if (cfg?.variants?.[adminKey]) {
-      return { id: cfg.variants[adminKey], domain: cfg.domain || CHECKOUT_DOMAIN };
-    }
-    const usSize = UK_TO_US[ukSize] || "9";
-    const gid = getMainCheckoutVariantId(c.handle, usSize);
-    return { id: gid ? gid.replace("gid://shopify/ProductVariant/", "") : null, domain: CHECKOUT_DOMAIN };
-  };
-
   /** Straight to Shopify checkout — UK market, GBP, both pairs in one order. */
   const handleCheckout = async () => {
     setLoading(true);
     setError("");
     try {
-      const resolved = await Promise.all(
-        pairs.map((p) => resolveVariant(COLORS.find((c) => c.id === p.color)!, p.size.replace(/^UK\s*/i, "").trim())),
-      );
-      if (resolved.some((r) => !r.id)) {
-        setError("This colour and size is temporarily unavailable. Please choose another.");
-        setLoading(false);
-        return;
-      }
-      const lines = cloudMaxCheckoutLines(resolved.map((r) => r.id!));
-      const params = new URLSearchParams({ country: "GB", currency: "GBP", locale: "en-GB" });
-      navigateSameTab(`https://${resolved[0].domain}/cart/${lines.join(",")}?${params.toString()}`);
-    } catch {
-      setError("Unable to open checkout. Please try again.");
+      navigateSameTab(await createCloudMaxCheckout(pairs));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to open checkout. Please try again.");
       setLoading(false);
     }
   };

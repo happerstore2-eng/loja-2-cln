@@ -21,6 +21,19 @@ import { BACK_BRACE_OFFER, BACK_BRACE_SIZES } from '@/lib/backBraceOffer';
 import backBracePhoto from '@/assets/back-brace/brace-1.jpg.asset.json';
 import { BALCONY_LIGHTS_CHECKOUT_KEYS } from '@/lib/balconyLightsOffer';
 import balconyLightsPhoto from '@/assets/balcony-lights/balcony-main.jpg.asset.json';
+import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_CHECKOUT_KEYS } from '@/lib/cloudMaxOffer';
+import cloudMaxWhitePhoto from '@/assets/cloudmax-uk/white-1.avif.asset.json';
+import cloudMaxPinkPhoto from '@/assets/cloudmax-uk/pink-3.avif.asset.json';
+import cloudMaxBlackPhoto from '@/assets/cloudmax-uk/black-1.avif.asset.json';
+import cloudMaxBlackWhitePhoto from '@/assets/cloudmax-uk/blackwhite-1.avif.asset.json';
+
+const CLOUDMAX_PHOTOS: Record<string, string> = {
+  'cloudmax-uk-white': cloudMaxWhitePhoto.url,
+  'cloudmax-uk-pink': cloudMaxPinkPhoto.url,
+  'cloudmax-uk-black': cloudMaxBlackPhoto.url,
+  'cloudmax-uk-black-white': cloudMaxBlackWhitePhoto.url,
+};
+const isCloudMaxKey = (key?: string) => !!key && CLOUDMAX_CHECKOUT_KEYS.some((k) => k.key === key);
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';
 import { CHANEL_STUDIO_UK_OFFER, formatStudioUkPounds } from '@/lib/chanelStudioUkOffer';
 import chanelStudioUkPhoto from '@/assets/chanel-mini-white/bag-306.png.asset.json';
@@ -62,6 +75,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
   if (key === RODENT_REPELLENT_OFFER.key) return rodentRepellentPhoto.url;
   if (BACK_BRACE_SIZES.some((s) => s.key === key)) return backBracePhoto.url;
   if (BALCONY_LIGHTS_CHECKOUT_KEYS.some((s) => s.key === key)) return balconyLightsPhoto.url;
+  if (isCloudMaxKey(key)) return CLOUDMAX_PHOTOS[key.split(':')[0]];
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.image;
   if (key === 'cellulift-pro' || key === 'cellulift-pro-jp') return celluliftPhoto;
@@ -95,6 +109,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   if (BACK_BRACE_SIZES.some((s) => s.key === key)) return BACK_BRACE_OFFER.price;
   const balcony = BALCONY_LIGHTS_CHECKOUT_KEYS.find((s) => s.key === key);
   if (balcony) return balcony.unitPrice;
+  if (isCloudMaxKey(key)) return CLOUDMAX_BOGO_PRICE;
   const chanelUpsell = CHANEL_CHECKOUT_UPSELLS.find((offer) => offer.key === key);
   if (chanelUpsell) return chanelUpsell.price;
   if (key === 'cellulift-pro') return 89;
@@ -120,6 +135,7 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
 function PriceTag({ price, productKey }: { price?: number; productKey?: string }) {
   if (price == null || !Number.isFinite(price)) return null;
   if (productKey && EILIK_COLORS.some((c) => c.key === productKey)) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatEilikPrice(price, EILIK_OFFER.currency)}</span>;
+  if (isCloudMaxKey(productKey)) return <span className="text-xs font-semibold text-primary whitespace-nowrap">£{price}</span>;
   if (productKey === CHANEL_STUDIO_UK_OFFER.key) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatStudioUkPounds(price)}</span>;
   if (productKey === CHANEL_JAPAN_OFFER.key || productKey === 'cellulift-pro-jp') return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatChanelYen(price)}</span>;
   return <span className="text-xs font-semibold text-primary whitespace-nowrap">${price.toFixed(2).replace(/\.00$/, '')}</span>;
