@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BALCONY_LIGHTS_CHECKOUT_KEYS, BALCONY_LIGHTS_OFFER, balconyBundle, balconyBundleTotal, balconyCartInput, balconyCheckoutCountry, balconyUnitPrice } from '@/lib/balconyLightsOffer';
+import { BALCONY_LIGHTS_CHECKOUT_KEYS, BALCONY_LIGHTS_OFFER, balconyBundleTotal, balconyCartInput, balconyCheckoutCountry, balconyUnitPrice } from '@/lib/balconyLightsOffer';
 import { BALCONY_REVIEW_AVERAGE, BALCONY_REVIEW_TOTAL } from '@/lib/balconyLightsReviews';
 
 const ids = Object.fromEntries(BALCONY_LIGHTS_CHECKOUT_KEYS.map(({ key }, i) => [key, String(100 + i)]));
@@ -18,13 +18,9 @@ describe('Balcony lights offer', () => {
     expect(balconyBundleTotal(3, 'M')).toBe(165.9);
     expect(balconyBundleTotal(3, 'L')).toBe(207.9);
   });
-  it('applies the 20% coupon to 2 lights and the 30% coupon to 3 lights', () => {
-    expect(balconyBundle(1).code).toBe('');
-    expect(balconyBundle(2).code).toBe('LIGHTS20');
-    expect(balconyBundle(3).code).toBe('LIGHTS30');
-    expect(balconyCartInput(1, ['M'], ids)).not.toHaveProperty('discountCodes');
-    expect(balconyCartInput(2, ['M', 'L'], ids).discountCodes).toEqual(['LIGHTS20']);
-    expect(balconyCartInput(3, ['M', 'M', 'L'], ids).discountCodes).toEqual(['LIGHTS30']);
+  it('sends no coupon, because the store discounts bundles automatically', () => {
+    expect(balconyCartInput(2, ['M', 'L'], ids)).not.toHaveProperty('discountCodes');
+    expect(balconyCartInput(3, ['M', 'M', 'L'], ids)).not.toHaveProperty('discountCodes');
   });
   it('shows mixed sizes at the same discount the coupon gives', () => {
     expect(balconyUnitPrice(3, 'M') * 2 + balconyUnitPrice(3, 'L')).toBeCloseTo((79 * 2 + 99) * 0.7, 2);

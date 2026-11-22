@@ -7,7 +7,7 @@ export async function balconyVariantIds(): Promise<{ domain: string; ids: Record
   return { domain: cfg.domain, ids: Object.fromEntries(BALCONY_LIGHTS_CHECKOUT_KEYS.map(({ key }) => [key, configuredVariantId(cfg, key) || ''])) };
 }
 
-/** Creates a Storefront cart in the visitor's country with one line per chosen size and the bundle tier's discount code. */
+/** Creates a Storefront cart in the visitor's country with one full-price line per chosen size (the store discounts bundles automatically). */
 export async function createBalconyLightsCheckout(units: BalconyBundleUnits, sizes: BalconySizeId[], buyerCountry?: string | null): Promise<string> {
   const { domain, ids } = await balconyVariantIds();
   const host = domain.replace(/^https?:\/\//, '').replace(/\/$/, '');

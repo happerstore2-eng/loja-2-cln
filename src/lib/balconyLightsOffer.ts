@@ -2,7 +2,7 @@ import { currencies, formatPrice, type CurrencyCode } from '@/lib/currency';
 
 /**
  * Isolated MerryLume balcony lights offer. One configured Checkouts variant per size at full price; bundles are a
- * percentage off the whole order, applied at checkout through the owner's Shopify discount code for that tier.
+ * percentage off the whole order that the checkout store already applies automatically by quantity (no coupon sent).
  */
 export const BALCONY_LIGHTS_OFFER = {
   name: 'MerryLume™ Balcony Lights LED',
@@ -21,11 +21,11 @@ export type BalconySizeId = (typeof BALCONY_LIGHTS_SIZES)[number]['id'];
 
 export const balconySize = (size: BalconySizeId) => BALCONY_LIGHTS_SIZES.find((s) => s.id === size)!;
 
-/** Bundle discounts apply to every size alike; each tier's coupon must exist in the checkout store with the same %. */
+/** Bundle discounts apply to every size alike and must match the checkout store's automatic quantity discount. */
 export const BALCONY_LIGHTS_BUNDLES = [
-  { units: 1, discount: 0, code: '', title: 'Buy 1 Balcony Light', subtitle: 'Perfect for one balcony or window', badge: '' },
-  { units: 2, discount: 0.2, code: 'LIGHTS20', title: 'Buy 2 & Save', subtitle: '2 Balcony LED Lights for more space!', badge: 'Most Popular' },
-  { units: 3, discount: 0.3, code: 'LIGHTS30', title: 'Buy 3 & Save', subtitle: 'Best value — light up the whole home', badge: 'Best Value' },
+  { units: 1, discount: 0, title: 'Buy 1 Balcony Light', subtitle: 'Perfect for one balcony or window', badge: '' },
+  { units: 2, discount: 0.2, title: 'Buy 2 & Save', subtitle: '2 Balcony LED Lights for more space!', badge: 'Most Popular' },
+  { units: 3, discount: 0.3, title: 'Buy 3 & Save', subtitle: 'Best value — light up the whole home', badge: 'Best Value' },
 ] as const;
 
 export type BalconyBundleUnits = (typeof BALCONY_LIGHTS_BUNDLES)[number]['units'];
@@ -67,7 +67,7 @@ export function balconyCheckoutCountry(buyer: string | null | undefined, availab
 }
 
 /**
- * One full-price cart line per chosen size plus the tier's discount code.
+ * One full-price cart line per chosen size; the store's automatic quantity discount prices the bundle.
  * A missing or invalid ID throws — sizes never fall back to each other.
  */
 export function balconyCartInput(units: BalconyBundleUnits, sizes: BalconySizeId[], variantIds: Record<string, string | undefined>, country: string = BALCONY_LIGHTS_OFFER.fallbackCountry) {
@@ -80,6 +80,5 @@ export function balconyCartInput(units: BalconyBundleUnits, sizes: BalconySizeId
     if (!/^\d+$/.test(id)) throw new Error(`${label} is not available for checkout yet.`);
     return { merchandiseId: `gid://shopify/ProductVariant/${id}`, quantity };
   });
-  const code = balconyBundle(units).code;
-  return { lines, ...(code ? { discountCodes: [code] } : {}), buyerIdentity: { countryCode: balconyCheckoutCountry(country) } };
+  return { lines, buyerIdentity: { countryCode: balconyCheckoutCountry(country) } };
 }
