@@ -26,12 +26,16 @@ import cloudMaxWhitePhoto from '@/assets/cloudmax-uk/white-1.avif.asset.json';
 import cloudMaxPinkPhoto from '@/assets/cloudmax-uk/pink-3.avif.asset.json';
 import cloudMaxBlackPhoto from '@/assets/cloudmax-uk/black-1.avif.asset.json';
 import cloudMaxBlackWhitePhoto from '@/assets/cloudmax-uk/blackwhite-1.avif.asset.json';
+import cloudtiltBlackIvoryPhoto from '@/assets/cloudmax-uk/cloudtilt-black-ivory-1.avif.asset.json';
+import cloudtiltEclipseBlackPhoto from '@/assets/cloudmax-uk/cloudtilt-eclipse-black-1.avif.asset.json';
 
 const CLOUDMAX_PHOTOS: Record<string, string> = {
   'cloudmax-uk-white': cloudMaxWhitePhoto.url,
   'cloudmax-uk-pink': cloudMaxPinkPhoto.url,
   'cloudmax-uk-black': cloudMaxBlackPhoto.url,
   'cloudmax-uk-black-white': cloudMaxBlackWhitePhoto.url,
+  'cloudmax-uk-cloudtilt-black-ivory': cloudtiltBlackIvoryPhoto.url,
+  'cloudmax-uk-cloudtilt-eclipse-black': cloudtiltEclipseBlackPhoto.url,
 };
 const isCloudMaxKey = (key?: string) => !!key && CLOUDMAX_CHECKOUT_KEYS.some((k) => k.key === key);
 import { CHANEL_JAPAN_OFFER, formatChanelYen } from '@/lib/chanelJapanOffer';

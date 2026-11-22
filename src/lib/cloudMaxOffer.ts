@@ -10,6 +10,8 @@ export const CLOUDMAX_COLORS = [
   { id: 'pink', name: 'Blush Pink', checkoutKey: 'cloudmax-uk-pink' },
   { id: 'black', name: 'Stealth Black', checkoutKey: 'cloudmax-uk-black' },
   { id: 'black-white', name: 'Black / White', checkoutKey: 'cloudmax-uk-black-white' },
+  { id: 'cloudtilt-black-ivory', name: 'Cloudtilt · Black / Ivory', checkoutKey: 'cloudmax-uk-cloudtilt-black-ivory' },
+  { id: 'cloudtilt-eclipse-black', name: 'Cloudtilt · Eclipse / Black', checkoutKey: 'cloudmax-uk-cloudtilt-eclipse-black' },
 ] as const;
 export type CloudMaxColorId = (typeof CLOUDMAX_COLORS)[number]['id'];
 

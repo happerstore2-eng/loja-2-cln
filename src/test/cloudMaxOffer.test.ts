@@ -16,9 +16,11 @@ describe('Cloud Max Buy 1 Get 1 Free', () => {
     expect(cloudMaxCheckoutLines(['111', '111'])).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/111', quantity: 2 }]);
   });
   it('lists every colour and UK size in Checkouts with its own key', () => {
-    expect(CLOUDMAX_CHECKOUT_KEYS).toHaveLength(48);
+    expect(CLOUDMAX_CHECKOUT_KEYS).toHaveLength(72);
     expect(cloudMaxVariantKey('black', 'UK 8')).toBe('cloudmax-uk-black:UK8');
     expect(cloudMaxVariantKey('pink', 'UK 4.5')).toBe('cloudmax-uk-pink:UK4.5');
+    expect(cloudMaxVariantKey('cloudtilt-black-ivory', 'UK 7')).toBe('cloudmax-uk-cloudtilt-black-ivory:UK7');
+    expect(cloudMaxVariantKey('cloudtilt-eclipse-black', 'UK 10')).toBe('cloudmax-uk-cloudtilt-eclipse-black:UK10');
     const registered = new Set(LUXURY_PRODUCT_KEYS.map((k) => k.key));
     expect(CLOUDMAX_CHECKOUT_KEYS.every((k) => registered.has(k.key))).toBe(true);
   });

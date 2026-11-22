@@ -33,6 +33,18 @@ import bw3 from "@/assets/cloudmax-uk/blackwhite-3.avif.asset.json";
 import bw4 from "@/assets/cloudmax-uk/blackwhite-4.avif.asset.json";
 import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
+import cti1 from "@/assets/cloudmax-uk/cloudtilt-black-ivory-1.avif.asset.json";
+import cti2 from "@/assets/cloudmax-uk/cloudtilt-black-ivory-2.avif.asset.json";
+import cti3 from "@/assets/cloudmax-uk/cloudtilt-black-ivory-3.avif.asset.json";
+import cti4 from "@/assets/cloudmax-uk/cloudtilt-black-ivory-4.avif.asset.json";
+import cti5 from "@/assets/cloudmax-uk/cloudtilt-black-ivory-5.avif.asset.json";
+import cte1 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-1.avif.asset.json";
+import cte2 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-2.avif.asset.json";
+import cte3 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-3.avif.asset.json";
+import cte4 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-4.avif.asset.json";
+import cte5 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-5.avif.asset.json";
+import cte6 from "@/assets/cloudmax-uk/cloudtilt-eclipse-black-6.avif.asset.json";
+import offerBanner from "@/assets/cloudmax-uk/two-pairs-offer.jpg.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_BOGO_VALUE, CLOUDMAX_PAIRS, CLOUDMAX_UK_SIZES } from "@/lib/cloudMaxOffer";
 import { createCloudMaxCheckout } from "@/lib/cloudMaxCheckout";
@@ -59,6 +71,16 @@ const COLORS = [
     id: "black-white",
     name: "Black / White",
     images: [bw1.url, bw2.url, bw3.url, bw4.url, bw5.url, bw6.url],
+  },
+  {
+    id: "cloudtilt-black-ivory",
+    name: "Cloudtilt · Black / Ivory",
+    images: [cti1.url, cti2.url, cti3.url, cti4.url, cti5.url],
+  },
+  {
+    id: "cloudtilt-eclipse-black",
+    name: "Cloudtilt · Eclipse / Black",
+    images: [cte1.url, cte2.url, cte3.url, cte4.url, cte5.url, cte6.url],
   },
 ];
 
@@ -190,7 +212,12 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
   const touchX = useRef<number | null>(null);
   const go = (step: number) => setActive((i) => (i + step + images.length) % images.length);
 
-  useEffect(() => { setActive(0); }, [images[0]]);
+  const firstColorPhoto = images[1];
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (!mounted.current) { mounted.current = true; return; }
+    setActive(1);
+  }, [firstColorPhoto]);
   useEffect(() => {
     const strip = thumbsRef.current;
     const thumb = strip?.querySelector<HTMLElement>(`[data-thumb="${active}"]`);
@@ -211,10 +238,10 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
       >
         <div className="flex h-full transition-transform duration-300 ease-out" style={{ transform: `translateX(-${active * 100}%)` }}>
           {images.map((img, i) => (
-            <img key={`${img}-${i}`} src={img} alt={`${title} - photo ${i + 1}`} className="h-full w-full flex-shrink-0 object-contain p-4" loading={i === 0 ? "eager" : "lazy"} draggable={false} />
+            <img key={`${img}-${i}`} src={img} alt={`${title} - photo ${i + 1}`} className={`h-full w-full flex-shrink-0 ${i === 0 ? "object-cover" : "object-contain p-4"}`} loading={i === 0 ? "eager" : "lazy"} draggable={false} />
           ))}
         </div>
-        <span className="absolute left-3 top-3 z-10 rounded-full bg-green-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">Buy 1 Get 1 Free</span>
+        {active > 0 && <span className="absolute left-3 top-3 z-10 rounded-full bg-green-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">Buy 1 Get 1 Free</span>}
         <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow">
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -226,7 +253,7 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
       <div ref={thumbsRef} className="flex snap-x gap-1.5 overflow-x-auto border-t border-border bg-background/60 p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {images.map((src, i) => (
           <button key={`${src}-${i}`} type="button" data-thumb={i} onClick={() => setActive(i)} aria-label={`Photo ${i + 1}`} aria-pressed={active === i} className={`h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border-2 bg-secondary ${active === i ? "border-foreground" : "border-transparent opacity-70"}`}>
-            <img src={src} alt="" loading="lazy" className="h-full w-full object-contain" />
+            <img src={src} alt="" loading="lazy" className={`h-full w-full ${i === 0 ? "object-cover" : "object-contain"}`} />
           </button>
         ))}
       </div>
@@ -295,7 +322,7 @@ const PairPicker = ({ index, pair, onColor, onSize }: { index: number; pair: Pai
           ? <span className="flex items-center gap-1 rounded-full bg-green-600 px-2 py-0.5 text-[10px] font-bold text-white"><Gift className="h-3 w-3" /> FREE</span>
           : <span className="text-xs font-extrabold">{fmt(CLOUDMAX_BOGO_PRICE)}</span>}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-6 gap-1.5">
         {COLORS.map((col) => (
           <button
             key={col.id}
@@ -303,7 +330,7 @@ const PairPicker = ({ index, pair, onColor, onSize }: { index: number; pair: Pai
             onClick={() => onColor(col.id)}
             aria-label={`Pair ${index + 1}: ${col.name}`}
             aria-pressed={pair.color === col.id}
-            className={`h-14 w-14 overflow-hidden rounded-xl border-2 bg-secondary transition-all ${pair.color === col.id ? "border-foreground shadow-md" : "border-border"}`}
+            className={`aspect-square w-full overflow-hidden rounded-xl border-2 bg-secondary transition-all ${pair.color === col.id ? "border-foreground shadow-md" : "border-border"}`}
           >
             <img src={col.images[0]} alt={col.name} className="h-full w-full object-contain" />
           </button>
@@ -338,6 +365,7 @@ const CloudMaxPage = () => {
 
   const color = COLORS.find(c => c.id === galleryColor)!;
   const heroImages = [
+    offerBanner.url,
     ...color.images,
     ...COLORS.filter(c => c.id !== galleryColor).map(c => c.images[0]),
   ];
@@ -380,11 +408,11 @@ const CloudMaxPage = () => {
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="min-w-0 md:sticky md:top-4 md:self-start">
-                <ProductGallery images={heroImages} title="On Cloud 6" />
+                <ProductGallery images={heroImages} title="On Cloud 6 & Cloudtilt" />
               </div>
 
               <div className="flex min-w-0 flex-col gap-3.5 py-1">
-                <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">On Cloud 6</h1>
+                <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]" data-no-translate>On Cloud 6 &amp; Cloudtilt</h1>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
 
@@ -510,7 +538,7 @@ const CloudMaxPage = () => {
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
               <p className="text-sm text-muted-foreground mt-2">Mix any two colours — your second pair is free.</p>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {COLORS.map(c => (
                 <button
                   key={c.id}
