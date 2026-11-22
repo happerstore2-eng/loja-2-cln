@@ -8,6 +8,7 @@ import rev2 from "@/assets/cloudmax-uk/reviews/rev-2.png.asset.json";
 import rev3 from "@/assets/cloudmax-uk/reviews/rev-3.png.asset.json";
 import rev4 from "@/assets/cloudmax-uk/reviews/rev-4.png.asset.json";
 import offerBanner from "@/assets/cloudmax-uk/two-pairs-offer.jpg.asset.json";
+import blackFridayHero from "@/assets/cloudmax-uk/cloud-black-friday-hero.png.asset.json";
 import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_BOGO_VALUE, CLOUDMAX_UK_SIZES } from "@/lib/cloudMaxOffer";
 import { CLOUDMAX_COLOR_MEDIA, CLOUDMAX_STORY_IMAGES, type CloudMaxColorMedia } from "@/lib/cloudMaxColors";
 import { CloudMaxCartDrawer, fmtGbp as fmt } from "@/components/cloudmax/CloudMaxCartDrawer";
@@ -189,7 +190,6 @@ const CollectionCard = ({ color }: { color: CloudMaxColorMedia }) => {
     <div id={`cloudmax-${color.id}`} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_50px_rgba(0,0,0,0.05)] sm:rounded-3xl">
       <div className="relative aspect-square overflow-hidden bg-secondary">
         <CardCarousel images={color.images} title={title} />
-        <span className="absolute left-2 top-2 z-20 rounded-full bg-foreground px-2 py-1 text-[10px] font-bold text-background shadow-lg sm:left-4 sm:top-4 sm:px-3 sm:text-[12px]" data-no-translate>{DISCOUNT}% OFF</span>
         <span className="absolute right-2 top-2 z-20 animate-pulse rounded-full bg-destructive px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-destructive-foreground shadow-lg sm:right-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[11px]">{color.badge}</span>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:gap-2.5 sm:p-5">
@@ -277,27 +277,10 @@ const CloudMaxPage = () => {
 
       <main className="mx-auto max-w-[1280px] px-3 sm:px-4 lg:px-8">
         {/* Collection hero */}
-        <section className="grid items-center gap-4 pt-4 sm:pt-8 md:grid-cols-2 md:gap-10">
-          <div className="overflow-hidden rounded-3xl bg-secondary">
-            <img src={offerBanner.url} alt="2 pairs for the price of 1" className="aspect-[2/1] w-full object-cover object-center sm:aspect-[5/2] md:aspect-[4/3]" />
-          </div>
-          <div className="flex flex-col items-center gap-2.5 text-center md:items-start md:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-[10px] font-bold uppercase tracking-wider sm:text-xs">🔥 The Collection</span>
-            <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl" data-no-translate>On Cloud 6 &amp; Cloudtilt</h1>
-            <p className="max-w-md text-sm text-muted-foreground sm:text-base">Buy 1 Get 1 Free — add any two pairs to your cart and the second one is on us. Mix colours and sizes.</p>
-            <div className="flex flex-wrap items-baseline justify-center gap-2 md:justify-start" data-no-translate>
-              <span className="text-3xl font-extrabold">{fmt(CLOUDMAX_BOGO_PRICE)}</span>
-              <span className="text-base text-muted-foreground line-through">{fmt(CLOUDMAX_BOGO_VALUE)}</span>
-              <span className="rounded-full bg-destructive px-2 py-0.5 text-[11px] font-bold text-destructive-foreground">-{DISCOUNT}%</span>
-            </div>
-            <p className="text-xs font-semibold text-muted-foreground">2 pairs · {fmt(CLOUDMAX_BOGO_PRICE / 2)} per pair</p>
-            <div className="flex items-center gap-1.5 rounded-xl border border-border bg-secondary px-3 py-2 text-xs font-semibold">
-              <Flame className="h-3.5 w-3.5 flex-shrink-0 text-destructive" /> Only a few pairs left in each size at the promo price.
-            </div>
-            <button type="button" onClick={scrollToShop} className="mt-1 inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-8 text-[15px] font-bold text-background shadow-[0_16px_35px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5">
-              Shop the Collection <ChevronDown className="h-4 w-4" />
-            </button>
-          </div>
+        <section className="pt-3 sm:pt-6">
+          <a href="#shop" className="block overflow-hidden rounded-2xl sm:rounded-3xl">
+            <img src={blackFridayHero.url} alt="Panthari Black Friday — Buy 1 Get 1 Free" width={1920} height={640} className="w-full object-cover" />
+          </a>
         </section>
 
         {/* Collection grid */}
