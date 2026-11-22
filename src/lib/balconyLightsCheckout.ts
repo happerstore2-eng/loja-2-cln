@@ -1,13 +1,13 @@
 import { configuredVariantId, getActiveLuxuryConfig } from '@/lib/luxuryCheckout';
 import { BALCONY_LIGHTS_CHECKOUT_KEYS, balconyCartInput, balconyCheckoutCountry, type BalconyBundleUnits, type BalconySizeId } from '@/lib/balconyLightsOffer';
 
-/** Configured variant IDs for every size × bundle tier key. */
+/** Configured full-price variant IDs, one per size. */
 export async function balconyVariantIds(): Promise<{ domain: string; ids: Record<string, string> }> {
   const cfg = await getActiveLuxuryConfig();
   return { domain: cfg.domain, ids: Object.fromEntries(BALCONY_LIGHTS_CHECKOUT_KEYS.map(({ key }) => [key, configuredVariantId(cfg, key) || ''])) };
 }
 
-/** Creates a Storefront cart in the visitor's country with one line per chosen size for the bundle tier. */
+/** Creates a Storefront cart in the visitor's country with one line per chosen size and the bundle tier's discount code. */
 export async function createBalconyLightsCheckout(units: BalconyBundleUnits, sizes: BalconySizeId[], buyerCountry?: string | null): Promise<string> {
   const { domain, ids } = await balconyVariantIds();
   const host = domain.replace(/^https?:\/\//, '').replace(/\/$/, '');

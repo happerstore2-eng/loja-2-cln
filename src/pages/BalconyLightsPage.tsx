@@ -4,7 +4,7 @@ import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import {
-  BALCONY_LIGHTS_BUNDLES, BALCONY_LIGHTS_OFFER, BALCONY_LIGHTS_SIZES, balconyBundle, balconyBundleSaving, balconyBundleTotal, balconyDiscountPercent,
+  BALCONY_LIGHTS_BUNDLES, BALCONY_LIGHTS_OFFER, BALCONY_LIGHTS_SIZES, balconyBundle, balconyBundleSavingPercent, balconyBundleTotal, balconyDiscountPercent,
   balconySize, balconyUnitPrice, balconyVariantKey, formatBalconyPrice, type BalconyBundleUnits, type BalconySizeId,
 } from '@/lib/balconyLightsOffer';
 import { balconyVariantIds, createBalconyLightsCheckout } from '@/lib/balconyLightsCheckout';
@@ -135,7 +135,7 @@ export default function BalconyLightsPage() {
   const compareAt = money(OFFER.compareAt);
   const total = money(picked.reduce((sum, s) => sum + balconyUnitPrice(units, s), 0));
   const shipping = useLocalShippingLabel();
-  const ready = Boolean(config.domain) && picked.every((s) => /^\d+$/.test((config.ids[balconyVariantKey(s, units)] || '').replace('gid://shopify/ProductVariant/', '')));
+  const ready = Boolean(config.domain) && picked.every((s) => /^\d+$/.test((config.ids[balconyVariantKey(s)] || '').replace('gid://shopify/ProductVariant/', '')));
 
   useEffect(() => {
     let cancelled = false;
@@ -154,7 +154,7 @@ export default function BalconyLightsPage() {
     document.title = 'MerryLume™ Balcony Lights LED — Animated Christmas Display | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'App-controlled LED balcony curtain with 100+ animated Christmas designs. Medium US$79 · Large US$99 — bundles from 2 for US$149.');
+    meta?.setAttribute('content', 'App-controlled LED balcony curtain with 100+ animated Christmas designs. Medium US$79 · Large US$99 — save 20% on 2 and 30% on 3.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -227,13 +227,13 @@ export default function BalconyLightsPage() {
         <div className="mt-3 space-y-3" role="radiogroup" aria-label="Bundle">
           {BALCONY_LIGHTS_BUNDLES.map((b) => {
             const selected = b.units === units;
-            const saving = balconyBundleSaving(b.units, 'M');
+            const saving = balconyBundleSavingPercent(b.units);
             return <div key={b.units} className={`relative rounded-2xl border-2 p-4 transition-colors ${selected ? 'border-foreground bg-secondary' : 'border-border bg-background'}`}>
               {b.badge && <span className="absolute -top-3 right-4 rounded-full bg-foreground px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-background">{b.badge}</span>}
               <button type="button" role="radio" aria-checked={selected} onClick={() => setUnits(b.units)} className="flex w-full items-center gap-3 text-left">
                 <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-foreground bg-foreground text-background' : 'border-border'}`}>{selected && <Check className="h-3 w-3" />}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-2"><span className="text-base font-bold">{b.title}</span>{saving > 0 && <span className="rounded-full bg-checkout-soft px-2 py-0.5 text-[10px] font-bold uppercase text-checkout-soft-foreground">Save <span data-no-translate>{money(saving)}</span></span>}</span>
+                  <span className="flex flex-wrap items-center gap-2"><span className="text-base font-bold">{b.title}</span>{saving > 0 && <span className="rounded-full bg-checkout-soft px-2 py-0.5 text-[10px] font-bold uppercase text-checkout-soft-foreground">Save <span data-no-translate>{saving}%</span></span>}</span>
                   <span className="block text-xs text-muted-foreground">{b.subtitle}</span>
                 </span>
                 <span className="text-right text-xs" data-no-translate>
