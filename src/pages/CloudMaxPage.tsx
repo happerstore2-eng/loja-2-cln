@@ -1,12 +1,11 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
-import { useState, useEffect } from "react";
-import { Loader2, Star, Check, ChevronLeft, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Loader2, Star, Check, ChevronLeft, ChevronDown, Zap, Package, Timer, Gift, Lock, Flame, ChevronRight as ChevronR } from "lucide-react";
 import { LowStockBadge } from "@/components/LowStockBadge";
 import { getMainCheckoutVariantId } from "@/lib/checkoutMapping";
 import { getConfigForVariant } from "@/lib/luxuryCheckout";
 
 import logoBlack from "@/assets/logo-black.png";
-import smartwatchProX from "@/assets/cloudmax/smartwatch-pro-x.png";
 import rev1 from "@/assets/cloudmax-uk/reviews/rev-1.png.asset.json";
 import rev2 from "@/assets/cloudmax-uk/reviews/rev-2.png.asset.json";
 import rev3 from "@/assets/cloudmax-uk/reviews/rev-3.png.asset.json";
@@ -82,15 +81,14 @@ const UK_TO_US: Record<string, string> = {
 };
 
 /* ===== UK landing page config ===== */
-const PRICE = 120;
-const COMPARE_AT = 180;
-const SECOND_UNIT_PRICE = Math.round(PRICE * 0.7); // 30% off on the 2nd pair
+/** Buy 1 Get 1 Free: two pairs for one price. */
+export const CLOUDMAX_BOGO_PRICE = 129;
+export const CLOUDMAX_PAIRS = 2;
+/** Value of the two pairs at the selling price — the free pair is worth one full pair. */
+export const CLOUDMAX_BOGO_VALUE = CLOUDMAX_BOGO_PRICE * CLOUDMAX_PAIRS;
 const CHECKOUT_DOMAIN = "pantharioficialus.com";
-const SMARTWATCH_VARIANT_ID = "59407872229457"; // free gift
-const BUNDLE_DISCOUNT_CODE = "CLOUD30"; // applies 30% off the 2nd pair at checkout
 
-const fmt = (amount: number) => `£${amount.toFixed(2)}`;
-
+const fmt = (amount: number) => `£${amount.toFixed(2).replace(/\.00$/, "")}`;
 
 /* Minimal landing header — logo only, no navigation to other collections */
 const LandingHeader = () => (
@@ -188,6 +186,7 @@ const LandingFooter = () => (
 
 
 
+
 const useCountdown = () => {
   const [time, setTime] = useState({ h: 3, m: 14, s: 52 });
   useEffect(() => {
@@ -206,29 +205,51 @@ const useCountdown = () => {
   return time;
 };
 
-const ProductImageCarousel = ({ images, title }: { images: string[]; title: string }) => {
-  const [current, setCurrent] = useState(0);
-  const prev = () => setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
-  const next = () => setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
+/** Main photo with arrows, swipe and counter, plus an attached scrollable thumbnail row. */
+const ProductGallery = ({ images, title }: { images: string[]; title: string }) => {
+  const [active, setActive] = useState(0);
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+  const go = (step: number) => setActive((i) => (i + step + images.length) % images.length);
+
+  useEffect(() => { setActive(0); }, [images[0]]);
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const thumb = strip?.querySelector<HTMLElement>(`[data-thumb="${active}"]`);
+    if (strip && thumb) strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2, behavior: "smooth" });
+  }, [active]);
 
   return (
-    <div className="relative w-full h-full group">
-      <div className="w-full h-full overflow-hidden">
-        <div className="flex h-full transition-transform duration-350 ease-out" style={{ transform: `translateX(-${current * 100}%)` }}>
+    <div className="overflow-hidden rounded-3xl border border-border bg-secondary">
+      <div
+        className="relative aspect-square"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div className="flex h-full transition-transform duration-300 ease-out" style={{ transform: `translateX(-${active * 100}%)` }}>
           {images.map((img, i) => (
-            <img key={i} src={img} alt={`${title} - ${i + 1}`} className="w-full h-full object-cover flex-shrink-0" loading={i === 0 ? "eager" : "lazy"} />
+            <img key={`${img}-${i}`} src={img} alt={`${title} - photo ${i + 1}`} className="h-full w-full flex-shrink-0 object-contain p-4" loading={i === 0 ? "eager" : "lazy"} draggable={false} />
           ))}
         </div>
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-green-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">Buy 1 Get 1 Free</span>
+        <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow">
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow">
+          <ChevronR className="h-5 w-5" />
+        </button>
+        <span className="absolute bottom-2 right-2 z-10 rounded-full bg-foreground/70 px-2.5 py-1 text-[11px] font-semibold text-background">{active + 1} / {images.length}</span>
       </div>
-      <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
-        <ChevronLeft className="w-4 h-4" />
-      </button>
-      <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-foreground/75 text-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
-        <ChevronR className="w-4 h-4" />
-      </button>
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 bg-background/75 backdrop-blur-sm rounded-full px-2.5 py-1.5 z-10">
-        {images.map((_, i) => (
-          <button key={i} onClick={() => setCurrent(i)} className={`w-2 h-2 rounded-full transition-all ${current === i ? "bg-foreground scale-110" : "bg-foreground/25"}`} />
+      <div ref={thumbsRef} className="flex snap-x gap-1.5 overflow-x-auto border-t border-border bg-background/60 p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {images.map((src, i) => (
+          <button key={`${src}-${i}`} type="button" data-thumb={i} onClick={() => setActive(i)} aria-label={`Photo ${i + 1}`} aria-pressed={active === i} className={`h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border-2 bg-secondary ${active === i ? "border-foreground" : "border-transparent opacity-70"}`}>
+            <img src={src} alt="" loading="lazy" className="h-full w-full object-contain" />
+          </button>
         ))}
       </div>
     </div>
@@ -242,24 +263,112 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
   </div>
 );
 
+type Pair = { color: string; size: string };
+
+const STORY = [
+  {
+    img: white1.url,
+    kicker: "The cloud sole",
+    title: "Cushioning you feel from the very first step",
+    text: "Hollow cloud pods run the length of the sole. They compress softly as your foot lands and spring back as you push off, taking the sting out of hard pavements, long commutes and full days on your feet.",
+    points: ["Hollow-pod cushioning", "Soft landing, lively push-off", "Feather-light on the foot"],
+  },
+  {
+    img: bw3.url,
+    kicker: "Grip & flex",
+    title: "A sole that moves the way you do",
+    text: "The segmented outsole bends naturally with every stride, while the rubber contact points give you confident grip on station floors, city streets and gym mats alike.",
+    points: ["Flexes with your foot", "Rubber grip pads", "Built for the city"],
+  },
+  {
+    img: pink1.url,
+    kicker: "Breathable upper",
+    title: "Cool, airy and easy to wear all day",
+    text: "An engineered mesh upper lets air circulate so your feet stay fresh, and the secure lacing holds everything in place without pressure points across the top of the foot.",
+    points: ["Breathable engineered mesh", "Roomy, comfortable toe box", "Keeps its shape wash after wash"],
+  },
+  {
+    img: black5.url,
+    kicker: "Locked-in heel",
+    title: "Support right where you need it",
+    text: "A cushioned collar and structured heel keep your foot steady inside the shoe — no rubbing, no slipping — whether it's 2,000 steps or 20,000.",
+    points: ["Padded collar", "Structured heel counter", "Regular, true-to-size fit"],
+  },
+  {
+    img: bw6.url,
+    kicker: "Buy 1 Get 1 Free",
+    title: "Two pairs. One price.",
+    text: `Pick your first pair, then choose your free second pair in any colour and any size. One for everyday, one for the gym — or one to share. Both pairs arrive together for just ${fmt(CLOUDMAX_BOGO_PRICE)}.`,
+    points: ["Mix any two colours", "Different sizes allowed", "Shipped in one order"],
+  },
+];
+
+const PairPicker = ({ index, pair, onColor, onSize }: { index: number; pair: Pair; onColor: (id: string) => void; onSize: (s: string) => void }) => {
+  const c = COLORS.find((x) => x.id === pair.color)!;
+  const free = index === 1;
+  const id = `cloudmax-size-${index}`;
+  return (
+    <div className={`space-y-3 rounded-2xl border-2 p-3 ${free ? "border-green-600 bg-green-50" : "border-border"}`}>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-extrabold uppercase tracking-wider">
+          Pair {index + 1} · <span className="font-medium normal-case text-muted-foreground">{c.name}</span>
+        </p>
+        {free
+          ? <span className="flex items-center gap-1 rounded-full bg-green-600 px-2 py-0.5 text-[10px] font-bold text-white"><Gift className="h-3 w-3" /> FREE</span>
+          : <span className="text-xs font-extrabold">{fmt(CLOUDMAX_BOGO_PRICE)}</span>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {COLORS.map((col) => (
+          <button
+            key={col.id}
+            type="button"
+            onClick={() => onColor(col.id)}
+            aria-label={`Pair ${index + 1}: ${col.name}`}
+            aria-pressed={pair.color === col.id}
+            className={`h-14 w-14 overflow-hidden rounded-xl border-2 bg-secondary transition-all ${pair.color === col.id ? "border-foreground shadow-md" : "border-border"}`}
+          >
+            <img src={col.images[0]} alt={col.name} className="h-full w-full object-contain" />
+          </button>
+        ))}
+      </div>
+      <div>
+        <label htmlFor={id} className="mb-1 block text-[11px] font-bold uppercase tracking-wider">Size (UK)</label>
+        <div className="relative">
+          <select
+            id={id}
+            value={pair.size}
+            onChange={(e) => onSize(e.target.value)}
+            className="h-12 w-full appearance-none rounded-xl border border-border bg-background pl-4 pr-10 text-sm font-semibold focus:border-foreground focus:outline-none"
+          >
+            {SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const CloudMaxPage = () => {
-  const [selectedColor, setSelectedColor] = useState("black");
-  const [secondColor, setSecondColor] = useState("white");
-  const [selectedSize, setSelectedSize] = useState("UK 8");
-  const [quantity, setQuantity] = useState(1);
+  const [pairs, setPairs] = useState<Pair[]>([{ color: "black", size: "UK 8" }, { color: "white", size: "UK 8" }]);
+  const [galleryColor, setGalleryColor] = useState("black");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const countdown = useCountdown();
-  const discount = Math.round(((COMPARE_AT - PRICE) / COMPARE_AT) * 100);
+  const discount = Math.round(((CLOUDMAX_BOGO_VALUE - CLOUDMAX_BOGO_PRICE) / CLOUDMAX_BOGO_VALUE) * 100);
 
-  const color = COLORS.find(c => c.id === selectedColor)!;
-  const color2 = COLORS.find(c => c.id === secondColor)!;
-  const total = quantity === 2 ? PRICE + SECOND_UNIT_PRICE : PRICE * quantity;
-
+  const color = COLORS.find(c => c.id === galleryColor)!;
   const heroImages = [
     ...color.images,
-    ...COLORS.filter(c => c.id !== selectedColor).map(c => c.images[0]),
+    ...COLORS.filter(c => c.id !== galleryColor).map(c => c.images[0]),
   ];
+
+  const updatePair = (i: number, patch: Partial<Pair>) => {
+    setError("");
+    setPairs((prev) => prev.map((p, j) => (j === i ? { ...p, ...patch } : p)));
+    if (patch.color) setGalleryColor(patch.color);
+  };
 
   /** Resolves the Shopify variant ID for a colorway + UK size. */
   const resolveVariant = async (c: typeof COLORS[number], ukSize: string) => {
@@ -273,44 +382,29 @@ const CloudMaxPage = () => {
     return { id: gid ? gid.replace("gid://shopify/ProductVariant/", "") : null, domain: CHECKOUT_DOMAIN };
   };
 
-  /** Straight to Shopify checkout — UK market, GBP, free smartwatch included. */
+  /** Straight to Shopify checkout — UK market, GBP, both pairs in one order. */
   const handleCheckout = async () => {
     setLoading(true);
+    setError("");
     try {
-      const ukSize = selectedSize.replace(/^UK\s*/i, "").trim();
-      const first = await resolveVariant(color, ukSize);
-      if (!first.id) {
+      const resolved = await Promise.all(
+        pairs.map((p) => resolveVariant(COLORS.find((c) => c.id === p.color)!, p.size.replace(/^UK\s*/i, "").trim())),
+      );
+      if (resolved.some((r) => !r.id)) {
+        setError("This colour and size is temporarily unavailable. Please choose another.");
         setLoading(false);
         return;
       }
-
-      const lines: string[] = [];
-      if (quantity === 2) {
-        const second = await resolveVariant(color2, ukSize);
-        if (second.id && second.id !== first.id) {
-          lines.push(`${first.id}:1`, `${second.id}:1`);
-        } else {
-          lines.push(`${first.id}:2`);
-        }
-      } else {
-        lines.push(`${first.id}:1`);
-      }
-      lines.push(`${SMARTWATCH_VARIANT_ID}:1`);
-
-      const params = new URLSearchParams({
-        country: "GB",
-        currency: "GBP",
-        locale: "en-GB",
-      });
-      if (quantity >= 2) params.set("discount", BUNDLE_DISCOUNT_CODE);
-      navigateSameTab(`https://${first.domain}/cart/${lines.join(",")}?${params.toString()}`);
+      const counts = new Map<string, number>();
+      resolved.forEach((r) => counts.set(r.id!, (counts.get(r.id!) || 0) + 1));
+      const lines = [...counts].map(([id, qty]) => `${id}:${qty}`);
+      const params = new URLSearchParams({ country: "GB", currency: "GBP", locale: "en-GB" });
+      navigateSameTab(`https://${resolved[0].domain}/cart/${lines.join(",")}?${params.toString()}`);
     } catch {
+      setError("Unable to open checkout. Please try again.");
       setLoading(false);
     }
   };
-
-
-
 
   return (
     <div className="min-h-screen bg-background">
@@ -321,34 +415,37 @@ const CloudMaxPage = () => {
         <div className="bg-foreground text-background text-center py-2.5 px-4">
           <p className="text-xs font-bold flex items-center justify-center gap-2 flex-wrap">
             <Timer className="w-3.5 h-3.5" />
-            <span>Promo price ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
+            <span>Buy 1 Get 1 Free ends in: {String(countdown.h).padStart(2, "0")}:{String(countdown.m).padStart(2, "0")}:{String(countdown.s).padStart(2, "0")}</span>
             <span className="mx-1">·</span>
-            <span>{discount}% OFF · UK stock running low</span>
+            <span>UK stock running low</span>
           </p>
         </div>
-
 
         <div className="max-w-[1280px] mx-auto px-4 lg:px-8">
           {/* Hero Product */}
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="aspect-square rounded-3xl overflow-hidden bg-secondary">
-                <ProductImageCarousel images={heroImages} title="On Cloud 6" />
+              <div className="md:sticky md:top-4 md:self-start">
+                <ProductGallery images={heroImages} title="On Cloud 6" />
               </div>
 
               <div className="flex flex-col gap-3.5 py-1">
-                <div>
-                  <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">
-                    On Cloud 6
-                  </h1>
-                </div>
+                <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">On Cloud 6</h1>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
 
                 <div className="flex items-baseline gap-3 flex-wrap">
-                  <span className="text-[32px] font-extrabold leading-none">{fmt(PRICE)}</span>
-                  <span className="text-base text-muted-foreground line-through">{fmt(COMPARE_AT)}</span>
+                  <span className="text-[32px] font-extrabold leading-none">{fmt(CLOUDMAX_BOGO_PRICE)}</span>
+                  <span className="text-base text-muted-foreground line-through">{fmt(CLOUDMAX_BOGO_VALUE)}</span>
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl border-2 border-green-600 bg-green-50 p-3">
+                  <Gift className="h-6 w-6 flex-shrink-0 text-green-700" />
+                  <div>
+                    <p className="text-sm font-extrabold text-green-800">Buy 1 Get 1 Free</p>
+                    <p className="text-[12px] text-green-800">2 pairs for {fmt(CLOUDMAX_BOGO_PRICE)} — just {fmt(CLOUDMAX_BOGO_PRICE / CLOUDMAX_PAIRS)} per pair. Choose a colour and size for each.</p>
+                  </div>
                 </div>
 
                 <div className="bg-orange-50 border border-orange-200 rounded-xl px-3 py-2 text-xs text-orange-700 font-semibold flex items-center gap-1.5">
@@ -356,114 +453,9 @@ const CloudMaxPage = () => {
                   Only a few pairs left in this size at the promo price.
                 </div>
 
-
-
-                {/* Color selection */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Color: <span className="text-muted-foreground font-medium normal-case">{color.name}</span></label>
-                  <div className="flex gap-2 flex-wrap">
-                    {COLORS.map(c => (
-                      <button
-                        key={c.id}
-                        onClick={() => setSelectedColor(c.id)}
-                        className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${selectedColor === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
-                      >
-                        <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Size selection */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Size: <span className="text-muted-foreground font-medium normal-case">{selectedSize}</span></label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SIZES.map(s => (
-                      <button
-                        key={s}
-                        onClick={() => setSelectedSize(s)}
-                        className={`text-[11px] font-semibold px-3 py-1.5 rounded-lg border transition-all ${selectedSize === s ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground/30"}`}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Quantity / bundle offer */}
-                <div className="space-y-2">
-                  <label className="text-xs font-bold tracking-wider uppercase block">Choose your offer</label>
-                  <button
-                    onClick={() => setQuantity(1)}
-                    className={`w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 1 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-extrabold text-sm">1 Pair</p>
-                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE)}</p>
-                        <p className="text-[11px] text-muted-foreground line-through">{fmt(COMPARE_AT)}</p>
-                      </div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => setQuantity(2)}
-                    className={`relative w-full text-left rounded-2xl border-2 p-3 transition-all ${quantity === 2 ? "border-green-600 bg-green-50 shadow-[0_8px_20px_rgba(22,163,74,0.15)]" : "border-border hover:border-green-600/40"}`}
-                  >
-                    <span className="absolute -top-2 right-3 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">MOST POPULAR · SAVE 30%</span>
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-extrabold text-sm">2 Pairs · 2nd pair 30% OFF</p>
-                        <p className="text-[11px] text-green-700 font-semibold">+ Free Smartwatch Pro X</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-extrabold text-sm text-green-700">{fmt(PRICE + SECOND_UNIT_PRICE)}</p>
-                        <p className="text-[11px] text-muted-foreground line-through">{fmt(PRICE * 2)}</p>
-                      </div>
-                    </div>
-                  </button>
-                </div>
-
-
-                {/* Per-pair colour selection when buying 2 pairs */}
-                {quantity === 2 && (
-                  <div className="space-y-3 rounded-2xl border border-border p-3">
-                    <p className="text-xs font-bold tracking-wider uppercase">Choose the colour of each pair</p>
-                    {[
-                      { label: "Pair 1", value: selectedColor, set: setSelectedColor },
-                      { label: "Pair 2", value: secondColor, set: setSecondColor },
-                    ].map((pair) => (
-                      <div key={pair.label} className="space-y-1.5">
-                        <p className="text-[11px] font-semibold">
-                          {pair.label}: <span className="text-muted-foreground font-normal">{COLORS.find(c => c.id === pair.value)?.name}</span>
-                        </p>
-                        <div className="flex gap-2 flex-wrap">
-                          {COLORS.map(c => (
-                            <button
-                              key={c.id}
-                              onClick={() => pair.set(c.id)}
-                              className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${pair.value === c.id ? "border-foreground shadow-md" : "border-border hover:border-foreground/30"}`}
-                              title={c.name}
-                            >
-                              <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover" />
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Free gift */}
-                <div className="flex items-center gap-3 bg-secondary rounded-2xl p-3">
-                  <img src={smartwatchProX} alt="Free Smartwatch Pro X gift" className="w-14 h-14 object-contain flex-shrink-0" loading="lazy" />
-                  <div>
-                    <p className="text-xs font-extrabold flex items-center gap-1.5"><Gift className="w-3.5 h-3.5" /> FREE GIFT — Smartwatch Pro X</p>
-                    <p className="text-[11px] text-muted-foreground">Worth £89. Automatically added to your order at checkout.</p>
-                  </div>
-                </div>
+                {pairs.map((p, i) => (
+                  <PairPicker key={i} index={i} pair={p} onColor={(id) => updatePair(i, { color: id })} onSize={(s) => updatePair(i, { size: s })} />
+                ))}
 
                 <ProductPurchaseButton showBenefits
                   onClick={handleCheckout}
@@ -473,16 +465,16 @@ const CloudMaxPage = () => {
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                     <>
                       <Zap className="w-4 h-4" />
-                      Buy Now — {fmt(total)}
+                      Buy Now — 2 Pairs {fmt(CLOUDMAX_BOGO_PRICE)}
                     </>
                   )}
                 </ProductPurchaseButton>
+                {error && <p role="status" className="text-center text-xs font-semibold text-red-600">{error}</p>}
                 <p className="text-[11px] text-muted-foreground flex items-center justify-center gap-1.5">
                   <Lock className="w-3 h-3" /> Secure checkout in GBP · UK delivery
                 </p>
 
                 <LowStockBadge seed1={71} seed2={29} />
-
               </div>
             </div>
           </div>
@@ -502,76 +494,78 @@ const CloudMaxPage = () => {
             ))}
           </div>
 
-          {/* Product description */}
+          {/* Product story — alternating photo and text */}
+          <section className="py-10">
+            <div className="text-center mb-8">
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Why you'll love it</span>
+              <h2 className="text-2xl font-extrabold mt-1">Made for long days on your feet</h2>
+              <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
+                A lightweight everyday trainer that works for the commute, the gym and the weekend — now two pairs for the price of one.
+              </p>
+            </div>
+            <div className="space-y-10 md:space-y-14">
+              {STORY.map((b, i) => (
+                <div key={b.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-10">
+                  <div className={`overflow-hidden rounded-3xl bg-secondary ${i % 2 === 1 ? "md:order-2" : ""}`}>
+                    <img src={b.img} alt={b.title} loading="lazy" className="aspect-[4/3] w-full object-contain p-6" />
+                  </div>
+                  <div className={i % 2 === 1 ? "md:order-1" : ""}>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-600">{b.kicker}</span>
+                    <h3 className="mt-1 text-xl font-extrabold leading-tight sm:text-2xl">{b.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
+                    <ul className="mt-4 space-y-2">
+                      {b.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2 text-sm font-semibold">
+                          <Check className="h-4 w-4 flex-shrink-0 text-green-600" /> {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* How the offer works */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-extrabold">On Cloud 6</h2>
-              <p className="text-sm text-muted-foreground mt-3 max-w-lg mx-auto leading-relaxed">
-                A lightweight everyday trainer built on a cushioned cloud sole. Breathable knit upper, cushioned collar and a
-                flexible ride that works for the commute, the gym or a full day on your feet.
-              </p>
+              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">Simple as 1, 2, 3</span>
+              <h2 className="text-2xl font-extrabold mt-1">How Buy 1 Get 1 Free works</h2>
             </div>
-
-
-
-
-            <div className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+            <div className="grid gap-3 sm:grid-cols-3 max-w-3xl mx-auto">
               {[
-                { title: "Cushioned cloud sole", desc: "Hollow pods compress on impact and rebound with each step." },
-                { title: "Breathable knit upper", desc: "Soft engineered mesh that keeps its shape wash after wash." },
-                { title: "True to size fit", desc: "Order your usual UK size — the fit is regular with a roomy toe box." },
-                { title: "Everyday versatility", desc: "Pairs with jeans, joggers or shorts, from the office to the weekend." },
-              ].map((p, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl p-4">
-                  <h3 className="font-bold text-sm mb-1">{p.title}</h3>
-                  <p className="text-[12px] text-muted-foreground leading-relaxed">{p.desc}</p>
+                { n: "1", t: "Choose pair 1", d: "Pick your colour and UK size." },
+                { n: "2", t: "Choose your free pair", d: "Any colour, any size — it's on us." },
+                { n: "3", t: `Pay ${fmt(CLOUDMAX_BOGO_PRICE)}`, d: "Both pairs ship together across the UK." },
+              ].map((s) => (
+                <div key={s.n} className="flex items-start gap-3 rounded-2xl bg-secondary p-4">
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-extrabold text-background">{s.n}</span>
+                  <div>
+                    <p className="text-sm font-bold">{s.t}</p>
+                    <p className="text-[12px] text-muted-foreground">{s.d}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </section>
-
-
-          {/* Comfort tech section */}
-          <section className="py-10 border-t border-border">
-            <div className="text-center mb-8">
-              <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">THE COMFORT TECH</span>
-              <h2 className="text-2xl font-extrabold mt-1">Engineered for All-Day Wear</h2>
-              <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-                Every layer designed with one goal: keeping your feet feeling fresh from sunrise to sunset.
-              </p>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { icon: "☁️", title: "Cloud Foam Sole", desc: "Hollow-pod outsole compresses and rebounds, absorbing impact at every step." },
-                { icon: "🦶", title: "Memory Insole", desc: "Adapts to your foot's unique shape, cradling every arch and pressure point." },
-                { icon: "💨", title: "Breathable Knit", desc: "Lightweight engineered upper keeps your feet cool and dry on long days." },
-              ].map((s, i) => (
-                <div key={i} className="bg-secondary rounded-2xl p-4 text-center">
-                  <div className="text-2xl mb-2">{s.icon}</div>
-                  <h3 className="font-bold text-xs mb-1">{s.title}</h3>
-                  <p className="text-[11px] text-muted-foreground leading-snug">{s.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
 
           {/* Color showcase */}
           <section className="py-10 border-t border-border">
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-[0.2em]">{COLORS.length} COLORWAYS</span>
               <h2 className="text-2xl font-extrabold mt-1">Find Your Style</h2>
-              <p className="text-sm text-muted-foreground mt-2">Add a 2nd pair for only £84 — 30% off at checkout</p>
+              <p className="text-sm text-muted-foreground mt-2">Mix any two colours — your second pair is free.</p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {COLORS.map(c => (
                 <button
                   key={c.id}
-                  onClick={() => { setSelectedColor(c.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  type="button"
+                  onClick={() => { updatePair(0, { color: c.id }); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   className="rounded-2xl overflow-hidden bg-secondary aspect-square"
                   title={c.name}
                 >
-                  <img src={c.images[0]} alt={c.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <img src={c.images[0]} alt={c.name} className="w-full h-full object-contain p-3 hover:scale-105 transition-transform duration-300" loading="lazy" />
                 </button>
               ))}
             </div>
@@ -598,7 +592,8 @@ const CloudMaxPage = () => {
                     ["Memory Insole", true, "Standard"],
                     ["All-Day Comfort", "12hrs+", "4-6hrs"],
                     ["UK Express Shipping", true, false],
-                    ["Price", "£120", "£200+"],
+                    ["Buy 1 Get 1 Free", true, false],
+                    ["Price", `${fmt(CLOUDMAX_BOGO_PRICE)} · 2 pairs`, "£200+"],
                     ["30-Day Guarantee", true, false],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
@@ -697,6 +692,7 @@ const CloudMaxPage = () => {
                 { q: "How fast does shipping take?", a: "All UK orders are dispatched within 24 hours from our local warehouse. Express delivery arrives in 1-3 working days, fully tracked, free on every order." },
                 { q: "Are they good for all-day wear?", a: "Yes. The cushioned sole and soft insole make them a popular choice for long days walking, commuting or standing." },
                 { q: "Do they help with plantar fasciitis or arch pain?", a: "Yes. The contoured memory foam insole provides exceptional arch support, and our podiatrist-recommended design helps relieve pressure on the plantar fascia." },
+                { q: "How does Buy 1 Get 1 Free work?", a: "Choose your first pair, then pick your free second pair — each with its own colour and UK size. Both pairs are added to the same order and ship together." },
                 { q: "What sizes are available?", a: "On Cloud 6 is available in UK 4 through UK 10, including half sizes. The fit is true to size — order your regular sneaker size." },
                 { q: "What is your return policy?", a: "We offer a 30-day money-back guarantee. If On Cloud 6 isn't the most comfortable sneaker you've ever worn, return them for a full refund — no questions asked." },
               ].map((faq, i) => (
@@ -715,14 +711,15 @@ const CloudMaxPage = () => {
           <section className="py-10 border-t border-border text-center">
             <div className="bg-secondary rounded-3xl p-8 max-w-md mx-auto">
               <Package className="w-10 h-10 text-foreground mx-auto mb-3" />
-              <h2 className="text-xl font-extrabold mb-1">Comfort You Can Feel All Day.</h2>
-              <p className="text-sm text-muted-foreground mb-4">UK Local Express Shipping · 30-Day Guarantee · Free Smartwatch Gift</p>
+              <h2 className="text-xl font-extrabold mb-1">Two Pairs. One Price.</h2>
+              <p className="text-sm text-muted-foreground mb-4">Buy 1 Get 1 Free · UK Local Express Shipping · 30-Day Guarantee</p>
               <button
+                type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="inline-flex h-[52px] px-10 rounded-2xl bg-foreground text-background font-bold text-[15px] items-center justify-center hover:-translate-y-0.5 hover:shadow-[0_22px_45px_rgba(0,0,0,0.2)] transition-all shadow-[0_16px_35px_rgba(0,0,0,0.15)] gap-2"
               >
                 <Zap className="w-4 h-4" />
-                Buy Now — £120
+                Get 2 Pairs — {fmt(CLOUDMAX_BOGO_PRICE)}
               </button>
             </div>
           </section>
