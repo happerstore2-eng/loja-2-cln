@@ -150,8 +150,12 @@ export const CloudMaxCartDrawer = () => {
             </div>
           ) : (
             <ul className="space-y-3">
-              {lines.map((l) => {
+              {lines.map((l, idx) => {
                 const c = cloudMaxColorMedia(l.color);
+                const start = lines.slice(0, idx).reduce((n, x) => n + x.quantity, 0);
+                let paidUnits = 0;
+                for (let u = 0; u < l.quantity; u++) if ((start + u) % 2 === 0) paidUnits++;
+                const linePrice = CLOUDMAX_BOGO_PRICE * paidUnits;
                 return (
                   <li key={`${l.color}-${l.size}`} className="flex gap-3 rounded-xl border border-border p-2">
                     <img src={c.images[0]} alt={`${c.model} ${c.name}`} className="h-20 w-20 shrink-0 rounded-lg bg-secondary object-contain p-1" />
@@ -174,7 +178,10 @@ export const CloudMaxCartDrawer = () => {
                           <span className="w-6 text-center text-xs font-bold tabular-nums">{l.quantity}</span>
                           <button type="button" aria-label="Increase" onClick={() => setQuantity(l.color, l.size, l.quantity + 1)} className="flex h-7 w-7 items-center justify-center"><Plus className="h-3 w-3" /></button>
                         </div>
-                        <span className="text-[13px] font-extrabold" data-no-translate>{fmtGbp(CLOUDMAX_BOGO_PRICE * l.quantity)}</span>
+                        <span className="text-right text-[13px] font-extrabold" data-no-translate>
+                          {linePrice < CLOUDMAX_BOGO_PRICE * l.quantity && <span className="mr-1 text-[11px] font-semibold text-muted-foreground line-through">{fmtGbp(CLOUDMAX_BOGO_PRICE * l.quantity)}</span>}
+                          <span className={linePrice === 0 ? "text-checkout-soft" : undefined}>{fmtGbp(linePrice)}</span>
+                        </span>
                       </div>
                     </div>
                   </li>
