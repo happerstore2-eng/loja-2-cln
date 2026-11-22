@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Gift, Headphones, Lock, Package, Palette, PackageCheck, RotateCcw, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Gift, Lock, PackageCheck, ShoppingBag, Sparkles, Star, Truck } from 'lucide-react';
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
@@ -67,13 +67,6 @@ const STORY = [
     points: ['Perfect for apartments & houses', 'Creates a festive atmosphere all season', 'Brings joy to neighbours & passersby'],
   },
 ] as const;
-
-const HIGHLIGHTS = [
-  { Icon: Smartphone, title: 'Phone Controlled', text: 'Change designs in seconds.' },
-  { Icon: Palette, title: '100+ Designs', text: 'More than basic lights.' },
-  { Icon: Sparkles, title: 'Animated LEDs', text: 'Real moving displays.' },
-  { Icon: Package, title: 'Tracked Shipping', text: 'Follow it all the way home.' },
-];
 
 const SPECS = [
   ['Product', 'Smart pixel LED balcony curtain lights'],
@@ -277,20 +270,6 @@ export default function BalconyLightsPage() {
           </div>)}
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5 text-center">
-          {[{ Icon: Truck, t: shipping }, { Icon: Headphones, t: 'Customer Support' }, { Icon: ShieldCheck, t: 'Secure Payments' }].map(({ Icon, t }) => <div key={t}><Icon className="mx-auto mb-1 h-4 w-4" /><p className="text-[10px] uppercase tracking-wider">{t}</p></div>)}
-        </div>
-
-        <div className="mt-6 rounded-2xl bg-secondary p-4">
-          <p className="flex items-center gap-2 text-sm font-bold"><RotateCcw className="h-4 w-4" />14-Day Hassle-Free Returns</p>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Return or exchange unused items in their original packaging within 14 days of delivery.</p>
-        </div>
-      </div>
-    </section>
-
-    <section className="bg-secondary py-8">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-5 px-4 md:grid-cols-4">
-        {HIGHLIGHTS.map(({ Icon, title, text }) => <div key={title} className="text-center"><Icon className="mx-auto h-6 w-6" /><p className="mt-2 text-sm font-semibold">{title}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p></div>)}
       </div>
     </section>
 
