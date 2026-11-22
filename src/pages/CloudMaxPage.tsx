@@ -36,6 +36,7 @@ import bw4 from "@/assets/cloudmax-uk/blackwhite-4.avif.asset.json";
 import bw5 from "@/assets/cloudmax-uk/blackwhite-5.avif.asset.json";
 import bw6 from "@/assets/cloudmax-uk/blackwhite-6.avif.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import { CLOUDMAX_BOGO_PRICE, CLOUDMAX_BOGO_VALUE, CLOUDMAX_PAIRS, cloudMaxCheckoutLines } from "@/lib/cloudMaxOffer";
 
 
 
@@ -81,11 +82,6 @@ const UK_TO_US: Record<string, string> = {
 };
 
 /* ===== UK landing page config ===== */
-/** Buy 1 Get 1 Free: two pairs for one price. */
-export const CLOUDMAX_BOGO_PRICE = 129;
-export const CLOUDMAX_PAIRS = 2;
-/** Value of the two pairs at the selling price — the free pair is worth one full pair. */
-export const CLOUDMAX_BOGO_VALUE = CLOUDMAX_BOGO_PRICE * CLOUDMAX_PAIRS;
 const CHECKOUT_DOMAIN = "pantharioficialus.com";
 
 const fmt = (amount: number) => `£${amount.toFixed(2).replace(/\.00$/, "")}`;
@@ -222,7 +218,7 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-secondary">
       <div
-        className="relative aspect-square"
+        className="relative aspect-square overflow-hidden"
         onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
@@ -395,9 +391,7 @@ const CloudMaxPage = () => {
         setLoading(false);
         return;
       }
-      const counts = new Map<string, number>();
-      resolved.forEach((r) => counts.set(r.id!, (counts.get(r.id!) || 0) + 1));
-      const lines = [...counts].map(([id, qty]) => `${id}:${qty}`);
+      const lines = cloudMaxCheckoutLines(resolved.map((r) => r.id!));
       const params = new URLSearchParams({ country: "GB", currency: "GBP", locale: "en-GB" });
       navigateSameTab(`https://${resolved[0].domain}/cart/${lines.join(",")}?${params.toString()}`);
     } catch {
@@ -425,11 +419,11 @@ const CloudMaxPage = () => {
           {/* Hero Product */}
           <div className="mt-5 mb-6">
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="md:sticky md:top-4 md:self-start">
+              <div className="min-w-0 md:sticky md:top-4 md:self-start">
                 <ProductGallery images={heroImages} title="On Cloud 6" />
               </div>
 
-              <div className="flex flex-col gap-3.5 py-1">
+              <div className="flex min-w-0 flex-col gap-3.5 py-1">
                 <h1 className="text-[22px] sm:text-[28px] font-extrabold leading-[1.15]">On Cloud 6</h1>
 
                 <StarRow rating="4.9" count="3,127 reviews" />
@@ -437,7 +431,7 @@ const CloudMaxPage = () => {
                 <div className="flex items-baseline gap-3 flex-wrap">
                   <span className="text-[32px] font-extrabold leading-none">{fmt(CLOUDMAX_BOGO_PRICE)}</span>
                   <span className="text-base text-muted-foreground line-through">{fmt(CLOUDMAX_BOGO_VALUE)}</span>
-                  <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
+                  <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full" data-no-translate>-{discount}%</span>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-2xl border-2 border-green-600 bg-green-50 p-3">
