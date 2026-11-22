@@ -13,38 +13,47 @@ export const BALCONY_LIGHTS_OFFER = {
 } as const;
 
 export const BALCONY_LIGHTS_SIZES = [
-  { id: 'M', label: 'Medium (1.8M)', slug: 'medium' },
-  { id: 'L', label: 'Large (2.1M)', slug: 'large' },
+  { id: 'M', label: 'Medium (1.8M)', slug: 'medium', price: 79, compareAt: 114.55 },
+  { id: 'L', label: 'Large (2.1M)', slug: 'large', price: 99, compareAt: 139.99 },
 ] as const;
 
 export type BalconySizeId = (typeof BALCONY_LIGHTS_SIZES)[number]['id'];
 
+export const balconySize = (size: BalconySizeId) => BALCONY_LIGHTS_SIZES.find((s) => s.id === size)!;
+
+/** Bundle totals per size: the Large tier costs more per unit, and tiers never fall back to each other. */
 export const BALCONY_LIGHTS_BUNDLES = [
-  { units: 1, total: 79, title: 'Buy 1 Balcony Light', subtitle: 'Perfect for one balcony or window', badge: '' },
-  { units: 2, total: 149, title: 'Buy 2 & Save', subtitle: '2 Balcony LED Lights for more space!', badge: 'Most Popular' },
-  { units: 3, total: 189, title: 'Buy 3 & Save', subtitle: 'Best value — light up the whole home', badge: 'Best Value' },
+  { units: 1, totals: { M: 79, L: 99 }, title: 'Buy 1 Balcony Light', subtitle: 'Perfect for one balcony or window', badge: '' },
+  { units: 2, totals: { M: 149, L: 179 }, title: 'Buy 2 & Save', subtitle: '2 Balcony LED Lights for more space!', badge: 'Most Popular' },
+  { units: 3, totals: { M: 189, L: 239 }, title: 'Buy 3 & Save', subtitle: 'Best value — light up the whole home', badge: 'Best Value' },
 ] as const;
 
 export type BalconyBundleUnits = (typeof BALCONY_LIGHTS_BUNDLES)[number]['units'];
 
 export const balconyBundle = (units: BalconyBundleUnits) => BALCONY_LIGHTS_BUNDLES.find((b) => b.units === units)!;
 
+/** Bundle total for one size, e.g. balconyBundleTotal(2, 'L') === 179. */
+export const balconyBundleTotal = (units: BalconyBundleUnits, size: BalconySizeId) => balconyBundle(units).totals[size];
+
 /** Checkouts key for a size inside a bundle tier, e.g. balcony-lights-medium-x2. */
 export const balconyVariantKey = (size: BalconySizeId, units: BalconyBundleUnits) =>
-  `balcony-lights-${BALCONY_LIGHTS_SIZES.find((s) => s.id === size)!.slug}-x${units}`;
+  `balcony-lights-${balconySize(size).slug}-x${units}`;
 
-export const balconyUnitPrice = (units: BalconyBundleUnits) => balconyBundle(units).total / units;
+export const balconyUnitPrice = (units: BalconyBundleUnits, size: BalconySizeId) => balconyBundleTotal(units, size) / units;
 
 export const BALCONY_LIGHTS_CHECKOUT_KEYS = BALCONY_LIGHTS_BUNDLES.flatMap((b) =>
-  BALCONY_LIGHTS_SIZES.map((s) => ({ key: balconyVariantKey(s.id, b.units), size: s, units: b.units, unitPrice: balconyUnitPrice(b.units) })),
+  BALCONY_LIGHTS_SIZES.map((s) => ({ key: balconyVariantKey(s.id, b.units), size: s, units: b.units, unitPrice: balconyUnitPrice(b.units, s.id) })),
 );
 
 export function formatBalconyPrice(amount: number, currency: CurrencyCode) {
   return formatPrice(amount / currencies[BALCONY_LIGHTS_OFFER.currency].rate, currency);
 }
 
-export const balconyDiscountPercent = () => Math.floor((1 - BALCONY_LIGHTS_OFFER.price / BALCONY_LIGHTS_OFFER.compareAt) * 100);
-export const balconyBundleSaving = (units: BalconyBundleUnits) => BALCONY_LIGHTS_OFFER.price * units - balconyBundle(units).total;
+export const balconyDiscountPercent = (size: BalconySizeId = 'M') => {
+  const s = balconySize(size);
+  return Math.floor((1 - s.price / s.compareAt) * 100);
+};
+export const balconyBundleSaving = (units: BalconyBundleUnits, size: BalconySizeId = 'M') => balconySize(size).price * units - balconyBundleTotal(units, size);
 
 /** Checkout market for the visitor's geolocated country; falls back to the US only when the store does not sell there. */
 export function balconyCheckoutCountry(buyer: string | null | undefined, available: string[] = []) {

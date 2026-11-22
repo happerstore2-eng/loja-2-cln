@@ -4,8 +4,8 @@ import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
 import {
-  BALCONY_LIGHTS_BUNDLES, BALCONY_LIGHTS_OFFER, BALCONY_LIGHTS_SIZES, balconyBundle, balconyBundleSaving, balconyDiscountPercent,
-  balconyVariantKey, formatBalconyPrice, type BalconyBundleUnits, type BalconySizeId,
+  BALCONY_LIGHTS_BUNDLES, BALCONY_LIGHTS_OFFER, BALCONY_LIGHTS_SIZES, balconyBundle, balconyBundleSaving, balconyBundleTotal, balconyDiscountPercent,
+  balconySize, balconyUnitPrice, balconyVariantKey, formatBalconyPrice, type BalconyBundleUnits, type BalconySizeId,
 } from '@/lib/balconyLightsOffer';
 import { balconyVariantIds, createBalconyLightsCheckout } from '@/lib/balconyLightsCheckout';
 import { BALCONY_REVIEW_AVERAGE, BALCONY_REVIEW_TOTAL, BALCONY_REVIEWS } from '@/lib/balconyLightsReviews';
@@ -140,7 +140,7 @@ export default function BalconyLightsPage() {
   const bundle = balconyBundle(units);
   const price = money(OFFER.price);
   const compareAt = money(OFFER.compareAt);
-  const total = money(bundle.total);
+  const total = money(picked.reduce((sum, s) => sum + balconyUnitPrice(units, s), 0));
   const shipping = useLocalShippingLabel();
   const ready = Boolean(config.domain) && picked.every((s) => /^\d+$/.test((config.ids[balconyVariantKey(s, units)] || '').replace('gid://shopify/ProductVariant/', '')));
 
@@ -161,7 +161,7 @@ export default function BalconyLightsPage() {
     document.title = 'MerryLume™ Balcony Lights LED — Animated Christmas Display | Panthari';
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
-    meta?.setAttribute('content', 'App-controlled LED balcony curtain with 100+ animated Christmas designs. US$79 — buy 2 for US$149 or 3 for US$189.');
+    meta?.setAttribute('content', 'App-controlled LED balcony curtain with 100+ animated Christmas designs. Medium US$79 · Large US$99 — bundles from 2 for US$149.');
     return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, []);
 
@@ -225,15 +225,16 @@ export default function BalconyLightsPage() {
         <div className="mt-4 flex flex-wrap items-baseline gap-3" data-no-translate>
           <span className="text-xl text-muted-foreground line-through sm:text-2xl">{compareAt}</span>
           <span className="text-4xl font-semibold sm:text-5xl">{price}</span>
-          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{balconyDiscountPercent()}%</span>
+          <span className="rounded-full bg-sale px-2.5 py-1 text-[11px] font-bold uppercase text-sale-foreground">-{balconyDiscountPercent('M')}%</span>
         </div>
+        <p className="mt-1 text-xs text-muted-foreground">Medium (1.8M) · <span data-no-translate>{price}</span> — Large (2.1M) · <span data-no-translate>{money(balconySize('L').price)}</span></p>
         <p className="mt-1.5 flex items-center gap-1 text-[11px] text-muted-foreground"><Truck className="h-3 w-3" />{shipping}</p>
 
         <p className="mt-6 text-center text-xs font-bold uppercase tracking-[0.25em]">Bundle & Save</p>
         <div className="mt-3 space-y-3" role="radiogroup" aria-label="Bundle">
           {BALCONY_LIGHTS_BUNDLES.map((b) => {
             const selected = b.units === units;
-            const saving = balconyBundleSaving(b.units);
+            const saving = balconyBundleSaving(b.units, 'M');
             return <div key={b.units} className={`relative rounded-2xl border-2 p-4 transition-colors ${selected ? 'border-foreground bg-secondary' : 'border-border bg-background'}`}>
               {b.badge && <span className="absolute -top-3 right-4 rounded-full bg-foreground px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-background">{b.badge}</span>}
               <button type="button" role="radio" aria-checked={selected} onClick={() => setUnits(b.units)} className="flex w-full items-center gap-3 text-left">
@@ -242,9 +243,12 @@ export default function BalconyLightsPage() {
                   <span className="flex flex-wrap items-center gap-2"><span className="text-base font-bold">{b.title}</span>{saving > 0 && <span className="rounded-full bg-checkout-soft px-2 py-0.5 text-[10px] font-bold uppercase text-checkout-soft-foreground">Save <span data-no-translate>{money(saving)}</span></span>}</span>
                   <span className="block text-xs text-muted-foreground">{b.subtitle}</span>
                 </span>
-                <span className="text-right" data-no-translate>
-                  <span className="block text-lg font-bold">{money(b.total)}</span>
-                  {saving > 0 && <span className="block text-xs text-muted-foreground line-through">{money(OFFER.price * b.units)}</span>}
+                <span className="text-right text-xs" data-no-translate>
+                  {BALCONY_LIGHTS_SIZES.map((s) => <span key={s.id} className="block">
+                    <span className="text-muted-foreground">{s.id === 'M' ? 'Medium' : 'Large'} </span>
+                    <span className="text-base font-bold">{money(balconyBundleTotal(b.units, s.id))}</span>
+                    {saving > 0 && <span className="ml-1 text-muted-foreground line-through">{money(s.price * b.units)}</span>}
+                  </span>)}
                 </span>
               </button>
               {selected && <div className="mt-3 space-y-2 border-t border-border pt-3">
@@ -252,7 +256,9 @@ export default function BalconyLightsPage() {
                 {Array.from({ length: b.units }, (_, i) => <div key={i} className="flex items-center gap-2">
                   {b.units > 1 && <span className="w-6 shrink-0 text-xs font-semibold text-muted-foreground">#{i + 1}</span>}
                   <div className="grid flex-1 grid-cols-2 gap-2">
-                    {BALCONY_LIGHTS_SIZES.map((s) => <button key={s.id} type="button" aria-pressed={sizes[i] === s.id} onClick={() => setSize(i, s.id)} className={`rounded-full border px-3 py-2 text-xs font-semibold ${sizes[i] === s.id ? 'border-foreground bg-foreground text-background' : 'border-border bg-background'}`}>{s.label}</button>)}
+                    {BALCONY_LIGHTS_SIZES.map((s) => <button key={s.id} type="button" aria-pressed={sizes[i] === s.id} onClick={() => setSize(i, s.id)} className={`rounded-full border px-3 py-2 text-xs font-semibold ${sizes[i] === s.id ? 'border-foreground bg-foreground text-background' : 'border-border bg-background'}`}>
+                      {s.label} · <span data-no-translate>{money(balconyUnitPrice(b.units, s.id))}</span>
+                    </button>)}
                   </div>
                 </div>)}
               </div>}
@@ -354,7 +360,7 @@ export default function BalconyLightsPage() {
       <div className="mx-auto max-w-xl px-4 text-center">
         <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">Christmas Sale</p>
         <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">Light Up Your Christmas</h2>
-        <p className="mt-3 text-base opacity-80"><span className="line-through" data-no-translate>{compareAt}</span> <span data-no-translate>{price}</span> · 2 for <span data-no-translate>{money(balconyBundle(2).total)}</span> · 3 for <span data-no-translate>{money(balconyBundle(3).total)}</span></p>
+        <p className="mt-3 text-base opacity-80"><span className="line-through" data-no-translate>{compareAt}</span> <span data-no-translate>{price}</span> · Large <span data-no-translate>{money(balconySize('L').price)}</span> · 2 for <span data-no-translate>{money(balconyBundleTotal(2, 'M'))}</span> · 3 for <span data-no-translate>{money(balconyBundleTotal(3, 'M'))}</span></p>
         <ProductPurchaseButton onClick={() => document.getElementById('balcony-buy')?.scrollIntoView({ behavior: 'smooth' })} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] sm:w-auto sm:text-sm"><Sparkles className="h-4 w-4" />Choose Your Lights</ProductPurchaseButton>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] opacity-70"><Lock className="h-3 w-3" />Secure encrypted checkout</p>
       </div>

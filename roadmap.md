@@ -100,5 +100,5 @@
 - [ ] /ch-25-mini-uk (FARFETCH UK £149): cadastrar o ID real da variante em Checkouts no campo "CHANEL 25 Mini · FARFETCH UK + Earrings (£149)" — botão fica desativado até lá; a variante deve cobrar £149 no mercado UK.
 - [x] /ch-25-mini-uk: foto do kit (bolsa + brinco + caixa) como imagem principal, sem o corte aproximado, e preço comparativo removido só dessa página; seis testes passaram e o celular conferiu £149 sem valor riscado, /ch-25-mini e /ch-25 inalteradas.
 
-- [x] /balcony-lights: luzes de Natal para varanda US$79, combos 2 por US$149 e 3 por US$189, tamanhos Medium/Large, fotos e textos da outra loja do dono
-- [ ] /balcony-lights: cadastrar os 6 IDs reais (2 tamanhos x 3 combos) em Checkouts — depende do dono
+- [x] /balcony-lights: luzes de Natal para varanda, Medium US$79 e Large US$99; combos Medium 2x$149/3x$189 e Large 2x$179/3x$239; fotos e textos da outra loja do dono; 8 testes e conferência no celular
+- [ ] /balcony-lights: cadastrar os 6 IDs reais (2 tamanhos x 3 combos) em Checkouts — depende do dono; Large 3x sai a US$79,67/unidade (cobra $239,01) ou o combo vira $240

@@ -68,7 +68,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/ninja-cooker", label: "Ninja PossibleCooker + Free Knife Set (US$99)" },
   { path: "/rodent-repellent", label: "Rodent Repellent · Buy 1 Get 2 Free (US$39)" },
   { path: "/back-brace", label: "True Joint Back Brace (US$59, One Size)" },
-  { path: "/balcony-lights", label: "MerryLume Balcony Lights (US$79 · 2 for $149 · 3 for $189)" },
+  { path: "/balcony-lights", label: "MerryLume Balcony Lights (M US$79 · L US$99 · 2 for $149/$179 · 3 for $189/$239)" },
   { path: "/lv-nf-gm", label: "LV Neverfull GM" },
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },
