@@ -13,10 +13,11 @@ import avatar5 from "@/assets/trust-avatars/avatar-5.jpg";
 const TRUST_AVATARS = [avatar1, avatar3, avatar5];
 
 /** `translatable` lets the page-wide auto-translator localize this block (worldwide pages); default stays fixed English/Japanese. */
-function PurchaseBenefits({ trustLine, language = "en", translatable = false }: { trustLine?: string; language?: "en" | "ja"; translatable?: boolean }) {
+function PurchaseBenefits({ trustLine, language = "en", translatable = false, shippingCountry }: { trustLine?: string; language?: "en" | "ja"; translatable?: boolean; shippingCountry?: string }) {
   const japanese = language === "ja";
   const visitorLanguage = useLocaleStore((s) => s.language);
-  const country = useShippingCountryCode();
+  const detectedCountry = useShippingCountryCode();
+  const country = shippingCountry ?? detectedCountry;
   const [today, setToday] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setToday(new Date()), 60_000);
@@ -73,12 +74,13 @@ function PurchaseBenefits({ trustLine, language = "en", translatable = false }: 
 }
 
 /** Main product CTA shows benefits; secondary/sticky CTAs only pulse. */
-export function ProductPurchaseButton({ showBenefits = false, trustLine, benefitsLanguage, benefitsTranslatable, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; benefitsLanguage?: "en" | "ja"; benefitsTranslatable?: boolean; belowButton?: ReactNode }) {
+/** `shippingCountry` pins the "Local Shipping" label for fixed-market pages (e.g. "UK"). */
+export function ProductPurchaseButton({ showBenefits = false, trustLine, benefitsLanguage, benefitsTranslatable, shippingCountry, belowButton, className, ...props }: ButtonProps & { showBenefits?: boolean; trustLine?: string; benefitsLanguage?: "en" | "ja"; benefitsTranslatable?: boolean; shippingCountry?: string; belowButton?: ReactNode }) {
   return (
     <>
       <Button {...props} className={cn("product-purchase-cta h-auto whitespace-normal font-sans", className)} />
       {belowButton}
-      {showBenefits && <PurchaseBenefits trustLine={trustLine} language={benefitsLanguage} translatable={benefitsTranslatable} />}
+      {showBenefits && <PurchaseBenefits trustLine={trustLine} language={benefitsLanguage} translatable={benefitsTranslatable} shippingCountry={shippingCountry} />}
     </>
   );
 }

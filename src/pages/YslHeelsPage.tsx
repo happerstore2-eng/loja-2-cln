@@ -1,13 +1,20 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
-import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
-import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
-import { buildLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
-import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
+import { trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
+import { createYslHeelsUkCheckout } from "@/lib/yslHeelsUkCheckout";
+import {
+  YSL_HEELS_UK_COMPARE_GBP,
+  YSL_HEELS_UK_DEFAULT_SIZE,
+  YSL_HEELS_UK_PRICE_GBP,
+  YSL_HEELS_UK_SIZES,
+  YSL_HEELS_UK_STOCK_UNITS,
+  formatGbp,
+  yslHeelsUkVariantKey,
+} from "@/lib/yslHeelsUkOffer";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import ysl1 from "@/assets/ysl-heels/img-233.png.asset.json";
 import ysl2 from "@/assets/ysl-heels/img-236.png.asset.json";
@@ -19,8 +26,7 @@ import review3 from "@/assets/ysl-heels/reviews/rev-239.png.asset.json";
 import review4 from "@/assets/ysl-heels/reviews/rev-240.png.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
-const PRICE_USD = 190;
-const COMPARE_USD = 3900;
+const SHIPPING_LABEL = "Local Shipping · UK";
 
 const IMAGES = [ysl1.url, ysl2.url, ysl3.url, ysl4.url];
 
@@ -47,20 +53,10 @@ const REVIEWS = [
 ];
 
 
-const REGIONAL_PRICES: Partial<Record<CurrencyCode, number>> = {
-  CAD: 179, EUR: 119, AUD: 199, NZD: 199,
-};
-
-const formatLocalized = (amountUsd: number, code: CurrencyCode) => {
-  const info = currencies[code];
-  const converted = REGIONAL_PRICES[code] ? REGIONAL_PRICES[code]! * (amountUsd / PRICE_USD) : convertPrice(amountUsd, code);
-  return `${info.symbol}${converted.toFixed(info.decimals)}`;
-};
-
 const faqs = [
   { q: "What's included?", a: "The signature monogram heels, delivered in premium gift-ready packaging." },
-  { q: "What sizes are available?", a: "Heels are available in US 5–11. They fit true to size." },
-  { q: "How long does shipping take?", a: "Orders ship within 24 hours. Standard delivery in 5–7 business days with full tracking." },
+  { q: "What sizes are available?", a: "Heels are available in UK 3–8. They fit true to size." },
+  { q: "How long does shipping take?", a: "Orders ship locally within the UK within 24 hours, with full tracking." },
   { q: "What's your return policy?", a: "Free 30-day returns. If you're not in love, send them back for a full refund." },
   { q: "Are they comfortable?", a: "Yes — the adjustable ankle strap and balanced heel make them wearable for a full evening." },
 ];
@@ -78,16 +74,14 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const SIZES = ["US 5", "US 6", "US 7", "US 8", "US 9", "US 10", "US 11"];
 
 const YslHeelsPage = () => {
   const [active, setActive] = useState(0);
-  const [size, setSize] = useState("US 7");
+  const [size, setSize] = useState<string>(YSL_HEELS_UK_DEFAULT_SIZE);
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
-  const localeCurrency = useLocaleStore((s) => s.currency);
-  const localeCountry = useLocaleStore((s) => s.country);
-  const displayCurrency: CurrencyCode = localeCurrency;
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -102,20 +96,42 @@ const YslHeelsPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const compareLabel = formatLocalized(COMPARE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const priceLabel = formatGbp(YSL_HEELS_UK_PRICE_GBP);
+  const compareLabel = formatGbp(YSL_HEELS_UK_COMPARE_GBP);
 
   const handleBuy = async () => {
-    const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
-    const sizeKey = size.replace(/\s+/g, "");
-    const url = await buildLuxuryCheckoutUrl("ysl-heels", qty, displayCurrency, countryCode, sizeKey);
-    navigateSameTab(url);
+    if (redirecting) return;
+    setCheckoutError(null);
+    setRedirecting(true);
+    const value = YSL_HEELS_UK_PRICE_GBP * qty;
+    const contentId = yslHeelsUkVariantKey(size);
+    trackAddToCart({ value, currency: "GBP", contentName: "Signature Monogram Heels", contentId, quantity: qty });
+    trackInitiateCheckout({ value, currency: "GBP", numItems: qty, contentIds: [contentId] });
+    try {
+      navigateSameTab(await createYslHeelsUkCheckout(size, qty));
+    } catch (err) {
+      console.error(err);
+      setCheckoutError(err instanceof Error ? err.message : "We couldn't open checkout. Please try again.");
+      setRedirecting(false);
+    }
   };
+  const buyLabel = redirecting ? "Redirecting to checkout" : "Secure Checkout";
+
+  const stockNotice = (
+    <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
+      <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
+        <span className="relative flex h-2.5 w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+        </span>
+        Limited Stock — Only {YSL_HEELS_UK_STOCK_UNITS} Units In Stock
+      </div>
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <MaisonHeader />
+    <div className="min-h-screen bg-background text-foreground" data-no-translate>
+      <MaisonHeader hideTopBar />
 
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
@@ -158,7 +174,7 @@ const YslHeelsPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> <LocalShippingLabel />
+            <Truck className="w-3 h-3" /> {SHIPPING_LABEL}
           </p>
 
           <div className="mt-6">
@@ -166,11 +182,11 @@ const YslHeelsPage = () => {
               <span className="text-xs uppercase tracking-wider font-semibold">Size</span>
               <span className="text-[10px] text-muted-foreground">{size}</span>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-              {SIZES.map((s) => (
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {YSL_HEELS_UK_SIZES.map((s) => (
                 <button key={s} onClick={() => setSize(s)}
                   className={`py-2.5 rounded-lg text-xs font-semibold border transition ${size === s ? "bg-foreground text-background border-foreground" : "bg-background border-border hover:border-foreground"}`}>
-                  {s.replace("US ", "")}
+                  {s}
                 </button>
               ))}
             </div>
@@ -185,12 +201,16 @@ const YslHeelsPage = () => {
             </div>
           </div>
 
-          <ProductPurchaseButton showBenefits
+          <div className="mt-5">{stockNotice}</div>
+
+          <ProductPurchaseButton showBenefits shippingCountry="UK"
             onClick={handleBuy}
-            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            disabled={redirecting}
+            className=" disabled:opacity-70 mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Secure Checkout
+            <Lock className="w-4 h-4" /> {buyLabel}
           </ProductPurchaseButton>
+          {checkoutError && <p className="mt-2 text-center text-xs text-destructive">{checkoutError}</p>}
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
@@ -200,7 +220,7 @@ const YslHeelsPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
+              <p className="text-[10px] uppercase tracking-wider">{SHIPPING_LABEL}</p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
@@ -217,15 +237,7 @@ const YslHeelsPage = () => {
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
-            <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-              </span>
-              Limited Stock — Selling Fast
-            </div>
-          </div>
+          <div className="mt-2">{stockNotice}</div>
 
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">The Detail</p>
           <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.1]">Elegant design. Timeless impact.</h3>
@@ -306,7 +318,7 @@ const YslHeelsPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: `Free ${SHIPPING_LABEL}`, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
           ].map((b, i) => (
@@ -333,7 +345,7 @@ const YslHeelsPage = () => {
             onClick={handleBuy}
             className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> Secure Checkout
+            <Lock className="w-4 h-4" /> {buyLabel}
           </ProductPurchaseButton>
         </div>
       </section>
@@ -349,7 +361,7 @@ const YslHeelsPage = () => {
               onClick={handleBuy}
               className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Secure Checkout
+              <Lock className="w-4 h-4" /> {buyLabel}
             </ProductPurchaseButton>
           </div>
         </div>

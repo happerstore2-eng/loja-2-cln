@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { YSL_HEELS_UK_CHECKOUT_KEYS } from "@/lib/yslHeelsUkOffer";
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -183,7 +184,7 @@ export default function AdminCheckoutsPage() {
   const YSL_SIZES = ['US5', 'US6', 'US7', 'US8', 'US9', 'US10', 'US11'];
   const YSL_SIZE_KEYS = [
     ...YSL_SIZES.map((s) => ({ key: `ysl-heels-bag:${s}`, label: `YSL Heels + Bag · ${s}` })),
-    ...YSL_SIZES.map((s) => ({ key: `ysl-heels:${s}`, label: `YSL Heels (só sapato) · ${s}` })),
+    ...YSL_HEELS_UK_CHECKOUT_KEYS,
   ];
   // Bolsas estáticas já têm chave própria (ex.: `lv-neverfull-gm`). Ao cadastrá-las
   // em admin_products elas voltavam como `admin:lv-neverfull-gm`, duplicando o campo.
