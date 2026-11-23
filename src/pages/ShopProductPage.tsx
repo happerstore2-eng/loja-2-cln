@@ -15,6 +15,11 @@ import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { bagStatFor, formatCount, stockWarningFor } from "@/lib/bagStats";
+import { trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
+import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { navigateSameTab } from "@/lib/navigateSameTab";
+import { useLocaleStore } from "@/stores/localeStore";
+import { isDirectCheckoutHandle } from "@/lib/directCheckoutProducts";
 
 const REVIEW_TEXTS = [
   "Impeccable quality — exceeded my expectations.",
@@ -65,6 +70,9 @@ export default function ShopProductPage() {
   const [showStickyCta, setShowStickyCta] = useState(false);
 
   const addItem = useLuxuryCart((s) => s.addItem);
+  const detectLocale = useLocaleStore((s) => s.detectLocale);
+  const [checkingOut, setCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
 
@@ -134,7 +142,31 @@ export default function ShopProductPage() {
   const compareLabel =
     product.compare_at && product.compare_at > product.price ? fmt(product.compare_at) : null;
 
-  const handleBuy = () => {
+  const directCheckout = isDirectCheckoutHandle(product.handle);
+  const buyLabel = (fallback: string) =>
+    directCheckout ? (checkingOut ? "Opening Checkout…" : "Secure Checkout") : fallback;
+
+  const handleBuy = async () => {
+    if (directCheckout) {
+      if (checkingOut) return;
+      setCheckoutError(null);
+      setCheckingOut(true);
+      trackAddToCart({ value: product.price * qty, currency, contentName: product.title, contentId: product.handle, quantity: qty });
+      trackInitiateCheckout({ value: product.price * qty, currency, numItems: qty, contentIds: [product.handle] });
+      try {
+        // Wait for country detection so the checkout opens in the visitor's market.
+        await detectLocale();
+        const locale = useLocaleStore.getState();
+        const url = await buildConfiguredLuxuryCheckoutUrl(product.handle, qty, locale.currency, locale.country);
+        if (!url) throw new Error("Product variant is not configured in the active checkout");
+        navigateSameTab(url);
+      } catch (err) {
+        console.error(err);
+        setCheckoutError("We couldn't open checkout. Please try again.");
+        setCheckingOut(false);
+      }
+      return;
+    }
     for (let i = 0; i < qty; i++) {
       addItem({
         key: `admin:${product.handle}`,
@@ -228,8 +260,9 @@ export default function ShopProductPage() {
             onClick={handleBuy}
             className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> ADD TO CART
+            <Lock className="w-4 h-4" /> {buyLabel("ADD TO CART")}
           </ProductPurchaseButton>
+          {checkoutError && <p className="mt-2 text-center text-xs text-destructive">{checkoutError}</p>}
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
@@ -346,7 +379,7 @@ export default function ShopProductPage() {
             onClick={handleBuy}
             className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> SECURE CHECKOUT
+            <Lock className="w-4 h-4" /> {buyLabel("SECURE CHECKOUT")}
           </ProductPurchaseButton>
         </div>
       </section>
@@ -362,7 +395,7 @@ export default function ShopProductPage() {
               onClick={handleBuy}
               className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Add to Cart
+              <Lock className="w-4 h-4" /> {buyLabel("Add to Cart")}
             </ProductPurchaseButton>
           </div>
         </div>
