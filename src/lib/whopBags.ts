@@ -212,7 +212,7 @@ export const WHOP_BAGS: WhopBag[] = [
       "Lined interior with card slots",
       "Compact 20 cm format",
     ],
-    price: 300,
+    price: 155,
     compare: 349,
     images: [tabbyMain.url, tabbySide.url, tabbyInterior.url, tabbyDetail.url],
     planId: "plan_9a9lUyNCjDzwf",

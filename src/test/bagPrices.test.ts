@@ -7,7 +7,7 @@ describe('one-time handbag price increase', () => {
   it('adds exactly 120 USD to all non-Chanel bags', () => {
     const previous: Record<string, number> = {
       'lv-neverfull-gm': 210, 'lv-neverfull-noir': 280, 'lv-boulogne': 190,
-      'coach-tabby': 180, 'coach-tabby-26-brown': 220, 'ysl-heels-bag': 289,
+      'coach-tabby-26-brown': 220, 'ysl-heels-bag': 289,
       'medium-le-city-bag-in-black-balenciaga': 340,
       'celine-classique-triomphe-bag-in-natural-calfskin-leather': 290,
       'gucci-dionysus-super-mini-supreme-bag': 210, 'gucci-ophidia-mini-bag': 240,
@@ -43,5 +43,12 @@ describe('one-time handbag price increase', () => {
 describe('Alma BB owner price', () => {
   it('sells for US$220', () => {
     expect(WHOP_BAGS.find(b => b.catalogKey === 'louis-vuitton-alma-bb-bag')?.price).toBe(220);
+  });
+});
+describe('Coach Tabby 20 owner price', () => {
+  it('sells for US$155 on every listing that uses its checkout', () => {
+    expect(WHOP_BAGS.find(b => b.catalogKey === 'coach-tabby')?.price).toBe(155);
+    expect(LUXURY_BAGS.find(b => b.key === 'coach-tabby-20')?.price).toBe(155);
+    expect(WHITE_BAGS.filter(b => b.checkoutKey === 'coach-tabby-20').map(b => b.price)).toEqual([155]);
   });
 });

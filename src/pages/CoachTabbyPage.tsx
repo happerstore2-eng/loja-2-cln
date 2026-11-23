@@ -1,5 +1,6 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -7,9 +8,10 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
+import { buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
+import { navigateSameTab } from "@/lib/navigateSameTab";
+import { stockWarningFor } from "@/lib/bagStats";
 import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
-import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS } from "@/lib/luxuryBagsCatalog";
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import bagMain from "@/assets/coach-tabby/bag-main-grey.jpg";
 import bagSide from "@/assets/coach-tabby/bag-2-uploaded.png";
@@ -31,12 +33,13 @@ const REVIEWS = [
 ];
 
 
-const PRICE_USD = 300;
+export const COACH_TABBY_20_PRICE_USD = 155;
+const PRICE_USD = COACH_TABBY_20_PRICE_USD;
 
 
 const TEXT_REVIEWS = [
   { name: "Victoria H.", time: "1 day ago", text: "Buttery pebbled leather, sturdy stitching, and that iconic C hardware. It looks and feels like a bag twice the price." },
-  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at $180 but it exceeded every expectation. The proportions are perfect." },
+  { name: "Natalie B.", time: "3 days ago", text: "I was skeptical at this price but it exceeded every expectation. The proportions are perfect." },
   { name: "Grace M.", time: "4 days ago", text: "Structured but soft, small but roomy. It has become my go-to shoulder bag for work and after." },
   { name: "Lily F.", time: "6 days ago", text: "The brown/taupe color is so wearable. Neutral but warm. Compliments all day long." },
   { name: "Hannah O.", time: "1 week ago", text: "Best bag purchase this year. The C closure gives that unmistakable Coach silhouette." },
@@ -89,7 +92,9 @@ const CoachTabbyPage = () => {
   const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const localeCurrency = useLocaleStore((s) => s.currency);
+  const localeCountry = useLocaleStore((s) => s.country);
   const useLocalized = CHECKOUT_CURRENCIES.includes(localeCurrency);
   const displayCurrency: CurrencyCode = localeCurrency;
 
@@ -106,18 +111,27 @@ const CoachTabbyPage = () => {
   const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
   const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
 
-  const addToLuxuryCart = useLuxuryCart((s) => s.addItem);
-  const handleBuy = () => {
-    const bag = LUXURY_BAGS.find((b) => b.key === 'coach-tabby-20');
-    if (!bag) return;
-    for (let i = 0; i < qty; i++) {
-      addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+  // Direct checkout (no cart), same tab, visitor's country — like CH-25.
+  const handleBuy = async () => {
+    if (redirecting) return;
+    setRedirecting(true);
+    try {
+      const url = await buildLuxuryMultiCheckoutUrl(
+        [{ key: 'coach-tabby-20', qty }],
+        useLocalized ? localeCurrency : undefined,
+        localeCountry ?? undefined,
+      );
+      navigateSameTab(url);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Unable to open checkout. Please try again.');
+    } finally {
+      setRedirecting(false);
     }
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <MaisonHeader />
+      <MaisonHeader topBarMessage="Stock Change · Free Local Shipping" />
 
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
@@ -171,13 +185,14 @@ const CoachTabbyPage = () => {
 
           <ProductPurchaseButton showBenefits
             onClick={handleBuy}
-            className=" mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+            disabled={redirecting}
+            className=" disabled:opacity-70 mt-5 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> ADD TO CART
+            <Lock className="w-4 h-4" /> {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
           </ProductPurchaseButton>
 
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] text-muted-foreground">
-            <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
+            <Lock className="w-3 h-3" /> Encrypted payment · SSL protected
           </div>
           <TrustpilotStrip />
 
@@ -191,21 +206,31 @@ const CoachTabbyPage = () => {
 
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Season Sale · Limited Units</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Collection Change Sale · Stock Clearance Price</p>
           <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
             <div className="flex items-center justify-center gap-2 text-red-600 text-xs font-bold uppercase tracking-wider">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Only 6 Units In Stock
+              {stockWarningFor("coach-tabby-20") ?? "Limited Stock — Selling Fast"}
             </div>
           </div>
 
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Season Promotion</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Collection Change Promotion</p>
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            The final units of the Tabby Shoulder 20 in brown are being offered at a special promotional price. Availability is limited and this offer ends once inventory is sold out.
+            To make room for our upcoming collection, the final units of the Tabby Shoulder 20 in brown are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
           </p>
+        </div>
+      </section>
+
+      <section className="container mx-auto px-4 lg:px-8 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+          {IMAGES.map((src, i) => (
+            <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
+              <img src={src} alt="" loading="lazy" className="w-full h-full object-contain p-1" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -311,9 +336,10 @@ const CoachTabbyPage = () => {
           <p className="mt-3 text-base sm:text-lg opacity-80">Adjustable crossbody strap included with every order.</p>
           <ProductPurchaseButton
             onClick={handleBuy}
-            className=" mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
+            disabled={redirecting}
+            className=" disabled:opacity-70 mt-6 w-full sm:w-auto px-8 py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold hover:opacity-90 transition inline-flex items-center justify-center gap-2"
           >
-            <Lock className="w-4 h-4" /> SECURE CHECKOUT
+            <Lock className="w-4 h-4" /> {redirecting ? "Redirecting to checkout" : "Secure Checkout"}
           </ProductPurchaseButton>
           <div className="flex items-center justify-center gap-1.5 mt-3 text-[11px] opacity-70">
             <Lock className="w-3 h-3" /> Secure encrypted checkout
@@ -330,9 +356,10 @@ const CoachTabbyPage = () => {
             </div>
             <ProductPurchaseButton
               onClick={handleBuy}
-              className=" flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
+              disabled={redirecting}
+              className=" disabled:opacity-70 flex-1 sm:flex-none py-3 px-6 rounded-full uppercase tracking-[0.2em] text-xs font-semibold transition flex items-center justify-center gap-2"
             >
-              <Lock className="w-4 h-4" /> Add to Cart
+              <Lock className="w-4 h-4" /> {redirecting ? "Redirecting" : "Secure Checkout"}
             </ProductPurchaseButton>
           </div>
         </div>

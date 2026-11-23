@@ -98,7 +98,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "soft-shoulder-bag",
     name: "The Soft Shoulder Bag",
     tagline: "Relaxed shape",
-    price: 300,
+    price: 155,
     compare: 349,
     images: [bagDetail, bagMain, lifestyle, lifestyleStreet],
     description:

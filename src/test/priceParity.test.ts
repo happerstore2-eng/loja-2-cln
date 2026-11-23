@@ -57,7 +57,7 @@ const CATALOG_USD = [
   { key: 'lv-neverfull-gm', usd: 330 },
   { key: 'lv-neverfull-mm', usd: 400 },
   { key: 'lv-boulogne', usd: 310 },
-  { key: 'coach-tabby-20', usd: 300 },
+  { key: 'coach-tabby-20', usd: 155 },
 ];
 
 // Network is stubbed so the plain FX reference is the static fallback table
