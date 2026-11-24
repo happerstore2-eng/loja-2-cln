@@ -6,9 +6,13 @@ export const CHANEL_25_COMPARE_USD = 6900;
 
 /**
  * Product-specific fixed market prices that bypass currency conversion.
- * Currently none: the owner asked the Chanel 25 Mini to follow the dollar in every market.
+ * The Chanel 25 Mini follows the dollar in every market (no entry here).
  */
-const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {};
+export const ALMA_BB_UK_PRICE_GBP = 189;
+
+const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {
+  'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_UK_PRICE_GBP },
+};
 
 export function fixedProductMarketPrice(key: string | null | undefined, currency: CurrencyCode): number | null {
   const normalized = key?.replace(/^admin:/, '');

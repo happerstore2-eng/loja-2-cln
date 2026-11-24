@@ -26,3 +26,15 @@ describe('Chanel 25 Mini market prices follow the dollar', () => {
     expect(productMarketAmount('chanel-25-mini-kit', 249, 'GBP', 2)).toBeCloseTo(convertPrice(249, 'GBP') * 2, 6);
   });
 });
+
+describe('Alma BB UK price', () => {
+  it('is fixed at 189 GBP in the UK', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(189);
+    expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(189);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 220, 'GBP', 2)).toBe(378);
+  });
+
+  it('keeps 220 USD in the US', () => {
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 220, 'USD')).toBe(220);
+  });
+});
