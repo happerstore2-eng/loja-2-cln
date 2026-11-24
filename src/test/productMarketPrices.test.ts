@@ -38,3 +38,15 @@ describe('Alma BB UK price', () => {
     expect(productMarketAmount('louis-vuitton-alma-bb-bag', 220, 'USD')).toBe(220);
   });
 });
+
+describe('Coach Tabby 20 UK price', () => {
+  it('is fixed at 179 GBP in the UK', () => {
+    expect(fixedProductMarketPrice('coach-tabby-20', 'GBP')).toBe(179);
+    expect(fixedProductMarketPrice('admin:coach-tabby-20', 'GBP')).toBe(179);
+    expect(productMarketAmount('coach-tabby-20', 155, 'GBP', 2)).toBe(358);
+  });
+
+  it('keeps 155 USD in the US', () => {
+    expect(productMarketAmount('coach-tabby-20', 155, 'USD')).toBe(155);
+  });
+});

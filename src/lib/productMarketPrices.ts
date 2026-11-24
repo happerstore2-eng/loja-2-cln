@@ -9,9 +9,11 @@ export const CHANEL_25_COMPARE_USD = 6900;
  * The Chanel 25 Mini follows the dollar in every market (no entry here).
  */
 export const ALMA_BB_UK_PRICE_GBP = 189;
+export const COACH_TABBY_20_UK_PRICE_GBP = 179;
 
 const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {
   'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_UK_PRICE_GBP },
+  'coach-tabby-20': { GBP: COACH_TABBY_20_UK_PRICE_GBP },
 };
 
 export function fixedProductMarketPrice(key: string | null | undefined, currency: CurrencyCode): number | null {
