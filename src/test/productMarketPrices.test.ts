@@ -27,15 +27,25 @@ describe('Chanel 25 Mini market prices follow the dollar', () => {
   });
 });
 
-describe('Alma BB UK price', () => {
-  it('is fixed at 189 GBP in the UK', () => {
-    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(189);
-    expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(189);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 220, 'GBP', 2)).toBe(378);
+describe('Alma BB fixed market prices', () => {
+  it('is fixed at 188 GBP in the UK', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(188);
+    expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(188);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'GBP', 2)).toBe(376);
   });
 
-  it('keeps 220 USD in the US', () => {
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 220, 'USD')).toBe(220);
+  it('is fixed at 351 CAD in Canada', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'CAD')).toBe(351);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'CAD', 2)).toBe(702);
+  });
+
+  it('is fixed at 372 AUD in Australia', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'AUD')).toBe(372);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'AUD', 2)).toBe(744);
+  });
+
+  it('keeps 242 USD in the US', () => {
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'USD')).toBe(242);
   });
 });
 

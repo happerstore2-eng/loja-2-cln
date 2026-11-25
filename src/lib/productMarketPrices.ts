@@ -8,11 +8,13 @@ export const CHANEL_25_COMPARE_USD = 6900;
  * Product-specific fixed market prices that bypass currency conversion.
  * The Chanel 25 Mini follows the dollar in every market (no entry here).
  */
-export const ALMA_BB_UK_PRICE_GBP = 189;
+export const ALMA_BB_UK_PRICE_GBP = 188;
+export const ALMA_BB_CA_PRICE_CAD = 351;
+export const ALMA_BB_AU_PRICE_AUD = 372;
 export const COACH_TABBY_20_UK_PRICE_GBP = 179;
 
 const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {
-  'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_UK_PRICE_GBP },
+  'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_UK_PRICE_GBP, CAD: ALMA_BB_CA_PRICE_CAD, AUD: ALMA_BB_AU_PRICE_AUD },
   'coach-tabby-20': { GBP: COACH_TABBY_20_UK_PRICE_GBP },
 };
 
