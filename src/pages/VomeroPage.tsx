@@ -150,11 +150,6 @@ const VomeroPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-
-      <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Local Shipping · 30-Day Returns
-      </div>
-
       <Header />
 
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">

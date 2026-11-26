@@ -207,7 +207,6 @@ const NikeMind001AllPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <AnnouncementBar />
       <MindHeader />
 
 

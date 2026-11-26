@@ -12,11 +12,6 @@ export const CHANEL_JAPAN_LINKS = [
 
 export function ChanelJapanHeader() {
   return <header className="bg-foreground text-background">
-    <div className="overflow-hidden h-9 bg-campaign-accent text-campaign-accent-foreground text-xs">
-      <div className="campaign-marquee flex h-full items-center whitespace-nowrap">
-        {[0, 1].map(group => <div key={group} aria-hidden={group === 1} className="flex shrink-0">{[0, 1, 2, 3].map(i => <span key={i} className="px-6">✦ コレクション入れ替え · 日本国内送料無料</span>)}</div>)}
-      </div>
-    </div>
     <div className="flex h-16 items-center justify-center"><Link to="/ch-25-jp" aria-label="商品ページ"><img src={logo} alt="Panthari" className="h-10 w-auto" /></Link></div>
   </header>;
 }

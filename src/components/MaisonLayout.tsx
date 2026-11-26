@@ -100,7 +100,6 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
   if (hideNav) {
     return (
       <header className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} relative z-40`}>
-        {!hideTopBar && <TopBar message={topBarMessage} />}
         <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
           <img src={logoSrc ?? (dark ? logoWhite : logoBlack)} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
         </div>
@@ -110,7 +109,6 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
 
   return (
     <header onClickCapture={guard} className={`${dark ? "bg-black text-white border-b border-white/10" : "bg-white text-black border-b border-black/5"} relative z-40`}>
-      {!hideTopBar && <TopBar message={topBarMessage} />}
       <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

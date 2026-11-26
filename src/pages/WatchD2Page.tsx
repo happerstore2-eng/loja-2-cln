@@ -144,24 +144,6 @@ const WatchD2Page = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="relative z-40">
-      <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 py-2.5 overflow-hidden">
-        <div className="campaign-marquee flex text-xs font-semibold uppercase whitespace-nowrap">
-          {[0, 1].map((half) => (
-            <div key={half} aria-hidden={half === 1} className="flex shrink-0 items-center">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className="flex items-center gap-6 px-3">
-                  <span>Limited Stock</span>
-                  <span className="opacity-40">•</span>
-                  <span className="inline-flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
-                  <span className="opacity-40">•</span>
-                  <span>Get alerted before it happens</span>
-                  <span className="opacity-40">•</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
       <header className="bg-header text-header-foreground">
         <div className="container mx-auto px-4 py-4 flex items-center justify-center">
           <a href="/" aria-label="Panthari home">

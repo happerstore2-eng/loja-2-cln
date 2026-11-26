@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Menu, RotateCcw, ShieldCheck, Truck, X, Award } from 'lucide-react';
-import { TopBar } from '@/components/MaisonLayout';
 import logoWhite from '@/assets/logo-white.png';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 
@@ -13,7 +12,6 @@ const PAYMENTS = ['VISA', 'Mastercard', 'AMEX', 'Apple Pay', 'G Pay'];
 export function EilikHeader({ message }: { message: string }) {
   const [open, setOpen] = useState(false);
   return <header className="relative z-40 border-b border-background/10 bg-foreground text-background">
-    <TopBar message={message} />
     <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
       <button type="button" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="hover:opacity-70">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       <img src={logoWhite} alt="Panthari" className="absolute left-1/2 h-10 w-auto -translate-x-1/2 object-contain" />

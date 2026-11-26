@@ -78,7 +78,7 @@ const ProductPage = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
-        <AnnouncementBar /><Header />
+        <Header />
         <div className="flex justify-center py-32"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
         <Footer />
       </div>
@@ -88,7 +88,7 @@ const ProductPage = () => {
   if (!product) {
     return (
       <div className="min-h-screen bg-background">
-        <AnnouncementBar /><Header />
+        <Header />
         <div className="container mx-auto px-4 py-32 text-center">
           <p className="text-lg text-muted-foreground">Product not found</p>
           <Link to="/" className="btn-primary inline-block mt-6">Back to Shop</Link>
@@ -116,7 +116,6 @@ const ProductPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <Header />
       <main>
         <div className="container mx-auto px-4 lg:px-8 py-8 lg:py-16">

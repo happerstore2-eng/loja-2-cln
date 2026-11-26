@@ -179,9 +179,6 @@ const RevyvePage = () => {
     <div className="min-h-screen bg-background text-foreground">
       <style>{`@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}`}</style>
 
-      <div className="bg-foreground text-background text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] uppercase">
-        Free Shipping · 30-Day Guarantee · Limited Stock
-      </div>
       <Header hideHomeLink />
 
       {/* Hero removed per request */}

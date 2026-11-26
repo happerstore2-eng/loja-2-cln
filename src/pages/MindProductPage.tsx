@@ -41,7 +41,6 @@ const MindProductPage = () => {
   if (!product) {
     return (
       <div className="min-h-screen bg-background">
-        <AnnouncementBar />
         <MindHeader />
         <main className="max-w-2xl mx-auto px-4 py-24 text-center">
           <h1 className="text-2xl font-extrabold mb-3">Colorway not found</h1>
@@ -78,7 +77,6 @@ const MindProductPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <MindHeader />
 
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8 py-6 lg:py-10">

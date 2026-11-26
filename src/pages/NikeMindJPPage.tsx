@@ -93,7 +93,6 @@ const NikeMindJPPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBarJP />
       <HeaderJP />
       <main className="max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Hero Header — no banner */}

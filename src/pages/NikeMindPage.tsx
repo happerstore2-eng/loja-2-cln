@@ -113,7 +113,6 @@ const NikeMindPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <MindHeader />
       <main className="max-w-[1280px] mx-auto px-3 sm:px-4 lg:px-8 pt-5 sm:pt-8">
         {/* Section heading */}

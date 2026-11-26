@@ -23,7 +23,6 @@ const MindHomePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <MindHeader />
 
       <main>

@@ -141,7 +141,6 @@ const QimGoJPPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBarJP />
       <HeaderJP />
 
       <main>

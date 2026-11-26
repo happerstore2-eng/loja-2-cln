@@ -129,13 +129,6 @@ const JblBoomboxPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="relative z-40">
-      <div className="bg-campaign text-campaign-foreground border-b border-campaign-foreground/20 px-4 py-2.5">
-        <div className="container mx-auto flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] sm:text-xs font-semibold uppercase text-center">
-          <span>Limited Stock</span>
-          <span aria-hidden="true" className="hidden sm:inline opacity-40">|</span>
-          <span className="inline-flex items-center justify-center gap-1.5"><Truck className="w-3.5 h-3.5 shrink-0" />{shippingLabel}</span>
-        </div>
-      </div>
       <header className="bg-header text-header-foreground">
         <div className="container mx-auto px-4 py-4 flex items-center justify-center">
           <a href="/" aria-label="Panthari home">

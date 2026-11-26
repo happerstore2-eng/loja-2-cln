@@ -24,7 +24,6 @@ const CollectionPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <AnnouncementBar />
       <Header />
       <main className="pt-4">
         {isNikeMind ? (
