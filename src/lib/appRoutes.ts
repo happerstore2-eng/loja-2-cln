@@ -6,7 +6,14 @@
  * When you add a new page, add it here and it will automatically appear
  * in the pixel dashboard at /admin-pixels.
  */
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
+import ShopProductPage from "@/pages/ShopProductPage.tsx";
+const AlmaBbTtk1 = () => createElement(ShopProductPage, { handle: "lv-bb-ttk-1" });
+const AlmaBbTtk2 = () => createElement(ShopProductPage, { handle: "lv-bb-ttk-2" });
+const AlmaBbTtk3 = () => createElement(ShopProductPage, { handle: "lv-bb-ttk-3" });
+const AlmaBbTtk4 = () => createElement(ShopProductPage, { handle: "lv-bb-ttk-4" });
+const AlmaBbTtk5 = () => createElement(ShopProductPage, { handle: "lv-bb-ttk-5" });
+
 import Index from "@/pages/Index.tsx";
 import HomeLegacyPage from "@/pages/HomeLegacyPage.tsx";
 import ProductPage from "@/pages/ProductPage.tsx";
@@ -159,6 +166,12 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/lv-nf-nr": LvNeverfullNoirPage,
   "/lv-blg": LvBoulognePage,
   "/co-tb-20": CoachTabbyPage,
+  "/lv-bb-ttk-1": AlmaBbTtk1,
+  "/lv-bb-ttk-2": AlmaBbTtk2,
+  "/lv-bb-ttk-3": AlmaBbTtk3,
+  "/lv-bb-ttk-4": AlmaBbTtk4,
+  "/lv-bb-ttk-5": AlmaBbTtk5,
+
   "/chanel-sneakers": ChanelSneakersPage,
   "/vomero": VomeroPage,
   "/vomero-co": VomeroColPage,

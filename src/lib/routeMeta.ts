@@ -73,6 +73,12 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/lv-nf-nr", label: "LV Neverfull MM Noir" },
   { path: "/lv-blg", label: "LV Monogram Boulogne" },
   { path: "/co-tb-20", label: "Coach Tabby Shoulder 20" },
+  { path: "/lv-bb-ttk-1", label: "LV Alma BB · TTK 1" },
+  { path: "/lv-bb-ttk-2", label: "LV Alma BB · TTK 2" },
+  { path: "/lv-bb-ttk-3", label: "LV Alma BB · TTK 3" },
+  { path: "/lv-bb-ttk-4", label: "LV Alma BB · TTK 4" },
+  { path: "/lv-bb-ttk-5", label: "LV Alma BB · TTK 5" },
+
   { path: "/chanel-sneakers", label: "Chanel Sneakers" },
   { path: "/vomero", label: "Vomero" },
   { path: "/vomero-co", label: "Vomero CO" },

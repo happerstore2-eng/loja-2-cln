@@ -19,6 +19,7 @@ import { trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
+import { ALMA_BB_TTK_HANDLES } from "@/lib/productMarketPrices";
 import { isDirectCheckoutHandle } from "@/lib/directCheckoutProducts";
 import { ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
 import { AlmaBbTestimonials } from "@/components/AlmaBbTestimonials";
@@ -63,8 +64,9 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-export default function ShopProductPage() {
-  const { handle } = useParams<{ handle: string }>();
+export default function ShopProductPage({ handle: fixedHandle }: { handle?: string } = {}) {
+  const params = useParams<{ handle: string }>();
+  const handle = fixedHandle ?? params.handle;
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [loading, setLoading] = useState(true);
   const [active, setActive] = useState(0);
@@ -309,7 +311,7 @@ export default function ShopProductPage() {
         </div>
       </section>
 
-      {product.handle === ALMA_BB_REVIEW_KEY ? <AlmaBbTestimonials /> : hasReviewPhotos && (
+      {(product.handle === ALMA_BB_REVIEW_KEY || ALMA_BB_TTK_HANDLES.includes(product.handle)) ? <AlmaBbTestimonials /> : hasReviewPhotos && (
         <section className="bg-secondary/40 py-12 lg:py-20">
           <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
             <div className="text-center">

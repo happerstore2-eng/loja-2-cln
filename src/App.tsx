@@ -252,6 +252,12 @@ const AppContent = () => {
         <Route path="/lv-nf-nr" element={<LvNeverfullNoirPage />} />
         <Route path="/lv-blg" element={<LvBoulognePage />} />
         <Route path="/co-tb-20" element={<CoachTabbyPage />} />
+        <Route path="/lv-bb-ttk-1" element={<ShopProductPage handle="lv-bb-ttk-1" />} />
+        <Route path="/lv-bb-ttk-2" element={<ShopProductPage handle="lv-bb-ttk-2" />} />
+        <Route path="/lv-bb-ttk-3" element={<ShopProductPage handle="lv-bb-ttk-3" />} />
+        <Route path="/lv-bb-ttk-4" element={<ShopProductPage handle="lv-bb-ttk-4" />} />
+        <Route path="/lv-bb-ttk-5" element={<ShopProductPage handle="lv-bb-ttk-5" />} />
+
         <Route path="/dy-whop" element={<DysonToothbrushPage />} />
         <Route path="/revyve" element={<RevyvePage />} />
         <Route path="/refund-request" element={<RefundRequestPage />} />
