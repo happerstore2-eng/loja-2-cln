@@ -53,7 +53,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/ch-25-jp/contact", label: "CH-25 Japão · お問い合わせ" },
   { path: "/ch-25-g", label: "Chanel 25 Mini · G (Black + Gift)" },
   { path: "/ch-25-de", label: "Chanel 25 Mini · DE (Alemão)" },
-  { path: "/ch-25-uk", label: "Chanel 25 Mini · UK (Inglês · €249)" },
+  { path: "/ch-25-uk", label: "Chanel 25 Mini · UK (Inglês · €349)" },
   { path: "/ch-25-wht", label: "Chanel 25 Mini · White" },
   { path: "/ch-25-slv", label: "Chanel 25 Mini · Silver" },
   { path: "/ch-25-brg", label: "Chanel 25 Mini · Burgundy" },

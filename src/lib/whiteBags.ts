@@ -30,7 +30,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "everyday-bag-black",
     name: "The Everyday Bag · Black",
     tagline: "The quiet classic",
-    price: 249,
+    price: 349,
     compare: 690,
     images: [bagBlack, bagDetail, lifestyle, heroEditorial],
     description:
@@ -47,7 +47,7 @@ export const WHITE_BAGS: WhiteBag[] = [
     slug: "everyday-bag-ivory",
     name: "The Everyday Bag · Ivory",
     tagline: "Soft neutral",
-    price: 249,
+    price: 349,
     compare: 690,
     images: [bagIvory, bagDetail, lifestyleStreet, heroEditorial],
     description:

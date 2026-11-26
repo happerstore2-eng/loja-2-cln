@@ -1,7 +1,7 @@
 import { convertPrice, formatPrice, type CurrencyCode } from './currency';
 
 /** Chanel 25 Mini USD price; every market (UK, EU, DE, CA, AU, NZ…) converts from it. */
-export const CHANEL_25_PRICE_USD = 249;
+export const CHANEL_25_PRICE_USD = 349;
 export const CHANEL_25_COMPARE_USD = 6900;
 
 /**
