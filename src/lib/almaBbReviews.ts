@@ -1,35 +1,93 @@
-/** Owner-supplied Alma BB testimonials; text kept exactly as written (names only title-cased). */
+/** Owner-supplied Alma BB testimonials; text kept exactly as written. */
 export const ALMA_BB_REVIEW_KEY = 'louis-vuitton-alma-bb-bag';
 
 export const ALMA_BB_REVIEWS: { name: string; text: string; time?: string }[] = [
-  { name: "Sophie Williams", text: "i ordered this bag last week and it turned up a lot sooner than i was expecting. really like the size of it, fits all my everyday bits without being massive. the price was what made me finally go for it tbh, been looking at this style for a while now" },
-  { name: "Emily Thompson", text: "my bag arrived yesterday and i've already used it twice lol. looks really nice with a simple outfit and the colour is exactly what i wanted. was quite suprised how quickly the parcel came aswell. happy with what i paid for it" },
-  { name: "Charlotte Davies", text: "i dont normally leave comments on things like this but thought i'd share. been wanting a louis vuitton style bag for ages and saw this offer while scrolling. really liked the design and the price was much better than i expected. just wish i'd found it sooner" },
-  { name: "Olivia Brown", text: "got mine this morning, the delivery was actually pretty quick. i was a bit worried about the size but its just right for me. can fit my phone, purse, keys and a few other things. really pleased with the bag overall x" },
-  { name: "Amelia Wilson", text: "i spent about 3 days deciding whether to order this 😂 kept coming back to look at the photos. really glad i chose this colour in the end, its lovely in person. the promotional price definitely helped me make my mind up" },
-  { name: "Jessica Taylor", text: "the parcel arrived while i was at work so only managed to open it this evening. first thing i noticed was how nice the bag looks with the gold details. its a really pretty design and i can see myself using it quite a lot. delivery was faster than i thought too" },
-  { name: "Isla Anderson", text: "been looking for a bag that i can use for going out but also during the day. this one seems like a good size for both. i liked the price when i first saw it but wanted to have a proper look before deciding. really happy with the style i picked" },
-  { name: "Grace Mitchell", text: "my mum actually showed me this bag because she knows i love this sort of thing. ended up ordering one after looking at the different colours. it arrived quicker than expected which was nice. the bag itself looks lovely, especially with a coat" },
-  { name: "Lily Robinson", text: "not going to lie i was mostly interested because of the price at first. but after looking through the photos i really liked the shape of the bag too. it's not too big and looks quite smart. exactly the kind of thing i wanted for weekends" },
-  { name: "Hannah Walker", text: "received my order today after checking the tracking about a hundred times 😂 everything looked nice when i opened the parcel. i really like the colour and the size is pretty much what i expected. happy i managed to get it while the offer was on" },
-  { name: "Chloe Harris", text: "i have a bit of a handbag problem so probably didnt need another one lol. but this design is so nice and the price caught my attention. delivery didnt take long at all. already thinking about wearing it out this weekend" },
-  { name: "Lucy Martin", text: "just wanted to say i really like the bag. was looking for something a bit different from the ones i normally carry and this is exactly that. the details are lovely without being too much. the parcel arrived sooner than i had planned for which was a bonus" },
-  { name: "Freya Clarke", text: "ordered this as a little present to myself and im glad i did. i went for the darker colour because it goes with most of my clothes. really like how it looks on the shoulder. the price was reasonable for what i was looking to spend" },
-  { name: "Ella Lewis", text: "i wasnt sure if the bag would be too small from the pictures but its actually a good size. fits the things i normally take with me when i go out. i like that it doesnt feel too bulky. the delivery was quicker than i expected aswell" },
-  { name: "Ruby Hall", text: "my sister sent me the link to this and we both ended up looking at the different colours for ages. i finally ordered mine when i saw the special price. the parcel came pretty quickly and i really like the design. might have to hide it from my sister now 😂" },
-  { name: "Megan Young", text: "i'd been wanting to change my everyday handbag for a while because my old one was getting a bit worn. really liked this one when i saw it online. the size and shape are lovely and its easy to match with different outfits. the offer made it worth trying" },
-  { name: "Abigail King", text: "really pleased with the way this bag looks. i was after something that would work with both jeans and nicer clothes and this seems perfect for that. delivery was straightforward and the parcel arrived earlier than i thought. no complaints from me" },
-  { name: "Poppy Wright", text: "i actually nearly forgot i'd ordered this because i've been so busy with work 😂 then the parcel turned up and made my day a bit better. the bag looks really nice and i love the little details. definitely happy with the price i got it for" },
-  { name: "Alice Scott", text: "i usually prefer to see handbags in person before buying them but i really liked the photos of this one. spent a while checking the measurements before ordering. glad i did because the size is just right. the delivery was also faster than i expected" },
-  { name: "Bethany Green", text: "got this for myself after seeing the offer online. i wasnt planning on buying another bag but i liked the style and thought the price was good. it arrived without a long wait and looks lovely with my usual clothes. been using it most days since" },
-  { name: "Eleanor Baker", text: "i wanted something a bit more elegant for dinners and going out, but not something that would just sit in the wardrobe. really like this design because it seems easy to wear casually too. the bag arrived quickly and im pleased with my choice" },
-  { name: "Maisie Adams", text: "spent ages trying to choose between two colours and ended up going with this one. honestly think i made the right choice. its a lovely shape and looks nice without needing a fancy outfit. the price was a big part of why i ordered when i did" },
-  { name: "Harriet Nelson", text: "my order came a couple of days earlier than i expected so that was nice. i had a proper look at the bag when i got home and really liked the finish and the details. its not overly big which is what i prefer. very happy with it so far" },
-  { name: "Phoebe Carter", text: "i saw someone talking about this style of handbag and decided to have a look myself. really liked it but wasnt sure about ordering straight away. when i saw the promotional price i decided to give it a go. the parcel arrived quite quickly and the bag looks lovely" },
-  { name: "Rosie Phillips", text: "ive been trying to buy fewer things lately so i did think about this one for a few days before ordering. i liked that the bag looked quite classic rather than something i'd only wear once. really pleased with the colour and the size. the delivery was nice and quick too" },
-  { name: "Georgia Evans", text: "i bought this because i wanted a nicer bag for weekends and evenings out. the design caught my eye straight away and i liked the price compared with what i was expecting. it arrived sooner than i thought it would. looks really nice with my black coat" },
-  { name: "Imogen Turner", text: "not really someone who spends ages writing reviews but i do like this bag. the shape is lovely and its comfortable to carry. i was worried it might be a bit too dressy for everyday use but it actually works with most things. glad i ordered it" },
-  { name: "Rebecca Collins", text: "i'd had this saved on my phone for a little while before finally buying it. kept thinking about whether i really needed another handbag haha. the price was too tempting in the end. it arrived quickly and im really pleased with how it looks" },
-  { name: "Katie Morris", text: "my friend was the one who told me about the offer. i had a look and ended up choosing this bag because i really liked the shape. the delivery was quicker than i thought and the colour is lovely. already had a few people ask me about it" },
-  { name: "Victoria Hughes", text: "i've bought quite a few handbags over the years and i tend to stick with styles that dont go out of fashion too quickly. this one caught my attention because of the simple design and the details. really liked the special price and didnt have to wait long for delivery. very pleased with my choice" },
+  {
+    "name": "Jennifer Mitchell",
+    "text": "I've wanted a Louis Vuitton bag for years but could never justify spending that much money on a handbag. When I saw this special offer, I knew it was the perfect opportunity to finally treat myself. Such a beautiful and timeless bag."
+  },
+  {
+    "name": "Michelle Anderson",
+    "text": "honestly couldn't believe the price when I first saw it. I've always loved this particular model but it was way above my usual budget. Definitely an offer that's hard to resist!"
+  },
+  {
+    "name": "Sarah Thompson",
+    "text": "I'm usually very careful about spending money on designer handbags, but this price was just too good to pass up. I absolutely love the classic design and how well it goes with everything."
+  },
+  {
+    "name": "Amanda Wilson",
+    "text": "Wasn't planning on buying myself anything this month but then I saw this offer haha. I've been wanting this Louis Vuitton for such a long time. Sometimes you just have to treat yourself!"
+  },
+  {
+    "name": "Elizabeth Morgan",
+    "text": "Such a beautiful handbag at an incredible price. I've always appreciated classic pieces that never go out of style, and this is definitely one of them. Perfect for everyday outfits or special occasions."
+  },
+  {
+    "name": "Rachel Bennett",
+    "text": "I've had my eye on this bag for months. Never thought I'd find it at such an affordable price. It's exactly the kind of handbag I've always wanted in my collection."
+  },
+  {
+    "name": "Karen Williams",
+    "text": "At 48, I rarely buy expensive things for myself anymore, but this special offer really caught my attention. I love the elegant design and the fact that it's something I could wear for years."
+  },
+  {
+    "name": "Lisa Campbell",
+    "text": "The price was honestly the main reason I was interested at first, but the more I looked at the bag, the more I loved it. Such a lovely design and a wonderful opportunity to treat yourself."
+  },
+  {
+    "name": "Stephanie Parker",
+    "text": "literally my dream bag!! i've been looking at this model forever but the usual price was just too much for me. so happy to finally find an offer within my budget."
+  },
+  {
+    "name": "Rebecca Collins",
+    "text": "I've always loved Louis Vuitton handbags, especially the more classic designs. This particular offer is exactly the kind of opportunity I've been waiting for. Beautiful, elegant and so versatile."
+  },
+  {
+    "name": "Nicole Edwards",
+    "text": "I showed this bag to my sister and we both fell in love with the design. It's such a gorgeous handbag and the promotional price makes it even more tempting."
+  },
+  {
+    "name": "Susan Miller",
+    "text": "I'm 56 and have always preferred timeless handbags over trendy ones. This Louis Vuitton is exactly my style. Finding such a beautiful design at this special price makes it even more appealing."
+  },
+  {
+    "name": "Christina Lewis",
+    "text": "I definitely didn't need another handbag but at this price it's difficult to say no lol. I've always loved the shape and it's perfect for going out with friends or having dinner somewhere nice."
+  },
+  {
+    "name": "Laura Bennett",
+    "text": "What a beautiful handbag! I've been searching for something elegant that I can use with both casual and more formal outfits. The special price is definitely an added bonus."
+  },
+  {
+    "name": "Angela Roberts",
+    "text": "I've spent years admiring Louis Vuitton bags but always talked myself out of getting one because of the price. This offer makes treating myself feel much more reasonable."
+  },
+  {
+    "name": "Patricia Walker",
+    "text": "I love handbags that look sophisticated without being overly flashy. This one is absolutely beautiful, and the promotional price makes it a particularly attractive option. A lovely classic piece."
+  },
+  {
+    "name": "Melissa Harris",
+    "text": "still can't get over how lovely this bag is. i've wanted something like this for ages but never wanted to spend thousands on a handbag. this offer is definitely worth a look."
+  },
+  {
+    "name": "Donna Richardson",
+    "text": "I'm quite particular when it comes to handbags and usually take my time deciding. However, this design immediately caught my attention. The price is certainly one of the most appealing things about the offer."
+  },
+  {
+    "name": "Victoria James",
+    "text": "I've always believed that a beautiful handbag can completely change an outfit. This Louis Vuitton has that timeless look I absolutely adore, and the special offer makes it even more desirable."
+  },
+  {
+    "name": "Catherine Moore",
+    "text": "As a mum of two, I don't often get the chance to spoil myself. I've wanted a bag like this for a very long time, and seeing it at such an attractive price feels like the perfect excuse to finally do something nice for myself."
+  }
 ];
+
+/** Unboxing photos supplied separately, not attributed to named reviewers. */
+const photoAssets = import.meta.glob<{ default: { url: string } }>(
+  "../assets/alma-bb-reviews/*.asset.json", { eager: true },
+);
+export const ALMA_BB_REVIEW_PHOTOS = Object.entries(photoAssets)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, asset]) => asset.default.url);

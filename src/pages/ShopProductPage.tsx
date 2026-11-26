@@ -20,6 +20,8 @@ import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useLocaleStore } from "@/stores/localeStore";
 import { isDirectCheckoutHandle } from "@/lib/directCheckoutProducts";
+import { ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
+import { AlmaBbTestimonials } from "@/components/AlmaBbTestimonials";
 
 const REVIEW_TEXTS = [
   "Impeccable quality — exceeded my expectations.",
@@ -307,7 +309,7 @@ export default function ShopProductPage() {
         </div>
       </section>
 
-      {hasReviewPhotos && (
+      {product.handle === ALMA_BB_REVIEW_KEY ? <AlmaBbTestimonials /> : hasReviewPhotos && (
         <section className="bg-secondary/40 py-12 lg:py-20">
           <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
             <div className="text-center">

@@ -15,7 +15,8 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { bagStatFor, formatCount } from "@/lib/bagStats";
-import { ALMA_BB_REVIEWS, ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
+import { ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
+import { AlmaBbTestimonials } from "@/components/AlmaBbTestimonials";
 
 const TEXT_REVIEWS: { name: string; text: string; time?: string }[] = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -45,7 +46,8 @@ const WhopBagPage = () => {
   const { slug } = useParams();
   const bag = getWhopBag(slug);
   const stats = bagStatFor(bag?.catalogKey);
-  const reviews = bag?.catalogKey === ALMA_BB_REVIEW_KEY ? ALMA_BB_REVIEWS : TEXT_REVIEWS;
+  const isAlmaBb = bag?.catalogKey === ALMA_BB_REVIEW_KEY;
+  const reviews = TEXT_REVIEWS;
 
   const [active, setActive] = useState(0);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -241,7 +243,7 @@ const WhopBagPage = () => {
         </div>
       </section>
 
-      <section className="bg-secondary/40 py-12 lg:py-20">
+      {isAlmaBb ? <AlmaBbTestimonials /> : <section className="bg-secondary/40 py-12 lg:py-20">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <div className="text-center">
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers</p>
@@ -261,6 +263,8 @@ const WhopBagPage = () => {
           </div>
         </div>
       </section>
+
+      }
 
       <section className="container mx-auto px-4 lg:px-8 pb-12 pt-10 max-w-2xl">
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-center mb-6 leading-tight">Frequently Asked</h2>

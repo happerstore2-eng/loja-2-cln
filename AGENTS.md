@@ -38,3 +38,5 @@ Keep the FARFETCH UK CHANEL offer in chanelStudioUkOffer with its own Checkouts 
 - Keep the Cloud Max UK Buy 1 Get 1 Free offer in cloudMaxOffer/cloudMaxCheckout with one Checkouts key per colour and UK size, and its own Cloud-only cart (cloudMaxCartStore + CloudMaxCartDrawer) separate from the shared cart; checkout sends one GB cartCreate line per pair and the checkout store discounts every second pair, so colours and sizes never fall back to each other or to legacy display-store variants.
 - Admin product pages (/s/:handle) open the configured checkout directly only for handles listed in directCheckoutProducts; all other handles keep the luxury cart, so one product's change never alters the others.
 - Keep the YSL heels UK offer in yslHeelsUkOffer/yslHeelsUkCheckout with one Checkouts key per UK size and a GB cartCreate line for the chosen size only; the page shows fixed GBP and English, and sizes never fall back to each other or to the legacy fallback variant.
+
+- Use the shared AlmaBbTestimonials section on both Alma BB product pages, keeping supplied unboxing photos separate from named testimonials because no photo-to-review match was supplied.

@@ -102,3 +102,5 @@
 
 - [x] /balcony-lights: luzes de Natal para varanda, Medium US$79 e Large US$99; combos Medium 2x$149/3x$189 e Large 2x$179/3x$239; fotos e textos da outra loja do dono; 8 testes e conferência no celular
 - [ ] /balcony-lights: cadastrar os 6 IDs reais (2 tamanhos x 3 combos) em Checkouts — depende do dono; Large 3x sai a US$79,67/unidade (cobra $239,01) ou o combo vira $240
+
+- [x] Alma BB: 20 depoimentos enviados e sete fotos de unboxing separadas dos nomes nas páginas /w/dome-bb e /s/louis-vuitton-alma-bb-bag; testes e conferência visual em celular e desktop, com ampliação das fotos.
