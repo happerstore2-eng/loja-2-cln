@@ -1,7 +1,7 @@
 /** Owner-supplied Alma BB testimonials; text kept exactly as written. */
 export const ALMA_BB_REVIEW_KEY = 'louis-vuitton-alma-bb-bag';
 
-export const ALMA_BB_REVIEWS: { name: string; text: string; time?: string }[] = [
+const testimonials: { name: string; text: string; time?: string }[] = [
   {
     "name": "Jennifer Mitchell",
     "text": "I've wanted a Louis Vuitton bag for years but could never justify spending that much money on a handbag. When I saw this special offer, I knew it was the perfect opportunity to finally treat myself. Such a beautiful and timeless bag."
@@ -84,10 +84,15 @@ export const ALMA_BB_REVIEWS: { name: string; text: string; time?: string }[] = 
   }
 ];
 
-/** Unboxing photos supplied separately, not attributed to named reviewers. */
+/** The owner confirmed photo order matches testimonial order. */
 const photoAssets = import.meta.glob<{ default: { url: string } }>(
   "../assets/alma-bb-reviews/*.asset.json", { eager: true },
 );
 export const ALMA_BB_REVIEW_PHOTOS = Object.entries(photoAssets)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, asset]) => asset.default.url);
+
+export const ALMA_BB_REVIEWS = testimonials.map((review, index) => ({
+  ...review,
+  image: ALMA_BB_REVIEW_PHOTOS[index],
+}));

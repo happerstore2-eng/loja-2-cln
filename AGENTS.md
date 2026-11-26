@@ -39,4 +39,4 @@ Keep the FARFETCH UK CHANEL offer in chanelStudioUkOffer with its own Checkouts 
 - Admin product pages (/s/:handle) open the configured checkout directly only for handles listed in directCheckoutProducts; all other handles keep the luxury cart, so one product's change never alters the others.
 - Keep the YSL heels UK offer in yslHeelsUkOffer/yslHeelsUkCheckout with one Checkouts key per UK size and a GB cartCreate line for the chosen size only; the page shows fixed GBP and English, and sizes never fall back to each other or to the legacy fallback variant.
 
-- Use the shared AlmaBbTestimonials section on both Alma BB product pages, keeping supplied unboxing photos separate from named testimonials because no photo-to-review match was supplied.
+- Use the shared AlmaBbTestimonials section on both Alma BB product pages and resolve photo associations in the shared review module so both pages keep identical matches.
