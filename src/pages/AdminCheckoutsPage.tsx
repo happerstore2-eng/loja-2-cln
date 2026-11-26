@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
@@ -137,6 +138,21 @@ function priceForKey(key: string, adminPrices: Record<string, number>): number |
   return partial?.price;
 }
 
+function almaBbLabel(handle: string): string | null {
+  if (handle === 'louis-vuitton-alma-bb-bag') return 'LV Alma BB · Original (/s/)';
+  const m = handle.match(/^lv-bb-ttk-(\d+)$/);
+  return m ? `LV Alma BB #${m[1]} (/lv-bb-ttk-${m[1]})` : null;
+}
+
+/** Groups many keys of the same product behind one button that opens a side panel. */
+function variantGroupOf(key: string): string | null {
+  const k = key.replace(/^admin:/, '');
+  if (k === 'louis-vuitton-alma-bb-bag' || /^lv-bb-ttk-\d+$/.test(k)) return 'LV Alma BB';
+  if (k.startsWith('ysl-heels')) return 'YSL Heels';
+  if (isCloudMaxKey(key)) return 'Cloud Max';
+  return null;
+}
+
 function PriceTag({ price, productKey }: { price?: number; productKey?: string }) {
   if (price == null || !Number.isFinite(price)) return null;
   if (productKey && EILIK_COLORS.some((c) => c.key === productKey)) return <span className="text-xs font-semibold text-primary whitespace-nowrap">{formatEilikPrice(price, EILIK_OFFER.currency)}</span>;
@@ -178,6 +194,7 @@ export default function AdminCheckoutsPage() {
   const [extraRows, setExtraRows] = useState<Record<string, number>>({});
   const rotation = useCheckoutRotation();
   const cloaker = useCloakerStore();
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [adminKeys, setAdminKeys] = useState<{ key: string; label: string; image?: string; price?: number }[]>([]);
   const adminImages = Object.fromEntries(adminKeys.map((p) => [p.key, p.image || '']));
   const adminPrices = Object.fromEntries(adminKeys.filter((p) => p.price != null).map((p) => [p.key, p.price as number]));
@@ -210,7 +227,7 @@ export default function AdminCheckoutsPage() {
       const products = ((data as any)?.products || []) as { handle: string; title: string; images?: string[]; price?: number | string }[];
       setAdminKeys(products.map((p) => ({
         key: `admin:${p.handle}`,
-        label: `${p.title} (admin)`,
+        label: almaBbLabel(p.handle) ?? `${p.title} (admin)`,
         image: Array.isArray(p.images) ? p.images[0] : undefined,
         price: p.price != null ? Number(p.price) : undefined,
       })));
@@ -435,7 +452,7 @@ export default function AdminCheckoutsPage() {
                   Clique no + para adicionar sub-variantes do mesmo produto. Com mais de um ID,
                   o produto alterna automaticamente entre eles a cada 15 minutos.
                 </p>
-                {productKeys.map((p) => {
+                {(() => { const renderRow = (p: (typeof productKeys)[number]) => {
                   const ids = splitVariantIds((editing.variants as any)?.[p.key]);
                   const extra = extraRows[p.key] || 0;
                   const base = ids.length ? ids : [''];
@@ -505,7 +522,44 @@ export default function AdminCheckoutsPage() {
                       </div>
                     </div>
                   );
-                })}
+                };
+                const groups = new Map<string, typeof productKeys>();
+                const out: JSX.Element[] = [];
+                productKeys.forEach((p) => {
+                  const g = variantGroupOf(p.key);
+                  if (!g) { out.push(renderRow(p)); return; }
+                  if (!groups.has(g)) {
+                    groups.set(g, []);
+                    out.push(<GroupButton key={`group:${g}`} name={g} />);
+                  }
+                  groups.get(g)!.push(p);
+                });
+                function GroupButton({ name }: { name: string }) {
+                  const items = groups.get(name) || [];
+                  const filled = items.filter((p) => splitVariantIds((editing!.variants as any)?.[p.key]).length).length;
+                  return (
+                    <div className="grid grid-cols-[240px_1fr] gap-3 items-center">
+                      <span className="text-sm flex items-center gap-2">
+                        <ProductThumb src={items[0]?.image} label={name} />
+                        <span className="leading-tight font-medium">{name}</span>
+                      </span>
+                      <Button type="button" variant="outline" className="justify-between" onClick={() => setOpenGroup(name)}>
+                        <span>Ver {items.length} variantes</span>
+                        <span className="text-xs text-muted-foreground">{filled}/{items.length} com ID</span>
+                      </Button>
+                    </div>
+                  );
+                }
+                return (<>
+                  {out}
+                  <Sheet open={!!openGroup} onOpenChange={(o) => !o && setOpenGroup(null)}>
+                    <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto">
+                      <SheetHeader><SheetTitle>{openGroup}</SheetTitle></SheetHeader>
+                      <div className="mt-4 space-y-3">{(groups.get(openGroup || '') || []).map(renderRow)}</div>
+                    </SheetContent>
+                  </Sheet>
+                </>);
+                })()}
               </div>
               <div className="flex gap-2">
                 <Button onClick={handleSave} disabled={loading}>Salvar</Button>
