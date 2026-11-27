@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Trash2, Plus, RefreshCw, CheckCircle2, XCircle, Loader2, Pencil, Bell, Send } from "lucide-react";
+import { Trash2, Plus, RefreshCw, CheckCircle2, XCircle, Loader2, Pencil, Bell, Send, Copy } from "lucide-react";
 import { getAdminPwd } from "@/lib/adminAuth";
 
 const FN_URL = `https://qxbdvukdezmcsonsstre.supabase.co/functions/v1/stores-admin`;
@@ -247,6 +247,22 @@ export default function AdminStoresPage() {
                 <Switch checked={s.enabled} onCheckedChange={(v) => toggle(s, v)} />
                 <Button size="sm" variant="ghost" onClick={() => testSaved(s.id)}>
                   <CheckCircle2 className="w-3.5 h-3.5" />
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  title="Copiar Admin API access token"
+                  onClick={async () => {
+                    try {
+                      const data = await callApi({ action: "reveal", id: s.id });
+                      await navigator.clipboard.writeText(data.access_token || "");
+                      toast.success("Token copiado", { description: s.label });
+                    } catch (e) {
+                      toast.error("Falha ao copiar", { description: (e as Error).message });
+                    }
+                  }}
+                >
+                  <Copy className="w-3.5 h-3.5" />
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => openEdit(s)}>
                   <Pencil className="w-3.5 h-3.5" />

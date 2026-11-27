@@ -71,6 +71,17 @@ Deno.serve(async (req) => {
       return json({ stores: (data || []).map((s) => ({ ...s, source: "db" })), env_stores: envStores });
     }
 
+    if (action === "reveal") {
+      // Owner-only: returns the saved token so the owner can reuse it elsewhere.
+      const id = String(body.id || "");
+      if (!id) return json({ error: "id obrigatório" }, 400);
+      const { data, error } = await supabase
+        .from("shopify_stores").select("access_token").eq("id", id).maybeSingle();
+      if (error) return json({ error: error.message }, 500);
+      if (!data) return json({ error: "loja não encontrada" }, 404);
+      return json({ access_token: data.access_token });
+    }
+
     if (action === "upsert") {
       const id = body.id ? String(body.id) : null;
       const label = String(body.label || "").trim();
