@@ -43,6 +43,13 @@
       "when": 1794498306629,
       "tag": "0005_restrict_public_product_and_review_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795815904874,
+      "tag": "0006_register_kids_laser_tag_active_checkout_variant",
+      "breakpoints": true
     }
   ]
 }
