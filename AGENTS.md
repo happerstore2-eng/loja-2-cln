@@ -40,4 +40,4 @@ Keep the FARFETCH UK CHANEL offer in chanelStudioUkOffer with its own Checkouts 
 - Keep the YSL heels UK offer in yslHeelsUkOffer/yslHeelsUkCheckout with one Checkouts key per UK size and a GB cartCreate line for the chosen size only; the page shows fixed GBP and English, and sizes never fall back to each other or to the legacy fallback variant.
 
 - Use the shared AlmaBbTestimonials section on both Alma BB product pages and resolve photo associations in the shared review module so both pages keep identical matches.
-- Keep laser tag checkout bound to its verified store in checkoutMapping and dispatched by the luxury helpers through cartCreate; global checkout rotation must never substitute its variant. Use MaisonFooter's opt-in isolated mode for policy-only navigation without changing existing footers.
+- Resolve laser tag checkout through buildConfiguredLuxuryCheckoutUrl and the shared admin variants map like CH-25; no product-specific Storefront bypass or domain binding. Keep MaisonFooter's local isolated mode so other footers stay unchanged.

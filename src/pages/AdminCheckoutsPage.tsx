@@ -8,7 +8,7 @@ import { Switch } from '@/components/ui/switch';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
-import { KIDS_LASER_TAG_CHECKOUT } from '@/lib/checkoutMapping';
+import { KIDS_LASER_TAG_OFFER } from '@/lib/kidsLaserTagOffer';
 import laserTagPhoto from '@/assets/kids-laser-tag/hero-chatgpt-b.png.asset.json';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
@@ -74,6 +74,7 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
+  if (key === KIDS_LASER_TAG_OFFER.key) return laserTagPhoto.url;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return chanelStudioUkPhoto.url;
   if (key === CHANEL_JAPAN_OFFER.key) return chanelJapanPhoto.url;
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
@@ -108,6 +109,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 }
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
+  if (key === KIDS_LASER_TAG_OFFER.key) return KIDS_LASER_TAG_OFFER.price;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return CHANEL_STUDIO_UK_OFFER.price;
   if (key === CHANEL_JAPAN_OFFER.key) return CHANEL_JAPAN_OFFER.price;
   if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;
@@ -212,7 +214,7 @@ export default function AdminCheckoutsPage() {
     ...YSL_SIZE_KEYS.map((p) => p.key),
   ]);
   const productKeys = [
-    ...LUXURY_PRODUCT_KEYS.filter((p) => p.key !== KIDS_LASER_TAG_CHECKOUT.key),
+    ...LUXURY_PRODUCT_KEYS,
     ...YSL_SIZE_KEYS,
     ...adminKeys.filter((p) => {
       const handle = p.key.replace(/^admin:/, '');
@@ -326,18 +328,6 @@ export default function AdminCheckoutsPage() {
         </div>
         <Button size="sm" onClick={startNew}><Plus className="w-4 h-4 mr-2" />Novo checkout</Button>
       </div>
-
-      <Card>
-        <CardHeader className="pb-3"><CardTitle className="text-base">Kids Laser Tag Blaster Set · $59</CardTitle></CardHeader>
-        <CardContent className="flex items-center gap-4">
-          <ProductThumb src={laserTagPhoto.url} label="Kids Laser Tag Blaster Set" />
-          <div className="min-w-0 space-y-1">
-            <p className="text-sm">{KIDS_LASER_TAG_CHECKOUT.storeName} · Checkout fixo, separado da rotação</p>
-            <p className="text-xs text-muted-foreground break-all">{KIDS_LASER_TAG_CHECKOUT.domain}</p>
-            <p className="text-xs font-mono">{KIDS_LASER_TAG_CHECKOUT.key} → {KIDS_LASER_TAG_CHECKOUT.variantId}</p>
-          </div>
-        </CardContent>
-      </Card>
 
       <Card>
         <CardHeader className="pb-3">

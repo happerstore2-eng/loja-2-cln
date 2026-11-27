@@ -12,8 +12,7 @@ import { RODENT_REPELLENT_OFFER } from './rodentRepellentOffer';
 import { BACK_BRACE_OFFER, BACK_BRACE_SIZES } from './backBraceOffer';
 import { BALCONY_LIGHTS_CHECKOUT_KEYS } from './balconyLightsOffer';
 import { CLOUDMAX_CHECKOUT_KEYS } from './cloudMaxOffer';
-import { KIDS_LASER_TAG_CHECKOUT } from './checkoutMapping';
-import { createKidsLaserTagCheckout } from './kidsLaserTagCheckout';
+import { KIDS_LASER_TAG_OFFER } from './kidsLaserTagOffer';
 
 /**
  * Country + currency the checkout must open with.
@@ -61,7 +60,7 @@ export const WATCH_D2_COLOR_PRODUCT_KEYS = {
 } as const;
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
-  { key: KIDS_LASER_TAG_CHECKOUT.key, label: `Kids Laser Tag Blaster Set · US$59 · ${KIDS_LASER_TAG_CHECKOUT.storeName} · ID ${KIDS_LASER_TAG_CHECKOUT.variantId} (fixed)` },
+  { key: KIDS_LASER_TAG_OFFER.key, label: 'Kids Laser Tag Blaster Set' },
   { key: CHANEL_STUDIO_UK_OFFER.key, label: `CHANEL 25 Mini · FARFETCH UK + Earrings (£${CHANEL_STUDIO_UK_OFFER.price})` },
   { key: CHANEL_JAPAN_OFFER.key, label: `CHANEL 25 Mini · Japão (日本語 · ¥${CHANEL_JAPAN_OFFER.price.toLocaleString('ja-JP')})` },
   ...EILIK_COLORS.map(({ key, name }) => ({ key, label: `${name} + Free Flyball · US$${EILIK_OFFER.price}` })),
@@ -121,6 +120,7 @@ const FALLBACK: ActiveConfig = {
   name: 'Fallback',
   domain: 'pantharioficialus.com',
   variants: {
+    'kids-laser-tag-blaster-set': '55030919758008',
     'lv-neverfull-gm': '59638507339857',
     'lv-neverfull-noir': '59638507339857',
     'lv-boulogne': '59638507339857',
@@ -252,7 +252,6 @@ export async function buildLuxuryCheckoutUrl(
   /** Extra product keys appended to the same checkout (e.g. the exclusive gift). */
   extraKeys?: string[],
 ): Promise<string> {
-  if (productKey === KIDS_LASER_TAG_CHECKOUT.key) return createKidsLaserTagCheckout(qty);
   let cfg = await getActiveLuxuryConfig();
   const legacyKey = productKey.startsWith('admin:') ? productKey.slice('admin:'.length) : productKey;
   const adminKey = productKey.startsWith('admin:') ? productKey : `admin:${productKey}`;
@@ -316,7 +315,6 @@ export async function buildConfiguredLuxuryCheckoutUrl(
   currency?: string,
   country?: string,
 ): Promise<string | null> {
-  if (productKey === KIDS_LASER_TAG_CHECKOUT.key) return createKidsLaserTagCheckout(qty);
   const cfg = await getActiveLuxuryConfig();
   const variantId = configuredVariantId(cfg, productKey);
   if (!variantId) return null;

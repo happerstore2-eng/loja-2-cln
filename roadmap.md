@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Kids Laser Tag checkout-only code fix: removed Storefront bypass, restored normal Checkouts entry and fallback variant 55030919758008; both CTAs verified against this draft's saved active LUXBAGFINDS configuration, editable field confirmed after admin sign-in, 184 tests passed. Product pages unchanged.
+- [ ] Kids Laser Tag live variant registration: the app's active checkout.luxbagfinds.com config is missing the key; this draft's saved rows never transfer. Awaiting owner approval to record a data-only migration that merges only kids-laser-tag-blaster-set → 55030919758008 into the existing active owner-store config, preserving domain and all other IDs.
+
 - [x] Kids Laser Tag: isolated CH-25-style page with all eight supplied images, US$59/US$199, policy-only footer, FAQ and sticky CTA; fixed LUXBAGFINDS checkout binding shown in Checkouts. Mobile/desktop and real checkout confirmed the exact set at US$59; 183 tests passed. No order placed; existing product pages unchanged.
 
 - [x] CH-25: preço baixado para US$289 (de US$389) em /ch-25, todas as cores, /ch-25-cart, /ch-25-g, catálogo e capa; comparativo US$6.900 mantido; 125 testes passaram e o celular confirmou $289.00 em cada página.

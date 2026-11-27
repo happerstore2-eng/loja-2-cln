@@ -1,9 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { KIDS_LASER_TAG_CHECKOUT } from '@/lib/checkoutMapping';
-import { KIDS_LASER_TAG_OFFER, LASER_TAG_BATTERY_TOTAL, laserTagCartInput } from '@/lib/kidsLaserTagOffer';
-import { buildConfiguredLuxuryCheckoutUrl, buildLuxuryCheckoutUrl, LUXURY_PRODUCT_KEYS } from '@/lib/luxuryCheckout';
+import { KIDS_LASER_TAG_OFFER, LASER_TAG_BATTERY_TOTAL } from '@/lib/kidsLaserTagOffer';
+import { buildConfiguredLuxuryCheckoutUrl, buildLuxuryCheckoutUrl, configuredVariantId, invalidateLuxuryCheckoutCache, LUXURY_PRODUCT_KEYS } from '@/lib/luxuryCheckout';
+import { supabase } from '@/integrations/supabase/client';
 
-afterEach(() => vi.unstubAllGlobals());
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: vi.fn() } }));
+vi.mock('@/stores/localeStore', () => ({ useLocaleStore: { getState: () => ({ country: 'US' }) } }));
+
+afterEach(() => {
+  vi.resetAllMocks();
+  invalidateLuxuryCheckoutCache();
+});
 
 describe('isolated laser tag offer', () => {
   it('sells for exactly US$59', () => expect(KIDS_LASER_TAG_OFFER.price).toBe(59));
@@ -15,23 +21,22 @@ describe('isolated laser tag offer', () => {
     expect(KIDS_LASER_TAG_OFFER.batteryType).toBe('AAA');
   });
   it('registers the exact variant as a single set in Checkouts', () => {
-    expect(KIDS_LASER_TAG_CHECKOUT.variantId).toBe('55030919758008');
     expect(LUXURY_PRODUCT_KEYS.some(({ key }) => key === 'kids-laser-tag-blaster-set')).toBe(true);
-    expect(laserTagCartInput()).toEqual({ lines: [{ merchandiseId: 'gid://shopify/ProductVariant/55030919758008', quantity: 1 }], buyerIdentity: { countryCode: 'US' } });
+    expect(configuredVariantId({ id: 'active', variants: { 'kids-laser-tag-blaster-set': '55030919758008', 'chanel-25-mini': '54315176853688' } }, KIDS_LASER_TAG_OFFER.key)).toBe('55030919758008');
   });
-  it.each([buildConfiguredLuxuryCheckoutUrl, buildLuxuryCheckoutUrl])('uses only LUXBAGFINDS regardless of global store or visitor country', async (builder) => {
-    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ data: { cartCreate: { cart: { checkoutUrl: 'https://www.checkout.luxbagfinds.com/checkouts/cn/real-cart' }, userErrors: [] } } }) });
-    vi.stubGlobal('fetch', fetcher);
-    expect(await builder('kids-laser-tag-blaster-set', 1, 'GBP', 'GB')).toBe('https://www.checkout.luxbagfinds.com/checkouts/cn/real-cart?channel=online_store');
-    expect(fetcher).toHaveBeenCalledOnce();
-    const [endpoint, request] = fetcher.mock.calls[0];
-    expect(endpoint).toBe('https://n7u5ie-hz.myshopify.com/api/2026-10/graphql.json');
-    expect(JSON.parse(request.body).variables.input.lines).toEqual([{ merchandiseId: 'gid://shopify/ProductVariant/55030919758008', quantity: 1 }]);
+  it.each([buildConfiguredLuxuryCheckoutUrl, buildLuxuryCheckoutUrl])('builds the standard cart URL using the active admin configuration', async (builder) => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: [{ id: 'active', name: 'Configured checkout', domain: 'checkout.example.com', variants: { 'kids-laser-tag-blaster-set': '55030919758008' } }], error: null } as never);
+    const url = await builder('kids-laser-tag-blaster-set', 1, 'USD', 'US');
+    expect(url).toBe('https://checkout.example.com/cart/55030919758008:1?checkout&currency=USD&country=US&checkout%5Bshipping_address%5D%5Bcountry_code%5D=US');
+    expect(supabase.rpc).toHaveBeenCalledExactlyOnceWith('get_active_checkout_config');
   });
-  it('reports an unavailable variant without substituting another product', async () => {
-    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ data: { cartCreate: { cart: null, userErrors: [{ message: 'Variant unavailable' }] } } }) });
-    vi.stubGlobal('fetch', fetcher);
-    await expect(buildConfiguredLuxuryCheckoutUrl('kids-laser-tag-blaster-set', 1)).rejects.toThrow('Variant unavailable');
-    expect(fetcher).toHaveBeenCalledOnce();
+  it('does not use fallback IDs or another product when the configured variant is missing', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: [{ id: 'active', name: 'Checkout', domain: 'checkout.example.com', variants: { 'chanel-25-mini': '54315176853688' } }], error: null } as never);
+    expect(await buildConfiguredLuxuryCheckoutUrl('kids-laser-tag-blaster-set', 1)).toBeNull();
+  });
+  it('registers the exact legacy fallback variant without enabling configured checkout on fallback', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: null } as never);
+    expect(await buildConfiguredLuxuryCheckoutUrl('kids-laser-tag-blaster-set', 1)).toBeNull();
+    expect(new URL(await buildLuxuryCheckoutUrl('kids-laser-tag-blaster-set', 1)).pathname).toBe('/cart/55030919758008:1');
   });
 });
