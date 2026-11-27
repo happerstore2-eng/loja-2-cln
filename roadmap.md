@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Kids Laser Tag: isolated CH-25-style page with all eight supplied images, US$59/US$199, policy-only footer, FAQ and sticky CTA; fixed LUXBAGFINDS checkout binding shown in Checkouts. Mobile/desktop and real checkout confirmed the exact set at US$59; 183 tests passed. No order placed; existing product pages unchanged.
+
 - [x] CH-25: preço baixado para US$289 (de US$389) em /ch-25, todas as cores, /ch-25-cart, /ch-25-g, catálogo e capa; comparativo US$6.900 mantido; 125 testes passaram e o celular confirmou $289.00 em cada página.
 - [ ] CH-25: alinhar o preço cobrado — a variante na loja de pagamento precisa passar a custar US$289 (e +10% nos mercados fora dos EUA); até lá o checkout cobra o preço antigo.
 

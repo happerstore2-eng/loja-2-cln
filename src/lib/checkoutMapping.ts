@@ -5,6 +5,14 @@
  */
 import { useLocaleStore } from '@/stores/localeStore';
 
+/** Exact-store binding for the standalone laser tag offer; never uses global rotation. */
+export const KIDS_LASER_TAG_CHECKOUT = {
+  key: 'kids-laser-tag-blaster-set',
+  domain: 'n7u5ie-hz.myshopify.com',
+  storeName: 'LUXBAGFINDS',
+  variantId: '55030919758008',
+} as const;
+
 // Reads the buyer's detected country/currency/language so we can pre-select
 // them on Shopify's checkout page (e.g. BR buyer → BRL + Brazil region).
 function getBuyerLocaleParams(): { country?: string; currency?: string; locale?: string } {

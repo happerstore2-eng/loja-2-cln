@@ -175,10 +175,29 @@ const TRUST = [
   { icon: Lock, title: "Secure SSL Checkout", text: "256-bit encryption." },
 ];
 
-export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName = "Panthari", simplified = false }: { staticNav?: boolean; white?: boolean; logoSrc?: string; brandName?: string; simplified?: boolean } = {}) => {
+export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName = "Panthari", simplified = false, isolated = false }: { staticNav?: boolean; white?: boolean; logoSrc?: string; brandName?: string; simplified?: boolean; isolated?: boolean } = {}) => {
   const { pathname } = useLocation();
   const white = whiteProp ?? isWhitePath(pathname);
   const P = (branded: string, whiteHref: string) => (white ? whiteHref : branded);
+  if (isolated) {
+    return (
+      <footer id="footer" className="bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="text-center md:text-left">
+            <img src={logoSrc ?? logoWhite} alt={brandName} className="h-10 w-auto mx-auto md:mx-0 object-contain" />
+            <p className="mt-4 text-xs text-primary-foreground/70">© 2026 {brandName}. All rights reserved.</p>
+          </div>
+          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-x-6 gap-y-4 text-xs text-primary-foreground/80">
+            {[
+              ["Privacy", "/policies/privacy"], ["Terms", "/policies/terms"],
+              ["Shipping", "/policies/shipping"], ["Returns", "/policies/returns"],
+            ].map(([label, to]) => <Link key={to} to={to} className="hover:text-primary-foreground">{label}</Link>)}
+          </nav>
+          <span className="inline-flex items-center gap-2 text-xs text-primary-foreground/80"><Lock className="h-4 w-4" />Secure checkout</span>
+        </div>
+      </footer>
+    );
+  }
   if (simplified) {
     const columns = [
       { title: "Client Care", items: ["Track Your Order", "Shipping", "Returns & Exchanges", "Refund Request", "Contact Us", "My Account"] },

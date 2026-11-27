@@ -28,6 +28,7 @@ import CelluLiftPage from "@/pages/CelluLiftPage.tsx";
 import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
+import KidsLaserTagBlasterSetPage from "@/pages/KidsLaserTagBlasterSetPage";
 import Chanel25MiniStudioPage from "@/pages/Chanel25MiniStudioPage";
 import Chanel25MiniFarfetchUkPage from "@/pages/Chanel25MiniFarfetchUkPage";
 import Chanel25MiniJPPage from "@/pages/Chanel25MiniJPPage";
@@ -182,6 +183,7 @@ const AppContent = () => {
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
         <Route path="/ch-25" element={<Chanel25MiniPage />} />
+        <Route path="/kids-laser-tag-blaster-set" element={<KidsLaserTagBlasterSetPage />} />
         <Route path="/ch-25-mini" element={<Chanel25MiniStudioPage />} />
         <Route path="/ch-25-mini-uk" element={<Chanel25MiniFarfetchUkPage />} />
         <Route path="/ch-25-jp" element={<Chanel25MiniJPPage />} />
