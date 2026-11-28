@@ -57,6 +57,13 @@
       "when": 1795900800000,
       "tag": "0007_register_blue_halo_bird_watch_active_checkout_variant",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795905000000,
+      "tag": "0008_register_blue_halo_bird_watch_admin_product",
+      "breakpoints": true
     }
   ]
 }
