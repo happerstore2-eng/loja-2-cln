@@ -79,7 +79,7 @@ describe('blue halo bird watch page', () => {
     renderPage(search);
     expect(screen.getAllByText(price).length).toBeGreaterThan(0);
     expect(screen.getAllByText(shipping).length).toBeGreaterThan(0);
-    const buttons = screen.getAllByRole('button', { name: 'Add to Cart' });
+    const buttons = screen.getAllByRole('button', { name: 'Secure Checkout' });
     expect(buttons.length).toBeGreaterThan(1);
     fireEvent.click(buttons[0]);
     await waitFor(() => expect(navigateSameTab).toHaveBeenCalledWith(checkoutFor(currency, country)));
@@ -94,7 +94,7 @@ describe('blue halo bird watch page', () => {
     });
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     renderPage();
-    const buttons = screen.getAllByRole('button', { name: 'Add to Cart' });
+    const buttons = screen.getAllByRole('button', { name: 'Secure Checkout' });
     expect(buttons.length).toBe(3);
     fireEvent.click(buttons[buttons.length - 1]);
     await waitFor(() => expect(navigateSameTab).toHaveBeenCalledWith(checkoutFor('USD', 'US')));
