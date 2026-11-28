@@ -1,6 +1,6 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useRef } from "react";
-import { FreeLocalShipping } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { CHANEL_25_IMAGES } from "@/components/ChanelColorSelector";
@@ -235,7 +235,7 @@ const Chanel25MiniWhopPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">${PRICE}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> Local Shipping · US
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
           <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
@@ -280,7 +280,7 @@ const Chanel25MiniWhopPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Local Shipping · US</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
@@ -451,7 +451,7 @@ const Chanel25MiniWhopPage = () => {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Shipping</span>
-                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> Local Shipping · US</span>
+                      <span className="flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> <LocalShippingLabel /></span>
                     </div>
                     <div className="flex justify-between pt-2 border-t border-black/10">
                       <span className="font-semibold">Total</span>

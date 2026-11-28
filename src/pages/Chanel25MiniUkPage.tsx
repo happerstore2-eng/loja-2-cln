@@ -1,6 +1,7 @@
 import { CHANEL_25_PRICE_USD, CHANEL_25_COMPARE_USD } from "@/lib/productMarketPrices";
 import { convertPrice, ensureLiveRates } from "@/lib/currency";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
@@ -154,7 +155,7 @@ const Chanel25MiniUkPage = () => {
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-green-600/10 text-green-700 border border-green-600/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em]">
-              <Truck className="w-3 h-3" /> Local Shipping · UK
+              <Truck className="w-3 h-3" /> <LocalShippingLabel />
             </span>
             <span className="text-[11px] text-muted-foreground">Ships from a UK warehouse — no customs, no import fees.</span>
           </div>
@@ -202,7 +203,7 @@ const Chanel25MiniUkPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Local Shipping · UK</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
 
             <div className="text-center">
@@ -333,7 +334,7 @@ const Chanel25MiniUkPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: "Local Shipping · UK", d: "Dispatched from the UK in 24h with full tracking." },
+            { icon: Truck, t: <LocalShippingLabel />, d: "Dispatched from the UK in 24h with full tracking." },
             { icon: RotateCcw, t: "30-day returns", d: "Not in love? Send it back for a full refund." },
             { icon: ShieldCheck, t: "Quality guarantee", d: "Every bag is inspected before dispatch." },
           ].map((b) => (

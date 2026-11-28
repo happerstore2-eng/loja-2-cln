@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { storefrontApiRequest, PRODUCT_BY_HANDLE_QUERY } from "@/lib/shopify";
@@ -18,7 +19,6 @@ const ProductPage = () => {
   const { handle } = useParams<{ handle: string }>();
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedImage, setSelectedImage] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [quantity, setQuantity] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>("description");
@@ -128,30 +128,10 @@ const ProductPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images */}
-            <div className="space-y-4">
-              <div className="aspect-square bg-secondary overflow-hidden rounded-2xl">
-                {images[selectedImage] ? (
-                  <img src={images[selectedImage].node.url} alt={images[selectedImage].node.altText || product.title} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>
-                )}
-              </div>
-              {images.length > 1 && (
-                <div className="grid grid-cols-5 gap-2">
-                  {images.map((img: any, i: number) => (
-                    <button
-                      key={i}
-                      onClick={() => setSelectedImage(i)}
-                      className={`aspect-square bg-secondary overflow-hidden rounded-xl border-2 transition-colors ${
-                        i === selectedImage ? "border-foreground" : "border-transparent"
-                      }`}
-                    >
-                      <img src={img.node.url} alt={img.node.altText || ""} className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <ProductImageCarousel
+              photos={images.map((img: { node: { url: string; altText?: string } }) => ({ src: img.node.url, alt: img.node.altText || product.title }))}
+              imageClassName="h-full w-full object-cover"
+            />
 
             {/* Product Info */}
             <div>

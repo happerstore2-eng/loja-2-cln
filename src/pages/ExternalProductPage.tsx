@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useCartStore } from "@/stores/cartStore";
@@ -18,7 +19,6 @@ const ExternalProductPage = () => {
   const product = handle ? getExternalProductByHandle(handle) : undefined;
   const shopifyFormat = product ? externalProductToShopifyFormat(product) : null;
 
-  const [selectedImage, setSelectedImage] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState<number | null>(
     product?.variants[0]?.id ?? null
   );
@@ -80,30 +80,10 @@ const ExternalProductPage = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images */}
-            <div className="space-y-4">
-              <div className="aspect-square bg-secondary overflow-hidden rounded-2xl">
-                <img
-                  src={product.images[selectedImage]}
-                  alt={product.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {product.images.length > 1 && (
-                <div className="grid grid-cols-5 gap-2">
-                  {product.images.map((img, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setSelectedImage(i)}
-                      className={`aspect-square bg-secondary overflow-hidden rounded-xl border-2 transition-colors ${
-                        i === selectedImage ? "border-foreground" : "border-transparent"
-                      }`}
-                    >
-                      <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <ProductImageCarousel
+              photos={product.images.map((src) => ({ src, alt: product.title }))}
+              imageClassName="h-full w-full object-cover"
+            />
 
             {/* Product Info */}
             <div>

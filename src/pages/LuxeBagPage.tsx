@@ -1,7 +1,7 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
-import { LocalShippingLabel } from "@/components/LocalShippingLabel";
+import { LocalShippingLabel, useFreeShippingLabel } from "@/components/LocalShippingLabel";
 import { Link } from "react-router-dom";
 import { Check, ShieldCheck, Truck, CreditCard, Star, Lock, ChevronDown, Clock, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -78,6 +78,7 @@ const CountdownTimer = () => {
 };
 
 const LuxeBagPage = () => {
+  const freeShipping = useFreeShippingLabel();
   const [imgIdx, setImgIdx] = useState(0);
   const [color, setColor] = useState<string>("white");
   const [qty, setQty] = useState(1);
@@ -156,7 +157,7 @@ const LuxeBagPage = () => {
       </header>
 
       <div className="bg-black text-white text-[11px] sm:text-xs text-center py-2 tracking-[0.15em] uppercase font-semibold">
-        ✨ Free Local Shipping · 30-Day Returns · Limited Stock
+        ✨ {freeShipping} · 30-Day Returns · Limited Stock
       </div>
       </div>
 

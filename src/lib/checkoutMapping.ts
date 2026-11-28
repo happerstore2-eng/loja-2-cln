@@ -4,6 +4,8 @@
  * No API calls needed — checkout uses direct permalink URLs.
  */
 import { useLocaleStore } from '@/stores/localeStore';
+import { readGeoCountry } from '@/lib/geoCountry';
+import { tierQuote } from '@/lib/geoPriceTiers';
 
 // Reads the buyer's detected country/currency/language so we can pre-select
 // them on Shopify's checkout page (e.g. BR buyer → BRL + Brazil region).
@@ -516,7 +518,17 @@ export function buildCheckoutPermalink(
   const queryParts: string[] = [];
   const hasKey = (k: string) => queryParts.some((p) => p.startsWith(k + '='));
 
-  if ((hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) || hasCelluLiftJpProduct) {
+  const exclusiveKirari59 = items.length > 0 && items.every((item) => (
+    (item.handle || '').startsWith('kirari')
+    && item.checkoutVariantId.replace('gid://shopify/ProductVariant/', '') === '43206583615578'
+  ));
+  if (exclusiveKirari59) {
+    const quote = tierQuote(59, readGeoCountry(
+      typeof window === 'undefined' ? '' : window.location.search,
+      typeof document === 'undefined' ? '' : document.cookie,
+    ));
+    if (quote) queryParts.push(`currency=${quote.currency}`, `country=${quote.country}`);
+  } else if ((hasKirariProduct && !hasMndProduct && !hasCloudMaxProduct) || hasCelluLiftJpProduct) {
     queryParts.push('locale=ja', 'currency=JPY');
   } else if (hasCloudMaxProduct) {
     queryParts.push('currency=GBP', 'country=GB', 'locale=en-GB', 'skip_shop_pay=true');

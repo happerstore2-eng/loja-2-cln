@@ -1,6 +1,6 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
-import { FreeLocalShipping } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel, useFreeShippingLabel } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import {
@@ -83,6 +83,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 const DysonAirwrapPage = () => {
+  const freeShipping = useFreeShippingLabel();
   const [qty, setQty] = useState(1);
   const [redirecting, setRedirecting] = useState(false);
   const [showStickyCta, setShowStickyCta] = useState(false);
@@ -129,7 +130,7 @@ const DysonAirwrapPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
 
-      <MaisonHeader dark hideNav topBarMessage="Special Edition · Free Local Shipping · UK" />
+      <MaisonHeader dark hideNav topBarMessage={`Special Edition · ${freeShipping}`} />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-10 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -160,7 +161,7 @@ const DysonAirwrapPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{PRICE_LABEL}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> Local Shipping · UK
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
           {/* Quantity */}
@@ -193,7 +194,7 @@ const DysonAirwrapPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Local Shipping · UK</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />

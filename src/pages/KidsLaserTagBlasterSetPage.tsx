@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Battery, ChevronLeft, ChevronRight, Lock, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { Battery, Lock, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
-import { Button } from "@/components/ui/button";
+import { useLocalShippingLabel } from "@/components/LocalShippingLabel";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { buildConfiguredLuxuryCheckoutUrl } from "@/lib/luxuryCheckout";
+import { withCheckoutLocale } from "@/lib/geoPriceTiers";
+import { navigateSameTab } from "@/lib/navigateSameTab";
+import { useGeoPrice } from "@/hooks/useGeoPrice";
 import { KIDS_LASER_TAG_OFFER } from "@/lib/kidsLaserTagOffer";
 import hero from "@/assets/kids-laser-tag/hero-chatgpt-b.png.asset.json";
 import kit from "@/assets/kids-laser-tag/laser-02.jpg.asset.json";
@@ -59,9 +63,10 @@ const FAQS = [
 ];
 
 function Prices({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
+  const geo = useGeoPrice(KIDS_LASER_TAG_OFFER.price);
   return <div className={`flex flex-wrap items-baseline gap-3 ${compact ? "text-sm" : "text-xl sm:text-2xl"}`}>
-    <span className={`line-through ${inverse ? "text-background/60" : "text-muted-foreground"}`}>${KIDS_LASER_TAG_OFFER.compareAt.toFixed(2)}</span>
-    <strong className={compact ? "text-lg" : "text-4xl sm:text-5xl font-semibold"}>${KIDS_LASER_TAG_OFFER.price.toFixed(2)}</strong>
+    <span className={`line-through ${inverse ? "text-background/60" : "text-muted-foreground"}`}>{geo.format(KIDS_LASER_TAG_OFFER.compareAt, 2)}</span>
+    <strong className={compact ? "text-lg" : "text-4xl sm:text-5xl font-semibold"}>{geo.format(KIDS_LASER_TAG_OFFER.price, 2)}</strong>
   </div>;
 }
 
@@ -78,12 +83,13 @@ function Editorial({ eyebrow, title, description, photo, reverse = false, childr
 }
 
 export default function KidsLaserTagBlasterSetPage() {
-  const [active, setActive] = useState(0);
   const [busy, setBusy] = useState(false);
   const [sticky, setSticky] = useState(false);
   const buying = useRef(false);
   const buySection = useRef<HTMLElement>(null);
-  const touchStart = useRef<number | null>(null);
+  const geo = useGeoPrice(KIDS_LASER_TAG_OFFER.price);
+  const shippingLabel = useLocalShippingLabel();
+  const ctaPrice = geo.format(KIDS_LASER_TAG_OFFER.price, 0) ?? `$${KIDS_LASER_TAG_OFFER.price}`;
 
   useEffect(() => {
     const onScroll = () => setSticky((buySection.current?.getBoundingClientRect().bottom ?? 1) < 0);
@@ -94,11 +100,11 @@ export default function KidsLaserTagBlasterSetPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Kids Laser Tag Blaster Set — $59 | Panthari";
+    document.title = `Kids Laser Tag Blaster Set — ${ctaPrice} | Panthari`;
     const entries = [
-      ["name", "description", "A 4-player infrared laser tag set with four blasters and four chest targets. Ages 8+. $59, with tracked US shipping and free 30-day returns."],
+      ["name", "description", `A 4-player infrared laser tag set with four blasters and four chest targets. Ages 8+. ${ctaPrice}, with tracked shipping and free 30-day returns.`],
       ["property", "og:title", document.title],
-      ["property", "og:description", "Kids Laser Tag Blaster Set — four-player screen-free fun for $59."],
+      ["property", "og:description", `Kids Laser Tag Blaster Set — four-player screen-free fun for ${ctaPrice}.`],
       ["property", "og:type", "product"],
       ["name", "twitter:card", "summary"],
     ];
@@ -112,16 +118,16 @@ export default function KidsLaserTagBlasterSetPage() {
       return () => { if (!existing) meta.remove(); else if (oldContent !== null) meta.setAttribute("content", oldContent); else meta.removeAttribute("content"); };
     });
     return () => { document.title = previousTitle; restore.forEach((fn) => fn()); };
-  }, []);
+  }, [ctaPrice]);
 
   const buy = async () => {
     if (buying.current) return;
     buying.current = true;
     setBusy(true);
     try {
-      const url = await buildConfiguredLuxuryCheckoutUrl(KIDS_LASER_TAG_OFFER.key, 1, "USD", "US");
+      const url = await buildConfiguredLuxuryCheckoutUrl(KIDS_LASER_TAG_OFFER.key, 1, geo.currency, geo.country);
       if (!url) throw new Error("Checkout is unavailable. Please try again.");
-      window.open(url, "_blank", "noopener,noreferrer");
+      navigateSameTab(withCheckoutLocale(url, geo.country, geo.currency));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unable to open checkout. Please try again.");
     } finally {
@@ -131,30 +137,14 @@ export default function KidsLaserTagBlasterSetPage() {
   };
 
   const cta = (isSticky = false) => <ProductPurchaseButton onClick={buy} disabled={busy} aria-busy={busy} className={`w-full rounded-full py-4 px-4 text-sm font-semibold ${isSticky ? "sm:w-auto sm:px-8" : ""}`}>
-    <Lock className="h-4 w-4" />{busy ? "Opening checkout…" : isSticky ? "Add to Cart — $59" : "Get Yours Before Christmas — $59"}
+    <Lock className="h-4 w-4" />{busy ? "Opening checkout…" : isSticky ? `Add to Cart — ${ctaPrice}` : `Get Yours Before Christmas — ${ctaPrice}`}
   </ProductPurchaseButton>;
 
   return <div className="kids-laser-tag-page min-h-screen bg-background text-foreground pb-28" lang="en-US" dir="ltr" data-no-translate>
     <MaisonHeader hideNav hideTopBar />
     <main>
       <section ref={buySection} id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
-        <div className="min-w-0">
-          <div className="relative aspect-square bg-secondary rounded-xl overflow-hidden" onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => {
-            const end = event.changedTouches[0]?.clientX;
-            if (touchStart.current !== null && end !== undefined && Math.abs(end - touchStart.current) > 40) setActive((i) => (i + (end < (touchStart.current ?? end) ? 1 : -1) + GALLERY.length) % GALLERY.length);
-            touchStart.current = null;
-          }}>
-            <img src={GALLERY[active].src} alt={GALLERY[active].alt} fetchPriority="high" className="w-full h-full object-contain" />
-            <div className="absolute bottom-3 right-3 flex items-center gap-2">
-              <Button variant="secondary" size="icon" aria-label="Previous photo" onClick={() => setActive((i) => (i + GALLERY.length - 1) % GALLERY.length)}><ChevronLeft /></Button>
-              <span className="bg-background text-foreground rounded-md px-3 py-2 text-xs tabular-nums">{active + 1} / {GALLERY.length}</span>
-              <Button variant="secondary" size="icon" aria-label="Next photo" onClick={() => setActive((i) => (i + 1) % GALLERY.length)}><ChevronRight /></Button>
-            </div>
-          </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
-            {GALLERY.map((photo, i) => <Button key={photo.src} variant="outline" onClick={() => setActive(i)} aria-label={`View photo ${i + 1}: ${photo.alt}`} aria-pressed={active === i} className={`h-auto p-0 aspect-square rounded-lg overflow-hidden border-2 bg-secondary ${active === i ? "border-foreground" : "border-transparent"}`}><img src={photo.src} alt="" className="w-full h-full object-contain" /></Button>)}
-          </div>
-        </div>
+        <ProductImageCarousel photos={GALLERY} />
         <div className="flex flex-col min-w-0">
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">Kids Laser Tag Blaster Set</h1>
           <p className="text-sm mt-3">★★★★★ 4.9/5</p>
@@ -162,11 +152,11 @@ export default function KidsLaserTagBlasterSetPage() {
           <h2 className="font-serif text-2xl sm:text-3xl mt-6 leading-tight">The Christmas Gift That Gets Kids Off the Couch and Into the Game</h2>
           <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">A laser tag blaster set made for living rooms, backyards and birthday parties. Hours of active, screen-free fun, and the whole family can join in.</p>
           <div className="mt-6"><Prices /></div>
-          <p className="text-xs text-muted-foreground mt-2 inline-flex items-center gap-2"><Truck className="h-3.5 w-3.5" />Local Shipping · US.</p>
+          <p className="text-xs text-muted-foreground mt-2 inline-flex items-center gap-2"><Truck className="h-3.5 w-3.5" />{shippingLabel}</p>
           <div className="mt-6">{cta()}</div>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-4 text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" />Secure checkout</span>
-            <span className="inline-flex items-center gap-1"><Truck className="h-3 w-3" />Ships across the US</span>
+            <span className="inline-flex items-center gap-1"><Truck className="h-3 w-3" />{shippingLabel.endsWith(' AU') ? 'Ships across Australia' : shippingLabel.endsWith(' CA') ? 'Ships across Canada' : `Ships across the ${shippingLabel.replace('Local Shipping ', '')}`}</span>
             <span className="inline-flex items-center gap-1"><Battery className="h-3 w-3" />Batteries not included</span>
           </div>
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border text-center text-[10px]">
@@ -211,7 +201,7 @@ export default function KidsLaserTagBlasterSetPage() {
 
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-4xl">
         <div className="grid sm:grid-cols-3 gap-6 text-center">{[
-          { icon: Truck, title: "Local Shipping · US.", text: SHIPPING },
+          { icon: Truck, title: shippingLabel, text: SHIPPING },
           { icon: RotateCcw, title: "30-Day Free Returns", text: RETURNS },
           { icon: ShieldCheck, title: "Secure checkout", text: "Not in love? Send it back, full refund." },
         ].map(({ icon: Icon, title, text }) => <div key={title} className="border-t border-border pt-6"><Icon className="h-5 w-5 mx-auto mb-3" /><h3 className="text-sm font-semibold">{title}</h3><p className="mt-2 text-xs text-muted-foreground leading-relaxed">{text}</p></div>)}</div>

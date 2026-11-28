@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Star, Truck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { useShippingCountryCode } from "@/components/LocalShippingLabel";
+import { localShippingLabel, useShippingCountryCode } from "@/components/LocalShippingLabel";
 import { productDispatchDate } from "@/lib/productDispatch";
 import { cn } from "@/lib/utils";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -35,7 +35,7 @@ function PurchaseBenefits({ trustLine, language = "en", translatable = false, sh
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Truck className="h-3.5 w-3.5 shrink-0 text-checkout-soft" />
-          {japanese ? "国内配送 · 日本" : `Local Shipping${country ? ` · ${country}` : ""}`}
+          {japanese ? "国内配送 · 日本" : localShippingLabel(country)}
         </span>
       </div>
       <div className="flex items-center gap-3 rounded-xl border border-border bg-secondary px-3 py-3 text-left">
