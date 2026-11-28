@@ -102,7 +102,7 @@ export default function KidsLaserTagBlasterSetPage() {
     const previousTitle = document.title;
     document.title = `Kids Laser Tag Blaster Set — ${ctaPrice} | Panthari`;
     const entries = [
-      ["name", "description", `A 4-player infrared laser tag set with four blasters and four chest targets. Ages 8+. ${ctaPrice}, with tracked shipping and free 30-day returns.`],
+      ["name", "description", `A 4-player infrared laser tag set with four blasters and four chest targets. ${ctaPrice}, with tracked shipping and free 30-day returns.`],
       ["property", "og:title", document.title],
       ["property", "og:description", `Kids Laser Tag Blaster Set — four-player screen-free fun for ${ctaPrice}.`],
       ["property", "og:type", "product"],
@@ -147,8 +147,8 @@ export default function KidsLaserTagBlasterSetPage() {
         <ProductImageCarousel photos={GALLERY} />
         <div className="flex flex-col min-w-0">
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">Kids Laser Tag Blaster Set</h1>
-          <p className="text-sm mt-3">★★★★★ 4.9/5</p>
-          <p className="text-xs text-muted-foreground mt-4">4-player set · Ages 8+ · Christmas gift</p>
+          <p className="text-sm mt-3"><span className="text-[#FACC15]">★★★★★</span> 4.9/5</p>
+          <p className="text-xs text-muted-foreground mt-4">4-player set · Christmas gift</p>
           <h2 className="font-serif text-2xl sm:text-3xl mt-6 leading-tight">The Christmas Gift That Gets Kids Off the Couch and Into the Game</h2>
           <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">A laser tag blaster set made for living rooms, backyards and birthday parties. Hours of active, screen-free fun, and the whole family can join in.</p>
           <div className="mt-6"><Prices /></div>
@@ -214,7 +214,7 @@ export default function KidsLaserTagBlasterSetPage() {
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-2xl">
           <p className="text-sm">Kids Laser Tag Blaster Set</p><div className="flex justify-center mt-4"><Prices inverse /></div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-6 leading-tight">Get yours before Christmas.</h2>
-          <p className="mt-4 text-sm sm:text-base text-background/80 leading-relaxed">A 4-player infrared set for living rooms, backyards and birthday parties. Ages 8+.</p>
+          <p className="mt-4 text-sm sm:text-base text-background/80 leading-relaxed">A 4-player infrared set for living rooms, backyards and birthday parties.</p>
           <div className="mt-6 max-w-md mx-auto">{cta()}</div>
         </div>
       </section>
