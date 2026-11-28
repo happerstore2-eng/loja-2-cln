@@ -124,7 +124,7 @@ export default function BlueHaloBirdWatchPage() {
   };
 
   const cta = (isSticky = false) => <ProductPurchaseButton onClick={buy} disabled={busy} aria-busy={busy} className={`w-full rounded-full py-4 px-4 text-sm font-semibold ${isSticky ? "sm:w-auto sm:px-8" : ""}`}>
-    <Lock className="h-4 w-4" />{busy ? "Opening checkout…" : "Add to Cart"}
+    <Lock className="h-4 w-4" />{busy ? "Opening checkout…" : "Secure Checkout"}
   </ProductPurchaseButton>;
 
   return <div className="blue-halo-bird-watch-page min-h-screen bg-background text-foreground pb-28" lang="en-US" dir="ltr" data-no-translate>
