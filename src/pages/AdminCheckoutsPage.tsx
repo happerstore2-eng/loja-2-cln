@@ -10,6 +10,8 @@ import { toast } from 'sonner';
 import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, rotateVariantId } from '@/lib/luxuryCheckout';
 import { KIDS_LASER_TAG_OFFER } from '@/lib/kidsLaserTagOffer';
 import laserTagPhoto from '@/assets/kids-laser-tag/hero-chatgpt-b.png.asset.json';
+import { BLUE_HALO_BIRD_WATCH_OFFER } from '@/lib/blueHaloBirdWatchOffer';
+import birdWatchPhoto from '@/assets/blue-halo-bird-watch/blue-halo-bird-watch-3.jpg';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
 import { CHANEL_CHECKOUT_UPSELLS } from '@/lib/chanelCheckoutUpsells';
@@ -75,6 +77,7 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 /** Foto do produto para cada chave de variante (bolsas estáticas + produtos do admin). */
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
   if (key === KIDS_LASER_TAG_OFFER.key) return laserTagPhoto.url;
+  if (key === BLUE_HALO_BIRD_WATCH_OFFER.key) return birdWatchPhoto;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return chanelStudioUkPhoto.url;
   if (key === CHANEL_JAPAN_OFFER.key) return chanelJapanPhoto.url;
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
@@ -110,6 +113,7 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
   if (key === KIDS_LASER_TAG_OFFER.key) return KIDS_LASER_TAG_OFFER.price;
+  if (key === BLUE_HALO_BIRD_WATCH_OFFER.key) return BLUE_HALO_BIRD_WATCH_OFFER.price;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return CHANEL_STUDIO_UK_OFFER.price;
   if (key === CHANEL_JAPAN_OFFER.key) return CHANEL_JAPAN_OFFER.price;
   if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;

@@ -11,8 +11,8 @@ export type GeoTierPrice = {
 
 /**
  * Fixed local prices keyed by the USD base price.
+ * Each base is its own tier, so a new price does not change an existing one.
  * Pages whose price is not listed here stay on their existing pricing.
- * Add another base (for example 79) to give that price the same treatment.
  */
 export const GEO_PRICE_TIERS: Record<number, Record<GeoMarket, GeoTierPrice>> = {
   59: {
@@ -20,6 +20,12 @@ export const GEO_PRICE_TIERS: Record<number, Record<GeoMarket, GeoTierPrice>> = 
     AU: { country: 'AU', currency: 'AUD', amount: 91, symbol: '$' },
     GB: { country: 'GB', currency: 'GBP', amount: 46, symbol: '£' },
     CA: { country: 'CA', currency: 'CAD', amount: 86, symbol: '$' },
+  },
+  129: {
+    US: { country: 'US', currency: 'USD', amount: 129, symbol: '$' },
+    AU: { country: 'AU', currency: 'AUD', amount: 197, symbol: '$' },
+    GB: { country: 'GB', currency: 'GBP', amount: 100, symbol: '£' },
+    CA: { country: 'CA', currency: 'CAD', amount: 187, symbol: '$' },
   },
 };
 

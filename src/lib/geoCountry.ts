@@ -20,7 +20,7 @@ export function cookieCountry(cookie: string): string | null {
 }
 
 /**
- * Visitor country for $59 pricing and shipping labels.
+ * Visitor country for tier pricing and shipping labels.
  * Order: `?country=` override, then the Vercel geo cookie, then US.
  */
 export function readGeoCountry(search = '', cookie = ''): string {

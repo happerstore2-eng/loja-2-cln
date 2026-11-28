@@ -37,6 +37,7 @@ import CelluLiftJPPage from "@/pages/CelluLiftJPPage.tsx";
 import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import KidsLaserTagBlasterSetPage from "@/pages/KidsLaserTagBlasterSetPage";
+import BlueHaloBirdWatchPage from "@/pages/BlueHaloBirdWatchPage";
 import Chanel25MiniStudioPage from "@/pages/Chanel25MiniStudioPage";
 import Chanel25MiniFarfetchUkPage from "@/pages/Chanel25MiniFarfetchUkPage";
 import Chanel25MiniJPPage from "@/pages/Chanel25MiniJPPage";
@@ -133,6 +134,7 @@ const routeComponents: Record<(typeof APP_ROUTE_META)[number]["path"], Component
   "/bags": BagsCollectionPage,
   "/ch-25": Chanel25MiniPage,
   "/kids-laser-tag-blaster-set": KidsLaserTagBlasterSetPage,
+  "/blue-halo-bird-watch-br-129": BlueHaloBirdWatchPage,
   "/ch-25-mini": Chanel25MiniStudioPage,
   "/ch-25-mini-uk": Chanel25MiniFarfetchUkPage,
   "/ch-25-jp": Chanel25MiniJPPage,
