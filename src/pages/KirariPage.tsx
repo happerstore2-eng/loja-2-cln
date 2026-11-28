@@ -1,5 +1,7 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
+import { useGeoCountry } from "@/hooks/useGeoCountry";
+import { formatTierDisplay } from "@/lib/geoPriceTiers";
 import { Loader2, Star, Check, ShieldCheck, Truck, Clock, ChevronLeft, ChevronRight, Sparkles, Zap, Package, Award, Timer } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
@@ -21,8 +23,6 @@ import beforeAfter3 from "@/assets/qimgo/before-after-3.png";
 import beforeAfter4 from "@/assets/qimgo/before-after-4.png";
 import beforeAfter5 from "@/assets/qimgo/before-after-5.png";
 import cartProduct from "@/assets/qimgo/cart-product.png";
-
-const formatUSD = (amount: number) => `$${amount}`;
 
 const BRAND = "KIRARI";
 
@@ -96,6 +96,8 @@ const StarRow = ({ rating, count }: { rating: string; count: string }) => (
 const KirariPage = () => {
   const [selectedVariant, setSelectedVariant] = useState("kirari-14strips");
   const [loading, setLoading] = useState(false);
+  const country = useGeoCountry();
+  const money = (amount: number, base = amount) => formatTierDisplay(amount, country, base) ?? `$${amount}`;
   const addItem = useCartStore((s) => s.addItem);
   const countdown = useCountdown();
 
@@ -170,15 +172,15 @@ const KirariPage = () => {
                 <StarRow rating="4.9" count="3,847 reviews" />
 
                 <div className="flex items-baseline gap-3">
-                  <span className="text-[32px] font-extrabold leading-none">{formatUSD(selectedProduct.price)}</span>
-                  <span className="text-base text-muted-foreground line-through">{formatUSD(selectedProduct.compareAt)}</span>
+                  <span className="text-[32px] font-extrabold leading-none">{money(selectedProduct.price)}</span>
+                  <span className="text-base text-muted-foreground line-through">{money(selectedProduct.compareAt, selectedProduct.price)}</span>
                   <span className="bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>
                 </div>
 
                 {selectedProduct.savings > 0 && (
                   <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 text-xs text-green-700 font-bold flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
-                    Bundle & save {formatUSD(selectedProduct.savings)}!
+                    Bundle & save {money(selectedProduct.savings, selectedProduct.price)}!
                   </div>
                 )}
 
@@ -215,11 +217,11 @@ const KirariPage = () => {
                         )}
                         <div>
                           <p className="text-sm font-bold">{v.title}</p>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">{vDiscount}% OFF{v.savings > 0 ? ` · Save ${formatUSD(v.savings)}` : ""}</p>
+                          <p className="text-[11px] text-muted-foreground mt-0.5">{vDiscount}% OFF{v.savings > 0 ? ` · Save ${money(v.savings, v.price)}` : ""}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-lg font-extrabold">{formatUSD(v.price)}</p>
-                          <p className="text-[11px] text-muted-foreground line-through">{formatUSD(v.compareAt)}</p>
+                          <p className="text-lg font-extrabold">{money(v.price)}</p>
+                          <p className="text-[11px] text-muted-foreground line-through">{money(v.compareAt, v.price)}</p>
                         </div>
                       </button>
                     );
@@ -346,7 +348,7 @@ const KirariPage = () => {
                     ["Results in 30 min", true, false],
                     ["Enamel Safe", true, "△"],
                     ["42 Strips Included", true, "14~"],
-                    ["Price", "From $59", "$80+"],
+                    ["Price", `From ${money(59)}`, "$80+"],
                   ].map(([label, us, them], i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-secondary/50" : ""}>
                       <td className="p-3 text-xs font-medium">{label as string}</td>

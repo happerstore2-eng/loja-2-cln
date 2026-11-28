@@ -1,4 +1,7 @@
+import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { useGeoCountry } from "@/hooks/useGeoCountry";
+import { formatTierDisplay, tierBaseForAmount, tierQuote, withCheckoutLocale } from "@/lib/geoPriceTiers";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -69,8 +72,8 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
   const handle = fixedHandle ?? params.handle;
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [loading, setLoading] = useState(true);
-  const [active, setActive] = useState(0);
   const [qty, setQty] = useState(1);
+  const visitorCountry = useGeoCountry();
   const [showStickyCta, setShowStickyCta] = useState(false);
 
   const addItem = useLuxuryCart((s) => s.addItem);
@@ -141,10 +144,17 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
   }
 
   const images = product.images.length ? product.images : [""];
-  const priceLabel = formatProductMarketPrice(product.handle, product.price, currency);
-  const totalLabel = formatProductMarketPrice(product.handle, product.price, currency, qty);
-  const compareLabel =
-    product.compare_at && product.compare_at > product.price ? fmt(product.compare_at) : null;
+  const tierBase = tierBaseForAmount(product.price);
+  const tier = tierBase == null ? null : tierQuote(tierBase, visitorCountry);
+  const priceLabel = tier && tierBase != null
+    ? formatTierDisplay(product.price, visitorCountry, tierBase, 2)!
+    : formatProductMarketPrice(product.handle, product.price, currency);
+  const totalLabel = tier && tierBase != null
+    ? formatTierDisplay(product.price * qty, visitorCountry, tierBase, 2)!
+    : formatProductMarketPrice(product.handle, product.price, currency, qty);
+  const compareLabel = product.compare_at && product.compare_at > product.price
+    ? (tier && tierBase != null ? formatTierDisplay(product.compare_at, visitorCountry, tierBase, 2) : fmt(product.compare_at))
+    : null;
 
   const directCheckout = isDirectCheckoutHandle(product.handle);
   const buyLabel = (fallback: string) =>
@@ -159,11 +169,12 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
       trackInitiateCheckout({ value: product.price * qty, currency, numItems: qty, contentIds: [product.handle] });
       try {
         // Wait for country detection so the checkout opens in the visitor's market.
-        await detectLocale();
-        const locale = useLocaleStore.getState();
-        const url = await buildConfiguredLuxuryCheckoutUrl(product.handle, qty, locale.currency, locale.country);
+        const locale = tier
+          ? { currency: tier.currency, country: tier.country }
+          : await detectLocale().then(() => useLocaleStore.getState());
+        const url = await buildConfiguredLuxuryCheckoutUrl(product.handle, qty, locale.currency, locale.country ?? undefined);
         if (!url) throw new Error("Product variant is not configured in the active checkout");
-        navigateSameTab(url);
+        navigateSameTab(tier ? withCheckoutLocale(url, tier.country, tier.currency) : url);
       } catch (err) {
         console.error(err);
         setCheckoutError("We couldn't open checkout. Please try again.");
@@ -193,32 +204,10 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
         className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16"
       >
         <div>
-          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            {images[active] ? (
-              <img
-                src={images[active]}
-                alt={product.title}
-                className="w-full h-full object-contain p-1 sm:p-3 mix-blend-multiply"
-              />
-            ) : (
-              <div className="w-full h-full grid place-items-center text-neutral-400 text-xs">No image</div>
-            )}
-          </div>
-          {images.length > 1 && (
-            <div className="grid grid-cols-4 gap-2 mt-2">
-              {images.map((src, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActive(i)}
-                  className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${
-                    active === i ? "border-foreground" : "border-transparent"
-                  }`}
-                >
-                  <img src={src} alt="" className="w-full h-full object-contain p-0.5 mix-blend-multiply" />
-                </button>
-              ))}
-            </div>
-          )}
+          <ProductImageCarousel
+            photos={images.filter(Boolean).map((src) => ({ src, alt: product.title }))}
+            imageClassName="h-full w-full object-contain p-1 mix-blend-multiply sm:p-3"
+          />
         </div>
 
         <div className="flex flex-col">

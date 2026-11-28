@@ -25,8 +25,7 @@ import review2 from "@/assets/ysl-heels/reviews/rev-238.png.asset.json";
 import review3 from "@/assets/ysl-heels/reviews/rev-239.png.asset.json";
 import review4 from "@/assets/ysl-heels/reviews/rev-240.png.asset.json";
 import { navigateSameTab } from "@/lib/navigateSameTab";
-
-const SHIPPING_LABEL = "Local Shipping · UK";
+import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 
 const IMAGES = [ysl1.url, ysl2.url, ysl3.url, ysl4.url];
 
@@ -174,7 +173,7 @@ const YslHeelsPage = () => {
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> {SHIPPING_LABEL}
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
           <div className="mt-6">
@@ -203,7 +202,7 @@ const YslHeelsPage = () => {
 
           <div className="mt-5">{stockNotice}</div>
 
-          <ProductPurchaseButton showBenefits shippingCountry="UK"
+          <ProductPurchaseButton showBenefits
             onClick={handleBuy}
             disabled={redirecting}
             className=" disabled:opacity-70 mt-3 w-full py-4 rounded-full uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
@@ -220,7 +219,7 @@ const YslHeelsPage = () => {
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">{SHIPPING_LABEL}</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />
@@ -318,7 +317,7 @@ const YslHeelsPage = () => {
       <section className="container mx-auto px-4 lg:px-8 py-10 lg:py-16 max-w-3xl">
         <div className="grid sm:grid-cols-3 gap-3">
           {[
-            { icon: Truck, t: `Free ${SHIPPING_LABEL}`, d: "Ships in 24h with full tracking." },
+            { icon: Truck, t: <FreeLocalShipping />, d: "Ships in 24h with full tracking." },
             { icon: RotateCcw, t: "30-Day Free Returns", d: "Not in love? Send it back, full refund." },
             { icon: ShieldCheck, t: "Quality Guarantee", d: "Every pair inspected before shipping." },
           ].map((b, i) => (

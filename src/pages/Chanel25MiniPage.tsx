@@ -2,7 +2,7 @@ import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
-import { FreeLocalShipping } from "@/components/LocalShippingLabel";
+import { FreeLocalShipping, LocalShippingLabel, useFreeShippingLabel } from "@/components/LocalShippingLabel";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useReviewOverrides } from "@/hooks/useReviewOverrides";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
@@ -122,6 +122,7 @@ type Chanel25MiniPresentation = {
 };
 
 const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
+  const freeShipping = useFreeShippingLabel();
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
@@ -192,7 +193,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   return (
     <div className={`min-h-screen bg-background text-foreground ${simplified ? "chanel-studio-page" : ""}`}>
 
-      <MaisonHeader hideTopBar={simplified} hideNav={simplified} dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage="Stock Change · Free Local Shipping · US" />
+      <MaisonHeader hideTopBar={simplified} hideNav={simplified} dark={!headerLogo} logoSrc={headerLogo} brandName={brandName} topBarMessage={`Stock Change · ${freeShipping}`} />
 
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
@@ -234,7 +235,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           {!simplified && <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-            <Truck className="w-3 h-3" /> Local Shipping · US
+            <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>}
 
           {!hideColors && <ChanelColorSelector active={color} onSelect={selectColor} />}
@@ -288,7 +289,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
               <Truck className="w-4 h-4 mx-auto mb-1" />
-              <p className="text-[10px] uppercase tracking-wider">Local Shipping · US</p>
+              <p className="text-[10px] uppercase tracking-wider"><LocalShippingLabel /></p>
             </div>
             <div className="text-center">
               <RotateCcw className="w-4 h-4 mx-auto mb-1" />

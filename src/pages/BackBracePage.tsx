@@ -3,10 +3,11 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight, Headphones, Lock, Quote,
 import { ProductPurchaseButton } from '@/components/ProductPurchaseButton';
 import { EilikFooter, EilikHeader } from '@/components/EilikLayout';
 import { configuredVariantId, getActiveLuxuryConfig, invalidateLuxuryCheckoutCache } from '@/lib/luxuryCheckout';
-import { BACK_BRACE_OFFER, BACK_BRACE_SIZES, backBraceDiscountPercent, formatBackBracePrice, type BackBraceSizeId } from '@/lib/backBraceOffer';
+import { BACK_BRACE_OFFER, BACK_BRACE_SIZES, backBraceDiscountPercent, type BackBraceSizeId } from '@/lib/backBraceOffer';
+import { useGeoPrice } from '@/hooks/useGeoPrice';
+import { withCheckoutLocale } from '@/lib/geoPriceTiers';
 import { createBackBraceCheckout } from '@/lib/backBraceCheckout';
 import { BACK_BRACE_REVIEWS, BACK_BRACE_REVIEW_TOTAL } from '@/lib/backBraceReviews';
-import { useLocaleStore } from '@/stores/localeStore';
 import { useLocalShippingLabel } from '@/components/LocalShippingLabel';
 import b1 from '@/assets/back-brace/brace-1.jpg.asset.json';
 import b2 from '@/assets/back-brace/brace-2.jpg.asset.json';
@@ -122,9 +123,8 @@ export default function BackBracePage() {
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState('');
   const [showSticky, setShowSticky] = useState(false);
-  const currency = useLocaleStore((s) => s.currency);
-  useLocaleStore((s) => s.ratesVersion);
-  const money = (usd: number) => formatBackBracePrice(usd, currency);
+  const geo = useGeoPrice(OFFER.price);
+  const money = (usd: number) => geo.format(usd, 2) ?? `$${usd.toFixed(2)}`;
   const price = money(OFFER.price);
   const compareAt = money(OFFER.compareAt);
   const shipping = useLocalShippingLabel();
@@ -166,7 +166,8 @@ export default function BackBracePage() {
     setBuying(true);
     setError('');
     try {
-      window.location.assign(await createBackBraceCheckout(chosen, useLocaleStore.getState().country));
+      const url = await createBackBraceCheckout(chosen, geo.country);
+      window.location.assign(withCheckoutLocale(url, geo.country, geo.currency));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to open checkout.');
       setBuying(false);
