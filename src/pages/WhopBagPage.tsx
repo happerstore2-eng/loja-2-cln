@@ -6,7 +6,10 @@ import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
 import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
+import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { useExactPrices } from "@/hooks/useExactPrice";
+import { withCheckoutLocale } from "@/lib/geoPriceTiers";
+import { almaBbMarket, formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { Button } from "@/components/ui/button";
 import { buildConfiguredLuxuryCheckoutUrl, configuredVariantId, getActiveLuxuryConfig } from "@/lib/luxuryCheckout";
 import { navigateSameTab } from "@/lib/navigateSameTab";
@@ -55,6 +58,7 @@ const WhopBagPage = () => {
   const [error, setError] = useState<string | null>(null);
   const [checkoutAvailable, setCheckoutAvailable] = useState(false);
   const currency = useLiveCurrency();
+  const visitorCountry = useGeoCountry();
   const detectLocale = useLocaleStore((state) => state.detectLocale);
 
   useEffect(() => {
@@ -91,10 +95,16 @@ const WhopBagPage = () => {
     bag?.price ?? 0,
     bag?.compare,
   );
-  const priceLabel = exact.price;
-  const compareLabel = exact.compare ?? priceLabel;
+  const market = almaBbMarket(bag?.catalogKey, visitorCountry);
 
   if (!bag) return <Navigate to="/" replace />;
+
+  const priceLabel = market
+    ? formatProductMarketPrice(bag.catalogKey, bag.price, market.currency)
+    : exact.price;
+  const compareLabel = market
+    ? formatPrice(bag.compare, market.currency)
+    : exact.compare ?? priceLabel;
 
   const { price, compare, tagline, description, highlights } = bag;
   const images = bag.images;
@@ -119,10 +129,10 @@ const WhopBagPage = () => {
         // Wait for country detection before building the checkout URL so a
         // fast tap can never fall back to the US market.
         await detectLocale();
-        const locale = useLocaleStore.getState();
+        const locale = market ?? useLocaleStore.getState();
         const checkoutUrl = await buildConfiguredLuxuryCheckoutUrl(storeKey, 1, locale.currency, locale.country);
         if (!checkoutUrl) throw new Error("Product variant is not configured in the active checkout");
-        navigateSameTab(checkoutUrl);
+        navigateSameTab(market ? withCheckoutLocale(checkoutUrl, market.country, market.currency) : checkoutUrl);
       } catch (checkoutError) {
         console.error(checkoutError);
         setError("We couldn't open checkout. Please try again.");

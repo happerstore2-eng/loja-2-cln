@@ -1,5 +1,5 @@
 import { ProductImageCarousel } from "@/components/ProductImageCarousel";
-import { formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { almaBbMarket, formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { formatTierDisplay, tierBaseForAmount, tierQuote, withCheckoutLocale } from "@/lib/geoPriceTiers";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
@@ -81,7 +81,6 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
   const [checkingOut, setCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const currency = useLiveCurrency();
-  const fmt = (usd: number) => formatPrice(usd, currency);
 
   const reviewSlotKey = product?.review_slot_key || product?.handle || "__none";
   const stats = bagStatFor(product?.handle);
@@ -144,16 +143,18 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
   }
 
   const images = product.images.length ? product.images : [""];
+  const market = almaBbMarket(product.handle, visitorCountry);
+  const displayCurrency = market?.currency ?? currency;
   const tierBase = tierBaseForAmount(product.price);
   const tier = tierBase == null ? null : tierQuote(tierBase, visitorCountry);
   const priceLabel = tier && tierBase != null
     ? formatTierDisplay(product.price, visitorCountry, tierBase, 2)!
-    : formatProductMarketPrice(product.handle, product.price, currency);
+    : formatProductMarketPrice(product.handle, product.price, displayCurrency);
   const totalLabel = tier && tierBase != null
     ? formatTierDisplay(product.price * qty, visitorCountry, tierBase, 2)!
-    : formatProductMarketPrice(product.handle, product.price, currency, qty);
+    : formatProductMarketPrice(product.handle, product.price, displayCurrency, qty);
   const compareLabel = product.compare_at && product.compare_at > product.price
-    ? (tier && tierBase != null ? formatTierDisplay(product.compare_at, visitorCountry, tierBase, 2) : fmt(product.compare_at))
+    ? (tier && tierBase != null ? formatTierDisplay(product.compare_at, visitorCountry, tierBase, 2) : formatPrice(product.compare_at, displayCurrency))
     : null;
 
   const directCheckout = isDirectCheckoutHandle(product.handle);
@@ -171,10 +172,12 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
         // Wait for country detection so the checkout opens in the visitor's market.
         const locale = tier
           ? { currency: tier.currency, country: tier.country }
-          : await detectLocale().then(() => useLocaleStore.getState());
+          : market
+            ? market
+            : await detectLocale().then(() => useLocaleStore.getState());
         const url = await buildConfiguredLuxuryCheckoutUrl(product.handle, qty, locale.currency, locale.country ?? undefined);
         if (!url) throw new Error("Product variant is not configured in the active checkout");
-        navigateSameTab(tier ? withCheckoutLocale(url, tier.country, tier.currency) : url);
+        navigateSameTab(tier || market ? withCheckoutLocale(url, locale.country, locale.currency) : url);
       } catch (err) {
         console.error(err);
         setCheckoutError("We couldn't open checkout. Please try again.");
