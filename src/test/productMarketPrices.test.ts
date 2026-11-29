@@ -31,21 +31,24 @@ describe('Alma BB fixed market prices', () => {
   it('is fixed at 188 GBP in the UK', () => {
     expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(188);
     expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(188);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'GBP', 2)).toBe(376);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'GBP', 2)).toBe(376);
   });
 
   it('is fixed at 351 CAD in Canada', () => {
     expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'CAD')).toBe(350);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'CAD', 2)).toBe(700);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'CAD', 2)).toBe(700);
   });
 
   it('is fixed at 372 AUD in Australia', () => {
     expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'AUD')).toBe(317);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'AUD', 2)).toBe(634);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'AUD', 2)).toBe(634);
   });
 
-  it('keeps 242 USD in the US', () => {
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 242, 'USD')).toBe(242);
+  it('keeps 189 USD in the US', () => {
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'USD')).toBe(189);
+    for (let n = 1; n <= 5; n++) {
+      expect(productMarketAmount(`lv-bb-ttk-${n}`, 189, 'USD')).toBe(189);
+    }
   });
 });
 

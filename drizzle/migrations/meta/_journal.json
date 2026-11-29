@@ -64,6 +64,13 @@
       "when": 1795905000000,
       "tag": "0008_register_blue_halo_bird_watch_admin_product",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795923600000,
+      "tag": "0009_set_louis_vuitton_alma_bb_price_189",
+      "breakpoints": true
     }
   ]
 }

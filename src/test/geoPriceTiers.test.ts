@@ -65,6 +65,16 @@ describe('$59 geo price tier', () => {
   });
 });
 
+describe('prices without a geo tier', () => {
+  it('leaves $189 on the product USD price', () => {
+    expect(tierQuote(189, 'US')).toBeNull();
+    expect(tierQuote(189, 'GB')).toBeNull();
+    expect(tierQuote(189, 'AU')).toBeNull();
+    expect(tierQuote(189, 'CA')).toBeNull();
+    expect(formatTierDisplay(189, 'US', 189, 2)).toBeNull();
+  });
+});
+
 describe('$129 geo price tier', () => {
   it('uses the checkout prices for US, AU, GB and CA, and USD everywhere else', () => {
     expect(tierQuote(129, 'US')).toMatchObject({ currency: 'USD', amount: 129, country: 'US' });
