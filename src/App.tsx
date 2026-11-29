@@ -30,6 +30,7 @@ import NikeMind001AllPage from "@/pages/NikeMind001AllPage.tsx";
 import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import KidsLaserTagBlasterSetPage from "@/pages/KidsLaserTagBlasterSetPage";
 import BlueHaloBirdWatchPage from "@/pages/BlueHaloBirdWatchPage";
+import BlueHaloBirdWatchShopRedirect from "@/pages/BlueHaloBirdWatchShopRedirect";
 import Chanel25MiniStudioPage from "@/pages/Chanel25MiniStudioPage";
 import Chanel25MiniFarfetchUkPage from "@/pages/Chanel25MiniFarfetchUkPage";
 import Chanel25MiniJPPage from "@/pages/Chanel25MiniJPPage";
@@ -272,6 +273,7 @@ const AppContent = () => {
         <Route path="/dashboard-cod" element={<DashboardCodPage />} />
         <Route path="/visual-wellness/*" element={<VisualWellness />} />
         <Route path="/s/:handle" element={<ShopProductPage />} />
+        <Route path="/shop/blue-halo-bird-watch-br-129" element={<BlueHaloBirdWatchShopRedirect />} />
         <Route path="/shop/:handle" element={<ShopProductPage />} />
         {/* Unified admin shell — sidebar + shared header + rotation ticker */}
         <Route path="/admin" element={<AdminLayout />}>
