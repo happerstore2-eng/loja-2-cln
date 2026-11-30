@@ -94,10 +94,17 @@ export function adminOnlyProducts<T extends { handle: string }>(products: T[], b
   return products.filter((p) => !keys.has(p.handle));
 }
 
+/** Non-bag categories stay off the home grid even if show_on_home is still true. */
+const HOME_NON_BAG = /(\bumbrella\b|\bwatch(?:es)?\b|\bsneakers?\b|\bshoes?\b|\bheels?\b|\bboombox\b|\bspeakers?\b|\bcookers?\b|\bkitchen\b|\bgliders?\b|\brepellent\b|\blasers?\b|\bairwrap\b|\bdyson\b|\bbeauty\b|\bring\b)/i;
+
+export function isHomeHandbag(product: { handle: string; title: string }): boolean {
+  return !HOME_NON_BAG.test(`${product.handle} ${product.title}`);
+}
+
 /**
- * Dashboard products that belong in the home grid: they must be explicitly
+ * Dashboard products that belong in the home grid: handbags explicitly
  * flagged `show_on_home` (so electronics like the JBL Boombox stay out) and
- * must not be a kit bundle, which has its own home section.
+ * not a kit bundle, which has its own home section.
  */
 export function homeVisibleAdminProducts<T extends { handle: string; title: string; show_on_home: boolean }>(
   products: T[],
@@ -105,6 +112,7 @@ export function homeVisibleAdminProducts<T extends { handle: string; title: stri
 ): T[] {
   return adminOnlyProducts(products, bags)
     .filter((p) => p.show_on_home !== false)
+    .filter((p) => isHomeHandbag(p))
     .filter((p) => !/kit/i.test(p.title));
 }
 

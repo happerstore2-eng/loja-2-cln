@@ -9,6 +9,7 @@ import { ArrowRight, Star, ChevronLeft, ChevronRight, Truck, ShieldCheck, Rotate
 import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, homeVisibleAdminProducts } from "@/lib/luxuryBagsCatalog";
+import { homeBagCardImage } from "@/lib/catalogImages";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -203,19 +204,23 @@ const Index = () => {
   }, []);
   const mergedBags = [
     ...homeVisibleAdminProducts(adminBags, BAGS)
-      .map((p) => ({
-      name: p.title,
-      brand: p.vendor || "Panthari",
-      tag: "New In",
-      price: p.price,
-      compare: p.compare_at ?? p.price,
-      image: p.images[0] || "",
-      href: `/s/${p.handle}`,
-      key: `admin:${p.handle}` as LuxuryProductKey,
-      contain: true,
-      imageClass: undefined as string | undefined,
-    })),
-    ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)),
+      .map((p) => {
+        const card = homeBagCardImage(p);
+        return {
+          name: p.title,
+          brand: p.vendor || "Panthari",
+          tag: "New In",
+          price: p.price,
+          compare: p.compare_at ?? p.price,
+          image: card.src,
+          fixedImage: card.fixed,
+          href: `/s/${p.handle}`,
+          key: `admin:${p.handle}` as LuxuryProductKey,
+          contain: true,
+          imageClass: undefined as string | undefined,
+        };
+      }),
+    ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)).map((b) => ({ ...b, fixedImage: false })),
   ]
     .map((b) => ({ ...b }))
     .filter((b, i, arr) => {
@@ -269,10 +274,10 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
             {mergedBags.map((b) => (
-              <div key={b.name} className="group flex flex-col h-full">
+              <div key={b.name} className="group flex flex-col h-full" data-fixed-home-image={b.fixedImage ? "true" : undefined}>
                 <Link to={b.href} className="flex flex-col flex-1">
                   <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
-                    <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} group-hover:scale-105 transition-transform duration-500`} loading="lazy" />
+                    <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} ${b.fixedImage ? "" : "group-hover:scale-105"} transition-transform duration-500`} loading="lazy" />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>

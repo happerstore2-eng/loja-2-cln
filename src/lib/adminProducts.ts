@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { catalogImageUrl } from "@/lib/catalogImages";
 
 export type AdminProduct = {
   id: string;
@@ -24,7 +25,7 @@ function normalize(row: any): AdminProduct {
     price: Number(row.price ?? 0),
     compare_at: row.compare_at == null ? null : Number(row.compare_at),
     cost: row.cost == null ? null : Number(row.cost),
-    images: Array.isArray(row.images) ? row.images : [],
+    images: Array.isArray(row.images) ? row.images.map((url: string) => catalogImageUrl(url)) : [],
   };
 }
 
