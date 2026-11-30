@@ -6,7 +6,8 @@ import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useEffect, useState } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Loader2, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Loader2, ArrowLeft, Gift } from "lucide-react";
+import lvEarrings from "@/assets/lv-alma-bb/lv-earrings.png";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
@@ -264,6 +265,25 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
             <Lock className="w-3 h-3" /> Secure checkout · Encrypted payment
           </div>
           <TrustpilotStrip />
+
+          {/* Free gift — LV Monogram Earrings (Alma BB only) */}
+          {product.handle === ALMA_BB_REVIEW_KEY && (
+            <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3">
+              <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
+                <img src={lvEarrings} alt="Free LV Monogram Earrings" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <Gift className="w-3.5 h-3.5" />
+                  <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
+                </div>
+                <p className="font-serif text-base mt-0.5 leading-tight">LV Monogram Earrings</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+                  Complimentary with every bag · The gift edit.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-border">
             <div className="text-center">
