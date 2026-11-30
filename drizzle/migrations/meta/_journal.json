@@ -85,6 +85,13 @@
       "when": 1795990000000,
       "tag": "0011_set_alma_bb_main_image_and_price_199",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796004000000,
+      "tag": "0012_set_alma_bb_shop_checkout_prices_199",
+      "breakpoints": true
     }
   ]
 }

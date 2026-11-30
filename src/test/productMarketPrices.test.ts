@@ -28,20 +28,20 @@ describe('Chanel 25 Mini market prices follow the dollar', () => {
 });
 
 describe('Alma BB fixed market prices', () => {
-  it('is fixed at 147 GBP in the UK', () => {
-    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(147);
-    expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(147);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'GBP', 2)).toBe(294);
+  it('is fixed at 155 GBP in the UK', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP')).toBe(155);
+    expect(fixedProductMarketPrice('admin:louis-vuitton-alma-bb-bag', 'GBP')).toBe(155);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'GBP', 2)).toBe(310);
   });
 
-  it('is fixed at 274 CAD in Canada', () => {
-    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'CAD')).toBe(274);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'CAD', 2)).toBe(548);
+  it('is fixed at 289 CAD in Canada', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'CAD')).toBe(289);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'CAD', 2)).toBe(578);
   });
 
-  it('is fixed at 289 AUD in Australia', () => {
-    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'AUD')).toBe(289);
-    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'AUD', 2)).toBe(578);
+  it('is fixed at 305 AUD in Australia', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'AUD')).toBe(305);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'AUD', 2)).toBe(610);
   });
 
   it('keeps the catalog USD price and does not rewrite 199 back to 189', () => {
@@ -77,11 +77,12 @@ describe('Coach Tabby 20 UK price', () => {
 });
 
 describe('Alma BB TTK copies', () => {
-  it('use the same fixed market prices as the Alma BB', () => {
+  it('keep the $189 checkout amounts', () => {
     for (let n = 1; n <= 5; n++) {
       expect(fixedProductMarketPrice(`lv-bb-ttk-${n}`, 'GBP')).toBe(147);
       expect(fixedProductMarketPrice(`lv-bb-ttk-${n}`, 'CAD')).toBe(274);
       expect(fixedProductMarketPrice(`lv-bb-ttk-${n}`, 'AUD')).toBe(289);
+      expect(fixedProductMarketPrice(`lv-bb-ttk-${n}`, 'GBP')).not.toBe(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP'));
     }
   });
 });

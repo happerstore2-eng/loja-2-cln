@@ -10,16 +10,20 @@ export const CHANEL_25_COMPARE_USD = 6900;
  * Product-specific fixed market prices that bypass currency conversion.
  * The Chanel 25 Mini follows the dollar in every market (no entry here).
  */
-/** Measured on checkout.luxbagfinds.com for the $189 Alma BB variant. */
+/** Measured checkout for the $189 TTK Alma BB copies. */
 export const ALMA_BB_UK_PRICE_GBP = 147;
 export const ALMA_BB_CA_PRICE_CAD = 274;
 export const ALMA_BB_AU_PRICE_AUD = 289;
+/** Measured checkout for /s/louis-vuitton-alma-bb-bag at USD 199. */
+export const ALMA_BB_SHOP_UK_PRICE_GBP = 155;
+export const ALMA_BB_SHOP_CA_PRICE_CAD = 289;
+export const ALMA_BB_SHOP_AU_PRICE_AUD = 305;
 /** Identical Alma BB copies, each with its own Checkouts variant. */
 export const ALMA_BB_TTK_HANDLES = [1, 2, 3, 4, 5].map((n) => `lv-bb-ttk-${n}`);
 export const COACH_TABBY_20_UK_PRICE_GBP = 179;
 
 const FIXED_MARKET_PRICES: Record<string, Partial<Record<CurrencyCode, number>>> = {
-  'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_UK_PRICE_GBP, CAD: ALMA_BB_CA_PRICE_CAD, AUD: ALMA_BB_AU_PRICE_AUD },
+  'louis-vuitton-alma-bb-bag': { GBP: ALMA_BB_SHOP_UK_PRICE_GBP, CAD: ALMA_BB_SHOP_CA_PRICE_CAD, AUD: ALMA_BB_SHOP_AU_PRICE_AUD },
   ...Object.fromEntries(ALMA_BB_TTK_HANDLES.map((h) => [h, { GBP: ALMA_BB_UK_PRICE_GBP, CAD: ALMA_BB_CA_PRICE_CAD, AUD: ALMA_BB_AU_PRICE_AUD }])),
   'coach-tabby-20': { GBP: COACH_TABBY_20_UK_PRICE_GBP },
 };
