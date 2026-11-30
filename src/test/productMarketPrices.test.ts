@@ -44,7 +44,9 @@ describe('Alma BB fixed market prices', () => {
     expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'AUD', 2)).toBe(578);
   });
 
-  it('keeps 189 USD in the US', () => {
+  it('keeps the catalog USD price and does not rewrite 199 back to 189', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'USD')).toBeNull();
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'USD')).toBe(199);
     expect(productMarketAmount('louis-vuitton-alma-bb-bag', 189, 'USD')).toBe(189);
     for (let n = 1; n <= 5; n++) {
       expect(productMarketAmount(`lv-bb-ttk-${n}`, 189, 'USD')).toBe(189);
