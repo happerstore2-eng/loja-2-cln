@@ -226,7 +226,7 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{product.title}</h1>
           {isAlmaShop ? (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              A structured dome in monogram-style coated canvas, with leather trim, gold-tone hardware, and a removable strap.
+              A structured dome with a firm base, a double zip, and a strap that comes off when you want the handles.
             </p>
           ) : product.description && (
             <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed whitespace-pre-line">
@@ -266,7 +266,7 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
                 </div>
                 <p className="font-serif text-base mt-0.5 leading-tight">LV Monogram Earrings</p>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                  Complimentary with every bag · The gift edit.
+                  Included with this bag.
                 </p>
               </div>
             </div>

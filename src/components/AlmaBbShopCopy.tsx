@@ -1,12 +1,12 @@
-import { RotateCcw, Ruler, ShieldCheck, Truck } from "lucide-react";
+import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { FreeLocalShipping } from "@/components/LocalShippingLabel";
 
 const DETAILS = [
-  "Structured dome silhouette with a zip closure",
-  "Monogram-style coated canvas and leather trim",
-  "Gold-tone hardware",
-  "Top handles and a removable shoulder strap",
-  "Lined interior",
+  "Structured dome silhouette on a firm base",
+  "Carry it by the top handles, or across the body on the removable strap",
+  "Double-zip closure",
+  "Gold-tone padlock and key-bell hardware",
+  "Monogram-style coated canvas with leather trim",
 ];
 
 export function AlmaBbShopCopy() {
@@ -15,12 +15,12 @@ export function AlmaBbShopCopy() {
       <section className="py-12 lg:py-20">
         <div className="container mx-auto max-w-3xl px-4 text-center lg:px-8">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">The Detail</p>
-          <h2 className="mt-3 font-serif text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">A structured dome for every day</h2>
+          <h2 className="mt-3 font-serif text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">From the hand to the shoulder</h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            A compact dome bag in monogram-style coated canvas, finished with leather trim and gold-tone hardware. The shape stays structured, the strap comes off when you want to carry it by the handles, and the zip keeps the lined interior closed.
+            The dome keeps its shape on a structured base. Hold it by the top handles, or clip on the strap and wear it across the body. A double zip closes the lined interior.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Sized to sit at the shoulder or in the hand, from a morning out to dinner.
+            Gold-tone hardware finishes the front: a padlock and a key bell, set against monogram-style coated canvas and leather trim. Morning coffee to evening, it moves with you.
           </p>
           <p className="mt-10 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Why you'll love it</p>
           <ul className="mt-4 inline-block space-y-2.5 text-left text-sm text-muted-foreground sm:text-base">
@@ -31,11 +31,6 @@ export function AlmaBbShopCopy() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Dimensions</p>
-          <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Ruler className="h-4 w-4" />
-            23.5 × 17.5 × 11.5 cm · 9.3 × 6.9 × 4.5 in
-          </p>
         </div>
       </section>
 
