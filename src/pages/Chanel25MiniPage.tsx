@@ -128,28 +128,31 @@ type Chanel25MiniPresentation = {
 const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const freeShipping = useFreeShippingLabel();
   const [color, setColor] = useState("chanel-25-mini");
-  // productColor drives checkout/price/name — always black when priceUsd is set
-  const productColor = priceUsd != null ? "chanel-25-mini" : color;
-  // displayColor drives gallery images — follows the visual selector
-  const displayColor = color;
+  // productColor drives checkout variant — follows color selector even when priceUsd is set
+  // (price/name stay fixed at $349 / "Chanel 25 Mini Bag" via fallbackPrice + CHANEL_25_NAMES lock)
+  const productColor = color;
   const fallbackPrice = priceUsd ?? PRICE_USD;
   const followCatalog = fixedPrice == null && priceUsd == null;
-  const published = usePublishedOffer(followCatalog ? productColor : null, {
-    title: CHANEL_25_NAMES[productColor] ?? "Chanel 25 Mini Bag",
+  // When priceUsd is set, bypass Supabase entirely (handle=null) — price/name stay fixed
+  const catalogHandle = followCatalog ? color : null;
+  const published = usePublishedOffer(catalogHandle, {
+    title: priceUsd != null ? "Chanel 25 Mini Bag" : (CHANEL_25_NAMES[color] ?? "Chanel 25 Mini Bag"),
     vendor: "CHANEL",
     description: "The icon, reimagined. Lambskin, gold hardware, timeless silhouette.",
     price: fallbackPrice,
     compareAt: 6900,
-    images: productColor === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[productColor] ?? []),
+    images: color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[color] ?? []),
   });
-  // Gallery follows displayColor so clicking a color swatch shows its images
-  const galleryForDisplay = displayColor === "chanel-25-mini"
+  // Gallery follows color selector
+  const galleryForDisplay = color === "chanel-25-mini"
     ? (gallery ?? CHANEL_25_MAIN_GALLERY)
-    : (CHANEL_25_IMAGES[displayColor] ?? published.images);
-  // When priceUsd is passed, force blackHero (timeless elegance) as first image for black colorway
-  const IMAGES = (priceUsd != null && displayColor === "chanel-25-mini" && galleryForDisplay[0] !== blackHero.url)
-    ? [blackHero.url, ...galleryForDisplay.filter(src => src !== blackHero.url)]
-    : (priceUsd != null ? galleryForDisplay : published.images);
+    : (CHANEL_25_IMAGES[color] ?? published.images);
+  // When priceUsd is passed, force blackHero (timeless elegance) as first for black colorway
+  const IMAGES = priceUsd != null
+    ? (color === "chanel-25-mini" && galleryForDisplay[0] !== blackHero.url
+        ? [blackHero.url, ...galleryForDisplay.filter(src => src !== blackHero.url)]
+        : galleryForDisplay)
+    : published.images;
   const selectColor = (key: string) => { setColor(key); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
