@@ -184,7 +184,7 @@ const AppContent = () => {
         <Route path="/nike-mind-002" element={<NikeMind002Page />} />
         <Route path="/cellulift" element={<CelluLiftPage />} />
         <Route path="/cellulift-jp" element={<CelluLiftJPPage />} />
-        <Route path="/ch-25" element={<Chanel25MiniPage />} />
+        <Route path="/ch-25" element={<Chanel25MiniPage hideColors priceUsd={349} />} />
         <Route path="/kids-laser-tag-blaster-set" element={<KidsLaserTagBlasterSetPage />} />
         <Route path="/blue-halo-bird-watch-br-129" element={<BlueHaloBirdWatchPage />} />
         <Route path="/ch-25-mini" element={<Chanel25MiniStudioPage />} />
