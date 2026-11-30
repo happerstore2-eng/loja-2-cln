@@ -29,6 +29,7 @@ import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { ProductImageCarousel } from "@/components/ProductImageCarousel";
+import blackMain from "@/assets/chanel25black/bag-main.png.asset.json";
 
 
 
@@ -126,8 +127,10 @@ type Chanel25MiniPresentation = {
 const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const freeShipping = useFreeShippingLabel();
   const [color, setColor] = useState("chanel-25-mini");
-  // When priceUsd is passed, the product stays fixed on black regardless of color selector
+  // productColor drives checkout/price/name — always black when priceUsd is set
   const productColor = priceUsd != null ? "chanel-25-mini" : color;
+  // displayColor drives gallery images — follows the visual selector
+  const displayColor = color;
   const fallbackPrice = priceUsd ?? PRICE_USD;
   const followCatalog = fixedPrice == null && priceUsd == null;
   const published = usePublishedOffer(followCatalog ? productColor : null, {
@@ -138,8 +141,14 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
     compareAt: 6900,
     images: productColor === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[productColor] ?? []),
   });
-  const IMAGES = published.images;
-  // Color selector is visual-only when product is fixed (priceUsd passed)
+  // Gallery follows displayColor so clicking a color swatch shows its images
+  const galleryForDisplay = displayColor === "chanel-25-mini"
+    ? (gallery ?? CHANEL_25_MAIN_GALLERY)
+    : (CHANEL_25_IMAGES[displayColor] ?? published.images);
+  // When priceUsd is passed, force blackMain (white-bg photo) as first image for black colorway
+  const IMAGES = (priceUsd != null && displayColor === "chanel-25-mini" && galleryForDisplay[0] !== blackMain.url)
+    ? [blackMain.url, ...galleryForDisplay.filter(src => src !== blackMain.url)]
+    : (priceUsd != null ? galleryForDisplay : published.images);
   const selectColor = (key: string) => { setColor(key); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
