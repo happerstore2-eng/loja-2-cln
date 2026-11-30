@@ -41,8 +41,8 @@ describe('one-time handbag price increase', () => {
   });
 });
 describe('Alma BB owner price', () => {
-  it('sells for US$189', () => {
-    expect(WHOP_BAGS.find(b => b.catalogKey === 'louis-vuitton-alma-bb-bag')?.price).toBe(189);
+  it('sells for US$229', () => {
+    expect(WHOP_BAGS.find(b => b.catalogKey === 'louis-vuitton-alma-bb-bag')?.price).toBe(229);
   });
 });
 describe('Coach Tabby 20 owner price', () => {
