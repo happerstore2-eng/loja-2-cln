@@ -218,6 +218,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
         {/* Gallery */}
         <ProductImageCarousel
           photos={IMAGES.map((src, i) => ({ src, alt: `CHANEL 25 Mini Bag – photo ${i + 1}` }))}
+          className="max-w-[340px] sm:max-w-none mx-auto"
           imageClassName="h-full w-full object-contain p-2 sm:p-4"
         />
 
