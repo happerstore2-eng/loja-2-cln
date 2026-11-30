@@ -216,9 +216,11 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         {/* Gallery */}
-        <div className="flex gap-2">
-          {/* Thumbnails column */}
-          <div className="flex flex-col gap-2 w-16 sm:w-20 shrink-0">
+        <div>
+          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
+          </div>
+          <div className="grid grid-cols-4 gap-2 mt-2">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
@@ -228,10 +230,6 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
                 <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
               </button>
             ))}
-          </div>
-          {/* Main image */}
-          <div className="flex-1 aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
           </div>
         </div>
 
