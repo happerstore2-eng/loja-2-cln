@@ -27,7 +27,7 @@ export function ProductImageCarousel({
   if (!photo) return null;
 
   return (
-    <div className={cn('min-w-0', className)}>
+    <div className={cn('min-w-0 w-full max-w-full', className)}>
       <div
         className="relative aspect-square overflow-hidden rounded-xl bg-secondary"
         onTouchStart={(event) => {

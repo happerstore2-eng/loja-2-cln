@@ -26,6 +26,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { ALMA_BB_TTK_HANDLES } from "@/lib/productMarketPrices";
 import { isDirectCheckoutHandle } from "@/lib/directCheckoutProducts";
 import { ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
+import { AlmaBbShopCopy } from "@/components/AlmaBbShopCopy";
 import { AlmaBbTestimonials } from "@/components/AlmaBbTestimonials";
 
 const REVIEW_TEXTS = [
@@ -199,27 +200,35 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
 
   const photoReviews = reviewImages.filter((x): x is string => Boolean(x));
 
+  const isAlmaShop = product.handle === ALMA_BB_REVIEW_KEY;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <MaisonHeader />
 
+      <div className="overflow-x-hidden">
       <section
         id="buy-section"
-        className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16"
+        className="container mx-auto grid min-w-0 gap-6 px-4 py-5 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-12"
       >
-        <div>
+        <div className="min-w-0 w-full max-w-full overflow-hidden">
           <ProductImageCarousel
             photos={images.filter(Boolean).map((src) => ({ src, alt: product.title }))}
-            imageClassName="h-full w-full object-contain p-1 mix-blend-multiply sm:p-3"
+            className="w-full max-w-full"
+            imageClassName="h-full w-full max-w-full object-contain p-1 mix-blend-multiply sm:p-3"
           />
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           {product.vendor && (
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{product.vendor}</p>
           )}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{product.title}</h1>
-          {product.description && (
+          {isAlmaShop ? (
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              A structured dome in monogram-style coated canvas, with leather trim, gold-tone hardware, and a removable strap.
+            </p>
+          ) : product.description && (
             <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed whitespace-pre-line">
               {product.description}
             </p>
@@ -323,7 +332,9 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
         </div>
       </section>
 
-      {(product.handle === ALMA_BB_REVIEW_KEY || ALMA_BB_TTK_HANDLES.includes(product.handle)) ? <AlmaBbTestimonials /> : hasReviewPhotos && (
+      {isAlmaShop && <AlmaBbShopCopy />}
+
+      {(product.handle === ALMA_BB_REVIEW_KEY || ALMA_BB_TTK_HANDLES.includes(product.handle)) ? <AlmaBbTestimonials layout={isAlmaShop ? "paired" : "stack"} /> : hasReviewPhotos && (
         <section className="bg-secondary/40 py-12 lg:py-20">
           <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
             <div className="text-center">
@@ -400,6 +411,9 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
         </div>
       </section>
 
+      <YouMayAlsoLikeCarousel excludeKey={`admin:${product.handle}`} />
+      <LuxuryInstagramSection />
+      </div>
       {showStickyCta && (
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-4 py-3">
           <div className="container mx-auto flex items-center justify-between gap-4">
@@ -416,9 +430,6 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
           </div>
         </div>
       )}
-
-      <YouMayAlsoLikeCarousel excludeKey={`admin:${product.handle}`} />
-      <LuxuryInstagramSection />
       <MaisonFooter />
     </div>
   );
