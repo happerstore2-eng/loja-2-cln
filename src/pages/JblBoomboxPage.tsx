@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { useState, useEffect } from "react";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Volume2, BatteryFull, Droplets, Bluetooth, Mail, CreditCard, ArrowUp } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png";
@@ -101,7 +102,15 @@ const JblBoomboxPage = () => {
     const info = currencies[displayCurrency];
     return `${info.symbol}${convertPrice(usd, displayCurrency).toFixed(info.decimals)}`;
   };
-  const priceLabel = fmt(PRICE_USD);
+  const published = usePublishedOffer("jbl-boombox-4", {
+    title: "Boombox 4",
+    vendor: "JBL",
+    description: "",
+    price: PRICE_USD,
+    compareAt: null,
+    images: [],
+  });
+  const priceLabel = fmt(published.price);
   const shippingCode = useShippingCountryCode();
   const shippingLabel = shippingCode ? `Local Express Shipping · ${shippingCode}` : "Local Express Shipping";
 

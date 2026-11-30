@@ -10,6 +10,7 @@ import { TopBar, MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { type LuxuryProductKey } from "@/lib/luxuryCheckout";
 import { DEFAULT_BAG_IMAGE_CLASS, CHANEL_ZOOM, LV_BOULOGNE_ZOOM, COACH_ZOOM, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, homeVisibleAdminProducts } from "@/lib/luxuryBagsCatalog";
 import { homeBagCardImage } from "@/lib/catalogImages";
+import { findPublishedProduct } from "@/lib/publishedProduct";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LuxuryBrandsMarquee } from "@/components/LuxuryBrandsMarquee";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -220,7 +221,7 @@ const Index = () => {
           imageClass: undefined as string | undefined,
         };
       }),
-    ...applyAdminOverrides(BAGS, adminBags).filter((b) => !/kit/i.test(b.name)).map((b) => ({ ...b, fixedImage: false })),
+    ...applyAdminOverrides(BAGS.filter((b) => !/kit/i.test(b.name)), adminBags).map((b) => ({ ...b, fixedImage: false })),
   ]
     .map((b) => ({ ...b }))
     .filter((b, i, arr) => {
@@ -231,6 +232,12 @@ const Index = () => {
       (a.brand || "").localeCompare(b.brand || "", undefined, { sensitivity: "base" }) ||
       (a.name || "").localeCompare(b.name || "", undefined, { sensitivity: "base" })
     );
+  const chanelKit = findPublishedProduct(adminBags, "chanel-25-mini-kit");
+  const chanelKitPrice = chanelKit?.price ?? 349;
+  const chanelKitCompare = chanelKit?.compare_at ?? 6900;
+  const tabbyGift = findPublishedProduct(adminBags, "coach-tabby-26-brown");
+  const tabbyGiftPrice = tabbyGift?.price ?? 340;
+  const tabbyGiftCompare = tabbyGift?.compare_at ?? 690;
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -317,12 +324,12 @@ const Index = () => {
                 <span>Earrings included free with this kit.</span>
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", 349, currency)}</span>
-                <span className="text-neutral-400 line-through text-sm">{fmt(6900)}</span>
+                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", chanelKitPrice, currency)}</span>
+                <span className="text-neutral-400 line-through text-sm">{fmt(chanelKitCompare)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <AddToCartButton
-                  bag={{ key: "chanel-25-mini-kit" as LuxuryProductKey, name: "Chanel 25 Mini · Black + Earrings (Kit)", image: chanelKitBag.url, price: 349, compare: 6900 }}
+                  bag={{ key: "chanel-25-mini-kit" as LuxuryProductKey, name: chanelKit?.title || "Chanel 25 Mini · Black + Earrings (Kit)", image: chanelKit?.images?.[0] || chanelKitBag.url, price: chanelKitPrice, compare: chanelKitCompare }}
                   className="sm:w-auto px-8"
                 />
                 <Link
@@ -357,8 +364,8 @@ const Index = () => {
                 <span>Cherry keychain included free with this kit.</span>
               </div>
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{fmt(340)}</span>
-                <span className="text-neutral-400 line-through text-sm">{fmt(690)}</span>
+                <span className="text-2xl font-medium">{formatProductMarketPrice("coach-tabby-26-brown", tabbyGiftPrice, currency)}</span>
+                <span className="text-neutral-400 line-through text-sm">{fmt(tabbyGiftCompare)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link

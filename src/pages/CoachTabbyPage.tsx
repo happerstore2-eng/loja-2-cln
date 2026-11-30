@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -108,8 +109,16 @@ const CoachTabbyPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const published = usePublishedOffer("coach-tabby-20", {
+    title: "Tabby Shoulder Bag 20 · Brown",
+    vendor: "Coach",
+    description: "",
+    price: PRICE_USD,
+    compareAt: 349,
+    images: IMAGES,
+  });
+  const priceLabel = formatLocalized(published.price, displayCurrency);
+  const totalLabel = formatLocalized(published.price * qty, displayCurrency);
 
   // Direct checkout (no cart), same tab, visitor's country — like CH-25.
   const handleBuy = async () => {
@@ -136,10 +145,10 @@ const CoachTabbyPage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Coach Tabby Shoulder Bag 20" className="w-full h-full object-contain p-1 sm:p-3" />
+            <img src={published.images[active]} alt="Coach Tabby Shoulder Bag 20" className="w-full h-full object-contain p-1 sm:p-3" />
           </div>
           <div className="grid grid-cols-4 gap-2 mt-2">
-            {IMAGES.map((src, i) => (
+            {published.images.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
@@ -153,7 +162,7 @@ const CoachTabbyPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">COACH</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Tabby Shoulder Bag 20 · Brown</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             Refined pebbled leather, signature brass C closure, and a silhouette that carries effortlessly from morning to night.
           </p>
@@ -166,7 +175,7 @@ const CoachTabbyPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(349, displayCurrency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{published.compareAt ? formatLocalized(published.compareAt, displayCurrency) : null}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
@@ -226,7 +235,7 @@ const CoachTabbyPage = () => {
 
       <section className="container mx-auto px-4 lg:px-8 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-          {IMAGES.map((src, i) => (
+          {published.images.map((src, i) => (
             <div key={i} className="aspect-square bg-neutral-100 rounded-xl overflow-hidden">
               <img src={src} alt="" loading="lazy" className="w-full h-full object-contain p-1" />
             </div>

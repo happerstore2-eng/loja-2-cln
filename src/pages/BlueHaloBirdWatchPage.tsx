@@ -11,6 +11,8 @@ import { withCheckoutLocale } from "@/lib/geoPriceTiers";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { useGeoPrice } from "@/hooks/useGeoPrice";
 import { BLUE_HALO_BIRD_WATCH_OFFER } from "@/lib/blueHaloBirdWatchOffer";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
+import { storefrontUnitPriceLabel } from "@/lib/publishedProduct";
 import photo1 from "@/assets/blue-halo-bird-watch/blue-halo-bird-watch-1.jpg";
 import photo2 from "@/assets/blue-halo-bird-watch/blue-halo-bird-watch-2.jpg";
 import photo3 from "@/assets/blue-halo-bird-watch/blue-halo-bird-watch-3.jpg";
@@ -63,9 +65,14 @@ const FAQS = [
   ["How do shipping and returns work?", `${SHIPPING} ${RETURNS}`],
 ];
 
-function Price({ compact = false }: { compact?: boolean }) {
+function Price({ usd, compact = false }: { usd: number; compact?: boolean }) {
   const geo = useGeoPrice(BLUE_HALO_BIRD_WATCH_OFFER.price);
-  const label = geo.format(BLUE_HALO_BIRD_WATCH_OFFER.price, 2) ?? `$${BLUE_HALO_BIRD_WATCH_OFFER.price.toFixed(2)}`;
+  const label = storefrontUnitPriceLabel({
+    handle: BLUE_HALO_BIRD_WATCH_OFFER.key,
+    usd,
+    currency: geo.currency,
+    country: geo.country,
+  });
   return <strong className={compact ? "text-lg" : "text-4xl sm:text-5xl font-semibold"}>{label}</strong>;
 }
 
@@ -76,6 +83,18 @@ export default function BlueHaloBirdWatchPage() {
   const buySection = useRef<HTMLElement>(null);
   const geo = useGeoPrice(BLUE_HALO_BIRD_WATCH_OFFER.price);
   const shippingLabel = useLocalShippingLabel();
+  const offer = usePublishedOffer(BLUE_HALO_BIRD_WATCH_OFFER.key, {
+    title: PAGE_TITLE,
+    vendor: null,
+    description: SUBTITLE,
+    price: BLUE_HALO_BIRD_WATCH_OFFER.price,
+    compareAt: null,
+    images: GALLERY.map((photo) => photo.src),
+  });
+  const photos = offer.images.map((src, index) => ({
+    src,
+    alt: GALLERY[index]?.alt ?? offer.title,
+  }));
 
   useEffect(() => {
     const onScroll = () => setSticky((buySection.current?.getBoundingClientRect().bottom ?? 1) < 0);
@@ -86,13 +105,13 @@ export default function BlueHaloBirdWatchPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = PAGE_TITLE;
+    document.title = offer.title;
     const entries = [
-      ["name", "description", PAGE_TITLE],
-      ["property", "og:title", PAGE_TITLE],
-      ["property", "og:description", PAGE_TITLE],
+      ["name", "description", offer.title],
+      ["property", "og:title", offer.title],
+      ["property", "og:description", offer.description || offer.title],
       ["property", "og:type", "product"],
-      ["name", "twitter:title", PAGE_TITLE],
+      ["name", "twitter:title", offer.title],
       ["name", "twitter:card", "summary"],
     ];
     const restore = entries.map(([attribute, name, content]) => {
@@ -105,7 +124,7 @@ export default function BlueHaloBirdWatchPage() {
       return () => { if (!existing) meta.remove(); else if (oldContent !== null) meta.setAttribute("content", oldContent); else meta.removeAttribute("content"); };
     });
     return () => { document.title = previousTitle; restore.forEach((fn) => fn()); };
-  }, []);
+  }, [offer.title, offer.description]);
 
   const buy = async () => {
     if (buying.current) return;
@@ -131,12 +150,12 @@ export default function BlueHaloBirdWatchPage() {
     <MaisonHeader hideNav hideTopBar />
     <main>
       <section ref={buySection} id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
-        <ProductImageCarousel photos={GALLERY} />
+        <ProductImageCarousel photos={photos} />
         <div className="flex flex-col min-w-0">
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">{PAGE_TITLE}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl leading-[1.05]">{offer.title}</h1>
           <p className="text-sm mt-3"><span className="text-[#FACC15]">★★★★★</span> 4.9/5</p>
-          <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">{SUBTITLE}</p>
-          <div className="mt-6"><Price /></div>
+          <p className="text-sm sm:text-base text-muted-foreground mt-4 leading-relaxed">{offer.description}</p>
+          <div className="mt-6"><Price usd={offer.price} /></div>
           <p className="text-xs text-muted-foreground mt-2 inline-flex items-center gap-2"><Truck className="h-3.5 w-3.5" />{shippingLabel}</p>
           <div className="mt-6">{cta()}</div>
           <p className="text-xs text-muted-foreground mt-4 leading-relaxed">{TRUST_ROW}</p>
@@ -183,14 +202,14 @@ export default function BlueHaloBirdWatchPage() {
 
       <section className="bg-foreground text-background py-12 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 text-center max-w-2xl">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">{PAGE_TITLE}</h2>
-          <div className="mt-4"><Price /></div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">{offer.title}</h2>
+          <div className="mt-4"><Price usd={offer.price} /></div>
           <p className="mt-4 text-sm sm:text-base text-background/80 leading-relaxed">{FINAL_LINE}</p>
           <div className="mt-6 max-w-md mx-auto">{cta()}</div>
         </div>
       </section>
     </main>
     <MaisonFooter isolated />
-    {sticky && <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border px-4 py-3"><div className="container mx-auto flex items-center justify-between gap-3"><div className="shrink-0"><p className="hidden sm:block text-xs mb-1">{PAGE_TITLE}</p><Price compact /></div><div className="min-w-0 flex-1 sm:flex-none">{cta(true)}</div></div></div>}
+    {sticky && <div className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border px-4 py-3"><div className="container mx-auto flex items-center justify-between gap-3"><div className="shrink-0"><p className="hidden sm:block text-xs mb-1">{offer.title}</p><Price usd={offer.price} compact /></div><div className="min-w-0 flex-1 sm:flex-none">{cta(true)}</div></div></div>}
   </div>;
 }

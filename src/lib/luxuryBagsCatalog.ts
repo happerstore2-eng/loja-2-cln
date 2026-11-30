@@ -1,4 +1,5 @@
 import type { LuxuryProductKey } from '@/lib/luxuryCheckout';
+import { findPublishedProduct } from '@/lib/publishedProduct';
 import chanelBag from '@/assets/chanel25black/image-223.png.asset.json';
 import chanelWhiteBag from '@/assets/chanel25white/bag-main.png.asset.json';
 import chanelSilverBag from '@/assets/chanel25silver/bag-main.png.asset.json';
@@ -73,9 +74,8 @@ export function applyAdminOverrides<T extends { key: string; name: string; brand
   bags: T[],
   products: BagOverrideSource[],
 ): T[] {
-  const byHandle = new Map(products.map((p) => [p.handle, p]));
   return bags.map((b) => {
-    const p = byHandle.get(String(b.key));
+    const p = findPublishedProduct(products, String(b.key));
     if (!p) return b;
     return {
       ...b,

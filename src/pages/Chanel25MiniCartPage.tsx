@@ -1,4 +1,5 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -103,8 +104,16 @@ const Chanel25MiniCartPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency);
-  const totalLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency, qty);
+  const published = usePublishedOffer("chanel-25-mini-kit", {
+    title: "CHANEL 25 Mini Bag",
+    vendor: "Chanel",
+    description: "",
+    price: PRICE_USD,
+    compareAt: COMPARE_USD,
+    images: IMAGES,
+  });
+  const priceLabel = formatProductMarketPrice("chanel-25-mini-kit", published.price, displayCurrency);
+  const totalLabel = formatProductMarketPrice("chanel-25-mini-kit", published.price, displayCurrency, qty);
 
   const handleBuy = async () => {
     setRedirecting(true);
@@ -138,7 +147,7 @@ const Chanel25MiniCartPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">CHANEL 25 Mini Bag</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -151,7 +160,7 @@ const Chanel25MiniCartPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(COMPARE_USD, displayCurrency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{published.compareAt ? formatLocalized(published.compareAt, displayCurrency) : null}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">

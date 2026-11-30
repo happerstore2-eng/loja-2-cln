@@ -1,4 +1,5 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
@@ -121,11 +122,21 @@ type Chanel25MiniPresentation = {
   checkoutReady?: boolean;
 };
 
-const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd = PRICE_USD, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
+const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const freeShipping = useFreeShippingLabel();
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
-  const IMAGES = color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : CHANEL_25_IMAGES[color];
+  const fallbackPrice = priceUsd ?? PRICE_USD;
+  const followCatalog = fixedPrice == null && priceUsd == null;
+  const published = usePublishedOffer(followCatalog ? color : null, {
+    title: CHANEL_25_NAMES[color] ?? "CHANEL 25 Mini Bag",
+    vendor: "CHANEL",
+    description: "The icon, reimagined. Lambskin, gold hardware, timeless silhouette.",
+    price: fallbackPrice,
+    compareAt: 6900,
+    images: color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[color] ?? []),
+  });
+  const IMAGES = published.images;
   const selectColor = (key: string) => { setColor(key); setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
@@ -150,8 +161,12 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = fixedPrice?.label ?? formatProductMarketPrice("chanel-25-mini", priceUsd, displayCurrency);
-  const compareAtLabel = fixedPrice ? fixedPrice.compareAtLabel : formatLocalized(6900, displayCurrency);
+  const priceLabel = fixedPrice?.label ?? formatProductMarketPrice(color, published.price, displayCurrency);
+  const compareAtLabel = fixedPrice
+    ? fixedPrice.compareAtLabel
+    : published.compareAt && published.compareAt > published.price
+      ? formatLocalized(published.compareAt, displayCurrency)
+      : null;
   const buyLabel = ctaLabel ?? (simplified ? "Finalizar compra" : "Secure Checkout");
   const buyDisabled = redirecting || !checkoutReady;
 
@@ -218,8 +233,8 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">The icon, reimagined. Lambskin, gold hardware, timeless silhouette.</p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">{published.description}</p>
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">

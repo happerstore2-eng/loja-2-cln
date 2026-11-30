@@ -1,4 +1,5 @@
 import { CHANEL_25_PRICE_USD, CHANEL_25_COMPARE_USD } from "@/lib/productMarketPrices";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { convertPrice, ensureLiveRates } from "@/lib/currency";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -101,8 +102,16 @@ const Chanel25MiniUkPage = () => {
   // Follows the USD price, converted like every other market; re-renders when rates refresh.
   useLocaleStore((s) => s.ratesVersion);
   useEffect(() => { ensureLiveRates("GB"); }, []);
-  const PRICE_EUR = Math.round(convertPrice(CHANEL_25_PRICE_USD, "GBP") * 100) / 100;
-  const COMPARE_EUR = Math.round(convertPrice(CHANEL_25_COMPARE_USD, "GBP"));
+  const published = usePublishedOffer("chanel-25-mini", {
+    title: "CHANEL 25 Mini Bag",
+    vendor: "Chanel",
+    description: "",
+    price: CHANEL_25_PRICE_USD,
+    compareAt: CHANEL_25_COMPARE_USD,
+    images: [],
+  });
+  const PRICE_EUR = Math.round(convertPrice(published.price, "GBP") * 100) / 100;
+  const COMPARE_EUR = published.compareAt == null ? 0 : Math.round(convertPrice(published.compareAt, "GBP"));
   const priceLabel = formatEur(PRICE_EUR);
   const totalLabel = formatEur(PRICE_EUR * qty);
 
