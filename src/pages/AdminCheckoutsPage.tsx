@@ -11,6 +11,7 @@ import { LUXURY_PRODUCT_KEYS, invalidateLuxuryCheckoutCache, splitVariantIds, ro
 import { KIDS_LASER_TAG_OFFER } from '@/lib/kidsLaserTagOffer';
 import laserTagPhoto from '@/assets/kids-laser-tag/hero-chatgpt-b.png.asset.json';
 import { BLUE_HALO_BIRD_WATCH_OFFER } from '@/lib/blueHaloBirdWatchOffer';
+import { FAMILY_GAME_PROJECTOR_HANDLE, PROJECTOR_CHECKOUT_PRODUCTS } from '@/lib/familyGameProjectorOffer';
 import birdWatchPhoto from '@/assets/blue-halo-bird-watch/blue-halo-bird-watch-3.jpg';
 import { LUXURY_BAGS } from '@/lib/luxuryBagsCatalog';
 import { GLIDER_CHECKOUT_PRODUCTS } from '@/lib/gravityGliderOffers';
@@ -78,6 +79,8 @@ const PASSWORD_KEY = 'checkout-admin-pwd';
 function imageForKey(key: string, adminImages: Record<string, string>): string | undefined {
   if (key === KIDS_LASER_TAG_OFFER.key) return laserTagPhoto.url;
   if (key === BLUE_HALO_BIRD_WATCH_OFFER.key) return birdWatchPhoto;
+  const projector = PROJECTOR_CHECKOUT_PRODUCTS.find((item) => item.key === key);
+  if (projector) return projector.image;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return chanelStudioUkPhoto.url;
   if (key === CHANEL_JAPAN_OFFER.key) return chanelJapanPhoto.url;
   if (key === FLYBALL_OFFER.key) return flyballPhoto.url;
@@ -114,6 +117,8 @@ function imageForKey(key: string, adminImages: Record<string, string>): string |
 function priceForKey(key: string, adminPrices: Record<string, number>): number | undefined {
   if (key === KIDS_LASER_TAG_OFFER.key) return KIDS_LASER_TAG_OFFER.price;
   if (key === BLUE_HALO_BIRD_WATCH_OFFER.key) return BLUE_HALO_BIRD_WATCH_OFFER.price;
+  const projector = PROJECTOR_CHECKOUT_PRODUCTS.find((item) => item.key === key);
+  if (projector) return projector.price;
   if (key === CHANEL_STUDIO_UK_OFFER.key) return CHANEL_STUDIO_UK_OFFER.price;
   if (key === CHANEL_JAPAN_OFFER.key) return CHANEL_JAPAN_OFFER.price;
   if (key === FLYBALL_OFFER.key) return FLYBALL_OFFER.price;
@@ -158,6 +163,7 @@ function variantGroupOf(key: string): string | null {
   if (k === 'louis-vuitton-alma-bb-bag' || /^lv-bb-ttk-\d+$/.test(k)) return 'LV Alma BB';
   if (k.startsWith('ysl-heels')) return 'YSL Heels';
   if (isCloudMaxKey(key)) return 'Cloud Max';
+  if (k.startsWith('family-game-projector-gp-59')) return 'Family Game Projector GP-59';
   return null;
 }
 
@@ -222,6 +228,8 @@ export default function AdminCheckoutsPage() {
     ...YSL_SIZE_KEYS,
     ...adminKeys.filter((p) => {
       const handle = p.key.replace(/^admin:/, '');
+      // The projector is sold as six configured variants, not one admin handle.
+      if (handle === FAMILY_GAME_PROJECTOR_HANDLE) return false;
       return !existingKeys.has(handle) && !existingKeys.has(p.key);
     }),
   ].map((p) => ({ ...p, image: imageForKey(p.key, adminImages), price: priceForKey(p.key, adminPrices) }));

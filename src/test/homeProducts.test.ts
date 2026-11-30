@@ -12,6 +12,7 @@ const rows: Row[] = [
   { handle: 'chanel-25-mini-kit', title: 'Chanel 25 Mini · Black + Earrings (Kit)', show_on_home: true },
   { handle: 'kids-clear-bubble-umbrella', title: 'Kids Clear Bubble Umbrella', show_on_home: true },
   { handle: 'blue-halo-bird-watch-br-129', title: 'TIFFANY & CO. Bird on a Flying Tourbillon', show_on_home: true },
+  { handle: 'family-game-projector-gp-59', title: 'Family Game Projector GP-59', show_on_home: true },
 ];
 
 describe('home grid product filter', () => {
@@ -35,6 +36,7 @@ describe('home grid product filter', () => {
     const visible = homeVisibleAdminProducts(rows, BAGS);
     expect(visible.map((p) => p.handle)).not.toContain('kids-clear-bubble-umbrella');
     expect(visible.map((p) => p.handle)).not.toContain('blue-halo-bird-watch-br-129');
+    expect(visible.map((p) => p.handle)).not.toContain('family-game-projector-gp-59');
     expect(isHomeHandbag({ handle: 'ysl-heels-bag', title: 'YSL Heels + Handbag Kit' })).toBe(false);
     expect(isHomeHandbag({ handle: 'gucci-ophidia-mini-bag', title: 'Gucci Ophidia mini bag' })).toBe(true);
   });

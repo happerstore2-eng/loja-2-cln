@@ -45,6 +45,7 @@ export const APP_ROUTE_META: readonly AppRouteMeta[] = [
   { path: "/ch-25", label: "Chanel 25 Mini" },
   { path: "/kids-laser-tag-blaster-set", label: "Kids Laser Tag Blaster Set · US$59" },
   { path: "/blue-halo-bird-watch-br-129", label: "Blue Halo Bird Watch BR-129 · US$129" },
+  { path: "/family-game-projector-gp-59", label: "Family Game Projector GP-59 · US$59.99" },
   { path: "/ch-25-mini", label: "CHANEL 25 Mini · White-background photos" },
   { path: "/ch-25-mini-uk", label: "CHANEL 25 Mini · FARFETCH UK £149" },
   { path: "/ch-25-jp", label: "CHANEL 25 Mini · Japão ¥34,900" },

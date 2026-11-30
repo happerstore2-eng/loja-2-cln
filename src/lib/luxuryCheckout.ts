@@ -14,6 +14,7 @@ import { BALCONY_LIGHTS_CHECKOUT_KEYS } from './balconyLightsOffer';
 import { CLOUDMAX_CHECKOUT_KEYS } from './cloudMaxOffer';
 import { KIDS_LASER_TAG_OFFER } from './kidsLaserTagOffer';
 import { BLUE_HALO_BIRD_WATCH_OFFER } from './blueHaloBirdWatchOffer';
+import { PROJECTOR_CHECKOUT_PRODUCTS } from './familyGameProjectorOffer';
 
 /**
  * Country + currency the checkout must open with.
@@ -62,6 +63,7 @@ export const WATCH_D2_COLOR_PRODUCT_KEYS = {
 
 export const LUXURY_PRODUCT_KEYS: { key: LuxuryProductKey; label: string }[] = [
   { key: BLUE_HALO_BIRD_WATCH_OFFER.key, label: `${BLUE_HALO_BIRD_WATCH_OFFER.title} ($${BLUE_HALO_BIRD_WATCH_OFFER.price})` },
+  ...PROJECTOR_CHECKOUT_PRODUCTS.map(({ key, label }) => ({ key, label })),
   { key: KIDS_LASER_TAG_OFFER.key, label: 'Kids Laser Tag Blaster Set' },
   { key: CHANEL_STUDIO_UK_OFFER.key, label: `CHANEL 25 Mini · FARFETCH UK + Earrings (£${CHANEL_STUDIO_UK_OFFER.price})` },
   { key: CHANEL_JAPAN_OFFER.key, label: `CHANEL 25 Mini · Japão (日本語 · ¥${CHANEL_JAPAN_OFFER.price.toLocaleString('ja-JP')})` },

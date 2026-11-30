@@ -95,7 +95,7 @@ export function adminOnlyProducts<T extends { handle: string }>(products: T[], b
 }
 
 /** Non-bag categories stay off the home grid even if show_on_home is still true. */
-const HOME_NON_BAG = /(\bumbrella\b|\bwatch(?:es)?\b|\bsneakers?\b|\bshoes?\b|\bheels?\b|\bboombox\b|\bspeakers?\b|\bcookers?\b|\bkitchen\b|\bgliders?\b|\brepellent\b|\blasers?\b|\bairwrap\b|\bdyson\b|\bbeauty\b|\bring\b)/i;
+const HOME_NON_BAG = /(\bumbrella\b|\bwatch(?:es)?\b|\bsneakers?\b|\bshoes?\b|\bheels?\b|\bboombox\b|\bspeakers?\b|\bcookers?\b|\bkitchen\b|\bgliders?\b|\brepellent\b|\blasers?\b|\bairwrap\b|\bdyson\b|\bbeauty\b|\bring\b|\bprojectors?\b)/i;
 
 export function isHomeHandbag(product: { handle: string; title: string }): boolean {
   return !HOME_NON_BAG.test(`${product.handle} ${product.title}`);
