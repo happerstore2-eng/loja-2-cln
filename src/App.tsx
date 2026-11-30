@@ -31,6 +31,7 @@ import Chanel25MiniPage from "@/pages/Chanel25MiniPage.tsx";
 import KidsLaserTagBlasterSetPage from "@/pages/KidsLaserTagBlasterSetPage";
 import BlueHaloBirdWatchPage from "@/pages/BlueHaloBirdWatchPage";
 import FamilyGameProjectorPage from "@/pages/FamilyGameProjectorPage";
+import ToddlerBeeFloorProjectorPage from "@/pages/ToddlerBeeFloorProjectorPage";
 import BlueHaloBirdWatchShopRedirect from "@/pages/BlueHaloBirdWatchShopRedirect";
 import Chanel25MiniStudioPage from "@/pages/Chanel25MiniStudioPage";
 import Chanel25MiniFarfetchUkPage from "@/pages/Chanel25MiniFarfetchUkPage";
@@ -189,6 +190,7 @@ const AppContent = () => {
         <Route path="/kids-laser-tag-blaster-set" element={<KidsLaserTagBlasterSetPage />} />
         <Route path="/blue-halo-bird-watch-br-129" element={<BlueHaloBirdWatchPage />} />
         <Route path="/family-game-projector-gp-59" element={<FamilyGameProjectorPage />} />
+        <Route path="/toddler-bee-floor-projector-bp-69" element={<ToddlerBeeFloorProjectorPage />} />
         <Route path="/ch-25-mini" element={<Chanel25MiniStudioPage />} />
         <Route path="/ch-25-mini-uk" element={<Chanel25MiniFarfetchUkPage />} />
         <Route path="/ch-25-jp" element={<Chanel25MiniJPPage />} />
