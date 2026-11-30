@@ -126,18 +126,21 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   const freeShipping = useFreeShippingLabel();
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
+  // When priceUsd is passed, the product stays fixed on black regardless of color selector
+  const productColor = priceUsd != null ? "chanel-25-mini" : color;
   const fallbackPrice = priceUsd ?? PRICE_USD;
   const followCatalog = fixedPrice == null && priceUsd == null;
-  const published = usePublishedOffer(followCatalog ? color : null, {
-    title: CHANEL_25_NAMES[color] ?? "CHANEL 25 Mini Bag",
+  const published = usePublishedOffer(followCatalog ? productColor : null, {
+    title: CHANEL_25_NAMES[productColor] ?? "Chanel 25 Mini Bag",
     vendor: "CHANEL",
     description: "The icon, reimagined. Lambskin, gold hardware, timeless silhouette.",
     price: fallbackPrice,
     compareAt: 6900,
-    images: color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[color] ?? []),
+    images: productColor === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[productColor] ?? []),
   });
   const IMAGES = published.images;
-  const selectColor = (key: string) => { setColor(key); setActive(0); };
+  // Color selector is visual-only when product is fixed (priceUsd passed)
+  const selectColor = (key: string) => { setColor(key); if (priceUsd == null) setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
@@ -190,7 +193,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
     }
     try {
       // Always check out with the KIT variant (bag + free CC earrings), for every colorway.
-      const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
+      const keys = [productColor, ...extraColors.slice(0, Math.max(0, qty - 1))];
       const items = keys.map((k) => ({ key: productKey(k), qty: 1 }));
       const url = await buildLuxuryMultiCheckoutUrl(
         items,
