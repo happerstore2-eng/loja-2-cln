@@ -1,5 +1,6 @@
 import { ProductImageCarousel } from "@/components/ProductImageCarousel";
-import { almaBbMarket, formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { almaBbMarket } from "@/lib/productMarketPrices";
+import { storefrontUnitPriceLabel } from "@/lib/publishedProduct";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { formatTierDisplay, tierBaseForAmount, tierQuote, withCheckoutLocale } from "@/lib/geoPriceTiers";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
@@ -145,16 +146,24 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
   }
 
   const images = product.images.length ? product.images : [""];
+  const publishedDescription = product.description?.trim() ?? "";
   const market = almaBbMarket(product.handle, visitorCountry);
   const displayCurrency = market?.currency ?? currency;
   const tierBase = tierBaseForAmount(product.price);
   const tier = tierBase == null ? null : tierQuote(tierBase, visitorCountry);
-  const priceLabel = tier && tierBase != null
-    ? formatTierDisplay(product.price, visitorCountry, tierBase, 2)!
-    : formatProductMarketPrice(product.handle, product.price, displayCurrency);
-  const totalLabel = tier && tierBase != null
-    ? formatTierDisplay(product.price * qty, visitorCountry, tierBase, 2)!
-    : formatProductMarketPrice(product.handle, product.price, displayCurrency, qty);
+  const priceLabel = storefrontUnitPriceLabel({
+    handle: product.handle,
+    usd: product.price,
+    currency: displayCurrency,
+    country: visitorCountry,
+  });
+  const totalLabel = storefrontUnitPriceLabel({
+    handle: product.handle,
+    usd: product.price,
+    currency: displayCurrency,
+    country: visitorCountry,
+    quantity: qty,
+  });
   const compareLabel = product.compare_at && product.compare_at > product.price
     ? (tier && tierBase != null ? formatTierDisplay(product.compare_at, visitorCountry, tierBase, 2) : formatPrice(product.compare_at, displayCurrency))
     : null;
@@ -224,15 +233,15 @@ export default function ShopProductPage({ handle: fixedHandle }: { handle?: stri
             <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{product.vendor}</p>
           )}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{product.title}</h1>
-          {isAlmaShop ? (
+          {publishedDescription ? (
+            <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed whitespace-pre-line">
+              {publishedDescription}
+            </p>
+          ) : isAlmaShop ? (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
               A structured dome with a firm base, a double zip, and a strap that comes off when you want the handles.
             </p>
-          ) : product.description && (
-            <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed whitespace-pre-line">
-              {product.description}
-            </p>
-          )}
+          ) : null}
 
           <div className="flex items-center gap-2 mt-3">
             <div className="flex">

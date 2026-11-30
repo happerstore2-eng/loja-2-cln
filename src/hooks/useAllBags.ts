@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LUXURY_BAGS, applyAdminOverrides, adminOnlyProducts, type LuxuryBag } from "@/lib/luxuryBagsCatalog";
-import { fetchAdminProductsPublic, type AdminProduct } from "@/lib/adminProducts";
+import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
 /**
  * Full shop catalog: static luxury bags (with dashboard overrides applied)
@@ -11,11 +11,12 @@ export function useAllBags(): LuxuryBag[] {
 
   useEffect(() => {
     let cancelled = false;
-    fetchAdminProductsPublic()
+    fetchAdminProductsAll()
       .then((rows: AdminProduct[]) => {
         if (cancelled || !rows.length) return;
         const merged = applyAdminOverrides(LUXURY_BAGS, rows as any);
-        const extras: LuxuryBag[] = adminOnlyProducts(rows, LUXURY_BAGS).map((p) => ({
+        const visible = rows.filter((p) => p.show_on_home);
+        const extras: LuxuryBag[] = adminOnlyProducts(visible, LUXURY_BAGS).map((p) => ({
           key: `admin:${p.handle}` as any,
           name: p.title,
           brand: p.vendor || undefined,

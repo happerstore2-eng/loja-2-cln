@@ -1,4 +1,4 @@
-import { fixedProductMarketPrice } from "@/lib/productMarketPrices";
+import { fixedProductMarketPrice, usdMatchesMeasuredBase } from "@/lib/productMarketPrices";
 import { useEffect, useState } from 'react';
 import { useLocaleStore } from '@/stores/localeStore';
 import { applyInternationalMarkup, formatPrice, type CurrencyCode } from '@/lib/currency';
@@ -33,7 +33,7 @@ export function useExactPrices(
 
   void ratesVersion;
 
-  const fixed = fixedProductMarketPrice(productKey, currency);
+  const fixed = fixedProductMarketPrice(productKey, currency, usdPrice);
   if (fixed !== null) {
     return {
       price: formatPrice(fixed, currency, { alreadyConverted: true }),
@@ -43,7 +43,8 @@ export function useExactPrices(
     };
   }
 
-  const exact = productKey ? checkoutPriceForKey(productKey) : null;
+  // An edited admin USD price must not keep the checkout amount measured at the old base.
+  const exact = productKey && usdMatchesMeasuredBase(productKey, usdPrice) ? checkoutPriceForKey(productKey) : null;
   if (exact && exact.currency === currency && usdPrice > 0) {
     // International campaign: converted prices show +10% (never in USD).
     const amount = applyInternationalMarkup(exact.amount, currency, usdPrice);

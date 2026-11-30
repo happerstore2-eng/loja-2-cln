@@ -52,6 +52,13 @@ describe('Alma BB fixed market prices', () => {
     }
   });
 
+  it('converts an edited USD price instead of keeping the measured local amount', () => {
+    expect(fixedProductMarketPrice('louis-vuitton-alma-bb-bag', 'GBP', 199)).toBeNull();
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'GBP')).toBeCloseTo(convertPrice(199, 'GBP'), 6);
+    expect(productMarketAmount('louis-vuitton-alma-bb-bag', 199, 'GBP')).not.toBe(178);
+    expect(productMarketAmount('lv-bb-ttk-2', 199, 'CAD')).toBeCloseTo(convertPrice(199, 'CAD'), 6);
+  });
+
   it('follows ?country= for the US, UK, Canada, and Australia', () => {
     expect(almaBbMarket('louis-vuitton-alma-bb-bag', 'US')).toEqual({ country: 'US', currency: 'USD' });
     expect(almaBbMarket('lv-bb-ttk-3', 'GB')).toEqual({ country: 'GB', currency: 'GBP' });
@@ -72,6 +79,12 @@ describe('Coach Tabby 20 UK price', () => {
 
   it('keeps 155 USD in the US', () => {
     expect(productMarketAmount('coach-tabby-20', 155, 'USD')).toBe(155);
+  });
+
+  it('converts an edited USD price instead of the measured 179 GBP', () => {
+    expect(fixedProductMarketPrice('coach-tabby-20', 'GBP', 300)).toBeNull();
+    expect(productMarketAmount('coach-tabby-20', 300, 'GBP')).toBeCloseTo(convertPrice(300, 'GBP'), 6);
+    expect(productMarketAmount('coach-tabby-20', 300, 'USD')).toBe(300);
   });
 });
 

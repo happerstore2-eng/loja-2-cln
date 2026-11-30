@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
@@ -98,9 +99,17 @@ const YslHeelsBagPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const compareLabel = formatLocalized(COMPARE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const published = usePublishedOffer("ysl-heels-bag", {
+    title: "Signature Heels + Luxury Handbag",
+    vendor: "Yves Saint Laurent",
+    description: "",
+    price: PRICE_USD,
+    compareAt: COMPARE_USD,
+    images: [],
+  });
+  const priceLabel = formatLocalized(published.price, displayCurrency);
+  const compareLabel = published.compareAt ? formatLocalized(published.compareAt, displayCurrency) : "";
+  const totalLabel = formatLocalized(published.price * qty, displayCurrency);
 
   const handleBuy = async () => {
     const countryCode = localeCountry || currencyCountry[displayCurrency] || "US";
@@ -138,7 +147,7 @@ const YslHeelsBagPage = () => {
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Exclusive Bundle</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Signature Heels + Luxury Handbag</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             Elegant design. Timeless impact. Complete the look — the matching handbag is on us.
           </p>

@@ -1,4 +1,5 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
 import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
@@ -103,15 +104,23 @@ const LvBoulognePage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatLocalized(PRICE_USD, displayCurrency);
-  const totalLabel = formatLocalized(PRICE_USD * qty, displayCurrency);
+  const published = usePublishedOffer("lv-boulogne", {
+    title: "Louis Vuitton Monogram Boulogne",
+    vendor: "Louis Vuitton",
+    description: "",
+    price: PRICE_USD,
+    compareAt: 1875,
+    images: IMAGES,
+  });
+  const priceLabel = formatLocalized(published.price, displayCurrency);
+  const totalLabel = formatLocalized(published.price * qty, displayCurrency);
 
   const addToLuxuryCart = useLuxuryCart((s) => s.addItem);
   const handleBuy = () => {
     const bag = LUXURY_BAGS.find((b) => b.key === 'lv-boulogne');
     if (!bag) return;
     for (let i = 0; i < qty; i++) {
-      addToLuxuryCart({ key: bag.key, name: bag.name, image: bag.image, price: bag.price, compare: bag.compare });
+      addToLuxuryCart({ key: bag.key, name: published.title, image: published.images[0] || bag.image, price: published.price, compare: published.compareAt ?? bag.compare });
     }
   };
 
@@ -122,10 +131,10 @@ const LvBoulognePage = () => {
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         <div>
           <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="Louis Vuitton Boulogne" className="w-full h-full object-contain p-1 sm:p-3" />
+            <img src={published.images[active]} alt="Louis Vuitton Boulogne" className="w-full h-full object-contain p-1 sm:p-3" />
           </div>
           <div className="grid grid-cols-5 gap-2 mt-2">
-            {IMAGES.map((src, i) => (
+            {published.images.map((src, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
@@ -139,7 +148,7 @@ const LvBoulognePage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">LOUIS VUITTON</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">Louis Vuitton Monogram Boulogne</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
             The iconic shoulder bag in Monogram coated canvas with natural cowhide leather trim, a chain-link top handle, and an adjustable leather strap. Compact, refined, endlessly wearable.
           </p>

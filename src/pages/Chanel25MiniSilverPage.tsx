@@ -1,4 +1,5 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
+import { usePublishedOffer } from "@/hooks/usePublishedCatalog";
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect } from "react";
 import { TrustpilotStrip } from "@/components/TrustpilotStrip";
@@ -82,7 +83,15 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 const Chanel25MiniSilverPage = () => {
   const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini-silver");
-  const IMAGES = CHANEL_25_IMAGES[color];
+  const published = usePublishedOffer(color, {
+    title: CHANEL_25_NAMES[color] ?? "CHANEL 25 Mini",
+    vendor: "Chanel",
+    description: "",
+    price: PRICE_USD,
+    compareAt: COMPARE_USD,
+    images: CHANEL_25_IMAGES[color] ?? [],
+  });
+  const IMAGES = published.images;
   const selectColor = (k: string) => { setColor(k); setActive(0); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
@@ -104,8 +113,8 @@ const Chanel25MiniSilverPage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const priceLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency);
-  const totalLabel = formatProductMarketPrice("chanel-25-mini", PRICE_USD, displayCurrency, qty);
+  const priceLabel = formatProductMarketPrice(color, published.price, displayCurrency);
+  const totalLabel = formatProductMarketPrice(color, published.price, displayCurrency, qty);
 
   const handleBuy = async () => {
     const keys = [color, ...extraColors.slice(0, Math.max(0, qty - 1))];
@@ -141,7 +150,7 @@ const Chanel25MiniSilverPage = () => {
 
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color]}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Metallic silver caviar, silver hardware, drawstring silhouette.</p>
 
           <div className="flex items-center gap-2 mt-3">
@@ -154,7 +163,7 @@ const Chanel25MiniSilverPage = () => {
           </div>
 
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(COMPARE_USD, displayCurrency)}</span>
+            <span className="text-xl sm:text-2xl text-muted-foreground line-through">{published.compareAt ? formatLocalized(published.compareAt, displayCurrency) : null}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
           </div>
           <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">

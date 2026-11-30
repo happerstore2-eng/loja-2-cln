@@ -1,11 +1,11 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
-import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey } from "@/lib/whopBags";
+import { getWhopBag, bagDisplayName, bagBrand, bagCheckoutKey, whiteLabelName } from "@/lib/whopBags";
 import { useGeoCountry } from "@/hooks/useGeoCountry";
 import { useExactPrices } from "@/hooks/useExactPrice";
 import { withCheckoutLocale } from "@/lib/geoPriceTiers";
@@ -20,6 +20,8 @@ import { LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { bagStatFor, formatCount } from "@/lib/bagStats";
 import { ALMA_BB_REVIEW_KEY } from "@/lib/almaBbReviews";
 import { AlmaBbTestimonials } from "@/components/AlmaBbTestimonials";
+import { usePublishedCatalog } from "@/hooks/usePublishedCatalog";
+import { findPublishedProduct, galleryFromAdmin } from "@/lib/publishedProduct";
 
 const TEXT_REVIEWS: { name: string; text: string; time?: string }[] = [
   { name: "Victoria H.", time: "1 day ago", text: "Absolutely flawless. The stitching, the hardware, the weight in your hand — it feels far more expensive than it is." },
@@ -47,7 +49,21 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 
 const WhopBagPage = () => {
   const { slug } = useParams();
-  const bag = getWhopBag(slug);
+  const catalogBag = getWhopBag(slug);
+  const published = findPublishedProduct(usePublishedCatalog(), catalogBag?.catalogKey);
+  const bag = useMemo(() => (
+    catalogBag && published
+      ? {
+          ...catalogBag,
+          price: published.price,
+          compare: published.compare_at ?? catalogBag.compare,
+          description: published.description?.trim() || catalogBag.description,
+          tagline: published.description?.trim() || catalogBag.tagline,
+          images: galleryFromAdmin(published.images, catalogBag.images),
+          name: published.title?.trim() || catalogBag.name,
+        }
+      : catalogBag
+  ), [catalogBag, published]);
   const stats = bagStatFor(bag?.catalogKey);
   const isAlmaBb = bag?.catalogKey === ALMA_BB_REVIEW_KEY;
   const reviews = TEXT_REVIEWS;
@@ -108,7 +124,9 @@ const WhopBagPage = () => {
 
   const { price, compare, tagline, description, highlights } = bag;
   const images = bag.images;
-  const name = bagDisplayName(bag);
+  const name = published?.title?.trim()
+    ? whiteLabelName(bag.catalogKey, published.title.trim())
+    : bagDisplayName(bag);
   const brand = bagBrand(bag);
 
   const faqs = [
