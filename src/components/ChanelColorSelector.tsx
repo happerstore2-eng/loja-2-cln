@@ -22,14 +22,14 @@ export const CHANEL_25_COLORS = [
 ];
 
 export const CHANEL_25_IMAGES: Record<string, string[]> = {
-  "chanel-25-mini": [blackHero.url, blackMain.url, black1, black4],
+  "chanel-25-mini": [blackMain.url, blackHero.url, black1, black4],
   "chanel-25-mini-white": [whiteMain.url, white2.url, white3.url, white4.url],
   "chanel-25-mini-silver": [silverMain.url, silver2.url, silver3.url],
   "chanel-25-mini-burgundy": [burgundyMain.url, burgundy2.url, burgundy3.url, burgundy4.url],
 };
 
 export const CHANEL_25_NAMES: Record<string, string> = {
-  "chanel-25-mini": "CHANEL 25 Mini Bag",
+  "chanel-25-mini": "Chanel 25 Mini Bag",
   "chanel-25-mini-white": "CHANEL 25 Mini · White",
   "chanel-25-mini-silver": "CHANEL 25 Mini · Silver",
   "chanel-25-mini-burgundy": "CHANEL 25 Mini · Burgundy",

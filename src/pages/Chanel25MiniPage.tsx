@@ -213,11 +213,9 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         {/* Gallery */}
-        <div>
-          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
-          </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
+        <div className="flex gap-2">
+          {/* Thumbnails column */}
+          <div className="flex flex-col gap-2 w-16 sm:w-20 shrink-0">
             {IMAGES.map((src, i) => (
               <button
                 key={i}
@@ -228,12 +226,16 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
               </button>
             ))}
           </div>
+          {/* Main image */}
+          <div className="flex-1 aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
+          </div>
         </div>
 
         {/* Info */}
         <div className="flex flex-col">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">CHANEL</p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color] ?? published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">{published.description}</p>
 
           <div className="flex items-center gap-2 mt-3">
