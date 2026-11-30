@@ -30,6 +30,7 @@ import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
 import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 import blackMain from "@/assets/chanel25black/bag-main.png.asset.json";
+import blackHero from "@/assets/chanel25black/bag-hero-new.png.asset.json";
 
 
 
@@ -145,9 +146,9 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   const galleryForDisplay = displayColor === "chanel-25-mini"
     ? (gallery ?? CHANEL_25_MAIN_GALLERY)
     : (CHANEL_25_IMAGES[displayColor] ?? published.images);
-  // When priceUsd is passed, force blackMain (white-bg photo) as first image for black colorway
-  const IMAGES = (priceUsd != null && displayColor === "chanel-25-mini" && galleryForDisplay[0] !== blackMain.url)
-    ? [blackMain.url, ...galleryForDisplay.filter(src => src !== blackMain.url)]
+  // When priceUsd is passed, force blackHero (timeless elegance) as first image for black colorway
+  const IMAGES = (priceUsd != null && displayColor === "chanel-25-mini" && galleryForDisplay[0] !== blackHero.url)
+    ? [blackHero.url, ...galleryForDisplay.filter(src => src !== blackHero.url)]
     : (priceUsd != null ? galleryForDisplay : published.images);
   const selectColor = (key: string) => { setColor(key); };
   const [qty, setQty] = useState(1);
@@ -227,7 +228,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
         {/* Gallery */}
         <ProductImageCarousel
           photos={IMAGES.map((src, i) => ({ src, alt: `CHANEL 25 Mini Bag – photo ${i + 1}` }))}
-          className="max-w-[340px] sm:max-w-none mx-auto"
+          className="w-full"
           imageClassName="h-full w-full object-contain p-2 sm:p-4"
         />
 
