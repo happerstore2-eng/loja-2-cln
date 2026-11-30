@@ -28,6 +28,7 @@ import review8 from "@/assets/chanel25black/review-8.png";
 import review9 from "@/assets/chanel25black/review-9.png";
 import review10 from "@/assets/chanel25black/review-10.png";
 import { navigateSameTab } from "@/lib/navigateSameTab";
+import { ProductImageCarousel } from "@/components/ProductImageCarousel";
 
 
 
@@ -124,7 +125,6 @@ type Chanel25MiniPresentation = {
 
 const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplified = false, priceUsd, hideColors = false, hideGift = false, fixedPrice, heroImageClass, stockUnits, ctaLabel, buildCheckoutUrl, checkoutReady = true }: Chanel25MiniPresentation = {}) => {
   const freeShipping = useFreeShippingLabel();
-  const [active, setActive] = useState(0);
   const [color, setColor] = useState("chanel-25-mini");
   // When priceUsd is passed, the product stays fixed on black regardless of color selector
   const productColor = priceUsd != null ? "chanel-25-mini" : color;
@@ -140,7 +140,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   });
   const IMAGES = published.images;
   // Color selector is visual-only when product is fixed (priceUsd passed)
-  const selectColor = (key: string) => { setColor(key); if (priceUsd == null) setActive(0); };
+  const selectColor = (key: string) => { setColor(key); };
   const [qty, setQty] = useState(1);
   const [extraColors, setExtraColors] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
@@ -216,22 +216,10 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
       {/* Hero / Product */}
       <section id="buy-section" className="container mx-auto px-4 lg:px-8 py-5 lg:py-12 grid lg:grid-cols-2 gap-6 lg:gap-16">
         {/* Gallery */}
-        <div>
-          <div className="aspect-square bg-neutral-100 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src={IMAGES[active]} alt="CHANEL 25 Mini" className={`w-full h-full object-contain ${gallery ? active === 0 ? (heroImageClass ?? "scale-[1.65] translate-x-[5%] -translate-y-[3%]") : "scale-125 object-center" : "p-1 sm:p-3"}`} />
-          </div>
-          <div className="grid grid-cols-4 gap-2 mt-2">
-            {IMAGES.map((src, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 bg-neutral-100 ${active === i ? "border-foreground" : "border-transparent"}`}
-              >
-                <img src={src} alt="" className="w-full h-full object-contain p-0.5" />
-              </button>
-            ))}
-          </div>
-        </div>
+        <ProductImageCarousel
+          photos={IMAGES.map((src, i) => ({ src, alt: `CHANEL 25 Mini Bag – photo ${i + 1}` }))}
+          imageClassName="h-full w-full object-contain p-2 sm:p-4"
+        />
 
         {/* Info */}
         <div className="flex flex-col">
