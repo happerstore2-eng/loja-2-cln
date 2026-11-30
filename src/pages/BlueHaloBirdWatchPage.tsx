@@ -238,20 +238,15 @@ export default function BlueHaloBirdWatchPage() {
       {/* Urgency / Trigger section */}
       <section className="py-10 lg:py-16">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Limited Availability · Special Promotional Price</p>
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mt-2">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4">
             <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              Limited Stock — Only 23 Units Left In Stock
+              Limited Stock — Only 9 Units Left In Stock
             </div>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mt-10">Special Clearance Offer</p>
-          <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-            To make room for our upcoming collection, the remaining units of this watch are being offered at a special promotional price. Availability is limited and this offer ends once the remaining inventory is sold out.
-          </p>
         </div>
       </section>
 
