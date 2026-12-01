@@ -1,0 +1,414 @@
+{
+  "note": "Rebuilt from repository source and SQL. The original Supabase project hostname does not resolve, so rows that existed only in that database are absent.",
+  "checkout": {
+    "id": "sp3-smith",
+    "name": "SP 3 - SMITH",
+    "domain": "checkout.luxbagfinds.com",
+    "is_active": true,
+    "variants": {
+      "kids-laser-tag-blaster-set": "55030919758008",
+      "blue-halo-bird-watch-br-129": "55039149768888",
+      "family-game-projector-gp-59-1x": "55063961338040",
+      "family-game-projector-gp-59-2x": "55063961370808",
+      "family-game-projector-gp-59-3x": "55063961403576",
+      "family-game-projector-gp-59-shipping-protection": "55063961469112",
+      "family-game-projector-gp-59-guarantee": "55063961501880",
+      "family-game-projector-gp-59-mystery-box": "55063961534648",
+      "toddler-bee-floor-projector-bp-69-1x": "55064104829112",
+      "toddler-bee-floor-projector-bp-69-2x": "55064104861880",
+      "toddler-bee-floor-projector-bp-69-3x": "55064104894648",
+      "toddler-bee-floor-projector-bp-69-mystery-box": "55064105255096",
+      "chanel-25-mini-kit": "59842074083409",
+      "chanel-25-mini-g": "60106693673041"
+    },
+    "created_at": "2026-11-30T00:00:00.000Z",
+    "updated_at": "2026-11-30T00:00:00.000Z"
+  },
+  "products": [
+    {
+      "id": "seed-family-game-projector-gp-59",
+      "handle": "family-game-projector-gp-59",
+      "title": "Family Game Projector GP-59",
+      "vendor": "",
+      "description": "Turn your floor into family game night. The Family Game Projector GP-59 projects a colorful play space onto an open area of your home so everyone can jump, move, and play together.",
+      "price": 59,
+      "compare_at": 59.99,
+      "images": [
+        "/assets/projector-gp59/gallery-1.jpg",
+        "/assets/projector-gp59/gallery-2.jpg",
+        "/assets/projector-gp59/gallery-3.jpg",
+        "/assets/projector-gp59/gallery-4.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-toddler-bee-floor-projector-bp-69",
+      "handle": "toddler-bee-floor-projector-bp-69",
+      "title": "Toddler Bee Floor Projector BP-69",
+      "vendor": "",
+      "description": "The Toddler Bee Floor Projector BP-69 projects a glowing garden onto the floor. Bugs pop up and burst into flowers under little feet. Plug it in and play — no setup — and toddlers jump, giggle, and move.",
+      "price": 69,
+      "compare_at": 69.99,
+      "images": [
+        "/assets/projector-bp69/gallery-1.png",
+        "/assets/projector-bp69/gallery-2.png",
+        "/assets/projector-bp69/gallery-3.png",
+        "/assets/projector-bp69/gallery-4.png",
+        "/assets/projector-bp69/gallery-5.png",
+        "/assets/projector-bp69/gallery-6.png",
+        "/assets/projector-bp69/gallery-7.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-celine-classique-triomphe-bag-in-natural-calfskin-leather",
+      "handle": "celine-classique-triomphe-bag-in-natural-calfskin-leather",
+      "title": "Classique Shoulder Bag - Natural Calfskin",
+      "vendor": "",
+      "description": "Structured shoulder bag in natural calfskin leather with gold-tone clasp closure and adjustable strap. Fully lined interior with card slots. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 410,
+      "compare_at": 8000,
+      "images": [
+        "/assets/celine-classique-triomphe.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-louis-vuitton-alma-bb-bag",
+      "handle": "louis-vuitton-alma-bb-bag",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "Structured dome-shaped handbag in coated canvas with leather trim, top handles and a removable shoulder strap. Zip closure and lined interior. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 229,
+      "compare_at": 1900,
+      "images": [
+        "/assets/alma-bb-main.jpg",
+        "/assets/alma-bb-front-view.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-louis-vuitton-pochette-felicie",
+      "handle": "louis-vuitton-pochette-felicie",
+      "title": "Chain Pochette Bag",
+      "vendor": "",
+      "description": "Slim pochette in coated canvas with leather trim and a fine gold-tone chain strap. Includes removable card holder and zip pouch. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 330,
+      "compare_at": 2400,
+      "images": [
+        "/assets/lv-pochette-felicie-front.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-1",
+      "handle": "lv-bb-ttk-1",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-2",
+      "handle": "lv-bb-ttk-2",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-3",
+      "handle": "lv-bb-ttk-3",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-4",
+      "handle": "lv-bb-ttk-4",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-5",
+      "handle": "lv-bb-ttk-5",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-kids-clear-bubble-umbrella",
+      "handle": "kids-clear-bubble-umbrella",
+      "title": "Kids Clear Bubble Umbrella",
+      "vendor": "",
+      "description": "",
+      "price": 0,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    }
+  ],
+  "prices": [
+    {
+      "variant_id": "54494183751864",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    }
+  ],
+  "pixels": [
+    {
+      "id": "pixel-facebook-principal",
+      "platform": "facebook",
+      "pixel_id": "2045382523038174",
+      "label": "Facebook Principal",
+      "pages": [
+        "*"
+      ],
+      "enabled": true,
+      "api_token": null
+    },
+    {
+      "id": "pixel-tiktok-principal",
+      "platform": "tiktok",
+      "pixel_id": "CSGN1KJC77U2A12HQ7HG",
+      "label": "TikTok Principal",
+      "pages": [
+        "*"
+      ],
+      "enabled": true,
+      "api_token": null
+    }
+  ],
+  "settings": {
+    "cloaker_enabled": true
+  }
+}

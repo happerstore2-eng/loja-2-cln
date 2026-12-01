@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getAdminPwd } from "@/lib/adminAuth";
 
 const PWD_KEY = "review_admin_pwd";
-const FN_URL = `https://qxbdvukdezmcsonsstre.supabase.co/functions/v1/reviews-admin`;
+const FN_URL = "/api/fn/reviews-admin";
 
 type Override = { product_key: string; slot_index: number; image_url: string };
 type AdminProductReviewSource = {

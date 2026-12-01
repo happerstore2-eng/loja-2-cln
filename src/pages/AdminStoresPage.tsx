@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Trash2, Plus, RefreshCw, CheckCircle2, XCircle, Loader2, Pencil, Bell, Send, Copy } from "lucide-react";
 import { getAdminPwd } from "@/lib/adminAuth";
 
-const FN_URL = `https://qxbdvukdezmcsonsstre.supabase.co/functions/v1/stores-admin`;
+const FN_URL = "/api/fn/stores-admin";
 
 type DbStore = {
   id: string;

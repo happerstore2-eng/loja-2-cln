@@ -1,6 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, type Session } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -124,7 +123,6 @@ export default function AccountPage() {
           },
         });
         if (error) throw error;
-        setCheckEmail(true);
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: email.trim(),

@@ -88,7 +88,7 @@ export default function AdminMastershopPage() {
     setBody(p.body || "");
   };
 
-  const webhookUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mastershop-webhook`;
+  const webhookUrl = `${window.location.origin}/api/fn/mastershop-webhook`;
 
   return (
     <div className="min-h-screen bg-background p-6">
