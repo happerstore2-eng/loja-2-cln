@@ -111,39 +111,54 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
 
   return (
     <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 relative z-40">
-      <div className="container mx-auto relative flex items-center justify-between px-4 lg:px-8 h-16">
-        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-
-        <div className="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.2em]">
-          <button className="flex items-center gap-1.5 hover:opacity-60"><Search className="w-4 h-4" /> Search</button>
+      {/* Main row: mobile [hamburger+search | logo | heart+cart], desktop [sign-in | logo | search+heart+cart] */}
+      <div className="relative flex items-center justify-between px-4 lg:px-8 h-[52px] lg:h-[72px]">
+        {/* Left — mobile: hamburger + search | desktop: sign-in / country */}
+        <div className="flex items-center gap-1">
+          {/* Mobile hamburger */}
+          <button className="lg:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+          {/* Mobile search */}
+          <button className="lg:hidden p-2" aria-label="Search">
+            <Search className="w-5 h-5" />
+          </button>
+          {/* Desktop sign-in */}
+          <div className="hidden lg:flex items-center gap-1 text-[11px] tracking-[0.14em]">
+            <button className="px-3 py-1 hover:opacity-60 transition-opacity">Sign In</button>
+            <span className="opacity-30">/</span>
+            <button className="px-3 py-1 hover:opacity-60 transition-opacity">Register</button>
+          </div>
         </div>
 
+        {/* Centre — logo always centred */}
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-14 w-auto object-contain"} />
+          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-11 lg:h-14 w-auto object-contain"} />
         </Link>
 
-        <div className="flex items-center gap-5">
-          <button aria-label="Wishlist" className="hover:opacity-60"><Heart className="w-5 h-5" /></button>
+        {/* Right — heart + cart */}
+        <div className="flex items-center gap-3">
+          <button aria-label="Wishlist" className="hidden lg:block hover:opacity-60 transition-opacity"><Heart className="w-5 h-5" /></button>
           <LuxuryCartButton dark={false} />
         </div>
       </div>
 
-      {/* Search bar below logo row — Harrods style */}
-      <div className="border-t border-black/5 px-4 lg:px-8 py-2">
+      {/* Desktop search bar */}
+      <div className="hidden lg:block border-t border-black/5 px-8 py-2.5">
         <div className="container mx-auto">
-          <div className="flex items-center gap-3 border border-black/10 rounded-lg px-4 py-2.5 bg-gray-50">
-            <Search className="w-4 h-4 text-black/40 shrink-0" />
-            <span className="text-sm text-black/40">Search products or brands</span>
+          <div className="flex items-center gap-3 border border-black/10 rounded-lg px-4 py-2 bg-gray-50/80">
+            <Search className="w-4 h-4 text-black/35 shrink-0" />
+            <span className="text-sm text-black/35">Search products or brands</span>
           </div>
         </div>
       </div>
 
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-11">
+      {/* Desktop nav */}
+      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-10">
         {navItems.map((n) => renderNavItem(n))}
       </nav>
 
+      {/* Mobile drawer */}
       {open && (
         <div className="lg:hidden border-t border-black/5 px-6 py-6 space-y-4">
           {navItems.map((n) => renderNavItem(n, () => setOpen(false)))}
@@ -387,6 +402,82 @@ export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName =
           <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] rounded-full px-3 py-1.5" style={{color: hGoldMuted, border: `1px solid ${hGoldFaint}`}}>
             <Award className="w-3 h-3" /> Verified Store
           </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Social + Payment icons row */}
+    <div style={{borderTop: `1px solid ${hGoldFaint}`}}>
+      <div className="container mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Social links */}
+        <div className="flex items-center gap-5">
+          {/* Facebook */}
+          <a href="https://www.facebook.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-70 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          {/* Instagram */}
+          <a href="https://www.instagram.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-70 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={hGold} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill={hGold} stroke="none"/>
+            </svg>
+          </a>
+          {/* TikTok */}
+          <a href="https://www.tiktok.com/@harrods" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:opacity-70 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/>
+            </svg>
+          </a>
+          {/* Pinterest */}
+          <a href="https://www.pinterest.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="hover:opacity-70 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+            </svg>
+          </a>
+          {/* WeChat */}
+          <a href="#" aria-label="WeChat" className="hover:opacity-70 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
+              <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.295.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c-.305-.89-.469-1.846-.469-2.843 0-3.968 3.776-7.19 8.429-7.19.288 0 .576.015.853.04C16.37 4.126 12.876 2.188 8.691 2.188zm-2.46 3.666a1.096 1.096 0 1 1 0 2.192 1.096 1.096 0 0 1 0-2.192zm4.86 0a1.096 1.096 0 1 1 0 2.192 1.096 1.096 0 0 1 0-2.192zM15.312 9.75c-4.164 0-7.542 2.858-7.542 6.387 0 3.53 3.378 6.388 7.542 6.388.826 0 1.619-.116 2.37-.33a.72.72 0 0 1 .603.084l1.603.937a.274.274 0 0 0 .14.046.248.248 0 0 0 .249-.249c0-.06-.025-.118-.04-.178l-.329-1.247a.496.496 0 0 1 .18-.559C21.088 20.225 22.1 18.49 22.1 16.137c0-3.529-3.376-6.387-6.788-6.387zm-2.44 3.03a.924.924 0 1 1 0 1.848.924.924 0 0 1 0-1.848zm4.882 0a.924.924 0 1 1 0 1.848.924.924 0 0 1 0-1.848z"/>
+            </svg>
+          </a>
+        </div>
+        {/* Payment icons */}
+        <div className="flex items-center gap-3 flex-wrap justify-center">
+          <span className="text-[10px] uppercase tracking-[0.2em]" style={{color: hGoldMuted}}>Secure payment</span>
+          {/* Visa */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="10" fontStyle="italic" fill={hGold} letterSpacing="0.5">VISA</text>
+          </svg>
+          {/* Mastercard */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <circle cx="15" cy="12" r="6" fill={hGold} opacity="0.7"/>
+            <circle cx="23" cy="12" r="6" fill={hGold} opacity="0.5"/>
+          </svg>
+          {/* Amex */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="American Express">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="7.5" fill={hGold}>AMEX</text>
+          </svg>
+          {/* UnionPay */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UnionPay">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="7" fill={hGold}>UnionPay</text>
+          </svg>
+          {/* PayPal */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PayPal">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="8" fill={hGold}>PayPal</text>
+          </svg>
+          {/* Apple Pay */}
+          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Pay">
+            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
+            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="8" fill={hGold}> Pay</text>
+          </svg>
         </div>
       </div>
     </div>
