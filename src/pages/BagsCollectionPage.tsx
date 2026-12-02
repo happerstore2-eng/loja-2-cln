@@ -1,7 +1,7 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Lock, ArrowRight, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, collectionAdminProducts } from "@/lib/luxuryBagsCatalog";
@@ -21,11 +21,6 @@ const EXCLUDED_BAG_KEYS = new Set([
 /** Kits (bag + gift bundles) never show in the /bags collection. */
 const isKitProduct = (name: string) => /\bkit\b|earrings|heels/i.test(name);
 
-const EDIT = [
-  { title: "The Everyday Icon", text: "A quiet silhouette. Considered proportions. The one bag that finishes every look." },
-  { title: "Crafted Slowly", text: "Cut, stitched and finished by hand. Each piece is inspected before it leaves our atelier." },
-  { title: "Timeless By Design", text: "Neutral palettes and clean lines — pieces made to outlive a season." },
-];
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
@@ -112,30 +107,6 @@ const BagsCollectionPage = () => {
           </div>
         </section>
 
-        {/* THREE PILLARS */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="grid md:grid-cols-3 gap-10 md:gap-16">
-            {EDIT.map((e) => (
-              <div key={e.title}>
-                <div className="w-8 h-px bg-black mb-5" />
-                <h3 className="font-serif text-xl mb-3 tracking-tight">{e.title}</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{e.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* FINAL CTA */}
-        <section className="bg-black text-white">
-          <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Panthari</p>
-            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Find your everyday icon.</h2>
-            <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
-            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
-              Shop All Bags <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </section>
       </main>
 
       <MaisonFooter />
