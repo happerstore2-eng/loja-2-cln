@@ -239,58 +239,103 @@ const Index = () => {
   const tabbyGiftPrice = tabbyGift?.price ?? 340;
   const tabbyGiftCompare = tabbyGift?.compare_at ?? 690;
 
+  const hGreen = "#1a2e1e";
+  const hGold = "#c9a96e";
+  const hGoldFaint = "#c9a96e22";
+
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen text-white" style={{ backgroundColor: hGreen }}>
       <MaisonHeader />
 
       <main>
-        {/* HERO */}
-        <PreBlackFridayHero />
+        {/* HERO — editorial full-width banner */}
+        <section className="relative overflow-hidden" style={{ backgroundColor: hGreen }}>
+          <div className="container mx-auto px-6 lg:px-10 pt-16 pb-10">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: hGold }}>
+                  New Season · Luxury Edit
+                </p>
+                <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-6" style={{ color: "#fff" }}>
+                  The World's<br />
+                  <em className="not-italic" style={{ color: hGold }}>Finest</em><br />
+                  Collection.
+                </h1>
+                <p className="text-sm leading-relaxed mb-8 max-w-md" style={{ color: "rgba(255,255,255,0.65)" }}>
+                  Discover the most coveted pieces from the world's leading luxury houses — curated for the discerning few.
+                </p>
+                <Link
+                  to="/bags"
+                  className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] border px-8 py-3.5 hover:opacity-80 transition"
+                  style={{ borderColor: hGold, color: hGold }}
+                >
+                  Shop the Edit <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+              {/* Category tiles on the right */}
+              <div className="grid grid-cols-2 gap-3">
+                {CATEGORIES.map((cat) => (
+                  <Link
+                    key={cat.name}
+                    to={cat.href}
+                    className="group relative aspect-[3/4] overflow-hidden rounded-sm"
+                    style={{ backgroundColor: "rgba(255,255,255,0.05)" }}
+                  >
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <p className="text-[9px] uppercase tracking-[0.2em] mb-0.5" style={{ color: hGold }}>{cat.name}</p>
+                      <p className="text-xs font-medium text-white leading-tight">{cat.productName}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* gold divider */}
+          <div className="container mx-auto px-6 lg:px-10">
+            <div className="h-px" style={{ backgroundColor: hGold, opacity: 0.2 }} />
+          </div>
+        </section>
 
 
-        {/* PROMO — GIFT */}
-        <section className="bg-campaign text-campaign-foreground">
-          <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
-            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> The Early Edit · Buy A Second Bag & Get A Luxury Surprise Gift
+        {/* PROMO BAR */}
+        <section style={{ backgroundColor: hGold }}>
+          <div className="container mx-auto px-6 lg:px-10 py-2.5 flex items-center justify-center text-center">
+            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-black font-medium">
+              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> Complimentary Gift With Every Second Purchase
             </span>
           </div>
         </section>
 
 
-        {/* LUXURY BRANDS MARQUEE */}
-        <LuxuryBrandsMarquee />
-
-
-
-
-        {/* FEATURED BAGS */}
-        <section id="featured" className="container mx-auto px-6 lg:px-10 pt-4 pb-16">
-          <div className="flex items-end justify-between mb-6">
+        {/* FEATURED BAGS — Harrods editorial grid */}
+        <section id="featured" className="container mx-auto px-6 lg:px-10 pt-12 pb-16">
+          <div className="flex items-end justify-between mb-10">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">The Bag Selection</p>
-              <h2 className="font-serif text-3xl lg:text-4xl">Discover the collection.</h2>
+              <p className="text-[10px] uppercase tracking-[0.3em] mb-3" style={{ color: hGold }}>The Curated Edit</p>
+              <h2 className="font-serif text-3xl lg:text-4xl text-white">Discover the collection.</h2>
             </div>
-            <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60">
+            <Link to="/bags" className="hidden sm:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] hover:opacity-60" style={{ color: hGold }}>
               View All <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
-          <div className="flex items-center gap-2 mb-8 text-[11px] text-neutral-600">
-            <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>Add a second bag to your order and receive an exclusive gift.</span>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
             {mergedBags.map((b) => (
               <div key={b.name} className="group flex flex-col h-full" data-fixed-home-image={b.fixedImage ? "true" : undefined}>
                 <Link to={b.href} className="flex flex-col flex-1">
-                  <div className={`aspect-square overflow-hidden ${BAG_SURFACE} rounded-2xl mb-4 relative flex items-center justify-center`}>
+                  <div className="aspect-square overflow-hidden mb-4 relative flex items-center justify-center rounded-sm" style={{ backgroundColor: "rgba(255,255,255,0.04)" }}>
                     <img src={b.image} alt={b.name} className={`w-full h-full ${b.imageClass ?? DEFAULT_BAG_IMAGE_CLASS} ${BAG_IMAGE_BLEND} ${b.fixedImage ? "" : "group-hover:scale-105"} transition-transform duration-500`} loading="lazy" />
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-1">{b.brand}</p>
-                  <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
+                  <p className="text-[9px] uppercase tracking-[0.25em] mb-1" style={{ color: hGold, opacity: 0.8 }}>{b.brand}</p>
+                  <h3 className="font-serif text-sm lg:text-base tracking-tight mb-1 flex-1 text-white">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
-                    <span className="font-medium">{formatProductMarketPrice(b.key, b.price, currency)}</span>
-                    <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
+                    <span className="font-medium text-white">{formatProductMarketPrice(b.key, b.price, currency)}</span>
+                    <span className="line-through text-xs" style={{ color: "rgba(201,169,110,0.5)" }}>{fmt(b.compare)}</span>
                   </div>
                 </Link>
                 <AddToCartButton bag={b} className="w-full mt-auto" />
@@ -300,10 +345,15 @@ const Index = () => {
         </section>
 
 
-        {/* KIT OFFER — CHANEL 25 MINI + EARRINGS */}
-        <section id="kit-offer" className="container mx-auto px-6 lg:px-10 pb-16">
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-10 items-center bg-neutral-50 rounded-3xl overflow-hidden">
-            <div className={`aspect-square md:aspect-auto md:h-full ${BAG_SURFACE} flex items-center justify-center`}>
+        {/* gold divider */}
+        <div className="container mx-auto px-6 lg:px-10">
+          <div className="h-px" style={{ backgroundColor: hGold, opacity: 0.15 }} />
+        </div>
+
+        {/* KIT OFFER — CHANEL 25 MINI + EARRINGS — Harrods editorial style */}
+        <section id="kit-offer" className="container mx-auto px-6 lg:px-10 py-16">
+          <div className="grid md:grid-cols-2 gap-0 items-stretch overflow-hidden rounded-sm border" style={{ borderColor: hGoldFaint }}>
+            <div className="aspect-square md:aspect-auto flex items-center justify-center p-10" style={{ backgroundColor: "rgba(255,255,255,0.03)" }}>
               <img
                 src={chanelKitBag.url}
                 alt="Chanel 25 Mini with free crystal earrings kit"
@@ -311,21 +361,17 @@ const Index = () => {
                 className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`}
               />
             </div>
-            <div className="p-6 md:p-10">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
-              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
-                Chanel 25 Mini + Crystal Earrings
+            <div className="p-8 md:p-14 flex flex-col justify-center" style={{ borderLeft: `1px solid ${hGoldFaint}` }}>
+              <p className="text-[9px] uppercase tracking-[0.3em] mb-4" style={{ color: hGold }}>Gift Edit</p>
+              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-4 text-white">
+                Chanel 25 Mini<br />+ Crystal Earrings
               </h2>
-              <p className="text-sm text-neutral-600 mb-5 max-w-md">
+              <p className="text-sm mb-6 max-w-md leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
                 Our most requested piece, delivered with a pair of crystal earrings as an exclusive gift — included at no extra cost.
               </p>
-              <div className="flex items-center gap-2 text-[11px] text-neutral-600 mb-5">
-                <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>Earrings included free with this kit.</span>
-              </div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{formatProductMarketPrice("chanel-25-mini-kit", chanelKitPrice, currency)}</span>
-                <span className="text-neutral-400 line-through text-sm">{fmt(chanelKitCompare)}</span>
+              <div className="flex items-center gap-3 mb-8">
+                <span className="text-2xl font-medium text-white">{formatProductMarketPrice("chanel-25-mini-kit", chanelKitPrice, currency)}</span>
+                <span className="line-through text-sm" style={{ color: "rgba(201,169,110,0.5)" }}>{fmt(chanelKitCompare)}</span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
                 <AddToCartButton
@@ -334,7 +380,8 @@ const Index = () => {
                 />
                 <Link
                   to="/ch-25-cart"
-                  className="inline-flex items-center justify-center gap-2 border border-black text-black text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-black hover:text-white transition"
+                  className="inline-flex items-center justify-center gap-2 border text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:opacity-80 transition"
+                  style={{ borderColor: hGold, color: hGold }}
                 >
                   View Details <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -342,8 +389,37 @@ const Index = () => {
             </div>
           </div>
 
-          <div className="mt-6 lg:mt-10 grid md:grid-cols-2 gap-6 lg:gap-10 items-center bg-neutral-50 rounded-3xl overflow-hidden">
-            <div className={`aspect-square md:aspect-auto md:h-full ${BAG_SURFACE} flex items-center justify-center md:order-2`}>
+          <div className="mt-6 lg:mt-8 grid md:grid-cols-2 gap-0 items-stretch overflow-hidden rounded-sm border" style={{ borderColor: hGoldFaint }}>
+            <div className="p-8 md:p-14 flex flex-col justify-center md:order-1 order-2" style={{ borderRight: `1px solid ${hGoldFaint}` }}>
+              <p className="text-[9px] uppercase tracking-[0.3em] mb-4" style={{ color: hGold }}>Gift Edit</p>
+              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-4 text-white">
+                Coach Tabby 26<br />+ Cherry Keychain Gift
+              </h2>
+              <p className="text-sm mb-6 max-w-md leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
+                Taupe-brown pebbled leather with a sculpted turn-lock closure, delivered with an exclusive cherry leather keychain as a gift.
+              </p>
+              <div className="flex items-center gap-3 mb-8">
+                <span className="text-2xl font-medium text-white">{formatProductMarketPrice("coach-tabby-26-brown", tabbyGiftPrice, currency)}</span>
+                <span className="line-through text-sm" style={{ color: "rgba(201,169,110,0.5)" }}>{fmt(tabbyGiftCompare)}</span>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  to="/w/sh-26-brn"
+                  className="inline-flex items-center justify-center gap-2 text-black text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:opacity-80 transition"
+                  style={{ backgroundColor: hGold }}
+                >
+                  Secure Checkout
+                </Link>
+                <Link
+                  to="/w/sh-26-brn"
+                  className="inline-flex items-center justify-center gap-2 border text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:opacity-80 transition"
+                  style={{ borderColor: hGold, color: hGold }}
+                >
+                  View Details <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+            <div className="aspect-square md:aspect-auto flex items-center justify-center p-10 md:order-2 order-1" style={{ backgroundColor: "rgba(255,255,255,0.03)" }}>
               <img
                 src={tabby26Main.url}
                 alt="Coach Tabby 26 with free cherry keychain gift"
@@ -351,75 +427,41 @@ const Index = () => {
                 className={`w-full h-full object-contain ${BAG_IMAGE_BLEND}`}
               />
             </div>
-            <div className="p-6 md:p-10 md:order-1">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">Gift Edit</p>
-              <h2 className="font-serif text-3xl lg:text-4xl tracking-tight mb-3">
-                Coach Tabby 26 + Cherry Keychain Gift
-              </h2>
-              <p className="text-sm text-neutral-600 mb-5 max-w-md">
-                Taupe-brown pebbled leather with a sculpted turn-lock closure, delivered with an exclusive cherry leather keychain as a gift.
-              </p>
-              <div className="flex items-center gap-2 text-[11px] text-neutral-600 mb-5">
-                <Gift className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>Cherry keychain included free with this kit.</span>
-              </div>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl font-medium">{formatProductMarketPrice("coach-tabby-26-brown", tabbyGiftPrice, currency)}</span>
-                <span className="text-neutral-400 line-through text-sm">{fmt(tabbyGiftCompare)}</span>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/w/sh-26-brn"
-                  className="inline-flex items-center justify-center gap-2 bg-black text-white text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-neutral-800 transition"
-                >
-                  Secure Checkout
-                </Link>
-                <Link
-                  to="/w/sh-26-brn"
-                  className="inline-flex items-center justify-center gap-2 border border-black text-black text-[10px] uppercase tracking-[0.25em] px-8 py-3 hover:bg-black hover:text-white transition"
-                >
-                  View Details <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+          </div>
+        </section>
+
+        {/* THREE PILLARS — Harrods editorial */}
+        <section style={{ borderTop: `1px solid ${hGoldFaint}`, borderBottom: `1px solid ${hGoldFaint}` }}>
+          <div className="container mx-auto px-6 lg:px-10 py-16">
+            <div className="grid md:grid-cols-3 gap-10 md:gap-16">
+              {EDIT.map((e) => (
+                <div key={e.title}>
+                  <div className="w-8 h-px mb-5" style={{ backgroundColor: hGold }} />
+                  <h3 className="font-serif text-xl mb-3 tracking-tight text-white">{e.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>{e.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* SPLIT — craft */}
-        <section id="craft">
-          <Link to="/ch-25-cart" className="block w-full cursor-pointer">
-            <img src={bannerIconic.url} alt="Panthari — Effortless elegance. Always iconic." className="w-full h-auto object-cover" loading="lazy" />
-          </Link>
-        </section>
-
-        {/* THREE PILLARS */}
-        <section className="container mx-auto px-6 lg:px-10 py-20">
-          <div className="grid md:grid-cols-3 gap-10 md:gap-16">
-            {EDIT.map((e) => (
-              <div key={e.title}>
-                <div className="w-8 h-px bg-black mb-5" />
-                <h3 className="font-serif text-xl mb-3 tracking-tight">{e.title}</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{e.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-
-
-        {/* FINAL CTA */}
-        <section className="bg-black text-white">
+        {/* FINAL CTA — Harrods dark green */}
+        <section>
           <div className="container mx-auto px-6 lg:px-10 py-24 text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] opacity-70 mb-4">Panthari</p>
-            <h2 className="font-serif text-4xl lg:text-6xl mb-5">Find your everyday icon.</h2>
-            <p className="text-sm opacity-75 max-w-md mx-auto mb-9">Complimentary shipping and 30-day returns on every order.</p>
-            <Link to="/bags" className="inline-flex items-center gap-2 bg-white text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition">
+            <p className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: hGold, opacity: 0.8 }}>Harrods</p>
+            <h2 className="font-serif text-4xl lg:text-6xl mb-5 text-white">Find your everyday icon.</h2>
+            <p className="text-sm max-w-md mx-auto mb-9" style={{ color: "rgba(255,255,255,0.6)" }}>Complimentary shipping and 30-day returns on every order.</p>
+            <Link
+              to="/bags"
+              className="inline-flex items-center gap-2 text-black text-[11px] uppercase tracking-[0.3em] px-9 py-4 hover:opacity-90 transition"
+              style={{ backgroundColor: hGold }}
+            >
               Shop All Bags <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>
       </main>
-      
+
       <LuxuryInstagramSection />
       <MaisonFooter />
 </div>
