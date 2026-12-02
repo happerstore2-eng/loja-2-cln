@@ -136,7 +136,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
       <AnnouncementBar />
       <header className="bg-white text-black border-b border-black/5 relative z-40">
         <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
-          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
+          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-12 w-auto object-contain mix-blend-multiply"} />
         </div>
       </header>
       </>
@@ -165,7 +165,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
 
         {/* Centre — logo always centred */}
         <Link to={white || staticNav ? "/" : "/home"} className="absolute left-1/2 -translate-x-1/2 flex items-center">
-          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-9 lg:h-12 w-auto object-contain"} />
+          <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-12 lg:h-16 w-auto object-contain mix-blend-multiply"} />
         </Link>
 
         {/* Right — sign-in (desktop) + search + heart + cart */}
