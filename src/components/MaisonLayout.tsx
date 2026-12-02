@@ -58,14 +58,18 @@ export const TopBar = ({ message = "Buy A Second Bag & Get A Luxury Surprise Gif
   );
 };
 
-/* ========== HEADER (Chanel-style) ========== */
+/* ========== HEADER (Harrods-style) ========== */
 const NAV: { l: string; h: string; to?: string }[] = [
-  { l: "Home", h: "/home", to: "/home" },
-  { l: "All Bags", h: "/bags", to: "/bags" },
-  { l: "Icons", h: "/w/mini-bag-25-black", to: "/w/mini-bag-25-black" },
-  { l: "Tracking", h: "/tracking", to: "/tracking" },
-  { l: "My Orders", h: "/account", to: "/account" },
-  { l: "Contact", h: "/contact", to: "/contact" },
+  { l: "Designers", h: "/home", to: "/home" },
+  { l: "New & Trending", h: "/home", to: "/home" },
+  { l: "Women", h: "/home", to: "/home" },
+  { l: "Men", h: "/home", to: "/home" },
+  { l: "Beauty", h: "/home", to: "/home" },
+  { l: "Jewellery & Watches", h: "/home", to: "/home" },
+  { l: "Home & Lifestyle", h: "/home", to: "/home" },
+  { l: "Food & Wine", h: "/home", to: "/home" },
+  { l: "Gifts", h: "/home", to: "/home" },
+  { l: "Visit Our Stores", h: "/home", to: "/home" },
 ];
 
 const LuxuryCartButton = ({ dark }: { dark?: boolean } = {}) => {
@@ -116,11 +120,11 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
   const navItems = white ? WHITE_NAV : staticNav ? NEUTRAL_NAV : NAV;
   const renderNavItem = (n: typeof NAV[number], onClick?: () => void) =>
     n.to ? (
-      <Link key={n.l} to={n.to} onClick={onClick} className={`hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.16em] ${n.l === "Panthari" ? "text-campaign-accent font-bold" : ""}`}>
+      <Link key={n.l} to={n.to} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.08em]">
         {n.l}
       </Link>
     ) : (
-      <a key={n.l} href={n.h} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.22em]">
+      <a key={n.l} href={n.h} onClick={onClick} className="hover:opacity-60 transition-opacity block text-sm lg:text-[11px] uppercase tracking-[0.08em]">
         {n.l}
       </a>
     );
@@ -143,24 +147,20 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
     <>
     <AnnouncementBar />
     <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 relative z-40">
-      {/* Main row: mobile [hamburger+search | logo | heart+cart], desktop [sign-in | logo | search+heart+cart] */}
+      {/* Main row — Harrods layout: country LEFT | logo CENTER | sign-in + icons RIGHT */}
       <div className="relative flex items-center justify-between px-4 lg:px-8 h-[52px] lg:h-[72px]">
-        {/* Left — mobile: hamburger + search | desktop: sign-in / country */}
-        <div className="flex items-center gap-1">
+        {/* Left — mobile: hamburger | desktop: country selector */}
+        <div className="flex items-center gap-1 min-w-[80px] lg:min-w-[120px]">
           {/* Mobile hamburger */}
           <button className="lg:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          {/* Mobile search */}
-          <button className="lg:hidden p-2" aria-label="Search">
-            <Search className="w-5 h-5" />
+          {/* Desktop country selector — 🇧🇷 Brazil style */}
+          <button className="hidden lg:flex items-center gap-1.5 text-[11px] tracking-[0.08em] hover:opacity-60 transition-opacity">
+            <span className="text-base leading-none">🌐</span>
+            <span>Brazil</span>
+            <svg className="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/></svg>
           </button>
-          {/* Desktop sign-in */}
-          <div className="hidden lg:flex items-center gap-1 text-[11px] tracking-[0.14em]">
-            <button className="px-3 py-1 hover:opacity-60 transition-opacity">Sign In</button>
-            <span className="opacity-30">/</span>
-            <button className="px-3 py-1 hover:opacity-60 transition-opacity">Register</button>
-          </div>
         </div>
 
         {/* Centre — logo always centred */}
@@ -168,25 +168,29 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
           <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-11 lg:h-14 w-auto object-contain"} />
         </Link>
 
-        {/* Right — heart + cart */}
-        <div className="flex items-center gap-3">
-          <button aria-label="Wishlist" className="hidden lg:block hover:opacity-60 transition-opacity"><Heart className="w-5 h-5" /></button>
+        {/* Right — sign-in (desktop) + search + heart + cart */}
+        <div className="flex items-center gap-3 min-w-[80px] lg:min-w-[160px] justify-end">
+          {/* Desktop sign-in */}
+          <div className="hidden lg:flex items-center gap-0.5 text-[11px] tracking-[0.1em]">
+            <button className="hover:opacity-60 transition-opacity">Sign In</button>
+            <span className="opacity-30 mx-1">/</span>
+            <button className="hover:opacity-60 transition-opacity">Register</button>
+          </div>
+          {/* Search icon */}
+          <button aria-label="Search" className="p-1 hover:opacity-60 transition-opacity">
+            <Search className="w-5 h-5" />
+          </button>
+          {/* Wishlist */}
+          <button aria-label="Wishlist" className="p-1 hover:opacity-60 transition-opacity">
+            <Heart className="w-5 h-5" />
+          </button>
+          {/* Cart */}
           <LuxuryCartButton dark={false} />
         </div>
       </div>
 
-      {/* Desktop search bar */}
-      <div className="hidden lg:block border-t border-black/5 px-8 py-2.5">
-        <div className="container mx-auto">
-          <div className="flex items-center gap-3 border border-black/10 rounded-lg px-4 py-2 bg-gray-50/80">
-            <Search className="w-4 h-4 text-black/35 shrink-0" />
-            <span className="text-sm text-black/35">Search products or brands</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop nav */}
-      <nav className="hidden lg:flex items-center justify-center gap-10 border-t border-black/5 h-10">
+      {/* Desktop nav — Harrods exact items */}
+      <nav className="hidden lg:flex items-center justify-center gap-7 border-t border-black/5 h-10 px-4">
         {navItems.map((n) => renderNavItem(n))}
       </nav>
 
