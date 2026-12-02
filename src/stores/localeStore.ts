@@ -86,8 +86,8 @@ export const useLocaleStore = create<LocaleStore>()(
   persist(
     (set, get) => ({
       language: 'en',
-      currency: 'USD',
-      country: null,
+      currency: 'GBP',
+      country: 'GB',
       detected: false,
       currencyManual: false,
       ratesVersion: 0,
@@ -104,6 +104,12 @@ export const useLocaleStore = create<LocaleStore>()(
 
 
       detectLocale: async () => {
+        // ── Harrods store: always GBP / GB ──
+        set({ currency: 'GBP', country: 'GB', detected: true, language: 'en' });
+        ensureLiveRates('GB');
+        return;
+
+        // eslint-disable-next-line no-unreachable
         const state = get();
 
         // Always try to (re)fetch the Shopify presentment rate for the known
