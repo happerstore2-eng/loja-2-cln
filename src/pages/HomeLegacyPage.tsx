@@ -99,63 +99,25 @@ const Index = () => {
           </Link>
         </section>
 
-        {/* ── 2-COL EDITORIAL — texto + foto alternados ── */}
-        <section className="border-t border-neutral-100 grid grid-cols-1 lg:grid-cols-2">
-          {/* esquerda — imagem */}
-          <div className="relative overflow-hidden group cursor-pointer">
-            <div style={{ height: "clamp(320px, 45vw, 580px)" }} className="relative">
-              <img
-                src={lifestyle}
-                alt="The Season's Edit"
-                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-          </div>
-          {/* direita — texto */}
-          <div className="flex items-center bg-neutral-50 lg:border-l border-neutral-100">
-            <div className="p-10 lg:p-16 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-4">New Arrivals</p>
-              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug">The New Season<br/>Collection</h2>
-              <p className="text-sm text-neutral-500 leading-relaxed mb-8">
-                Carefully selected pieces from the world's most coveted maisons — each one a testament to exceptional craftsmanship and timeless style.
-              </p>
-              <Link
-                to="/bags"
-                className="inline-block border border-black px-8 py-3 text-[11px] uppercase tracking-[0.15em] hover:bg-black hover:text-white transition"
-              >
-                Discover
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SECOND 2-COL — invertido ── */}
-        <section className="border-t border-neutral-100 grid grid-cols-1 lg:grid-cols-2">
-          {/* esquerda — texto */}
-          <div className="flex items-center bg-white order-2 lg:order-1 lg:border-r border-neutral-100">
-            <div className="p-10 lg:p-16 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-4">Exclusive Offer</p>
-              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug">Gifting Made<br/>Effortless</h2>
-              <p className="text-sm text-neutral-500 leading-relaxed mb-8">
-                Every order arrives beautifully packaged, ready to give. Complimentary gift wrapping on all purchases — because the presentation matters as much as the piece.
-              </p>
-              <Link
-                to="/bags"
-                className="inline-block border border-black px-8 py-3 text-[11px] uppercase tracking-[0.15em] hover:bg-black hover:text-white transition"
-              >
-                Shop Gifts
-              </Link>
-            </div>
-          </div>
-          {/* direita — imagem */}
-          <div className="relative overflow-hidden group cursor-pointer order-1 lg:order-2">
-            <div style={{ height: "clamp(320px, 45vw, 580px)" }} className="relative">
-              <img
-                src={bannerCollection}
-                alt="Gifting"
-                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
+        {/* ── EDITORIAL 3-COLS — destaques de categoria ── */}
+        <section className="border-t border-neutral-100">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-100">
+            {[
+              { label: "Chanel", title: "Mini 25", desc: "Four exclusive colourways for the season.", href: "/ch-25-cart" },
+              { label: "Louis Vuitton", title: "Neverfull GM", desc: "The iconic tote in monogram canvas.", href: "/lv-nf-gm" },
+              { label: "Coach", title: "Tabby Shoulder", desc: "The downtown bag that goes everywhere.", href: "/co-tb-20" },
+            ].map((item) => (
+              <div key={item.title} className="p-10 lg:p-14 flex flex-col justify-between min-h-[220px]">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-3">{item.label}</p>
+                  <h3 className="font-serif text-2xl lg:text-3xl mb-3">{item.title}</h3>
+                  <p className="text-sm text-neutral-500 leading-relaxed">{item.desc}</p>
+                </div>
+                <Link to={item.href} className="mt-6 text-[11px] uppercase tracking-[0.12em] underline underline-offset-4 hover:opacity-50 transition self-start">
+                  Shop Now
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
