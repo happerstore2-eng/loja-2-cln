@@ -11,6 +11,33 @@ import logoWhite from "@/assets/logo-white.png";
 import harrodsHeaderLogo from "@/assets/harrods-header-logo.png";
 import harrodsFooterLogo from "@/assets/harrods-footer-logo.png";
 
+/* ========== ANNOUNCEMENT BAR (Harrods-style) ========== */
+export const AnnouncementBar = ({
+  message = "Seasonal Reductions: Up to 30% off selected styles –",
+  linkText = "Shop Now",
+  linkHref = "/sale",
+}: {
+  message?: string;
+  linkText?: string;
+  linkHref?: string;
+} = {}) => (
+  <div
+    className="relative flex w-full items-center justify-center px-8 py-2.5 text-sm font-normal text-center"
+    style={{ backgroundColor: "#1a2e1e", color: "#fff" }}
+  >
+    <p>
+      {message}{" "}
+      <a
+        href={linkHref}
+        className="underline underline-offset-2 hover:opacity-80 transition-opacity font-medium"
+        style={{ color: "#c9a96e" }}
+      >
+        {linkText}
+      </a>
+    </p>
+  </div>
+);
+
 /* ========== TOP BAR ========== */
 export const TopBar = ({ message = "Buy A Second Bag & Get A Luxury Surprise Gift" }: { message?: string } = {}) => {
   const items = Array.from({ length: 6 });
@@ -101,15 +128,20 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
   // Isolated landing pages: top bar + centered logo only, no store navigation.
   if (hideNav) {
     return (
+      <>
+      <AnnouncementBar />
       <header className="bg-white text-black border-b border-black/5 relative z-40">
         <div className="container mx-auto flex items-center justify-center px-4 lg:px-8 h-16">
           <img src={logoSrc ?? harrodsHeaderLogo} alt={brandName} className={logoSrc ? "h-7 w-auto max-w-[180px] object-contain" : "h-10 w-auto object-contain"} />
         </div>
       </header>
+      </>
     );
   }
 
   return (
+    <>
+    <AnnouncementBar />
     <header onClickCapture={guard} className="bg-white text-black border-b border-black/5 relative z-40">
       {/* Main row: mobile [hamburger+search | logo | heart+cart], desktop [sign-in | logo | search+heart+cart] */}
       <div className="relative flex items-center justify-between px-4 lg:px-8 h-[52px] lg:h-[72px]">
@@ -166,6 +198,7 @@ export const MaisonHeader = ({ staticNav, hideTopBar, hideNav, white: whiteProp,
       )}
       <LuxuryCartDrawer />
     </header>
+    </>
   );
 };
 
@@ -275,217 +308,130 @@ export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName =
     }
     style={{backgroundColor: hGreen, color: hGold}}
   >
-    {/* Trust strip */}
-    <div style={{borderBottom: `1px solid ${hGoldFaint}`}}>
-      <div className="container mx-auto px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4" style={{divideColor: hGoldFaint}}>
-        {TRUST.map((t, i) => (
-          <div key={i} className="flex items-start gap-3 py-6 px-3 md:px-6" style={{borderRight: i < 3 ? `1px solid ${hGoldFaint}` : undefined}}>
-            <t.icon className="w-5 h-5 shrink-0 mt-0.5" style={{color: hGold}} strokeWidth={1.3} />
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.15em] font-medium" style={{color: hGold}}>{t.title}</p>
-              <p className="text-[10px] mt-0.5" style={{color: hGoldMuted}}>{t.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+    {/* Logo centrado */}
+    <div className="flex justify-center pt-16 pb-12">
+      <img src={logoSrc ?? harrodsFooterLogo} alt={brandName} className="h-14 w-auto object-contain" />
     </div>
 
-    {/* Newsletter */}
-    <div style={{borderBottom: `1px solid ${hGoldFaint}`}}>
-      <div className="container mx-auto px-6 lg:px-10 py-14 grid md:grid-cols-2 gap-8 items-center">
+    {/* 4 colunas de links — estilo Harrods */}
+    <div className="container mx-auto px-6 lg:px-10 pb-14">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+        {/* Col 1 */}
         <div>
-          <p className="text-[10px] uppercase tracking-[0.16em] mb-3" style={{color: hGoldMuted}}>Harrods</p>
-          <h3 className="font-serif text-2xl lg:text-3xl leading-tight" style={{color: hGold}}>Stay in the know.</h3>
-          <p className="text-sm mt-3 max-w-md" style={{color: hGoldMuted}}>Discover timeless luxury, curated for you.</p>
-        </div>
-        <form onSubmit={(e) => e.preventDefault()} className="flex pb-2" style={{borderBottom: `1px solid ${hGoldFaint}`}}>
-          <input type="email" placeholder="Your email address" className="flex-1 bg-transparent text-sm outline-none py-2" style={{color: hGold}} />
-          <button className="text-[11px] uppercase tracking-[0.25em] hover:opacity-70" style={{color: hGold}}>Subscribe →</button>
-        </form>
-      </div>
-    </div>
-
-    {/* Columns */}
-    <div className="container mx-auto px-6 lg:px-10 py-16 grid grid-cols-2 md:grid-cols-5 gap-8">
-      <div className="col-span-2 md:col-span-1">
-        <img src={logoSrc ?? harrodsFooterLogo} alt={brandName} className="h-12 w-auto max-w-[200px] object-contain" />
-        <p className="text-xs mt-5 leading-relaxed" style={{color: hGoldMuted}}>
-          Timeless luxury since 1849. A destination for the world's finest goods.
-        </p>
-        <div className="flex items-center gap-2 mt-5">
-          <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3" style={{fill: hGold, color: hGold}} />)}</div>
-          <span className="text-[10px] uppercase tracking-[0.2em]" style={{color: hGoldMuted}}>4.9 · 12,431 reviews</span>
-        </div>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{color: hGold}}>Client Care</h4>
-        <ul className="space-y-2.5 text-xs" style={{color: hGoldMuted}}>
-          <li><Link to={P("/tracking", "/track")} className="hover:opacity-100 opacity-70">Track Your Order</Link></li>
-          <li><Link to={P("/policies/shipping", "/p/shipping")} className="hover:opacity-100 opacity-70">Shipping</Link></li>
-          <li><Link to={P("/policies/returns", "/p/returns")} className="hover:opacity-100 opacity-70">Returns & Exchanges</Link></li>
-          <li><Link to={P("/refund-request", "/refund")} className="hover:opacity-100 opacity-70">Refund Request</Link></li>
-          <li><Link to={P("/contact", "/support")} className="hover:opacity-100 opacity-70">Contact Us</Link></li>
-          <li><Link to={P("/account", "/orders")} className="hover:opacity-100 opacity-70">My Account</Link></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{color: hGold}}>Harrods</h4>
-        <ul className="space-y-2.5 text-xs" style={{color: hGoldMuted}}>
-          {white ? (
-            <>
-              <li><Link to="/shop" className="hover:opacity-100 opacity-70">Shop All Bags</Link></li>
-              <li><Link to={P("/tracking", "/track")} className="hover:opacity-100 opacity-70">Track Your Order</Link></li>
-              <li><Link to="/orders" className="hover:opacity-100 opacity-70">My Orders</Link></li>
-              <li><Link to="/support" className="hover:opacity-100 opacity-70">Contact</Link></li>
-            </>
-          ) : (
-            <>
-              <li><a href="/home#house" className="hover:opacity-100 opacity-70">Our Story</a></li>
-              <li><a href="/home#craft" className="hover:opacity-100 opacity-70">Craftsmanship</a></li>
-              <li><a href="/home#press" className="hover:opacity-100 opacity-70">Journal</a></li>
-              <li><Link to="/bags" className="hover:opacity-100 opacity-70">All Bags</Link></li>
-              <li><Link to="/contact" className="hover:opacity-100 opacity-70">Contact</Link></li>
-            </>
-          )}
-        </ul>
-      </div>
-
-      {white ? (
-        <div>
-          <h4 className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{color: hGold}}>Shop</h4>
-          <ul className="space-y-2.5 text-xs" style={{color: hGoldMuted}}>
-            {WHITE_BAGS.slice(0, 5).map((b) => (
-              <li key={b.slug}>
-                <Link to={`/b/${b.slug}`} className="hover:opacity-100 opacity-70">{b.name}</Link>
-              </li>
+          <h2 className="mb-6 text-[11px] font-semibold tracking-[0.2em] uppercase" style={{color: "#fff"}}>The Store</h2>
+          <ul className="space-y-3 text-sm" style={{color: "rgba(255,255,255,0.65)"}}>
+            {[
+              ["Our Story", "/home#house"],
+              ["All Bags", "/bags"],
+              ["New In", "/bags"],
+              ["Featured", "/home"],
+            ].map(([label, href]) => (
+              <li key={label}><a href={href} className="hover:text-white transition-colors">{label}</a></li>
             ))}
           </ul>
         </div>
-      ) : !staticNav ? (
+        {/* Col 2 */}
         <div>
-          <h4 className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{color: hGold}}>Shop</h4>
-          <ul className="space-y-2.5 text-xs" style={{color: hGoldMuted}}>
-            <li><Link to="/w/b25-blk" className="hover:opacity-100 opacity-70">Mini Bag 25</Link></li>
-            <li><Link to="/bags" className="hover:opacity-100 opacity-70">All Bags</Link></li>
-            <li><Link to="/home" className="hover:opacity-100 opacity-70">Featured Bags</Link></li>
-            <li><Link to="/bags" className="hover:opacity-100 opacity-70">New In</Link></li>
-            <li><Link to="/account" className="hover:opacity-100 opacity-70">My Orders</Link></li>
+          <h2 className="mb-6 text-[11px] font-semibold tracking-[0.2em] uppercase" style={{color: "#fff"}}>Shopping Online</h2>
+          <ul className="space-y-3 text-sm" style={{color: "rgba(255,255,255,0.65)"}}>
+            {[
+              ["Delivery", "/policies/shipping"],
+              ["Returns", "/policies/returns"],
+              ["Track Your Order", "/tracking"],
+              ["My Account", "/account"],
+            ].map(([label, href]) => (
+              <li key={label}><Link to={href} className="hover:text-white transition-colors">{label}</Link></li>
+            ))}
           </ul>
         </div>
-      ) : null}
-
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.3em] mb-4" style={{color: hGold}}>Legal</h4>
-        <ul className="space-y-2.5 text-xs" style={{color: hGoldMuted}}>
-          <li><Link to={P("/policies/privacy", "/p/privacy")} className="hover:opacity-100 opacity-70">Privacy Policy</Link></li>
-          <li><Link to={P("/policies/terms", "/p/terms")} className="hover:opacity-100 opacity-70">Terms of Service</Link></li>
-          <li><Link to={P("/policies/shipping", "/p/shipping")} className="hover:opacity-100 opacity-70">Shipping Policy</Link></li>
-          <li><Link to={P("/policies/returns", "/p/returns")} className="hover:opacity-100 opacity-70">Return Policy</Link></li>
-          <li><a href="#" className="hover:opacity-100 opacity-70">Cookies</a></li>
-        </ul>
+        {/* Col 3 */}
+        <div>
+          <h2 className="mb-6 text-[11px] font-semibold tracking-[0.2em] uppercase" style={{color: "#fff"}}>Customer Service</h2>
+          <ul className="space-y-3 text-sm" style={{color: "rgba(255,255,255,0.65)"}}>
+            {[
+              ["Contact Us", "/contact"],
+              ["Refund Request", "/refund-request"],
+              ["Returns & Exchanges", "/policies/returns"],
+              ["FAQs", "/support"],
+            ].map(([label, href]) => (
+              <li key={label}><Link to={href} className="hover:text-white transition-colors">{label}</Link></li>
+            ))}
+          </ul>
+        </div>
+        {/* Col 4 */}
+        <div>
+          <h2 className="mb-6 text-[11px] font-semibold tracking-[0.2em] uppercase" style={{color: "#fff"}}>About Us</h2>
+          <ul className="space-y-3 text-sm" style={{color: "rgba(255,255,255,0.65)"}}>
+            {[
+              ["Privacy Policy", "/policies/privacy"],
+              ["Terms of Service", "/policies/terms"],
+              ["Shipping Policy", "/policies/shipping"],
+              ["Cookies", "#"],
+            ].map(([label, href]) => (
+              <li key={label}><a href={href} className="hover:text-white transition-colors">{label}</a></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
 
-    {/* Payment + trust seals row */}
-    <div style={{borderTop: `1px solid ${hGoldFaint}`}}>
-      <div className="container mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-[10px] uppercase tracking-[0.25em]" style={{color: hGoldMuted}}>We accept</span>
-          <PaymentFlags />
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] rounded-full px-3 py-1.5" style={{color: hGoldMuted, border: `1px solid ${hGoldFaint}`}}>
-            <Lock className="w-3 h-3" /> SSL Secured
-          </div>
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] rounded-full px-3 py-1.5" style={{color: hGoldMuted, border: `1px solid ${hGoldFaint}`}}>
-            <Award className="w-3 h-3" /> Verified Store
-          </div>
-        </div>
-      </div>
-    </div>
+    {/* Divider */}
+    <div className="hidden lg:block" style={{borderTop: "1px solid rgba(255,255,255,0.15)", marginBottom: "1.875rem"}} />
 
-    {/* Social + Payment icons row */}
-    <div style={{borderTop: `1px solid ${hGoldFaint}`}}>
-      <div className="container mx-auto px-6 lg:px-10 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Social links */}
+    {/* Payment badges + Social links */}
+    <div className="container mx-auto px-6 lg:px-10 pb-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+      {/* Payment badges (SVGs reais do Harrods) */}
+      <ul className="flex flex-wrap items-center gap-1.5">
+        {/* Visa */}
+        <li className="inline-flex h-6 w-[34px] overflow-hidden rounded-sm bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 34 24"><rect width="33" height="23" x=".5" y=".5" fill="#fff" rx="3.5"/><rect width="33" height="23" x=".5" y=".5" stroke="#f5f5f5" rx="3.5"/><path fill="#172b85" fillRule="evenodd" d="M10.75 15.858H8.69L7.146 9.792c-.074-.279-.23-.525-.458-.642A6.6 6.6 0 0 0 4.8 8.508v-.233h3.318c.458 0 .801.35.859.758l.8 4.376 2.06-5.134h2.002zm4.234 0h-1.945l1.602-7.583h1.945zm4.118-5.482c.058-.409.401-.642.802-.642a3.54 3.54 0 0 1 1.888.35l.343-1.633a4.8 4.8 0 0 0-1.773-.351c-1.888 0-3.262 1.05-3.262 2.508 0 1.11.973 1.692 1.66 2.042.743.35 1.03.584.972.934 0 .524-.572.758-1.144.758a4.8 4.8 0 0 1-2.002-.467l-.344 1.633c.687.292 1.43.409 2.117.409 2.117.058 3.433-.992 3.433-2.567 0-1.983-2.69-2.1-2.69-2.974m9.498 5.482-1.545-7.583h-1.659a.86.86 0 0 0-.801.583l-2.86 7h2.002l.4-1.108h2.46l.23 1.108zm-2.918-5.54.572 2.857h-1.602z" clipRule="evenodd"/></svg>
+        </li>
+        {/* Mastercard */}
+        <li className="inline-flex h-6 w-[34px] overflow-hidden rounded-sm bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 34 24"><rect width="33" height="23" x=".5" y=".5" fill="#fff" rx="3.5"/><rect width="33" height="23" x=".5" y=".5" stroke="#f5f5f5" rx="3.5"/><path fill="#ed0006" fillRule="evenodd" d="M17.179 16.83a6.8 6.8 0 0 1-4.398 1.6c-3.745 0-6.781-3-6.781-6.7s3.036-6.7 6.78-6.7c1.679 0 3.215.602 4.399 1.6a6.8 6.8 0 0 1 4.398-1.6c3.745 0 6.781 3 6.781 6.7s-3.036 6.7-6.78 6.7a6.8 6.8 0 0 1-4.399-1.6" clipRule="evenodd"/><path fill="#f9a000" fillRule="evenodd" d="M17.18 16.83a6.65 6.65 0 0 0 2.382-5.1c0-2.042-.925-3.87-2.383-5.1a6.8 6.8 0 0 1 4.399-1.6c3.744 0 6.78 3 6.78 6.7s-3.036 6.7-6.78 6.7a6.8 6.8 0 0 1-4.399-1.6" clipRule="evenodd"/><path fill="#ff5e00" fillRule="evenodd" d="M17.179 16.83a6.65 6.65 0 0 0 2.382-5.1c0-2.042-.924-3.87-2.382-5.1a6.65 6.65 0 0 0-2.383 5.1c0 2.042.925 3.87 2.383 5.1" clipRule="evenodd"/></svg>
+        </li>
+        {/* Amex */}
+        <li className="inline-flex h-6 w-[34px] overflow-hidden rounded-sm bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 34 24"><rect width="33" height="23" x=".5" y=".5" fill="#1f72cd" rx="3.5"/><rect width="33" height="23" x=".5" y=".5" stroke="#f5f5f5" rx="3.5"/><path fill="#fff" fillRule="evenodd" d="m6.095 8.5-3.18 7.247h3.807l.472-1.156h1.08l.472 1.156h4.192v-.882l.373.882h2.168l.374-.9v.9h8.718l1.06-1.126.992 1.126 4.478.01-3.191-3.613L31.1 8.5h-4.407L25.66 9.605 24.699 8.5h-9.483l-.815 1.87-.833-1.87h-3.8v.852L9.345 8.5zm.737 1.029h1.856l2.11 4.914V9.53h2.034l1.63 3.523 1.502-3.523h2.023v5.2h-1.231l-.01-4.075-1.795 4.075H13.85l-1.805-4.075v4.075H9.512l-.48-1.166H6.437l-.479 1.165H4.601zm17.288 0h-5.007v5.197h4.93l1.588-1.722 1.53 1.722h1.601l-2.326-2.583 2.326-2.614h-1.53l-1.581 1.703zm-16.385.88-.855 2.077H8.59zm12.615 1.146v-.95h3.123l1.363 1.518-1.423 1.526H20.35v-1.036h2.73v-1.058z" clipRule="evenodd"/></svg>
+        </li>
+        {/* PayPal */}
+        <li className="inline-flex h-6 w-[34px] overflow-hidden rounded-sm bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 34 24"><rect width="33" height="23" x=".5" y=".5" fill="#fff" rx="3.5"/><rect width="33" height="23" x=".5" y=".5" stroke="#f5f5f5" rx="3.5"/><path fill="#28356a" fillRule="evenodd" d="m14.615 18.448.22-1.449-.492-.012h-2.347l1.631-10.693a.14.14 0 0 1 .046-.084.13.13 0 0 1 .087-.033h3.959c1.314 0 2.221.282 2.695.84.222.262.363.536.432.837.071.315.073.693.003 1.153l-.006.034v.295l.223.13q.28.153.449.354.286.338.365.845c.053.347.036.76-.052 1.227-.102.537-.265 1.006-.486 1.389a2.8 2.8 0 0 1-.77.872c-.294.216-.643.38-1.038.484a5 5 0 0 1-1.297.155h-.308a.92.92 0 0 0-.602.229.97.97 0 0 0-.314.579l-.024.13-.39 2.555-.017.093c-.005.03-.013.045-.025.055a.06.06 0 0 1-.04.015z" clipRule="evenodd"/><path fill="#298fc2" fillRule="evenodd" d="M21.276 9.075a7 7 0 0 1-.04.24c-.523 2.77-2.31 3.727-4.59 3.727h-1.162a.57.57 0 0 0-.557.494l-.764 5.003a.304.304 0 0 0 .294.355h2.06a.5.5 0 0 0 .49-.431l.02-.108.387-2.545.025-.14a.5.5 0 0 1 .49-.432h.308c1.996 0 3.559-.838 4.015-3.261.191-1.013.092-1.858-.412-2.453a2 2 0 0 0-.564-.45" clipRule="evenodd"/><path fill="#22284f" fillRule="evenodd" d="M20.73 8.85a4 4 0 0 0-.509-.117 6 6 0 0 0-1.023-.077h-3.103a.5.5 0 0 0-.214.05.51.51 0 0 0-.276.383l-.66 4.321-.019.126a.57.57 0 0 1 .558-.494h1.161c2.282 0 4.068-.957 4.59-3.727q.024-.123.04-.24a2.7 2.7 0 0 0-.546-.225" clipRule="evenodd"/><path fill="#28356a" fillRule="evenodd" d="M15.606 9.089a.51.51 0 0 1 .275-.382.5.5 0 0 1 .214-.05h3.103q.552-.001 1.024.077a5 5 0 0 1 .508.116l.117.038q.23.079.43.187c.154-1.024-.002-1.721-.538-2.353-.59-.695-1.656-.992-3.02-.992H13.76a.57.57 0 0 0-.559.494l-1.649 10.804a.348.348 0 0 0 .336.406h2.444z" clipRule="evenodd"/></svg>
+        </li>
+        {/* Apple Pay */}
+        <li className="inline-flex h-6 w-[34px] overflow-hidden rounded-sm bg-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 34 24"><rect width="33" height="23" x=".5" y=".5" fill="#fff" rx="3.5"/><rect width="33" height="23" x=".5" y=".5" stroke="#f5f5f5" rx="3.5"/><path fill="#231f20" fillRule="evenodd" d="M9.458 8.29c.3-.36.45-.822.416-1.29-.46.045-.886.265-1.188.615-.303.34-.457.787-.427 1.241.466.008.91-.2 1.2-.566m.413.651c-.404-.024-.771.121-1.068.238-.19.075-.351.138-.474.138-.135 0-.3-.065-.486-.139-.249-.099-.535-.213-.84-.207a1.95 1.95 0 0 0-1.663 1.01c-.713 1.226-.188 3.047.505 4.047.336.494.742 1.038 1.276 1.019.252-.01.423-.083.597-.158.195-.083.395-.169.72-.169.314 0 .514.086.706.168.183.078.359.154.62.149.534-.01.9-.495 1.237-.99.239-.35.425-.734.554-1.138a1.8 1.8 0 0 1-1.079-1.632 1.83 1.83 0 0 1 .871-1.534 1.9 1.9 0 0 0-1.474-.792zm9.051 1.06c0-1.45-1.003-2.439-2.444-2.439h-2.783v7.423h1.152v-2.539h1.595c1.457 0 2.48-.997 2.48-2.446m-4.075 1.482h1.322c1.004 0 1.584-.54 1.584-1.477 0-.936-.57-1.47-1.57-1.47h-1.336zm6.422.381c-1.336.087-2.062.632-2.062 1.584 0 .955.746 1.593 1.81 1.593a1.9 1.9 0 0 0 1.705-.946h.026v.89h1.065v-3.694c0-1.071-.861-1.76-2.177-1.76-1.226 0-2.13.7-2.162 1.662h1.04c.086-.457.508-.755 1.09-.755.704 0 1.1.336 1.1.93v.41zm1.438 1.105v-.418l-1.28.083c-.721.046-1.097.315-1.097.792s.396.746 1.003.746c.782-.01 1.374-.509 1.374-1.203m2.084 3.11v.891q.223.03.447.03c1.125 0 1.651-.425 2.114-1.728l2.023-5.674h-1.173l-1.358 4.384h-.026L25.46 9.598h-1.203L26.207 15l-.104.329c-.18.556-.463.771-.971.771q-.172 0-.34-.02" clipRule="evenodd"/></svg>
+        </li>
+      </ul>
+
+      {/* Follow us + social icons */}
+      <div className="flex flex-wrap items-center gap-5">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{color: "#fff"}}>Follow us</h2>
         <div className="flex items-center gap-5">
           {/* Facebook */}
-          <a href="https://www.facebook.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-70 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
+          <a href="https://www.facebook.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="transition-opacity hover:opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" className="w-[18px] h-[18px]"><path fill="#fff" d="M16.292 12.133a.417.417 0 0 1-.417.367h-1.708a.417.417 0 0 0-.417.417v6.666c0 .23.187.417.417.417h5c.46 0 .833-.373.833-.833V.833A.833.833 0 0 0 19.167 0H.833A.833.833 0 0 0 0 .833v18.334c0 .46.373.833.833.833H10c.23 0 .417-.186.417-.417v-6.666A.417.417 0 0 0 10 12.5H8.333a.417.417 0 0 1-.416-.417v-2.5c0-.23.186-.416.416-.416H10c.23 0 .417-.187.417-.417V7.658a4.74 4.74 0 0 1 4.741-4.741h1.092c.23 0 .417.186.417.416v2.5c0 .23-.187.417-.417.417h-1.092c-.777 0-1.408.63-1.408 1.408V8.75c0 .23.187.417.417.417h2.025a.417.417 0 0 1 .416.466z"/></svg>
           </a>
           {/* Instagram */}
-          <a href="https://www.instagram.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-70 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={hGold} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill={hGold} stroke="none"/>
-            </svg>
+          <a href="https://www.instagram.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="transition-opacity hover:opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" className="w-[18px] h-[18px]"><path fill="#fff" fillRule="evenodd" d="M14.583 0H5.417A5.425 5.425 0 0 0 0 5.417v9.166A5.425 5.425 0 0 0 5.417 20h9.166A5.425 5.425 0 0 0 20 14.583V5.417A5.425 5.425 0 0 0 14.583 0M10 14.583a4.583 4.583 0 1 1 0-9.166 4.583 4.583 0 0 1 0 9.166m4.167-10.416a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0-2.5 0" clipRule="evenodd"/></svg>
           </a>
           {/* TikTok */}
-          <a href="https://www.tiktok.com/@harrods" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:opacity-70 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/>
-            </svg>
+          <a href="https://www.tiktok.com/@harrods" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="transition-opacity hover:opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" className="w-[18px] h-[18px]"><path fill="#fff" d="M15.89 4.009A4.8 4.8 0 0 1 13.87.872 5 5 0 0 1 13.793 0H10.48l-.005 13.78c-.056 1.543-1.28 2.782-2.779 2.782-.466 0-.905-.121-1.291-.332a2.91 2.91 0 0 1-1.493-2.559c0-1.593 1.25-2.89 2.784-2.89.287 0 .562.049.822.133v-3.51a6 6 0 0 0-.822-.062c-3.361 0-6.096 2.84-6.096 6.33a6.4 6.4 0 0 0 2.603 5.181A5.9 5.9 0 0 0 7.696 20c3.362 0 6.096-2.839 6.096-6.329V6.684A7.7 7.7 0 0 0 18.4 8.222V4.784a4.46 4.46 0 0 1-2.51-.775"/></svg>
           </a>
           {/* Pinterest */}
-          <a href="https://www.pinterest.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="hover:opacity-70 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
-            </svg>
+          <a href="https://www.pinterest.com/harrods" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" className="transition-opacity hover:opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
           </a>
-          {/* WeChat */}
-          <a href="#" aria-label="WeChat" className="hover:opacity-70 transition-opacity">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill={hGold}>
-              <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.295.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c-.305-.89-.469-1.846-.469-2.843 0-3.968 3.776-7.19 8.429-7.19.288 0 .576.015.853.04C16.37 4.126 12.876 2.188 8.691 2.188zm-2.46 3.666a1.096 1.096 0 1 1 0 2.192 1.096 1.096 0 0 1 0-2.192zm4.86 0a1.096 1.096 0 1 1 0 2.192 1.096 1.096 0 0 1 0-2.192zM15.312 9.75c-4.164 0-7.542 2.858-7.542 6.387 0 3.53 3.378 6.388 7.542 6.388.826 0 1.619-.116 2.37-.33a.72.72 0 0 1 .603.084l1.603.937a.274.274 0 0 0 .14.046.248.248 0 0 0 .249-.249c0-.06-.025-.118-.04-.178l-.329-1.247a.496.496 0 0 1 .18-.559C21.088 20.225 22.1 18.49 22.1 16.137c0-3.529-3.376-6.387-6.788-6.387zm-2.44 3.03a.924.924 0 1 1 0 1.848.924.924 0 0 1 0-1.848zm4.882 0a.924.924 0 1 1 0 1.848.924.924 0 0 1 0-1.848z"/>
-            </svg>
-          </a>
-        </div>
-        {/* Payment icons */}
-        <div className="flex items-center gap-3 flex-wrap justify-center">
-          <span className="text-[10px] uppercase tracking-[0.2em]" style={{color: hGoldMuted}}>Secure payment</span>
-          {/* Visa */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="10" fontStyle="italic" fill={hGold} letterSpacing="0.5">VISA</text>
-          </svg>
-          {/* Mastercard */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <circle cx="15" cy="12" r="6" fill={hGold} opacity="0.7"/>
-            <circle cx="23" cy="12" r="6" fill={hGold} opacity="0.5"/>
-          </svg>
-          {/* Amex */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="American Express">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="7.5" fill={hGold}>AMEX</text>
-          </svg>
-          {/* UnionPay */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UnionPay">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="7" fill={hGold}>UnionPay</text>
-          </svg>
-          {/* PayPal */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PayPal">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="8" fill={hGold}>PayPal</text>
-          </svg>
-          {/* Apple Pay */}
-          <svg width="38" height="24" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Pay">
-            <rect width="38" height="24" rx="3" fill={hGoldFaint}/>
-            <text x="50%" y="16" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="8" fill={hGold}> Pay</text>
-          </svg>
         </div>
       </div>
     </div>
 
     {/* Copyright */}
-    <div style={{borderTop: `1px solid ${hGoldFaint}`}}>
-      <div className="container mx-auto px-6 lg:px-10 py-5 text-center space-y-2">
-        <p className="text-[10px] tracking-[0.2em] uppercase" style={{color: hGoldMuted}}>© 2026 Harrods Limited. All rights reserved.</p>
+    <div style={{borderTop: "1px solid rgba(255,255,255,0.15)"}}>
+      <div className="container mx-auto px-6 lg:px-10 py-5 text-center">
+        <p className="text-[11px] tracking-[0.15em] uppercase" style={{color: "rgba(255,255,255,0.45)"}}>© 2026 Panthari. All rights reserved.</p>
       </div>
     </div>
   </footer>
