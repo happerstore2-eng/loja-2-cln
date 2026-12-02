@@ -10,7 +10,7 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_MAIN_GALLERY, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Gift, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw,  ChevronDown, Gift, Lock } from "lucide-react";
 import { useLocaleStore, currencyCountry } from "@/stores/localeStore";
 import { buildLuxuryMultiCheckoutUrl } from "@/lib/luxuryCheckout";
 import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
@@ -241,15 +241,6 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{CHANEL_25_NAMES[color] ?? published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">{published.description}</p>
 
-          <div className="flex items-center gap-2 mt-3">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              ))}
-            </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 6,341 reviews</span>
-          </div>
-
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             {compareAtLabel && <span className="text-xl sm:text-2xl text-muted-foreground line-through">{compareAtLabel}</span>}
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
@@ -379,72 +370,6 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Timeless design for everyday wear</li>
           </ul>
         </div>
-      </section>
-
-      {/* Photo Reviews — big image style */}
-      <section className={`bg-secondary/40 lg:py-20 ${simplified ? "studio-reviews py-8" : "py-12"}`}>
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-          <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
-            <div className="flex items-center justify-center gap-2 mt-3">
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
-                ))}
-              </div>
-              <span className="text-xs text-muted-foreground">4.9/5 · 6,341 reviews</span>
-            </div>
-          </div>
-
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
-            {REVIEWS.map((r, i) => (
-              <div key={i} className={`snap-start shrink-0 sm:w-[46%] bg-background border border-border overflow-hidden shadow-sm ${simplified ? "w-[62%] rounded-lg" : "w-[78%] rounded-3xl"}`}>
-                <img
-                  src={reviewPhotos[i] || r.image}
-                  alt={`${r.name} with CHANEL 25 Mini`}
-                  loading="lazy"
-                  className={`w-full object-cover ${simplified ? "aspect-square sm:aspect-[4/5]" : "aspect-[4/5]"}`}
-                />
-                <div className={simplified ? "p-3" : "p-5"}>
-                  <div className="flex items-center justify-between gap-2">
-                    <p className={simplified ? "text-xs sm:text-base font-bold" : "text-base font-bold"}>{r.name}</p>
-                    <span className={`${simplified ? "text-[9px] sm:text-[11px]" : "text-[11px]"} text-muted-foreground shrink-0`}>{r.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
-                    <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
-                  </div>
-                  <p className={`${simplified ? "text-xs" : "text-sm"} sm:text-base text-foreground/80 leading-relaxed mt-2`}>
-                    "{r.text}{r.highlight ? ` ${r.highlight}` : ''}"
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Text-only reviews */}
-          <div className={simplified ? "mt-6" : "mt-12"}>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
-            <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
-            <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-6" style={{ scrollbarWidth: "none" }}>
-              {TEXT_REVIEWS.map((r, i) => (
-                <div key={i} className={`snap-start shrink-0 sm:w-[40%] bg-background border border-border ${simplified ? "w-[62%] rounded-lg p-3" : "w-[75%] rounded-2xl p-4"}`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-bold">{r.name}</p>
-                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
-                    <span className="text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
       </section>
 
       {/* Shipping & guarantee */}

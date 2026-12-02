@@ -1,55 +1,29 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
-import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
-import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, collectionAdminProducts } from "@/lib/luxuryBagsCatalog";
-import { useLocaleStore } from "@/stores/localeStore";
+import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND } from "@/lib/luxuryBagsCatalog";
 import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice } from "@/lib/currency";
-import { fetchAdminProductsAll, type AdminProduct } from "@/lib/adminProducts";
 
-
-
-const EXCLUDED_BAG_KEYS = new Set([
-  'chanel-25-mini-kit',
-  'admin:chanel-25-mini-kit',
-  'ysl-heels-bag',
-  'admin:ysl-heels-bag',
-]);
-/** Kits (bag + gift bundles) never show in the /bags collection. */
-const isKitProduct = (name: string) => /\bkit\b|earrings|heels/i.test(name);
-
+const EXCLUDED_BAG_KEYS = new Set(['ysl-heels-bag']);
 
 const BagsCollectionPage = () => {
   const addItem = useLuxuryCart((s) => s.addItem);
   const navigate = useNavigate();
   const currency = useLiveCurrency();
   const fmt = (usd: number) => formatPrice(usd, currency);
-  const [adminBags, setAdminBags] = useState<AdminProduct[]>([]);
-  useEffect(() => {
-    fetchAdminProductsAll().then(setAdminBags);
-  }, []);
-  const merged = [
-    ...collectionAdminProducts(adminBags, LUXURY_BAGS).map((p) => ({
-      key: `admin:${p.handle}` as any,
-      name: p.title,
-      brand: p.vendor || "Panthari",
-      price: p.price,
-      compare: p.compare_at ?? p.price,
-      image: p.images[0] || "",
-      href: `/s/${p.handle}`,
-      imageClass: undefined as string | undefined,
-    })),
-    ...applyAdminOverrides(LUXURY_BAGS, adminBags),
-  ].sort((a, b) => {
-    const isChanelA = /chanel/i.test(a.brand);
-    const isChanelB = /chanel/i.test(b.brand);
-    if (isChanelA && !isChanelB) return -1;
-    if (!isChanelA && isChanelB) return 1;
-    return a.name.localeCompare(b.name);
-  }).filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)) && !isKitProduct(b.name));
+
+  const merged = [...LUXURY_BAGS]
+    .filter((b) => !EXCLUDED_BAG_KEYS.has(String(b.key)))
+    .sort((a, b) => {
+      const isChanelA = /chanel/i.test(a.brand);
+      const isChanelB = /chanel/i.test(b.brand);
+      if (isChanelA && !isChanelB) return -1;
+      if (!isChanelA && isChanelB) return 1;
+      return a.name.localeCompare(b.name);
+    });
 
 
 

@@ -6,7 +6,7 @@ import { PhotoReviewsSection } from "@/components/PhotoReviewsSection";
 import { FreeLocalShipping, LocalShippingLabel } from "@/components/LocalShippingLabel";
 import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw,  ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
@@ -153,13 +153,6 @@ const LvBoulognePage = () => {
             The iconic shoulder bag in Monogram coated canvas with natural cowhide leather trim, a chain-link top handle, and an adjustable leather strap. Compact, refined, endlessly wearable.
           </p>
 
-          <div className="flex items-center gap-2 mt-3">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />)}
-            </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 3,964 reviews</span>
-          </div>
-
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{formatLocalized(1875, displayCurrency)}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
@@ -238,57 +231,6 @@ const LvBoulognePage = () => {
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Includes original box and dust bag</li>
             <li className="flex items-start gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-foreground/60 shrink-0" /> Compact everyday size — phone, wallet, essentials</li>
           </ul>
-        </div>
-      </section>
-
-      <section className="bg-secondary/40 py-12 lg:py-20">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-          <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customer Reviews</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
-            <div className="flex items-center justify-center gap-2 mt-3">
-              <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />)}</div>
-              <span className="text-xs text-muted-foreground">4.9/5 · 3,964 reviews</span>
-            </div>
-          </div>
-
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
-            {REVIEWS.map((r, i) => (
-              <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-base font-bold">{r.name}</p>
-                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-amber-500 text-sm tracking-tight">★★★★★</p>
-                    <span className="text-[10px] uppercase tracking-wider text-green-700 font-semibold">Verified Purchase</span>
-                  </div>
-                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">"{r.text}"</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground text-center">More Reviews</p>
-            <h3 className="font-serif text-2xl sm:text-3xl text-center mt-2">Thousands more love it too</h3>
-            <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-6" style={{ scrollbarWidth: "none" }}>
-              {TEXT_REVIEWS.map((r, i) => (
-                <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold">{r.name}</p>
-                    <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-amber-500 text-xs tracking-tight">★★★★★</p>
-                    <span className="text-[9px] uppercase tracking-wider text-green-700 font-semibold">Verified</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

@@ -9,7 +9,7 @@ import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
 import { YouMayAlsoLikeCarousel } from "@/components/YouMayAlsoLikeCarousel";
 import { ChanelUnitColors } from "@/components/ChanelUnitColors";
 import { ChanelColorSelector, CHANEL_25_IMAGES, CHANEL_25_NAMES, CHANEL_25_KIT_KEYS } from "@/components/ChanelColorSelector";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw,  ChevronDown, Lock } from "lucide-react";
 import { useLocaleStore } from "@/stores/localeStore";
 import { currencies, type CurrencyCode, convertPrice } from "@/lib/currency";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
@@ -154,15 +154,6 @@ const Chanel25MiniBurgundyPage = () => {
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-6xl mt-2 leading-[1.05]">{published.title}</h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">Burgundy caviar leather, brushed gold hardware, drawstring silhouette.</p>
 
-          <div className="flex items-center gap-2 mt-3">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              ))}
-            </div>
-            <span className="text-xs text-muted-foreground">4.9/5 · 5,392 reviews</span>
-          </div>
-
           <div className="flex items-baseline gap-3 mt-4 flex-wrap">
             <span className="text-xl sm:text-2xl text-muted-foreground line-through">{published.compareAt ? formatLocalized(published.compareAt, displayCurrency) : null}</span>
             <span className="text-4xl sm:text-5xl font-semibold text-foreground">{priceLabel}</span>
@@ -239,42 +230,6 @@ const Chanel25MiniBurgundyPage = () => {
               <img src={src} alt="" className="w-full h-full object-cover" />
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-secondary/40 py-12 lg:py-20">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-          <div className="text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Real Customers · Real Photos</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl mt-3 leading-[1.05]">Loved by thousands</h2>
-          </div>
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-8" style={{ scrollbarWidth: "none" }}>
-            {REVIEWS.map((r, i) => (
-              <div key={i} className="snap-start shrink-0 w-[78%] sm:w-[46%] bg-background rounded-3xl border border-border overflow-hidden shadow-sm">
-                <img src={reviewPhotos[i] || r.image} alt={r.name} loading="lazy" className="w-full aspect-[4/5] object-cover" />
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-base font-bold">{r.name}</p>
-                    <span className="text-[11px] text-muted-foreground shrink-0">{r.time}</span>
-                  </div>
-                  <p className="text-amber-500 text-sm tracking-tight mt-1">★★★★★</p>
-                  <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mt-2">"{r.text}"</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-3 mt-10" style={{ scrollbarWidth: "none" }}>
-            {TEXT_REVIEWS.map((r, i) => (
-              <div key={i} className="snap-start shrink-0 w-[75%] sm:w-[40%] bg-background rounded-2xl border border-border p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold">{r.name}</p>
-                  <span className="text-[10px] text-muted-foreground shrink-0">{r.time}</span>
-                </div>
-                <p className="text-amber-500 text-xs tracking-tight mt-1">★★★★★</p>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2">"{r.text}"</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
