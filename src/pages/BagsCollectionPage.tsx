@@ -83,7 +83,9 @@ const BagsCollectionPage = () => {
                   <h3 className="font-serif text-base lg:text-lg tracking-tight mb-1 flex-1">{b.name}</h3>
                   <div className="flex items-center gap-2 text-sm mb-3">
                     <span className="font-medium">{formatProductMarketPrice(b.key, b.price, currency)}</span>
-                    <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
+                    {b.compare > b.price && (
+                      <span className="text-neutral-400 line-through text-xs">{fmt(b.compare)}</span>
+                    )}
                   </div>
                 </Link>
                 <button

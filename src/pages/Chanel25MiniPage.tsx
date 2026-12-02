@@ -138,7 +138,7 @@ const Chanel25MiniPage = ({ gallery, headerLogo, footerLogo, brandName, simplifi
   const published = usePublishedOffer(catalogHandle, {
     title: priceUsd != null ? "Chanel 25 Mini Bag" : (CHANEL_25_NAMES[color] ?? "Chanel 25 Mini Bag"),
     vendor: "CHANEL",
-    description: "The icon, reimagined. Lambskin, gold hardware, timeless silhouette.",
+    description: "A compact, structured shoulder bag in supple quilted lambskin with signature gold-tone hardware and a double chain strap.",
     price: fallbackPrice,
     compareAt: 6900,
     images: color === "chanel-25-mini" ? (gallery ?? CHANEL_25_MAIN_GALLERY) : (CHANEL_25_IMAGES[color] ?? []),
