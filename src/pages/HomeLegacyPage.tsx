@@ -1,17 +1,12 @@
 import { Link } from "react-router-dom";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
+import { Truck, RotateCcw, ShieldCheck, Award } from "lucide-react";
 
 import lifestyle from "@/assets/luxe-bag/lifestyle-street.jpg";
 import bannerCollection from "@/assets/luxe-bag/banner-collection.jpg";
-import chanelBag from "@/assets/chanel25black/image-223.png.asset.json";
-import lvBag from "@/assets/lv-neverfull/bag-main.png.asset.json";
-import chanelWhiteBag from "@/assets/chanel25white/bag-main.png.asset.json";
-import lvBoulogneBag from "@/assets/lv-boulogne/bag-main.png.asset.json";
-import coachBag from "@/assets/coach-tabby/bag-main-grey.jpg";
-import chanelSilverBag from "@/assets/chanel25silver/bag-main.png.asset.json";
 
 /* ============================================================
-   HOME — editorial layout igual ao harrods.com
+   HOME — editorial layout igual ao harrods.com (sem bolsas)
    ============================================================ */
 const Index = () => {
   return (
@@ -25,13 +20,13 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 w-full">
             {/* Painel esquerdo */}
             <div className="relative overflow-hidden group cursor-pointer">
-              <div style={{ paddingBottom: "clamp(300px, 60vw, 680px)" }} className="relative w-full">
+              <div style={{ height: "clamp(300px, 55vw, 680px)" }} className="relative w-full">
                 <img
                   src={lifestyle}
                   alt="New Season — Women"
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-black/10" />
+                <div className="absolute inset-0 bg-black/15" />
                 <div className="absolute bottom-10 left-8 right-8 text-white">
                   <p className="text-[11px] uppercase tracking-[0.2em] mb-2 opacity-80">New Season</p>
                   <h2 className="font-serif text-3xl lg:text-4xl mb-4">The Women's Edit</h2>
@@ -44,13 +39,13 @@ const Index = () => {
 
             {/* Painel direito */}
             <div className="relative overflow-hidden group cursor-pointer">
-              <div style={{ paddingBottom: "clamp(300px, 60vw, 680px)" }} className="relative w-full">
+              <div style={{ height: "clamp(300px, 55vw, 680px)" }} className="relative w-full">
                 <img
                   src={bannerCollection}
                   alt="New Season — Accessories"
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-black/10" />
+                <div className="absolute inset-0 bg-black/15" />
                 <div className="absolute bottom-10 left-8 right-8 text-white">
                   <p className="text-[11px] uppercase tracking-[0.2em] mb-2 opacity-80">New In</p>
                   <h2 className="font-serif text-3xl lg:text-4xl mb-4">The Accessories Edit</h2>
@@ -63,9 +58,9 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ── QUICK CATEGORY LINKS — como no Harrods ── */}
+        {/* ── QUICK CATEGORY PILLS ── */}
         <section className="border-b border-neutral-100 py-10 px-6 lg:px-10">
-          <div className="flex flex-wrap justify-center gap-3 lg:gap-4">
+          <div className="flex flex-wrap justify-center gap-3">
             {[
               { label: "New In", href: "/bags" },
               { label: "Chanel", href: "/ch-25-cart" },
@@ -86,105 +81,46 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ── EDITORIAL FEATURE — full-width, igual Harrods "featured story" ── */}
-        <section className="relative overflow-hidden group cursor-pointer">
-          <div style={{ height: "clamp(320px, 50vw, 600px)" }} className="relative w-full">
-            <img
-              src={chanelBag.url}
-              alt="The Chanel Edit"
-              className="absolute inset-0 w-full h-full object-contain bg-neutral-50 transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-            <div className="absolute inset-0 flex items-center">
-              <div className="px-10 lg:px-20 text-white max-w-lg">
-                <p className="text-[11px] uppercase tracking-[0.2em] mb-3 opacity-80">Just In</p>
-                <h2 className="font-serif text-4xl lg:text-6xl mb-4 leading-tight">The Chanel<br/>Mini 25</h2>
-                <p className="text-sm opacity-80 mb-7 leading-relaxed">
-                  Four exclusive colourways — each crafted for the season's most coveted looks.
-                </p>
-                <Link
-                  to="/ch-25-cart"
-                  className="inline-block bg-white text-black px-9 py-3 text-[11px] uppercase tracking-[0.15em] hover:bg-neutral-100 transition"
-                >
-                  Shop the Edit
-                </Link>
-              </div>
-            </div>
-          </div>
+        {/* ── EDITORIAL FEATURE — full-width dark banner ── */}
+        <section className="bg-[#1a2e1e] py-20 px-8 text-center">
+          <p className="text-[11px] uppercase tracking-[0.2em] mb-4" style={{ color: "#c9a96e" }}>This Season</p>
+          <h2 className="font-serif text-4xl lg:text-6xl text-white mb-6 leading-tight">
+            Iconic Pieces.<br/>Extraordinary Prices.
+          </h2>
+          <p className="text-sm max-w-xl mx-auto mb-10 leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
+            From Chanel to Louis Vuitton — discover the season's most coveted luxury pieces, curated exclusively for you.
+          </p>
+          <Link
+            to="/bags"
+            className="inline-block border px-10 py-3.5 text-[11px] uppercase tracking-[0.15em] transition"
+            style={{ borderColor: "#c9a96e", color: "#c9a96e" }}
+          >
+            Shop the Edit
+          </Link>
         </section>
 
-        {/* ── 3-COL EDITORIAL GRID — como Harrods "discover" ── */}
-        <section className="border-t border-neutral-100">
-          <div className="grid grid-cols-1 md:grid-cols-3">
-            {[
-              {
-                img: lvBag.url,
-                label: "Louis Vuitton",
-                title: "The Neverfull",
-                desc: "Iconic monogram canvas, now in GM and Noir Empreinte.",
-                href: "/lv-nf-gm",
-              },
-              {
-                img: chanelWhiteBag.url,
-                label: "Chanel",
-                title: "Mini 25 · White",
-                desc: "The classic silhouette in a fresh seasonal white.",
-                href: "/ch-25-wht",
-              },
-              {
-                img: coachBag,
-                label: "Coach",
-                title: "Tabby Shoulder",
-                desc: "The downtown bag that goes everywhere.",
-                href: "/co-tb-20",
-              },
-            ].map((item, i) => (
-              <div
-                key={item.title}
-                className={`group cursor-pointer ${i < 2 ? "md:border-r border-neutral-100" : ""} border-b md:border-b-0 border-neutral-100`}
-              >
-                <div className="relative overflow-hidden bg-neutral-50" style={{ height: "clamp(260px, 35vw, 460px)" }}>
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-7 lg:p-10">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">{item.label}</p>
-                  <h3 className="font-serif text-2xl mb-2">{item.title}</h3>
-                  <p className="text-sm text-neutral-500 mb-5 leading-relaxed">{item.desc}</p>
-                  <Link to={item.href} className="text-[11px] uppercase tracking-[0.12em] underline underline-offset-4 hover:opacity-50 transition">
-                    Shop Now
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── WIDE EDITORIAL — banner 2 col horizontal como Harrods ── */}
+        {/* ── 2-COL EDITORIAL — texto + foto alternados ── */}
         <section className="border-t border-neutral-100 grid grid-cols-1 lg:grid-cols-2">
           {/* esquerda — imagem */}
-          <div className="relative overflow-hidden group cursor-pointer order-2 lg:order-1">
-            <div style={{ height: "clamp(300px, 40vw, 540px)" }} className="relative">
+          <div className="relative overflow-hidden group cursor-pointer">
+            <div style={{ height: "clamp(320px, 45vw, 580px)" }} className="relative">
               <img
-                src={lvBoulogneBag.url}
-                alt="LV Boulogne"
-                className="absolute inset-0 w-full h-full object-contain bg-[#f7f4ef] transition-transform duration-700 group-hover:scale-105"
+                src={lifestyle}
+                alt="The Season's Edit"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </div>
           {/* direita — texto */}
-          <div className="flex items-center bg-neutral-50 order-1 lg:order-2">
+          <div className="flex items-center bg-neutral-50 lg:border-l border-neutral-100">
             <div className="p-10 lg:p-16 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-4">Louis Vuitton</p>
-              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug">The Boulogne<br/>Monogram</h2>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-4">New Arrivals</p>
+              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug">The New Season<br/>Collection</h2>
               <p className="text-sm text-neutral-500 leading-relaxed mb-8">
-                A sophisticated crossbody in classic Monogram canvas — effortlessly wearable from morning meetings to evening out.
+                Carefully selected pieces from the world's most coveted maisons — each one a testament to exceptional craftsmanship and timeless style.
               </p>
               <Link
-                to="/lv-blg"
+                to="/bags"
                 className="inline-block border border-black px-8 py-3 text-[11px] uppercase tracking-[0.15em] hover:bg-black hover:text-white transition"
               >
                 Discover
@@ -193,52 +129,49 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ── SECOND WIDE EDITORIAL — invertido ── */}
+        {/* ── SECOND 2-COL — invertido ── */}
         <section className="border-t border-neutral-100 grid grid-cols-1 lg:grid-cols-2">
           {/* esquerda — texto */}
-          <div className="flex items-center bg-[#1a2e1e] order-1">
+          <div className="flex items-center bg-white order-2 lg:order-1 lg:border-r border-neutral-100">
             <div className="p-10 lg:p-16 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] mb-4" style={{ color: "#c9a96e" }}>New Season</p>
-              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug text-white">Chanel 25<br/>Silver Edition</h2>
-              <p className="text-sm leading-relaxed mb-8" style={{ color: "rgba(255,255,255,0.65)" }}>
-                The season's most coveted colourway arrives in a limited run. Soft silver quilted lambskin with signature gold hardware.
+              <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-4">Exclusive Offer</p>
+              <h2 className="font-serif text-3xl lg:text-4xl mb-5 leading-snug">Gifting Made<br/>Effortless</h2>
+              <p className="text-sm text-neutral-500 leading-relaxed mb-8">
+                Every order arrives beautifully packaged, ready to give. Complimentary gift wrapping on all purchases — because the presentation matters as much as the piece.
               </p>
               <Link
-                to="/ch-25-slv"
-                className="inline-block border px-8 py-3 text-[11px] uppercase tracking-[0.15em] transition"
-                style={{ borderColor: "#c9a96e", color: "#c9a96e" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#c9a96e"; (e.currentTarget as HTMLElement).style.color = "#1a2e1e"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#c9a96e"; }}
+                to="/bags"
+                className="inline-block border border-black px-8 py-3 text-[11px] uppercase tracking-[0.15em] hover:bg-black hover:text-white transition"
               >
-                Shop Now
+                Shop Gifts
               </Link>
             </div>
           </div>
           {/* direita — imagem */}
-          <div className="relative overflow-hidden group cursor-pointer order-2">
-            <div style={{ height: "clamp(300px, 40vw, 540px)" }} className="relative">
+          <div className="relative overflow-hidden group cursor-pointer order-1 lg:order-2">
+            <div style={{ height: "clamp(320px, 45vw, 580px)" }} className="relative">
               <img
-                src={chanelSilverBag.url}
-                alt="Chanel Silver"
-                className="absolute inset-0 w-full h-full object-contain bg-neutral-100 transition-transform duration-700 group-hover:scale-105"
+                src={bannerCollection}
+                alt="Gifting"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
             </div>
           </div>
         </section>
 
-        {/* ── PROMISE BAR ── */}
+        {/* ── PROMISE BAR — ícones limpos ── */}
         <section className="border-t border-neutral-100 bg-white">
           <div className="container mx-auto px-6 lg:px-10 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             {[
-              { emoji: "🚚", title: "Complimentary Shipping", text: "Free on every order" },
-              { emoji: "↩️", title: "30-Day Returns", text: "No questions asked" },
-              { emoji: "🔒", title: "Secure Payment", text: "SSL-encrypted checkout" },
-              { emoji: "✦", title: "Authentic Luxury", text: "Every piece verified" },
-            ].map(p => (
-              <div key={p.title}>
-                <div className="text-2xl mb-3">{p.emoji}</div>
-                <p className="text-xs font-medium uppercase tracking-[0.1em] mb-1">{p.title}</p>
-                <p className="text-xs text-neutral-500">{p.text}</p>
+              { Icon: Truck, title: "Complimentary Shipping", text: "Free on every order" },
+              { Icon: RotateCcw, title: "30-Day Returns", text: "No questions asked" },
+              { Icon: ShieldCheck, title: "Secure Payment", text: "SSL-encrypted checkout" },
+              { Icon: Award, title: "Authentic Luxury", text: "Every piece verified" },
+            ].map(({ Icon, title, text }) => (
+              <div key={title}>
+                <Icon className="w-5 h-5 mx-auto mb-3 text-black" strokeWidth={1.5} />
+                <p className="text-xs font-medium uppercase tracking-[0.1em] mb-1">{title}</p>
+                <p className="text-xs text-neutral-500">{text}</p>
               </div>
             ))}
           </div>

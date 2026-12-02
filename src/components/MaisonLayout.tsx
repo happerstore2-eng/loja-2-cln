@@ -311,7 +311,7 @@ export const MaisonFooter = ({ staticNav, white: whiteProp, logoSrc, brandName =
   >
     {/* Logo no footer */}
     <div className="flex justify-center pt-16 pb-12">
-      <img src={logoSrc ?? harrodsFooterLogo} alt={brandName} className="h-14 w-auto object-contain" style={{ filter: "brightness(0) invert(1)" }} />
+      <img src={logoSrc ?? harrodsFooterLogo} alt={brandName} className="h-14 w-auto object-contain" />
     </div>
 
     {/* 4 colunas de links — estilo Harrods */}
