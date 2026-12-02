@@ -4,6 +4,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Harrods typography ── */
+:root {
+  --font-sans: 'Jost', 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  --font-serif: 'EB Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+}
+
+/* Smooth rendering for Garamond */
+h1, h2, h3 {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .cellulift-jp-page {
   --cellulift-accent: #111111;
   --cellulift-step-shadow: 0 10px 25px -8px rgb(17 17 17 / 40%);
