@@ -1,10 +1,8 @@
 import { formatProductMarketPrice } from "@/lib/productMarketPrices";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Lock, Gift, ArrowRight, ShoppingBag } from "lucide-react";
+import { Lock, ArrowRight, ShoppingBag } from "lucide-react";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
-import { LuxuryInstagramSection } from "@/components/LuxuryInstagramSection";
-import { PreBlackFridayHero } from "@/components/PreBlackFridayHero";
 import { useLuxuryCart } from "@/stores/luxuryCartStore";
 import { LUXURY_BAGS, DEFAULT_BAG_IMAGE_CLASS, BAG_SURFACE, BAG_IMAGE_BLEND, applyAdminOverrides, collectionAdminProducts } from "@/lib/luxuryBagsCatalog";
 import { useLocaleStore } from "@/stores/localeStore";
@@ -65,19 +63,6 @@ const BagsCollectionPage = () => {
       <MaisonHeader />
 
       <main>
-        {/* HERO — main collection banner (no link) */}
-        <PreBlackFridayHero collection />
-
-        {/* PROMO — GIFT */}
-        <section className="bg-campaign text-campaign-foreground">
-          <div className="container mx-auto px-6 lg:px-10 py-3 flex items-center justify-center text-center">
-            <span className="inline-flex items-center gap-2 text-[10px] md:text-[11px] uppercase tracking-[0.25em]">
-              <Gift className="w-3.5 h-3.5" strokeWidth={1.5} /> Buy A Second Bag & Get A Luxury Surprise Gift
-            </span>
-          </div>
-        </section>
-
-
         <section id="collection" className="container mx-auto px-6 lg:px-10 pt-6 pb-6 text-center scroll-mt-44">
           <p className="text-[10px] uppercase tracking-[0.16em] text-campaign-accent font-semibold mb-3">The Bag Selection</p>
           <h2 className="font-serif text-4xl lg:text-6xl mb-4">All Bags</h2>
@@ -153,7 +138,6 @@ const BagsCollectionPage = () => {
         </section>
       </main>
 
-      <LuxuryInstagramSection />
       <MaisonFooter />
 
 </div>
