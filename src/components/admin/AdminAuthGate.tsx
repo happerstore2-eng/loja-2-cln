@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,12 +8,15 @@ import { toast } from "sonner";
 import { getAdminPwd, setAdminPwd, clearAdminPwd } from "@/lib/adminAuth";
 
 async function verify(pwd: string) {
-  const { data, error } = await supabase.functions.invoke("checkout-admin", {
-    body: { action: "verify" },
-    headers: { "x-admin-password": pwd },
+  const res = await fetch("/api/admin-auth", {
+    method: "POST",
+    headers: { "x-admin-password": pwd, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "verify" }),
   });
-  if (error) throw error;
-  if ((data as any)?.error) throw new Error((data as any).error);
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error((data as any)?.error || "Senha incorreta");
+  }
 }
 
 export function AdminAuthGate({ children }: { children: React.ReactNode }) {
