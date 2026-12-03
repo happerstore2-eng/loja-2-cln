@@ -12,6 +12,11 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 import giftBox from '@/assets/gift/gift-box.png.asset.json';
 import earringsGift from '@/assets/chanel25black/earrings.png';
+import lvEarrings from '@/assets/lv-alma-bb/lv-earrings.png';
+
+/** Dome BB only. The earrings are a visual cart line and are never added to checkout. */
+const DOME_BB_CART_KEY = 'louis-vuitton-alma-bb-bag';
+const isDomeBbCartKey = (key: string) => key.replace(/^admin:/, '') === DOME_BB_CART_KEY;
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Derives the maison name from a product title when the item isn't in the static catalog. */
@@ -227,6 +232,31 @@ export const LuxuryCartDrawer = () => {
                         <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
                         <p className="font-serif text-sm leading-tight">Chanel Earrings</p>
                         <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
+                      </div>
+                    </li>
+                  )}
+                  {isDomeBbCartKey(i.key) && (
+                    <li className="flex gap-4 px-5 py-5" data-testid="lv-monogram-earrings-gift">
+                      <div className={`w-16 h-20 ${BAG_SURFACE} shrink-0 overflow-hidden rounded-sm flex items-center justify-center`}>
+                        <img src={lvEarrings} alt="LV Monogram Earrings" className="w-full h-full object-contain" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="min-w-0 mb-1">
+                          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-0.5">Free gift</p>
+                          <p className="font-serif text-sm leading-tight">LV Monogram Earrings</p>
+                        </div>
+                        <div className="flex items-baseline gap-2 mb-3 mt-1.5">
+                          <span className="text-sm font-semibold">FREE</span>
+                        </div>
+                        <div className="inline-flex items-center border border-input rounded-full" aria-label="Quantity 1">
+                          <span className="w-8 h-8 inline-flex items-center justify-center text-muted-foreground" aria-hidden>
+                            <Minus className="w-3 h-3" />
+                          </span>
+                          <span className="w-8 text-center text-xs font-medium">1</span>
+                          <span className="w-8 h-8 inline-flex items-center justify-center text-muted-foreground" aria-hidden>
+                            <Plus className="w-3 h-3" />
+                          </span>
+                        </div>
                       </div>
                     </li>
                   )}
