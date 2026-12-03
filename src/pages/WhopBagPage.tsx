@@ -1,7 +1,8 @@
 import { ProductPurchaseButton } from "@/components/ProductPurchaseButton";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Star, ChevronDown, Lock, Gift } from "lucide-react";
+import lvEarrings from "@/assets/lv-alma-bb/lv-earrings.png";
 import { MaisonHeader, MaisonFooter } from "@/components/MaisonLayout";
 import { WhopBagsCarousel } from "@/components/WhopBagsCarousel";
 import { trackViewContent, trackAddToCart, trackInitiateCheckout } from "@/lib/fbPixel";
@@ -211,11 +212,26 @@ const WhopBagPage = () => {
             <Truck className="w-3 h-3" /> <LocalShippingLabel />
           </p>
 
-          {bag.gift && (
+          {isAlmaBb && bag.gift ? (
+            <div className="mt-5 border-2 border-foreground rounded-2xl p-3 bg-foreground/5 flex items-center gap-3" data-no-translate>
+              <div className="w-16 h-16 rounded-xl bg-background overflow-hidden flex-shrink-0 border border-border">
+                <img src={lvEarrings} alt="LV Monogram Earrings" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start gap-1.5">
+                  <Gift className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[9px] uppercase tracking-[0.25em] font-bold">Free Gift Included</p>
+                    <p className="font-serif text-base mt-0.5 leading-tight">LV Monogram Earrings</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : bag.gift ? (
             <p className="mt-3 rounded-lg border border-[#CFB178]/50 bg-[#CFB178]/10 px-3 py-2 text-xs font-medium text-foreground">
               + {bag.gift}
             </p>
-          )}
+          ) : null}
 
           {stats && (
             <div className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold uppercase tracking-wider text-red-600">
