@@ -312,7 +312,6 @@ export const WHOP_BAGS: WhopBag[] = [
     highlights: ["Premium materials, refined finish", "Polished hardware", "Comfortable adjustable strap", "Fully lined interior", "Ships within 72 business hours with tracking"],
     price: 229,
     compare: 1900,
-    gift: "Free Gift Included — LV Monogram Earrings",
     images: ["https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090", "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090"],
     planId: "plan_xP6cZXUnyLyaM",
   },
