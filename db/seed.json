@@ -1,0 +1,2078 @@
+{
+  "note": "Rebuilt from repository source and SQL. The original Supabase project hostname does not resolve, so rows that existed only in that database are absent. Merged on 2026-12-01 with a 2026-11-29 read-only snapshot of the old database (checkout_configs, admin_products, checkout_prices, site_settings) recovered from earlier agent logs; product_costs, orders and accounts were not recoverable.",
+  "checkout": {
+    "id": "sp3-smith",
+    "name": "SP 3 - SMITH",
+    "domain": "checkout.luxbagfinds.com",
+    "is_active": true,
+    "variants": {
+      "admin:celine-classique-triomphe-bag-in-natural-calfskin-leather": "54494186799288",
+      "admin:gucci-dionysus-super-mini-supreme-bag": "54494188110008",
+      "admin:gucci-ophidia-mini-bag": "54494187520184",
+      "admin:kids-clear-bubble-umbrella": "55033075335352",
+      "admin:louis-vuitton-alma-bb-bag": "54494183751864",
+      "admin:louis-vuitton-pochette-felicie": "54494187749560",
+      "admin:lv-bb-ttk-1": "",
+      "admin:lv-bb-ttk-2": "55019776934072",
+      "admin:lv-bb-ttk-3": "55019778113720",
+      "admin:lv-bb-ttk-4": "55019779555512",
+      "admin:lv-bb-ttk-5": "55019780473016",
+      "admin:medium-le-city-bag-in-black-balenciaga": "54494186930360",
+      "admin:mini-rowan-crossbody-bag-in-signature-canvas-coach": "54494187585720",
+      "admin:mini-ysl-vanity-bag-in-lambskin-leather": "54494187454648",
+      "admin:prada-bonnie-medium-suede-handbag": "54494186995896",
+      "admin:saint-laurent-le-37-leather-bucket-bag": "54494186635448",
+      "admin:saint-laurent-le-5-a-7-hobo-bag": "54494186307768",
+      "admin:saint-laurent-le-5-a-7-hobo-bag-black": "54494183915704",
+      "admin:saint-laurent-medium-kate-shoulder-bag": "54494187880632",
+      "back-brace-lxl": "54827749736632",
+      "back-brace-one-size": "54827749736632",
+      "back-brace-sm": "54827749736632",
+      "balcony-lights-large": "54936112922808",
+      "balcony-lights-medium": "54936111677624",
+      "blue-halo-bird-watch-br-129": "55039149768888",
+      "cellulift-pro": "",
+      "cellulift-pro-jp": "",
+      "chanel-25-jp": "",
+      "chanel-25-mini": "54315176853688",
+      "chanel-25-mini-burgundy": "54315177803960",
+      "chanel-25-mini-burgundy-kit": "54315177803960",
+      "chanel-25-mini-de": "",
+      "chanel-25-mini-farfetch-uk": "",
+      "chanel-25-mini-g": "60106693673041",
+      "chanel-25-mini-kit": "59842074083409",
+      "chanel-25-mini-silver": "54315180359864",
+      "chanel-25-mini-silver-kit": "54315180359864",
+      "chanel-25-mini-uk": "",
+      "chanel-25-mini-uk-gbp": "",
+      "chanel-25-mini-white": "54315182358712",
+      "chanel-25-mini-white-kit": "54315182358712",
+      "chanel-gucci-earrings-kit": "",
+      "chanel-luxury-surprise-gift": "",
+      "chanel-two-year-warranty": "",
+      "cloudmax-uk-black-white:UK10": "54956654067896",
+      "cloudmax-uk-black-white:UK4": "54956653871288",
+      "cloudmax-uk-black-white:UK4.5": "",
+      "cloudmax-uk-black-white:UK5": "54956653904056",
+      "cloudmax-uk-black-white:UK5.5": "",
+      "cloudmax-uk-black-white:UK6": "54956653936824",
+      "cloudmax-uk-black-white:UK6.5": "",
+      "cloudmax-uk-black-white:UK7": "54956653969592",
+      "cloudmax-uk-black-white:UK7.5": "",
+      "cloudmax-uk-black-white:UK8": "54956654002360",
+      "cloudmax-uk-black-white:UK8.5": "",
+      "cloudmax-uk-black-white:UK9": "54956654035128",
+      "cloudmax-uk-black:UK10": "54956653805752",
+      "cloudmax-uk-black:UK4": "54956653609144",
+      "cloudmax-uk-black:UK4.5": "",
+      "cloudmax-uk-black:UK5": "54956653641912",
+      "cloudmax-uk-black:UK5.5": "",
+      "cloudmax-uk-black:UK6": "54956653674680",
+      "cloudmax-uk-black:UK6.5": "",
+      "cloudmax-uk-black:UK7": "54956653707448",
+      "cloudmax-uk-black:UK7.5": "",
+      "cloudmax-uk-black:UK8": "54956653740216",
+      "cloudmax-uk-black:UK8.5": "",
+      "cloudmax-uk-black:UK9": "54956653772984",
+      "cloudmax-uk-cloudtilt-black-ivory:UK10": "54956654624952",
+      "cloudmax-uk-cloudtilt-black-ivory:UK4": "54956654428344",
+      "cloudmax-uk-cloudtilt-black-ivory:UK4.5": "",
+      "cloudmax-uk-cloudtilt-black-ivory:UK5": "54956654461112",
+      "cloudmax-uk-cloudtilt-black-ivory:UK5.5": "",
+      "cloudmax-uk-cloudtilt-black-ivory:UK6": "54956654493880",
+      "cloudmax-uk-cloudtilt-black-ivory:UK6.5": "",
+      "cloudmax-uk-cloudtilt-black-ivory:UK7": "54956654526648",
+      "cloudmax-uk-cloudtilt-black-ivory:UK7.5": "",
+      "cloudmax-uk-cloudtilt-black-ivory:UK8": "54956654559416",
+      "cloudmax-uk-cloudtilt-black-ivory:UK8.5": "",
+      "cloudmax-uk-cloudtilt-black-ivory:UK9": "54956654592184",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK10": "54956655116472",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK4": "54956654919864",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK4.5": "",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK5": "54956654952632",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK5.5": "",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK6": "54956654985400",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK6.5": "",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK7": "54956655018168",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK7.5": "",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK8": "54956655050936",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK8.5": "",
+      "cloudmax-uk-cloudtilt-eclipse-black:UK9": "54956655083704",
+      "cloudmax-uk-pink:UK10": "54956653314232",
+      "cloudmax-uk-pink:UK4": "54956653117624",
+      "cloudmax-uk-pink:UK4.5": "",
+      "cloudmax-uk-pink:UK5": "54956653150392",
+      "cloudmax-uk-pink:UK5.5": "",
+      "cloudmax-uk-pink:UK6": "54956653183160",
+      "cloudmax-uk-pink:UK6.5": "",
+      "cloudmax-uk-pink:UK7": "54956653215928",
+      "cloudmax-uk-pink:UK7.5": "",
+      "cloudmax-uk-pink:UK8": "54956653248696",
+      "cloudmax-uk-pink:UK8.5": "",
+      "cloudmax-uk-pink:UK9": "54956653281464",
+      "cloudmax-uk-white:UK10": "54956652822712",
+      "cloudmax-uk-white:UK4": "54956652626104",
+      "cloudmax-uk-white:UK4.5": "",
+      "cloudmax-uk-white:UK5": "54956652658872",
+      "cloudmax-uk-white:UK5.5": "",
+      "cloudmax-uk-white:UK6": "54956652691640",
+      "cloudmax-uk-white:UK6.5": "",
+      "cloudmax-uk-white:UK7": "54956652724408",
+      "cloudmax-uk-white:UK7.5": "",
+      "cloudmax-uk-white:UK8": "54956652757176",
+      "cloudmax-uk-white:UK8.5": "",
+      "cloudmax-uk-white:UK9": "54956652789944",
+      "coach-tabby-20": "54494187585720",
+      "coach-tabby-26-brown": "54494185488568",
+      "dyson-ai-toothbrush": "",
+      "dyson-airwrap-coanda2x": "54544275669176",
+      "eilik-blue-uk": "",
+      "eilik-pink-uk": "",
+      "flyball-3pack": "",
+      "gift-exclusive": "54494186864824",
+      "gravity-glider-battery": "54584887509176",
+      "gravity-glider-blue": "54584900419768",
+      "gravity-glider-fly-orbb": "54584864112824",
+      "gravity-glider-hand-glider": "54584868241592",
+      "gravity-glider-red": "54584928239800",
+      "gravity-glider-yellow": "54584959008952",
+      "jbl-boombox-4": "",
+      "jbl-boombox-4-black": "",
+      "jbl-boombox-4-white": "",
+      "kids-clear-bubble-umbrella-dino": "55033075335352",
+      "kids-clear-bubble-umbrella-princess-castle": "55033392005304",
+      "kids-clear-bubble-umbrella-race-car": "55033392038072",
+      "kids-laser-tag-blaster-set": "55030919758008",
+      "lv-boulogne": "54494185160888",
+      "lv-neverfull-gm": "54494185554104",
+      "lv-neverfull-noir": "54494184079544",
+      "ninja-possiblecooker-knife-bundle": "",
+      "rodent-repellent-buy1-get2": "54825792536760",
+      "watch-d2-black": "54494187913400",
+      "watch-d2-black-duo": "54494182670520",
+      "watch-d2-white": "54494188077240",
+      "watch-d2-white-duo": "54494183719096",
+      "ysl-heels": "",
+      "ysl-heels-bag": "",
+      "ysl-heels-bag:US10": "",
+      "ysl-heels-bag:US11": "",
+      "ysl-heels-bag:US5": "",
+      "ysl-heels-bag:US6": "",
+      "ysl-heels-bag:US7": "",
+      "ysl-heels-bag:US8": "",
+      "ysl-heels-bag:US9": "",
+      "ysl-heels:UK3": "54971255947448",
+      "ysl-heels:UK4": "54971255980216",
+      "ysl-heels:UK5": "54971256012984",
+      "ysl-heels:UK6": "54971256045752",
+      "ysl-heels:UK7": "54971256078520",
+      "ysl-heels:UK8": "54971256111288",
+      "ysl-heels:US10": "",
+      "ysl-heels:US11": "",
+      "ysl-heels:US5": "",
+      "ysl-heels:US6": "",
+      "ysl-heels:US7": "",
+      "ysl-heels:US8": "",
+      "ysl-heels:US9": "",
+      "family-game-projector-gp-59-1x": "55063961338040",
+      "family-game-projector-gp-59-2x": "55063961370808",
+      "family-game-projector-gp-59-3x": "55063961403576",
+      "family-game-projector-gp-59-shipping-protection": "55063961469112",
+      "family-game-projector-gp-59-guarantee": "55063961501880",
+      "family-game-projector-gp-59-mystery-box": "55063961534648",
+      "toddler-bee-floor-projector-bp-69-1x": "55064104829112",
+      "toddler-bee-floor-projector-bp-69-2x": "55064104861880",
+      "toddler-bee-floor-projector-bp-69-3x": "55064104894648",
+      "toddler-bee-floor-projector-bp-69-mystery-box": "55064105255096"
+    },
+    "created_at": "2026-11-30T00:00:00.000Z",
+    "updated_at": "2026-11-30T00:00:00.000Z"
+  },
+  "products": [
+    {
+      "id": "seed-family-game-projector-gp-59",
+      "handle": "family-game-projector-gp-59",
+      "title": "Family Game Projector GP-59",
+      "vendor": "",
+      "description": "Turn your floor into family game night. The Family Game Projector GP-59 projects a colorful play space onto an open area of your home so everyone can jump, move, and play together.",
+      "price": 59,
+      "compare_at": 59.99,
+      "images": [
+        "/assets/projector-gp59/gallery-1.jpg",
+        "/assets/projector-gp59/gallery-2.jpg",
+        "/assets/projector-gp59/gallery-3.jpg",
+        "/assets/projector-gp59/gallery-4.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-toddler-bee-floor-projector-bp-69",
+      "handle": "toddler-bee-floor-projector-bp-69",
+      "title": "Toddler Bee Floor Projector BP-69",
+      "vendor": "",
+      "description": "The Toddler Bee Floor Projector BP-69 projects a glowing garden onto the floor. Bugs pop up and burst into flowers under little feet. Plug it in and play — no setup — and toddlers jump, giggle, and move.",
+      "price": 69,
+      "compare_at": 69.99,
+      "images": [
+        "/assets/projector-bp69/gallery-1.png",
+        "/assets/projector-bp69/gallery-2.png",
+        "/assets/projector-bp69/gallery-3.png",
+        "/assets/projector-bp69/gallery-4.png",
+        "/assets/projector-bp69/gallery-5.png",
+        "/assets/projector-bp69/gallery-6.png",
+        "/assets/projector-bp69/gallery-7.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-celine-classique-triomphe-bag-in-natural-calfskin-leather",
+      "handle": "celine-classique-triomphe-bag-in-natural-calfskin-leather",
+      "title": "Classique Shoulder Bag - Natural Calfskin",
+      "vendor": "",
+      "description": "Structured shoulder bag in natural calfskin leather with gold-tone clasp closure and adjustable strap. Fully lined interior with card slots. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 410,
+      "compare_at": 8000,
+      "images": [
+        "/assets/celine-classique-triomphe.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-louis-vuitton-alma-bb-bag",
+      "handle": "louis-vuitton-alma-bb-bag",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "Structured dome-shaped handbag in coated canvas with leather trim, top handles and a removable shoulder strap. Zip closure and lined interior. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 229,
+      "compare_at": 1900,
+      "images": [
+        "/assets/alma-bb-main.jpg",
+        "/assets/alma-bb-front-view.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-louis-vuitton-pochette-felicie",
+      "handle": "louis-vuitton-pochette-felicie",
+      "title": "Chain Pochette Bag",
+      "vendor": "",
+      "description": "Slim pochette in coated canvas with leather trim and a fine gold-tone chain strap. Includes removable card holder and zip pouch. Ships within 72 business hours with tracking, 30-day returns.",
+      "price": 330,
+      "compare_at": 2400,
+      "images": [
+        "/assets/lv-pochette-felicie-front.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-1",
+      "handle": "lv-bb-ttk-1",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Back%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Cropped%20worn%20view.png?wid=1090&hei=1090"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-2",
+      "handle": "lv-bb-ttk-2",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Back%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Cropped%20worn%20view.png?wid=1090&hei=1090"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-3",
+      "handle": "lv-bb-ttk-3",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Back%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Cropped%20worn%20view.png?wid=1090&hei=1090"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-4",
+      "handle": "lv-bb-ttk-4",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Back%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Cropped%20worn%20view.png?wid=1090&hei=1090"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-lv-bb-ttk-5",
+      "handle": "lv-bb-ttk-5",
+      "title": "Louis Vuitton Alma BB Bag",
+      "vendor": "",
+      "description": "",
+      "price": 229,
+      "compare_at": null,
+      "images": [
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM2_Front%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Side%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Interior2%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Detail%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Back%20view.png?wid=1090&hei=1090",
+        "https://br.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-bolsa-alma-bb--M46990_PM1_Cropped%20worn%20view.png?wid=1090&hei=1090"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "seed-kids-clear-bubble-umbrella",
+      "handle": "kids-clear-bubble-umbrella",
+      "title": "Kids Clear Bubble Umbrella",
+      "vendor": "",
+      "description": "",
+      "price": 59,
+      "compare_at": null,
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0983/6111/4808/files/podbrella-dino.jpg",
+        "https://cdn.shopify.com/s/files/1/0983/6111/4808/files/podbrella-princess-castle.jpg",
+        "https://cdn.shopify.com/s/files/1/0983/6111/4808/files/podbrella-race-car.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:00:00.000Z",
+      "updated_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "rec-medium-le-city-bag-in-black-balenciaga",
+      "handle": "medium-le-city-bag-in-black-balenciaga",
+      "title": "Balenciaga Medium Le City Bag in Black",
+      "vendor": "Balenciaga",
+      "description": "",
+      "price": 460,
+      "compare_at": null,
+      "images": [
+        "https://balenciaga.dam.kering.com/asset/79c9b8b0-4605-42cf-83c7-290499bf1983/Large/8657602ACLR1000_F.jpg?v=1",
+        "https://balenciaga.dam.kering.com/asset/98488a83-a790-4e58-8737-8066c682f8bb/Large/8657602ACLR1000_J.jpg?v=1",
+        "https://balenciaga.dam.kering.com/asset/74bbf114-1070-4ae3-89c5-a195b77765cf/Large/8657602ACLR1000_D.jpg?v=1",
+        "https://balenciaga.dam.kering.com/asset/41386cc0-1d85-45d9-8ea2-ae6f2ffd82cc/Large/8657602ACLR1000_A.jpg?v=1",
+        "https://balenciaga.dam.kering.com/asset/017f6415-b7b1-4b27-9706-3f3f62f78738/Large/8657602ACLR1000_E.jpg?v=1",
+        "https://balenciaga.dam.kering.com/asset/1d7aaa88-0ab7-4f8c-8883-48605a06f3e7/Large/8657602ACLR1000_L.jpg?v=1"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-gucci-dionysus-super-mini-supreme-bag",
+      "handle": "gucci-dionysus-super-mini-supreme-bag",
+      "title": "Gucci Dionysus Super Mini Supreme Bag",
+      "vendor": "Gucci",
+      "description": "",
+      "price": 330,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/54aa7716-3f4b-4f80-a6c0-2af1ea2d2418/dionysus-super-mini-1.png",
+        "/__l5e/assets-v1/e3d7b76b-8b72-443c-9683-d4c9702b8cf7/dionysus-super-mini-2.png",
+        "/__l5e/assets-v1/aae60a0d-e215-42f1-a2c4-7125f55f57e2/dionysus-super-mini-3.png",
+        "/__l5e/assets-v1/2d72e6b2-9469-495c-865a-775219c35faa/dionysus-super-mini-4.png",
+        "/__l5e/assets-v1/0cb1b872-f746-4617-974f-640fb1318d9e/dionysus-super-mini-5.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-gucci-ophidia-mini-bag",
+      "handle": "gucci-ophidia-mini-bag",
+      "title": "Gucci Ophidia mini bag",
+      "vendor": "Gucci",
+      "description": "",
+      "price": 360,
+      "compare_at": null,
+      "images": [
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/7/6/764960facjt9641_1.jpg?ts=20260506022536",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/7/6/764960facjt9641_2.jpg?ts=20260506022536",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/7/6/764960facjt9641_4.jpg?ts=20260506022536",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/7/6/764960facjt9641_5.jpg?ts=20260506022536",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/7/6/764960facjt9641_6.jpg?ts=20260506022536"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-mini-rowan-crossbody-bag-in-signature-canvas-coach",
+      "handle": "mini-rowan-crossbody-bag-in-signature-canvas-coach",
+      "title": "Mini Rowan Crossbody Bag In Signature Canvas Coach",
+      "vendor": "Coach",
+      "description": "",
+      "price": 300,
+      "compare_at": null,
+      "images": [
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a0?$desktopProduct$",
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a3?$desktopProduct$",
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a5?$desktopProduct$",
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a6?$desktopProduct$",
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a8?$desktopProduct$",
+        "https://s7d2.scene7.com/is/image/Coach/cw329_imxaq_a10?$desktopProduct$"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-mini-ysl-vanity-bag-in-lambskin-leather",
+      "handle": "mini-ysl-vanity-bag-in-lambskin-leather",
+      "title": "Mini YSL Vanity Bag in Lambskin Leather",
+      "vendor": "Saint Laurent",
+      "description": "",
+      "price": 325,
+      "compare_at": null,
+      "images": [
+        "https://saint-laurent.dam.kering.com/m/595663833628267/Large-7667311EL076195_A.jpg?v=2",
+        "https://saint-laurent.dam.kering.com/m/2064261b4cfc2515/Large-7667311EL076195_B.jpg?v=2",
+        "https://saint-laurent.dam.kering.com/m/7436bf1f90b891ab/Large-7667311EL076195_C.jpg?v=2",
+        "https://saint-laurent.dam.kering.com/m/27f7d0aaf5e61705/Large-7667311EL076195_D.jpg?v=2",
+        "https://saint-laurent.dam.kering.com/m/b70f535f9ad121/Large-7667311EL076195_E.jpg?v=2",
+        "https://saint-laurent.dam.kering.com/m/1bd458e37a846019/Large-7667311EL076195_F.jpg?v=2"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-prada-bonnie-medium-suede-handbag",
+      "handle": "prada-bonnie-medium-suede-handbag",
+      "title": "Prada Bonnie Medium Suede Handbag",
+      "vendor": "Prada ",
+      "description": "",
+      "price": 340,
+      "compare_at": null,
+      "images": [
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399139_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399161_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399148_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399158_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399131_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/24/40/17/58/24401758_54399130_1000.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-saint-laurent-le-37-leather-bucket-bag",
+      "handle": "saint-laurent-le-37-leather-bucket-bag",
+      "title": "Saint Laurent Le 37 leather bucket bag",
+      "vendor": "Saint Laurent",
+      "description": "",
+      "price": 460,
+      "compare_at": null,
+      "images": [
+        "https://cdn-images.farfetch-contents.com/19/36/10/54/19361054_54566612_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/19/36/10/54/19361054_54566641_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/19/36/10/54/19361054_54566616_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/19/36/10/54/19361054_54566614_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/19/36/10/54/19361054_54566613_1000.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-saint-laurent-le-5-a-7-hobo-bag",
+      "handle": "saint-laurent-le-5-a-7-hobo-bag",
+      "title": "Saint Laurent Le 5 À 7 hobo bag",
+      "vendor": "Saint Laurent",
+      "description": "",
+      "price": 380,
+      "compare_at": null,
+      "images": [
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w6413_1.jpg?ts=20260417022558",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w6413_2.jpg?ts=20260417022559",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w6413_4.jpg?ts=20260417022558",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w6413_5.jpg?ts=20260417022558",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w6413_6.jpg?ts=20260417022558"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-saint-laurent-le-5-a-7-hobo-bag-black",
+      "handle": "saint-laurent-le-5-a-7-hobo-bag-black",
+      "title": "Saint Laurent Le 5 À 7 hobo bag - Black",
+      "vendor": "Saint Laurent",
+      "description": "",
+      "price": 400,
+      "compare_at": null,
+      "images": [
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w1000_1.jpg?ts=20250411040514",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w1000_4.jpg?ts=20250411040514",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w1000_5.jpg?ts=20250411040515",
+        "https://assets.levelshoes.com/cdn-cgi/image/width=720,height=1008,quality=85,format=webp/media/catalog/product/6/5/657228b870w1000_6.jpg?ts=20250411040515"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-saint-laurent-medium-kate-shoulder-bag",
+      "handle": "saint-laurent-medium-kate-shoulder-bag",
+      "title": "Saint Laurent medium Kate shoulder bag",
+      "vendor": "Saint Laurent",
+      "description": "",
+      "price": 340,
+      "compare_at": null,
+      "images": [
+        "https://cdn-images.farfetch-contents.com/12/51/32/33/12513233_36486715_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/12/51/32/33/12513233_54945796_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/12/51/32/33/12513233_54945794_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/12/51/32/33/12513233_54945793_1000.jpg",
+        "https://cdn-images.farfetch-contents.com/12/51/32/33/12513233_36489088_1000.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": true,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-jbl-boombox-4",
+      "handle": "jbl-boombox-4",
+      "title": "JBL Boombox 4 · Blue",
+      "vendor": "",
+      "description": "",
+      "price": 189,
+      "compare_at": null,
+      "images": [],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-blue-halo-bird-watch-br-129",
+      "handle": "blue-halo-bird-watch-br-129",
+      "title": "TIFFANY & CO. Bird on a Flying Tourbillon",
+      "vendor": "",
+      "description": "",
+      "price": 129,
+      "compare_at": null,
+      "images": [
+        "/assets/blue-halo-bird-watch/blue-halo-bird-watch-3.jpg",
+        "/assets/blue-halo-bird-watch/blue-halo-bird-watch-1.jpg"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 0,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-chanel-25-mini",
+      "handle": "chanel-25-mini",
+      "title": "Chanel 25 Mini - Black",
+      "vendor": "Chanel",
+      "description": "",
+      "price": 249,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/c9968419-487a-4921-933a-31343f9b1d7d/chanel25mini-black-nobg.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 1,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-chanel-25-mini-white",
+      "handle": "chanel-25-mini-white",
+      "title": "Chanel 25 Mini · White",
+      "vendor": "Chanel",
+      "description": "",
+      "price": 249,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/fd2855a5-c79b-442e-bc10-bd231bbb9484/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 2,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-chanel-25-mini-silver",
+      "handle": "chanel-25-mini-silver",
+      "title": "Chanel 25 Mini · Silver",
+      "vendor": "Chanel",
+      "description": "",
+      "price": 249,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/c6cbbc26-cbc3-4443-8d1d-32486f72e663/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 3,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-chanel-25-mini-burgundy",
+      "handle": "chanel-25-mini-burgundy",
+      "title": "Chanel 25 Mini · Burgundy",
+      "vendor": "Chanel",
+      "description": "",
+      "price": 249,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/492d65ed-ba73-4e32-aba1-a38ae4b6e6c0/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 4,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-lv-neverfull-gm",
+      "handle": "lv-neverfull-gm",
+      "title": "Louis Vuitton Neverfull GM · Beige",
+      "vendor": "Louis Vuitton",
+      "description": "",
+      "price": 330,
+      "compare_at": 1100,
+      "images": [
+        "/__l5e/assets-v1/ad882e81-b61f-4366-b0ad-a527fc228003/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 5,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-lv-neverfull-noir",
+      "handle": "lv-neverfull-noir",
+      "title": "Louis Vuitton Neverfull MM · Noir Empreinte",
+      "vendor": "Louis Vuitton",
+      "description": "",
+      "price": 400,
+      "compare_at": 3800,
+      "images": [
+        "/__l5e/assets-v1/67957327-c423-420b-8076-7a599ca8963e/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 6,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-lv-boulogne",
+      "handle": "lv-boulogne",
+      "title": "Louis Vuitton Monogram Boulogne",
+      "vendor": "Louis Vuitton",
+      "description": "",
+      "price": 310,
+      "compare_at": 1875,
+      "images": [
+        "/__l5e/assets-v1/26f92db1-4567-4d45-a081-2c671b379708/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 7,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-coach-tabby-20",
+      "handle": "coach-tabby-20",
+      "title": "Coach Tabby Shoulder 20",
+      "vendor": "Coach",
+      "description": "",
+      "price": 300,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/2904b5fc-2a42-4c39-af54-280992ce7876/bag-main.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 8,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-chanel-25-mini-kit",
+      "handle": "chanel-25-mini-kit",
+      "title": "Chanel 25 Mini · Black + Earrings (Kit)",
+      "vendor": "Chanel",
+      "description": "",
+      "price": 249,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/99305524-004c-453a-b8bd-bdfb1289182b/chanel-timeless-elegance.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 9,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-coach-tabby-26-brown",
+      "handle": "coach-tabby-26-brown",
+      "title": "Coach Tabby 26 + Cherry Keychain Gift",
+      "vendor": "Coach",
+      "description": "",
+      "price": 340,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/8ca189b5-fa8f-4941-8c62-516dc927dfc0/tabby26-266.png",
+        "/__l5e/assets-v1/b90271a5-f230-44e5-807a-8c4f341e6320/tabby26-262.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 9,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    },
+    {
+      "id": "rec-ysl-heels-bag",
+      "handle": "ysl-heels-bag",
+      "title": "YSL Heels + Handbag Kit",
+      "vendor": "Yves Saint Laurent",
+      "description": "",
+      "price": 409,
+      "compare_at": null,
+      "images": [
+        "/__l5e/assets-v1/80c89706-b457-4123-bd55-8bb63fe0ebfb/ysl-hero.png"
+      ],
+      "cost": null,
+      "review_slot_key": null,
+      "show_on_home": false,
+      "sort_order": 10,
+      "created_at": "2026-11-29T00:00:00.000Z",
+      "updated_at": "2026-11-29T00:00:00.000Z"
+    }
+  ],
+  "prices": [
+    {
+      "variant_id": "54494183751864",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "US",
+      "currency": "USD",
+      "amount": 229,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 178,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 332,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 350,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 310.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-28T04:20:06.857Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "BE",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.322Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "CH",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:11.975Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "CY",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T12:18:26.557Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "CZ",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.192Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "DE",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.165Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "DK",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.139Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "ES",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.16Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 309.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-29T04:20:07.392Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "FR",
+      "currency": "EUR",
+      "amount": 203.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-22T04:20:11.984Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "GR",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:18.961Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "HR",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.163Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "HU",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.304Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 224.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-29T04:20:22.088Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "IS",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.479Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 309.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-29T04:20:06.691Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "NL",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.095Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "NO",
+      "currency": "USD",
+      "amount": 220,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-22T04:20:11.798Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "NZ",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.201Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "PL",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.23Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "PT",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.069Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "RO",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.257Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "SE",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.261Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 203.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-22T04:20:11.931Z"
+    },
+    {
+      "variant_id": "54494183751864",
+      "country": "SK",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-10-30T04:20:12.038Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.022Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "CZ",
+      "currency": "CZK",
+      "amount": 5471,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.909Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "DE",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.968Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "DK",
+      "currency": "DKK",
+      "amount": 1673,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.98Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.809Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "GR",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.652Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "HU",
+      "currency": "HUF",
+      "amount": 83100,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.961Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 224.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-29T04:20:22.088Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "IS",
+      "currency": "ISK",
+      "amount": 30700,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.845Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.149Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "NL",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.838Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "NZ",
+      "currency": "NZD",
+      "amount": 448,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.066Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "PL",
+      "currency": "PLN",
+      "amount": 1002,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.679Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "RO",
+      "currency": "RON",
+      "amount": 1196,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.153Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "SE",
+      "currency": "SEK",
+      "amount": 2504,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.836Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.889Z"
+    },
+    {
+      "variant_id": "55019776934072",
+      "country": "SK",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.861Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.022Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "CZ",
+      "currency": "CZK",
+      "amount": 5471,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.909Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "DE",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.968Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "DK",
+      "currency": "DKK",
+      "amount": 1673,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.98Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.809Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "GR",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.652Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "HU",
+      "currency": "HUF",
+      "amount": 83100,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.961Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 224.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-29T04:20:22.088Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "IS",
+      "currency": "ISK",
+      "amount": 30700,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.845Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.149Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "NL",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.838Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "NZ",
+      "currency": "NZD",
+      "amount": 448,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.066Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "PL",
+      "currency": "PLN",
+      "amount": 1002,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.679Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "RO",
+      "currency": "RON",
+      "amount": 1196,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.153Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "SE",
+      "currency": "SEK",
+      "amount": 2504,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.836Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.889Z"
+    },
+    {
+      "variant_id": "55019778113720",
+      "country": "SK",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.861Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.022Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "CZ",
+      "currency": "CZK",
+      "amount": 5471,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.909Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "DE",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.968Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "DK",
+      "currency": "DKK",
+      "amount": 1673,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.98Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.809Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "GR",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.652Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "HU",
+      "currency": "HUF",
+      "amount": 83100,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.961Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 224.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-29T04:20:22.088Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "IS",
+      "currency": "ISK",
+      "amount": 30700,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.845Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.149Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "NL",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.838Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "NZ",
+      "currency": "NZD",
+      "amount": 448,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.066Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "PL",
+      "currency": "PLN",
+      "amount": 1002,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.679Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "RO",
+      "currency": "RON",
+      "amount": 1196,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.153Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "SE",
+      "currency": "SEK",
+      "amount": 2504,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.836Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.889Z"
+    },
+    {
+      "variant_id": "55019779555512",
+      "country": "SK",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.861Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.022Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "CZ",
+      "currency": "CZK",
+      "amount": 5471,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.909Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "DE",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.968Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "DK",
+      "currency": "DKK",
+      "amount": 1673,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.98Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.809Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "GR",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.652Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "HU",
+      "currency": "HUF",
+      "amount": 83100,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.961Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 224.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-29T04:20:22.088Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "IS",
+      "currency": "ISK",
+      "amount": 30700,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.845Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.149Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "NL",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.838Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "NZ",
+      "currency": "NZD",
+      "amount": 448,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.066Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "PL",
+      "currency": "PLN",
+      "amount": 1002,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:15.679Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "RO",
+      "currency": "RON",
+      "amount": 1196,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:16.153Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "SE",
+      "currency": "SEK",
+      "amount": 2504,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.836Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:14.889Z"
+    },
+    {
+      "variant_id": "55019780473016",
+      "country": "SK",
+      "currency": "EUR",
+      "amount": 223.95,
+      "domain": "checkout.luxbagfinds.com",
+      "measured_at": "2026-11-27T04:20:13.861Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "AT",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:07.222Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "AU",
+      "currency": "AUD",
+      "amount": 502,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-11T04:20:09.218Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "BE",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:06.733Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "BW",
+      "currency": "BWP",
+      "amount": 4905,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-08T20:00:02.944Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "CA",
+      "currency": "CAD",
+      "amount": 485,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:07.252Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "CH",
+      "currency": "CHF",
+      "amount": 284,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-07T04:20:09.438Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "CZ",
+      "currency": "CZK",
+      "amount": 7599,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-12T04:20:09.674Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "DE",
+      "currency": "EUR",
+      "amount": 306.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-05T04:20:10.576Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "DK",
+      "currency": "DKK",
+      "amount": 2311,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-11T04:20:09.222Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "ES",
+      "currency": "EUR",
+      "amount": 306.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-04T04:20:10.046Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "FI",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:06.732Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "FR",
+      "currency": "EUR",
+      "amount": 306.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-04T04:20:10.114Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "GB",
+      "currency": "GBP",
+      "amount": 256,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-05T04:20:10.535Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "GR",
+      "currency": "EUR",
+      "amount": 309.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-07T04:20:09.44Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "HR",
+      "currency": "EUR",
+      "amount": 313.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T04:20:08.779Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "HU",
+      "currency": "HUF",
+      "amount": 113700,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-12T04:20:09.428Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "IE",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:06.958Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "IS",
+      "currency": "ISK",
+      "amount": 42200,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:07.138Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "IT",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:07.226Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "LT",
+      "currency": "EUR",
+      "amount": 309.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-08T12:56:10.223Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "NL",
+      "currency": "EUR",
+      "amount": 306.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-05T04:20:10.34Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "NO",
+      "currency": "CAD",
+      "amount": 485,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:07.02Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "NZ",
+      "currency": "NZD",
+      "amount": 626,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T04:20:08.827Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "PL",
+      "currency": "PLN",
+      "amount": 1357,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-06T04:20:08.644Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "PT",
+      "currency": "EUR",
+      "amount": 308.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-03T04:20:11.303Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "RO",
+      "currency": "RON",
+      "amount": 1676,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T04:20:08.809Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "RS",
+      "currency": "RSD",
+      "amount": 36900,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-14T03:49:52.059Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "SE",
+      "currency": "SEK",
+      "amount": 3376,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-03T04:20:10.162Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "SI",
+      "currency": "EUR",
+      "amount": 313.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T04:20:08.765Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "SK",
+      "currency": "EUR",
+      "amount": 313.95,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T04:20:08.774Z"
+    },
+    {
+      "variant_id": "67809009664285",
+      "country": "US",
+      "currency": "USD",
+      "amount": 340,
+      "domain": "www.checkout.pnt-collectionusa.com",
+      "measured_at": "2026-11-16T14:22:13.673Z"
+    }
+  ],
+  "pixels": [
+    {
+      "id": "pixel-facebook-principal",
+      "platform": "facebook",
+      "pixel_id": "2045382523038174",
+      "label": "Facebook Principal",
+      "pages": [
+        "*"
+      ],
+      "enabled": true,
+      "api_token": null
+    },
+    {
+      "id": "pixel-tiktok-principal",
+      "platform": "tiktok",
+      "pixel_id": "CSGN1KJC77U2A12HQ7HG",
+      "label": "TikTok Principal",
+      "pages": [
+        "*"
+      ],
+      "enabled": true,
+      "api_token": null
+    }
+  ],
+  "settings": {
+    "cloaker_enabled": true,
+    "page_cloaks": [
+      {
+        "source": "/panthari-bag",
+        "target": "/chanel-25-mini-g",
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -2,6 +2,10 @@
   "rewrites": [
     { "source": "/((?!assets/|api/).*)", "destination": "/index.html" }
   ],
+  "crons": [
+    { "path": "/api/fn/pushcut-notify", "schedule": "0 12 * * *" },
+    { "path": "/api/fn/sync-checkout-rates", "schedule": "0 13 * * *" }
+  ],
   "proxy": {
     "entrypoint": "proxy.ts",
     "matcher": ["/((?!assets/|api/).*)"]

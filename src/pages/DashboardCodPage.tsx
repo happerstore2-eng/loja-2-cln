@@ -75,8 +75,7 @@ type Order = {
   nota: string;
 };
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const ANON = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const FN_URL = "/api/fn";
 
 const fmtBRL = (n: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(n);
@@ -196,12 +195,10 @@ function buildForwardPayload(o: any, settings: Settings) {
 
 async function forwardOne(payload: any): Promise<{ ok: boolean; message?: string }> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/forward-order-manual`, {
+    const res = await fetch(`${FN_URL}/forward-order-manual`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${ANON}`,
-        apikey: ANON,
         "x-admin-password": getAdminPwd(),
       },
       body: JSON.stringify(payload),
@@ -347,8 +344,10 @@ export default function DashboardCodPage() {
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
     try {
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/cod-dashboard-orders`, {
-        headers: { Authorization: `Bearer ${ANON}`, apikey: ANON, "x-admin-password": getAdminPwd() },
+      const res = await fetch(`${FN_URL}/cod-dashboard-orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-password": getAdminPwd() },
+        body: "{}",
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Falha");
