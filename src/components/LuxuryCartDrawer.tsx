@@ -12,7 +12,6 @@ import { useLiveCurrency } from "@/hooks/useLiveCurrency";
 import { formatPrice, convertPrice, currencies } from '@/lib/currency';
 import giftBox from '@/assets/gift/gift-box.png.asset.json';
 import earringsGift from '@/assets/chanel25black/earrings.png';
-import lvEarringsGift from '@/assets/lv-alma-bb/lv-earrings.png';
 import { navigateSameTab } from "@/lib/navigateSameTab";
 
 /** Derives the maison name from a product title when the item isn't in the static catalog. */
@@ -63,8 +62,7 @@ export const LuxuryCartDrawer = () => {
     typeof window !== 'undefined' &&
     /^\/(panthari-bag|pb|white-bags|wht-bags)/.test(window.location.pathname);
   // Every bag stays visible in the carousel, even the ones already in the cart.
-  // Exclude the black Chanel kit from upsells — it's the main Chanel product, not an upsell colour.
-  const upsells = isolatedLanding || bagCount === 0 ? [] : allBags.filter((b) => b.key !== 'chanel-25-mini-kit');
+  const upsells = isolatedLanding || bagCount === 0 ? [] : allBags;
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
@@ -119,7 +117,6 @@ export const LuxuryCartDrawer = () => {
   const itemCount = items.reduce((s, i) => s + i.qty, 0);
   const isChanelKitKey = (key: string) => /^chanel-25-mini(-\w+)?-kit$/.test(key);
   const isChanelKey = (key: string) => /^chanel-25-mini/.test(key);
-  const isAlmaBbKey = (key: string) => key === 'louis-vuitton-alma-bb-bag';
   const hasChanelKit = items.some((i) => isChanelKitKey(i.key));
   const giftUnlocked = bagCount >= 2 || hasChanelKit;
 
@@ -169,7 +166,6 @@ export const LuxuryCartDrawer = () => {
             <ul className="divide-y divide-border">
               {items.map((i) => {
                 const isChanelKit = isChanelKitKey(i.key);
-                const isAlmaBb = isAlmaBbKey(i.key);
                 const catalog = LUXURY_BAGS.find((b) => b.key === i.key);
                 const brand = catalog?.brand ?? resolveBrand(i.name);
                 const image = catalog?.image ?? i.image;
@@ -234,18 +230,6 @@ export const LuxuryCartDrawer = () => {
                       </div>
                     </li>
                   )}
-                  {isAlmaBb && (
-                    <li className="flex gap-4 px-5 py-4 bg-muted/50">
-                      <div className="w-16 h-20 bg-background shrink-0 rounded-sm flex items-center justify-center border border-border overflow-hidden">
-                        <img src={lvEarringsGift} alt="LV Monogram Earrings" className="w-full h-full object-contain mix-blend-multiply" />
-                      </div>
-                      <div className="flex-1 min-w-0 flex flex-col justify-center">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-foreground mb-0.5">Free gift</p>
-                        <p className="font-serif text-sm leading-tight">LV Monogram Earrings</p>
-                        <p className="text-xs font-semibold text-foreground mt-1.5">FREE</p>
-                      </div>
-                    </li>
-                  )}
                   </div>
                 );
               })}
@@ -268,6 +252,12 @@ export const LuxuryCartDrawer = () => {
           {items.length > 0 && upsells.length > 0 && (
             <div className="border-t border-border py-5 bg-muted/50">
               <div className="flex items-center justify-between px-5 mb-4">
+                <div className="flex items-center gap-2 bg-foreground text-background rounded-full px-3 py-1.5">
+                  <Gift className="w-3 h-3 shrink-0" strokeWidth={1.5} />
+                  <p className="text-[9px] tracking-[0.15em] font-semibold leading-tight uppercase">
+                    Your second bag gets an exclusive gift
+                  </p>
+                </div>
                 <div className="flex gap-1.5">
                   <Button
                     onClick={() => document.getElementById('luxury-upsell-scroll')?.scrollBy({ left: -220, behavior: 'smooth' })}
@@ -314,7 +304,7 @@ export const LuxuryCartDrawer = () => {
                           addItem({ key: b.key, name: b.name, image: b.image, price: b.price, compare: b.compare })
                         }
                         aria-label={`Add ${b.name} to cart`}
-                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-checkout-soft text-checkout-soft-foreground font-sans text-[10px] tracking-[0.15em] uppercase font-semibold !rounded-none px-3 py-2 hover:bg-checkout-soft/90 transition"
+                        className="mt-auto w-full inline-flex items-center justify-center gap-1 bg-checkout-soft text-checkout-soft-foreground font-sans text-[10px] tracking-[0.15em] uppercase font-semibold rounded-full px-3 py-2 hover:bg-checkout-soft/90 transition"
                       >
                         <PlusIcon className="w-3 h-3" /> {inCartKeys.has(b.key) ? 'Add another' : 'Add'}
                       </Button>
@@ -354,7 +344,7 @@ export const LuxuryCartDrawer = () => {
             <Button
               onClick={handleCheckout}
               disabled={loading}
-              className="bg-checkout-soft text-checkout-soft-foreground hover:bg-checkout-soft/90 font-sans w-full h-12 !rounded-none uppercase tracking-[0.15em] text-sm font-semibold gap-2 disabled:opacity-60"
+              className="bg-checkout-soft text-checkout-soft-foreground hover:bg-checkout-soft/90 font-sans w-full h-12 rounded-full uppercase tracking-[0.15em] text-sm font-semibold gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               Secure Checkout
