@@ -15,7 +15,7 @@ import harrodsFooterLogo from "@/assets/harrods-footer-logo.png";
 export const AnnouncementBar = ({
   message = "Seasonal Reductions: Up to 30% off selected styles –",
   linkText = "Shop Now",
-  linkHref = "/sale",
+  linkHref = "/bags",
 }: {
   message?: string;
   linkText?: string;
