@@ -1,1 +1,0 @@
-ALTER TABLE public.quickdrop_products ADD COLUMN IF NOT EXISTS image_url text NOT NULL DEFAULT '';

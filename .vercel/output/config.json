@@ -1,0 +1,6 @@
+{"version":3,"routes":[
+{"handle":"filesystem"},
+{"src":"^/api/(fn|auth|rpc|table)(/.*)?$","dest":"https://www.usepanthari.com/api/$1$2"},
+{"src":"^/admin(/.*)?$","dest":"https://www.usepanthari.com/admin$1"},
+{"src":"^/assets/(.*)$","dest":"https://www.usepanthari.com/assets/$1"},
+{"src":"/(.*)","dest":"/index.html"}]}

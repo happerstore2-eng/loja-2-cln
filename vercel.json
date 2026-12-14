@@ -1,9 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/((?!assets/|api/).*)", "destination": "/index.html" }
-  ],
-  "proxy": {
-    "entrypoint": "proxy.ts",
-    "matcher": ["/((?!assets/|api/).*)"]
-  }
+  "framework": null,
+  "installCommand": "echo skip",
+  "buildCommand": "echo prebuilt"
 }
