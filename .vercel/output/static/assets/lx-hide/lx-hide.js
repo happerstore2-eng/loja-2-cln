@@ -19,8 +19,19 @@
       if (c.style.display !== 'none') c.style.display = 'none';
     });
   }
+  /* ===== sem selos de desconto em % (ex.: "-50%", "SAVE 50%", "50% OFF"); preços e textos longos ficam ===== */
+  var LX_PCT = /^(?:[-\u2212\u2013]\s*\d{1,3}\s*%|save\s+\d{1,3}\s*%|\d{1,3}\s*%\s*off)$/i;
+  function lxNoPct() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.nodeValue.indexOf('%') >= 0 ? 1 : 3; } }), n;
+    while ((n = w.nextNode())) {
+      var el = n.parentElement;
+      if (!el || el.getAttribute('data-lx-pct')) continue;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.length <= 14 && LX_PCT.test(t)) { el.style.setProperty('display', 'none', 'important'); el.setAttribute('data-lx-pct', '1'); }
+    }
+  }
   var q = false;
-  function run() { q = false; try { lxRemove(); } catch (e) {} }
+  function run() { q = false; try { lxRemove(); } catch (e) {} try { lxNoPct(); } catch (e) {} }
   function sch() { if (!q) { q = true; requestAnimationFrame(run); } }
   function start() { new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); sch(); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
